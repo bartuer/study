@@ -2,170 +2,180 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>高考英语听说模拟（北京）</title>
-<!-- plan 01 C (u4 09:02Z: "three Beijing gaokao-style read-aloud passages and three answer-the-question items, as a web
-     page, 60 s limit").  Format follows the Beijing listening-and-speaking test shape: Part A read a short passage
-     aloud; Part B listen to a short passage (device TTS), then answer a spoken question.  All passages and questions
-     here are ORIGINAL practice material (not real exam text).  Speaking is scored in the page by the device speech
-     recognizer: Part A = share of passage words recognised in order; Part B = key points hit.  60 s per answer.
-     Report = counts/timings only, no transcript or audio. -->
+<title>北京高考英语听说 · 朗读与回答问题</title>
+<!-- Beijing gaokao English listening-and-speaking, "read aloud + answer questions" (朗读短文并回答问题).
+     Format measured 2026-11-29 from bjeea.cn + beijinggaokao.cn (c16_yiqine_2, room study 09:09Z); owner 10:13Z
+     (translated): "redesign this question in the format that was found".  Per set, ONE passage:
+       1. prep 60 s   -- passage + the 3 questions on screen
+       2. read 90 s   -- passage only (questions hidden), read it aloud            (8 pts)
+       3. 3 x [prep 15 s (question shown) -> answer 30 s]  answers come from the passage   (3 x 2 pts)
+     The whole set runs by itself after ONE tap: that tap starts the recognizer (iOS needs the gesture), which stays
+     on for the set; only speech that arrives during a read/answer window is scored.  Passages/questions are
+     ORIGINAL practice material.  Scores are in-page estimates from device speech recognition, not exam scores.
+     Report = counts and timings only (no transcript, no audio).  ?speed=N runs the clock N times faster (tests). -->
 <style>
 :root { color-scheme: light dark; }
-body { font: 20px system-ui; max-width: 50rem; margin: .5rem auto; padding: 0 1rem; line-height: 1.45; }
-h1 { font-size: 1.35rem; margin: .2rem 0; text-align: center; } h2 { font-size: 1.15rem; margin: .3rem 0; }
+body { font: 20px system-ui; max-width: 50rem; margin: .4rem auto; padding: 0 1rem; line-height: 1.45; }
+h1 { font-size: 1.3rem; margin: .2rem 0; text-align: center; } h2 { font-size: 1.1rem; margin: .2rem 0; }
 button { font: inherit; padding: .55rem 1.1rem; border-radius: .7rem; }
-.row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; justify-content: center; margin: .5rem 0; }
+.row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; justify-content: center; margin: .45rem 0; }
 .tabs button.cur { outline: 3px solid #6b8cff; } .tabs button.ok { color: #16a34a; }
-#passage { font-size: 1.25rem; line-height: 1.7; padding: .6rem .9rem; border-radius: .6rem; background: #8881; }
-#passage .w.ok { color: #16a34a; } #passage .w.miss { color: #dc2626; text-decoration: underline dotted; }
-#q { font-size: 1.25rem; font-weight: 600; }
+#phase { text-align: center; font-weight: 700; font-size: 1.15rem; }
+#phase.rec { color: #dc2626; } #phase.rec::before { content: "● "; animation: blink 1s steps(1) infinite; } @keyframes blink { 50% { opacity: 0; } }
 #timer { font-size: 2rem; font-variant-numeric: tabular-nums; text-align: center; } #timer.low { color: #dc2626; }
-#bar { height: 8px; border-radius: 4px; background: #8883; overflow: hidden; } #bar i { display: block; height: 100%; width: 0; background: #16a34a; transition: width .2s linear; }
-#spec { display: block; width: 100%; height: 70px; border-radius: .6rem; background: #0b1020; }
-#level, #heard { text-align: center; font-size: .95rem; min-height: 1.2em; opacity: .8; }
-#result { font-size: 1.1rem; } .ok { color: #16a34a; } .bad { color: #dc2626; } .dim { opacity: .65; }
-table { border-collapse: collapse; width: 100%; } td, th { border-bottom: 1px solid #8884; padding: .3rem .4rem; text-align: left; }
+#bar { height: 8px; border-radius: 4px; background: #8883; overflow: hidden; } #bar i { display: block; height: 100%; width: 0; background: #6b8cff; }
+#passage { font-size: 1.2rem; line-height: 1.65; padding: .5rem .8rem; border-radius: .6rem; background: #8881; }
+#passage .w.ok { color: #16a34a; } #passage .w.miss { color: #dc2626; text-decoration: underline dotted; }
+#qs { font-size: 1.15rem; margin: .4rem 0; padding-left: 1.4rem; } #qs li.cur { font-weight: 700; } #qs li.dim { opacity: .4; }
+#spec { display: block; width: 100%; height: 60px; border-radius: .6rem; background: #0b1020; }
+#level, #heard { text-align: center; font-size: .9rem; min-height: 1.2em; opacity: .8; }
+.ok { color: #16a34a; } .bad { color: #dc2626; } .dim { opacity: .65; }
+table { border-collapse: collapse; width: 100%; } td, th { border-bottom: 1px solid #8884; padding: .3rem .4rem; text-align: left; vertical-align: top; }
 [hidden] { display: none !important; }
 </style>
-<h1>北京高考英语听说 · 模拟练习（每题限时 60 秒）</h1>
+<h1>北京高考英语听说 · 朗读短文并回答问题</h1>
 <div class="row tabs" id="tabs"></div>
-<section id="item">
-<h2 id="part"></h2>
-<p id="instr" class="dim"></p>
-<div id="passage"></div>
-<p id="q"></p>
-<div class="row"><button id="listen">🔊 听短文</button><button id="hearQ">🔊 听问题</button><button id="go">🎙️ 开始作答（60 秒）</button><button id="stop" hidden>提前结束</button></div>
-<div id="timer"></div><div id="bar"><i></i></div>
-<canvas id="spec" hidden></canvas><div id="level"></div><div id="heard"></div>
-<div id="result"></div>
+<section id="intro">
+<p class="dim">流程和考试一致：<b>准备 60 秒</b>（看短文和 3 个问题）→ <b>朗读 90 秒</b>（只显示短文）→ 每个问题 <b>准备 15 秒 + 回答 30 秒</b>（答案在短文里）。朗读 8 分，回答每题 2 分，共 14 分。点一次「开始」后全程自动计时，中途不用再点。</p>
+<div class="row"><button id="start">开始本套（约 5 分钟）</button></div>
 </section>
-<section id="sum" hidden><h2>总成绩</h2><table id="tbl"><thead><tr><th>题</th><th>类型</th><th>得分</th><th>用时</th></tr></thead><tbody></tbody></table>
-<p class="dim">分数是网页用语音识别估算的练习分，不是考试评分；识别错误会影响分数。</p></section>
+<section id="run" hidden>
+<div id="phase"></div><div id="timer"></div><div id="bar"><i></i></div>
+<div id="passage"></div>
+<ol id="qs"></ol>
+<canvas id="spec" hidden></canvas><div id="level"></div><div id="heard"></div>
+<div class="row"><button id="skip">跳过本阶段 →</button></div>
+</section>
+<section id="res" hidden><h2 id="total"></h2><table id="tbl"><tbody></tbody></table>
+<p class="dim">分数是网页用语音识别估算的练习分，不是考试评分；识别错误会影响分数。</p>
+<div class="row"><button id="redo">重做本套</button><button id="nextSet">下一套 →</button></div></section>
 <p id="status" role="status" style="text-align:center"></p>
 <script type="module">
 import { primeAudio, startMicViz } from "./micviz.js";
-// ---- original practice items (Beijing format: A = 朗读短文, B = 听短文回答问题)
-const ITEMS = [
-  { type: "A", title: "朗读短文 1",
-    text: "Last summer, our class visited a small village in the mountains. We helped the farmers pick apples and taught the children some English songs. At night, we sat around a fire and listened to old stories. It was the first time many of us had seen so many stars. That trip taught me that happiness often comes from simple things." },
-  { type: "A", title: "朗读短文 2",
-    text: "Reading is one of the best habits a student can have. A good book can take you to places you have never been and introduce you to people you will never meet. When I feel tired after a long day at school, I like to read for half an hour before bed. It helps me relax and gives me new ideas." },
-  { type: "A", title: "朗读短文 3",
-    text: "More and more people in Beijing are choosing to ride bikes to work. Shared bikes are cheap and easy to find, and cycling is good for both your health and the environment. However, riders should always follow traffic rules and park their bikes in the right places, so that the streets stay safe and clean for everyone." },
-  { type: "B", title: "听短文回答问题 1",
-    passage: "Tom is planning a weekend trip with his family. They want to visit the Great Wall on Saturday morning because it is less crowded early in the day. In the afternoon, they will have lunch at a local restaurant and then go to a museum. Tom is most excited about taking photos from the top of the wall.",
-    question: "Why does Tom's family want to visit the Great Wall on Saturday morning?",
-    keys: [["crowd", "crowded", "people", "busy"], ["early", "morning"]],
-    sample: "Because it is less crowded early in the day." },
-  { type: "B", title: "听短文回答问题 2",
-    passage: "Lucy joined the school volunteer club last month. Every Wednesday afternoon, she goes to a community center to help elderly people use smartphones. She teaches them how to make video calls and send messages. Lucy says the work is sometimes hard, but she feels proud when she sees them talking happily with their grandchildren.",
-    question: "What does Lucy do at the community center?",
-    keys: [["help", "helps", "teach", "teaches", "show", "shows"], ["old", "elderly", "people", "seniors"], ["phone", "phones", "smartphone", "smartphones", "video", "call", "calls", "message", "messages"]],
-    sample: "She helps elderly people use smartphones, such as making video calls and sending messages." },
-  { type: "B", title: "听短文回答问题 3",
-    passage: "Many students find it difficult to manage their time. Experts suggest making a simple plan every evening. Write down the three most important tasks for the next day and finish them first. It is also helpful to take a short break every forty minutes, because the brain needs rest to stay focused.",
-    question: "According to the passage, what should students do every evening, and why should they take short breaks?",
-    keys: [["plan", "list", "write"], ["important", "three", "task", "tasks"], ["break", "breaks", "rest"], ["focus", "focused", "brain", "concentrate"]],
-    sample: "They should make a plan and write down the three most important tasks; they should take short breaks because the brain needs rest to stay focused." },
+const SETS = [
+  { title: "第 1 套 · A Village Trip",
+    text: "Last summer, our class spent a week in a small village in the mountains. In the mornings, we helped the farmers pick apples, and in the afternoons we taught the children English songs and games. There was no internet in the village, so at night we sat around a fire and listened to the old people's stories. Many of us had never seen so many stars before. On the last day, the children gave us a basket of apples and a picture they had drawn. The trip taught me that happiness often comes from simple things.",
+    qs: [
+      { q: "What did the students do in the mornings?", keys: [["help", "helped", "helping"], ["farmer", "farmers"], ["pick", "picked", "picking", "apple", "apples"]], a: "They helped the farmers pick apples." },
+      { q: "Why did they sit around a fire at night?", keys: [["internet", "no"], ["listen", "listened", "story", "stories"]], a: "Because there was no internet, they listened to the old people's stories." },
+      { q: "What did the children give them on the last day?", keys: [["basket", "apple", "apples"], ["picture", "drawing", "drew", "drawn"]], a: "A basket of apples and a picture they had drawn." } ] },
+  { title: "第 2 套 · Riding to School",
+    text: "More and more students in Beijing now ride shared bikes to school. The bikes are cheap, easy to find, and can be unlocked with a mobile phone. Many students say cycling helps them wake up in the morning and saves time in heavy traffic. Doctors also point out that thirty minutes of cycling a day is good for the heart. However, some riders leave bikes in the middle of the pavement, which makes it hard for others to walk. The city has painted parking areas near schools and asks riders to use them.",
+    qs: [
+      { q: "How can students unlock the shared bikes?", keys: [["phone", "phones", "mobile", "app"]], a: "They can unlock them with a mobile phone." },
+      { q: "What are two benefits of cycling mentioned in the passage?", keys: [["wake", "awake", "time", "traffic"], ["heart", "health", "healthy"]], a: "It helps them wake up and save time in traffic, and it is good for the heart." },
+      { q: "What has the city done about the parking problem?", keys: [["paint", "painted", "parking", "area", "areas"], ["school", "schools"]], a: "It has painted parking areas near schools." } ] },
+  { title: "第 3 套 · Planning Your Time",
+    text: "Many senior high school students feel they never have enough time. Experts suggest a simple method. Every evening, write down the three most important tasks for the next day, and do them first, before checking your phone. Work for forty minutes, then take a five-minute break, because the brain needs rest to stay focused. It also helps to go to bed at the same time every night. Students who tried this method for a month said they finished their homework faster and felt less stressed before exams.",
+    qs: [
+      { q: "What should students write down every evening?", keys: [["three", "important"], ["task", "tasks", "things", "work"]], a: "The three most important tasks for the next day." },
+      { q: "Why should students take a break every forty minutes?", keys: [["brain", "mind"], ["rest", "focus", "focused", "concentrate"]], a: "Because the brain needs rest to stay focused." },
+      { q: "How did students feel after trying the method for a month?", keys: [["faster", "quick", "quickly", "homework"], ["less", "stress", "stressed", "relaxed"]], a: "They finished homework faster and felt less stressed before exams." } ] },
 ];
-const LIMIT = 60;
+const SPEED = Math.max(1, +new URLSearchParams(location.search).get("speed") || 1);
+const PREP = 60, READ = 90, QPREP = 15, ANS = 30, GRACE = 1.5, READ_PTS = 8, Q_PTS = 2;
 const $ = id => document.getElementById(id);
-const status = t => { $("status").textContent = t; };
 const toks = s => s.toLowerCase().replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean);
-let cur = 0, results = {}, rec = null, viz = null, timer = 0, t0 = 0, said = "", finals = [], running = false, voice = null;
-
-function pickVoice() { const vs = (window.speechSynthesis?.getVoices() || []).filter(v => /^en[-_]?(US|GB)/i.test(v.lang));
-  voice = vs.find(v => v.localService && /US/i.test(v.lang)) || vs.find(v => v.localService) || vs[0] || null; }
-if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function say(text) { if (!window.speechSynthesis) { status("这个浏览器不能朗读。"); return; }
-  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = .92; if (voice) u.voice = voice; speechSynthesis.speak(u); }
+let set = 0, results = {}, rec = null, viz = null, steps = [], step = -1, stepEnd = 0, timer = 0, running = false;
+let buckets = {}, lastWin = null, lastWinEnd = 0, interim = "";
 
 function tabs() {
-  $("tabs").replaceChildren(...ITEMS.map((it, i) => { const b = document.createElement("button");
-    b.textContent = (it.type === "A" ? "朗读" : "问答") + (i % 3 + 1) + (results[i] ? ` ${results[i].score}%` : "");
-    b.className = (i === cur ? "cur " : "") + (results[i] ? "ok" : ""); b.onclick = () => { if (!running) open(i); }; return b; }),
-    Object.assign(document.createElement("button"), { textContent: "总成绩", onclick: () => { if (!running) summary(); } }));
+  $("tabs").replaceChildren(...SETS.map((s, i) => { const b = document.createElement("button");
+    b.textContent = `第 ${i + 1} 套` + (results[i] ? ` ${results[i].total}/14` : "");
+    b.className = (i === set ? "cur " : "") + (results[i] ? "ok" : ""); b.onclick = () => { if (!running) openSet(i); }; return b; }));
 }
-function open(i) {
-  cur = i; const it = ITEMS[i]; $("sum").hidden = true; $("item").hidden = false; speechSynthesis?.cancel();
-  $("part").textContent = (it.type === "A" ? "Part A 朗读短文 · " : "Part B 听短文回答问题 · ") + it.title;
-  $("instr").textContent = it.type === "A" ? "先默读，准备好后点“开始作答”，在 60 秒内把短文完整、清楚地读出来。可以先点“听短文”听示范。"
-    : "先点“听短文”听一遍（短文不显示），再听问题，然后点“开始作答”，在 60 秒内用英语回答。";
-  $("passage").hidden = it.type !== "A"; $("listen").textContent = it.type === "A" ? "🔊 听示范朗读" : "🔊 听短文";
-  if (it.type === "A") $("passage").replaceChildren(...toks(it.text).length ? it.text.split(/(\s+)/).map(p => { const s = document.createElement("span");
-    s.textContent = p; if (p.trim()) s.className = "w"; return s; }) : []);
-  $("q").textContent = it.type === "B" ? "问题：" + it.question : ""; $("hearQ").hidden = it.type !== "B";
-  $("timer").textContent = `${LIMIT} 秒`; $("timer").className = ""; $("bar").firstChild.style.width = "0";
-  $("heard").textContent = ""; $("result").replaceChildren(); status(""); $("go").textContent = "🎙️ 开始作答（60 秒）"; tabs();
-}
+function openSet(i) { set = i; $("intro").hidden = false; $("run").hidden = true; $("res").hidden = true; $("status").textContent = ""; tabs(); }
+function words(el, text) { el.replaceChildren(...text.split(/(\s+)/).map(p => { const s = document.createElement("span"); s.textContent = p; if (p.trim()) s.className = "w"; return s; })); }
 
 // ---- scoring
-function scoreA(text, heard) {          // in-order word match (LCS) between passage and transcript
-  const a = toks(text), b = toks(heard), L = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+function lcs(a, b) {
+  const L = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
   for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
   const hit = new Array(a.length).fill(false); let i = 0, j = 0;
   while (i < a.length && j < b.length) { if (a[i] === b[j]) { hit[i] = true; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
-  return { hit, n: a.length, ok: hit.filter(Boolean).length };
+  return hit;
 }
-function scoreB(item, heard) { const w = new Set(toks(heard)); const got = item.keys.map(g => g.some(k => w.has(k)));
-  return { got, n: got.length, ok: got.filter(Boolean).length, words: w.size }; }
+const keysHit = (keys, heard) => { const w = new Set(toks(heard)); return keys.map(g => g.some(k => w.has(k))); };
 
-// ---- answering: one recognizer per item, started inside the tap; 60 s countdown; mic bars prove recording
-async function go() {
+// ---- the timed flow
+function plan(s) {
+  return [{ k: "prep", secs: PREP, label: "准备：看短文和问题" }, { k: "read", secs: READ, label: "请朗读短文", win: "read" },
+    ...s.qs.flatMap((q, i) => [{ k: "qprep", q: i, secs: QPREP, label: `第 ${i + 1} 题 · 准备` }, { k: "ans", q: i, secs: ANS, label: `第 ${i + 1} 题 · 请回答`, win: "q" + i }])];
+}
+function render() {
+  const s = SETS[set], st = steps[step];
+  $("phase").textContent = st.label; $("phase").className = st.win ? "rec" : "";
+  $("passage").hidden = !(st.k === "prep" || st.k === "read");
+  $("qs").replaceChildren(...s.qs.map((q, i) => { const li = document.createElement("li"); li.textContent = q.q;
+    li.hidden = st.k === "read" || ((st.k === "qprep" || st.k === "ans") && i !== st.q); li.className = st.q === i ? "cur" : ""; return li; }));
+  $("qs").hidden = st.k === "read"; $("heard").textContent = "";
+}
+function nextStep() {
+  if (steps[step]?.win) { lastWin = steps[step].win; lastWinEnd = performance.now(); if (interim) { add(lastWin, interim); interim = ""; } }
+  step++; if (step >= steps.length) return finish();
+  stepEnd = performance.now() + steps[step].secs * 1000 / SPEED; render();
+}
+function add(win, text) { buckets[win] = ((buckets[win] || "") + " " + text).trim(); }
+function winNow() {                    // which scoring window does speech arriving now belong to?
+  const st = steps[step]; if (st?.win) return st.win;
+  if (lastWin && performance.now() - lastWinEnd < GRACE * 1000 / SPEED) return lastWin;   // a late final of the window just closed
+  return null;                         // prep time: not scored
+}
+function tick() {
+  const st = steps[step]; if (!st) return;
+  const left = Math.max(0, (stepEnd - performance.now()) * SPEED / 1000);
+  $("timer").textContent = `${Math.ceil(left)} 秒`; $("timer").className = left <= 10 && st.win ? "low" : "";
+  $("bar").firstChild.style.width = `${100 * (1 - left / st.secs)}%`;
+  if (st.k === "read") { const hit = lcs(toks(SETS[set].text), toks((buckets.read || "") + " " + interim));
+    [...$("passage").querySelectorAll(".w")].forEach((w, i) => { w.className = "w" + (hit[i] ? " ok" : ""); }); }
+  if (left <= 0) nextStep();
+}
+async function start() {
   if (running) return; running = true; primeAudio(); speechSynthesis?.cancel();
   const R = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!R) { running = false; status("这个浏览器不支持语音识别，无法自动评分。"); return; }
-  said = ""; finals = []; let interim = "";
+  if (!R) { running = false; $("status").textContent = "这个浏览器不支持语音识别，无法自动评分。"; return; }
+  buckets = {}; lastWin = null; interim = ""; steps = plan(SETS[set]); step = -1;
   rec = new R(); rec.lang = "en-US"; rec.continuous = true; rec.interimResults = true;
-  rec.onresult = e => { interim = ""; for (let i = e.resultIndex; i < e.results.length; i++) {
-    if (e.results[i].isFinal) finals.push(e.results[i][0].transcript); else interim += e.results[i][0].transcript; }
-    said = (finals.join(" ") + " " + interim).trim(); $("heard").textContent = "听到：" + said.slice(-90); live(); };
-  rec.onerror = e => { if (e.error === "not-allowed") { status("麦克风被拒绝，请在设置里允许。"); end(); }
-    else if (e.error === "network") { status("识别需要联网（Apple 服务器）。"); end(); } };
-  rec.onend = () => { if (running) try { rec.start(); } catch {} };     // iOS ends after silence -> keep listening until time is up
-  try { rec.start(); } catch (e) { running = false; status("无法开始识别：" + e.message); return; }
+  rec.onresult = e => { let im = "";
+    for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript;
+      if (e.results[i].isFinal) { const w = winNow(); if (w) add(w, t); } else im += t; }
+    interim = winNow() ? im : ""; if (interim || steps[step]?.win) $("heard").textContent = "听到：" + ((buckets[steps[step]?.win] || "") + " " + interim).slice(-90); };
+  rec.onerror = e => { if (e.error === "not-allowed") { $("status").textContent = "麦克风被拒绝，请在设置里允许。"; stop(); }
+    else if (e.error === "network") { $("status").textContent = "识别需要联网（Apple 服务器）。"; } };
+  rec.onend = () => { if (running) try { rec.start(); } catch {} };     // iOS ends after silence: keep listening for the whole set
+  try { rec.start(); } catch (e) { running = false; $("status").textContent = "无法开始识别：" + e.message; return; }
+  $("intro").hidden = true; $("res").hidden = true; $("run").hidden = false; words($("passage"), SETS[set].text);
   viz = await startMicViz($("spec"), $("level"));
-  $("go").hidden = true; $("stop").hidden = false; $("listen").disabled = $("hearQ").disabled = true; status("正在录音作答…");
-  t0 = performance.now();
-  timer = setInterval(() => { const left = Math.max(0, LIMIT - (performance.now() - t0) / 1000);
-    $("timer").textContent = `${Math.ceil(left)} 秒`; $("timer").className = left <= 10 ? "low" : "";
-    $("bar").firstChild.style.width = `${100 * (1 - left / LIMIT)}%`; if (left <= 0) end(); }, 200);
+  nextStep(); timer = setInterval(tick, 200);
 }
-function live() { const it = ITEMS[cur]; if (it.type !== "A") return;
-  const s = scoreA(it.text, said), ws = [...$("passage").querySelectorAll(".w")]; ws.forEach((w, i) => { w.className = "w" + (s.hit[i] ? " ok" : ""); }); }
-function end() {
-  if (!running) return; running = false; clearInterval(timer); try { rec.stop(); } catch {} viz?.stop(); viz = null;
-  const it = ITEMS[cur], secs = Math.round((performance.now() - t0) / 1000);
-  setTimeout(() => {                    // let the last final result land
-    const heard = (finals.join(" ") || said).trim(); let score, html;
-    if (it.type === "A") { const s = scoreA(it.text, heard); score = Math.round(100 * s.ok / s.n);
-      [...$("passage").querySelectorAll(".w")].forEach((w, i) => { w.className = "w " + (s.hit[i] ? "ok" : "miss"); });
-      html = `识别到的正确词 <b class="${score >= 80 ? "ok" : "bad"}">${s.ok}/${s.n}</b>（${score}%）。红色虚线 = 没识别到的词（可能漏读、读错或识别错）。`;
-      results[cur] = { type: "A", score, secs, ok: s.ok, n: s.n };
-    } else { const s = scoreB(it, heard); score = Math.round(100 * s.ok / s.n);
-      html = `要点命中 <b class="${s.ok === s.n ? "ok" : "bad"}">${s.ok}/${s.n}</b>。参考答案：<i>${it.sample}</i><br><span class="dim">原文：${it.passage}</span>`;
-      results[cur] = { type: "B", score, secs, ok: s.ok, n: s.n, words: s.words };
-    }
-    $("result").innerHTML = html; $("go").hidden = false; $("stop").hidden = true; $("listen").disabled = $("hearQ").disabled = false;
-    $("go").textContent = "🎙️ 再答一次（60 秒）"; status(`用时 ${secs} 秒。`); tabs(); report();
-  }, 700);
-}
-function summary() {
-  $("item").hidden = true; $("sum").hidden = false;
-  $("tbl").tBodies[0].replaceChildren(...ITEMS.map((it, i) => { const r = results[i], tr = document.createElement("tr");
-    tr.innerHTML = "<td></td><td></td><td></td><td></td>"; tr.cells[0].textContent = it.title; tr.cells[1].textContent = it.type === "A" ? "朗读" : "问答";
-    tr.cells[2].textContent = r ? `${r.score}%` : "未做"; tr.cells[3].textContent = r ? `${r.secs} 秒` : ""; return tr; }));
-  tabs();
+function stop() { running = false; clearInterval(timer); try { rec?.stop(); } catch {} viz?.stop(); viz = null; }
+function finish() {
+  stop();
+  setTimeout(() => {                   // let the last final land in the last answer window
+    if (interim && lastWin) add(lastWin, interim);
+    const s = SETS[set], hit = lcs(toks(s.text), toks(buckets.read || "")), rOk = hit.filter(Boolean).length;
+    const readPts = Math.round(READ_PTS * rOk / hit.length * 2) / 2;
+    const qs = s.qs.map((q, i) => { const got = keysHit(q.keys, buckets["q" + i] || ""); const n = got.filter(Boolean).length;
+      return { got: n, of: got.length, pts: Math.round(Q_PTS * n / got.length * 2) / 2, said: !!buckets["q" + i] }; });
+    const total = readPts + qs.reduce((a, q) => a + q.pts, 0);
+    results[set] = { total, readPts, readOk: rOk, readN: hit.length, qs };
+    $("run").hidden = true; $("res").hidden = false; $("total").textContent = `${s.title}：${total} / 14 分`;
+    const rows = [[`朗读（${READ}s）`, `${readPts} / ${READ_PTS}`, `识别到 ${rOk}/${hit.length} 词`]]
+      .concat(s.qs.map((q, i) => [`第 ${i + 1} 题：${q.q}`, `${qs[i].pts} / ${Q_PTS}`, `${qs[i].said ? `要点 ${qs[i].got}/${qs[i].of}` : "没有识别到回答"} · 参考：${q.a}`]));
+    $("tbl").tBodies[0].replaceChildren(...rows.map(r => { const tr = document.createElement("tr");
+      r.forEach(c => { const td = document.createElement("td"); td.textContent = c; tr.append(td); }); return tr; }));
+    tabs(); report();
+  }, GRACE * 1000 / SPEED + 200);
 }
 async function report() {
-  const body = { kind: "runtime", page: "lab/oral", task: "asr-oral", runtime: "native", timestamp: new Date().toISOString(), userAgent: navigator.userAgent,
-    container: /MicroMessenger/i.test(navigator.userAgent) ? "ipad-wechat" : /Lark|Feishu/i.test(navigator.userAgent) ? "ipad-lark" : "ipad-safari",
-    status: "complete", test_set: "beijing-oral-practice-1", items: ITEMS.map((it, i) => results[i] ? { i, ...results[i] } : null).filter(Boolean) };
+  const ua = navigator.userAgent;
+  const body = { kind: "runtime", page: "lab/oral", task: "asr-oral", runtime: "native", timestamp: new Date().toISOString(), userAgent: ua,
+    container: /MicroMessenger/i.test(ua) ? "ipad-wechat" : /Lark|Feishu/i.test(ua) ? "ipad-lark" : "ipad-safari", status: "complete",
+    format: "bj-read90-3x(15+30)", set, speed: SPEED, result: results[set] };
   try { await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); } catch {}
 }
-$("listen").onclick = () => say(ITEMS[cur].type === "A" ? ITEMS[cur].text : ITEMS[cur].passage);
-$("hearQ").onclick = () => say(ITEMS[cur].question);
-$("go").onclick = go; $("stop").onclick = end;
-open(0);
+$("start").onclick = start; $("skip").onclick = () => { if (running) nextStep(); };
+$("redo").onclick = () => openSet(set); $("nextSet").onclick = () => openSet((set + 1) % SETS.length);
+openSet(0);
 </script>
 </html>
