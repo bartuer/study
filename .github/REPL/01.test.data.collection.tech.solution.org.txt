@@ -64,6 +64,21 @@
     .github/REPL/fix.archive/yiqine.pool.md); Teams "coding" meeting chat = owner feedback channel.
 
 * Context -- the kiss design (settled branches)
+  :USER_VERBATIM_2026-11-29T05:05Z: "We already have very powerful hardware, m4 chip iPad air with large screen, and I
+    know the basic AI support already built in it, and we have lark and wx installed on it to connect back to our
+    backend cluster, to have the best experience, we hope our front end, the HTML5 app (single page) will finish the
+    fancy part and our brain, the room sessions will finish the creative and intelligence part"
+  :decision: split of labour.  FRONT (the single .html on the M4 iPad Air): rendering, animation, gesture, audio
+    playback, on-device speech, timing, local scoring of quick-choice items, offline use -- everything that must feel
+    instant.  BRAIN (room sessions): authoring decks and PDF tests, agentic grading of handwriting, diagnosing where
+    he is stuck, choosing the next challenge, writing explanations.  The page never calls an LLM; the brain never
+    renders UI.  The only contract between them is two JSON files: =deck.json= in (embedded by gen.py) and
+    =result.json= out (attempt lines, schema below).
+  :decision: the page runs in Safari (Home Screen web app), opened from a link the brain posts in Lark/WeChat --
+    not inside the Lark/WeChat in-app webview, which may hide APIs (mic, speech recognition, share).  C.0 measures
+    which APIs each container really exposes on this iPad before any feature depends on one.
+  :rejected: on-device Apple Intelligence from the page -- no web API exposes it; the page gets only what WebKit
+    exposes (WebGL2/WebGPU, Web Audio, speechSynthesis, webkitSpeechRecognition, pointer events, Web Share).
   :decision: storage = git, exactly the askbench-eval pattern: one append-only =attempts/<student>/<yyyy-mm>.jsonl=
     per student-month, raw images/PDFs in =raw/= under git-lfs, grader output in =graded/<attempt_id>.json=.
     Git history is the audit log; the 31 box clones are the copies.
@@ -82,11 +97,14 @@
   :rejected: a webhook/backend from day one -- new public endpoint, auth and uptime to own before one student
     has used the app.
   :decision: flash card app = one static .html, no build step, no framework; vanilla JS + pointer events for
-    swipe/tap (native, ~1 frame latency); CSS 3D transforms for the card flip; WebGL only as an optional
-    background layer behind a flag.  Audio = Web Speech API speechSynthesis (TTS) + SpeechRecognition where the
+    swipe/tap (native, ~1 frame latency, Apple Pencil included via pointerType="pen"); the fancy layer is ON by
+    default because the M4 has headroom: a WebGL2 scene for the card deck (flip, particles on correct, 120 Hz
+    ProMotion where present) written directly against WebGL2 in one <script>, with a CSS-3D fallback when WebGL2
+    is missing.  Budget: every frame < 8 ms measured, or the effect is cut.  Audio = Web Speech API speechSynthesis (TTS) + SpeechRecognition where the
     browser offers it; local audio files embedded as data URIs only when TTS quality is rejected.
-  :rejected: a JS gesture/ML library -- pointer events already give tap/swipe/long-press; WebGL-rendered cards --
-    heavier, harder to read text, no measured need.
+  :rejected: a JS gesture/ML library or 3D engine (three.js etc.) -- pointer events already give tap/swipe/long-press,
+    and one hand-written WebGL2 scene is small enough to inline; add an engine only when a template needs a scene
+    graph (measured, e.g. a 3D geometry demo).
   :decision: realtime voice v1 = on-device Web Speech in the page; the recognized text is just another answer
     field (=input:"voice"=).  Cluster streaming ASR (reuse the Teams meeting path) only if B/C measurements show
     browser ASR is too slow (> 1 s) or too wrong (> 10 % on the deck's words).
@@ -125,11 +143,20 @@
 
 * TODO Phase C -- flash card HTML5 template + generator
   :after: A
-  - [ ] C.1 =templates/flashcard.html=: one file; data injected as =<script type="application/json" id="deck">=;
+  - [ ] C.0 capability probe =templates/probe.html=: reports WebGL2/WebGPU, frame time at 120 Hz, speechSynthesis
+        voices (zh/en), webkitSpeechRecognition (on-device?), getUserMedia mic, navigator.share(files), pointerType
+        pen; opened on the iPad in (a) Safari, (b) Home Screen app, (c) Lark webview, (d) WeChat webview; result
+        posted back as JSON.
+    :test_tool: a 4-column capability table in fix.archive/03.ipad.capabilities.md; C.1-C.4 use only APIs marked
+      yes in the container the student will use.
+  - [ ] C.1 =templates/flashcard.html=: one file; WebGL2 card scene + CSS-3D fallback; data injected as
+        =<script type="application/json" id="deck">=;
         tap = reveal, swipe right = knew, left = missed, long-press = speak (speechSynthesis); optional mic button
         (SpeechRecognition) compares spoken word to =expected=; timing per card (=ms=).
   - [ ] C.2 finish screen: summary + "Send result" -> navigator.share(json file) with download fallback.
-  - [ ] C.3 =bin/gen.py <template> <data.json> [--student u4] -o out.html= (string substitution only).
+  - [ ] C.3 =bin/gen.py <template> <data.json> [--student u4] -o out.html= (string substitution only).  The brain
+        (a room session) writes data.json -- words, example sentences, hints, distractors -- from the request or from
+        bin/next.py; gen.py is the only step between brain and page.
   - [ ] C.4 Lark handler: a =*.result.json= arriving in the group inbox -> bin/record.py (pool doc rule).
     :test_tool: gen 50-word deck -> open on iPad Safari via the Lark group -> 50 cards in one session, share
       -> 50 lines in study-data; measure: swipe-to-next-card latency (performance.now) p95 < 50 ms; TTS works offline.
