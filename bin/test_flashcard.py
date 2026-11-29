@@ -29,6 +29,17 @@ class FlashcardTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate item"):
             gen.generate(self.template, self.deck)
 
+    def test_ui_language(self):
+        """deck.ui=zh switches every interface label to Chinese; unknown ui values are rejected."""
+        html = gen.generate(self.template, self.deck | {"ui": "zh"})
+        self.assertEqual(json.loads(html.split('id="deck">', 1)[1].split("</script>", 1)[0])["ui"], "zh")
+        for label in ("看词义", "不会", "会", "听发音", "发送结果", "下载结果", "本轮完成"):
+            self.assertIn(label, html)
+        for tag in ('data-t="reveal"', 'data-t="knew"', 'data-t="missed"', 'data-t="send"'):
+            self.assertIn(tag, html)
+        with self.assertRaises(ValueError):
+            gen.generate(self.template, self.deck | {"ui": "fr"})
+
     def test_choice_contract_and_script_escape(self):
         self.deck["mode"] = "choice"
         with self.assertRaisesRegex(ValueError, "expected answer"):
