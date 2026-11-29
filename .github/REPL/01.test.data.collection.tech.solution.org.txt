@@ -36,6 +36,14 @@
       1 .html, 1 .mp4), so an image or a .json file sent into the Lark group needs no new ingest code.
     - The Teams meeting voice path (dl webhook -> ASR -> text) exists; reuse it, do not clone it.
 
+* Parallel with plans 02 and 03
+  - 02 (in-page model inference) owns lab/** and fix.archive/03-04; it executes this plan's C.0 probe as its
+    Phase B.  03 (Spark) owns spark/**.  This plan owns templates/**, bin/{gen,record,next}.py and yqe.
+  - This plan does not wait on 02: C.1-C.4 ship on rung 1 (Web Speech, WebGL2/CSS-3D).  A rung-2 model is
+    adopted only from 02's verdict file fix.archive/04.in.page.runtimes.md.
+  - Dev page loop: 02 A's devtunnel URL serves templates/ too, so a generated page opens on the Mac/iPad without
+    the chat round trip.
+
 * Goal
   :USER_VERBATIM_2026-11-29T05:00Z: (abridged) "we want a student study score system with 2 scenarios: (1) a test PDF,
     he writes answers on paper or with the iPad pen on the PDF, uploads the picture, an agentic grader finds his
@@ -224,7 +232,7 @@
 
 * TODO Phase C -- flash card HTML5 template + generator
   :after: A
-  - [ ] C.0 capability probe =templates/probe.html=: reports WebGL2/WebGPU, frame time at 120 Hz, speechSynthesis
+  - [ ] C.0 (executed by plan 02 Phase B; done when 02 B is done) capability probe =lab/probe.html=: reports WebGL2/WebGPU, frame time at 120 Hz, speechSynthesis
         voices (zh/en), webkitSpeechRecognition (on-device?), getUserMedia mic, navigator.share(files), pointerType
         pen; opened on the iPad in (a) Safari, (b) Home Screen app, (c) Lark webview, (d) WeChat webview; result
         posted back as JSON.

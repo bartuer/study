@@ -1,0 +1,128 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 02 in-page state-of-the-art model inference
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey
+  the rules defined in this project's per-repo instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  Both auto-load into every GHCP CLI session.  Read the current
+  rules there and follow them.  This plan intentionally does
+  not restate any rule -- the per-repo instructions are the
+  single source of truth.
+
+* Execution environment
+  This plan runs on a multi-machine environment described in:
+
+    - ${FLEET_HOME:-$HOME/.fleet}/cluster.md
+
+  Read it before executing.  Where it defines parallelism, it
+  outranks subagent fan-out.  This plan does not restate it.
+
+* MEASURED 2026-11-29T05:20Z
+  - Group to JOIN: room =study= (c16_yiqine_1..3, all WAIT/idle between chat tasks).  No other live session names
+    plans 01-03.  Free workers: 3 (c16 pool) -> waves <= 3.
+  - devtunnel: chathook already hosts one (bin/chhk-devtunnel-host.sh, tunnel chhk-teams on box dl, token minted
+    via the WAM broker, no interactive login).  Not installed on c16 (/root/bin/devtunnel absent).
+  - Owner hardware: MacBook (Chrome + Safari), M4 iPad Air (Safari 26 / iPadOS 26), NVIDIA DGX Spark (plan 03).
+
+* Parallel with plan 01 (file ownership, no shared edits)
+  - 01 owns: templates/flashcard.html, templates/deck.schema.json, bin/{gen,record,next}.py, yqe data.
+  - 02 owns: lab/** (probe + bench pages, dev server), fix.archive/03.ipad.capabilities.md,
+    fix.archive/04.in.page.runtimes.md.
+  - Contract: 01 ships on rung 1 (Web Speech, WebGL2/CSS-3D) without waiting for 02.  02's output is a per-task
+    verdict "rung 1 enough | use runtime X + model Y" in fix.archive/04; plan 01 C adopts a rung-2 model only from
+    that file.  01 C.0 (capability probe) is executed HERE as Phase B; 01 C.0 is done when 02 B is done.
+
+* Goal
+  :USER_VERBATIM_2026-11-29T05:21Z: "I remember huggingface also has such in browser model inference name candle?
+    similar to transformer.js or ONNX, /org_plan 02.in.page.state.of.art.model.inference.org.txt we can first explore
+    the foundation tech like WebGPU, WebGL and other tech, not forget make 01 and 02 can parallel exec_plan, I am on a
+    macbook, which is very powerful and I have a Nvidia spark, we can test the HTML5 by setup devtunnel and I load the
+    dev page on Mac broswer, chrome or safari, and the spark can be a training machine, or analyse machine"
+  - [ ] G1 a dev URL (https, devtunnel) serves the study lab pages from a cluster box; the owner opens it on the Mac
+        (Chrome + Safari) and the iPad (Safari) and every page posts its measurements back as JSON.
+  - [ ] G2 fix.archive/03.ipad.capabilities.md: per browser (Mac Chrome, Mac Safari, iPad Safari, iPad Lark webview,
+        iPad WeChat webview) -- WebGL2, WebGPU (+ adapter limits, f16), WebNN, WASM SIMD/threads, Web Speech
+        ASR/TTS, mic, share(files), pointer pen, frame time.
+  - [ ] G3 fix.archive/04.in.page.runtimes.md: the same 3 tasks (ASR, TTS, OCR-one-word) run on >= 2 runtimes
+        each, with load size, first-result latency, steady latency, accuracy on our test set; one verdict per task.
+
+* Dependencies
+  - study repo lab/ (new), python3 on the serving box, devtunnel CLI (copy from dl, per chathook plan 18).
+  - Runtimes (all loaded from CDN or vendored into lab/vendor, no build step unless a runtime needs one):
+    - Transformers.js (Hugging Face; onnxruntime-web underneath; device 'webgpu' | 'wasm').
+    - onnxruntime-web direct (WebGPU EP, WASM EP, WebNN EP where the browser has WebNN).
+    - Candle (Hugging Face, Rust -> WASM; its published wasm examples: whisper, t5, llama2, phi, segment-anything).
+      CPU WASM in the browser; its WebGPU path is not a shipped browser feature -> measure, do not assume.
+    - WebLLM (MLC, WebGPU) -- only as a reference point for "is a small LLM usable in-page"; plan 01 keeps
+      the LLM in the brain.
+  - Test set: 20 deck words recorded by the owner (ASR), 20 sentences (TTS), 20 handwritten words photos (OCR) --
+    stored in yqe (student/owner voice is personal data), referenced by path, never in study.
+
+* Context
+  :decision: ONE dev server: =lab/serve.py= (stdlib http.server subclass, ~20 lines) on c16 serving study/, adding
+    COOP/COEP headers (cross-origin isolation -> SharedArrayBuffer -> WASM threads) and a POST /report that
+    appends the page's JSON to lab/reports/*.jsonl (gitignored; summaries go to fix.archive).  devtunnel gives the
+    https origin WebGPU / mic / share require.
+  :rejected: vite/webpack dev server -- a build step for pages that are single files.
+  :decision: foundation first (Phase B probe), runtimes second (Phase C), each runtime gets the SAME bench harness
+    page (lab/bench.html?runtime=X&task=Y) so numbers are comparable.
+  :decision: Mac Chrome/Safari is the fast dev loop; the iPad numbers are the ones that decide (plan 01 targets the
+    iPad).  # kiss: Mac-only numbers never pick a runtime.
+  :rejected: building our own WGSL kernels -- only if every runtime misses a threshold on a task we need.
+
+* TODO Phase A -- dev URL (devtunnel -> c16 lab server)
+  - [ ] A.1 =lab/serve.py= (COOP/COEP, POST /report) + =lab/index.html= listing the pages.
+  - [ ] A.2 devtunnel on c16: copy the dl binary + chhk-devtunnel-host.sh pattern (new tunnel =study-lab=,
+        anonymous read access, port 8088); systemd unit so it survives reboot.
+    :test_tool: from the Mac: open https://<study-lab>.devtunnels.ms/lab/ in Chrome and Safari ->
+      =self.crossOriginIsolated === true= shown on the page; a POST /report row appears on c16.
+
+* TODO Phase B -- foundation probe (= plan 01 C.0)
+  :after: A
+  - [ ] B.1 =lab/probe.html=: feature table + numbers (WebGL2 params, WebGPU adapter.limits/features incl.
+        shader-f16, navigator.ml (WebNN), WASM SIMD/threads, speechSynthesis voices zh/en, webkitSpeechRecognition,
+        getUserMedia, navigator.canShare({files}), PointerEvent.pointerType pen, rAF frame time p50/p95 over 5 s).
+  - [ ] B.2 run on Mac Chrome, Mac Safari, iPad Safari, iPad Lark webview, iPad WeChat webview; write
+        fix.archive/03.ipad.capabilities.md (one column per container).
+    :test_tool: 5 report rows on c16, one per container; fix.archive/03 table has no blank cell.
+
+* TODO Phase C -- runtime bake-off per task
+  :after: B
+  - [ ] C.1 =lab/bench.html= harness: loads runtime X with model Y, runs task Z on the test set, reports bytes
+        downloaded, time-to-first-result, steady p50/p95, accuracy (WER for ASR, CER for OCR), second-open offline.
+  - [ ] C.2 ASR: Web Speech (rung 1) vs Transformers.js Whisper-tiny/base + Moonshine (webgpu, wasm) vs Candle
+        whisper wasm.
+  - [ ] C.3 TTS: speechSynthesis vs Kokoro-82M (Transformers.js / onnxruntime-web).
+  - [ ] C.4 OCR one handwritten word: TrOCR-small (Transformers.js) vs Candle (if a usable model exists) --
+        skip and record "not needed" if plan 01 has no instant-spell-check template by then.
+  - [ ] C.5 fix.archive/04.in.page.runtimes.md: table per task x runtime x browser + one verdict per task against
+        plan 01 thresholds (ASR < 1 s final, WER <= 10 %; TTS start < 200 ms; download <= 100 MB, cached offline).
+    :test_tool: each verdict line cites iPad Safari numbers; plan 01 Context "Front-end AI" rung choice updated
+      from it (01's author flips, not 02's workers).
+
+* TODO Phase Z -- integrate E2E
+  :after: A,B,C
+  - [ ] Z.1 the chosen rung per task runs inside a plan 01 flashcard page generated by gen.py, opened on the iPad
+        via the devtunnel URL; numbers within 10 % of the bench.
+    :test_tool: one report row from the iPad flashcard page with the same metrics as C.5.
+
+* Main Loop
+  - (R) open the page on the target browser; read the /report row.
+  - (E) change the page / runtime config.
+  - (P) compare against thresholds.
+  - (L) until G1-G3.
+
+* References
+  - (link "/workspace/study/.github/REPL/01.test.data.collection.tech.solution.org.txt")  consumer of 02's verdicts.
+  - (link "/workspace/chathook/bin/chhk-devtunnel-host.sh")  devtunnel host loop without interactive login.
+  - https://huggingface.co/docs/transformers.js/guides/webgpu
+  - https://github.com/huggingface/candle  (wasm examples: candle-wasm-examples/)
+  - https://onnxruntime.ai/docs/tutorials/web/
+  - https://webllm.mlc.ai/
+  - https://webkit.org/blog/17333/webkit-features-in-safari-26-0/
+  - https://www.w3.org/TR/webnn/

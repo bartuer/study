@@ -1,0 +1,98 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 03 Spark model train
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey
+  the rules defined in this project's per-repo instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  Both auto-load into every GHCP CLI session.  Read the current
+  rules there and follow them.  This plan intentionally does
+  not restate any rule -- the per-repo instructions are the
+  single source of truth.
+
+* Execution environment
+  This plan runs on a multi-machine environment described in:
+
+    - ${FLEET_HOME:-$HOME/.fleet}/cluster.md
+
+  Read it before executing.  Where it defines parallelism, it
+  outranks subagent fan-out.  This plan does not restate it.
+
+* MEASURED 2026-11-29T05:20Z
+  - The Spark is NOT a fleet box: absent from ~/.fleet and from room membership; no session can reach it yet.
+  - Group to JOIN: room =study=.  Free workers: 3 (c16 pool).
+
+* Goal
+  :USER_VERBATIM_2026-11-29T05:21Z: "... I have a Nvidia spark ... the spark can be a training machine, or analyse
+    machine /org_plan 03.Spark.model.train.org.txt"
+  - [ ] G1 the Spark is reachable from the cluster (ssh + a room session on it) and has a clone of study + yqe.
+  - [ ] G2 analysis: =bin/next.py --summary= and ad-hoc duckdb over yqe run on the Spark (same code as plan 01).
+  - [ ] G3 training, ONLY for a task where plan 02 C.5 says no off-the-shelf in-page model meets the thresholds:
+        fine-tune a small model on the Spark, export ONNX (q4/q8), and it passes plan 02's bench on the iPad.
+
+* Dependencies
+  - NVIDIA DGX Spark (GB10, 128 GB unified memory, DGX OS / Ubuntu, CUDA).  Owner provides network + ssh.
+  - Data: yqe (attempts, voice clips) -- private; it stays on the Spark/cluster, never uploaded to a hub.
+  - Tools: python3, torch (NVIDIA container), transformers, optimum (ONNX export), duckdb.
+
+* Parallel with plans 01 and 02
+  - 03 owns: spark/** (train/export scripts), fix.archive/05.spark.*.md.  It reads yqe and plan 02's bench, edits
+    neither.  Phases A and B run now, in parallel with 01 and 02; Phase C waits on 02 C.5.
+
+* Context
+  :decision: the Spark joins like any fleet box: key-based ssh from the cluster jump, a tmux CLI session in room
+    =study=, clones at /workspace/{study,yqe}.  No new access mechanism.
+  :decision: analysis first -- the data is KB-MB today; duckdb on any box suffices, the Spark adds value only for
+    GPU work.  # kiss: B is a one-command check, not a pipeline.
+  :decision: train nothing speculatively.  Candidates, each gated by a measured miss in plan 02: (a) ASR
+    fine-tune (Whisper-tiny/Moonshine) on the deck vocabulary + the student's voice when WER > 10 %; (b) handwritten
+    one-word OCR (TrOCR-small) on his handwriting when CER misses; (c) distil a tiny model to fit the 100 MB page
+    budget when the accurate model is too big.
+  :rejected: training an LLM / tutor model -- the brain uses the hosted models; no measured gap.
+  :rejected: using the Spark as the dev web server -- c16 + devtunnel already serve plan 02 lab pages.
+
+* TODO Phase A -- Spark joins the cluster
+  - [ ] A.1 network + ssh.
+    :interrupt: owner: how does the Spark reach the cluster (same LAN as the MacBook? public IP? Tailscale?) and
+      which account; put the cluster jump's public key in its authorized_keys.
+  - [ ] A.2 clone study + yqe (yqe via ADO fleet credential helper, same as the boxes), start a room session
+        =spark_study= joined to room =study=.
+    :test_tool: =room -c study post finding "spark up: nvidia-smi <gpu> <mem>"= from the Spark session;
+      =git -C /workspace/yqe log -1= matches ADO HEAD.
+
+* TODO Phase B -- analysis machine
+  :after: A
+  - [ ] B.1 run plan 01 =bin/next.py --summary= over yqe on the Spark (when 01 D.0 exists) + one duckdb query
+        timing over all attempts.
+    :test_tool: same output as on c16; query time recorded.
+
+* TODO Phase C -- training (gated by plan 02 C.5)
+  :after: A
+  - [ ] C.0 gate: read fix.archive/04.in.page.runtimes.md; list tasks whose verdict is "no model meets threshold".
+        None -> mark C ABORT (nothing to train) and stop.
+  - [ ] C.1 per listed task: dataset from yqe (consented clips/photos only), fine-tune script =spark/<task>/train.py=,
+        held-out split by date.
+  - [ ] C.2 export ONNX + quantize (optimum), size <= 100 MB; copy into study lab/models (or yqe if it encodes the
+        student's voice -- personal data stays private).
+    :test_tool: plan 02 bench.html with the new model on iPad Safari meets the task threshold; result in
+      fix.archive/05.spark.<task>.md with before/after.
+
+* TODO Phase Z -- integrate E2E
+  :after: A,B,C
+  - [ ] Z.1 G1-G3 checked; if C was ABORTed, G3 is recorded as "not needed (02 C.5 verdicts all pass)".
+
+* Main Loop
+  - (R) read 02's verdicts and the bench numbers.
+  - (E) train / export on the Spark.
+  - (P) re-run 02's bench on the iPad.
+  - (L) until thresholds pass or the gap is accepted by the owner.
+
+* References
+  - (link "/workspace/study/.github/REPL/02.in.page.state.of.art.model.inference.org.txt")
+  - (link "/workspace/study/.github/REPL/01.test.data.collection.tech.solution.org.txt")
+  - https://www.nvidia.com/en-us/products/workstations/dgx-spark/
+  - https://huggingface.co/docs/optimum/exporters/onnx/overview
