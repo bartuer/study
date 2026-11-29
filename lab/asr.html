@@ -12,6 +12,8 @@ button, select { font: inherit; padding: .6rem 1rem; border-radius: .6rem; }
 .row { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin: 1rem 0; }
 #talk { font-size: 1.3rem; padding: 1rem 2rem; }
 .ok { color: #16a34a; } .bad { color: #dc2626; }
+#spec { display: block; width: 100%; height: 120px; border-radius: .6rem; background: #0b1020; }
+#level { text-align: center; font-size: .9rem; min-height: 1.2em; }
 ol { columns: 2; } [hidden] { display: none !important; }
 </style>
 <h1>语音识别（ASR）测试</h1>
@@ -20,6 +22,7 @@ ol { columns: 2; } [hidden] { display: none !important; }
 <label>你现在用的是：<select id="container">
 <option value="ipad-lark">飞书（iPad）</option><option value="ipad-safari">Safari（iPad）</option>
 <option value="ipad-wechat">微信（iPad）</option></select></label>
+<label><input type="checkbox" id="specOn" checked> 显示实时声谱（证明麦克风在录音）</label>
 <div class="row"><button id="start">开始测试</button></div>
 <p><small>第一次会弹出麦克风权限，请点“允许”。录音不会上传，只上传识别对错和耗时。</small></p>
 </section>
@@ -27,6 +30,7 @@ ol { columns: 2; } [hidden] { display: none !important; }
 <div id="progress"></div>
 <div id="word"></div>
 <div id="heard"></div>
+<canvas id="spec" hidden></canvas><div id="level"></div>
 <div class="row"><button id="talk">开始说</button><button id="skip">跳过</button></div>
 </section>
 <section id="done" hidden>
@@ -57,6 +61,43 @@ function show() {
 // So ONE continuous recognizer runs the whole session; each final (or matching interim) result is scored
 // against the current word and the page advances by itself.  iOS still ends a session after silence ->
 // onend restarts it while the test is running.  The button is only the user gesture the mic needs.
+// u4 07:05Z: "a received-voice Fourier transform showing we are recording is needed".  A live spectrum needs its
+// own getUserMedia stream + AnalyserNode (FFT 2048, bars 80 Hz-8 kHz, log-spaced).  fx.js notes a second mic
+// stream MAY break iOS SpeechRecognition -- unmeasured, so it is a checkbox (default on) and the report records
+// spectrum on/off + restarts: compare one run each way on the iPad.  Audio never leaves the device.
+let spec = null;
+async function startSpectrum() {
+  if (!$("specOn").checked || !navigator.mediaDevices?.getUserMedia) return;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } });
+    const ctx = new AudioContext(); await ctx.resume();
+    const an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = .6;
+    ctx.createMediaStreamSource(stream).connect(an);
+    const bins = new Uint8Array(an.frequencyBinCount), wave = new Float32Array(an.fftSize);
+    const cv = $("spec"), g = cv.getContext("2d"); cv.hidden = false;
+    const hz = ctx.sampleRate / an.fftSize, N = 64, lo = Math.log(80), hi = Math.log(8000);
+    spec = { stream, ctx, raf: 0, peak: -100 };
+    (function draw() {
+      const w = cv.width = cv.clientWidth * devicePixelRatio, ht = cv.height = cv.clientHeight * devicePixelRatio;
+      an.getByteFrequencyData(bins); an.getFloatTimeDomainData(wave);
+      let rms = 0; for (const v of wave) rms += v * v; rms = Math.sqrt(rms / wave.length);
+      const db = rms > 0 ? 20 * Math.log10(rms) : -100; spec.peak = Math.max(spec.peak, db);
+      g.clearRect(0, 0, w, ht); const bw = w / N;
+      for (let i = 0; i < N; i++) {
+        const f0 = Math.exp(lo + (hi - lo) * i / N), f1 = Math.exp(lo + (hi - lo) * (i + 1) / N);
+        let m = 0; for (let k = Math.floor(f0 / hz); k <= Math.ceil(f1 / hz) && k < bins.length; k++) m = Math.max(m, bins[k]);
+        const v = m / 255, bh = Math.max(2, v * ht);
+        g.fillStyle = `hsl(${220 - 180 * v},90%,${45 + 20 * v}%)`; g.fillRect(i * bw + 1, ht - bh, bw - 2, bh);
+      }
+      $("level").textContent = db > -50 ? `🎙️ 正在录音 · 音量 ${db.toFixed(0)} dB` : `🎙️ 麦克风已打开 · 安静（${db.toFixed(0)} dB）`;
+      spec.raf = requestAnimationFrame(draw);
+    })();
+  } catch (error) { $("level").textContent = `无法显示声谱（${error.name}），识别测试照常进行。`; spec = { error: error.name }; }
+}
+function stopSpectrum() {
+  if (!spec || spec.error) return;
+  cancelAnimationFrame(spec.raf); spec.stream.getTracks().forEach(t => t.stop()); spec.ctx.close();
+}
 let rec = null, running = false, shownAt = 0, lastText = "", restarts = 0;
 function score(text, final, key) {
   if (!running || index >= words.length) return;
@@ -84,12 +125,14 @@ function startRec() {
 async function talk() {
   if (running) return; running = true; $("talk").disabled = true; shownAt = performance.now();
   status("正在听…直接一个接一个读出屏幕上的单词，不用再点按钮");
+  await startSpectrum();
   try { startRec(); } catch (error) { running = false; status(`识别出错（${error.message}），请再点“开始说”。`); $("talk").disabled = false; }
 }
 function next() { index++; shownAt = performance.now();
   if (index < words.length) { show(); if (running) $("talk").disabled = true; } else finish(); }
 async function finish() {
   running = false; try { rec && rec.stop(); } catch {}
+  stopSpectrum();
   $("play").hidden = true; $("done").hidden = false;
   const ok = samples.filter(s => s.ok).length;
   $("score").textContent = `认对 ${ok} / ${words.length} 个（跳过 ${words.length - samples.length} 个）`;
@@ -100,7 +143,8 @@ async function finish() {
   const report = { kind: "runtime", page: "lab/asr", timestamp: new Date().toISOString(), container: $("container").value,
     userAgent: ua, platform: navigator.platform, maxTouchPoints: navigator.maxTouchPoints, task: "asr", runtime: "native",
     model: "browser-en-US", device: "browser", test_set: "public-smoke", offline: !navigator.onLine, input_mode: "live",
-    latency_basis: "word-shown-to-result", session: "continuous", restarts, status: "complete",
+    latency_basis: "word-shown-to-result", session: "continuous", restarts, spectrum: $("specOn").checked ? (spec?.error ? "error:" + spec.error : "on") : "off",
+    mic_peak_db: spec && !spec.error ? Math.round(spec.peak) : null, status: "complete",
     metrics: { samples: samples.length, skipped: words.length - samples.length, correct: ok,
       steady_samples: lat.length, p50_ms: percentile(lat, .5), p95_ms: percentile(lat, .95),
       wer: errorRate(samples.map(s => [s.expected, s.actual])) }, fx_frames: fx.frames() };
