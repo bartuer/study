@@ -238,7 +238,7 @@
         posted back as JSON.
         Plus timed rung-2 runs: Whisper-tiny (WebGPU) on 20 recorded deck words, Kokoro TTS first-audio latency,
         model download size + second-open offline check.
-    :test_tool: a 4-column capability table + the rung-1 vs rung-2 latency/accuracy numbers in
+    (verified by plan 02 B/C, not here): a 4-column capability table + the rung-1 vs rung-2 latency/accuracy numbers in
       fix.archive/03.ipad.capabilities.md; each AI task's rung is chosen from those numbers against the thresholds
       in "Front-end AI"; C.1-C.4 use only APIs marked yes in the container the student will use.
   - [ ] C.1 =templates/flashcard.html=: one file; WebGL2 card scene + CSS-3D fallback; data injected as

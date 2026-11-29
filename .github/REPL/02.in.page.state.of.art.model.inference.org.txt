@@ -76,6 +76,7 @@
   :rejected: building our own WGSL kernels -- only if every runtime misses a threshold on a task we need.
 
 * TODO Phase A -- dev URL (devtunnel -> c16 lab server) [0/2]
+  :needs: {"tier":"wsl","box":"c16"}
   - [ ] A.1 =lab/serve.py= (COOP/COEP, POST /report) + =lab/index.html= listing the pages.
   - [ ] A.2 devtunnel on c16: copy the dl binary + chhk-devtunnel-host.sh pattern (new tunnel =study-lab=,
         anonymous read access, port 8088); systemd unit so it survives reboot.
@@ -83,6 +84,7 @@
       =self.crossOriginIsolated === true= shown on the page; a POST /report row appears on c16.
 
 * TODO Phase B -- foundation probe (= plan 01 C.0) [0/2]
+  :needs: {"tier":"wsl","box":"c16"}
   :after: A
   - [ ] B.1 =lab/probe.html=: feature table + numbers (WebGL2 params, WebGPU adapter.limits/features incl.
         shader-f16, navigator.ml (WebNN), WASM SIMD/threads, speechSynthesis voices zh/en, webkitSpeechRecognition,
