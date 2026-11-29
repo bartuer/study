@@ -12,7 +12,7 @@ button, select { font: inherit; padding: .6rem 1rem; border-radius: .6rem; }
 .row { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin: 1rem 0; }
 #talk { font-size: 1.3rem; padding: 1rem 2rem; }
 .ok { color: #16a34a; } .bad { color: #dc2626; }
-#spec { display: block; width: 100%; height: 120px; border-radius: .6rem; background: #0b1020; }
+#spec { display: block; width: 100%; height: 64px; margin: .3rem 0; }
 #level { text-align: center; font-size: .9rem; min-height: 1.2em; }
 ol { columns: 2; }
 .split { display: flex; gap: 1.2rem; align-items: flex-start; } .main { flex: 1; min-width: 0; }
@@ -113,25 +113,44 @@ async function startSpectrum() {
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } });
     const ctx = new AudioContext(); await ctx.resume();
-    const an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = .6;
+    // u4 07:20Z: "a thin curve that refreshes fast, so the user SEES the voice being recorded".  Measured 07:15:
+    // iPad peak only -42 dBFS, so the fixed -100..-30 dB byte scale left the old bars nearly flat.  Now: float dB
+    // per bin, a per-bin noise floor that tracks down fast / up slowly, and auto-gain on (dB - floor), drawn as
+    // one 2-px line every animation frame with light smoothing (0.25) -> it jumps the moment you speak.
+    const an = ctx.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = .25;
+    an.minDecibels = -110; an.maxDecibels = -10;
     ctx.createMediaStreamSource(stream).connect(an);
-    const bins = new Uint8Array(an.frequencyBinCount), wave = new Float32Array(an.fftSize);
+    const fd = new Float32Array(an.frequencyBinCount), wave = new Float32Array(an.fftSize);
     const cv = $("spec"), g = cv.getContext("2d"); cv.hidden = false;
-    const hz = ctx.sampleRate / an.fftSize, N = 64, lo = Math.log(80), hi = Math.log(8000);
-    spec = { stream, ctx, raf: 0, peak: -100 };
+    const hz = ctx.sampleRate / an.fftSize, N = 96, lo = Math.log(80), hi = Math.log(8000);
+    const band = [...Array(N + 1)].map((_, i) => Math.min(fd.length - 1, Math.round(Math.exp(lo + (hi - lo) * i / N) / hz)));
+    const floor = new Float32Array(N).fill(-90), ys = new Float32Array(N);
+    let gain = 25;
+    spec = { stream, ctx, raf: 0, peak: -100, frames: 0, t0: performance.now() };
     (function draw() {
-      const w = cv.width = cv.clientWidth * devicePixelRatio, ht = cv.height = cv.clientHeight * devicePixelRatio;
-      an.getByteFrequencyData(bins); an.getFloatTimeDomainData(wave);
+      const w = cv.clientWidth * devicePixelRatio, ht = cv.clientHeight * devicePixelRatio;
+      if (cv.width !== w || cv.height !== ht) { cv.width = w; cv.height = ht; }
+      an.getFloatFrequencyData(fd); an.getFloatTimeDomainData(wave);
       let rms = 0; for (const v of wave) rms += v * v; rms = Math.sqrt(rms / wave.length);
-      const db = rms > 0 ? 20 * Math.log10(rms) : -100; spec.peak = Math.max(spec.peak, db);
-      g.clearRect(0, 0, w, ht); const bw = w / N;
+      const db = rms > 0 ? 20 * Math.log10(rms) : -100; spec.peak = Math.max(spec.peak, db); spec.frames++;
+      let top = 0;
       for (let i = 0; i < N; i++) {
-        const f0 = Math.exp(lo + (hi - lo) * i / N), f1 = Math.exp(lo + (hi - lo) * (i + 1) / N);
-        let m = 0; for (let k = Math.floor(f0 / hz); k <= Math.ceil(f1 / hz) && k < bins.length; k++) m = Math.max(m, bins[k]);
-        const v = m / 255, bh = Math.max(2, v * ht);
-        g.fillStyle = `hsl(${220 - 180 * v},90%,${45 + 20 * v}%)`; g.fillRect(i * bw + 1, ht - bh, bw - 2, bh);
+        let m = -200; for (let k = band[i]; k <= Math.max(band[i], band[i + 1] - 1); k++) m = Math.max(m, fd[k]);
+        if (!isFinite(m)) m = -120;
+        floor[i] = m < floor[i] ? m : floor[i] + .02 * (m - floor[i]);      // fast down, slow up
+        ys[i] = Math.max(0, m - floor[i]); top = Math.max(top, ys[i]);
       }
-      $("level").textContent = db > -50 ? `🎙️ 正在录音 · 音量 ${db.toFixed(0)} dB` : `🎙️ 麦克风已打开 · 安静（${db.toFixed(0)} dB）`;
+      gain = Math.max(20, top > gain ? top : gain * .985);                // auto-gain, never below 20 dB full-scale (silence stays flat)
+      const loud = db > -55;
+      g.clearRect(0, 0, w, ht); g.lineWidth = 2 * devicePixelRatio; g.lineJoin = "round";
+      g.strokeStyle = loud ? "#22c55e" : "#94a3b8"; g.shadowColor = g.strokeStyle; g.shadowBlur = loud ? 8 : 0;
+      g.beginPath();
+      for (let i = 0; i < N; i++) {
+        const x = (i + .5) * w / N, y = ht - 2 - Math.min(1, ys[i] / gain) * (ht - 6);
+        i ? g.lineTo(x, y) : g.moveTo(x, y);
+      }
+      g.stroke();
+      $("level").textContent = loud ? `🎙️ 正在录音 · ${db.toFixed(0)} dB` : `🎙️ 麦克风已打开 · 安静（${db.toFixed(0)} dB）`;
       spec.raf = requestAnimationFrame(draw);
     })();
   } catch (error) { $("level").textContent = `无法显示声谱（${error.name}），识别测试照常进行。`; spec = { error: error.name }; }
@@ -201,7 +220,8 @@ function next() {                      // the next word not yet tried (after the
 }
 async function finish() {
   running = false; mic(false); clearTimeout(watchdog); try { rec && rec.stop(); } catch {}
-  stopSpectrum(); spec = spec && spec.error ? spec : spec && { peak: spec.peak };
+  const fps = spec?.frames && spec.t0 ? Math.round(spec.frames / ((performance.now() - spec.t0) / 1000)) : null;
+  stopSpectrum(); spec = spec && spec.error ? spec : spec && { peak: spec.peak, fps };
   const samples = words.map((w, i) => results[i] && { expected: w, ...results[i] }).filter(Boolean);
   const ok = samples.filter(s => s.ok).length;
   $("score").textContent = `认对 ${ok} / ${words.length} 个（跳过 ${words.length - samples.length} 个）`;
@@ -213,7 +233,7 @@ async function finish() {
     userAgent: ua, platform: navigator.platform, maxTouchPoints: navigator.maxTouchPoints, task: "asr", runtime: "native",
     model: "browser-en-US", device: "browser", test_set: "public-smoke", offline: !navigator.onLine, input_mode: "live",
     latency_basis: "word-shown-to-result", session: "continuous", restarts, retries, spectrum: $("specOn").checked ? (spec?.error ? "error:" + spec.error : "on") : "off",
-    mic_peak_db: spec && !spec.error ? Math.round(spec.peak) : null, status: "complete",
+    mic_peak_db: spec && !spec.error ? Math.round(spec.peak) : null, spectrum_fps: spec?.fps ?? null, status: "complete",
     first_try_correct: samples.filter(s => s.ok && s.tries === 1).length,
     score_log: log,   // per scored result: word index, new-token count, final?, ok, ms -- no transcript text
     metrics: { samples: samples.length, skipped: words.length - samples.length, correct: ok,
