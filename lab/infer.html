@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本地模型推理测试</title>
+<!-- plan 02 C.2 (u4 07:46Z "now start testing the local in-browser model inference").  One link, Chinese UI.
+     Read the 20 words ONCE into one recording (kept in memory, never uploaded), then each model lane loads a
+     Whisper model INTO THE PAGE (Transformers.js, onnxruntime-web) and transcribes that same audio on WebGPU or
+     WASM.  Report = counts and timings only (kind=runtime page=lab/infer), same /report endpoint as bench.html. -->
+<style>
+:root { color-scheme: light dark; }
+body { font: 20px system-ui; max-width: 48rem; margin: 1rem auto; padding: 0 1rem; line-height: 1.45; }
+h1 { font-size: 1.5rem; margin: .3rem 0; } p { margin: .4rem 0; }
+button { font: inherit; padding: .6rem 1.1rem; border-radius: .6rem; }
+.row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin: .6rem 0; }
+#words { font-size: 1.6rem; font-weight: 600; letter-spacing: .02em; word-spacing: .5rem; }
+#spec { display: block; width: 100%; height: 90px; border-radius: .6rem; background: #0b1020; }
+#level { font-size: .9rem; min-height: 1.2em; }
+table { border-collapse: collapse; width: 100%; font-size: 1rem; } td, th { border-bottom: 1px solid #8884; padding: .35rem .4rem; text-align: left; }
+.ok { color: #16a34a; } .bad { color: #dc2626; } .dim { opacity: .6; } [hidden] { display: none !important; }
+</style>
+<h1>本地模型推理测试（Whisper 在浏览器里跑）</h1>
+<p>第 1 步：点“开始录音”，按顺序读完下面 20 个英文词，读完点“停止”。录音只留在本机，不上传。<br>
+第 2 步：页面把模型下载到浏览器里，用 GPU（WebGPU）和 CPU（WASM）各识别一遍同一段录音，比较速度和准确率。</p>
+<div id="words"></div>
+<div class="row"><button id="rec">开始录音</button><button id="stopRec" hidden>停止</button>
+<button id="sample" class="dim">没法录音？用示例音频</button><span id="dur"></span></div>
+<canvas id="spec" hidden></canvas><div id="level"></div>
+<div class="row"><button id="run" disabled>第 2 步：开始本地识别</button></div>
+<p id="status" role="status"></p>
+<table id="tbl" hidden><thead><tr><th>模型 · 设备</th><th>下载+加载</th><th>识别用时</th><th>认对</th><th>识别结果</th></tr></thead><tbody></tbody></table>
+<script type="module">
+import { primeAudio, startMicViz } from "./micviz.js";
+// Same 20 public words as asr.html / bench.html so in-page models compare with the native Web Speech lane.
+const WORDS = "apple book chair dream earth flower garden happy island journey kind light music night ocean pencil quiet river school tree".split(" ");
+const SAMPLE = "https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/jfk.wav";
+const SAMPLE_REF = "and so my fellow americans ask not what your country can do for you ask what you can do for your country".split(" ");
+// Lanes run in this order: CPU (wasm) lanes first -- measured headless: a failed WebGPU init left onnxruntime's
+// backend registry broken, so wasm lanes run after it failed with the same webgpu error.  tiny before base.
+const LANES = [["onnx-community/whisper-tiny.en", "wasm"], ["onnx-community/whisper-base.en", "wasm"],
+               ["onnx-community/whisper-tiny.en", "webgpu"], ["onnx-community/whisper-base.en", "webgpu"]];
+const $ = id => document.getElementById(id);
+const status = t => { $("status").textContent = t; };
+$("words").textContent = WORDS.join("  ");
+let audio16 = null, ref = WORDS, inputMode = "live", viz = null, rec = null;
+
+// --- recording: raw PCM from the mic via ScriptProcessor (no codec, works in iOS WebKit), resampled to 16 kHz.
+$("rec").onclick = async () => {
+  const ctx = primeAudio();                       // inside the tap (iOS)
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } });
+    const src = ctx.createMediaStreamSource(stream), sp = ctx.createScriptProcessor(4096, 1, 1), chunks = [];
+    sp.onaudioprocess = e => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+    const mute = ctx.createGain(); mute.gain.value = 0;
+    src.connect(sp); sp.connect(mute); mute.connect(ctx.destination);
+    const t0 = performance.now(), tick = setInterval(() => { $("dur").textContent = `录音中 ${((performance.now() - t0) / 1000).toFixed(0)} 秒`; }, 250);
+    rec = { stream, src, sp, chunks, tick, rate: ctx.sampleRate };
+    viz = await startMicViz($("spec"), $("level"));
+    $("rec").hidden = true; $("stopRec").hidden = false; $("sample").hidden = true; status("正在录音：按顺序读完 20 个词，然后点“停止”。");
+  } catch (e) { status(`无法打开麦克风（${e.name}）。可以点“用示例音频”先测模型。`); }
+};
+$("stopRec").onclick = async () => {
+  const { stream, src, sp, chunks, tick, rate } = rec; clearInterval(tick);
+  sp.disconnect(); src.disconnect(); stream.getTracks().forEach(t => t.stop()); viz?.stop();
+  const n = chunks.reduce((a, c) => a + c.length, 0), pcm = new Float32Array(n); let o = 0;
+  for (const c of chunks) { pcm.set(c, o); o += c.length; }
+  audio16 = await resample(pcm, rate); ref = WORDS; inputMode = "live";
+  ready(`录好了：${(audio16.length / 16000).toFixed(1)} 秒。`);
+};
+$("sample").onclick = async () => {
+  status("正在下载示例音频（肯尼迪演讲 11 秒）…");
+  try {
+    const buf = await (await fetch(SAMPLE)).arrayBuffer(), ctx = primeAudio();
+    const a = await ctx.decodeAudioData(buf); audio16 = await resample(a.getChannelData(0), a.sampleRate);
+    ref = SAMPLE_REF; inputMode = "sample"; ready(`示例音频 ${(audio16.length / 16000).toFixed(1)} 秒（英文演讲，不是 20 个词）。`);
+  } catch (e) { status("示例音频下载失败：" + e.message); }
+};
+async function resample(pcm, rate) {
+  if (rate === 16000) return pcm;
+  const off = new OfflineAudioContext(1, Math.ceil(pcm.length * 16000 / rate), 16000), b = off.createBuffer(1, pcm.length, rate);
+  b.copyToChannel(pcm, 0); const s = off.createBufferSource(); s.buffer = b; s.connect(off.destination); s.start();
+  return (await off.startRendering()).getChannelData(0);
+}
+function ready(msg) {
+  $("rec").hidden = false; $("rec").textContent = "重新录音"; $("stopRec").hidden = true; $("sample").hidden = false;
+  $("dur").textContent = ""; $("run").disabled = false; status(msg + " 现在点“第 2 步：开始本地识别”。");
+}
+
+// --- scoring: how many reference words appear in the transcript, in order (LCS), case/punct-insensitive.
+const toks = s => s.toLowerCase().replace(/[^a-z' ]+/g, " ").split(/\s+/).filter(Boolean);
+function hits(refW, hyp) {
+  const h = toks(hyp), d = Array.from({ length: refW.length + 1 }, () => new Array(h.length + 1).fill(0));
+  for (let i = 1; i <= refW.length; i++) for (let j = 1; j <= h.length; j++)
+    d[i][j] = refW[i - 1] === h[j - 1] ? d[i - 1][j - 1] + 1 : Math.max(d[i - 1][j], d[i][j - 1]);
+  return d[refW.length][h.length];
+}
+
+// --- lanes
+let tf = null;
+async function lib() {
+  if (tf) return tf;
+  tf = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js");
+  tf.env.allowLocalModels = false;
+  tf.env.backends.onnx.wasm.numThreads = Math.max(1, Math.min(4, navigator.hardwareConcurrency || 1));
+  return tf;
+}
+function row(model, device) {
+  const tr = document.createElement("tr"); tr.innerHTML = "<td></td><td>…</td><td></td><td></td><td></td>";
+  tr.cells[0].textContent = model.split("/")[1].replace("whisper-", "") + " · " + (device === "webgpu" ? "GPU" : "CPU");
+  $("tbl").tBodies[0].append(tr); $("tbl").hidden = false; return tr;
+}
+async function lane(model, device) {
+  const tr = row(model, device), r = { model, device, dtype: "q8" };
+  if (device === "webgpu" && !(navigator.gpu && await navigator.gpu.requestAdapter().catch(() => null))) {
+    tr.cells[1].textContent = "没有可用的 GPU（WebGPU）"; r.error = "no-webgpu-adapter"; return r; }
+  let bytes = 0; const sizes = {};
+  try {
+    const { pipeline } = await lib();
+    status(`正在下载并加载 ${tr.cells[0].textContent}（第一次要下载，之后走缓存）…`);
+    const t0 = performance.now();
+    const asr = await pipeline("automatic-speech-recognition", model, { device, dtype: "q8",
+      progress_callback: p => { if (p.status === "progress" && p.total) { sizes[p.file] = p.total; tr.cells[1].textContent = `${Math.round(p.progress)}%`; } } });
+    bytes = Object.values(sizes).reduce((a, v) => a + v, 0);
+    r.load_ms = Math.round(performance.now() - t0); r.model_bytes = bytes || null;
+    tr.cells[1].textContent = `${(r.load_ms / 1000).toFixed(1)} 秒${bytes ? ` · ${(bytes / 1e6).toFixed(0)} MB` : ""}`;
+    status(`${tr.cells[0].textContent} 正在识别…`);
+    await asr(audio16.slice(0, 16000), { chunk_length_s: 30 });          // warm-up (shader/kernel compile), not timed
+    const t1 = performance.now();
+    const out = await asr(audio16, { chunk_length_s: 30, stride_length_s: 5 });
+    r.infer_ms = Math.round(performance.now() - t1); r.rtf = +(r.infer_ms / 1000 / (audio16.length / 16000)).toFixed(3);
+    r.correct = hits(ref, out.text); r.ref_words = ref.length; r.hyp_words = toks(out.text).length;
+    tr.cells[2].textContent = `${(r.infer_ms / 1000).toFixed(1)} 秒`;
+    tr.cells[3].innerHTML = `<b class="${r.correct >= ref.length * .8 ? "ok" : "bad"}"></b>`;
+    tr.cells[3].firstChild.textContent = `${r.correct}/${ref.length}`;
+    tr.cells[4].textContent = out.text.trim();                           // shown on the iPad only, never reported
+    await asr.dispose?.();
+  } catch (e) { r.error = String(e.message || e).slice(0, 160); tr.cells[1].textContent = "出错"; tr.cells[4].textContent = r.error; }
+  return r;
+}
+$("run").onclick = async () => {
+  $("run").disabled = true; $("rec").disabled = $("sample").disabled = true; $("tbl").tBodies[0].replaceChildren();
+  const lanes = [];
+  for (const [m, d] of LANES) lanes.push(await lane(m, d));
+  const report = { kind: "runtime", page: "lab/infer", timestamp: new Date().toISOString(),
+    container: /MicroMessenger/i.test(navigator.userAgent) ? "ipad-wechat" : /Lark|Feishu/i.test(navigator.userAgent) ? "ipad-lark" : "ipad-safari",
+    userAgent: navigator.userAgent, platform: navigator.platform, maxTouchPoints: navigator.maxTouchPoints,
+    task: "asr", runtime: "transformers", input_mode: inputMode, test_set: inputMode === "live" ? "public-smoke" : "jfk-sample",
+    audio_s: +(audio16.length / 16000).toFixed(2), offline: !navigator.onLine, webgpu: !!navigator.gpu,
+    cross_origin_isolated: self.crossOriginIsolated, lanes, status: "complete" };
+  try { const r = await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report) });
+    status(r.ok ? "全部跑完，结果已自动发送（只有用时和认对数，没有录音和文字）。" : "结果发送失败（HTTP " + r.status + "），请截图本页发到群里。"); }
+  catch { status("结果发送失败（网络），请截图本页发到群里。"); }
+  $("run").disabled = false; $("rec").disabled = $("sample").disabled = false;
+};
+</script>
+</html>
