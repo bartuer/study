@@ -41,8 +41,8 @@
     Phase B.  03 (Spark) owns spark/**.  This plan owns templates/**, bin/{gen,record,next}.py and yqe.
   - This plan does not wait on 02: C.1-C.4 ship on rung 1 (Web Speech, WebGL2/CSS-3D).  A rung-2 model is
     adopted only from 02's verdict file fix.archive/04.in.page.runtimes.md.
-  - Dev page loop: 02 A's devtunnel URL serves templates/ too, so a generated page opens on the Mac/iPad without
-    the chat round trip.
+  - Dev page loop: 02 A's devtunnel URL serves templates/ too; each generated test page's URL is POSTED to the
+    Feishu study group so it opens in iPad Lark (owner 11-29T05:50Z, 02 A.3), not on the Mac.
 
 * Goal [0/5]
   :USER_VERBATIM_2026-11-29T05:00Z: (abridged) "we want a student study score system with 2 scenarios: (1) a test PDF,

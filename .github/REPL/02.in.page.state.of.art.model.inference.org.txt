@@ -75,13 +75,22 @@
     iPad).  # kiss: Mac-only numbers never pick a runtime.
   :rejected: building our own WGSL kernels -- only if every runtime misses a threshold on a task we need.
 
-* TODO Phase A -- dev URL (devtunnel -> c16 lab server) [0/2]
+* TODO Phase A -- dev URL (devtunnel -> c16 lab server) [0/3]
   :needs: {"tier":"wsl","box":"c16"}
   - [ ] A.1 =lab/serve.py= (COOP/COEP, POST /report) + =lab/index.html= listing the pages.
   - [ ] A.2 devtunnel on c16: copy the dl binary + chhk-devtunnel-host.sh pattern (new tunnel =study-lab=,
         anonymous read access, port 8088); systemd unit so it survives reboot.
     :test_tool: from the Mac: open https://<study-lab>.devtunnels.ms/lab/ in Chrome and Safari ->
       =self.crossOriginIsolated === true= shown on the page; a POST /report row appears on c16.
+  - [ ] A.3 Test-page delivery (owner 2026-11-29T05:50Z): every test page URL goes to the Feishu study group
+        (oc_f1e9.., chathook =bin/feishu.mjs send --chat <group> --md "<title>: <url>"=) so it opens in the iPad
+        Lark in-app browser (HTML5); NOT to the Mac.  The Mac stays a manual dev loop only.
+    :USER_VERBATIM_2026-11-29T05:50:25Z: (Teams meeting "coding", spoken, routed to cj07_teams_meeting_qa turn 3)
+      "I originally meant the test page goes to the Mac, but now send it straight into Lark, because I am testing with
+      iPad Lark." (translated from Chinese)
+    :test_tool: from the iPad Lark app: tap the URL posted in the study group -> the page opens in Lark's webview,
+      =self.crossOriginIsolated= shown, and a POST /report row (UA = Lark/iPad) appears on c16.  Mac Chrome/Safari is
+      an optional extra check, not the gate.
 
 * TODO Phase B -- foundation probe (= plan 01 C.0) [0/2]
   :needs: {"tier":"wsl","box":"c16"}
