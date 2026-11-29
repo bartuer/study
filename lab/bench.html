@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study runtime benchmark</title>
+<style>
+body { font: 18px system-ui; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; }
+label { display: block; margin: 1rem 0; }
+button, select, input { font: inherit; max-width: 100%; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+<h1>Runtime benchmark</h1>
+<p>Choose the actual container. Audio and references stay on this device; only aggregate metrics are reported.
+Use the same 20-word set across ASR lanes. Native ASR needs live speech (its API cannot accept audio files).</p>
+<label>Container <select id="container">
+<option value="">Choose...</option><option>ipad-lark</option><option>ipad-safari</option>
+<option>ipad-wechat</option><option>mac-chrome</option><option>mac-safari</option>
+</select></label>
+<label>Task <select id="task"><option value="tts">TTS</option><option value="asr">ASR</option></select></label>
+<label>Runtime <select id="runtime"><option value="native">Web Speech</option>
+<option value="transformers">Transformers.js ASR</option><option value="kokoro">Kokoro (Transformers.js / ORT)</option>
+<option value="candle">Candle Whisper (adapter not available)</option></select></label>
+<label>Model <select id="model"><option value="onnx-community/whisper-tiny.en">Whisper tiny.en</option>
+<option value="onnx-community/whisper-base.en">Whisper base.en</option>
+<option value="onnx-community/moonshine-tiny-ONNX">Moonshine tiny</option></select></label>
+<label>Device <select id="device"><option>webgpu</option><option>wasm</option></select></label>
+<label>Test-set ID (non-personal label) <input id="setid" value="public-smoke"></label>
+<label>Reference JSON (local): array of 20 {"text":"word","file":"clip.wav"} objects.
+TTS / native ASR need only text. <input id="references" type="file" accept=".json,application/json"></label>
+<label>Audio files (local, for model ASR) <input id="audio" type="file" accept="audio/*" multiple></label>
+<label><input id="accepted" type="checkbox"> I accept the TTS voice quality</label>
+<button id="run">Run set</button> <button id="stop" disabled>Stop live recognition</button>
+<button id="next" disabled>Speak next word</button>
+<button id="send">Send queued offline reports</button>
+<p>Offline test: finish a lane online, turn on airplane mode, close and reopen this URL, then run the same lane
+again. Keep the local files available. Restore connectivity and send queued reports. A cache hit while online
+is not an offline pass. Native speech may still need Apple's network service.</p>
+<p>Cold download: clear this site's storage before the first run. Model bytes below are response-body bytes,
+not compressed wire bytes. Cached resources are counted separately.</p>
+<pre id="status" role="status">Ready.</pre>
+<pre id="results"></pre>
+<script type="module" src="bench.js"></script>
+</html>
