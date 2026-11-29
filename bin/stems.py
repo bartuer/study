@@ -3,6 +3,9 @@
 
   stems.py bank [--src 3500.txt] [--out data/gaokao3500.json]   build the word bank
   stems.py bank --check                                         check the built bank
+  stems.py split [--batch 200] [--jobs 6] [--only W,W]          LLM split pass -> data/stem-splits.json (cache)
+  stems.py piles                                                splits -> data/stem-taxonomy.json (+ pile pictures)
+  stems.py check [data/stem-taxonomy.json]                      Phase C gate
 
 Source: pluto0x0/word3500 3500.txt (MIT), pinned at SRC_SHA.  The file is 3-line
 blocks (head word / [IPA] / POS + Chinese gloss) with a few known defects; the
@@ -16,6 +19,10 @@ import subprocess
 import sys
 import tempfile
 import unicodedata
+import os
+import random
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = Path(__file__).resolve().parents[1]
 BANK = ROOT / "data" / "gaokao3500.json"
@@ -258,6 +265,382 @@ def check(bank_path, src_lines):
     return 0 if ok else 1
 
 
+# ---------------------------------------------------------------- Phase C: stem taxonomy (piles)
+
+SPLITS = ROOT / "data" / "stem-splits.json"
+TAXO = ROOT / "data" / "stem-taxonomy.json"
+REVIEW = ROOT / ".github" / "REPL" / "fix.archive" / "07.stem.review.md"
+LLM_URL = os.environ.get("STEMS_LLM_URL", "http://127.0.0.1:11434/v1/chat/completions")
+LLM_MODEL = os.environ.get("STEMS_LLM_MODEL", "gpt-6.1-sol")
+
+# canonical prefix -> (direction, surface variants incl. assimilations listed in plan 04 Context)
+PREFIX = {
+    "re": ("back, again", ["re", "red"]),
+    "in": ("into, in", ["in", "im", "il", "ir", "en", "em"]),
+    "un": ("not", ["un"]),
+    "non": ("not", ["non"]),
+    "dis": ("apart, not", ["dis", "di", "dif"]),
+    "ex": ("out", ["ex", "e", "ef", "es"]),
+    "pro": ("forward", ["pro", "pur", "por"]),
+    "pre": ("before", ["pre"]),
+    "ob": ("against, toward", ["ob", "op", "oc", "of", "o"]),
+    "sub": ("under", ["sub", "sup", "suc", "suf", "sug", "sus", "sur", "su"]),
+    "super": ("over, above", ["super", "sur"]),
+    "trans": ("across", ["trans", "tra", "tres"]),
+    "con": ("together, fully", ["con", "com", "col", "cor", "co", "coun"]),
+    "de": ("down, away", ["de"]),
+    "inter": ("between", ["inter", "enter"]),
+    "ad": ("to, toward", ["ad", "ac", "af", "ag", "al", "an", "ap", "ar", "as", "at", "a"]),
+    "ab": ("away from", ["ab", "abs", "a", "adv"]),
+    "per": ("through", ["per", "pel"]),
+    "se": ("aside", ["se", "sed"]),
+    "dia": ("through, across", ["dia"]),
+    "anti": ("against", ["anti", "ant"]),
+    "auto": ("self", ["auto"]),
+    "tele": ("far", ["tele"]),
+    "mis": ("wrong", ["mis"]),
+    "over": ("over, too much", ["over"]),
+    "out": ("out, beyond", ["out"]),
+    "under": ("under", ["under"]),
+    "fore": ("before", ["fore"]),
+    "mono": ("one", ["mono"]),
+    "uni": ("one", ["uni"]),
+    "bi": ("two", ["bi"]),
+    "tri": ("three", ["tri"]),
+    "multi": ("many", ["multi"]),
+    "micro": ("small", ["micro"]),
+    "inter": ("between", ["inter"]),
+    "intro": ("inward", ["intro", "intra"]),
+    "contra": ("against", ["contra", "contr", "counter"]),
+    "circum": ("around", ["circum", "circu"]),
+    "ambi": ("both, around", ["amb", "ambi"]),
+    "bene": ("well", ["bene"]),
+    "mal": ("bad", ["mal"]),
+    "post": ("after", ["post"]),
+    "sym": ("together", ["sym", "syn", "syl"]),
+    "with": ("against, back", ["with"]),
+    "be": ("make, around", ["be"]),
+    "a": ("on, in (Old English)", ["a"]),
+    "ana": ("up, again", ["ana"]),
+    "apo": ("away", ["apo"]),
+    "cata": ("down", ["cata"]),
+    "epi": ("upon", ["epi"]),
+    "para": ("beside", ["para"]),
+    "peri": ("around", ["peri"]),
+    "pan": ("all", ["pan"]),
+    "ultra": ("beyond", ["ultra"]),
+    "extra": ("outside", ["extra"]),
+    "semi": ("half", ["semi"]),
+    "vice": ("in place of", ["vice"]),
+}
+
+# semantic piles: <= 30 domain labels (plan 04 C.2)
+DOMAINS = ["body", "health", "family", "people", "food", "clothing", "home", "time", "number", "place",
+           "nature", "animal", "plant", "weather", "feeling", "character", "school", "work", "sport", "travel",
+           "money", "society", "communication", "art", "science", "tool", "quality", "action", "function", "abstract"]
+assert len(DOMAINS) <= 30
+
+SPLIT_PROMPT = """You split English words into morphemes for Chinese high-school students learning word roots.
+For each input word return ONE JSON object per line (JSONL, no prose, no code fence) with keys:
+  "word": the word exactly as given,
+  "prefix": list of prefixes AS SPELLED in the word (assimilated form, e.g. "ac" in accept, "im" in import, "e" in eject), [] if none,
+  "root": the root AS SPELLED in the word (e.g. "ject", "duc", "mitt", "fac"), or null,
+  "suffix": list of suffixes AS SPELLED in the word (e.g. ["ion"], ["e"], ["ive","ly"]), [] if none,
+  "root_key": canonical lowercase root with its spelling variants joined by "/", e.g. "ject", "duc/duct", "mit/miss",
+              "fac/fact/fect/fic", "port", "spect/spic", "tain/ten/tin", "pos/pon", "vert/vers", "cap/cept/ceiv/cip", or null,
+  "root_meaning": short English meaning of the root as an action or thing ("throw", "carry", "lead"), or null,
+  "domain": one label from: {domains}.
+Rules:
+- prefix + root + suffix concatenated MUST spell the word exactly (lowercase, ignore spaces/hyphens/dots).
+- Split ONLY with a real, productive etymology (Latin/Greek root, or an English base word plus affixes such as
+  un+happ+y, kind+ness, friend+ship, teach+er). Never force a split that only looks right ("car+pet" is false).
+- Plain one-morpheme words (cat, run, table, carpet) and opaque words: root null, prefix [], suffix [].
+- Compounds of two English words (blackboard, football): root = the head word ("board", "ball"), prefix = ["black"],
+  root_key the head word.
+- Prefer the classic school root list (ject, port, fer, mit, duc, fac, struct, form, press, ply, tract, tend, pend, vert,
+  rupt, clud, cept, tain, pos, sist, gress, cur, spect, vid/vis, dict, scrib, voc, mov/mot, ven/vent, sent, pel, cede).
+- Same root -> same root_key in every word (always "duc/duct", never "duce" or "duct" alone).
+Words:
+{words}"""
+
+
+def llm(prompt, effort="low", timeout=900):
+    body = json.dumps({"model": LLM_MODEL, "reasoning_effort": effort,
+                       "messages": [{"role": "user", "content": prompt}]}).encode()
+    req = urllib.request.Request(LLM_URL, body, {"content-type": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read())["choices"][0]["message"]["content"]
+
+
+def jsonl(text):
+    out = []
+    for line in text.splitlines():
+        line = line.strip().rstrip(",")
+        if line.startswith("{"):
+            try:
+                out.append(json.loads(line))
+            except ValueError:
+                pass
+    return out
+
+
+def norm(w):
+    return re.sub(r"[^a-z]", "", w.lower())
+
+
+def spells(word, sp):
+    """True when prefix + root + suffix concatenate to the word (plan 04 C.1 split check)."""
+    if not sp or not sp.get("root"):
+        return False
+    parts = list(sp.get("prefix") or []) + [sp["root"]] + list(sp.get("suffix") or [])
+    return all(isinstance(p, str) and p for p in parts) and norm("".join(parts)) == norm(word)
+
+
+def direction(pfx):
+    """Direction of the first prefix (surface form), via the assimilation table; None when unknown."""
+    p = norm(pfx)
+    for canon, (dirn, forms) in PREFIX.items():
+        if p == canon:
+            return canon, dirn
+    for canon, (dirn, forms) in PREFIX.items():
+        if p in forms:
+            return canon, dirn
+    return None, None
+
+
+def bank_words(path=BANK):
+    return [r["word"] for r in json.loads(Path(path).read_text(encoding="utf-8"))["words"]]
+
+
+def split_batch(words, effort):
+    got = {}
+    try:
+        for o in jsonl(llm(SPLIT_PROMPT.format(domains=", ".join(DOMAINS), words="\n".join(words)), effort)):
+            if isinstance(o, dict) and o.get("word") in words:
+                got[o["word"]] = o
+    except Exception as e:                                  # noqa: BLE001 -- a failed batch is retried by the caller
+        print(f"batch {words[0]}..: {e}", file=sys.stderr)
+    return got
+
+
+def cmd_split(a):
+    words = bank_words()
+    cache = json.loads(SPLITS.read_text(encoding="utf-8")) if SPLITS.exists() else {}
+    if a.only:
+        for w in a.only.split(","):
+            cache.pop(w, None)
+    for attempt in (1, 2):                                  # first pass, then ONE retry of rejected/missing (C.1)
+        todo = [w for w in words if w not in cache or (attempt == 2 and cache[w].get("_try", 1) == 1
+                and cache[w].get("root") and not spells(w, cache[w]))]
+        if a.only:
+            todo = [w for w in todo if w in a.only.split(",")]
+        if not todo:
+            continue
+        if attempt == 2:
+            for w in todo:
+                cache.pop(w, None)
+        batches = [todo[i:i + a.batch] for i in range(0, len(todo), a.batch)]
+        print(f"pass {attempt}: {len(todo)} words in {len(batches)} batches", file=sys.stderr)
+        with ThreadPoolExecutor(a.jobs) as ex:
+            for got in ex.map(lambda b: split_batch(b, a.effort), batches):
+                for w, o in got.items():
+                    o["_try"] = attempt
+                    cache[w] = o
+                SPLITS.write_text(json.dumps(cache, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    miss = [w for w in words if w not in cache]
+    bad = [w for w in words if w in cache and cache[w].get("root") and not spells(w, cache[w])]
+    print(json.dumps({"words": len(words), "answered": len(words) - len(miss), "missing": len(miss),
+                      "split": sum(1 for w in cache if cache[w].get("root")), "split_rejected": len(bad),
+                      "rejected_sample": bad[:15]}))
+    return 0
+
+
+PILE_PROMPT = """For each word root below write a one-line physical action picture IN CHINESE (<= 20 Chinese characters), in
+the style of the reference video ("ject: the arm swings, the stone leaves the hand" -- written in Chinese) -- a concrete
+motion a student can see, not a definition.  Also a short English gloss of the same picture.
+Return JSONL, one object per line: {{"root_key": ..., "action_zh": ..., "action_en": ...}}.
+Roots (root_key | meaning | sample words):
+{rows}"""
+
+
+VERIFY_PROMPT = """Word root "{root}" (meaning: {meaning}).  Candidate words: {words}
+Which candidates do NOT really contain this root with this meaning (a homograph, a different etymon, or a false
+split)?  Example: for root "man" (person) -> "permanent", "remain" (Latin manere, stay) are NOT members; for a number
+root "four", "forty" IS a member; for "port" (carry) "airport", "passport" (port = harbour) are NOT members.
+Answer with ONE JSON object and nothing else: {{"members": [...], "non_members": [...]}} -- every candidate in exactly
+one list."""
+
+
+def keyset(k):
+    return [norm(x) for x in str(k).split("/") if norm(x)]
+
+
+def cmd_piles(a):
+    bank = json.loads(BANK.read_text(encoding="utf-8"))["words"]
+    cache = json.loads(SPLITS.read_text(encoding="utf-8"))
+    # union root_keys that share a spelling variant (duc/duct + duct -> one pile)
+    parent = {}
+
+    def find(x):
+        while parent.setdefault(x, x) != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    good = {}
+    for r in bank:
+        w = r["word"]
+        sp = cache.get(w) or {}
+        if spells(w, sp) and sp.get("root_key"):
+            # identity = the canonical root_key (first variant); surface spellings and short variants are NOT
+            # unioned -- measured: unioning "lat"/"late"/"man"/"fore" merged later into fer, permanent into man.
+            ks = keyset(sp["root_key"]) or [norm(sp["root"])]
+            find(ks[0])
+            good[w] = (sp, ks)
+    groups = {}
+    for w, (sp, ks) in good.items():
+        groups.setdefault(find(ks[0]), []).append(w)
+    # C.2 membership check: per candidate pile, the LLM names words that do NOT carry the root's meaning
+    # (homographs: "man" person vs "man/main" stay; "put" vs Latin putare).  Cached in stem-splits.json as _pile_out.
+    todo = [(g, ws) for g, ws in groups.items() if len(ws) >= 3 and any("_pile_out" not in cache[w] for w in ws)]
+
+    def verify(item):
+        g, ws = item
+        # majority meaning, not ws[0]: measured, ws[0] of "port" is airport (harbour) and inverted the pile
+        means = [good[w][0].get("root_meaning") or "" for w in ws]
+        mean = max(set(means), key=means.count)
+        try:
+            o = json.loads(re.search(r"\{.*\}", llm(VERIFY_PROMPT.format(root=g, meaning=mean, words=", ".join(ws)), "medium"), re.S).group(0))
+            mem, non = set(map(str, o["members"])), set(map(str, o["non_members"]))
+            if mem | non != set(ws) or mem & non:            # answer must partition the candidates
+                raise ValueError(f"not a partition: {sorted(set(ws) ^ (mem | non))[:5]}")
+        except Exception as e:                              # noqa: BLE001 -- unverified pile is retried next run
+            print(f"verify {g}: {e}", file=sys.stderr)
+            return g, ws, None
+        return g, ws, non
+    with ThreadPoolExecutor(4) as ex:
+        for g, ws, out in ex.map(verify, todo):
+            if out is None:
+                continue
+            for w in ws:
+                cache[w]["_pile_out"] = w in out
+    SPLITS.write_text(json.dumps(cache, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    for g in list(groups):
+        groups[g] = [w for w in groups[g] if not cache[w].get("_pile_out")]
+    for g, ws in groups.items():
+        if len(ws) < 3:
+            for w in ws:
+                good.pop(w, None)
+    order = [r["word"] for r in bank]
+    piles, placed = [], set()
+    old = {}
+    if TAXO.exists():
+        for p in json.loads(TAXO.read_text(encoding="utf-8"))["piles"]:
+            if p["kind"] == "root" and p.get("action_zh"):
+                old[p["root"]] = p
+    root_piles = []
+    for g, ws in groups.items():
+        if len(ws) < 3:
+            continue
+        variants = sorted({k for w in ws for k in good[w][1]}, key=lambda k: (len(k), k))
+        rows = []
+        for w in sorted(ws, key=order.index):
+            sp = good[w][0]
+            pre = [p for p in sp.get("prefix") or []]
+            canon, dirn = direction(pre[0]) if pre else (None, None)
+            rows.append({"word": w, "split": {"prefix": pre, "root": sp["root"], "suffix": sp.get("suffix") or []},
+                         **({"direction": {"prefix": canon, "means": dirn}} if dirn else {})})
+            placed.add(w)
+        meaning = max(set(good[w][0].get("root_meaning") or "" for w in ws),
+                      key=lambda m: sum(1 for w in ws if (good[w][0].get("root_meaning") or "") == m))
+        root_piles.append({"id": "root:" + "/".join(variants), "kind": "root", "root": "/".join(variants),
+                           "root_meaning": meaning, "words": rows})
+    # action pictures for root piles (LLM, cached by root)
+    need = [p for p in root_piles if p["root"] not in old]
+    for i in range(0, len(need), 60):
+        chunk = need[i:i + 60]
+        rows = "\n".join(f"{p['root']} | {p['root_meaning']} | {', '.join(x['word'] for x in p['words'][:6])}" for p in chunk)
+        for o in jsonl(llm(PILE_PROMPT.format(rows=rows), "low")):
+            for p in chunk:
+                if o.get("root_key") == p["root"] and o.get("action_zh"):
+                    p["action_zh"], p["action_en"] = o["action_zh"], o.get("action_en", "")
+    for p in root_piles:
+        if p["root"] in old:
+            p["action_zh"], p["action_en"] = old[p["root"]]["action_zh"], old[p["root"]].get("action_en", "")
+    root_piles.sort(key=lambda p: (-len(p["words"]), p["root"]))
+    sem = {}
+    for w in order:
+        if w in placed:
+            continue
+        sp = cache.get(w) or {}
+        d = sp.get("domain") if sp.get("domain") in DOMAINS else "abstract"
+        row = {"word": w}
+        if spells(w, sp):
+            row["split"] = {"prefix": sp.get("prefix") or [], "root": sp["root"], "suffix": sp.get("suffix") or []}
+        sem.setdefault(d, []).append(row)
+    piles = root_piles + [{"id": "sem:" + d, "kind": "semantic", "domain": d, "words": sem[d]} for d in DOMAINS if d in sem]
+    doc = {"source": {"bank": "data/gaokao3500.json", "splits": "data/stem-splits.json", "model": LLM_MODEL,
+                      "rule": "root pile = >= 3 list words share a root (variants unioned); parts spell the word; rest -> semantic pile by domain"},
+           "prefix_directions": {k: v[0] for k, v in PREFIX.items()}, "domains": DOMAINS,
+           "count": {"piles": len(piles), "root_piles": len(root_piles), "semantic_piles": len(piles) - len(root_piles),
+                     "words": sum(len(p["words"]) for p in piles),
+                     "root_pile_words": sum(len(p["words"]) for p in root_piles)},
+           "piles": piles}
+    TAXO.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps(doc["count"]))
+    return 0
+
+
+def review_error(path=REVIEW):
+    """Read the C.3 review table: rows '| n | word | split | pile | ok|wrong | ...'."""
+    if not Path(path).exists():
+        return None, 0
+    rows = [l.split("|") for l in Path(path).read_text(encoding="utf-8").splitlines() if re.match(r"^\|\s*\d+\s*\|", l)]
+    verdict = [c[5].strip().lower() for c in rows if len(c) > 5]
+    n = len(verdict)
+    return (100.0 * sum(v.startswith("wrong") for v in verdict) / n if n else None), n
+
+
+def cmd_check(a):
+    doc = json.loads(Path(a.path).read_text(encoding="utf-8"))
+    words = bank_words()
+    seen = {}
+    for p in doc["piles"]:
+        for r in p["words"]:
+            seen.setdefault(r["word"], []).append(p["id"])
+    multi = [w for w, ps in seen.items() if len(ps) > 1]
+    extra = [w for w in seen if w not in set(words)]
+    cov = 100.0 * sum(1 for w in words if w in seen) / len(words)
+    rp = [p for p in doc["piles"] if p["kind"] == "root"]
+    splits = [(r["word"], r.get("split")) for p in rp for r in p["words"]]
+    spelled = sum(1 for w, s in splits if spells(w, s))
+    no_action = [p["id"] for p in rp if not (p.get("action_zh") or "").strip()]
+    small = [p["id"] for p in rp if len(p["words"]) < 3]
+    sem_labels = {p.get("domain") for p in doc["piles"] if p["kind"] == "semantic"}
+    err, n = review_error()
+    ok = (not multi and not extra and cov >= 95.0 and spelled == len(splits) and not no_action and not small
+          and len(sem_labels) <= 30 and err is not None and n >= 50 and err <= 10.0)
+    print(json.dumps({"bank_words": len(words), "placed": sum(1 for w in words if w in seen), "coverage_pct": round(cov, 2),
+                      "in_more_than_one_pile": len(multi), "not_in_bank": len(extra), "piles": len(doc["piles"]),
+                      "root_piles": len(rp), "root_pile_words": len(splits), "root_splits_spell_pct": round(100.0 * spelled / max(len(splits), 1), 2),
+                      "root_piles_without_action_zh": len(no_action), "root_piles_under_3": len(small),
+                      "semantic_labels": len(sem_labels), "review_rows": n,
+                      "review_error_pct": None if err is None else round(err, 1), "ok": ok}))
+    return 0 if ok else 1
+
+
+def cmd_sample(a):
+    """Print a seeded random sample (C.3) as review-table rows, verdict column left for the reviewer."""
+    doc = json.loads(TAXO.read_text(encoding="utf-8"))
+    where = {r["word"]: (p, r) for p in doc["piles"] for r in p["words"]}
+    rnd = random.Random(a.seed)
+    for i, w in enumerate(rnd.sample(sorted(where), a.n), 1):
+        p, r = where[w]
+        s = r.get("split")
+        sp = "+".join((s.get("prefix") or []) + [s["root"]] + (s.get("suffix") or [])) if s else "-"
+        print(f"| {i} | {w} | {sp} | {p['id']} | ? | |")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -265,7 +648,20 @@ def main():
     b.add_argument("--src", help="local 3500.txt (default: clone the pinned commit)")
     b.add_argument("--out", default=str(BANK))
     b.add_argument("--check", action="store_true")
+    sp = sub.add_parser("split", help="C.1 LLM split pass -> data/stem-splits.json")
+    sp.add_argument("--batch", type=int, default=200)
+    sp.add_argument("--jobs", type=int, default=6)
+    sp.add_argument("--effort", default="medium")
+    sp.add_argument("--only", help="comma list: redo just these words")
+    sub.add_parser("piles", help="C.2 splits -> data/stem-taxonomy.json")
+    ck = sub.add_parser("check", help="C gate")
+    ck.add_argument("path", nargs="?", default=str(TAXO))
+    sm = sub.add_parser("sample", help="C.3 review sample rows")
+    sm.add_argument("--n", type=int, default=50)
+    sm.add_argument("--seed", type=int, default=4)
     a = ap.parse_args()
+    if a.cmd != "bank":
+        return {"split": cmd_split, "piles": cmd_piles, "check": cmd_check, "sample": cmd_sample}[a.cmd](a)
     src = read_src(a.src or fetch_src())
     if a.check:
         return check(a.out, src)
