@@ -135,6 +135,36 @@
     :test_tool: each verdict line cites iPad Safari numbers; plan 01 Context "Front-end AI" rung choice updated
       from it (01's author flips, not 02's workers).
 
+* HALT Phase T -- TypeScript backend: rewrite the lab server + study scripts, clean and well tested (owner 2026-11-29T07:06Z) [0/4]
+  :USER_VERBATIM_2026-11-29T07:06Z: (Teams meeting "coding", typed, after asking "now our devtunnel backend use Python?")
+    "/org_plan add WI, later we use typescript write backend, clean, well tested"
+  :MEASURED_2026-11-29T07:0xZ: (cj02_teams_meeting_qa, study main 1b2e227) the backend IS Python, ~1000 lines:
+    lab/serve.py 76 (http.server: static + COOP/COEP + POST /report), lab/tunnel.py 56, lab/check_probe.py 77,
+    lab/check_bench.py 97, bin/gen.py 86, bin/next.py 155 (duckdb), bin/record.py 203; tests lab/test_*.py + bin/test_flashcard.py
+    (unittest) and lab/*.test.cjs (node --test).  No package.json / tsconfig in study.  Node 24 on the boxes runs
+    =.ts= directly (=node --experimental-strip-types=, as chathook does) -- no build step needed.
+  :decision: HALT = later, not now (owner "later"); not posted by =room plan= (it reads TODO/DONE phases only).  Flip to
+    TODO when the owner says start; until then the Python backend stays the one in service.
+  :decision: port, do not redesign: same URLs, same report/record line formats, same CLI flags, so the iPad pages,
+    the Lark pool and plan 01 notice nothing; one file per Python file; the systemd unit and devtunnel stay.
+  - [ ] T.1 Contract first: freeze today's behaviour as tests that BOTH backends must pass -- HTTP (GET /lab/* 200 with
+        COOP same-origin + COEP require-corp, no directory listing, POST /report appends one JSON line), record.py
+        (schema accept / reject cases), gen.py (golden HTML for one deck), next.py (top-N order on a fixture attempts set).
+        Written as =node --test= files that run the backend by path, so they run against the Python one first.
+    :test_tool: =node --test lab/contract/= green against the CURRENT Python backend (the baseline).
+  - [ ] T.2 TypeScript port in =lab/server.ts=, =bin/record.ts=, =bin/gen.ts=, =bin/next.ts= (+ tunnel): strict
+        types, no framework (node:http, node:fs), no build step; duckdb via its node binding or the duckdb CLI.
+    :test_tool: the SAME =node --test lab/contract/= green against the TS backend; =tsc --noEmit --strict= clean.
+  - [ ] T.3 Clean and tested: each module has its own unit tests (node:test) incl. the error paths (bad JSON body,
+        oversize report, path traversal, schema reject); a test that fails before for every behaviour the contract
+        does not already pin.
+    :test_tool: =node --test= over the repo green; c8 / --experimental-test-coverage line coverage >= 90 % on the
+                new =.ts= files.
+  - [ ] T.4 Switch over: systemd unit runs =lab/server.ts=; the devtunnel URL unchanged; an iPad Lark probe + one
+        flashcard result round-trip work; then delete the Python files and their tests in the same commit.
+    :test_tool: a real iPad Lark report row (crossOriginIsolated=true) after the switch; plan 01 C.4 result.json ->
+                record line still lands in yqe; =git ls-files '*.py'= in lab/ and bin/ prints nothing.
+
 * TODO Phase Z -- integrate E2E [0/1]
   :needs: {"tier":"wsl","lane":"ghe"}
   :after: A,B,C
