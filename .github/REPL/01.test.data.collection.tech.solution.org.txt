@@ -44,7 +44,7 @@
   - Dev page loop: 02 A's devtunnel URL serves templates/ too, so a generated page opens on the Mac/iPad without
     the chat round trip.
 
-* Goal
+* Goal [0/5]
   :USER_VERBATIM_2026-11-29T05:00Z: (abridged) "we want a student study score system with 2 scenarios: (1) a test PDF,
     he writes answers on paper or with the iPad pen on the PDF, uploads the picture, an agentic grader finds his
     errors and where he is stuck; (2) quick-choice like word/phrase flash cards: no agentic grader, a generated HTML5
@@ -207,7 +207,7 @@
    #+end_src
    - =item= is the stable key the next-challenge loop groups on; =raw= is optional (LFS path).
 
-* TODO Phase A -- data repo + record contract
+* TODO Phase A -- data repo + record contract [2/4]
   - [X] A.1 privacy gate for the data repo.
     :interrupt_TAKEN_AND_CLOSED:
     :USER_VERBATIM_2026-11-29T05:08Z: "private data repo can be setup to ardincubation ADO name yqe, study is system at
@@ -222,7 +222,7 @@
         with a retry-on-rebase loop (copy askbench ae-sync.sh 5-try pattern).
     :test_tool: =python3 bin/record.py --selftest= -> 2 lines appended, 1 bad line rejected, push rc 0.
 
-* TODO Phase B -- PDF photo -> agentic grade -> records
+* TODO Phase B -- PDF photo -> agentic grade -> records [0/2]
   :after: A
   - [ ] B.1 grader brief =.github/REPL/fix.archive/02.grader.brief.md=: read the photo, per question emit
         {item, answer, expected, correct, score, note=where stuck}; call bin/record.py once per question.
@@ -230,7 +230,7 @@
     :test_tool: post one sample marked-up PDF page in the Lark group -> reply with score table AND
       =git -C yqe log -1= shows N lines for N questions within 2 min.
 
-* TODO Phase C -- flash card HTML5 template + generator
+* TODO Phase C -- flash card HTML5 template + generator [0/6]
   :after: A
   - [ ] C.0 (executed by plan 02 Phase B; done when 02 B is done) capability probe =lab/probe.html=: reports WebGL2/WebGPU, frame time at 120 Hz, speechSynthesis
         voices (zh/en), webkitSpeechRecognition (on-device?), getUserMedia mic, navigator.share(files), pointerType
@@ -254,7 +254,7 @@
     :test_tool: gen 50-word deck -> open on iPad Safari via the Lark group -> 50 cards in one session, share
       -> 50 lines in yqe; measure: swipe-to-next-card latency (performance.now) p95 < 50 ms; TTS works offline.
 
-* TODO Phase D -- next challenge loop
+* TODO Phase D -- next challenge loop [0/3]
   :after: A
   - [ ] D.0 =bin/next.py --summary <student> [deck]=: the < 2 KB LLM input (see LLM handling).
   - [ ] D.1 =bin/next.py <student> <deck> [-n 20]=: duckdb over attempts: per item last result, streak, last ts;
@@ -263,12 +263,12 @@
   - [ ] D.2 Lark one-question mode: the pool sends next.py's top item as a text question; the reply is graded
         by exact/normalized match and recorded (=source:"lark"=).
 
-* TODO Phase E -- dev channels
+* TODO Phase E -- dev channels [0/1]
   - [ ] E.1 Lark yiqine = student test channel (pool exists); Teams coding meeting chat = owner feedback:
         meeting_qa sessions relay study feedback into room =study= as tasks (one line in their brief).
     :test_tool: one owner line in Teams "study: ..." appears as a room study task and is answered.
 
-* TODO Phase F -- Huawei Cloud backup of yqe
+* TODO Phase F -- Huawei Cloud backup of yqe [0/2]
   :after: A
   - [ ] F.1 OBS bucket + access key from the owner (AK/SK stored 0600 outside /workspace, never in a repo).
     :interrupt: owner: create a Huawei Cloud OBS bucket (region near CN users) and an AK/SK limited to it; tell
@@ -278,7 +278,7 @@
     :test_tool: restore drill: download the newest bundle on another box, =git clone= it, =git lfs= objects
       present, HEAD equals ADO yqe HEAD.
 
-* TODO Phase Z -- integrate E2E
+* TODO Phase Z -- integrate E2E [0/1]
   :after: A,B,C,D,E,F
   - [ ] Z.1 run G1-G4 with the real student in the Lark group; post the duckdb summary (per deck: seen, correct %,
         mastered, due) in the group.
