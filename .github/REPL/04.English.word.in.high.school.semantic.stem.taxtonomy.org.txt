@@ -1,0 +1,180 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 04 English words in high school -- semantic stem taxonomy
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey
+  the rules defined in this project's per-repo instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  Both auto-load into every GHCP CLI session.  Read the current
+  rules there and follow them.  This plan intentionally does
+  not restate any rule -- the per-repo instructions are the
+  single source of truth.
+
+* Execution environment
+  This plan runs on a multi-machine environment described in:
+
+    - ${FLEET_HOME:-$HOME/.fleet}/cluster.md
+
+  Read it before executing.  Where it defines parallelism, it
+  outranks subagent fan-out.  This plan does not restate it.
+
+* MEASURED 2026-11-29T17:55Z
+  - cli header: "ASK 0 HITL 5 PERM 0 ERR 0 STALL 52 IDLE 2 DEAD 0 GONE 0|189 live/32 box".
+  - Group to JOIN (do not create): room =study= (joined: c16_yiqine_1/2/3, all WAIT); plan 01/02 phase tasks ran in
+    room =core= (c14/c15/c16 workers, now STALL/idle).  No live session's WORK names plan 04.
+  - Free workers: the 3 c16_yiqine pool sessions; waves sized <= 3.
+  - The reference video (owner 17:37Z, WeChat): bilibili BV1zXsp6aEmp "word-root map: actions" by uploader "Hermes"
+   , 1149 s, 153.6K views, 33K favourites.  Bilibili API
+    =x/web-interface/view= answers with a buvid3 cookie + Referer (412 without); =x/player/playurl?fnval=16= gives
+    DASH audio (3 tracks, 65-171 kbps); no CC subtitles (=subtitle.subtitles= = []).
+  - Transcript by faster-whisper small int8 on c07 CPU (16 threads): 1149 s audio -> 1012 segments in 163 s.
+    The video's method, measured from the transcript:
+    - 25 roots = 25 "actions" ("each city is a root, an action"), 191 words, 700+ words claimed decomposable.
+    - each prefix = a "direction" ("each line is a prefix, a direction"); word = action + direction, e.g.
+      ject (throw): re+ject (throw back = refuse), in+ject, e+ject, pro+ject, ob+ject.
+    - every root gets a one-line physical picture ("ject: arm swings, stone leaves the hand").
+    - roots heard in order: ject port fer mit/miss duct fact/fect struct form press ply tract tend/tent pend vert
+      rupt clude cept tain pos sist gress cur spect ... (ASR-noisy; Phase B re-derives the list from words, not audio).
+    - ends with 3 unseen words to decompose (intercept, deport, convene) = a transfer test.
+  - Word list candidates (GitHub, 2026-11-29): pluto0x0/word3500 (MIT, 3500.txt: word / IPA / POS+gloss, 3875 head
+    words parsed); YR7429/english-vocab-cn (curriculum standard 3185 words, licence NOASSERTION -> not used).
+  - Already in study: flashcard template + gen.py + deck.schema.json (01 C), next.py Leitner loop (01 D), record.py ->
+    private yqe (01 A), English prerender bin/tts-en.cjs (Kokoro af_heart, lab/tts/<sha1>.m4a), three.js vendored (02).
+
+* Goal [0/5]
+  :USER_VERBATIM_2026-11-29T17:42Z: (WeChat, translated from Chinese) "This video is very well made; purl should add the
+    matching capability.  Can study make a similar example?  Voice, word roots, a non-passage clustering of the words
+    the gaokao always tests.  /org_plan study 04.English.word.in.high.school.semantic.stem.taxtonomy.org.txt -- we
+    memorise words pile by pile; reply the plan's execution status in the Feishu group Yiqine."
+  - [ ] G1 purl can fetch a bilibili video: =purl.sh bilibili "<BV id|query>" DIR= lands meta.json + a timestamped
+        transcript.md (ASR when there are no CC subtitles), and prg/bin2md reads it.
+  - [ ] G2 =data/gaokao3500.json=: every head word of the gaokao list with IPA, POS, Chinese gloss; source + licence
+        recorded.
+  - [ ] G3 =data/stem-taxonomy.json=: each word placed in exactly one PILE -- a root pile (prefix + root + suffix,
+        the parts spell the word) or, for words with no productive root, a semantic pile (meaning domain, not
+        passage co-occurrence); coverage >= 95 % of G2, every root pile has a one-line action picture.
+  - [ ] G4 =lab/rootmap.html=: the video's idea as an interactive map on the iPad -- city = root (action),
+        line = prefix (direction), tap a word -> its split, gloss, and a prerendered English clip; works offline.
+  - [ ] G5 pile-by-pile memorisation: =bin/next.py= picks the next PILE (not the next word) and gen.py turns it into
+        a flashcard deck; results land in yqe; the Yiqine group gets a status line per finished phase.
+
+* Dependencies
+  - Repos: study (this plan; data/, lab/, bin/), cluster (purl skill =.github/skills/purl/=, Phase A only), yqe (private
+    answers, unchanged contract).
+  - Tools: curl, jq, ffmpeg (c16), python venv with faster-whisper (CPU int8; c07 measured), duckdb, playwright-core +
+    Kokoro (bin/tts-en.cjs on c16), three.js (lab/vendor).
+  - The Yiqine Lark group oc_f1e962c2ff43df6ced4c05a2523bb8ee: status replies go out through the pool's existing
+    feishu send (chathook fix.archive/yiqine.pool.md), never by a new channel.
+
+* Parallel with plans 01-03
+  - 04 owns: data/gaokao3500.json, data/stem-taxonomy.json, bin/stems.py, lab/rootmap.html, fix.archive/07.*.md,
+    and in cluster: .github/skills/purl/recipes/bilibili.{json,sh}.
+  - 04 reads (does not edit) templates/flashcard.html, bin/gen.py, bin/record.py; Phase E adds ONE option to
+    bin/next.py (=--pile=) -- coordinate with 01 D's owner by a room study progress line before editing.
+
+* Context
+  :decision: the unit of memorisation is a PILE (the owner's "pile by pile"): a root and every list word built on it,
+    or a semantic domain for root-less words.  One deck = one pile; mastering a pile = all its words mastered.
+  :decision: "non-passage clustering" = group words by their OWN structure and meaning (morphology first, then
+    meaning domain), never by co-occurrence in reading passages.  Two layers, deterministic where possible:
+    (1) morphology: the LLM proposes prefix/root/suffix splits, code accepts a split only when the parts
+        concatenate to the word (allowing the listed assimilations ad-/ac-/af-, in-/im-/il-/ir-, con-/com-/col-/cor-,
+        ex-/e-/ef-, ob-/op-/oc-, sub-/sup-/suc-) -- the parts must spell the word;
+    (2) meaning: root-less words get a domain label from a small fixed list (body, family, food, time, place, feeling,
+        school, nature, number ... <= 30 labels) chosen by the LLM, reviewed by sampling.
+    # kiss: no embeddings in v1; add sentence-embedding k-means only when a sampled 50-word review finds > 10 %
+      domain labels wrong.
+  :rejected: clustering by topic of exam passages -- the owner asked explicitly for non-passage clustering.
+  :decision: etymology truth is the LLM + the split check, reviewed by sampling; a split that only looks right
+    (e.g. "re+port" for report is real, "pro+duct" real, "car+pet" false) is caught by the review step, and words
+    with no productive root go to a semantic pile instead of a forced split.
+  :decision: voice = prerendered English clips (bin/tts-en.cjs, Kokoro af_heart, measured better than device TTS in
+    02 V) for each word; the root's action picture is read in Chinese by bin/tts.py (Aliyun longanhuan, owner's pick).
+  :decision: purl's bilibili recipe follows the youtube recipe shape: search/view -> meta.json; fetch.post ->
+    transcript.md from CC subtitles when present, else DASH audio -> ffmpeg 16 kHz -> faster-whisper.  Cookie =
+    a random buvid3 (no login, no account).  Video bytes are never stored, audio is deleted after ASR.
+  :rejected: downloading/re-hosting the video itself -- not needed for learning from it, and copyright.
+  :decision: the map page reuses the 02 stack (vanilla JS + three.js or SVG, vendored, no network after load).
+    # kiss: SVG first (cities as nodes, lines as prefix rails); WebGL only when > 60 cities make SVG < 60 fps.
+
+* TODO Phase A -- purl: bilibili recipe (video -> transcript) [0/2]
+  :needs: {"tier":"wsl","box":"c16"}
+  Repo note: the purl skill lives in CLUSTER (/workspace/cluster/.github/skills/purl, linked as ~/.copilot/skills/purl);
+  commit and push A there, then roll it (git pull) on c16 and cite the cluster sha in done.
+  - [ ] A.1 cluster =.github/skills/purl/recipes/bilibili.json= + =bilibili.sh items|transcript=:
+        search = =api.bilibili.com/x/web-interface/search/type?search_type=video= (or a BV id / URL -> one item),
+        fetch = =x/web-interface/view?bvid= -> =<bvid>.meta.json=; post = =bilibili.sh transcript=: CC subtitle json
+        (=x/player/wbi/v2=) -> text, else =x/player/playurl?fnval=16= lowest-bandwidth audio -> ffmpeg -> faster-whisper
+        (=PURL_ASR_MODEL= default small, int8, CPU) -> =<bvid>.transcript.md= ([mm:ss] lines + YAML header).
+        Headers: browser UA + Referer https://www.bilibili.com/ + Cookie buvid3=<random>.
+  - [ ] A.2 purl doc + test: SKILL.md source list += bilibili; recipe passes =purl.sh check=; one fixture test.
+    :test_tool: =purl.sh bilibili BV1zXsp6aEmp /tmp/bv= -> meta.json bvid == BV1zXsp6aEmp, title non-empty, and transcript.md has
+      >= 900 lines with "reject" in it; =purl.sh check bilibili= ok; total < 5 min on c16.
+
+* TODO Phase B -- gaokao word bank [0/1]
+  - [ ] B.1 =bin/stems.py bank= : pluto0x0/word3500 3500.txt (MIT, pinned commit sha) -> =data/gaokao3500.json=
+        [{word, ipa, pos, gloss_zh}], head-word variants kept ("a (an)" -> word "a", alt ["an"]); source + licence +
+        sha in =fix.archive/07.gaokao.word.bank.md=.
+    :test_tool: =python3 bin/stems.py bank --check= -> count == head words parsed (3875 measured 17:55Z), 0 empty
+      word, 0 duplicate word, >= 99 % rows with ipa and gloss.
+
+* TODO Phase C -- stem taxonomy (piles) [0/3]
+  :after: B
+  - [ ] C.1 split pass: batches of 200 words -> LLM (the session itself) proposes {prefix[], root, suffix[], root_meaning,
+        action_zh}; =bin/stems.py check= accepts a split only when the parts spell the word (assimilation table in
+        Context); rejected -> retry once, then semantic pile.
+  - [ ] C.2 piles: root piles (>= 3 list words share the root) with a one-line action picture each (the video's style:
+        "ject: arm swings, stone leaves the hand"); prefix = direction table (re back, in into, e/ex out, pro forward,
+        ob against, sub under, trans across, con together, de down/away, dis apart, inter between ...); the rest
+        -> semantic piles (<= 30 domain labels).  Output =data/stem-taxonomy.json= {piles:[{id, kind:root|semantic,
+        root?, action_zh?, words:[{word, split?, direction?}]}]}.
+  - [ ] C.3 review: random 50 words -> the owner-visible review table (word, split, pile) in fix.archive/07.stem.review.md;
+        error rate measured by the reviewing session; > 10 % wrong -> fix the prompt/table and redo C.1 for that slice.
+    :test_tool: =python3 bin/stems.py check data/stem-taxonomy.json= -> every word of G2 in exactly one pile, coverage
+      >= 95 %, 100 % of root-pile splits spell their word, every root pile has action_zh; review error <= 10 %.
+
+* TODO Phase D -- root map page with voice [0/2]
+  :after: C
+  - [ ] D.1 =lab/rootmap.html= (+ =bin/gen.py= embed of the taxonomy): cities = root piles sized by word count, rails =
+        prefixes (colour per direction), tap city -> its action picture + word list; tap word -> split animation
+        (prefix slides in from its direction onto the root), IPA, gloss, English clip; search box; offline.
+  - [ ] D.2 voice: =bin/tts-en.cjs= clips for every word in a root pile + =bin/tts.py= Chinese clips for each action
+        line; clip index in lab/tts (gitignored, regenerated on c16).
+    :test_tool: headless (swiftshader, 1180x820 and 820x1180): all cities render, 20 random taps play a clip from lab/tts
+      (0 device TTS), 0 external requests, frame p95 < 16 ms; dev URL opened on the iPad in the Yiqine group.
+
+* TODO Phase E -- pile-by-pile memorisation loop [0/1]
+  :after: C
+  - [ ] E.1 =bin/next.py STUDENT gaokao3500 --pile= : choose the next pile (unfinished pile with most missed/due words
+        first, else the next unseen root pile in video order) -> deck.json for gen.py with =hint= = split + action;
+        a pile is mastered when all its words have streak >= 3.  Record via the existing record.py (deck
+        =gaokao3500=, item = word).
+    :test_tool: on a synthetic yqe clone: finishing pile "ject" with all correct x3 -> the next call returns a different
+      pile; a missed word keeps its pile first; query < 2 s; test_next.py still passes.
+
+* TODO Phase Z -- integrate E2E [0/1]
+  :after: A,B,C,D,E
+  - [ ] Z.1 the student runs one pile from the Yiqine group: map page -> pile deck -> result.json -> yqe; the group gets
+        the plan status line (phases done, piles mastered, coverage %).
+    :test_tool: G1-G5 checks pass; =grep -nP '[\x{3000}-\x{9fff}\x{ff00}-\x{ffef}]'= on this plan prints nothing.
+
+* Status reporting
+  - After each phase flips to DONE, the orchestrator posts ONE line in the Yiqine group (Chinese, conclusion first):
+    phase, what works, measured numbers, next.  Sent with the pool's feishu send (yiqine.pool.md).
+
+* Main Loop
+  - (R) run the phase :test_tool:; read the split-check failures, the review table and the headless page numbers.
+  - (E) fix the smallest layer: recipe, split table/prompt, page.
+  - (P) owner/student feedback from the Yiqine group.
+  - (L) until G1-G5 pass.
+
+* References
+  - https://www.bilibili.com/video/BV1zXsp6aEmp/  the reference video (word-root map: actions).
+  - https://github.com/pluto0x0/word3500  gaokao 3500 list (MIT).
+  - (link "/workspace/cluster/.github/skills/purl/recipes/youtube.json")  recipe shape to copy for bilibili.
+  - (link "/workspace/study/.github/REPL/01.test.data.collection.tech.solution.org.txt")  deck/attempt contracts, next.py.
+  - (link "/workspace/chathook/.github/REPL/fix.archive/yiqine.pool.md")  Yiqine group pool.
