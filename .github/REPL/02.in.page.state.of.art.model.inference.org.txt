@@ -207,7 +207,7 @@
     - 14:25Z A/B (c16_yiqine_2, b44f43; clips sent to the group): Kokoro RTF .4, MeloTTS zh_en .3, Matcha baker .04,
       Qwen3-TTS 0.6B with a style prompt RTF 44.7 on CPU (needs a GPU -> plan 03 Spark).
     - 13:54Z survey (c16_yiqine_1, 5b7a48): cloud = Volcano/Doubao TTS 2.0 (~1.3 CNY per 1k chars, to verify on the
-      official price page), iFlytek 超拟人, MiniMax HD, Azure; open = CosyVoice 2 0.5B, Qwen3-TTS 0.6B.
+      official price page), iFlytek "hyper-realistic" voices, MiniMax HD, Azure; open = CosyVoice 2 0.5B, Qwen3-TTS 0.6B.
   :decision: quality is judged by the OWNER's ears in a blind A/B on a fixed text set, not by a metric; ASR
     round-trip CER is only a floor (a candidate must not be less intelligible than today: CER <= 0.15).
   :decision: self-host first (owner 13:56Z); a cloud voice only after the owner supplies the account, and only for
@@ -219,16 +219,16 @@
   - [X] V.1 first A/B on c16 CPU: Kokoro v1.1-zh vs MeloTTS vs Matcha vs Qwen3-TTS (style prompt); RTF measured,
         clips in the group.  14:25Z c16_yiqine_2 (b44f43).
   - [ ] V.2 fixed text set =lab/tts/ab/texts.json= (public, original or public-domain): 2 classical poems (e.g.
-        静夜思, 登高), 1 prose paragraph (朱自清《春》 opening), 1 maths explanation (平抛运动 steps from explain.html),
+        Quiet Night Thoughts (Li Bai), Climbing High (Du Fu)), 1 prose paragraph (Zhu Ziqing "Spring" opening), 1 maths explanation (horizontal-projectile steps from explain.html),
         1 dialogue line with emotion.  One page =lab/ttsab.html= plays each text by every candidate with names
         hidden (A/B/C...), the owner taps a preference per text; the page reports {text, choice, order} only.
     :test_tool: the page loads all clips from c16 (0 external requests, headless), report row arrives per vote.
   - [ ] V.3 self-hosted candidates beyond V.1, rendered on c16 CPU into the same page: CosyVoice 2 0.5B (zero-shot
-        timbre + instruct "朗诵 / 讲解" style), Qwen3-TTS 0.6B int8 if a CPU path reaches RTF <= 1; per candidate
+        timbre + instruct "recitation / explanation" style), Qwen3-TTS 0.6B int8 if a CPU path reaches RTF <= 1; per candidate
         record RTF, first-sentence latency, model size, licence, ASR round-trip CER.  A candidate needing a GPU is
         handed to plan 03 Phase D (Spark) with the same text set -- no duplicate bench there.
     :test_tool: one row per candidate in =fix.archive/07.zh.tts.quality.md= (RTF, CER, size, licence, GPU?).
-  - [ ] V.4 cloud price check + one paid sample (owner-gated): Volcano Engine (豆包语音合成) and iFlytek 超拟人
+  - [ ] V.4 cloud price check + one paid sample (owner-gated): Volcano Engine (Doubao TTS) and iFlytek "hyper-realistic" voices
         official price pages -> per-1k-character price, free tier, concurrency; estimate monthly cost for our use
         (lessons + passages, est. chars/month from lab/tts/index.json growth).  Render the V.2 set ONLY after the
         owner provides the account key (13:56Z "I'll go get an account"); key lives outside the repo.
@@ -241,8 +241,8 @@
     :test_tool: owner picks the new voice blind on >= 4/5 texts over Kokoro v1.1-zh; ASR round-trip CER <= 0.15;
       lab/tts/index.json shows the engine per clip.
   - [ ] V.6 English explanations of maths/physics (owner 13:54Z, listening practice): explain.html lesson gets an
-        =lang: "en"= variant (same steps, English narration by Kokoro English, subtitles in English with a 中文 toggle);
-        first two lessons = the existing 平抛运动 and 勾股定理.
+        =lang: "en"= variant (same steps, English narration by Kokoro English, subtitles in English with a Chinese toggle);
+        first two lessons = the existing horizontal projectile and Pythagoras.
     :test_tool: headless: both lessons play all steps with English clips, 0 external requests; one report row from
       the iPad with steps == spoken.
   - [ ] V.7 explainer VIDEO by Aliyun HappyHorse-1.1-R2V (reference-to-video) -- does a generated clip beat the
