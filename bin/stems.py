@@ -6,6 +6,7 @@
   stems.py split [--batch 200] [--jobs 6] [--only W,W]          LLM split pass -> data/stem-splits.json (cache)
   stems.py piles                                                splits -> data/stem-taxonomy.json (+ pile pictures)
   stems.py check [data/stem-taxonomy.json]                      Phase C gate
+  stems.py rootmap [--out lab/rootmap.html]                     D.1 root piles -> map page (+ voice line lists)
 
 Source: pluto0x0/word3500 3500.txt (MIT), pinned at SRC_SHA.  The file is 3-line
 blocks (head word / [IPA] / POS + Chinese gloss) with a few known defects; the
@@ -641,6 +642,56 @@ def cmd_sample(a):
     return 0
 
 
+def cmd_rootmap(a):
+    """D.1: root piles -> cities on a phyllotaxis spiral (video roots first, then by size), prefix rails, embedded
+    in templates/rootmap.html via gen.embed.  Also writes the D.2 voice line lists (English words, Chinese actions)."""
+    import math
+    sys.path.insert(0, str(ROOT / "bin"))
+    from gen import embed
+    from next import load_piles
+    piles, gloss = load_piles()
+    rp = [p for p in piles if p["kind"] == "root"]
+    cities, golden = [], math.pi * (3 - math.sqrt(5))
+    for i, p in enumerate(rp):
+        r, t = 46 * math.sqrt(i + 0.6), i * golden
+        words = []
+        for w in p["words"]:
+            g = gloss.get(w["word"], {})
+            sp = w["split"]
+            words.append({"w": w["word"], "p": sp.get("prefix") or [], "r": sp["root"], "s": sp.get("suffix") or [],
+                          "d": (w.get("direction") or {}).get("prefix"), "ipa": g.get("ipa", ""), "zh": g.get("gloss_zh", "")})
+        cities.append({"id": p["id"], "root": p["root"], "meaning": p.get("root_meaning", ""), "zh": p["action_zh"],
+                       "en": p.get("action_en", ""), "x": round(r * math.cos(t), 1), "y": round(r * math.sin(t), 1),
+                       "n": len(words), "words": words})
+    # rails: one per direction prefix, through every city that has a word with it, nearest-neighbour order
+    rails = {}
+    for ci, c in enumerate(cities):
+        for w in c["words"]:
+            if w["d"] and ci not in rails.setdefault(w["d"], []):
+                rails[w["d"]].append(ci)
+    lines = []
+    for d, idx in sorted(rails.items(), key=lambda kv: -len(kv[1])):
+        if len(idx) < 2:
+            continue
+        rest, path = set(idx[1:]), [idx[0]]
+        while rest:
+            last = cities[path[-1]]
+            nxt = min(rest, key=lambda j: (cities[j]["x"] - last["x"]) ** 2 + (cities[j]["y"] - last["y"]) ** 2)
+            path.append(nxt); rest.discard(nxt)
+        lines.append({"prefix": d, "means": PREFIX.get(d, ("",))[0], "cities": path})
+    doc = {"source": "data/stem-taxonomy.json (plan 04 C)", "cities": cities, "rails": lines}
+    tpl = (ROOT / "templates" / "rootmap.html").read_text(encoding="utf-8")
+    Path(a.out).write_text(embed(tpl, doc), encoding="utf-8")
+    en = sorted({w["w"] for c in cities for w in c["words"]})
+    zh = [c["zh"] for c in cities]
+    (ROOT / "lab" / "tts").mkdir(exist_ok=True)   # gitignored; bin/tts-en.cjs + bin/tts.py --lines read these on c16
+    (ROOT / "lab" / "tts" / "rootmap-en.json").write_text(json.dumps(en, indent=0) + "\n", encoding="utf-8")
+    (ROOT / "lab" / "tts" / "rootmap-zh.json").write_text(json.dumps(zh, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    print(f"rootmap: {a.out} {Path(a.out).stat().st_size} bytes; {len(cities)} cities, {sum(c['n'] for c in cities)} words, "
+          f"{len(lines)} rails; voice lines en={len(en)} zh={len(zh)} -> lab/tts/rootmap-{{en,zh}}.json")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -659,9 +710,12 @@ def main():
     sm = sub.add_parser("sample", help="C.3 review sample rows")
     sm.add_argument("--n", type=int, default=50)
     sm.add_argument("--seed", type=int, default=4)
+    rm = sub.add_parser("rootmap", help="D.1 map page lab/rootmap.html")
+    rm.add_argument("--out", default=str(ROOT / "lab" / "rootmap.html"))
     a = ap.parse_args()
     if a.cmd != "bank":
-        return {"split": cmd_split, "piles": cmd_piles, "check": cmd_check, "sample": cmd_sample}[a.cmd](a)
+        return {"split": cmd_split, "piles": cmd_piles, "check": cmd_check, "sample": cmd_sample,
+                "rootmap": cmd_rootmap}[a.cmd](a)
     src = read_src(a.src or fetch_src())
     if a.check:
         return check(a.out, src)

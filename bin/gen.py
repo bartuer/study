@@ -54,11 +54,16 @@ def generate(template, deck, student=None):
         seen.add(item["item"])
         if deck["mode"] == "choice" and item["expected"] not in item.get("choices", []):
             raise ValueError("deck: each choice item must offer its expected answer")
+    return embed(template, deck)
+
+
+def embed(template, data):
+    """Put any JSON value into the template's one token (also used for the root map, plan 04 D.1)."""
     if template.count(TOKEN) != 1:
         raise ValueError(f"template must contain exactly one {TOKEN}")
     # HTML parses script closing tags even inside application/json.
-    data = json.dumps(deck, ensure_ascii=True, allow_nan=False).replace("<", "\\u003c")
-    return template.replace(TOKEN, data)
+    text = json.dumps(data, ensure_ascii=True, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
+    return template.replace(TOKEN, text)
 
 
 def main():
@@ -66,14 +71,16 @@ def main():
     parser.add_argument("template")
     parser.add_argument("data", type=Path)
     parser.add_argument("--student")
+    parser.add_argument("--raw", action="store_true", help="embed DATA as-is (no deck schema), e.g. the root map")
     parser.add_argument("-o", "--output", required=True, type=Path)
     args = parser.parse_args()
     template = Path(args.template)
     if not template.exists():
         template = ROOT / "templates" / (args.template + ".html")
     try:
-        html = generate(template.read_text(encoding="utf-8"),
-                        json.loads(args.data.read_text(encoding="utf-8")), args.student)
+        data = json.loads(args.data.read_text(encoding="utf-8"))
+        text = template.read_text(encoding="utf-8")
+        html = embed(text, data) if args.raw else generate(text, data, args.student)
         args.output.write_text(html, encoding="utf-8")
     except (OSError, ValueError, TypeError) as error:
         print(f"gen: {error}", file=sys.stderr)
