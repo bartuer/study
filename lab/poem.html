@@ -13,14 +13,19 @@ h2 { text-align: center; margin: .6rem 0 .2rem; } .by { text-align: center; opac
 .c { display: inline-block; min-width: 1.1em; }
 .hide { color: transparent; border-bottom: 2px solid #8886; }
 .ok { color: #16a34a; } .bad { color: #dc2626; text-decoration: underline wavy; } .hint { color: #d97706; }
-#mic { text-align: center; min-height: 1.4em; } #heard { text-align: center; opacity: .75; min-height: 1.4em; font-size: 1rem; }
+#mic { display: flex; align-items: center; justify-content: center; gap: .6rem; margin: .4rem auto 0; font-size: 1.3rem; color: #888; min-height: 1.6em; }
+#mic i { width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #888; display: inline-block; }
+#mic.live { color: #16a34a; font-weight: 700; } #mic.live i { background: #16a34a; animation: pulse 1.1s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 #16a34acc; } 100% { box-shadow: 0 0 0 1.1rem #16a34a00; } }
+#spec { display: block; width: 100%; height: 110px; border-radius: .6rem; background: #0b1020; margin-top: .6rem; }
+#level { text-align: center; font-size: .95rem; min-height: 1.2em; } #heard { text-align: center; opacity: .75; min-height: 1.4em; font-size: 1rem; }
 #score { text-align: center; } [hidden] { display: none !important; }
 </style>
 <h1 style="text-align:center">古诗词背诵（语音检查）</h1>
 <div class="row"><label>选诗：<select id="pick"></select></label></div>
 <h2 id="title"></h2><div class="by" id="by"></div>
 <div class="poem" id="poem"></div>
-<div id="mic"></div><div id="heard"></div>
+<div id="mic"><i></i><span id="micT"></span></div><canvas id="spec" hidden></canvas><div id="level"></div><div id="heard"></div>
 <div class="row" id="ctl">
   <button id="go">我记住了，开始背诵</button>
   <button id="hint" hidden>提示下一句</button>
@@ -31,6 +36,7 @@ h2 { text-align: center; margin: .6rem 0 .2rem; } .by { text-align: center; opac
 <p id="score"></p>
 <p id="status" role="status" style="text-align:center"></p>
 <script type="module">
+import { startMicViz } from "./micviz.js";
 // u4 07:25Z: "generate a classical poem recitation: show the poem first, then check the recitation with ASR."
 // Flow: read the poem -> tap start (the tap is the gesture iOS needs for the mic) -> the text is hidden ->
 // recite aloud -> each character lights up green as it is recognized; skipped/wrong ones turn red at the end.
@@ -89,11 +95,14 @@ function update() {
   $("status").textContent = running ? `已背出 ${ok} / ${chars.length} 字` : "";
   if (running && p >= chars.length) stop();
 }
-function mic(on) { $("mic").textContent = on ? "🎙️ 正在听，请开始背诵…" : (running ? "🎙️ 重新连接中…" : ""); }
+// u4 07:30Z "can't tell whether it is recording": the badge pulses green ONLY while the recognizer is live
+// (onstart..onend), and the FFT bars + dB line show the mic actually hears you.
+let viz = null;
+function mic(on) { $("mic").classList.toggle("live", on); $("micT").textContent = on ? "可以背了 · 正在听" : (running ? "准备中…请稍等" : ""); }
 function startRec() {
   rec = new Recognition(); rec.lang = "zh-CN"; rec.continuous = true; rec.interimResults = true;
   const gen = restarts;
-  rec.onstart = () => mic(true);
+  rec.onstart = rec.onaudiostart = () => mic(true);
   rec.onresult = e => {
     interim = "";
     for (let i = e.resultIndex; i < e.results.length; i++) {
@@ -109,9 +118,10 @@ function startRec() {
 }
 function go() {
   if (!Recognition) { $("status").textContent = "这个浏览器不支持语音识别。请截图发到群里。"; return; }
-  reset(true); running = true; restarts = 0; t0 = performance.now();
+  reset(true); running = true; restarts = 0; t0 = performance.now(); mic(false);
   $("go").hidden = true; $("hint").hidden = false; $("stop").hidden = false; $("again").hidden = true; $("read").hidden = true;
   try { startRec(); } catch (e) { running = false; $("status").textContent = "识别出错：" + e.message; }
+  startMicViz($("spec"), $("level")).then(v => { viz = v; if (!running) viz.stop(); });   // after rec.start: same tap, mic first to ASR
 }
 function hint() {                        // reveal the next not-yet-recited line
   const { st } = align(); let k = 0;
@@ -121,7 +131,7 @@ function hint() {                        // reveal the next not-yet-recited line
   update();
 }
 async function stop() {
-  running = false; try { rec && rec.stop(); } catch {} mic(false); update();
+  running = false; try { rec && rec.stop(); } catch {} mic(false); const micPeak = viz?.peak(); viz?.stop(); viz = null; update();
   const ok = state.filter(v => v === "ok").length, bad = state.filter(v => v === "bad").length, hinted = state.filter(v => v === "hint").length;
   const secs = (performance.now() - t0) / 1000;
   let k = 0; const lines = poem.l.map(line => { const n = han(line).length; const s = state.slice(k, k + n); k += n;
@@ -133,7 +143,7 @@ async function stop() {
   const ua = navigator.userAgent;
   const report = { kind: "runtime", page: "lab/poem", task: "asr", runtime: "native", model: "browser-zh-CN", timestamp: new Date().toISOString(),
     container: /MicroMessenger/i.test(ua) ? "ipad-wechat" : /Lark|Feishu/i.test(ua) ? "ipad-lark" : "ipad-safari", userAgent: ua,
-    status: "complete", poem: poem.t, restarts, hints, seconds: Math.round(secs),
+    status: "complete", poem: poem.t, restarts, hints, mic_peak_db: micPeak == null ? null : Math.round(micPeak), spectrum: "on", seconds: Math.round(secs),
     metrics: { chars: chars.length, correct: ok, missed: bad, hinted, cer: +(1 - ok / chars.length).toFixed(3), lines } };
   try { const r = await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report) });
     $("status").textContent = r.ok ? "结果已自动发送。" : "结果发送失败，请截图发到群里。"; } catch { $("status").textContent = "结果发送失败，请截图发到群里。"; }
