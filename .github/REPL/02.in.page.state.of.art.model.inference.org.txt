@@ -172,6 +172,39 @@
         via the devtunnel URL; numbers within 10 % of the bench.
     :test_tool: one report row from the iPad flashcard page with the same metrics as C.5.
 
+* Later -- lab backend in TypeScript, clean and well tested [0/1]
+  Deliberately NOT a "Phase" header: =room plan= posts only Phase groups and would make Phase Z's integrate task
+  wait on it.  Rename to =* TODO Phase T -- ...= (with =:after: C=) when the owner says start.
+  :USER_VERBATIM_2026-11-29T07:07Z: (Teams meeting "coding", typed, turn 1) "now our devtunnel backend use Python?"
+    ... "/org_plan add WI, later we use typescript write backend, clean, well tested"
+  :MEASURED_2026-11-29T07:10Z: yes, Python today: c16 =study-lab.service= ExecStart=/usr/bin/python3
+    /workspace/study/lab/serve.py (76 lines, stdlib http.server) + =lab/tunnel.py= (56 lines, devtunnel provision/host
+    via the WAM broker) + =lab/install.sh= + =lab/systemd/*.service=; tests =lab/test_serve.py= (3 cases).  c16 has
+    node v24.21.0, so TypeScript runs without a build step (=node --experimental-strip-types=, as chathook does).
+  - [ ] T.1 rewrite =lab/serve.py= + =lab/tunnel.py= as =lab/server/{serve,tunnel}.ts= on node 24, no runtime npm
+        dependency, no build step; then delete the two .py files and their test.
+        Contract to keep byte for byte (the pages and the iPad reports depend on it):
+        - static files under the repo root; no directory listing; 404 for any dot-path and for =lab/reports/**=;
+          every response carries COOP same-origin, COEP require-corp, Cache-Control no-store.
+        - POST =/report= only: body a JSON object, 1 B .. 1 MiB (else 413 / 400); appends ONE line
+          ={"received_at", "report"}= to =lab/reports/YYYY-MM-DD.jsonl= (UTC), lines never interleave under
+          concurrent posts; reply 201 =\{"ok":true\}=.
+        - bind 127.0.0.1:8088 (the tunnel is the only public path); same CLI flag =--port=.
+        - tunnel: same tunnel id =study-lab=, same WAM scope, same anonymous-read access; the public URL does not change.
+        Clean: =strict= types, one module per concern, no =any= on the request path.
+        Well tested (=node --test=, one file per module):
+        - port the 3 =test_serve.py= cases, plus: 413 oversize, 400 non-object, path traversal (=..=, encoded =%2e%2e=),
+          dot-path 404, =lab/reports= 404, 20 concurrent POSTs -> 20 whole lines, headers on 404 too;
+          tunnel calls against a mocked =fetch= (create / get / host args), no network.
+        - PARITY test (the gate for deleting Python): the same request set against serve.py and serve.ts ->
+          identical status, headers (minus Date/Server) and body, and identical appended rows (minus received_at).
+          Write it first; it must fail against a stub serve.ts.
+        Swap: =lab/systemd/study-lab.service= ExecStart -> =/usr/bin/node --experimental-strip-types
+        /workspace/study/lab/server/serve.ts=; =lab/install.sh= updated; restart on c16.
+    :test_tool: =node --test lab/server/= all pass (parity included, run BEFORE the .py files are deleted);
+      =npx -y -p typescript tsc --noEmit --strict --allowImportingTsExtensions --module nodenext lab/server/*.ts= clean;
+      after the swap: public GET https://<study-lab>/lab/ 200 with COOP/COEP, and one real POST /report row from iPad Lark.
+
 * Main Loop
   - (R) open the page on the target browser; read the /report row.
   - (E) change the page / runtime config.
