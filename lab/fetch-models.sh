@@ -33,3 +33,5 @@ fi
 [ -s models/sherpa/kokoro-multi-lang-v1_1/model.onnx ] || { mkdir -p models/sherpa
   curl -sSfL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_1.tar.bz2 | tar xj -C models/sherpa; }
 du -sh vendor models
+# owner 13:22Z question bank page (lab/problem.html): MathJax 3.2.2 tex-svg, served same-origin.
+get https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js vendor/mathjax@3.2.2/tex-svg.js

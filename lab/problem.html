@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>题库 · 例题</title>
+<!-- owner 13:22Z (translated): "extract LaTeX from the scanned PDF -- that digitises the original and it can go into
+     the question bank; generate solutions, also rendered from LaTeX; render with MathJax in a web page so we need not
+     send a big PDF."  13:23Z: "generate a solution for these problems; a button on the page shows/hides the answer."
+     Data = lab/bank/<id>.json (problem text + solutions, Chinese with $...$ LaTeX); this page only renders it.
+     MathJax 3.2.2 tex-svg is served from c16 (lab/vendor, fetch-models.sh), no CDN.  ?bank=<id> picks the file. -->
+<style>
+:root { color-scheme: light dark; }
+body { font: 19px system-ui; max-width: 48rem; margin: .8rem auto; padding: 0 1rem; line-height: 1.85; }
+h1 { font-size: 1.35rem; text-align: center; margin: .3rem 0 1rem; }
+.p { margin: 0 0 1.6rem; padding-bottom: 1rem; border-bottom: 1px solid #8884; }
+.no { font-weight: 700; margin-right: .4em; } .tag { font-size: .8rem; opacity: .6; margin-left: .5em; }
+ol.parts { margin: .3rem 0; padding-left: 2.2em; } ol.parts li::marker { content: "(" counter(list-item) ") "; }
+table { border-collapse: collapse; margin: .5rem auto; } td, th { border: 1px solid #8888; padding: .2rem .7rem; text-align: center; font-weight: 400; }
+.fig { float: right; width: 13rem; margin: 0 0 .5rem 1rem; }
+button { font: inherit; padding: .4rem 1rem; border-radius: .6rem; margin-top: .4rem; }
+.sol { margin-top: .5rem; padding: .6rem .9rem; border-radius: .6rem; background: #16a34a14; border-left: 4px solid #16a34a; }
+.sol p { margin: .3rem 0; } .ans { font-weight: 600; } .clear { clear: both; } [hidden] { display: none !important; }
+#src { font-size: .8rem; opacity: .6; text-align: center; }
+</style>
+<h1 id="title">题库 · 例题</h1>
+<div class="row" style="text-align:center"><button id="all">全部显示解答</button></div>
+<div id="list"></div>
+<p id="src"></p>
+<script>
+window.MathJax = { tex: { inlineMath: [["$", "$"]] }, svg: { fontCache: "global" }, startup: { typeset: false } };
+</script>
+<script src="vendor/mathjax@3.2.2/tex-svg.js"></script>
+<script>
+"use strict";
+const FIG = { pyramid: `<svg class="fig" viewBox="-0.6 -0.5 6.6 7.0" font-family="Times New Roman" font-style="italic" font-size="0.42">
+<g transform="matrix(1 0 0 -1 0 6.3)" fill="none" stroke="currentColor" stroke-width="0.04">
+<path d="M0.54 6 L0 0 M0.54 6 L4.72 0 M0.54 6 L5.30 2.02 M0 0 L4.72 0 L5.30 2.02"/>
+<path stroke-dasharray="0.12 0.09" d="M0.54 6 L0.68 2.02 M0 0 L0.68 2.02 L5.30 2.02 M0 0 L5.30 2.02 M0.68 2.02 L2.95 4.04 M0 0 L2.95 4.04"/>
+<circle cx="2.65" cy="1.01" r="0.05" fill="currentColor"/></g>
+<g fill="currentColor"><text x="0.25" y="0.05">P</text><text x="-0.45" y="6.6">B</text><text x="4.6" y="6.75">C</text>
+<text x="0.2" y="4.35">A</text><text x="5.45" y="4.4">D</text><text x="3.05" y="2.15">M</text><text x="2.7" y="5.7">O</text></g></svg>` };
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");   // text is ours (bank JSON), but keep < in TeX safe
+async function load() {
+  const id = new URLSearchParams(location.search).get("bank") || "li5";
+  const bank = await (await fetch(`bank/${id}.json`)).json();
+  document.getElementById("src").textContent = "来源：" + bank.source;
+  const list = document.getElementById("list");
+  for (const p of bank.problems) {
+    const box = el("div", "p");
+    if (p.figure && FIG[p.figure]) box.insertAdjacentHTML("beforeend", FIG[p.figure]);
+    box.append(el("div", "", `<span class="no">${esc(p.no)}</span>${esc(p.stem)}<span class="tag">${esc(p.topic || "")}</span>`));
+    if (p.table) { const t = el("table");
+      t.append(el("tr", "", p.table.head.map(h => `<th>${esc(h)}</th>`).join("")));
+      p.table.rows.forEach(r => t.append(el("tr", "", r.map(c => `<td>${esc(c)}</td>`).join("")))); box.append(t); }
+    const ol = el("ol", "parts"); p.parts.forEach(q => ol.append(el("li", "", esc(q)))); box.append(ol);
+    box.append(el("div", "clear"));
+    const sol = el("div", "sol"); sol.hidden = true;
+    p.solution.forEach(s => sol.append(el("p", "", esc(s))));
+    sol.append(el("p", "ans", "答案：" + esc(p.answer)));
+    const b = el("button", "", "显示解答"); b.onclick = () => { sol.hidden = !sol.hidden; b.textContent = sol.hidden ? "显示解答" : "隐藏解答"; };
+    box.append(b, sol); list.append(box);
+  }
+  await MathJax.typesetPromise([list]);        // typeset hidden solutions too, so showing them is instant
+  document.getElementById("all").onclick = e => { const show = e.target.textContent.startsWith("全部显示");
+    document.querySelectorAll(".sol").forEach(s => s.hidden = !show);
+    document.querySelectorAll(".p > button").forEach(b => b.textContent = show ? "隐藏解答" : "显示解答");
+    e.target.textContent = show ? "全部隐藏解答" : "全部显示解答"; };
+  window.__ready = { problems: bank.problems.length, svg: list.querySelectorAll("mjx-container svg").length, err: list.querySelectorAll("mjx-merror, [data-mjx-error]").length };
+}
+load().catch(e => { document.getElementById("list").textContent = "加载失败：" + e.message; window.__ready = { error: e.message }; });
+</script>
+</html>

@@ -1,0 +1,102 @@
+{
+ "id": "li5",
+ "source": "例5.pdf (CamScanner, 3 pages), sent by u4 in the Feishu study group 2026-11-29T12:30Z; transcribed + typeset by c16_yiqine_1",
+ "note": "Problem text is the original wording (Chinese, LaTeX math). Solutions are written by the brain and checked numerically (see each solution's check field).",
+ "problems": [
+  {
+   "no": "例5",
+   "topic": "三角函数",
+   "stem": "已知函数 $f(x)=(2\\cos^2x-1)\\sin 2x+\\frac{1}{2}\\cos 4x$.",
+   "parts": [
+    "求 $f(x)$ 的最小正周期及单调递增区间；",
+    "若 $\\alpha\\in\\left(\\frac{\\pi}{2},\\pi\\right)$，且 $f(\\alpha)=\\frac{\\sqrt{2}}{2}$，求 $\\alpha$ 的值；",
+    "若对任意 $x\\in\\left[0,\\frac{\\pi}{4}\\right]$，$n\\leqslant f(x)\\leqslant m$（$n,m$ 为实数）恒成立，求 $m,n$ 的取值范围；",
+    "若 $f(x)$ 在 $\\left[-\\frac{\\pi}{8},a\\right]$ 上的最大值与最小值之和为零，直接写出 $a$ 的取值范围."
+   ],
+   "solution": [
+    "化简：$2\\cos^2x-1=\\cos 2x$，所以 $f(x)=\\cos 2x\\sin 2x+\\frac12\\cos 4x=\\frac12\\sin 4x+\\frac12\\cos 4x=\\frac{\\sqrt2}{2}\\sin\\left(4x+\\frac{\\pi}{4}\\right)$.",
+    "(1) 最小正周期 $T=\\frac{2\\pi}{4}=\\frac{\\pi}{2}$. 由 $-\\frac{\\pi}{2}+2k\\pi\\leqslant 4x+\\frac{\\pi}{4}\\leqslant\\frac{\\pi}{2}+2k\\pi$ 得单调递增区间为 $\\left[-\\frac{3\\pi}{16}+\\frac{k\\pi}{2},\\ \\frac{\\pi}{16}+\\frac{k\\pi}{2}\\right]$，$k\\in\\mathbb{Z}$.",
+    "(2) $f(\\alpha)=\\frac{\\sqrt2}{2}$ 即 $\\sin\\left(4\\alpha+\\frac{\\pi}{4}\\right)=1$. 因为 $\\alpha\\in\\left(\\frac{\\pi}{2},\\pi\\right)$，$4\\alpha+\\frac{\\pi}{4}\\in\\left(\\frac{9\\pi}{4},\\frac{17\\pi}{4}\\right)$，所以 $4\\alpha+\\frac{\\pi}{4}=\\frac{5\\pi}{2}$，$\\alpha=\\frac{9\\pi}{16}$.",
+    "(3) 当 $x\\in\\left[0,\\frac{\\pi}{4}\\right]$ 时，$4x+\\frac{\\pi}{4}\\in\\left[\\frac{\\pi}{4},\\frac{5\\pi}{4}\\right]$，$\\sin\\left(4x+\\frac{\\pi}{4}\\right)\\in\\left[-\\frac{\\sqrt2}{2},1\\right]$，所以 $f(x)\\in\\left[-\\frac12,\\frac{\\sqrt2}{2}\\right]$. 恒成立需 $n\\leqslant-\\frac12$，$m\\geqslant\\frac{\\sqrt2}{2}$.",
+    "(4) 令 $u=4x+\\frac{\\pi}{4}$，$u$ 从 $-\\frac{\\pi}{4}$ 增至 $4a+\\frac{\\pi}{4}$，起点处 $f=-\\frac12$. ① 若 $u$ 恰到 $\\frac{\\pi}{4}$（$a=0$），最大值 $\\frac12$、最小值 $-\\frac12$，和为零；② 若 $u\\in\\left(\\frac{\\pi}{4},\\frac{3\\pi}{2}\\right)$，最大值 $>\\frac12$，而最小值 $\\geqslant-\\frac{\\sqrt2}{2}$ 且只有 $u=\\frac{3\\pi}{2}$ 时才等于 $-\\frac{\\sqrt2}{2}$，此时和不为零；③ 若 $u\\geqslant\\frac{3\\pi}{2}$，最大值 $\\frac{\\sqrt2}{2}$、最小值 $-\\frac{\\sqrt2}{2}$，和为零，即 $a\\geqslant\\frac{5\\pi}{16}$. 所以 $a=0$ 或 $a\\geqslant\\frac{5\\pi}{16}$."
+   ],
+   "answer": "(1) $T=\\frac{\\pi}{2}$，增区间 $\\left[-\\frac{3\\pi}{16}+\\frac{k\\pi}{2},\\frac{\\pi}{16}+\\frac{k\\pi}{2}\\right]$；(2) $\\alpha=\\frac{9\\pi}{16}$；(3) $m\\geqslant\\frac{\\sqrt2}{2}$，$n\\leqslant-\\frac12$；(4) $a=0$ 或 $a\\geqslant\\frac{5\\pi}{16}$",
+   "check": "numeric: identity max error 7.7e-16; f(9pi/16)=0.70711; range on [0,pi/4] = [-0.5, 0.70711]; part (4) sampled a in {0, 0.1, 0.5, 0.9, 5pi/16, 1.2} -> true only for 0, 5pi/16, 1.2"
+  },
+  {
+   "no": "3",
+   "topic": "立体几何",
+   "stem": "如图，在四棱锥 $P-ABCD$ 中，底面 $ABCD$ 是矩形，$PA\\perp$ 平面 $ABCD$，$PA=AD=4$，$AB=2$. 以 $BD$ 的中点 $O$ 为球心，$BD$ 为直径的球面交 $PD$ 于点 $M$.",
+   "figure": "pyramid",
+   "parts": [
+    "求证：平面 $ABM\\perp$ 平面 $PCD$；",
+    "求直线 $PC$ 与平面 $ABM$ 所成的角的正弦值；",
+    "求点 $O$ 到平面 $ABM$ 的距离."
+   ],
+   "solution": [
+    "(1) $M$ 在以 $BD$ 为直径的球面上，所以 $BM\\perp MD$，即 $BM\\perp PD$. 又 $AB\\perp AD$，$AB\\perp PA$，所以 $AB\\perp$ 平面 $PAD$，$AB\\perp PD$. 而 $AB\\cap BM=B$，所以 $PD\\perp$ 平面 $ABM$. 又 $PD\\subset$ 平面 $PCD$，所以平面 $ABM\\perp$ 平面 $PCD$.",
+    "(2) 以 $A$ 为原点，$AB,AD,AP$ 为 $x,y,z$ 轴：$B(2,0,0)$，$C(2,4,0)$，$D(0,4,0)$，$P(0,0,4)$. 由 (1)，平面 $ABM$ 的法向量可取 $\\vec{PD}=(0,4,-4)$，即 $\\vec n=(0,1,-1)$. $\\vec{PC}=(2,4,-4)$，$\\sin\\theta=\\frac{|\\vec{PC}\\cdot\\vec n|}{|\\vec{PC}||\\vec n|}=\\frac{8}{6\\sqrt2}=\\frac{2\\sqrt2}{3}$.",
+    "(3) $O(1,2,0)$，$\\vec{AO}=(1,2,0)$，距离 $d=\\frac{|\\vec{AO}\\cdot\\vec n|}{|\\vec n|}=\\frac{2}{\\sqrt2}=\\sqrt2$."
+   ],
+   "answer": "(1) 见证明；(2) $\\frac{2\\sqrt2}{3}$；(3) $\\sqrt2$",
+   "check": "numeric (numpy): BM.DM=0, |OM|=R=sqrt5 (M = midpoint of PD), sin=0.942809 = 2sqrt2/3, distance=1.414214 = sqrt2, PD parallel to normal of ABM"
+  },
+  {
+   "no": "例3",
+   "topic": "概率统计",
+   "stem": "近年来，新能源汽车受到越来越多消费者的青睐．据统计，2021 年 12 月至 2022 年 5 月全国新能源市场三种车型月度零售销量数据如下（单位：万辆）：",
+   "table": {
+    "head": [
+     "",
+     "2021年12月",
+     "2022年1月",
+     "2月",
+     "3月",
+     "4月",
+     "5月"
+    ],
+    "rows": [
+     [
+      "轿车",
+      "28.4",
+      "21.3",
+      "15.4",
+      "26.0",
+      "16.7",
+      "21.0"
+     ],
+     [
+      "MPV",
+      "0.8",
+      "0.2",
+      "0.2",
+      "0.3",
+      "0.4",
+      "0.4"
+     ],
+     [
+      "SUV",
+      "18.1",
+      "13.7",
+      "11.7",
+      "18.1",
+      "11.3",
+      "14.9"
+     ]
+    ]
+   },
+   "parts": [
+    "从 2021 年 12 月至 2022 年 5 月中任选 1 个月份，求该月 MPV 零售销量超过这 6 个月该车型月度零售销量平均数的概率；",
+    "从 2022 年 1 月至 2022 年 5 月中任选 3 个月份，将其中 SUV 的月度零售销量相比上个月份增加的月份个数记为 $X$，求 $X$ 的分布列和数学期望 $E(X)$；",
+    "记 2021 年 12 月至 2022 年 5 月轿车月度零售销量数据的方差为 $s_1^2$，同期各月轿车与对应的 MPV 月度零售销量分别相加得到 6 个数据的方差为 $s_2^2$，写出 $s_1^2$ 与 $s_2^2$ 的大小关系．（结论不要求证明）"
+   ],
+   "solution": [
+    "(1) MPV 平均数 $\\bar x=\\frac{0.8+0.2+0.2+0.3+0.4+0.4}{6}=\\frac{2.3}{6}\\approx0.383$. 超过平均数的月份为 12 月、4 月、5 月，共 3 个，所以 $P=\\frac{3}{6}=\\frac12$.",
+    "(2) 2022 年 1–5 月 SUV 与上月相比：1 月减、2 月减、3 月增、4 月减、5 月增，增加的月份有 2 个（3 月、5 月）. 从 5 个月中任选 3 个，$X$ 服从超几何分布，可能取值 0, 1, 2：$P(X=0)=\\frac{C_3^3}{C_5^3}=\\frac{1}{10}$，$P(X=1)=\\frac{C_2^1C_3^2}{C_5^3}=\\frac{6}{10}=\\frac35$，$P(X=2)=\\frac{C_2^2C_3^1}{C_5^3}=\\frac{3}{10}$. $E(X)=0\\cdot\\frac1{10}+1\\cdot\\frac35+2\\cdot\\frac3{10}=\\frac65$.",
+    "(3) $s_1^2<s_2^2$."
+   ],
+   "answer": "(1) $\\frac12$；(2) $X$ 的分布列 $P(X=0)=\\frac1{10}$，$P(X=1)=\\frac35$，$P(X=2)=\\frac3{10}$，$E(X)=\\frac65$；(3) $s_1^2<s_2^2$",
+   "check": "numeric: MPV mean 0.3833 -> 3 of 6 above; SUV increases = [Mar, May]; enumerated C(5,3)=10 triples -> X counts {0:1, 1:6, 2:3}, E=1.2; population variances s1^2=21.399, s2^2=22.629"
+  }
+ ]
+}
