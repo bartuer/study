@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>词根卡片 · ject（扔）</title>
+<title>词根卡片</title>
 <!-- owner 23:38Z (translated): "a map is hard to operate.  The right form: words sharing a root become one SET OF CARDS;
      flip a card and its back shows a high-quality WebGL 3D animation of the word's meaning, with Chinese narration; the
      front speaks the word's meaning in Chinese, then a pile of same-root words for the user to pick from."
@@ -44,7 +44,7 @@ h1 { font-size: 1.15rem; margin: 0; } #intro { font-size: .95rem; opacity: .8; }
 #done { text-align: center; font-size: 1.2rem; } [hidden] { display: none !important; }
 </style>
 <div id="app">
-<h1>词根卡片 · <span id="root">ject</span>（<span id="rootzh">扔</span>）</h1>
+<h1>词根卡片 · <span id="root"></span>（<span id="rootzh"></span>）</h1><div id="sets" style="display:flex;gap:.4rem;flex-wrap:wrap"></div>
 <div id="intro"></div><button id="introB" style="align-self:flex-start;font:inherit;padding:.35rem .8rem;border-radius:.6rem">🔊 听这一套的说明</button>
 <div class="dots" id="dots"></div>
 <div class="scene3d"><div class="card" id="card">
@@ -69,18 +69,16 @@ h1 { font-size: 1.15rem; margin: 0; } #intro { font-size: .95rem; opacity: .8; }
 <script type="module">
 import * as THREE from "three";
 const $ = id => document.getElementById(id);
-const PILE = await (await fetch("bank/pile-ject.json")).json();
-// Chinese meaning (front, spoken) + why (back, spoken) per card -- the same strings were prerendered by bin/tts.py --lines
-const CARDS = {
-  reject:  ["拒绝", "往回扔：别人递过来的东西，你把它扔回去，就是拒绝。", "back"],
-  project: ["项目；投射", "往前扔：把想法向前抛到未来，就是一个项目；把光往前投，就是投射。", "forward"],
-  object:  ["物体；反对", "挡在面前扔：扔到你面前、挡住你的东西是物体；把话扔向对方的观点，就是反对。", "against"],
-  subject: ["学科；主题；受支配的", "往下扔：被扔到别人下面、受人支配；你被放在一门课下面学，就是学科。", "under"],
-  inject:  ["注射；注入", "往里扔：把药扔进身体里，就是注射。", "into"],
-  eject:   ["弹出；驱逐", "往外扔：把东西从里面扔出去，就是弹出或驱逐。", "out"],
-};
-const INTRO = "这一套卡片的词根都是 ject，意思是扔。前缀决定往哪个方向扔。听到意思以后，从下面的同词根单词里选出对的那个。";
-const words = PILE.words.filter(w => CARDS[w.word]).map(w => ({ ...w, zh: CARDS[w.word][0], why: CARDS[w.word][1], dir: CARDS[w.word][2] }));
+// owner 23:49Z "another root, please": the page is data-driven -- ?set=<id> loads lab/bank/cards-<id>.json
+// {id, root, root_zh, verb: throw|carry, intro, cards:[{word, split:[pre,root,suf], ipa, zh, why, dir}]}
+const SETS = ["ject", "port"];
+const SET = new URLSearchParams(location.search).get("set") || "ject";
+const PILE = await (await fetch(`bank/cards-${SETS.includes(SET) ? SET : "ject"}.json`)).json();
+const INTRO = PILE.intro;
+$("root").textContent = PILE.root; $("rootzh").textContent = PILE.root_zh; document.title = `词根卡片 · ${PILE.root}（${PILE.root_zh}）`;
+$("sets").replaceChildren(...SETS.map(id => { const a = document.createElement("a"); a.href = `?set=${id}`; a.textContent = id === "ject" ? "ject 扔" : "port 搬运";
+  a.style.cssText = "padding:.2rem .6rem;border-radius:.5rem;border:1px solid #8886;text-decoration:none;color:inherit" + (id === PILE.id ? ";background:#3b82f622;font-weight:700" : ""); return a; }));
+const words = PILE.cards.map(c => ({ ...c, prefix: c.split[0], root: c.split[1], suffix: c.split[2] ? [c.split[2]] : [] }));
 $("intro").textContent = INTRO;
 const say = t => window.clip ? clip.play(t) : Promise.resolve("none");
 let k = 0, picks = 0, firstTry = 0, flips = 0, tried = new Set(), result = [];
@@ -114,6 +112,10 @@ const shelf = new THREE.Mesh(new THREE.BoxGeometry(3.4, .16, 2), M(0x64748b)); s
 const giver = new THREE.Group(); scene.add(giver);
 { const b = new THREE.Mesh(new THREE.CapsuleGeometry(.36, 1.05, 8, 16), M(0x16a34a)); b.position.y = 1.15; b.castShadow = true; giver.add(b);
   const h = new THREE.Mesh(new THREE.SphereGeometry(.3, 24, 16), M(0xf2c9a0)); h.position.y = 2.15; giver.add(h); }
+// port (carry) props: a crate instead of the ball, a river to cross, a raised platform held from below
+const crate = new THREE.Mesh(new THREE.BoxGeometry(.6, .5, .5), M(0xc2873a)); crate.castShadow = true; scene.add(crate);
+const river = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 6), M(0x3b82f6, { transparent: true, opacity: .75, roughness: .2 })); river.rotation.x = -Math.PI / 2; river.position.set(0, .02, 0); scene.add(river);
+const plank = new THREE.Mesh(new THREE.BoxGeometry(2.6, .12, .9), M(0x8b5a2b)); plank.position.set(0, .3, 0); plank.castShadow = plank.receiveShadow = true; scene.add(plank);
 const arrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, .05, 1.6), 3, 0x1d4ed8, .5, .3); scene.add(arrow);
 // direction -> keyframes for the ball (world points) + which props show + man x
 const P = (x, y, z = 0) => new THREE.Vector3(x, y, z);
@@ -125,8 +127,21 @@ const PLAN = {
   into:     { manX: -2.6, props: ["box"], boxX: 2.6, path: [P(-2.18, 1.95), P(-2.18, 1.95), P(-.2, 3.6), P(1.6, 3.4), P(2.6, 1.9), P(2.6, .25)], arrow: [1] },
   out:      { manX: 2.6, props: ["box"], boxX: 2.6, path: [P(2.6, .3), P(2.6, .3), P(2.6, 2.2), P(1.2, 3.6), P(-1.2, 2.6), P(-3, .2)], arrow: [-1] },
 };
+// carry (port): the figure WALKS holding the crate; manPath = where the figure goes, crate rides at chest height
+const CARRY = {
+  into:    { props: ["box"], boxX: 2.8, man: [-3.6, 1.6], crate: [P(-3.0, 1.5), P(1.0, 1.5), P(2.8, 1.9), P(2.8, .4)], arrow: [1] },
+  out:     { props: ["box"], boxX: -2.2, man: [-1.6, 3.6], crate: [P(-2.2, .4), P(-2.2, 1.9), P(-.6, 1.5), P(4.2, 1.5)], arrow: [1] },
+  across:  { props: ["river"], man: [-3.8, 3.8], crate: [P(-3.2, 1.5), P(-1.2, 1.6), P(1.2, 1.6), P(4.4, 1.5)], arrow: [1] },
+  under:   { props: ["shelf"], man: [2.6, 2.6], crate: [P(2.6, 2.9), P(2.6, 2.9), P(2.6, 2.9), P(2.6, 2.9)], arrow: [0], hold: "up" },
+  back:    { props: ["giver"], giverX: -4.2, man: [-3.2, 2.8], crate: [P(-2.6, 1.5), P(-.2, 1.5), P(2.0, 1.5), P(3.4, 1.5)], arrow: [1] },
+  able:    { props: [], man: [-2.4, 2.4], crate: [P(-1.8, 1.5), P(0, 1.55), P(1.4, 1.5), P(3.0, 1.5)], arrow: [1], light: true },
+};
 let plan = PLAN.back, t0 = 0, anim = false, curve = null;
+let carry = null;
 function setup(dir) {
+  const isCarry = PILE.verb === "carry"; ball.visible = !isCarry; crate.visible = isCarry; river.visible = plank.visible = false;
+  if (isCarry) return setupCarry(dir);
+  carry = null;
   plan = PLAN[dir]; man.position.x = plan.manX; man.rotation.y = plan.arrow[0] < 0 ? Math.PI : 0;
   wall.visible = plan.props.includes("wall"); shelf.visible = plan.props.includes("shelf"); box.visible = plan.props.includes("box"); giver.visible = plan.props.includes("giver");
   if (box.visible) box.position.x = plan.boxX; if (giver.visible) { giver.position.x = plan.giverX; giver.rotation.y = Math.PI; }
@@ -136,11 +151,33 @@ function setup(dir) {
   arrow.setDirection(new THREE.Vector3(plan.arrow[0], 0, 0)); arrow.position.set(plan.arrow[0] > 0 ? -1.5 : 1.5, .05, 1.8);
   ball.position.copy(plan.path[0]); shoulder.rotation.z = 0; t0 = performance.now(); anim = true;
 }
+function setupCarry(dir) {
+  carry = CARRY[dir]; plan = { arrow: carry.arrow };
+  wall.visible = false; shelf.visible = carry.props.includes("shelf"); box.visible = carry.props.includes("box"); giver.visible = carry.props.includes("giver");
+  river.visible = plank.visible = carry.props.includes("river");
+  if (box.visible) box.position.x = carry.boxX; if (giver.visible) { giver.position.x = carry.giverX; giver.rotation.y = 0; }
+  man.visible = true; man.rotation.y = 0; man.position.x = carry.man[0];
+  if (dir === "under") { shelf.position.set(2.6, 3.3, 0); } else shelf.position.set(2.6, 1.9, 0);
+  curve = new THREE.CatmullRomCurve3(carry.crate); const pts = curve.getPoints(80);
+  trail.geometry.setFromPoints(pts); trail.computeLineDistances(); trail.geometry.setDrawRange(0, 0);
+  if (carry.arrow[0]) { arrow.visible = true; arrow.setDirection(new THREE.Vector3(carry.arrow[0], 0, 0)); arrow.position.set(-1.5, .05, 1.8); }
+  else { arrow.visible = true; arrow.setDirection(new THREE.Vector3(0, 1, 0)); arrow.position.set(3.4, .2, .8); }
+  crate.position.copy(carry.crate[0]); crate.scale.setScalar(carry.light ? .7 : 1); shoulder.rotation.z = 0; t0 = performance.now(); anim = true;
+}
 const DUR = 2600;
 let frames = 0;
 renderer.setAnimationLoop(() => {
   const r = cv.getBoundingClientRect(); if (r.width && (cv.width !== Math.round(r.width * renderer.getPixelRatio()))) { renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
-  if (anim && curve) { const p = Math.min(1, (performance.now() - t0) / DUR);
+  if (anim && carry) { const p = Math.min(1, (performance.now() - t0) / DUR), e = p * p * (3 - 2 * p);
+    man.position.x = carry.man[0] + (carry.man[1] - carry.man[0]) * e;
+    body.position.y = 1.2 + Math.abs(Math.sin(p * Math.PI * 6)) * (carry.man[0] === carry.man[1] ? 0 : .06);   // walking bob
+    shoulder.rotation.z = carry.hold === "up" ? -2.9 : -1.3;                                                   // arms up under a shelf / forward
+    if (carry.hold === "up") { shelf.position.y = 3.3 + Math.sin(p * Math.PI) * .15; crate.position.set(2.6, shelf.position.y + .33, 0); }
+    else crate.position.copy(curve.getPoint(e));
+    trail.geometry.setDrawRange(0, Math.floor(81 * e));
+    cam.position.x = Math.sin((performance.now() - t0) / 4000) * 1.2; cam.lookAt(0, 1.4, 0);
+    if (p >= 1) anim = false; }
+  else if (anim && curve) { const p = Math.min(1, (performance.now() - t0) / DUR);
     // wind-up then throw: the arm swings during the first 30 %
     const a = p < .18 ? -1.9 * (p / .18) : p < .32 ? -1.9 + 3.2 * ((p - .18) / .14) : 1.3 - .9 * Math.min(1, (p - .32) / .3);
     shoulder.rotation.z = man.rotation.y ? -a : a;
@@ -158,7 +195,7 @@ function show(i) {
   dots.forEach((d, j) => d.classList.toggle("cur", j === k)); $("pos").textContent = `${k + 1} / ${words.length}`;
   const order = words.map(x => x.word).sort(() => Math.random() - .5);
   $("choices").replaceChildren(...order.map(o => { const b = document.createElement("button"); b.textContent = o; b.onclick = () => pick(o, b); return b; }));
-  const split = (w.prefix ? `<b>${w.prefix}</b>.` : "") + w.root + (w.suffix?.length ? "." + w.suffix.join(".") : "");
+  const split = (w.prefix ? `<b>${w.prefix}</b>.` : "") + w.root + (w.suffix?.length ? ".<b>" + w.suffix.join(".") + "</b>" : "");
   $("bw").innerHTML = split; $("bipa").textContent = w.ipa || ""; $("bwhy").textContent = w.why;
 }
 async function speakFront() { const w = words[k]; $("meaning").textContent = w.zh; await say(w.zh); }
@@ -204,6 +241,6 @@ async function report() {
     metrics: { cards: words.length, first_try: firstTry, picks, flips, fps_frames: frames }, status: "complete" }) }); } catch {}
 }
 show(0);
-window.__rc = { words: words.map(w => w.word), state: () => ({ k, firstTry, picks, flips, ball: ball.position.toArray().map(v => +v.toFixed(2)), anim }) };
+window.__rc = { words: words.map(w => w.word), state: () => ({ k, firstTry, picks, flips, ball: (crate.visible ? crate : ball).position.toArray().map(v => +v.toFixed(2)), man: +man.position.x.toFixed(2), anim, verb: PILE.verb }) };
 </script>
 </html>

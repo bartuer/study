@@ -1,0 +1,81 @@
+{
+ "id": "port",
+ "root": "port",
+ "root_zh": "搬运",
+ "verb": "carry",
+ "intro": "这一套卡片的词根是 port，意思是搬、运。前缀告诉你往哪里搬，后缀 able 表示能被搬。听到意思以后，从下面的同词根单词里选出对的那个。",
+ "cards": [
+  {
+   "word": "import",
+   "split": [
+    "im",
+    "port",
+    ""
+   ],
+   "ipa": "[ɪmˈpɔːt]",
+   "zh": "进口；输入",
+   "why": "往里搬：把货物从国外搬进来，就是进口。im 就是 in，往里。",
+   "dir": "into"
+  },
+  {
+   "word": "export",
+   "split": [
+    "ex",
+    "port",
+    ""
+   ],
+   "ipa": "[ɪkˈspɔːt]",
+   "zh": "出口；输出",
+   "why": "往外搬：把货物从国内搬出去，就是出口。ex 是往外。",
+   "dir": "out"
+  },
+  {
+   "word": "transport",
+   "split": [
+    "trans",
+    "port",
+    ""
+   ],
+   "ipa": "[trænsˈpɔːt]",
+   "zh": "运输",
+   "why": "跨过去搬：把东西从河这边搬到河那边，就是运输。trans 是跨越。",
+   "dir": "across"
+  },
+  {
+   "word": "support",
+   "split": [
+    "sup",
+    "port",
+    ""
+   ],
+   "ipa": "[səˈpɔːt]",
+   "zh": "支持；赞助",
+   "why": "在下面托着搬：从下面把东西托起来，就是支持。sup 就是 sub，在下面。",
+   "dir": "under"
+  },
+  {
+   "word": "report",
+   "split": [
+    "re",
+    "port",
+    ""
+   ],
+   "ipa": "[rɪˈpɔːt]",
+   "zh": "报道；报告",
+   "why": "往回搬：把外面发生的消息搬回来，就是报道、报告。re 是往回。",
+   "dir": "back"
+  },
+  {
+   "word": "portable",
+   "split": [
+    "",
+    "port",
+    "able"
+   ],
+   "ipa": "[ˈpɔːtəb(ə)l]",
+   "zh": "便携的；手提的",
+   "why": "能被搬走的：port 加上 able，能搬的，就是便携的。这一张看的是后缀。",
+   "dir": "able"
+  }
+ ]
+}

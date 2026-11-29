@@ -1,0 +1,81 @@
+{
+ "id": "ject",
+ "root": "ject",
+ "root_zh": "扔",
+ "verb": "throw",
+ "intro": "这一套卡片的词根都是 ject，意思是扔。前缀决定往哪个方向扔。听到意思以后，从下面的同词根单词里选出对的那个。",
+ "cards": [
+  {
+   "word": "reject",
+   "split": [
+    "re",
+    "ject",
+    ""
+   ],
+   "ipa": "[rɪˈdʒekt]",
+   "zh": "拒绝",
+   "why": "往回扔：别人递过来的东西，你把它扔回去，就是拒绝。",
+   "dir": "back"
+  },
+  {
+   "word": "project",
+   "split": [
+    "pro",
+    "ject",
+    ""
+   ],
+   "ipa": "[ˈprɔdʒekt]",
+   "zh": "项目；投射",
+   "why": "往前扔：把想法向前抛到未来，就是一个项目；把光往前投，就是投射。",
+   "dir": "forward"
+  },
+  {
+   "word": "object",
+   "split": [
+    "ob",
+    "ject",
+    ""
+   ],
+   "ipa": "[ˈɔbdʒɪkt]",
+   "zh": "物体；反对",
+   "why": "挡在面前扔：扔到你面前、挡住你的东西是物体；把话扔向对方的观点，就是反对。",
+   "dir": "against"
+  },
+  {
+   "word": "subject",
+   "split": [
+    "sub",
+    "ject",
+    ""
+   ],
+   "ipa": "[ˈsʌbdʒɪkt]",
+   "zh": "学科；主题；受支配的",
+   "why": "往下扔：被扔到别人下面、受人支配；你被放在一门课下面学，就是学科。",
+   "dir": "under"
+  },
+  {
+   "word": "inject",
+   "split": [
+    "in",
+    "ject",
+    ""
+   ],
+   "ipa": "[ɪnˈdʒekt]",
+   "zh": "注射；注入",
+   "why": "往里扔：把药扔进身体里，就是注射。",
+   "dir": "into"
+  },
+  {
+   "word": "eject",
+   "split": [
+    "e",
+    "ject",
+    ""
+   ],
+   "ipa": "[iˈdʒekt]",
+   "zh": "弹出；驱逐",
+   "why": "往外扔：把东西从里面扔出去，就是弹出或驱逐。",
+   "dir": "out"
+  }
+ ]
+}
