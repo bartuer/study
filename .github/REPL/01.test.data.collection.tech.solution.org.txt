@@ -122,6 +122,10 @@
   :decision: realtime voice v1 = on-device Web Speech in the page; the recognized text is just another answer
     field (=input:"voice"=).  Cluster streaming ASR (reuse the Teams meeting path) only if B/C measurements show
     browser ASR is too slow (> 1 s) or too wrong (> 10 % on the deck's words).
+  :rejected: a page-built realtime audio channel (WebRTC / WebSocket audio stream to the cluster) --
+    :USER_VERBATIM_2026-11-29T07:52Z: (u4, Feishu study group, translated from Chinese) "WebRTC and the like are not
+    needed, because Lark itself can hold meetings."  Live spoken sessions use a Lark meeting (the same path the
+    Teams meeting worker uses for spoken questions); pages only do on-device ASR (Web Speech / in-page models).
   :decision: PDF scenario = the student sends photos/screenshots of the marked-up PDF into the Lark group (as now);
     the grader is the existing agentic backend pattern (cj03_chhk_u4 brief: grade from image, weak points).  It
     writes one attempt line per question.
