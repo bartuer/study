@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study foundation probe</title>
+<style>
+  body { font: 16px system-ui; max-width: 960px; margin: auto; padding: 1rem; }
+  button, select { font: inherit; padding: .6rem; margin: .3rem 0; }
+  table { border-collapse: collapse; width: 100%; overflow-wrap: anywhere; }
+  th, td { text-align: left; border: 1px solid #aaa; padding: .5rem; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  #pen { border: 2px dashed #888; padding: 2rem; touch-action: none; }
+</style>
+<h1>Foundation probe</h1>
+<p>Run in the browser being measured. Keep this page visible for five seconds.
+  API presence is not proof of working recognition, synthesis, or file sharing.
+  No audio is recorded or uploaded. Raw reports stay on the lab server.</p>
+<label>Browser container
+  <select id="container">
+    <option value="">Choose the actual browser</option>
+    <option value="mac-chrome">Mac Chrome</option>
+    <option value="mac-safari">Mac Safari</option>
+    <option value="ipad-safari">iPad Safari</option>
+    <option value="ipad-lark">iPad Lark webview</option>
+    <option value="ipad-wechat">iPad WeChat webview</option>
+  </select>
+</label>
+<button id="run">Run probe</button>
+<button id="mic">Test microphone permission</button>
+<button id="send" disabled>Send report</button>
+<p id="status" role="status" aria-live="polite">Choose a browser and run the probe.</p>
+<div id="pen">Touch here with a pen to measure pointerType. Finger input is not pen support.</div>
+<table><thead><tr><th>Feature</th><th>Measured result</th></tr></thead><tbody id="results"></tbody></table>
+<details><summary>Report JSON</summary><pre id="json"></pre></details>
+<script>
+"use strict";
+const containers = ["mac-chrome", "mac-safari", "ipad-safari", "ipad-lark", "ipad-wechat"];
+let report = null;
+let running = false;
+let sending = false;
+let microphoneTesting = false;
+let revision = 0;
+const errorText = error => `${error.name || "Error"}: ${error.message || String(error)}`;
+
+function percentile(values, fraction) {
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted.length ? sorted[Math.max(0, Math.ceil(sorted.length * fraction) - 1)] : null;
+}
+
+function render() {
+  if (!report) return;
+  const body = document.getElementById("results");
+  body.replaceChildren();
+  for (const [name, value] of Object.entries(report.metrics)) {
+    const row = document.createElement("tr");
+    for (const text of [name, JSON.stringify(value)]) {
+      const cell = document.createElement("td");
+      cell.textContent = text;
+      row.appendChild(cell);
+    }
+    body.appendChild(row);
+  }
+  document.getElementById("json").textContent = JSON.stringify(report, null, 2);
+}
+
+function voices() {
+  const available = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  return {
+    api: "speechSynthesis" in window,
+    observed: available.length ? "voices-listed" : "no-voices-yet",
+    total: available.length,
+    en: available.filter(voice => /^en(?:-|$)/i.test(voice.lang)).length,
+    zh: available.filter(voice => /^zh(?:-|$)/i.test(voice.lang)).length,
+    synthesis: "not-tested"
+  };
+}
+
+function webgl() {
+  const canvas = document.createElement("canvas");
+  const gl = canvas.getContext("webgl2");
+  if (!gl) return { available: false };
+  const names = ["VERSION", "SHADING_LANGUAGE_VERSION", "VENDOR", "RENDERER",
+    "MAX_TEXTURE_SIZE", "MAX_CUBE_MAP_TEXTURE_SIZE", "MAX_RENDERBUFFER_SIZE",
+    "MAX_VERTEX_ATTRIBS", "MAX_TEXTURE_IMAGE_UNITS", "MAX_DRAW_BUFFERS", "MAX_SAMPLES"];
+  const params = Object.fromEntries(names.map(name => [name, gl.getParameter(gl[name])]));
+  const limits = gl.getParameter(gl.MAX_VIEWPORT_DIMS);
+  params.MAX_VIEWPORT_DIMS = Array.from(limits);
+  const lose = gl.getExtension("WEBGL_lose_context");
+  if (lose) lose.loseContext();
+  return { available: true, params };
+}
+
+async function webgpu() {
+  if (!navigator.gpu) return { api: false, adapter: false };
+  const adapter = await navigator.gpu.requestAdapter();
+  if (!adapter) return { api: true, adapter: false };
+  const limits = {};
+  for (const name in adapter.limits) {
+    if (typeof adapter.limits[name] === "number") limits[name] = adapter.limits[name];
+  }
+  const features = Array.from(adapter.features);
+  return { api: true, adapter: true, limits, features, shader_f16: features.includes("shader-f16") };
+}
+
+function wasm() {
+  if (typeof WebAssembly === "undefined") return { api: false, simd: false, threads: false };
+  const simd = WebAssembly.validate(new Uint8Array([
+    0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11
+  ]));
+  let sharedMemory = false;
+  let sharedModule = false;
+  let error = null;
+  try {
+    new WebAssembly.Memory({ initial: 1, maximum: 1, shared: true });
+    sharedMemory = true;
+    const module = new WebAssembly.Module(new Uint8Array([
+      0,97,115,109,1,0,0,0,5,4,1,3,1,1
+    ]));
+    new WebAssembly.Instance(module);
+    sharedModule = true;
+  } catch (failure) {
+    error = errorText(failure);
+  }
+  return {
+    api: true, simd, shared_memory: sharedMemory, shared_module: sharedModule,
+    shared_array_buffer: typeof SharedArrayBuffer !== "undefined",
+    threads: sharedModule && typeof SharedArrayBuffer !== "undefined" && self.crossOriginIsolated === true,
+    execution: "shared-module-instantiated; worker-throughput-not-tested", error
+  };
+}
+
+function frames() {
+  return new Promise(resolve => {
+    const deltas = [];
+    let start = null;
+    let previous = null;
+    let frame = null;
+    let finished = false;
+    function finish(status, elapsed) {
+      if (finished) return;
+      finished = true;
+      if (frame !== null) cancelAnimationFrame(frame);
+      document.removeEventListener("visibilitychange", visibility);
+      resolve({ status, duration_ms: elapsed, samples: deltas.length,
+        p50_ms: percentile(deltas, .5), p95_ms: percentile(deltas, .95) });
+    }
+    function visibility() {
+      if (document.hidden) finish("interrupted-hidden", previous === null ? 0 : previous - start);
+    }
+    function tick(timestamp) {
+      if (start === null) start = timestamp;
+      if (previous !== null) deltas.push(timestamp - previous);
+      previous = timestamp;
+      if (timestamp - start >= 5000) finish("complete", timestamp - start);
+      else frame = requestAnimationFrame(tick);
+    }
+    document.addEventListener("visibilitychange", visibility);
+    if (document.hidden) finish("not-measured-hidden", 0);
+    else frame = requestAnimationFrame(tick);
+  });
+}
+
+async function send() {
+  if (!report || running || sending || microphoneTesting) return;
+  report.container = document.getElementById("container").value;
+  if (!containers.includes(report.container)) {
+    document.getElementById("status").textContent = "Choose the actual browser before sending.";
+    return;
+  }
+  sending = true;
+  document.getElementById("send").disabled = true;
+  const sentRevision = revision;
+  render();
+  try {
+    const response = await fetch("/report", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report)
+    });
+    if (!response.ok) throw new Error(`POST /report: HTTP ${response.status}`);
+    document.getElementById("status").textContent = sentRevision === revision
+      ? "Report saved on the lab server." : "Report saved; send again to include new interaction results.";
+  } catch (error) {
+    document.getElementById("status").textContent = `Report not saved: ${errorText(error)}. Send again to retry.`;
+  } finally {
+    sending = false;
+    document.getElementById("send").disabled = running;
+  }
+}
+
+async function run() {
+  if (running || sending || microphoneTesting) return;
+  running = true;
+  document.getElementById("run").disabled = true;
+  document.getElementById("send").disabled = true;
+  document.getElementById("mic").disabled = true;
+  document.getElementById("status").textContent = "Measuring. Keep the page visible for five seconds.";
+  const media = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  report = {
+    kind: "foundation", schema_version: 1, timestamp: new Date().toISOString(),
+    container: document.getElementById("container").value,
+    user_agent: navigator.userAgent, platform: navigator.platform,
+    metrics: {
+      environment: { secure_context: self.isSecureContext, cross_origin_isolated: self.crossOriginIsolated,
+        hardware_concurrency: navigator.hardwareConcurrency, max_touch_points: navigator.maxTouchPoints },
+      webnn: { api: !!navigator.ml, context: "not-tested" },
+      tts: voices(),
+      asr: { api: !!(window.SpeechRecognition || window.webkitSpeechRecognition), recognition: "not-tested" },
+      microphone: { api: media, permission: "not-tested" },
+      share_files: { api: typeof navigator.canShare === "function", can_share: false, sharing: "not-tested" },
+      pointer: { api: "PointerEvent" in window, types_observed: [], pen: "not-tested" },
+      webgl2: { status: "measuring" }, webgpu: { status: "measuring" },
+      wasm: { status: "measuring" }, frame_time: { status: "measuring" }
+    }
+  };
+  revision++;
+  const frameMeasurement = frames();
+  for (const [name, probe] of [["webgl2", webgl], ["wasm", wasm]]) {
+    try { report.metrics[name] = probe(); }
+    catch (error) { report.metrics[name] = { error: errorText(error) }; }
+  }
+  try {
+    if (typeof navigator.canShare === "function") {
+      report.metrics.share_files.can_share = navigator.canShare({
+        files: [new File(["Study probe"], "study-probe.txt", { type: "text/plain" })]
+      });
+    }
+  } catch (error) { report.metrics.share_files.error = errorText(error); }
+  render();
+  const gpuMeasurement = webgpu().catch(error => ({ error: errorText(error) }));
+  [report.metrics.webgpu, report.metrics.frame_time] = await Promise.all([gpuMeasurement, frameMeasurement]);
+  report.metrics.tts = voices();
+  running = false;
+  document.getElementById("run").disabled = false;
+  document.getElementById("send").disabled = false;
+  document.getElementById("mic").disabled = !media;
+  document.getElementById("status").textContent = "Probe complete. Test microphone and pen if needed, then send.";
+  render();
+  if (containers.includes(report.container)) await send();
+}
+
+document.getElementById("run").addEventListener("click", run);
+document.getElementById("send").addEventListener("click", send);
+document.getElementById("mic").addEventListener("click", async () => {
+  if (!report || running || microphoneTesting || !navigator.mediaDevices) return;
+  microphoneTesting = true;
+  const button = document.getElementById("mic");
+  button.disabled = true;
+  document.getElementById("run").disabled = true;
+  document.getElementById("send").disabled = true;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream.getTracks().forEach(track => track.stop());
+    report.metrics.microphone.permission = "granted; stream-opened-and-stopped";
+  } catch (error) {
+    report.metrics.microphone.permission = errorText(error);
+  } finally {
+    microphoneTesting = false;
+    button.disabled = false;
+    document.getElementById("run").disabled = false;
+    document.getElementById("send").disabled = sending;
+  }
+  revision++;
+  render();
+  document.getElementById("status").textContent = "Microphone result updated; send report to save it.";
+});
+document.getElementById("pen").addEventListener("pointerdown", event => {
+  if (!report) return;
+  const pointer = report.metrics.pointer;
+  if (!pointer.types_observed.includes(event.pointerType)) pointer.types_observed.push(event.pointerType);
+  if (event.pointerType === "pen") pointer.pen = "observed";
+  revision++;
+  render();
+  document.getElementById("status").textContent = "Pointer result updated; send report to save it.";
+});
+if (window.speechSynthesis) window.speechSynthesis.addEventListener("voiceschanged", () => {
+  if (!report) return;
+  report.metrics.tts = voices();
+  revision++;
+  render();
+});
+</script>
+</html>
