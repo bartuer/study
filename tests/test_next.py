@@ -150,6 +150,35 @@ class NextTests(unittest.TestCase):
         self.assertEqual(head, remote)
         print(f"lark_roundtrip=PASS attempts=4 push_rc=0 cli_query_s={elapsed:.4f} "
               f"summary_bytes={len(report.stdout.encode())} mastered_absent=PASS")
+        deck = {"student": "synthetic", "deck": "html-sample", "mode": "flip",
+                "items": [{"item": f"word-{i}", "prompt": f"word {i}",
+                           "expected": f"meaning {i}"} for i in range(50)]}
+        deck_file, html, result = (root / name for name in ("deck.json", "deck.html", "result.json"))
+        deck_file.write_text(json.dumps(deck))
+        study = Path(sys.path[0]).parent
+        run(sys.executable, str(study / "bin/gen.py"), "flashcard", str(deck_file),
+            "-o", str(html))
+        run("node", str(study / "templates/flashcard.test.cjs"), str(html), str(result))
+        sample = json.loads(result.read_text())
+        repeated = [dict(a, id=f"{a['id']}-{repeat}")
+                    for repeat in range(3) for a in sample["attempts"]]
+        result.write_text(json.dumps({"attempts": repeated}))
+        recorded = run(sys.executable, recorder, "--repo", str(repo),
+                       "--result-json", str(result))
+        self.assertIn("150 written, 0 rejected, push rc=0", recorded.stdout)
+        started = time.perf_counter()
+        output = run(sys.executable, script, "synthetic", "html-sample",
+                     "--repo", str(repo), "-n", "50")
+        elapsed = time.perf_counter() - started
+        selected = json.loads(output.stdout)
+        self.assertEqual({a["item"] for a in selected["items"]},
+                         {f"word-{i}" for i in range(1, 50, 2)})
+        self.assertLess(elapsed, 2)
+        deck_file.write_text(output.stdout)
+        run(sys.executable, str(study / "bin/gen.py"), "flashcard", str(deck_file),
+            "-o", str(html))
+        print(f"c4_sample=PASS attempts=150 mastered_skipped=25 next_items=25 "
+              f"cli_query_s={elapsed:.4f} gen_contract=PASS")
 
 
 if __name__ == "__main__":
