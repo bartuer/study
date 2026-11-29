@@ -38,7 +38,7 @@
     verdict "rung 1 enough | use runtime X + model Y" in fix.archive/04; plan 01 C adopts a rung-2 model only from
     that file.  01 C.0 (capability probe) is executed HERE as Phase B; 01 C.0 is done when 02 B is done.
 
-* Goal [2/4]
+* Goal [2/5]
   :USER_VERBATIM_2026-11-29T05:21Z: "I remember huggingface also has such in browser model inference name candle?
     similar to transformer.js or ONNX, /org_plan 02.in.page.state.of.art.model.inference.org.txt we can first explore
     the foundation tech like WebGPU, WebGL and other tech, not forget make 01 and 02 can parallel exec_plan, I am on a
@@ -51,6 +51,9 @@
         ASR/TTS, mic, share(files), pointer pen, frame time.
   - [ ] G3 fix.archive/04.in.page.runtimes.md: the same 3 tasks (ASR, TTS, OCR-one-word) run on >= 2 runtimes
         each, with load size, first-result latency, steady latency, accuracy on our test set; one verdict per task.
+  - [ ] G5 voice production quality (Phase V): English keeps the current voice; Chinese narration of prose, classical
+        poems and maths explanations is lively enough that the owner picks it over today's Kokoro v1.1-zh in a blind
+        A/B; English explanations of maths/physics problems exist for listening practice.
   - [ ] G4 handwriting flow (Phase H): scanned problems and the student's handwritten answers both become LaTeX in
         the bank / attempt log; a problem page renders, hides/shows solutions and prints a clean PDF.
 
@@ -130,6 +133,8 @@
       from Chinese) "TTS does not need testing, only ASR."
     :decision: TTS stays rung 1 (speechSynthesis; 02 B measured 2 zh / 25 en voices in iPad Lark).  Kokoro bench
       removed from scope; revisit only if a student rejects the built-in voice.
+    :superseded: by Phase V (owner 11:46Z voice plan + 13:53-13:56Z "Chinese TTS still not good enough"): English =
+      Kokoro in-page (lab/kokoro.html, 14ce384), Chinese = prerendered on the backend.  Quality work is in Phase V.
   - [ ] C.4 OCR one handwritten word: TrOCR-small (Transformers.js) vs Candle (if a usable model exists) --
         skip and record "not needed" if plan 01 has no instant-spell-check template by then.
   - [ ] C.5 fix.archive/04.in.page.runtimes.md: table per task x runtime x browser + one verdict per task against
@@ -185,9 +190,65 @@
         =fix.archive/06.scan-to-bank.md= (transcribe, numeric check, figure as SVG, never trust OCR for formulas).
     :test_tool: =problem.html?bank=<new id>= renders with 0 MathJax errors; solutions carry check notes.
 
+* TODO Phase V -- voice production quality (Chinese narration + English explanations) [1/6]
+  :needs: {"tier":"wsl","lane":"ghe"}
+  :after: B
+  :USER_VERBATIM_2026-11-29T13:53Z: (owner, Feishu study group, translated from Chinese) "Handwriting and formula
+    recognition are good now, and English speech synthesis is very good, but the Chinese voice still isn't -- can you
+    find Chinese TTS online that is especially good, like iFlytek?"
+  :USER_VERBATIM_2026-11-29T13:54Z: "Keep the English voice as it is, but Chinese needs improving, especially reciting
+    prose and classical poems -- if it is this stiff it is no fun -- and explaining maths problems also needs a very
+    lively voice."  13:54Z: "We could also try explaining maths and physics problems in English; it doubles as
+    listening practice."  13:54Z: "Put all these production-quality items into the plan, with matching experiments."
+    13:56Z: "Self-host first, and I'll go get an account.  If the self-hosted service is not slow we use it; also
+    check what Volcano Engine charges."
+  MEASURED so far (c16 CPU, Intel 8370C 16 vCPU, no GPU):
+    - today's Chinese = Kokoro v1.1-zh sid 4 via bin/tts.py (14ce384): RTF 0.37-0.41, ASR round-trip CER 0.15.
+    - 14:25Z A/B (c16_yiqine_2, b44f43; clips sent to the group): Kokoro RTF .4, MeloTTS zh_en .3, Matcha baker .04,
+      Qwen3-TTS 0.6B with a style prompt RTF 44.7 on CPU (needs a GPU -> plan 03 Spark).
+    - 13:54Z survey (c16_yiqine_1, 5b7a48): cloud = Volcano/Doubao TTS 2.0 (~1.3 CNY per 1k chars, to verify on the
+      official price page), iFlytek 超拟人, MiniMax HD, Azure; open = CosyVoice 2 0.5B, Qwen3-TTS 0.6B.
+  :decision: quality is judged by the OWNER's ears in a blind A/B on a fixed text set, not by a metric; ASR
+    round-trip CER is only a floor (a candidate must not be less intelligible than today: CER <= 0.15).
+  :decision: self-host first (owner 13:56Z); a cloud voice only after the owner supplies the account, and only for
+    text the brain authors (lessons, passages) -- never student data.  "Not slow" = prerender of one 300-char
+    passage finishes before the student opens the page: <= 30 s on the serving box (RTF <= 1 on ~60 s of audio).
+  :decision: English stays as is (Kokoro in-page / prerender, owner 13:54Z) -- V touches Chinese and the new
+    English-explanation lessons only.
+  :rejected: re-benching English voices -- owner said keep it.
+  - [X] V.1 first A/B on c16 CPU: Kokoro v1.1-zh vs MeloTTS vs Matcha vs Qwen3-TTS (style prompt); RTF measured,
+        clips in the group.  14:25Z c16_yiqine_2 (b44f43).
+  - [ ] V.2 fixed text set =lab/tts/ab/texts.json= (public, original or public-domain): 2 classical poems (e.g.
+        静夜思, 登高), 1 prose paragraph (朱自清《春》 opening), 1 maths explanation (平抛运动 steps from explain.html),
+        1 dialogue line with emotion.  One page =lab/ttsab.html= plays each text by every candidate with names
+        hidden (A/B/C...), the owner taps a preference per text; the page reports {text, choice, order} only.
+    :test_tool: the page loads all clips from c16 (0 external requests, headless), report row arrives per vote.
+  - [ ] V.3 self-hosted candidates beyond V.1, rendered on c16 CPU into the same page: CosyVoice 2 0.5B (zero-shot
+        timbre + instruct "朗诵 / 讲解" style), Qwen3-TTS 0.6B int8 if a CPU path reaches RTF <= 1; per candidate
+        record RTF, first-sentence latency, model size, licence, ASR round-trip CER.  A candidate needing a GPU is
+        handed to plan 03 Phase D (Spark) with the same text set -- no duplicate bench there.
+    :test_tool: one row per candidate in =fix.archive/07.zh.tts.quality.md= (RTF, CER, size, licence, GPU?).
+  - [ ] V.4 cloud price check + one paid sample (owner-gated): Volcano Engine (豆包语音合成) and iFlytek 超拟人
+        official price pages -> per-1k-character price, free tier, concurrency; estimate monthly cost for our use
+        (lessons + passages, est. chars/month from lab/tts/index.json growth).  Render the V.2 set ONLY after the
+        owner provides the account key (13:56Z "I'll go get an account"); key lives outside the repo.
+    :interrupt: owner: account / API key for Volcano Engine (and/or iFlytek) when ready.
+    :test_tool: price table with source URLs + date in fix.archive/07; cloud clips appear in ttsab.html as extra
+      hidden candidates.
+  - [ ] V.5 verdict + switch: the owner's A/B votes pick the Chinese voice per use (poem / prose / maths); bin/tts.py
+        gains that engine (self-hosted or cloud) behind the same lab/tts/<sha1>.m4a contract, so explain.html /
+        zhread.html change nothing; re-render the existing 21 lines.
+    :test_tool: owner picks the new voice blind on >= 4/5 texts over Kokoro v1.1-zh; ASR round-trip CER <= 0.15;
+      lab/tts/index.json shows the engine per clip.
+  - [ ] V.6 English explanations of maths/physics (owner 13:54Z, listening practice): explain.html lesson gets an
+        =lang: "en"= variant (same steps, English narration by Kokoro English, subtitles in English with a 中文 toggle);
+        first two lessons = the existing 平抛运动 and 勾股定理.
+    :test_tool: headless: both lessons play all steps with English clips, 0 external requests; one report row from
+      the iPad with steps == spoken.
+
 * TODO Phase Z -- integrate E2E [0/1]
   :needs: {"tier":"wsl","lane":"ghe"}
-  :after: A,B,C,H
+  :after: A,B,C,H,V
   - [ ] Z.1 the chosen rung per task runs inside a plan 01 flashcard page generated by gen.py, opened on the iPad
         via the devtunnel URL; numbers within 10 % of the bench.
     :test_tool: one report row from the iPad flashcard page with the same metrics as C.5.
