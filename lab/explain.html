@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>讲解动画 + 本地配音</title>
+<!-- u4 07:51Z: "an animated explainer of a physics problem, voiced by TTS; maths the same -- AI generates the
+     explainer, the speaking is done by LOCAL TTS".  Split of labour as plan 01: the brain (room session) authors a
+     LESSON = an ordered list of steps {say, dur?, draw(g, p, W, H)}; this page only renders + speaks.  Narration is
+     the browser's speechSynthesis (on-device voice, no server), the animation is canvas 2D driven by p = 0..1 over
+     the step.  A step ends when BOTH its speech has ended and its animation finished, so voice and picture stay in
+     sync whatever the voice speed.  Report = timings only (kind=runtime page=lab/explain). -->
+<style>
+:root { color-scheme: light dark; }
+body { font: 19px system-ui; max-width: 56rem; margin: .8rem auto; padding: 0 .8rem; line-height: 1.45; }
+h1 { font-size: 1.4rem; margin: .2rem 0 .4rem; }
+.row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin: .5rem 0; }
+button, select { font: inherit; padding: .5rem 1rem; border-radius: .6rem; }
+#cv { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0f172a; border-radius: .8rem; }
+#sub { min-height: 3.2em; font-size: 1.25rem; margin: .5rem 0; text-align: center; }
+#step { opacity: .7; font-size: .95rem; } [hidden] { display: none !important; }
+</style>
+<h1>讲解动画 + 本地配音</h1>
+<div class="row"><select id="lesson"></select><button id="play">▶ 播放</button><button id="pause" hidden>⏸ 暂停</button>
+<button id="prev">上一步</button><button id="next">下一步</button><span id="step"></span></div>
+<canvas id="cv"></canvas>
+<div id="sub"></div>
+<div class="row"><label>语速 <input id="rate" type="range" min="0.6" max="1.4" step="0.1" value="1"></label><span id="voice"></span></div>
+<p id="status" role="status"></p>
+<script type="module">
+const $ = id => document.getElementById(id);
+const ease = p => p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+
+// ---------- drawing helpers (lesson steps use only these + the raw 2D context)
+function arrow(g, x0, y0, x1, y1, color, label) {
+  const a = Math.atan2(y1 - y0, x1 - x0), L = Math.hypot(x1 - x0, y1 - y0); if (L < 2) return;
+  g.strokeStyle = g.fillStyle = color; g.lineWidth = 3; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+  g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - 12 * Math.cos(a - .4), y1 - 12 * Math.sin(a - .4));
+  g.lineTo(x1 - 12 * Math.cos(a + .4), y1 - 12 * Math.sin(a + .4)); g.fill();
+  if (label) text(g, label, x1 + 8, y1 - 8, color, 20);
+}
+function text(g, s, x, y, color = "#e2e8f0", size = 24, align = "left") { g.fillStyle = color; g.font = `${size}px system-ui`; g.textAlign = align; g.fillText(s, x, y); }
+function dot(g, x, y, r, color) { g.fillStyle = color; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+
+// ---------- LESSON 1: physics -- horizontal projectile (平抛运动).  World: h = 20 m, v0 = 10 m/s, g = 10 m/s^2.
+const H = 20, V0 = 10, G = 10, T = Math.sqrt(2 * H / G);            // T = 2 s, range = 20 m
+function world(W, Hc) {                                              // metres -> pixels, cliff on the left
+  const s = Math.min((W - 160) / 24, (Hc - 90) / 22), ox = 90, oy = 40 + H * s;
+  return { s, X: x => ox + x * s, Y: y => oy - y * s, ox, oy };
+}
+function scene(g, W, Hc, opt = {}) {
+  const w = world(W, Hc);
+  g.fillStyle = "#334155"; g.fillRect(0, w.Y(0), W, Hc - w.Y(0));                      // ground
+  g.fillStyle = "#475569"; g.fillRect(w.X(-3), w.Y(H), 3 * w.s, H * w.s);               // cliff
+  if (opt.ruler) { g.strokeStyle = "#94a3b8"; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(w.X(-3.6), w.Y(H)); g.lineTo(w.X(-3.6), w.Y(0)); g.stroke(); g.setLineDash([]);
+    text(g, "h = 20 m", w.X(-3.4), w.Y(H / 2), "#94a3b8", 20); }
+  return w;
+}
+const pos = t => ({ x: V0 * t, y: H - G * t * t / 2 });
+function trail(g, w, t1, color = "#38bdf8") {
+  g.strokeStyle = color; g.lineWidth = 3; g.beginPath();
+  for (let t = 0; t <= t1 + 1e-9; t += T / 120) { const q = pos(Math.min(t, t1)); t ? g.lineTo(w.X(q.x), w.Y(q.y)) : g.moveTo(w.X(q.x), w.Y(q.y)); }
+  g.stroke();
+}
+const PHYSICS = { title: "物理：平抛运动（从 20 米高处以 10 米每秒水平抛出）", steps: [
+  { say: "一个小球从二十米高的平台上，以每秒十米的速度水平抛出。它会落在离平台多远的地方？",
+    draw(g, p, W, Hc) { const w = scene(g, W, Hc, { ruler: true }); dot(g, w.X(0), w.Y(H), 10, "#fbbf24");
+      arrow(g, w.X(0), w.Y(H), w.X(0) + 90 * ease(p), w.Y(H), "#f472b6", "v₀ = 10 m/s"); } },
+  { say: "先看它真实的运动：轨迹是一条向下弯的曲线，叫抛物线。", dur: 3.2,
+    draw(g, p, W, Hc) { const w = scene(g, W, Hc); const t = T * p, q = pos(t); trail(g, w, t); dot(g, w.X(q.x), w.Y(q.y), 10, "#fbbf24"); } },
+  { say: "关键方法：把运动拆成两个方向。水平方向不受力，速度一直是十米每秒，是匀速直线运动。", dur: 4,
+    draw(g, p, W, Hc) { const w = scene(g, W, Hc); const t = T * p, q = pos(t); trail(g, w, T, "#38bdf833");
+      for (let k = 0; k <= 4; k++) if (k * .5 <= t) { const x = w.X(V0 * k * .5); g.strokeStyle = "#f472b6"; g.setLineDash([4, 6]); g.beginPath(); g.moveTo(x, w.Y(0)); g.lineTo(x, w.Y(H)); g.stroke(); g.setLineDash([]); }
+      dot(g, w.X(q.x), w.Y(H) - 0, 8, "#f472b6"); arrow(g, w.X(q.x), w.Y(H), w.X(q.x) + 70, w.Y(H), "#f472b6", "10 m/s 不变");
+      dot(g, w.X(q.x), w.Y(q.y), 10, "#fbbf24"); } },
+  { say: "竖直方向只受重力，从静止开始加速下落，是自由落体运动，速度越来越快。", dur: 4,
+    draw(g, p, W, Hc) { const w = scene(g, W, Hc); const t = T * p, q = pos(t); trail(g, w, T, "#38bdf833");
+      for (let k = 0; k <= 4; k++) if (k * .5 <= t) { const y = w.Y(pos(k * .5).y); g.strokeStyle = "#34d399"; g.setLineDash([4, 6]); g.beginPath(); g.moveTo(w.X(-3), y); g.lineTo(w.X(22), y); g.stroke(); g.setLineDash([]); }
+      dot(g, w.X(-1.5), w.Y(q.y), 8, "#34d399"); arrow(g, w.X(-1.5), w.Y(q.y), w.X(-1.5), w.Y(q.y) + 12 + 6 * G * t, "#34d399", `${(G * t).toFixed(0)} m/s`);
+      dot(g, w.X(q.x), w.Y(q.y), 10, "#fbbf24"); } },
+  { say: "下落时间只由高度决定。二十等于二分之一乘十乘 t 的平方，所以 t 等于两秒。",
+    draw(g, p, W, Hc) { const w = scene(g, W, Hc, { ruler: true }); trail(g, w, T, "#38bdf855");
+      const lines = ["h = ½ g t²", "20 = ½ × 10 × t²", "t² = 4", "t = 2 s"];
+      lines.forEach((s, i) => { const a = clamp(p * lines.length - i); if (a > 0) { g.globalAlpha = a; text(g, s, W * .55, 80 + i * 44, i === 3 ? "#fbbf24" : "#e2e8f0", 30); g.globalAlpha = 1; } }); } },
+  { say: "水平距离等于水平速度乘时间：十乘二，等于二十米。这就是答案。", dur: 3.5,
+    draw(g, p, W, Hc) { const w = scene(g, W, Hc); const t = T * Math.min(1, p * 1.4), q = pos(t); trail(g, w, t); dot(g, w.X(q.x), w.Y(q.y), 10, "#fbbf24");
+      if (p > .7) { const a = clamp((p - .7) / .3); g.globalAlpha = a; arrow(g, w.X(0), w.Y(0) + 24, w.X(20), w.Y(0) + 24, "#fbbf24");
+        text(g, "x = v₀ t = 10 × 2 = 20 m", w.X(10), w.Y(0) + 60, "#fbbf24", 28, "center"); g.globalAlpha = 1; } } },
+] };
+
+// ---------- LESSON 2: maths -- Pythagoras by rearrangement (勾股定理).  a = 3, b = 4.
+function sq(g, x, y, s, color, label) { g.fillStyle = color; g.fillRect(x, y, s, s); if (label) text(g, label, x + s / 2, y + s / 2 + 10, "#0f172a", 28, "center"); }
+const MATH = { title: "数学：勾股定理（为什么 a² + b² = c²）", steps: [
+  { say: "这是一个直角三角形，两条直角边是 a 和 b，斜边是 c。勾股定理说：a 的平方加 b 的平方等于 c 的平方。",
+    draw(g, p, W, Hc) { const u = Math.min(W, Hc) / 9, x0 = W / 2 - 2 * u, y0 = Hc / 2 + 1.5 * u;
+      g.globalAlpha = ease(clamp(p * 2)); g.fillStyle = "#38bdf8"; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + 4 * u, y0); g.lineTo(x0, y0 - 3 * u); g.fill(); g.globalAlpha = 1;
+      text(g, "a", x0 - 26, y0 - 1.5 * u, "#e2e8f0", 30); text(g, "b", x0 + 2 * u, y0 + 34, "#e2e8f0", 30, "center"); text(g, "c", x0 + 2.2 * u, y0 - 1.7 * u, "#fbbf24", 30);
+      if (p > .5) { g.globalAlpha = clamp((p - .5) * 2); text(g, "a² + b² = c²", W / 2, 60, "#fbbf24", 36, "center"); g.globalAlpha = 1; } } },
+  { say: "拿一个边长是 a 加 b 的大正方形，在里面放四个一样的直角三角形，中间空出来的是一个边长为 c 的正方形。", dur: 5,
+    draw(g, p, W, Hc) { const u = Math.min(W, Hc) / 9, S = 7 * u, X = W / 2 - S / 2, Y = Hc / 2 - S / 2, a = 3 * u, b = 4 * u;
+      g.strokeStyle = "#e2e8f0"; g.lineWidth = 2; g.strokeRect(X, Y, S, S);
+      const tris = [[[X, Y], [X + b, Y], [X, Y + a]], [[X + S, Y], [X + S, Y + b], [X + b, Y]], [[X + S, Y + S], [X + a, Y + S], [X + S, Y + b]], [[X, Y + S], [X, Y + a], [X + a, Y + S]]];
+      tris.forEach((t, i) => { const a1 = clamp(p * 5 - i); if (!a1) return; g.globalAlpha = a1; g.fillStyle = "#38bdf8"; g.beginPath(); t.forEach(([x, y], k) => k ? g.lineTo(x, y) : g.moveTo(x, y)); g.fill(); g.globalAlpha = 1; });
+      if (p > .8) { g.globalAlpha = clamp((p - .8) * 5); g.fillStyle = "#fbbf24aa"; g.beginPath(); [[X + b, Y], [X + S, Y + b], [X + a, Y + S], [X, Y + a]].forEach(([x, y], k) => k ? g.lineTo(x, y) : g.moveTo(x, y)); g.fill(); text(g, "c²", W / 2, Hc / 2 + 12, "#0f172a", 40, "center"); g.globalAlpha = 1; } } },
+  { say: "现在把这四个三角形挪一挪，两两拼成两个长方形。大正方形没变，三角形也没变，空出来的部分变成了两个小正方形。", dur: 5.5,
+    draw(g, p, W, Hc) { const u = Math.min(W, Hc) / 9, S = 7 * u, X = W / 2 - S / 2, Y = Hc / 2 - S / 2, a = 3 * u, b = 4 * u, e = ease(p);
+      g.strokeStyle = "#e2e8f0"; g.lineWidth = 2; g.strokeRect(X, Y, S, S);
+      const from = [[[X, Y], [X + b, Y], [X, Y + a]], [[X + S, Y], [X + S, Y + b], [X + b, Y]], [[X + S, Y + S], [X + a, Y + S], [X + S, Y + b]], [[X, Y + S], [X, Y + a], [X + a, Y + S]]];
+      const to = [[[X + a, Y], [X + S, Y], [X + a, Y + b]], [[X + S, Y + b], [X + a, Y + b], [X + S, Y]], [[X, Y + b], [X + a, Y + b], [X, Y + S]], [[X + a, Y + S], [X, Y + S], [X + a, Y + b]]];
+      if (p > .6) { g.globalAlpha = clamp((p - .6) * 2.5); sq(g, X, Y, a, "#f472b6", "a²"); sq(g, X + a, Y + b, b, "#34d399", "b²"); g.globalAlpha = 1; }
+      from.forEach((t, i) => { g.fillStyle = "#38bdf8"; g.beginPath(); t.forEach(([x, y], k) => { const [x2, y2] = to[i][k]; const xx = x + (x2 - x) * e, yy = y + (y2 - y) * e; k ? g.lineTo(xx, yy) : g.moveTo(xx, yy); }); g.fill(); }); } },
+  { say: "两种摆法里，大正方形减去四个三角形，剩下的面积一定相等。所以 c 的平方等于 a 的平方加 b 的平方。比如三、四、五：九加十六等于二十五。",
+    draw(g, p, W, Hc) { const lines = ["大正方形 − 4 个三角形", "= c²  （第一种摆法）", "= a² + b²  （第二种摆法）", "所以 a² + b² = c²", "3² + 4² = 9 + 16 = 25 = 5²"];
+      lines.forEach((s, i) => { const a = clamp(p * lines.length - i); if (a > 0) { g.globalAlpha = a; text(g, s, W / 2, 80 + i * (Hc - 120) / 5, i >= 3 ? "#fbbf24" : "#e2e8f0", 32, "center"); g.globalAlpha = 1; } }); } },
+] };
+const LESSONS = [PHYSICS, MATH];
+LESSONS.forEach((l, i) => $("lesson").add(new Option(l.title, i)));
+
+// ---------- voice: on-device zh-CN speechSynthesis voice (prefer localService)
+let voice = null;
+function pickVoice() {
+  const vs = speechSynthesis.getVoices().filter(v => /^zh(-|_)?(CN|Hans)?/i.test(v.lang));
+  voice = vs.find(v => v.localService && /CN/i.test(v.lang)) || vs.find(v => /CN/i.test(v.lang)) || vs[0] || null;
+  $("voice").textContent = voice ? `配音：${voice.name}${voice.localService ? "（本地）" : "（在线）"}` : "没有中文语音：只显示字幕";
+}
+pickVoice(); speechSynthesis.onvoiceschanged = pickVoice;
+
+// ---------- player
+const cv = $("cv"), g = cv.getContext("2d");
+let L = PHYSICS, i = 0, playing = false, raf = 0, t0 = 0, dur = 3, spoken = false, animDone = false, token = 0;
+const stats = { steps: [], frames: 0, t: 0 };
+function size() { const w = cv.clientWidth * devicePixelRatio, h = cv.clientHeight * devicePixelRatio; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } g.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); return [cv.clientWidth, cv.clientHeight]; }
+function frame(p) { const [W, Hc] = size(); g.clearRect(0, 0, W, Hc); L.steps[i].draw(g, clamp(p), W, Hc); }
+function estimate(s) { return Math.max(2.5, s.replace(/[^\u4e00-\u9fff0-9a-z]/gi, "").length / (4.2 * +$("rate").value)); }
+function speak(s, my) {
+  spoken = false; if (!voice) { setTimeout(() => { if (my === token) { spoken = true; maybeNext(); } }, estimate(s) * 1000); return; }
+  const u = new SpeechSynthesisUtterance(s); u.voice = voice; u.lang = voice.lang; u.rate = +$("rate").value;
+  const asked = performance.now(), rec = { step: i, first_audio_ms: null, speech_ms: null };
+  u.onstart = () => { rec.first_audio_ms = Math.round(performance.now() - asked); };
+  u.onend = u.onerror = () => { rec.speech_ms = Math.round(performance.now() - asked); stats.steps.push(rec); if (my === token) { spoken = true; maybeNext(); } };
+  speechSynthesis.speak(u);
+}
+function start(k) {
+  token++; speechSynthesis.cancel(); i = clamp(k, 0, L.steps.length - 1); const st = L.steps[i];
+  $("sub").textContent = st.say; $("step").textContent = `第 ${i + 1} / ${L.steps.length} 步`;
+  dur = st.dur || estimate(st.say); t0 = performance.now(); animDone = false;
+  if (playing) speak(st.say, token); else frame(1);
+}
+function maybeNext() { if (playing && spoken && animDone) { if (i + 1 < L.steps.length) start(i + 1); else finish(); } }
+function loop() {
+  if (!playing) return; const p = (performance.now() - t0) / 1000 / dur; frame(p); stats.frames++;
+  if (p >= 1 && !animDone) { animDone = true; maybeNext(); }
+  raf = requestAnimationFrame(loop);
+}
+$("play").onclick = () => {                         // the tap: iOS needs the first speak() inside a user gesture
+  speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(""));
+  playing = true; $("play").hidden = true; $("pause").hidden = false; stats.t = performance.now(); stats.frames = 0; stats.steps = [];
+  start(i >= L.steps.length - 1 && animDone ? 0 : i); cancelAnimationFrame(raf); loop();
+};
+$("pause").onclick = () => { playing = false; token++; speechSynthesis.cancel(); cancelAnimationFrame(raf); $("pause").hidden = true; $("play").hidden = false; $("play").textContent = "▶ 继续"; };
+$("prev").onclick = () => { start(i - 1); if (playing) { cancelAnimationFrame(raf); loop(); } };
+$("next").onclick = () => { start(i + 1); if (playing) { cancelAnimationFrame(raf); loop(); } };
+$("lesson").onchange = () => { $("pause").onclick(); L = LESSONS[+$("lesson").value]; $("play").textContent = "▶ 播放"; start(0); };
+addEventListener("resize", () => { if (!playing) frame(1); });
+async function finish() {
+  playing = false; cancelAnimationFrame(raf); $("pause").hidden = true; $("play").hidden = false; $("play").textContent = "↻ 重播"; frame(1);
+  const secs = (performance.now() - stats.t) / 1000, fa = stats.steps.map(s => s.first_audio_ms).filter(v => v != null).sort((a, b) => a - b);
+  const report = { kind: "runtime", page: "lab/explain", timestamp: new Date().toISOString(), lesson: L.title.split("：")[0],
+    container: /MicroMessenger/i.test(navigator.userAgent) ? "ipad-wechat" : /Lark|Feishu/i.test(navigator.userAgent) ? "ipad-lark" : "ipad-safari",
+    userAgent: navigator.userAgent, task: "tts", runtime: "native", voice: voice ? { name: voice.name, lang: voice.lang, local: voice.localService } : null,
+    offline: !navigator.onLine, status: "complete",
+    metrics: { steps: L.steps.length, spoken: stats.steps.length, seconds: +secs.toFixed(1), fps: Math.round(stats.frames / secs),
+      first_audio_p50_ms: fa.length ? fa[Math.floor(fa.length / 2)] : null, first_audio_max_ms: fa.length ? fa[fa.length - 1] : null } };
+  try { const r = await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report) });
+    $("status").textContent = r.ok ? "播放完了，用时和帧率已自动发送。" : ""; } catch { $("status").textContent = ""; }
+}
+start(0);
+</script>
+</html>
