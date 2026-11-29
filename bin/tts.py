@@ -17,6 +17,9 @@ import sherpa_onnx
 
 ROOT = Path(__file__).resolve().parents[1]
 M = ROOT / "lab/models/sherpa/kokoro-multi-lang-v1_1"
+# English is NOT rendered here: the sherpa lexicon path silently skips out-of-vocabulary words (MEASURED 14:41Z:
+# 'triangles', 'depends', 'directions' dropped).  English clips come from bin/tts-en.cjs (kokoro-js, full espeak G2P,
+# the same engine/voice as lab/kokoro.html) into the same lab/tts/<sha1>.m4a + index.json contract.
 
 
 def engine(threads=4):
@@ -59,7 +62,7 @@ def lines_mode(lines, sid, speed):
         audio = tts.generate(line, sid=sid, speed=speed); tmp = out / f"{k}.wav"; write_wav(tmp, audio)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(tmp), "-c:a", "aac", "-b:a", "64k", str(dst)], check=True)
         tmp.unlink(); d = round(len(audio.samples) / audio.sample_rate, 2)
-        idx[k] = {"text": line, "sid": sid, "speed": speed, "seconds": d}; n += 1; secs += d
+        idx[k] = {"text": line, "sid": sid, "speed": speed, "lang": "zh", "seconds": d}; n += 1; secs += d
     idx_f.write_text(json.dumps(idx, ensure_ascii=False, indent=1) + "\n")
     print(f"tts: {n} new clips ({secs:.1f} s audio) in {time.time() - t0:.1f} s; index {len(idx)} -> {out}")
 

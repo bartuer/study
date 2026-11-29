@@ -37,3 +37,5 @@ du -sh vendor models
 get https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js vendor/mathjax@3.2.2/tex-svg.js
 # owner 13:26Z step 4 (handwritten formula -> LaTeX, lab/hw2tex.html): texify q8 (encoder 79 MB + decoder 240 MB).
 for f in $FILES; do get "https://huggingface.co/Xenova/texify/resolve/main/$f" "models/Xenova/texify/$f"; done
+# owner 14:35Z: English narration clips are rendered by bin/tts-en.cjs (kokoro-js + the Kokoro-82M files above, voice
+# af_heart) -- no extra download.  (The sherpa kokoro-multi-lang-v1_0 lexicon path drops OOV words; not used.)
