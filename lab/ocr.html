@@ -27,8 +27,10 @@ table { border-collapse: collapse; width: 100%; font-size: 1.05rem; } td, th { b
 <label>模型 <select id="model"><option value="Xenova/trocr-small-handwritten">TrOCR small（约 64 MB，快）</option>
 <option value="Xenova/trocr-base-handwritten">TrOCR base（约 330 MB，较准，下载慢）</option></select></label></div>
 <p id="status" role="status"></p>
+<div id="dl"></div>
 <table id="tbl" hidden><thead><tr><th>行</th><th>应写</th><th>识别结果</th><th>字母对</th><th>用时</th></tr></thead><tbody></tbody></table>
 <script type="module">
+import { cachedBytes, progressBox, storageInfo } from "./dl.js";
 const LINES = ["hello world", "the quick brown fox", "x = 2"];   // public, non-personal test lines
 const $ = id => document.getElementById(id);
 const status = t => { $("status").textContent = t; };
@@ -88,12 +90,13 @@ async function model(name) {
   if (loaded[name]) return loaded[name];
   if (!tf) { tf = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js");
     tf.env.allowLocalModels = false; tf.env.backends.onnx.wasm.numThreads = Math.max(1, Math.min(4, navigator.hardwareConcurrency || 1)); }
-  const sizes = {}, t0 = performance.now();
-  status("正在下载并加载模型（第一次要下载，之后走缓存）…");
-  const ocr = await tf.pipeline("image-to-text", name, { dtype: "q8", device: "wasm",
-    progress_callback: p => { if (p.status === "progress" && p.total) { sizes[p.file] = p.total;
-      status(`正在下载模型 ${Math.round(Object.values(sizes).reduce((a, v) => a + v, 0) / 1e6)} MB · ${p.file.split("/").pop()} ${Math.round(p.progress)}%`); } } });
-  loaded[name] = { ocr, load_ms: Math.round(performance.now() - t0), bytes: Object.values(sizes).reduce((a, v) => a + v, 0) || null };
+  const t0 = performance.now();
+  // owner 10:16Z: show download progress + size, and whether it came from the cache
+  const before = await cachedBytes(name), pb = progressBox($("dl"), name.split("/")[1], before);
+  status("正在加载模型…");
+  const ocr = await tf.pipeline("image-to-text", name, { dtype: "q8", device: "wasm", progress_callback: p => pb.cb(p) });
+  const dl = pb.finish();
+  loaded[name] = { ocr, load_ms: Math.round(performance.now() - t0), bytes: dl.bytes || null, from_cache: dl.from_cache, cached_bytes_before: dl.cached_bytes_before };
   return loaded[name];
 }
 
@@ -106,6 +109,7 @@ $("go").onclick = async () => {
     input: [...inputs].join("+"), lines: [] };
   try {
     const m = await model(name); report.load_ms = m.load_ms; report.model_bytes = m.bytes;
+    report.from_cache = m.from_cache; report.cached_bytes_before = m.cached_bytes_before; report.storage = await storageInfo();
     for (let i = 0; i < LINES.length; i++) {
       const tr = tb.insertRow(); tr.innerHTML = "<td></td><td></td><td></td><td></td><td></td>";
       tr.cells[0].textContent = i + 1; tr.cells[1].textContent = LINES[i]; $("tbl").hidden = false;

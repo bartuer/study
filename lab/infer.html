@@ -28,9 +28,11 @@ table { border-collapse: collapse; width: 100%; font-size: 1rem; } td, th { bord
 <canvas id="spec" hidden></canvas><div id="level"></div>
 <div class="row"><button id="run" disabled>第 2 步：开始本地识别</button></div>
 <p id="status" role="status"></p>
+<div id="dl"></div>
 <table id="tbl" hidden><thead><tr><th>模型 · 设备</th><th>下载+加载</th><th>识别用时</th><th>认对</th><th>识别结果</th></tr></thead><tbody></tbody></table>
 <script type="module">
 import { primeAudio, startMicViz } from "./micviz.js";
+import { cachedBytes, progressBox, storageInfo } from "./dl.js";
 // Same 20 public words as asr.html / bench.html so in-page models compare with the native Web Speech lane.
 const WORDS = "apple book chair dream earth flower garden happy island journey kind light music night ocean pencil quiet river school tree".split(" ");
 const SAMPLE = "https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/jfk.wav";
@@ -118,9 +120,12 @@ async function lane(model, device) {
     const { pipeline } = await lib();
     status(`正在下载并加载 ${tr.cells[0].textContent}（第一次要下载，之后走缓存）…`);
     const t0 = performance.now();
+    // owner 10:16Z: show download progress + size, and whether it came from the cache
+    const before = await cachedBytes(model), pb = progressBox($("dl"), tr.cells[0].textContent, before);
     const asr = await pipeline("automatic-speech-recognition", model, { device, dtype: "q8",
-      progress_callback: p => { if (p.status === "progress" && p.total) { sizes[p.file] = p.total; tr.cells[1].textContent = `${Math.round(p.progress)}%`; } } });
-    bytes = Object.values(sizes).reduce((a, v) => a + v, 0);
+      progress_callback: p => { pb.cb(p); if (p.status === "progress" && p.total) { sizes[p.file] = p.total; tr.cells[1].textContent = `${Math.round(p.progress)}%`; } } });
+    const dl = pb.finish(); r.from_cache = dl.from_cache; r.cached_bytes_before = dl.cached_bytes_before;
+    bytes = dl.bytes || Object.values(sizes).reduce((a, v) => a + v, 0);
     r.load_ms = Math.round(performance.now() - t0); r.model_bytes = bytes || null;
     tr.cells[1].textContent = `${(r.load_ms / 1000).toFixed(1)} 秒${bytes ? ` · ${(bytes / 1e6).toFixed(0)} MB` : ""}`;
     status(`${tr.cells[0].textContent} 正在识别…`);
@@ -146,7 +151,7 @@ $("run").onclick = async () => {
     userAgent: navigator.userAgent, platform: navigator.platform, maxTouchPoints: navigator.maxTouchPoints,
     task: "asr", runtime: "transformers", input_mode: inputMode, test_set: inputMode === "live" ? "public-smoke" : "jfk-sample",
     audio_s: +(audio16.length / 16000).toFixed(2), offline: !navigator.onLine, webgpu: !!navigator.gpu,
-    cross_origin_isolated: self.crossOriginIsolated, lanes, status: "complete" };
+    cross_origin_isolated: self.crossOriginIsolated, lanes, storage: await storageInfo(), status: "complete" };
   try { const r = await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report) });
     status(r.ok ? "全部跑完，结果已自动发送（只有用时和认对数，没有录音和文字）。" : "结果发送失败（HTTP " + r.status + "），请截图本页发到群里。"); }
   catch { status("结果发送失败（网络），请截图本页发到群里。"); }
