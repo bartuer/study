@@ -141,7 +141,7 @@ async function voiceLabel2() {
   if (EN()) { const allEn = window.clip ? (await Promise.all(L.steps.map(st => clip.has(st.say_en || "")))).every(Boolean) : false;
     $("voice").textContent = allEn ? "Voice: Kokoro Heart (natural, prerendered on c16)" : "Voice: " + (window.voiceLabel ? voiceLabel(enVoice) : "en-US"); return; }
   if (!window.clip) return; const all = await Promise.all(L.steps.map(st => clip.has(st.say)));
-  if (all.every(Boolean)) $("voice").textContent = "配音：自然人声（c16 预先合成，Kokoro 中文）"; else pickVoice(); }
+  if (all.every(Boolean)) $("voice").textContent = "配音：自然人声（阿里云 longanhuan，c16 预先合成）"; else pickVoice(); }
 
 // ---------- player
 const cv = $("cv"), g = cv.getContext("2d");
