@@ -60,7 +60,7 @@
         with the network off after load; the student makes exactly one chat round trip per session.
 
 * Dependencies
-  - Repos: study (templates + code, public), study-data (raw answers, PRIVATE, see A.1).
+  - Repos: study (templates + code, public), yqe (raw answers, PRIVATE, ADO ardincubation/Succinct/_git/yqe, see A.1).
   - Tools present on c16: git, git-lfs, python3 + duckdb, node, tesseract (chi_sim+eng), chathook.
   - Lark group yiqine oc_f1e962c2ff43df6ced4c05a2523bb8ee = the study test channel (pool doc chathook
     .github/REPL/fix.archive/yiqine.pool.md); Teams "coding" meeting chat = owner feedback channel.
@@ -113,8 +113,10 @@
   :decision: PDF scenario = the student sends photos/screenshots of the marked-up PDF into the Lark group (as now);
     the grader is the existing agentic backend pattern (cj03_chhk_u4 brief: grade from image, weak points).  It
     writes one attempt line per question.
-  :decision: backup to Huawei/Apple cloud = NOT in v1; GitHub + 31 clones are already 32 copies.
-    # kiss: upgrade when the owner asks for an off-Microsoft/off-GitHub copy.
+  :decision: backup = Huawei Cloud (owner 2026-11-29T05:08Z, see A.1).  Simplest form: a git bundle of yqe
+    (=git bundle create --all=, LFS objects included via =git lfs fetch --all= + tar of .git/lfs) uploaded to a
+    Huawei OBS bucket once a day; restore = download + =git clone <bundle>=.  Apple cloud rejected (owner chose
+    Huawei).  Phase F.
 
 ** UX loop (what the student sees, front vs brain per step)
    | step | student on the iPad                                   | FRONT (page / native iPadOS)                     | BRAIN (room session)                                  |
@@ -165,11 +167,16 @@
    - =item= is the stable key the next-challenge loop groups on; =raw= is optional (LFS path).
 
 * TODO Phase A -- data repo + record contract
-  - [ ] A.1 privacy gate for the data repo.
-    :interrupt: bartuer/study is PUBLIC; attempts include a minor's handwriting photos.  Recommended: a new PRIVATE
-      repo bartuer/study-data (owner creates it on GitHub; SSH cannot create repos, fix.archive/01).  Alternative:
-      make study private and keep data in it.  Until answered, write data only to a local, unpushed study-data clone.
-  - [ ] A.2 init study-data: =.gitattributes= LFS for =raw/**=, =attempts/=, =graded/=, README with the schema.
+  - [X] A.1 privacy gate for the data repo.
+    :interrupt_TAKEN_AND_CLOSED:
+    :USER_VERBATIM_2026-11-29T05:08Z: "private data repo can be setup to ardincubation ADO name yqe, study is system at
+      github, yqe is data, and the backup will be on huawei cloud"
+    :decision: data repo = ADO ardincubation/Succinct/_git/yqe (private, same project as chathook/bin2md/askbench-eval;
+      git auth = the fleet credential helper, no new secret).  study (GitHub, public) = system only.
+    DONE 2026-11-29T05:10Z: repo created via ADO REST, cloned at /workspace/yqe.
+  - [X] A.2 init yqe: =.gitattributes= LFS for =raw/**= + media extensions, =attempts/=, =graded/=, README.
+    DONE: yqe master 7357d3f pushed (ls-remote HEAD = 7357d3f).
+    - [ ] A.2b roll the yqe clone to all boxes that serve study (same as the study roll by c16_yiqine_2).
   - [ ] A.3 =bin/record.py= (in study): append one validated line (schema check, ulid, ts) + =git add/commit/push=
         with a retry-on-rebase loop (copy askbench ae-sync.sh 5-try pattern).
     :test_tool: =python3 bin/record.py --selftest= -> 2 lines appended, 1 bad line rejected, push rc 0.
@@ -180,7 +187,7 @@
         {item, answer, expected, correct, score, note=where stuck}; call bin/record.py once per question.
   - [ ] B.2 the yiqine pool routes "image + grade" lines to the brief (pool doc one paragraph, no new code).
     :test_tool: post one sample marked-up PDF page in the Lark group -> reply with score table AND
-      =git -C study-data log -1= shows N lines for N questions within 2 min.
+      =git -C yqe log -1= shows N lines for N questions within 2 min.
 
 * TODO Phase C -- flash card HTML5 template + generator
   :after: A
@@ -201,7 +208,7 @@
         bin/next.py; gen.py is the only step between brain and page.
   - [ ] C.4 Lark handler: a =*.result.json= arriving in the group inbox -> bin/record.py (pool doc rule).
     :test_tool: gen 50-word deck -> open on iPad Safari via the Lark group -> 50 cards in one session, share
-      -> 50 lines in study-data; measure: swipe-to-next-card latency (performance.now) p95 < 50 ms; TTS works offline.
+      -> 50 lines in yqe; measure: swipe-to-next-card latency (performance.now) p95 < 50 ms; TTS works offline.
 
 * TODO Phase D -- next challenge loop
   :after: A
@@ -217,8 +224,18 @@
         meeting_qa sessions relay study feedback into room =study= as tasks (one line in their brief).
     :test_tool: one owner line in Teams "study: ..." appears as a room study task and is answered.
 
+* TODO Phase F -- Huawei Cloud backup of yqe
+  :after: A
+  - [ ] F.1 OBS bucket + access key from the owner (AK/SK stored 0600 outside /workspace, never in a repo).
+    :interrupt: owner: create a Huawei Cloud OBS bucket (region near CN users) and an AK/SK limited to it; tell
+      the session where the key file is.
+  - [ ] F.2 =bin/yqe-backup.sh= (study): git bundle + LFS tar -> upload with obsutil; keep the last 30 dailies;
+        a systemd timer on one box (c16) daily.
+    :test_tool: restore drill: download the newest bundle on another box, =git clone= it, =git lfs= objects
+      present, HEAD equals ADO yqe HEAD.
+
 * TODO Phase Z -- integrate E2E
-  :after: A,B,C,D,E
+  :after: A,B,C,D,E,F
   - [ ] Z.1 run G1-G4 with the real student in the Lark group; post the duckdb summary (per deck: seen, correct %,
         mastered, due) in the group.
     :test_tool: G1-G4 checks above all pass; English-only grep on this plan prints nothing.
