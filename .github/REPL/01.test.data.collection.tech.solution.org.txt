@@ -1,0 +1,169 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 01 test data collection -- tech solution
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey
+  the rules defined in this project's per-repo instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  Both auto-load into every GHCP CLI session.  Read the current
+  rules there and follow them.  This plan intentionally does
+  not restate any rule -- the per-repo instructions are the
+  single source of truth.
+
+* Execution environment
+  This plan runs on a multi-machine environment described in:
+
+    - ${FLEET_HOME:-$HOME/.fleet}/cluster.md
+
+  Read it before executing.  Where it defines parallelism, it
+  outranks subagent fan-out.  This plan does not restate it.
+
+* MEASURED 2026-11-29T05:05Z
+  - cli header: "ASK 0 HITL 5 PERM 0 ERR 0 STALL 46 IDLE 3 DEAD 0 GONE 0|183 live/33 box".
+  - Group to JOIN (do not create): room =study= (joined: c16_yiqine_1, c16_yiqine_2, c16_yiqine_3; the
+    Lark group yiqine pool).  Teams feedback sessions live in room =chathooks= / =slow=
+    (c06/c07/c12/cj02/cj07/cj09 meeting_qa).  No live session's WORK names this plan.
+  - Free workers for this plan: the 3 c16_yiqine pool sessions (WAIT); waves sized <= 3.
+  - Facts that shape the design:
+    - bartuer/study on GitHub is PUBLIC (api.github.com visibility=public); student answers are a minor's data.
+    - git-lfs is installed on c16; askbench-eval already uses .gitattributes LFS for binaries (the pattern to copy).
+    - python duckdb 2.0.0 is installed on c16 (no server needed to query jsonl/parquet).
+    - chathook's Feishu provider already lands inbound files in ~/.chathook/feishu/inbox (measured: 16 images,
+      1 .html, 1 .mp4), so an image or a .json file sent into the Lark group needs no new ingest code.
+    - The Teams meeting voice path (dl webhook -> ASR -> text) exists; reuse it, do not clone it.
+
+* Goal
+  :USER_VERBATIM_2026-11-29T05:00Z: (abridged) "we want a student study score system with 2 scenarios: (1) a test PDF,
+    he writes answers on paper or with the iPad pen on the PDF, uploads the picture, an agentic grader finds his
+    errors and where he is stuck; (2) quick-choice like word/phrase flash cards: no agentic grader, a generated HTML5
+    single-page app collects what he missed / is good at / need not test again.  In any scenario collect the answer
+    data to analyse and improve the next challenge loop (one question a time in Lark, or grouped in PDF or HTML5) --
+    like askbench-eval, a repo recording all raw answers, lfs files, grade results is the most simple design? kiss it.
+    Backup to Huawei/Apple cloud; duckdb as analysis db in the cluster with parallel distributed I/O.  Explore: cool
+    WebGL render, local audio, blazing fast gesture recognition, realtime spoken interaction with fast ASR (like the
+    Teams meeting webhook) converted to text/JSON for the LLM.  kiss the most simple solution; test directly in the
+    Lark study group; Teams coding channel for feedback; build templates in the study repo and quickly generate one
+    for any data, any learning task."
+  - [ ] G1 ONE record format (=attempt.jsonl=, schema below) is written by all three entry points: Lark single
+        question, PDF photo grading, HTML5 flash-card app.
+  - [ ] G2 a student in the Lark study group finishes one PDF grading and one flash-card session; both land as
+        commits in the data repo within 2 min of his last action.
+  - [ ] G3 =bin/next.py <student> <deck>= reads all attempts with duckdb and emits the next challenge set
+        (missed + due items first, mastered items skipped); the second session measurably drops mastered items.
+  - [ ] G4 =bin/gen.py <template> <data.json>= turns a template + any item list into one self-contained .html
+        in < 1 s; a new learning task needs only a new data.json.
+
+* Dependencies
+  - Repos: study (templates + code, public), study-data (raw answers, PRIVATE, see A.1).
+  - Tools present on c16: git, git-lfs, python3 + duckdb, node, tesseract (chi_sim+eng), chathook.
+  - Lark group yiqine oc_f1e962c2ff43df6ced4c05a2523bb8ee = the study test channel (pool doc chathook
+    .github/REPL/fix.archive/yiqine.pool.md); Teams "coding" meeting chat = owner feedback channel.
+
+* Context -- the kiss design (settled branches)
+  :decision: storage = git, exactly the askbench-eval pattern: one append-only =attempts/<student>/<yyyy-mm>.jsonl=
+    per student-month, raw images/PDFs in =raw/= under git-lfs, grader output in =graded/<attempt_id>.json=.
+    Git history is the audit log; the 31 box clones are the copies.
+  :rejected: a database as the system of record -- a second source of truth to back up and migrate; jsonl in git
+    is already queryable by duckdb.
+  :decision: analysis = duckdb in-process, =read_json_auto('attempts/**/*.jsonl')= on any box's clone, rebuilt per
+    query (data is KB-MB per student).  "Parallel distributed I/O" = each box reads its own clone.
+    # kiss: no persistent .duckdb file, no server; upgrade when one query over all attempts takes > 2 s.
+  :rejected: a shared DuckDB service in the cluster -- DuckDB is single-writer; a service adds a daemon, auth and
+    backup for data that fits in memory.
+  :decision: HTML5 result return = the app builds a result .json; on finish it calls the Web Share API
+    (navigator.share({files:[json]})) so the student shares it into the Lark group; chathook already ingests
+    files; a small handler commits it.  Fallback when share is unavailable: download the file + upload by hand.
+    # kiss: no webhook in v1; upgrade to a POST endpoint (dl-style devtunnel) when per-session sharing is a
+    measured friction point in the owner's Teams feedback.
+  :rejected: a webhook/backend from day one -- new public endpoint, auth and uptime to own before one student
+    has used the app.
+  :decision: flash card app = one static .html, no build step, no framework; vanilla JS + pointer events for
+    swipe/tap (native, ~1 frame latency); CSS 3D transforms for the card flip; WebGL only as an optional
+    background layer behind a flag.  Audio = Web Speech API speechSynthesis (TTS) + SpeechRecognition where the
+    browser offers it; local audio files embedded as data URIs only when TTS quality is rejected.
+  :rejected: a JS gesture/ML library -- pointer events already give tap/swipe/long-press; WebGL-rendered cards --
+    heavier, harder to read text, no measured need.
+  :decision: realtime voice v1 = on-device Web Speech in the page; the recognized text is just another answer
+    field (=input:"voice"=).  Cluster streaming ASR (reuse the Teams meeting path) only if B/C measurements show
+    browser ASR is too slow (> 1 s) or too wrong (> 10 % on the deck's words).
+  :decision: PDF scenario = the student sends photos/screenshots of the marked-up PDF into the Lark group (as now);
+    the grader is the existing agentic backend pattern (cj03_chhk_u4 brief: grade from image, weak points).  It
+    writes one attempt line per question.
+  :decision: backup to Huawei/Apple cloud = NOT in v1; GitHub + 31 clones are already 32 copies.
+    # kiss: upgrade when the owner asks for an off-Microsoft/off-GitHub copy.
+
+** Record schema (attempt.jsonl, one line per question answered)
+   #+begin_src json
+   {"id":"<ulid>","ts":"2026-11-29T05:00:00Z","student":"u4","source":"lark|pdf|html",
+    "deck":"gaokao-vocab-3500","item":"abandon","prompt":"...","answer":"...","expected":"...",
+    "correct":true,"score":1,"max":1,"ms":2300,"input":"touch|pen|voice|text",
+    "raw":"raw/u4/2026-11/<sha>.png","grader":"agent|auto","note":"stuck on step 2: sign error"}
+   #+end_src
+   - =item= is the stable key the next-challenge loop groups on; =raw= is optional (LFS path).
+
+* TODO Phase A -- data repo + record contract
+  - [ ] A.1 privacy gate for the data repo.
+    :interrupt: bartuer/study is PUBLIC; attempts include a minor's handwriting photos.  Recommended: a new PRIVATE
+      repo bartuer/study-data (owner creates it on GitHub; SSH cannot create repos, fix.archive/01).  Alternative:
+      make study private and keep data in it.  Until answered, write data only to a local, unpushed study-data clone.
+  - [ ] A.2 init study-data: =.gitattributes= LFS for =raw/**=, =attempts/=, =graded/=, README with the schema.
+  - [ ] A.3 =bin/record.py= (in study): append one validated line (schema check, ulid, ts) + =git add/commit/push=
+        with a retry-on-rebase loop (copy askbench ae-sync.sh 5-try pattern).
+    :test_tool: =python3 bin/record.py --selftest= -> 2 lines appended, 1 bad line rejected, push rc 0.
+
+* TODO Phase B -- PDF photo -> agentic grade -> records
+  :after: A
+  - [ ] B.1 grader brief =.github/REPL/fix.archive/02.grader.brief.md=: read the photo, per question emit
+        {item, answer, expected, correct, score, note=where stuck}; call bin/record.py once per question.
+  - [ ] B.2 the yiqine pool routes "image + grade" lines to the brief (pool doc one paragraph, no new code).
+    :test_tool: post one sample marked-up PDF page in the Lark group -> reply with score table AND
+      =git -C study-data log -1= shows N lines for N questions within 2 min.
+
+* TODO Phase C -- flash card HTML5 template + generator
+  :after: A
+  - [ ] C.1 =templates/flashcard.html=: one file; data injected as =<script type="application/json" id="deck">=;
+        tap = reveal, swipe right = knew, left = missed, long-press = speak (speechSynthesis); optional mic button
+        (SpeechRecognition) compares spoken word to =expected=; timing per card (=ms=).
+  - [ ] C.2 finish screen: summary + "Send result" -> navigator.share(json file) with download fallback.
+  - [ ] C.3 =bin/gen.py <template> <data.json> [--student u4] -o out.html= (string substitution only).
+  - [ ] C.4 Lark handler: a =*.result.json= arriving in the group inbox -> bin/record.py (pool doc rule).
+    :test_tool: gen 50-word deck -> open on iPad Safari via the Lark group -> 50 cards in one session, share
+      -> 50 lines in study-data; measure: swipe-to-next-card latency (performance.now) p95 < 50 ms; TTS works offline.
+
+* TODO Phase D -- next challenge loop
+  :after: A
+  - [ ] D.1 =bin/next.py <student> <deck> [-n 20]=: duckdb over attempts: per item last result, streak, last ts;
+        pick missed first, then due (Leitner boxes 1/2/4/8 days), skip streak >= 3; emit data.json for gen.py.
+    :test_tool: on the C.4 sample, an item answered correct 3x in a row is absent from the next set; query < 2 s.
+  - [ ] D.2 Lark one-question mode: the pool sends next.py's top item as a text question; the reply is graded
+        by exact/normalized match and recorded (=source:"lark"=).
+
+* TODO Phase E -- dev channels
+  - [ ] E.1 Lark yiqine = student test channel (pool exists); Teams coding meeting chat = owner feedback:
+        meeting_qa sessions relay study feedback into room =study= as tasks (one line in their brief).
+    :test_tool: one owner line in Teams "study: ..." appears as a room study task and is answered.
+
+* TODO Phase Z -- integrate E2E
+  :after: A,B,C,D,E
+  - [ ] Z.1 run G1-G4 with the real student in the Lark group; post the duckdb summary (per deck: seen, correct %,
+        mastered, due) in the group.
+    :test_tool: G1-G4 checks above all pass; English-only grep on this plan prints nothing.
+
+* Main Loop
+  - (R) run the phase :test_tool:; read the commit log, the Lark reply and the timing numbers.
+  - (E) fix the smallest layer (template, record.py, pool rule).
+  - (P) owner feedback from Teams coding chat / Lark group.
+  - (L) until G1-G4 pass.
+
+* References
+  - (link "/workspace/study/.github/REPL/fix.archive/01.github-repo-access.md")  GitHub SSH access, repo creation.
+  - (link "/workspace/chathook/.github/REPL/fix.archive/yiqine.pool.md")  Lark group pool.
+  - (link "/workspace/chathook/.github/REPL/fix.archive/15.user4.backend.md")  existing grader-from-photo brief.
+  - (link "/root/.copilot/skills/askbench/ae-sync.sh")  git append + push retry pattern.
+  - https://developer.mozilla.org/en-US/docs/Web/API/Navigator/share
+  - https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API
+  - https://duckdb.org/docs/data/json/overview
