@@ -190,7 +190,7 @@
         =fix.archive/06.scan-to-bank.md= (transcribe, numeric check, figure as SVG, never trust OCR for formulas).
     :test_tool: =problem.html?bank=<new id>= renders with 0 MathJax errors; solutions carry check notes.
 
-* TODO Phase V -- voice production quality (Chinese narration + English explanations) [1/6]
+* TODO Phase V -- voice production quality (Chinese narration + English explanations) [1/7]
   :needs: {"tier":"wsl","lane":"ghe"}
   :after: B
   :USER_VERBATIM_2026-11-29T13:53Z: (owner, Feishu study group, translated from Chinese) "Handwriting and formula
@@ -245,6 +245,33 @@
         first two lessons = the existing 平抛运动 and 勾股定理.
     :test_tool: headless: both lessons play all steps with English clips, 0 external requests; one report row from
       the iPad with steps == spoken.
+  - [ ] V.7 explainer VIDEO by Aliyun HappyHorse-1.1-R2V (reference-to-video) -- does a generated clip beat the
+        canvas animation of =lab/explain.html= for a physics/maths explanation?
+    :USER_VERBATIM_2026-11-29T15:20Z: "add WI in plan test video generation by happyhorse-1.1-r2v in ali"
+    - Model facts (Alibaba Cloud docs, 2026-09/10): reference-to-video, up to 9 reference images + text prompt ->
+      video; async task API (POST create -> task_id -> GET /api/v1/tasks/{task_id}, valid 24 h); price per second of
+      video: 480P 0.062 / 720P 0.124 / 1080P 0.165 (USD, intl page).  Sibling: happyhorse-1.1-i2v (first-frame).
+    - MEASURED 2026-11-29T15:21Z: the owner's key (=.api_key/ali.md=, token-plan cn-beijing, gitignored) lists 22
+      models; NO happyhorse-*; the only video model is =wan3.0-video=.
+    :interrupt: owner: enable happyhorse-1.1-r2v for this key in the Bailian console (or give a standard DashScope key
+      in the same region as the model), and confirm a budget (one 5 s 720P clip ~ 0.6 USD).  Until then run the SAME
+      experiment on =wan3.0-video= (already on the key) so the pipeline is ready and there is a baseline.
+    - Experiment (one script =bin/video.py=, key read from .api_key/ali.md, never printed or committed):
+      1. references: 3-4 frames rendered from explain.html's physics lesson (platform, ball, parabola, x/y arrows)
+         by headless chromium -> PNG; prompt = the lesson's English say_en text + "clean educational diagram style,
+         no text overlays".
+      2. one 5 s 720P clip per model (happyhorse-1.1-r2v, wan3.0-video); poll the task; download to
+         =lab/video/<model>-<sha>.mp4= (gitignored, served by c16 like lab/tts).
+      3. =lab/videoab.html=: canvas animation vs each clip side by side, same narration clip; owner + u4 vote.
+      4. deliver: the test URL (https://<devtunnel>/lab/videoab.html) goes DIRECTLY to the Feishu group yqe
+         (oc_f1e962c2ff43df6ced4c05a2523bb8ee) by =bin/feishu.mjs send= / =link send= as soon as the first clip is
+         ready -- no relay through the Mac or the room.
+    :USER_VERBATIM_2026-11-29T15:22Z: "send the test url directly to yqe"
+    :test_tool: the videoab.html URL is posted in the yqe Feishu group (message id recorded); per model: submit-to-ready
+      seconds, file size, cost (seconds x price), and a check that the physics
+      is right (ball leaves horizontally, lands 20 m away, path is a parabola -- judged frame by frame by the brain);
+      result row in =fix.archive/07.zh.tts.quality.md= (renamed section "media generation").  Verdict = keep canvas
+      (deterministic, free, exact physics) unless a model clip is physically correct AND the owner prefers it.
 
 * TODO Phase Z -- integrate E2E [0/1]
   :needs: {"tier":"wsl","lane":"ghe"}
@@ -308,6 +335,8 @@
   - https://onnxruntime.ai/docs/tutorials/web/
   - https://webllm.mlc.ai/
   - https://docs.mathjax.org/en/v3.2-latest/  (MathJax 3 tex-svg, Phase H)
+  - https://www.alibabacloud.com/help/en/model-studio/happyhorse-1-1-r2v  (V.7 reference-to-video, price per second)
+  - https://www.alibabacloud.com/help/zh/model-studio/happyhorse-image-to-video-api-reference  (async task API shape)
   - https://huggingface.co/Xenova/texify  (handwritten/printed math -> LaTeX, Phase H.4)
   - https://webkit.org/blog/17333/webkit-features-in-safari-26-0/
   - https://www.w3.org/TR/webnn/
