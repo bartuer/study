@@ -118,6 +118,39 @@
     Huawei OBS bucket once a day; restore = download + =git clone <bundle>=.  Apple cloud rejected (owner chose
     Huawei).  Phase F.
 
+** Front-end AI on the iPad: HTML5 first, native shell only on a measured failure
+   :USER_VERBATIM_2026-11-29T05:14Z: "update plan 01 for frontend, we can consider the tech local avaible small model
+     will leverage NPU, GPU for specific task, ASR, TTS, OCR, or we web search and /frontier to find such an Apple
+     application we just need a webview embeded into it, but /kiss first if HTML5 can finish the job, it is much more
+     lightweight and compatible than built the native app."
+   - Facts (web, 2026-11-29):
+     - Safari 26 (iPadOS 26) ships WebGPU by default (webkit.org/blog/17333).  A page can run small ONNX models on
+       the M4 GPU via Transformers.js / onnxruntime-web (device:'webgpu'); WASM SIMD is the CPU fallback.
+     - Browser Whisper: whisper-tiny.en runs at ~5x real time on WASM single-thread on a desktop CPU
+       (whisperweb-dev/browser-whisper-benchmark); WebGPU is faster; no published iPad Safari numbers -> measure.
+     - The Apple Neural Engine (NPU) and Apple frameworks (Speech, Vision OCR incl. handwriting, AVSpeechSynthesizer
+       premium voices, Foundation Models / Apple Intelligence) are NOT reachable from a web page; only a native app
+       can call them.  Web Speech in Safari maps to Apple's recognizer (on-device or server is Apple's choice).
+   - Per task, the lightest rung that may already be enough (C.0 probe decides):
+     | task | rung 1 (zero download)                        | rung 2 (in-page model, WebGPU)            | rung 3 (native shell)          |
+     |------+-----------------------------------------------+-------------------------------------------+--------------------------------|
+     | TTS  | speechSynthesis (Apple voices, offline)       | Kokoro-82M ONNX                           | AVSpeechSynthesizer premium    |
+     | ASR  | webkitSpeechRecognition (Apple recognizer)    | Whisper tiny/base or Moonshine ONNX       | SFSpeechRecognizer on-device   |
+     | OCR  | none needed: handwriting goes to the BRAIN    | TrOCR / PaddleOCR ONNX (only for instant  | Vision VNRecognizeTextRequest  |
+     |      | (LLM vision grading, already the design)      | spell-check of a single written word)     |                                |
+     | LLM  | none in the page (brain does it)              | --                                        | Foundation Models (rejected)   |
+   :decision: HTML5 only.  Rung 1 by default; rung 2 per task only when C.0 shows rung 1 misses a threshold; rung 3
+     only when rung 2 also misses.  Thresholds: ASR final text < 1 s after speech ends and word error <= 10 % on the
+     deck's words; TTS starts < 200 ms and the owner accepts the voice; model download <= 100 MB, cached
+     (Cache Storage) so the second open is offline.
+   :rejected: a native iPad app now (Swift WKWebView shell + JS bridge to Speech/Vision/ANE) -- App Store or
+     TestFlight distribution, signing, a Mac build box, and a second codebase, before one measurement says the web
+     rungs are not enough.  # kiss: upgrade when a C.0 row fails rung 2 thresholds on the student's iPad.
+   :rejected: an existing third-party "webview host" app -- untrusted container for a minor's data; same probe
+     risk as the Lark/WeChat webviews with less control.
+   :rejected: on-device OCR in v1 -- handwriting grading needs reasoning, not text; the brain's vision model already
+     reads the photo.
+
 ** UX loop (what the student sees, front vs brain per step)
    | step | student on the iPad                                   | FRONT (page / native iPadOS)                     | BRAIN (room session)                                  |
    |------+-------------------------------------------------------+--------------------------------------------------+-------------------------------------------------------|
@@ -195,8 +228,11 @@
         voices (zh/en), webkitSpeechRecognition (on-device?), getUserMedia mic, navigator.share(files), pointerType
         pen; opened on the iPad in (a) Safari, (b) Home Screen app, (c) Lark webview, (d) WeChat webview; result
         posted back as JSON.
-    :test_tool: a 4-column capability table in fix.archive/03.ipad.capabilities.md; C.1-C.4 use only APIs marked
-      yes in the container the student will use.
+        Plus timed rung-2 runs: Whisper-tiny (WebGPU) on 20 recorded deck words, Kokoro TTS first-audio latency,
+        model download size + second-open offline check.
+    :test_tool: a 4-column capability table + the rung-1 vs rung-2 latency/accuracy numbers in
+      fix.archive/03.ipad.capabilities.md; each AI task's rung is chosen from those numbers against the thresholds
+      in "Front-end AI"; C.1-C.4 use only APIs marked yes in the container the student will use.
   - [ ] C.1 =templates/flashcard.html=: one file; WebGL2 card scene + CSS-3D fallback; data injected as
         =<script type="application/json" id="deck">=;
         tap = reveal, swipe right = knew, left = missed, long-press = speak (speechSynthesis); optional mic button
@@ -253,4 +289,7 @@
   - (link "/root/.copilot/skills/askbench/ae-sync.sh")  git append + push retry pattern.
   - https://developer.mozilla.org/en-US/docs/Web/API/Navigator/share
   - https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API
+  - https://webkit.org/blog/17333/webkit-features-in-safari-26-0/  (WebGPU in Safari 26)
+  - https://huggingface.co/docs/transformers.js  (in-browser ONNX models, device:'webgpu')
+  - https://github.com/whisperweb-dev/browser-whisper-benchmark
   - https://duckdb.org/docs/data/json/overview
