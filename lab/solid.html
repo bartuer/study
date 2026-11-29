@@ -17,24 +17,44 @@ header { padding: .4rem .8rem; } h1 { font-size: 1.15rem; margin: .1rem 0; } #st
 .lbl { position: absolute; font: italic 600 18px "Times New Roman", serif; pointer-events: none; transform: translate(-50%, -120%); text-shadow: 0 0 4px #fff, 0 0 4px #fff; color: #111; }
 footer { padding: .4rem .8rem .7rem; } #sub { min-height: 3.2em; font-size: 1.05rem; line-height: 1.5; }
 .row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; } button { font: inherit; padding: .45rem .9rem; border-radius: .6rem; }
+/* owner 15:49Z: formulas in LaTeX, in a semi-transparent pane over the WebGL model */
+#pane { position: absolute; top: .6rem; right: .6rem; max-width: min(46%, 26rem); max-height: calc(100% - 1.2rem); overflow: auto;
+  padding: .55rem .8rem; border-radius: .8rem; background: rgba(255,255,255,.62); color: #111; font-size: 1rem; line-height: 1.45;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 2px 14px #0002; transition: opacity .25s; }
+#pane .hd { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 0 0 .3rem; } #pane h3 { margin: 0; font-size: .95rem; opacity: .75; } #pane .ln { margin: .15rem 0; } #pane mjx-container { margin: .1rem 0 !important; }
+#pane.min .body { display: none; } #pane .tog { font-size: .8rem; padding: .1rem .5rem; flex: none; }
+@media (prefers-color-scheme: dark) { #pane { background: rgba(20,24,36,.58); color: #eee; } }
 #step { opacity: .7; font-size: .9rem; } #hint { font-size: .85rem; opacity: .65; } [hidden] { display: none !important; }
 </style>
 <div id="wrap">
 <header><h1>立体几何 · 四棱锥（例5 第3题）· 可旋转模型</h1>
 <div id="stem">四棱锥 P-ABCD 中，底面 ABCD 是矩形，PA ⊥ 平面 ABCD，PA = AD = 4，AB = 2；以 BD 中点 O 为球心、BD 为直径的球面交 PD 于 M。</div></header>
-<div id="view"><canvas id="cv"></canvas></div>
+<div id="view"><canvas id="cv"></canvas><div id="pane"><div class="hd"><h3 id="ptitle">解题</h3><button class="tog" id="tog">收起</button></div><div class="body" id="pbody"></div></div></div>
 <footer>
 <div id="sub"></div>
 <div class="row"><button id="prev">◀ 上一步</button><button id="play">▶ 播放讲解</button><button id="pause" hidden>⏸ 暂停</button><button id="next">下一步 ▶</button>
 <button id="reset">视角复位</button><button id="spin">自动旋转</button><span id="step"></span></div>
 <div id="hint">单指拖动旋转 · 双指缩放 · 每一步会把相关的线、面高亮</div>
 </footer></div>
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, svg: { fontCache: "global" }, startup: { typeset: false } };</script>
+<script src="./vendor/mathjax@3.2.2/tex-svg.js" async></script>
 <script src="clip.js"></script>
 <script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "./vendor/three@0.170.0/OrbitControls.js";
 const $ = id => document.getElementById(id);
+// LaTeX shown in the pane for each step (same order as STEPS; STEPS stays the narration text = the clip keys)
+const TEX = [
+  ["\\text{已知：}PA\\perp \\text{平面}ABCD", "PA=AD=4,\\quad AB=2", "\\text{坐标：}A(0,0,0),\\,B(2,0,0),\\,D(0,4,0),\\,P(0,0,4)"],
+  ["O=\\tfrac{B+D}{2}=(1,2,0),\\quad r=\\tfrac{|BD|}{2}=\\sqrt5", "M\\in PD,\\ |OM|=r\\ \\Rightarrow\\ M=(0,2,2)", "\\text{即 }M\\text{ 是 }PD\\text{ 的中点}"],
+  ["M\\text{ 在以 }BD\\text{ 为直径的球面上}", "\\Rightarrow\\ \\angle BMD=90^\\circ", "\\Rightarrow\\ BM\\perp PD"],
+  ["AB\\perp AD,\\quad AB\\perp PA", "AD\\cap PA=A", "\\Rightarrow\\ AB\\perp \\text{平面}PAD\\ \\Rightarrow\\ AB\\perp PD"],
+  ["PD\\perp AB,\\ PD\\perp BM,\\ AB\\cap BM=B", "\\Rightarrow\\ PD\\perp \\text{平面}ABM", "PD\\subset \\text{平面}PCD\\ \\Rightarrow\\ \\text{平面}ABM\\perp\\text{平面}PCD"],
+  ["\\vec n=\\overrightarrow{PD}\\ \\parallel\\ (0,1,-1)", "\\overrightarrow{PC}=(2,4,-4)", "\\sin\\theta=\\dfrac{|\\overrightarrow{PC}\\cdot\\vec n|}{|\\overrightarrow{PC}|\\,|\\vec n|}=\\dfrac{8}{6\\sqrt2}=\\dfrac{2\\sqrt2}{3}"],
+  ["\\overrightarrow{AO}=(1,2,0),\\quad \\vec n=(0,1,-1)", "d=\\dfrac{|\\overrightarrow{AO}\\cdot\\vec n|}{|\\vec n|}=\\dfrac{2}{\\sqrt2}=\\sqrt2"],
+];
+const TITLES = ["已知与坐标", "球与点 M", "第一问 ①", "第一问 ②", "第一问 结论", "第二问", "第三问"];
 const STEPS = ["这是一个四棱锥 P-ABCD。底面 ABCD 是矩形，AB 等于 2，AD 等于 4；侧棱 PA 垂直于底面，长度也是 4。你可以用手指转动这个模型，从各个角度看。", "O 是对角线 BD 的中点。以 BD 为直径作一个球，它和侧棱 PD 相交于点 M。算一下就会发现，M 正好是 PD 的中点。", "第一问，证明平面 ABM 垂直于平面 PCD。因为 M 在以 BD 为直径的球面上，所以角 BMD 是直角，也就是 BM 垂直于 PD。", "再看 AB：它既垂直于 AD，又垂直于 PA，所以 AB 垂直于整个平面 PAD，当然也垂直于 PD。", "PD 同时垂直于平面 ABM 里两条相交直线 AB 和 BM，所以 PD 垂直于平面 ABM。而 PD 在平面 PCD 里，所以两个平面互相垂直。", "第二问，求直线 PC 与平面 ABM 所成角的正弦值。建立坐标系，平面 ABM 的法向量就是 PD 的方向，零、一、负一。PC 等于二、四、负四。正弦值等于三分之二倍根号二。", "第三问，求点 O 到平面 ABM 的距离。O 的坐标是一、二、零，向量 AO 在法向量上的投影长度，就是距离，等于根号二。"];
 // ---- geometry in the solution's frame (A origin; x = AB, y = AD, z = AP).  three.js is y-up, so map (x, y, z) -> (x, z, -y).
 const P3 = (x, y, z) => new THREE.Vector3(x, z, -y);
@@ -80,7 +100,19 @@ function apply() {
   all.forEach(o => o.visible = false); SHOW[i].forEach(k => G[k].visible = true);
   for (const n in tags) tags[n].hidden = !(["A","B","C","D","P"].includes(n) || (G[n] && G[n].visible));   // O, M, F: with their dot
   $("sub").textContent = STEPS[i]; $("step").textContent = `第 ${i + 1} / ${STEPS.length} 步`;
+  pane(i);
 }
+// ---- LaTeX pane (MathJax tex-svg, vendored on c16); re-typeset per step
+let mjOk = 0, mjErr = 0;
+async function pane(k) {
+  $("ptitle").textContent = TITLES[k] ?? "解题"; const b = $("pbody");
+  b.replaceChildren(...TEX[k].map(t => { const d = document.createElement("div"); d.className = "ln"; d.textContent = "\\(" + t + "\\)"; return d; }));
+  try { await (window.MathJax?.startup?.promise ?? Promise.reject(new Error("no MathJax")));
+    MathJax.typesetClear?.([b]); await MathJax.typesetPromise([b]);
+    const e = b.querySelectorAll("mjx-merror,[data-mjx-error]").length; mjErr += e; mjOk += TEX[k].length - e;
+  } catch { /* MathJax missing: raw TeX stays readable */ }
+}
+$("tog").onclick = () => { const p = $("pane"); p.classList.toggle("min"); $("tog").textContent = p.classList.contains("min") ? "展开" : "收起"; };
 function size() { const r = view.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / Math.max(1, r.height); cam.updateProjectionMatrix(); }
 addEventListener("resize", size); size();
 let spin = false, frames = 0, t0 = performance.now();
@@ -111,5 +143,6 @@ async function report() {
 }
 apply();
 window.__ready = { webgl: renderer.capabilities.isWebGL2 ? 2 : 1, steps: STEPS.length };
+window.__mj = () => ({ ok: mjOk, err: mjErr });
 </script>
 </html>
