@@ -190,7 +190,7 @@
         =fix.archive/06.scan-to-bank.md= (transcribe, numeric check, figure as SVG, never trust OCR for formulas).
     :test_tool: =problem.html?bank=<new id>= renders with 0 MathJax errors; solutions carry check notes.
 
-* TODO Phase V -- voice production quality (Chinese narration + English explanations) [1/7]
+* TODO Phase V -- voice production quality (Chinese narration + English explanations) [2/7]
   :needs: {"tier":"wsl","lane":"ghe"}
   :after: B
   :USER_VERBATIM_2026-11-29T13:53Z: (owner, Feishu study group, translated from Chinese) "Handwriting and formula
@@ -254,7 +254,7 @@
         first two lessons = the existing horizontal projectile and Pythagoras.
     :test_tool: headless: both lessons play all steps with English clips, 0 external requests; one report row from
       the iPad with steps == spoken.
-  - [ ] V.7 explainer VIDEO by Aliyun HappyHorse-1.1-R2V (reference-to-video) -- does a generated clip beat the
+  - [X] V.7 explainer VIDEO by Aliyun HappyHorse-1.1-R2V (reference-to-video) -- does a generated clip beat the
         canvas animation of =lab/explain.html= for a physics/maths explanation?
     :USER_VERBATIM_2026-11-29T15:20Z: "add WI in plan test video generation by happyhorse-1.1-r2v in ali"
     - Model facts (Alibaba Cloud docs, 2026-09/10): reference-to-video, up to 9 reference images + text prompt ->
@@ -262,7 +262,9 @@
       video: 480P 0.062 / 720P 0.124 / 1080P 0.165 (USD, intl page).  Sibling: happyhorse-1.1-i2v (first-frame).
     - MEASURED 2026-11-29T15:21Z: the owner's key (=.api_key/ali.md=, token-plan cn-beijing, gitignored) lists 22
       models; NO happyhorse-*; the only video model is =wan3.0-video=.
-    :interrupt: owner: enable happyhorse-1.1-r2v for this key in the Bailian console (or give a standard DashScope key
+    :interrupt_TAKEN_AND_CLOSED: measured 15:26Z -- the key accepts happyhorse-1.1-r2v at
+      /api/v1/services/aigc/video-generation/video-synthesis (with input.media) although /models does not list it.
+    (was) owner: enable happyhorse-1.1-r2v for this key in the Bailian console (or give a standard DashScope key
       in the same region as the model), and confirm a budget (one 5 s 720P clip ~ 0.6 USD).  Until then run the SAME
       experiment on =wan3.0-video= (already on the key) so the pipeline is ready and there is a baseline.
     - Experiment (one script =bin/video.py=, key read from .api_key/ali.md, never printed or committed):
@@ -281,6 +283,15 @@
       is right (ball leaves horizontally, lands 20 m away, path is a parabola -- judged frame by frame by the brain);
       result row in =fix.archive/07.zh.tts.quality.md= (renamed section "media generation").  Verdict = keep canvas
       (deterministic, free, exact physics) unless a model clip is physically correct AND the owner prefers it.
+    DONE 2026-11-29T15:33Z (c16_yiqine_1): 5 s 720P clips -- happyhorse-1.1-r2v (3 refs from explain.html, 75 s, 0.76 MB)
+      and wan3.0-video (first frame, 112 s, 3.2 MB); lab/video/*.mp4 (gitignored), URLs posted to the yqe group
+      (om_x100b7ff012cf8068c42ad4cee481f4b).  Ball tracked every 0.1 s:
+      - happyhorse: style + parabola shape + landing (1:1) right, but vertical speed CONSTANT and horizontal speed
+        falling (physics reversed), bounces, 'Happy Horse' watermark.
+      - wan3.0: ball rises after the edge, horizontal speed falls, lands 1.5x too far, bounces, label '20 m/s'.
+    :USER_VERBATIM_2026-11-29T15:30Z: "I see, there is no physics in video model"
+    :decision: explanations stay formula-driven animation (canvas now; WebGL 3D is the upgrade -- owner 15:29Z "animation
+      could also be WebGL generated 3D animation"); generated video only for intro/scene shots with no physics claim.
 
 * TODO Phase Z -- integrate E2E [0/1]
   :needs: {"tier":"wsl","lane":"ghe"}
