@@ -12,7 +12,7 @@ button, select { font: inherit; padding: .6rem 1rem; border-radius: .6rem; }
 .row { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin: 1rem 0; }
 #talk { font-size: 1.3rem; padding: 1rem 2rem; }
 .ok { color: #16a34a; } .bad { color: #dc2626; }
-#spec { display: block; width: 100%; height: 64px; margin: .3rem 0; }
+#spec { display: block; width: 100%; height: 120px; border-radius: .6rem; background: #0b1020; }
 #level { text-align: center; font-size: .9rem; min-height: 1.2em; }
 ol { columns: 2; }
 .split { display: flex; gap: 1.2rem; align-items: flex-start; } .main { flex: 1; min-width: 0; }
@@ -122,7 +122,7 @@ async function startSpectrum() {
     ctx.createMediaStreamSource(stream).connect(an);
     const fd = new Float32Array(an.frequencyBinCount), wave = new Float32Array(an.fftSize);
     const cv = $("spec"), g = cv.getContext("2d"); cv.hidden = false;
-    const hz = ctx.sampleRate / an.fftSize, N = 96, lo = Math.log(80), hi = Math.log(8000);
+    const hz = ctx.sampleRate / an.fftSize, N = 64, lo = Math.log(80), hi = Math.log(8000);
     const band = [...Array(N + 1)].map((_, i) => Math.min(fd.length - 1, Math.round(Math.exp(lo + (hi - lo) * i / N) / hz)));
     const floor = new Float32Array(N).fill(-90), ys = new Float32Array(N);
     let gain = 25;
@@ -142,14 +142,13 @@ async function startSpectrum() {
       }
       gain = Math.max(20, top > gain ? top : gain * .985);                // auto-gain, never below 20 dB full-scale (silence stays flat)
       const loud = db > -55;
-      g.clearRect(0, 0, w, ht); g.lineWidth = 2 * devicePixelRatio; g.lineJoin = "round";
-      g.strokeStyle = loud ? "#22c55e" : "#94a3b8"; g.shadowColor = g.strokeStyle; g.shadowBlur = loud ? 8 : 0;
-      g.beginPath();
+      // owner 07:27Z: "the thin curve is worse than the original -- use the original Fourier animation": the
+      // 64 coloured bars are back; the auto-gain above stays, so the bars move even at the iPad's -42 dBFS.
+      g.clearRect(0, 0, w, ht); const bw = w / N;
       for (let i = 0; i < N; i++) {
-        const x = (i + .5) * w / N, y = ht - 2 - Math.min(1, ys[i] / gain) * (ht - 6);
-        i ? g.lineTo(x, y) : g.moveTo(x, y);
+        const v = Math.min(1, ys[i] / gain), bh = Math.max(2, v * ht);
+        g.fillStyle = `hsl(${220 - 180 * v},90%,${45 + 20 * v}%)`; g.fillRect(i * bw + 1, ht - bh, bw - 2, bh);
       }
-      g.stroke();
       $("level").textContent = loud ? `🎙️ 正在录音 · ${db.toFixed(0)} dB` : `🎙️ 麦克风已打开 · 安静（${db.toFixed(0)} dB）`;
       spec.raf = requestAnimationFrame(draw);
     })();
