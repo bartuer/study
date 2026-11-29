@@ -84,9 +84,12 @@
     he is stuck, choosing the next challenge, writing explanations.  The page never calls an LLM; the brain never
     renders UI.  The only contract between them is two JSON files: =deck.json= in (embedded by gen.py) and
     =result.json= out (attempt lines, schema below).
-  :decision: the page runs in Safari (Home Screen web app), opened from a link the brain posts in Lark/WeChat --
-    not inside the Lark/WeChat in-app webview, which may hide APIs (mic, speech recognition, share).  C.0 measures
-    which APIs each container really exposes on this iPad before any feature depends on one.
+  :decision: the page opens in the iPad Lark in-app webview, from the link the brain posts in the Lark group
+    (owner 2026-11-29T05:50Z, plan 02 A.3; u4 06:30Z (translated from Chinese) "why Safari? can't the Lark webview
+    do it?").  MEASURED plan 02 B (3/5 reports, 06:32Z): ipad-lark == ipad-safari on every probed API
+    (crossOriginIsolated, WASM threads/SIMD, speechSynthesis 2 zh / 25 en voices, mic, share files).  Safari is a
+    fallback only for an API a later probe shows missing in Lark (real ASR run, pen, offline still unmeasured).
+    :rejected: Safari as the default -- an extra step for the student with no measured gain.
   :rejected: on-device Apple Intelligence from the page -- no web API exposes it; the page gets only what WebKit
     exposes (WebGL2/WebGPU, Web Audio, speechSynthesis, webkitSpeechRecognition, pointer events, Web Share).
   :decision: storage = git, exactly the askbench-eval pattern: one append-only =attempts/<student>/<yyyy-mm>.jsonl=
@@ -163,7 +166,7 @@
    | step | student on the iPad                                   | FRONT (page / native iPadOS)                     | BRAIN (room session)                                  |
    |------+-------------------------------------------------------+--------------------------------------------------+-------------------------------------------------------|
    | 1    | asks in Lark/WeChat: "50 gaokao words I keep missing" | --                                               | next.py -> picks items; LLM writes deck.json; gen.py  |
-   | 2    | taps the link in the chat                             | opens in Safari / Home Screen app, offline-ready | posts the .html link (or file) as the chat reply      |
+   | 2    | taps the link in the chat                             | opens in the Lark webview, offline-ready        | posts the .html link (or file) as the chat reply      |
    | 3    | flips / swipes / speaks / writes with Pencil          | render, gesture, TTS, ASR, timing, local scoring | -- (no round trip during play)                        |
    | 4    | finish screen, taps "Send result"                     | summary + share sheet -> result.json into chat   | ingest -> record.py -> commit                         |
    | 5    | gets a short reply: what improved, what is next       | --                                               | LLM reads the summary, writes feedback + next deck    |
@@ -257,7 +260,7 @@
         (a room session) writes data.json -- words, example sentences, hints, distractors -- from the request or from
         bin/next.py; gen.py is the only step between brain and page.
   - [ ] C.4 Lark handler: a =*.result.json= arriving in the group inbox -> bin/record.py (pool doc rule).
-    :test_tool: gen 50-word deck -> open on iPad Safari via the Lark group -> 50 cards in one session, share
+    :test_tool: gen 50-word deck -> open on the iPad from the Lark group (Lark webview) -> 50 cards in one session, share
       -> 50 lines in yqe; measure: swipe-to-next-card latency (performance.now) p95 < 50 ms; TTS works offline.
 
 * DONE Phase D -- next challenge loop [3/3]
