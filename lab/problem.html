@@ -21,10 +21,31 @@ button { font: inherit; padding: .4rem 1rem; border-radius: .6rem; margin-top: .
 .sol { margin-top: .5rem; padding: .6rem .9rem; border-radius: .6rem; background: #16a34a14; border-left: 4px solid #16a34a; }
 .sol p { margin: .3rem 0; } .ans { font-weight: 600; } .clear { clear: both; } [hidden] { display: none !important; }
 #src { font-size: .8rem; opacity: .6; text-align: center; }
+#ansSheet, .printHead { display: none; }
+/* owner 13:25Z step 3: "a 打印 button that prints a clean, typeset PDF for paper".  Print = A4, black on white,
+   no buttons, problems never split mid-part, a name/date line on top; with answers the solutions go on their own
+   page(s) after the problems ("答案与解析"), so the problem pages stay clean for practice. */
+@media print {
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  :root { color-scheme: light; } body { color: #000; background: #fff; max-width: none; margin: 0; font: 11.5pt/1.75 "Songti SC", "STSong", serif; }
+  button, .row, #all, .tag { display: none !important; }
+  h1 { font-size: 15pt; margin: 0 0 2mm; } .printHead { display: flex; justify-content: space-between; font-size: 10.5pt; margin-bottom: 5mm; border-bottom: .6pt solid #000; padding-bottom: 2mm; }
+  .p { border-bottom: none; margin-bottom: 7mm; break-inside: auto; } .p > div:first-of-type, ol.parts li, table, .fig { break-inside: avoid; }
+  .p .sol { display: none !important; } td, th { border-color: #000; } .fig { width: 46mm; }
+  #src { opacity: 1; font-size: 8.5pt; color: #444; }
+  body.withAns #ansSheet { display: block; break-before: page; } #ansSheet h2 { font-size: 13.5pt; text-align: center; margin: 0 0 4mm; }
+  #ansSheet .sol { display: block !important; background: none; border-left: 1.2pt solid #000; padding: 1mm 0 1mm 4mm; margin: 0 0 6mm; break-inside: auto; }
+  #ansSheet .sol p { margin: 1mm 0; } #ansSheet .sol .q { font-weight: 700; }
+  mjx-container[jax="SVG"] { color: #000; }
+}
 </style>
 <h1 id="title">题库 · 例题</h1>
-<div class="row" style="text-align:center"><button id="all">全部显示解答</button></div>
+<div class="printHead"><span>姓名：________________</span><span>日期：____________</span><span>用时：________</span></div>
+<div class="row" style="text-align:center"><button id="all">全部显示解答</button>
+<button id="print">🖨 打印（只有题目）</button><button id="printAns">🖨 打印（题目 + 解答）</button></div>
+<p class="row" style="text-align:center;font-size:.9rem;margin:.2rem 0" id="pdfLinks"></p>
 <div id="list"></div>
+<section id="ansSheet"><h2>答案与解析</h2></section>
 <p id="src"></p>
 <script>
 window.MathJax = { tex: { inlineMath: [["$", "$"]] }, svg: { fontCache: "global" }, startup: { typeset: false } };
@@ -61,11 +82,23 @@ async function load() {
     const b = el("button", "", "显示解答"); b.onclick = () => { sol.hidden = !sol.hidden; b.textContent = sol.hidden ? "显示解答" : "隐藏解答"; };
     box.append(b, sol); list.append(box);
   }
-  await MathJax.typesetPromise([list]);        // typeset hidden solutions too, so showing them is instant
+  // answer sheet for printing: a clone of every solution, labelled, on its own page(s)
+  const sheet = document.getElementById("ansSheet");
+  bank.problems.forEach((p, i) => { const s = list.querySelectorAll(".sol")[i].cloneNode(true); s.hidden = false;
+    s.prepend(el("p", "q", esc(p.no) + "解答")); sheet.append(s); });
+  await MathJax.typesetPromise([list, sheet]);   // typeset hidden solutions too, so showing them is instant
+  const pdf = n => `bank/${id}${n}.pdf`;
+  for (const [f, label] of [["", "下载 PDF（题目）"], ["-ans", "下载 PDF（含解答）"]])
+    fetch(pdf(f), { method: "HEAD" }).then(r => { if (r.ok) document.getElementById("pdfLinks").insertAdjacentHTML("beforeend", ` <a href="${pdf(f)}" target="_blank">${label}</a> `); }).catch(() => {});
   document.getElementById("all").onclick = e => { const show = e.target.textContent.startsWith("全部显示");
     document.querySelectorAll(".sol").forEach(s => s.hidden = !show);
     document.querySelectorAll(".p > button").forEach(b => b.textContent = show ? "隐藏解答" : "显示解答");
     e.target.textContent = show ? "全部隐藏解答" : "全部显示解答"; };
+  const doPrint = ans => { document.body.classList.toggle("withAns", ans); document.title = (bank.title || "例题") + (ans ? "（含解答）" : "");
+    try { window.print(); } catch { alert("这个浏览器不能直接打印，请用下面的“下载 PDF”。"); } };
+  document.getElementById("print").onclick = () => doPrint(false);
+  document.getElementById("printAns").onclick = () => doPrint(true);
+  if (bank.title) document.getElementById("title").textContent = bank.title;
   window.__ready = { problems: bank.problems.length, svg: list.querySelectorAll("mjx-container svg").length, err: list.querySelectorAll("mjx-merror, [data-mjx-error]").length };
 }
 load().catch(e => { document.getElementById("list").textContent = "加载失败：" + e.message; window.__ready = { error: e.message }; });
