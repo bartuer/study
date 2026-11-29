@@ -123,7 +123,11 @@
         downloaded, time-to-first-result, steady p50/p95, accuracy (WER for ASR, CER for OCR), second-open offline.
   - [ ] C.2 ASR: Web Speech (rung 1) vs Transformers.js Whisper-tiny/base + Moonshine (webgpu, wasm) vs Candle
         whisper wasm.  (WebNN EP dropped: navigator.ml absent in all iPad containers, fix.archive/03.)
-  - [ ] C.3 TTS: speechSynthesis vs Kokoro-82M (Transformers.js / onnxruntime-web).
+  - [X] C.3 TTS: DROPPED -- not measured.
+    :USER_VERBATIM_2026-11-29T06:53Z: (u4 in the Feishu study group; owner granted u4 full rights 06:25Z; translated
+      from Chinese) "TTS does not need testing, only ASR."
+    :decision: TTS stays rung 1 (speechSynthesis; 02 B measured 2 zh / 25 en voices in iPad Lark).  Kokoro bench
+      removed from scope; revisit only if a student rejects the built-in voice.
   - [ ] C.4 OCR one handwritten word: TrOCR-small (Transformers.js) vs Candle (if a usable model exists) --
         skip and record "not needed" if plan 01 has no instant-spell-check template by then.
   - [ ] C.5 fix.archive/04.in.page.runtimes.md: table per task x runtime x browser + one verdict per task against
