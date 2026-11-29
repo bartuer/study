@@ -146,6 +146,11 @@ mc.port1.onmessage = () => { frames.push(performance.now() - t0); if (frames.len
   mc.port2.postMessage(0); requestAnimationFrame(tick); })(0);
 window.rootmap = { D, openCity, openWord, stats, frames, deltas, focus, fit };
 fit();
+// plan 04 Z: ?deck=<student>.pile -> a link to the student's next pile deck (lab/play, written by bin/pile_run.py deck)
+{ const d = new URLSearchParams(location.search).get("deck");
+  if (d && /^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$/.test(d)) { const a = document.createElement("a"); a.id = "pile";
+    a.href = `play/${d}.html`; a.textContent = "Study my next pile \u2192"; a.className = "act"; a.style.display = "block";
+    $("side").insertBefore(a, $("info")); } }
 $("status").textContent = `${C.length} root cities · ${C.reduce((s, c) => s + c.n, 0)} words · ${R.length} prefix lines`;
 clip.ready.then(() => { window.__ready = { cities: C.length, words: C.reduce((s, c) => s + c.n, 0), rails: R.length };
   fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "runtime", page: "lab/rootmap",
