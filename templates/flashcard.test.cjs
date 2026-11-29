@@ -45,7 +45,12 @@ async function check() {
   get("reveal").onclick();
   assert.equal(get("answer").textContent,deck.items[0].expected);
   assert.equal(get("answer").hidden,false);
-  for (let i=0;i<50;i++) swipe(i%2===0,i===0?"pen":"touch");
+  // u4 07:08Z two-sided card: card 0 was flipped by the button; every other card needs one flip swipe first.
+  for (let i=0;i<50;i++) {
+    if (i>0) { swipe(false); assert.equal(run("attempts.length"),i); assert.equal(run("flipped"),true); assert.equal(get("answer").hidden,false); }
+    swipe(i%2===0,i===0?"pen":"touch");
+    assert.equal(run("flipped"),false);
+  }
   assert.equal(run("attempts.length"),50);
   assert.equal(run("new Set(attempts.map(a=>a.id)).size"),50);
   assert.equal(run("attempts.filter(a=>a.correct).length"),25);

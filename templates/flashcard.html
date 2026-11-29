@@ -13,12 +13,15 @@ button{background:#24324a;color:inherit;cursor:pointer;min-height:48px}button:fo
 button:disabled{opacity:.5}header,.actions{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
 #stage{position:relative;perspective:1000px;margin:24px 0}
 #scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#card{position:relative;min-height:260px;padding:32px;border-radius:24px;border:1px solid #64748b;background:#1e293bee;touch-action:pan-y;user-select:none;transform-style:preserve-3d}
-#card.revealed{animation:flip .22s ease-out}#card h1{font-size:clamp(30px,6vw,56px);overflow-wrap:anywhere}
+#card{position:relative;min-height:260px;touch-action:pan-y;user-select:none;transform-style:preserve-3d;transition:transform .45s ease}
+#card.flipped{transform:rotateY(180deg)}#card.instant{transition:none}
+.face{box-sizing:border-box;min-height:260px;padding:32px;border-radius:24px;border:1px solid #64748b;background:#1e293b;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center;background:#16324a}
+#card h1{font-size:clamp(30px,6vw,56px);overflow-wrap:anywhere}#answer{font-size:clamp(24px,4.5vw,40px)}
 #choices{display:grid;gap:10px;margin-top:20px}#answer{color:#86efac}#media{max-width:100%;max-height:180px}
 #status{min-height:1.5em;color:#cbd5e1}input{width:100%;box-sizing:border-box;background:#111827;color:inherit}
-[hidden]{display:none!important}@keyframes flip{from{transform:rotateY(-12deg)}to{transform:rotateY(0)}}
-@media(prefers-reduced-motion:reduce){#card.revealed{animation:none}}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#card{transition:none}}
 </style>
 </head>
 <body>
@@ -27,8 +30,8 @@ button:disabled{opacity:.5}header,.actions{display:flex;gap:12px;justify-content
 <section id="play">
 <div id="stage"><canvas id="scene" aria-hidden="true"></canvas>
 <article id="card" tabindex="0" role="button" data-t-aria="card" aria-label="Reveal card. Swipe right for knew, left for missed. Hold to hear.">
-<h1 id="prompt"></h1><img id="media" alt="Card illustration" hidden>
-<p id="hint"></p><p id="answer" hidden></p><p id="example" hidden></p>
+<div class="face front"><h1 id="prompt"></h1><img id="media" alt="Card illustration" hidden><p id="hint"></p></div>
+<div class="face back"><p id="answer" hidden></p><p id="example" hidden></p></div>
 </article></div>
 <div id="choices"></div>
 <form id="typing" hidden><label for="response" data-t="yourAnswer">Your answer</label><input id="response" autocomplete="off"><button data-t="check">Check answer</button></form>
@@ -44,15 +47,15 @@ const deck = JSON.parse(document.getElementById("deck").textContent);
 const el = id => document.getElementById(id);
 // deck.ui picks the interface language (default en); deck.lang stays the language of the words (speech).
 const T = {
-  en: {title:"Study cards",card:"Reveal card. Swipe right for knew, left for missed. Hold to hear.",yourAnswer:"Your answer",check:"Check answer",
-    reveal:"Reveal",missed:"Missed",knew:"Knew",hear:"Hear word",mic:"Speak answer",done:"Session complete",send:"Send result",download:"Download result",
+  en: {title:"Study cards",card:"Tap or swipe to flip. On the meaning side: swipe right = knew, left = missed. Hold to hear.",yourAnswer:"Your answer",check:"Check answer",
+    reveal:"Flip",missed:"Missed",knew:"Knew",hear:"Hear word",mic:"Speak answer",done:"Session complete",send:"Send result",download:"Download result",
     summary:(k,m,n)=>`${k} knew / ${m} missed. ${n} answers ready to send.`,audioFail:"Audio unavailable. Try Hear word again.",
     speechFail:"Speech unavailable. Offline speech requires a downloaded device voice.",noSpeech:"Speech is unavailable in this browser.",
     listening:"Listening...",recogFail:e=>`Speech recognition unavailable (${e}); type your answer instead.`,micFail:"Microphone unavailable; type your answer instead.",
     upload:"Upload the downloaded result file to your study chat.",shareTitle:"Study result",shared:"Shared. Your study chat will confirm recording.",
     cancelled:"Share cancelled. Your answers are still here.",shareFail:"Share failed. Download the result and upload it to your chat."},
-  zh: {title:"单词卡",card:"点击翻面。右滑=会，左滑=不会。长按听发音。",yourAnswer:"你的答案",check:"检查答案",
-    reveal:"看词义",missed:"不会",knew:"会",hear:"听发音",mic:"说答案",done:"本轮完成",send:"发送结果",download:"下载结果",
+  zh: {title:"单词卡",card:"点击或划动翻面看词义；翻到词义后：右滑=会，左滑=不会。长按听发音。",yourAnswer:"你的答案",check:"检查答案",
+    reveal:"翻面",missed:"不会",knew:"会",hear:"听发音",mic:"说答案",done:"本轮完成",send:"发送结果",download:"下载结果",
     summary:(k,m,n)=>`会 ${k} 个 / 不会 ${m} 个，共 ${n} 条答案待发送。`,audioFail:"音频无法播放，请再点一次“听发音”。",
     speechFail:"无法朗读：离线朗读需要先在设备上下载语音。",noSpeech:"此浏览器不支持朗读。",
     listening:"正在听…",recogFail:e=>`语音识别不可用（${e}），请直接输入答案。`,micFail:"麦克风不可用，请直接输入答案。",
@@ -99,12 +102,17 @@ function hear() {
     speechSynthesis.speak(utterance);
   } else el("status").textContent = t.noSpeech;
 }
-function reveal() {
+// u4 07:08Z: a real two-sided card -- word on the front, meaning on the back, a finger swipe turns it over.
+// Flip mode: the first swipe (either way) or a tap flips; once the meaning shows, right = knew, left = missed.
+let flipped = false;
+function reveal(toggle = false) {
   if (index >= deck.items.length) return;
+  flipped = toggle ? !flipped : true;
   el("answer").hidden = false; el("example").hidden = false;
-  el("card").classList.add("revealed");
+  el("card").classList[flipped ? "add" : "remove"]("flipped");
 }
 function render() {
+  flipped = false;
   el("progress").textContent = `${index} / ${deck.items.length}`;
   if (index === deck.items.length) {
     el("play").hidden = true; el("finish").hidden = false;
@@ -116,7 +124,9 @@ function render() {
   const item = deck.items[index];
   el("prompt").textContent = item.prompt; el("hint").textContent = item.hint || "";
   el("answer").textContent = item.expected; el("example").textContent = item.example || "";
-  el("answer").hidden = true; el("example").hidden = true; el("card").classList.remove("revealed");
+  el("answer").hidden = true; el("example").hidden = true; flipped = false;
+  // next card appears front-up at once (no backwards spin showing an empty back)
+  el("card").classList.add("instant"); el("card").classList.remove("flipped"); void el("card").offsetWidth; el("card").classList.remove("instant");
   el("media").hidden = !item.media;
   if (item.media) el("media").src = item.media;
   el("choices").replaceChildren();
@@ -141,15 +151,16 @@ function submit(answer, correct, input="touch", swipeStarted=null) {
   if (swipeStarted !== null) requestAnimationFrame(() => swipeMs.push(performance.now()-swipeStarted));
 }
 el("title").textContent = deck.deck;
-el("reveal").onclick = reveal;
+el("reveal").onclick = () => reveal(true);
 el("knew").onclick = event => submit(deck.items[index].expected,true,event.pointerType === "pen" ? "pen" : "touch");
 el("missed").onclick = event => submit("",false,event.pointerType === "pen" ? "pen" : "touch");
 el("speak").onclick = hear;
 el("typing").onsubmit = event => { event.preventDefault(); const answer=el("response").value; submit(answer,normalize(answer)===normalize(deck.items[index].expected),"text"); };
 el("card").onkeydown = event => {
   if (deck.mode !== "flip") return;
-  if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); submit(event.key==="ArrowRight"?deck.items[index].expected:"",event.key==="ArrowRight"); }
-  else if (event.key === " " || event.key === "Enter") { event.preventDefault(); reveal(); }
+  if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault();
+    if (!flipped) reveal(); else submit(event.key==="ArrowRight"?deck.items[index].expected:"",event.key==="ArrowRight"); }
+  else if (event.key === " " || event.key === "Enter") { event.preventDefault(); reveal(true); }
 };
 el("card").onpointerdown = event => {
   if (!event.isPrimary || event.button !== 0) return;
@@ -162,9 +173,10 @@ el("card").onpointerup = event => {
   const g=gesture; gesture=null;
   if (g.index !== index) return;
   const dx=event.clientX-g.x, dy=event.clientY-g.y;
-  if (Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy) && deck.mode==="flip") submit(dx>0?deck.items[index].expected:"",dx>0,g.input,performance.now());
-  else if (Math.abs(dx)<15 && Math.abs(dy)<15) {
-    if (performance.now()-g.ts>=500) hear(); else if (deck.mode==="flip") reveal();
+  if (Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy) && deck.mode==="flip") {
+    if (!flipped) reveal(); else submit(dx>0?deck.items[index].expected:"",dx>0,g.input,performance.now());
+  } else if (Math.abs(dx)<15 && Math.abs(dy)<15) {
+    if (performance.now()-g.ts>=500) hear(); else if (deck.mode==="flip") reveal(true);
   }
 };
 const Recognizer = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -245,7 +257,7 @@ function initScene() {
     const animate=()=>{if (!pending) {pending=true; since=null;last=null;requestAnimationFrame(draw);}};
     animateScene=animate;
     canvas.addEventListener("webglcontextlost",event=>{event.preventDefault();renderer="css-3d";canvas.hidden=true;});
-    el("card").addEventListener("animationstart",animate); window.addEventListener("resize",animate);
+    el("card").addEventListener("transitionstart",animate); window.addEventListener("resize",animate);
     renderer="webgl2"; animate();
   } catch (error) { canvas.hidden=true; }
 }
