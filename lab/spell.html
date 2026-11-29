@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>听写拼单词</title>
+<!-- plan 01 C (u4 08:35Z "make me a web page: you read the word, I spell it").  The page speaks each English word
+     with the device's own voice (speechSynthesis, en-US, prefers a local voice), the student types the spelling,
+     the page checks it letter by letter.  Same 20 public gaokao words as lab/play/vocab20-zh.json, with the Chinese
+     meaning shown only AFTER answering (it would give the word away before).  Report: counts and timings only. -->
+<style>
+:root { color-scheme: light dark; }
+body { font: 22px system-ui; max-width: 46rem; margin: .6rem auto; padding: 0 1rem; line-height: 1.4; }
+h1 { font-size: 1.4rem; margin: .2rem 0; text-align: center; }
+button { font: inherit; padding: .6rem 1.2rem; border-radius: .7rem; }
+.row { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; align-items: center; margin: .7rem 0; }
+#progress { text-align: center; opacity: .7; }
+#say { font-size: 1.6rem; padding: 1rem 2rem; }
+#ans { font: inherit; font-size: 2rem; width: 100%; box-sizing: border-box; padding: .6rem 1rem; border-radius: .7rem;
+  border: 2px solid #8888; text-align: center; letter-spacing: .08em; }
+#fb { text-align: center; min-height: 3.2em; font-size: 1.6rem; } #fb .mean { font-size: 1.1rem; opacity: .8; display: block; }
+#fb b.ok, .ok { color: #16a34a; } #fb b.bad, .bad { color: #dc2626; }
+.diff span { padding: 0 .02em; } .diff .x { color: #dc2626; text-decoration: underline; } .diff .m { color: #dc2626; opacity: .55; }
+#list { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .3rem .8rem; font-size: 1.1rem; padding: 0; list-style: none; }
+#list li { cursor: pointer; } [hidden] { display: none !important; }
+</style>
+<h1>听写：听发音，拼单词</h1>
+<div id="progress"></div>
+<section id="play">
+<div class="row"><button id="say">🔊 念单词</button><button id="slow">🐢 慢速再念</button></div>
+<form id="f" autocomplete="off"><input id="ans" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="在这里拼写，回车提交"></form>
+<div class="row"><button id="check" form="f">提交</button><button id="skip">不会，看答案</button></div>
+<div id="fb"></div>
+</section>
+<section id="done" hidden><h2 id="score" style="text-align:center"></h2>
+<div class="row"><button id="again">错的再练一遍</button><button id="all">全部重来</button></div></section>
+<h3 style="margin:.6rem 0 .2rem;font-size:1.05rem">已听写 <span class="ok">对 <b id="okN">0</b></span> · <span class="bad">错 <b id="badN">0</b></span>（点错的词可以重听）</h3>
+<ul id="list"></ul>
+<p id="status" role="status" style="text-align:center;opacity:.75"></p>
+<script>
+"use strict";
+const DECK = [["abandon","v. 放弃；抛弃"],["ability","n. 能力；才能"],["absorb","v. 吸收；理解（信息）"],["abstract","adj. 抽象的"],
+  ["academic","adj. 学术的；学业的"],["accelerate","v. 加速；促进"],["access","n. 通道；使用的权利 v. 访问"],["accommodate","v. 容纳；提供住宿；适应"],
+  ["accompany","v. 陪伴；伴随"],["accomplish","v. 完成；实现"],["accurate","adj. 准确的；精确的"],["achieve","v. 实现；达到"],
+  ["acknowledge","v. 承认；致谢"],["acquire","v. 获得；习得"],["adapt","v. 适应；改编"],["adequate","adj. 足够的；适当的"],
+  ["adjust","v. 调整；适应"],["administration","n. 管理；行政部门"],["adolescent","n. 青少年 adj. 青春期的"],["advocate","v. 提倡；拥护 n. 拥护者"]];
+const $ = id => document.getElementById(id);
+let queue = [], pos = 0, results = {}, shownAt = 0, plays = 0, voice = null;
+const status = t => { $("status").textContent = t; };
+
+// ---- voice: device en-US voice, local first (works offline once the voice is on the device)
+function pickVoice() {
+  const vs = (window.speechSynthesis?.getVoices() || []).filter(v => /^en[-_]?(US|GB)?/i.test(v.lang));
+  voice = vs.find(v => v.localService && /en[-_]US/i.test(v.lang)) || vs.find(v => v.localService) || vs[0] || null;
+}
+if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(rate = .9) {
+  if (!window.speechSynthesis) { status("这个浏览器不能朗读（没有 speechSynthesis）。"); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(queue[pos]); u.lang = "en-US"; u.rate = rate; if (voice) u.voice = voice;
+  u.onerror = e => status(`朗读失败（${e.error}）`); plays++;
+  speechSynthesis.speak(u); $("ans").focus();
+}
+
+// ---- letter diff (LCS) for feedback: green = right letter, red underlined = wrong/extra, faded red = missing
+function diff(want, got) {
+  const a = want, b = got, n = a.length, m = b.length, L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = []; let i = 0, j = 0;
+  while (i < n || j < m) {
+    if (i < n && j < m && a[i] === b[j]) { out.push(["", a[i]]); i++; j++; }
+    else if (j < m && (i >= n || L[i][j + 1] >= L[i + 1][j])) { out.push(["x", b[j]]); j++; }
+    else { out.push(["m", a[i]]); i++; }
+  }
+  const box = document.createElement("span"); box.className = "diff";
+  for (const [c, ch] of out) { const s = document.createElement("span"); s.className = c; s.textContent = ch; box.append(s); }
+  return { box, same: L[0][0] };
+}
+
+function drawList() {
+  const words = Object.keys(results), ok = words.filter(w => results[w].ok).length;
+  $("okN").textContent = ok; $("badN").textContent = words.length - ok;
+  $("list").replaceChildren(...words.map(w => { const r = results[w], li = document.createElement("li");
+    li.className = r.ok ? "ok" : "bad"; li.textContent = (r.ok ? "✓ " : "✗ ") + w + (r.ok ? "" : `（${r.typed || "空"}）`);
+    li.onclick = () => { if (!r.ok) { queue = [w]; pos = 0; $("done").hidden = true; $("play").hidden = false; show(); speak(); } }; return li; }));
+}
+function show() {
+  $("progress").textContent = `第 ${pos + 1} / ${queue.length} 个`;
+  $("ans").value = ""; $("ans").disabled = false; $("fb").replaceChildren(); $("check").disabled = $("skip").disabled = false;
+  shownAt = performance.now(); plays = 0;
+}
+function grade(typed) {
+  const want = queue[pos], got = typed.trim().toLowerCase(), ok = got === want;
+  const { box, same } = diff(want, got);
+  results[want] = { ok, typed: got, ms: Math.round(performance.now() - shownAt), plays, letters: want.length, same,
+    tries: (results[want]?.tries || 0) + 1 };
+  $("fb").replaceChildren();
+  const head = document.createElement("b"); head.className = ok ? "ok" : "bad"; head.textContent = ok ? "✓ 对了 " : "✗ 正确拼写：";
+  $("fb").append(head, ok ? document.createTextNode(want) : box);
+  const mean = document.createElement("span"); mean.className = "mean"; mean.textContent = want + "　" + (DECK.find(d => d[0] === want)?.[1] || "");
+  $("fb").append(mean);
+  $("ans").disabled = true; $("check").disabled = $("skip").disabled = true; drawList();
+  setTimeout(next, ok ? 1100 : 2600);
+}
+function next() { pos++; if (pos < queue.length) { show(); speak(); } else finish(); }
+async function finish() {
+  $("play").hidden = true; $("done").hidden = false; speechSynthesis?.cancel();
+  const rs = Object.values(results), ok = rs.filter(r => r.ok).length;
+  $("score").textContent = `拼对 ${ok} / ${rs.length} 个`;
+  $("again").hidden = ok === rs.length;
+  const report = { kind: "runtime", page: "lab/spell", task: "tts-dictation", runtime: "native", model: voice ? (voice.localService ? "local:" : "net:") + voice.lang : "default",
+    timestamp: new Date().toISOString(), userAgent: navigator.userAgent, status: "complete", test_set: "gaokao-vocab-test-20",
+    container: /MicroMessenger/i.test(navigator.userAgent) ? "ipad-wechat" : /Lark|Feishu/i.test(navigator.userAgent) ? "ipad-lark" : "ipad-safari",
+    metrics: { words: rs.length, correct: ok, letters: rs.reduce((a, r) => a + r.letters, 0), letters_right: rs.reduce((a, r) => a + r.same, 0),
+      plays: rs.reduce((a, r) => a + r.plays, 0), retries: rs.reduce((a, r) => a + r.tries - 1, 0),
+      p50_ms: rs.map(r => r.ms).sort((a, b) => a - b)[Math.floor(rs.length / 2)] ?? null } };   // no typed text uploaded
+  try { const r = await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report) });
+    status(r.ok ? "结果已自动发送（只有对错和用时）。" : "结果发送失败，请截图。"); } catch { status("结果发送失败（网络），请截图。"); }
+}
+function start(words) { queue = words; pos = 0; $("done").hidden = true; $("play").hidden = false; show(); speak(); }
+$("say").onclick = () => speak(.9);
+$("slow").onclick = () => speak(.55);
+$("f").onsubmit = e => { e.preventDefault(); if (!$("ans").disabled && $("ans").value.trim()) grade($("ans").value); };
+$("skip").onclick = () => grade("");
+$("again").onclick = () => start(Object.keys(results).filter(w => !results[w].ok));
+$("all").onclick = () => { results = {}; drawList(); start(DECK.map(d => d[0])); };
+queue = DECK.map(d => d[0]); show(); drawList();
+status("点“念单词”开始（第一次需要点一下，iPad 才允许发声）。");
+</script>
+</html>
