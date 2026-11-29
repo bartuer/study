@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>古诗词背诵</title>
+<style>
+:root { color-scheme: light dark; }
+body { font: 20px system-ui; max-width: 46rem; margin: 1.2rem auto; padding: 0 1rem; }
+button, select { font: inherit; padding: .6rem 1.1rem; border-radius: .6rem; }
+.row { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin: 1rem 0; }
+h2 { text-align: center; margin: .6rem 0 .2rem; } .by { text-align: center; opacity: .7; margin-bottom: 1rem; }
+.poem { font-size: 2rem; line-height: 2.2; text-align: center; letter-spacing: .15em; }
+.c { display: inline-block; min-width: 1.1em; }
+.hide { color: transparent; border-bottom: 2px solid #8886; }
+.ok { color: #16a34a; } .bad { color: #dc2626; text-decoration: underline wavy; } .hint { color: #d97706; }
+#mic { text-align: center; min-height: 1.4em; } #heard { text-align: center; opacity: .75; min-height: 1.4em; font-size: 1rem; }
+#score { text-align: center; } [hidden] { display: none !important; }
+</style>
+<h1 style="text-align:center">古诗词背诵（语音检查）</h1>
+<div class="row"><label>选诗：<select id="pick"></select></label></div>
+<h2 id="title"></h2><div class="by" id="by"></div>
+<div class="poem" id="poem"></div>
+<div id="mic"></div><div id="heard"></div>
+<div class="row" id="ctl">
+  <button id="go">我记住了，开始背诵</button>
+  <button id="hint" hidden>提示下一句</button>
+  <button id="stop" hidden>背完了</button>
+  <button id="again" hidden>再背一次</button>
+  <button id="read">重新看原文</button>
+</div>
+<p id="score"></p>
+<p id="status" role="status" style="text-align:center"></p>
+<script type="module">
+// u4 07:25Z: "generate a classical poem recitation: show the poem first, then check the recitation with ASR."
+// Flow: read the poem -> tap start (the tap is the gesture iOS needs for the mic) -> the text is hidden ->
+// recite aloud -> each character lights up green as it is recognized; skipped/wrong ones turn red at the end.
+// Matching is per Han character: punctuation is ignored, homophones the recognizer picks are not forgiven.
+// The whole spoken text (finals + current interim) is re-aligned on every result, so interim revisions fix
+// themselves.  Greedy alignment: each spoken char is looked up 4 chars ahead of the cursor; a skipped line is
+// jumped only on a 2-char match.
+const POEMS = [
+  { t: "登高", by: "唐 · 杜甫", l: ["风急天高猿啸哀", "渚清沙白鸟飞回", "无边落木萧萧下", "不尽长江滚滚来", "万里悲秋常作客", "百年多病独登台", "艰难苦恨繁霜鬓", "潦倒新停浊酒杯"] },
+  { t: "春望", by: "唐 · 杜甫", l: ["国破山河在", "城春草木深", "感时花溅泪", "恨别鸟惊心", "烽火连三月", "家书抵万金", "白头搔更短", "浑欲不胜簪"] },
+  { t: "静夜思", by: "唐 · 李白", l: ["床前明月光", "疑是地上霜", "举头望明月", "低头思故乡"] },
+];
+const $ = id => document.getElementById(id);
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const han = s => [...s].filter(ch => /\p{Script=Han}/u.test(ch));
+let poem, chars, state, finals = new Map(), interim = "", rec = null, running = false, restarts = 0, t0 = 0, hints = 0;
+POEMS.forEach((p, i) => $("pick").add(new Option(`${p.t}（${p.by}）`, i)));
+function load(i) {
+  poem = POEMS[i]; chars = poem.l.flatMap(line => han(line));
+  $("title").textContent = poem.t; $("by").textContent = poem.by; reset(false);
+}
+function reset(hidden) {
+  state = chars.map(() => (hidden ? "hide" : "")); finals.clear(); interim = ""; hints = 0; draw();
+  $("score").textContent = ""; $("heard").textContent = "";
+}
+function draw() {
+  let k = 0;
+  $("poem").replaceChildren(...poem.l.map(line => {
+    const div = document.createElement("div");
+    for (const ch of han(line)) { const s = document.createElement("span"); s.className = "c " + state[k++]; s.textContent = ch; div.append(s); }
+    return div;
+  }));
+}
+function align() {                       // spoken text -> per-char state (recomputed from scratch each time)
+  const said = han([...finals.values()].join("") + interim);
+  const st = state.map(v => (v === "hint" ? "hint" : "hide"));
+  let p = 0;
+  for (let i = 0; i < said.length; i++) {
+    const ch = said[i];
+    let q = -1;
+    for (let k = p; k < Math.min(chars.length, p + 4); k++) if (chars[k] === ch) { q = k; break; }
+    // a skipped line: jump ahead only on a 2-char match, so one stray char never skips text
+    if (q < 0 && i + 1 < said.length)
+      for (let k = p + 4; k + 1 < chars.length; k++) if (chars[k] === ch && chars[k + 1] === said[i + 1]) { q = k; break; }
+    if (q < 0) continue;                 // an extra/misheard char: ignore it, the cursor stays
+    for (let k = p; k < q; k++) if (st[k] !== "hint") st[k] = "miss";
+    if (st[q] !== "hint") st[q] = "ok"; p = q + 1;
+  }
+  return { st, p, said: said.length };
+}
+function update() {
+  const { st, p } = align();
+  // while reciting, misses stay hidden (no spoilers); after stop every unrecited char is shown red
+  state = st.map(v => (running ? (v === "miss" ? "hide" : v) : (v === "miss" || v === "hide" ? "bad" : v))); draw();
+  const ok = st.filter(v => v === "ok").length;
+  $("status").textContent = running ? `已背出 ${ok} / ${chars.length} 字` : "";
+  if (running && p >= chars.length) stop();
+}
+function mic(on) { $("mic").textContent = on ? "🎙️ 正在听，请开始背诵…" : (running ? "🎙️ 重新连接中…" : ""); }
+function startRec() {
+  rec = new Recognition(); rec.lang = "zh-CN"; rec.continuous = true; rec.interimResults = true;
+  const gen = restarts;
+  rec.onstart = () => mic(true);
+  rec.onresult = e => {
+    interim = "";
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const tx = e.results[i][0].transcript;
+      if (e.results[i].isFinal) finals.set(gen + ":" + i, tx); else interim += tx;
+    }
+    $("heard").textContent = "听到：" + ([...finals.values()].join("") + interim).slice(-24);
+    update();
+  };
+  rec.onerror = e => { if (e.error === "not-allowed") { running = false; mic(false); $("status").textContent = "麦克风被拒绝：请允许飞书使用麦克风后重试。"; } };
+  rec.onend = () => { mic(false); if (running) { restarts++; interim = ""; try { startRec(); } catch {} } };
+  rec.start();
+}
+function go() {
+  if (!Recognition) { $("status").textContent = "这个浏览器不支持语音识别。请截图发到群里。"; return; }
+  reset(true); running = true; restarts = 0; t0 = performance.now();
+  $("go").hidden = true; $("hint").hidden = false; $("stop").hidden = false; $("again").hidden = true; $("read").hidden = true;
+  try { startRec(); } catch (e) { running = false; $("status").textContent = "识别出错：" + e.message; }
+}
+function hint() {                        // reveal the next not-yet-recited line
+  const { st } = align(); let k = 0;
+  for (const line of poem.l) { const n = han(line).length;
+    if (st.slice(k, k + n).some(v => v !== "ok")) { for (let j = k; j < k + n; j++) if (st[j] !== "ok") state[j] = "hint"; hints++; break; }
+    k += n; }
+  update();
+}
+async function stop() {
+  running = false; try { rec && rec.stop(); } catch {} mic(false); update();
+  const ok = state.filter(v => v === "ok").length, bad = state.filter(v => v === "bad").length, hinted = state.filter(v => v === "hint").length;
+  const secs = (performance.now() - t0) / 1000;
+  let k = 0; const lines = poem.l.map(line => { const n = han(line).length; const s = state.slice(k, k + n); k += n;
+    return { n, ok: s.filter(v => v === "ok").length }; });
+  $("score").innerHTML = `背出 <b>${ok}</b> / ${chars.length} 字（${Math.round(100 * ok / chars.length)}%）· 漏/错 <span class="bad">${bad}</span> · 提示 <span class="hint">${hinted}</span> · 用时 ${secs.toFixed(0)} 秒<br>` +
+    lines.map((l, i) => `第${i + 1}句 ${l.ok === l.n ? "✓" : `<span class="bad">${l.ok}/${l.n}</span>`}`).join(" · ");
+  $("hint").hidden = true; $("stop").hidden = true; $("again").hidden = false; $("read").hidden = false;
+  // report: counts only, same channel as the other lab pages (no audio; poem text is public)
+  const ua = navigator.userAgent;
+  const report = { kind: "runtime", page: "lab/poem", task: "asr", runtime: "native", model: "browser-zh-CN", timestamp: new Date().toISOString(),
+    container: /MicroMessenger/i.test(ua) ? "ipad-wechat" : /Lark|Feishu/i.test(ua) ? "ipad-lark" : "ipad-safari", userAgent: ua,
+    status: "complete", poem: poem.t, restarts, hints, seconds: Math.round(secs),
+    metrics: { chars: chars.length, correct: ok, missed: bad, hinted, cer: +(1 - ok / chars.length).toFixed(3), lines } };
+  try { const r = await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report) });
+    $("status").textContent = r.ok ? "结果已自动发送。" : "结果发送失败，请截图发到群里。"; } catch { $("status").textContent = "结果发送失败，请截图发到群里。"; }
+}
+$("pick").onchange = e => load(+e.target.value);
+$("go").onclick = go; $("hint").onclick = hint; $("stop").onclick = stop;
+$("again").onclick = go;
+$("read").onclick = () => { reset(false); $("go").hidden = false; $("again").hidden = true; };
+load(0);
+</script>
+</html>
