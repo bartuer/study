@@ -105,5 +105,20 @@ class ServerTest(unittest.TestCase):
             thread.join()
 
 
+
+class RangeTest(ServerTest):
+    def test_byte_ranges(self):
+        (self.root / "lab" / "v.mp4").write_bytes(bytes(range(256)) * 4)          # 1024 bytes
+        for rng, status, cr, body in [("bytes=0-1", 206, "bytes 0-1/1024", bytes([0, 1])),
+                                      ("bytes=1020-", 206, "bytes 1020-1023/1024", bytes([252, 253, 254, 255])),
+                                      ("bytes=-2", 206, "bytes 1022-1023/1024", bytes([254, 255])),
+                                      ("bytes=2000-", 416, "bytes */1024", b"")]:
+            self.client.request("GET", "/lab/v.mp4", headers={"Range": rng})
+            r = self.client.getresponse(); data = r.read()
+            self.assertEqual((r.status, r.getheader("Content-Range")), (status, cr), rng)
+            self.assertEqual(data, body, rng)
+        self.client.request("GET", "/lab/v.mp4"); r = self.client.getresponse()
+        self.assertEqual((r.status, len(r.read())), (200, 1024))
+
 if __name__ == "__main__":
     unittest.main()

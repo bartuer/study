@@ -18,12 +18,21 @@ button, select { font: inherit; padding: .5rem 1rem; border-radius: .6rem; }
 #cv { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0f172a; border-radius: .8rem; }
 #sub { min-height: 3.2em; font-size: 1.25rem; margin: .5rem 0; text-align: center; }
 #step { opacity: .7; font-size: .95rem; } [hidden] { display: none !important; }
+#ex { display: flex; gap: .8rem; align-items: center; margin: .6rem 0; padding: .5rem; border-radius: .7rem; background: #8881; cursor: pointer; }
+#ex img { width: 9rem; border-radius: .5rem; } #ex b { display: block; } #ex small { opacity: .7; }
+#vbox { position: fixed; inset: 0; background: #000; z-index: 10; display: flex; align-items: center; justify-content: center; }
+#vbox video { width: 100%; height: 100%; object-fit: contain; } #vclose { position: absolute; top: 1rem; right: 1rem; z-index: 11; }
+
 </style>
 <h1>讲解动画 + 本地配音</h1>
 <div class="row"><select id="lesson"></select><button id="play">▶ 播放</button><button id="pause" hidden>⏸ 暂停</button>
 <button id="prev">上一步</button><button id="next">下一步</button><span id="step"></span></div>
 <canvas id="cv"></canvas>
 <div id="sub"></div>
+<div id="ex" hidden role="button" tabindex="0"><img src="video/grenade-hh.jpg" alt=""><div><b>▶ 实例：巷战中从屋顶投出手雷（全屏播放）</b>
+<small>手雷离手后也是平抛运动：水平方向匀速，竖直方向自由落体。AI 生成的视频只用来引入情境，物理过程请看上面的动画。</small></div></div>
+<div id="vbox" hidden><video id="vid" playsinline controls preload="none" src="video/grenade-hh.mp4" poster="video/grenade-hh.jpg"></video>
+<button id="vclose">✕ 返回讲解</button></div>
 <div class="row"><label>语速 <input id="rate" type="range" min="0.6" max="1.4" step="0.1" value="1"></label><label><input type="checkbox" id="en"> English 讲解（练听力）</label><span id="voice"></span></div>
 <p id="status" role="status"></p>
 <script src="clip.js"></script>
@@ -183,8 +192,28 @@ $("play").onclick = () => {                         // the tap: iOS needs the fi
 $("pause").onclick = () => { playing = false; token++; window.clip ? clip.stop() : speechSynthesis.cancel(); cancelAnimationFrame(raf); $("pause").hidden = true; $("play").hidden = false; $("play").textContent = "▶ 继续"; };
 $("prev").onclick = () => { start(i - 1); if (playing) { cancelAnimationFrame(raf); loop(); } };
 $("next").onclick = () => { start(i + 1); if (playing) { cancelAnimationFrame(raf); loop(); } };
-$("lesson").onchange = () => { $("pause").onclick(); L = LESSONS[+$("lesson").value]; $("play").textContent = "▶ 播放"; start(0); voiceLabel2(); };
+$("lesson").onchange = () => { $("pause").onclick(); L = LESSONS[+$("lesson").value]; $("play").textContent = "▶ 播放"; start(0); voiceLabel2(); exShow(); };
 $("en").onchange = () => { $("pause").onclick(); $("play").textContent = "▶ 播放"; start(i); voiceLabel2(); };
+// owner 15:44Z (translated): "splice the grenade video into the projectile lesson page; tap an example and it plays the
+// grenade throw full screen".  Shown only on the physics lesson; the tap pauses the lesson, then plays the clip full
+// screen (iPad: webkitEnterFullscreen on the <video>; elsewhere requestFullscreen on the overlay).  Ending, ✕ or
+// leaving full screen returns to the lesson.  The clip (happyhorse-1.1-t2v, 5 s, with gunfire/explosion audio) is an
+// intro only -- the frame-by-frame check of these models (plan 02 V.7) found their motion does not follow physics.
+const vid = $("vid"), vbox = $("vbox");
+function exShow() { $("ex").hidden = L !== PHYSICS; }
+function exPlay() {
+  if (playing) $("pause").onclick();
+  vbox.hidden = false; vid.currentTime = 0;
+  const p = vid.play(); p?.catch?.(() => {});
+  if (vid.webkitEnterFullscreen && !document.fullscreenEnabled) { try { vid.webkitEnterFullscreen(); } catch {} }
+  else vbox.requestFullscreen?.().catch?.(() => {});
+}
+function exClose() { vid.pause(); vbox.hidden = true; if (document.fullscreenElement) document.exitFullscreen?.().catch?.(() => {}); }
+$("ex").onclick = exPlay; $("ex").onkeydown = e => { if (e.key === "Enter" || e.key === " ") exPlay(); };
+$("vclose").onclick = exClose; vid.onended = exClose;
+vid.addEventListener("webkitendfullscreen", exClose);
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && !vbox.hidden) exClose(); });
+exShow();
 addEventListener("resize", () => { if (!playing) frame(1); });
 async function finish() {
   playing = false; cancelAnimationFrame(raf); $("pause").hidden = true; $("play").hidden = false; $("play").textContent = "↻ 重播"; frame(1);

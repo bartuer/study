@@ -10,6 +10,7 @@ import os
 import urllib.error
 import urllib.request
 from pathlib import Path
+import re
 import threading
 from urllib.parse import unquote, urlsplit
 
@@ -41,7 +42,52 @@ class Handler(SimpleHTTPRequestHandler):
                 or target.is_relative_to(root / "lab" / "reports")):
             self.send_error(404)
             return None
+        rng = self.headers.get("Range")
+        if rng and target.is_file():
+            return self.send_range(target, rng)
         return super().send_head()
+
+    # iOS Safari plays <video> only from servers that answer byte ranges (206); the grenade clip on explain.html
+    # (owner 15:44Z) is the first video the lab serves.  One range "bytes=a-b" / "a-" / "-n"; anything else -> 416.
+    def send_range(self, target, rng):
+        size = target.stat().st_size
+        m = re.fullmatch(r"bytes=(\d*)-(\d*)", rng.strip())
+        if not m or (m.group(1) == "" and m.group(2) == ""):
+            self.send_error(416)
+            return None
+        a, b = m.group(1), m.group(2)
+        if a == "":
+            start, end = max(0, size - int(b)), size - 1
+        else:
+            start, end = int(a), min(size - 1, int(b) if b else size - 1)
+        if start >= size or start > end:
+            self.send_response(416)
+            self.send_header("Content-Range", f"bytes */{size}")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return None
+        f = target.open("rb")
+        f.seek(start)
+        self.send_response(206)
+        self.send_header("Content-Type", self.guess_type(str(target)))
+        self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        self.send_header("Content-Length", str(end - start + 1))
+        self.send_header("Accept-Ranges", "bytes")
+        self.end_headers()
+        self._range_left = end - start + 1
+        return f
+
+    def copyfile(self, source, outputfile):
+        left = getattr(self, "_range_left", None)
+        if left is None:
+            return super().copyfile(source, outputfile)
+        self._range_left = None
+        while left > 0:
+            chunk = source.read(min(65536, left))
+            if not chunk:
+                break
+            outputfile.write(chunk)
+            left -= len(chunk)
 
     def do_POST(self):
         if urlsplit(self.path).path == "/hw2tex":
