@@ -1,0 +1,307 @@
+[
+ {
+  "tok": "18.99",
+  "from": "turn 2",
+  "why": "ambiguous:41"
+ },
+ {
+  "tok": "11",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$0.00",
+  "from": "turn 4",
+  "why": "ambiguous:192"
+ },
+ {
+  "tok": "18.99",
+  "from": "turn 6",
+  "why": "ambiguous:41"
+ },
+ {
+  "tok": "16.99",
+  "from": "turn 8",
+  "why": "ambiguous:47"
+ },
+ {
+  "tok": "21.99",
+  "from": "turn 8",
+  "why": "ambiguous:62"
+ },
+ {
+  "tok": "$85",
+  "from": "turn 10",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "365",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "134",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "721",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "340",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$31.99",
+  "from": "turn 12",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "$26.99",
+  "from": "turn 12",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$26.99",
+  "from": "turn 16",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "$31.99",
+  "from": "turn 16",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "16.99",
+  "from": "turn 16",
+  "why": "ambiguous:47"
+ },
+ {
+  "tok": "For Deb - withdraw",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SRP prize tally",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "16.99",
+  "from": "turn 18",
+  "why": "ambiguous:47"
+ },
+ {
+  "tok": "For Deb",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$150",
+  "from": "turn 18",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "180",
+  "from": "turn 18",
+  "why": "ambiguous:25"
+ },
+ {
+  "tok": "$31.99",
+  "from": "summary line 59",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "21234000998123",
+  "from": "summary line 60",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$26.99",
+  "from": "summary line 64",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "$31.99",
+  "from": "summary line 64",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "$2.00",
+  "from": "summary line 68",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "$150",
+  "from": "summary line 69",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "$85",
+  "from": "summary line 69",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "$180",
+  "from": "summary line 69",
+  "why": "ambiguous:25"
+ },
+ {
+  "tok": "16.99",
+  "from": "summary line 73",
+  "why": "ambiguous:47"
+ },
+ {
+  "tok": "\"18.99+3\"",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "\"$18.99\"",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$0.00",
+  "from": "summary line 77",
+  "why": "ambiguous:192"
+ },
+ {
+  "tok": "For Deb - withdraw",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "134",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2023 (old form)",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "721",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "340",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "'1/14/25'",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "'1/7/2025'",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Damaged Item",
+  "from": "summary line 91",
+  "why": "ambiguous:66"
+ },
+ {
+  "tok": "Damage",
+  "from": "summary line 91",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "Item Damaged (do not use)",
+  "from": "summary line 92",
+  "why": "ambiguous:21"
+ },
+ {
+  "tok": "Hotspot #6",
+  "from": "summary line 95",
+  "why": "ambiguous:28"
+ },
+ {
+  "tok": "SRP prize tally",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(H7:H{last})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(J7:J{last})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(H7:H{last})",
+  "from": "tool_call 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(J7:J{last})",
+  "from": "tool_call 14",
+  "why": "unresolved"
+ }
+]

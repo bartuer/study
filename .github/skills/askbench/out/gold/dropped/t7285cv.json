@@ -1,0 +1,232 @@
+[
+ {
+  "tok": "INC",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14",
+  "from": "turn 3",
+  "why": "ambiguous:147"
+ },
+ {
+  "tok": "14",
+  "from": "turn 3",
+  "why": "ambiguous:147"
+ },
+ {
+  "tok": "14",
+  "from": "turn 4",
+  "why": "ambiguous:147"
+ },
+ {
+  "tok": "14",
+  "from": "turn 4",
+  "why": "ambiguous:147"
+ },
+ {
+  "tok": "G:\\PerfImprove\\2024\\SPD Tray Study\\_data\\",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14",
+  "from": "turn 8",
+  "why": "ambiguous:147"
+ },
+ {
+  "tok": "D 0700-1530",
+  "from": "turn 8",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "OFF",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PTO",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OFF",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PTO",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "E 1500-1900",
+  "from": "turn 11",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "E 1500-2330",
+  "from": "turn 11",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "(3)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TAVARES,J",
+  "from": "turn 12",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "SIDDIQUI,F",
+  "from": "turn 12",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "D 0700-1530",
+  "from": "turn 12",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "/ E 1500-1900",
+  "from": "turn 12",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "D 0700-1130",
+  "from": "turn 12",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "TAVARES,J",
+  "from": "turn 13",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "SIDDIQUI,F",
+  "from": "turn 13",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 51",
+  "why": "ambiguous:91"
+ },
+ {
+  "tok": "AGENCY-01 (TRAVEL)",
+  "from": "summary line 56",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "UNDERWOOD,C",
+  "from": "summary line 59",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "D 0700-1530",
+  "from": "summary line 60",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "/ E 1500-1900",
+  "from": "summary line 60",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "D 0700-1130",
+  "from": "summary line 63",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "D 0700-1530",
+  "from": "summary line 63",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "TAVARES,J",
+  "from": "summary line 66",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "OFF",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PTO",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SIDDIQUI,F",
+  "from": "summary line 78",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "TAVARES,J",
+  "from": "summary line 78",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "95",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6412",
+  "from": "summary line 95",
+  "why": "ambiguous:10"
+ }
+]

@@ -1,0 +1,392 @@
+[
+ {
+  "tok": "12",
+  "from": "turn 2",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "12",
+  "from": "turn 2",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "12",
+  "from": "turn 2",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "12",
+  "from": "turn 2",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "12",
+  "from": "turn 2",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "12",
+  "from": "turn 4",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "2.2046",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "209",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3,210",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11.9",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "211",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "209",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 14",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "12",
+  "from": "turn 14",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "12",
+  "from": "turn 14",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "211",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "211",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "912.4",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "211",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "211",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "60",
+  "from": "turn 18",
+  "why": "ambiguous:37"
+ },
+ {
+  "tok": "30",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "211",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 18",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TOTAL ROLLS: 214",
+  "from": "summary line 58",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TOTAL GROSS LBS: 8912.4",
+  "from": "summary line 59",
+  "why": "unresolved"
+ },
+ {
+  "tok": "209",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "209",
+  "from": "summary line 62",
+  "why": "unresolved"
+ },
+ {
+  "tok": "211",
+  "from": "summary line 62",
+  "why": "unresolved"
+ },
+ {
+  "tok": "A12:A23",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "A24:A37",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "234",
+  "from": "summary line 68",
+  "why": "unresolved"
+ },
+ {
+  "tok": "236",
+  "from": "summary line 68",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SUM",
+  "from": "summary line 70",
+  "why": "unresolved"
+ },
+ {
+  "tok": "7,202.6",
+  "from": "summary line 70",
+  "why": "unresolved"
+ },
+ {
+  "tok": "60",
+  "from": "summary line 70",
+  "why": "ambiguous:37"
+ },
+ {
+  "tok": "GROSS KG",
+  "from": "summary line 74",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "2.2046",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3,270",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3,330",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "7,200",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "7,340",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 77",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "PCS (PL)",
+  "from": "summary line 77",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "GROSS KG",
+  "from": "summary line 78",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "CBM",
+  "from": "summary line 79",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "COMMENTS",
+  "from": "summary line 82",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "ROADRUNNER",
+  "from": "summary line 85",
+  "why": "ambiguous:24"
+ },
+ {
+  "tok": "0436",
+  "from": "summary line 90",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0441",
+  "from": "summary line 90",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet2",
+  "from": "summary line 92",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DO NOT SEND TO CUSTOMER",
+  "from": "summary line 92",
+  "why": "unresolved"
+ },
+ {
+  "tok": "18",
+  "from": "summary line 95",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "PL rev2",
+  "from": "summary line 100",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 102",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "30",
+  "from": "summary line 102",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F%d:F%d)",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G%d:G%d)",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F%d:F%d)",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G%d:G%d)",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F%d:F%d)",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G%d:G%d)",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ }
+]

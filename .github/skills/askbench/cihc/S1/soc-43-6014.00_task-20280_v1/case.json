@@ -1,0 +1,26 @@
+{
+ "id": "S1-soc-43-6014.00_task-20280_v1",
+ "scenario": "S1",
+ "source": "microcosmo",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-43-6014.00_task-20280_v1",
+ "requirement": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-43-6014.00_task-20280_v1/requirement.md",
+ "inputs": [
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-43-6014.00_task-20280_v1/files/COI reminder letter - MERGE MASTER.docx",
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-43-6014.00_task-20280_v1/files/Vendor COI Tracking 2023-2024 (working).xlsx"
+ ],
+ "join": "letter date 'November 28, 2023' + merge fields First_Name/Last_Name/Vendor/Email/COI_Exp (docx) x Vendors.coi_exp (xlsx)",
+ "questions": [
+  {
+   "id": "S1-soc-43-6014.00_task-20280_v1-q1",
+   "qid": "q1",
+   "workbook": "Vendor COI Tracking 2023-2024 (working).xlsx",
+   "fids": [
+    "COI reminder letter - MERGE MASTER.docx",
+    "Vendor COI Tracking 2023-2024 (working).xlsx"
+   ],
+   "phase": "final",
+   "query": "Using the as-of date and merge fields in 'COI reminder letter - MERGE MASTER.docx', put every vendor on the Vendors tab whose COI expired before the letter date onto a 'Merge_Output' sheet: Vendor, First Name, Last Name (split from Contact), Email, COI Exp, and the Source row (Vendors!A<r>:J<r>) each row came from.",
+   "why": "cross-file: the cutoff date and the output columns live only in the docx; the rows live only in the xlsx"
+  }
+ ]
+}

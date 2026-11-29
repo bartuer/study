@@ -1,0 +1,110 @@
+{
+  "id": "soc-21-1091.00_task-9226_v2",
+  "corpus_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-21-1091.00_task-9226_v2",
+  "query": "The state released the Year 3 continuation guidance and two fiscal rules changed. Participant\nincentives are capped at $25 (was $50), and every grantee now has to budget two staff at each of\ntwo mandatory convenings in Capitol City. I have read the allowable-costs sections and written my\nquestions into my notes doc. Our program manager and I have already agreed we go to 30 youth\ninstead of 40 at the lower incentive. I have not opened the budget yet. The budget file is last\nyear's application saved under a new name, so everything in it is still Year 2.\n\nFor each line_item in \"Copy of TPC Yr2 Budget FINAL(1).xlsx\" [Budget Detail], total the amount values from \"TPC Yr3 Budget DRAFT.xlsx\" [Budget Detail] for that line_item, and put the total next to it.",
+  "expected": {
+    "chain": "bin2md --corpus -> schema.prg.json .fk[].join -> bin2md --query (rowid, JOIN + CAST aggregate) -> addressed cells",
+    "join": {
+      "L": "copy_of_tpc_yr2_budget_final_1_xlsx_budget_detail",
+      "file": "Copy of TPC Yr2 Budget FINAL(1).xlsx",
+      "sheet": "Budget Detail",
+      "key": "line_item",
+      "R": "tpc_yr3_budget_draft_xlsx_budget_detail",
+      "rfile": "TPC Yr3 Budget DRAFT.xlsx",
+      "rsheet": "Budget Detail",
+      "rkey": "line_item",
+      "num": "amount",
+      "jaccard": 0.857,
+      "shared": 12
+    },
+    "sql": "SELECT l.rowid AS _row, l.\"line_item\" AS \"line_item\", SUM(CAST(r.\"amount\" AS REAL)) AS agg, COUNT(r.rowid) AS n FROM \"copy_of_tpc_yr2_budget_final_1_xlsx_budget_detail\" l JOIN \"tpc_yr3_budget_draft_xlsx_budget_detail\" r ON TRIM(l.\"line_item\") = TRIM(r.\"line_item\") WHERE r.\"amount\" IS NOT NULL GROUP BY l.rowid ORDER BY l.rowid",
+    "sheet": "Budget Detail",
+    "file": "Copy of TPC Yr2 Budget FINAL(1).xlsx",
+    "gold": [
+      {
+        "row": 1,
+        "a": "B5",
+        "key": "see Personnel tab",
+        "agg": 0.0,
+        "n": 1
+      },
+      {
+        "row": 2,
+        "a": "B6",
+        "key": "29.8%",
+        "agg": 0.0,
+        "n": 1
+      },
+      {
+        "row": 3,
+        "a": "B7",
+        "key": "Mileage - CHW home visits",
+        "agg": 2948.0,
+        "n": 1
+      },
+      {
+        "row": 4,
+        "a": "B8",
+        "key": "National Conf on Tobacco or Health - 2 staff",
+        "agg": 2952.0,
+        "n": 1
+      },
+      {
+        "row": 5,
+        "a": "B9",
+        "key": "Quit kits / NRT starter (200 @ $22)",
+        "agg": 4400.0,
+        "n": 1
+      },
+      {
+        "row": 6,
+        "a": "B10",
+        "key": "Print - youth vaping campaign",
+        "agg": 2400.0,
+        "n": 1
+      },
+      {
+        "row": 7,
+        "a": "B11",
+        "key": "General office",
+        "agg": 900.0,
+        "n": 1
+      },
+      {
+        "row": 8,
+        "a": "B12",
+        "key": "Media buy - Cardinal Creative",
+        "agg": 15000.0,
+        "n": 1
+      },
+      {
+        "row": 9,
+        "a": "B13",
+        "key": "Evaluation consultant - Dr. Pham",
+        "agg": 10450.0,
+        "n": 1
+      },
+      {
+        "row": 10,
+        "a": "B14",
+        "key": "Interpretation svcs",
+        "agg": 2400.0,
+        "n": 1
+      },
+      {
+        "row": 12,
+        "a": "B16",
+        "key": "Facility rental - community forums",
+        "agg": 600.0,
+        "n": 1
+      },
+      {
+        "row": 13,
+        "a": "B17",
+        "key": "Membership/dues",
+        "agg": 475.0,
+        "n": 1
+      }
+    ]
+  }
+}

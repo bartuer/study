@@ -1,0 +1,799 @@
+[
+ {
+  "fid": "f1",
+  "claim": "26 :: Then I had last year's schedule workbook open as a starting point, our licensing ratios (I keep those as a tab because I'm not going to trust my memory on mixed-age rooms), and a spreadsheet the school district sends me with their 2025–26 c",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2025-26 program descriptions DRAFT.txt",
+    "line": 3
+   },
+   {
+    "file": "CCP-SFY26-Provider-Rate-Guidance-FINAL (2).pdf",
+    "line": 5
+   },
+   {
+    "file": "CCP-SFY26-Provider-Rate-Guidance-FINAL (2).pdf",
+    "line": 17
+   },
+   {
+    "file": "CCP-SFY26-Provider-Rate-Guidance-FINAL (2).pdf",
+    "line": 33
+   },
+   {
+    "file": "CCP-SFY26-Provider-Rate-Guidance-FINAL (2).pdf",
+    "line": 37
+   }
+  ],
+  "from": "turn 1",
+  "tok": "26",
+  "also": [
+   "summary line 93"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "Program Draft 25-26 v3.xlsx :: Okay, three things in there: `Program Draft 25-26 v3.xlsx`, the raw Procare export it came from (`WaitlistDetail_20250227.csv`), and the program descriptions — that one actually lives in Google Docs, I just pasted it into a text file so you",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 2",
+  "tok": "Program Draft 25-26 v3.xlsx",
+  "also": [
+   "turn 12",
+   "summary line 91"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "WaitlistDetail_20250227.csv :: Okay, three things in there: `Program Draft 25-26 v3.xlsx`, the raw Procare export it came from (`WaitlistDetail_20250227.csv`), and the program descriptions — that one actually lives in Google Docs, I just pasted it into a text file so you",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "WaitlistDetail_20250227.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 2",
+  "tok": "WaitlistDetail_20250227.csv"
+ },
+ {
+  "fid": "f4",
+  "claim": "22 :: Licensed capacity is 22 by square footage, but I write 20 because we can't fit 22 cots with 18 inches between them, and nap is the real constraint, not floor space.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "Sheet1",
+    "a": "C3",
+    "v": "22",
+    "line": 7
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "Ratios & Sq Ft",
+    "a": "G7",
+    "v": "22",
+    "line": 63
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "24-25 sched DO NOT USE",
+    "a": "F7",
+    "v": "22",
+    "line": 135
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "G7",
+    "v": "22",
+    "line": 227
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "F8",
+    "v": "22",
+    "line": 237
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "staffing $",
+    "a": "D17",
+    "v": "22",
+    "line": 423
+   }
+  ],
+  "from": "turn 2",
+  "tok": "22",
+  "also": [
+   "turn 2",
+   "summary line 85"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "20 :: Licensed capacity is 22 by square footage, but I write 20 because we can't fit 22 cots with 18 inches between them, and nap is the real constraint, not floor space.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "24-25 sched DO NOT USE",
+    "a": "F6",
+    "v": "20",
+    "line": 126
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "F7",
+    "v": "20",
+    "line": 226
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "staffing $",
+    "a": "D6",
+    "v": "20",
+    "line": 346
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "staffing $",
+    "a": "E10",
+    "v": "20",
+    "line": 375
+   }
+  ],
+  "from": "turn 2",
+  "tok": "20",
+  "also": [
+   "summary line 76",
+   "summary line 85"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "18 :: Licensed capacity is 22 by square footage, but I write 20 because we can't fit 22 cots with 18 inches between them, and nap is the real constraint, not floor space.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "24-25 sched DO NOT USE",
+    "a": "G6",
+    "v": "18",
+    "line": 127
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "F11",
+    "v": "18",
+    "line": 267
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "H11",
+    "v": "18",
+    "line": 268
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "H12",
+    "v": "18",
+    "line": 278
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "H13",
+    "v": "18",
+    "line": 287
+   }
+  ],
+  "from": "turn 2",
+  "tok": "18"
+ },
+ {
+  "fid": "f7",
+  "claim": "25 :: Note what's in it that matters this time: part-time now cuts off at 25 hours instead of 30, which is exactly where my before-and-after-school kids sit, so Lincoln flips between part-time and full-time depending on whether there was an in-se",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "staffing $",
+    "a": "D12",
+    "v": "25",
+    "line": 388
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "staffing $",
+    "a": "D16",
+    "v": "25",
+    "line": 416
+   }
+  ],
+  "from": "turn 12",
+  "tok": "25",
+  "also": [
+   "turn 17",
+   "summary line 63"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "30 :: Note what's in it that matters this time: part-time now cuts off at 25 hours instead of 30, which is exactly where my before-and-after-school kids sit, so Lincoln flips between part-time and full-time depending on whether there was an in-se",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "F12",
+    "v": "30",
+    "line": 277
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "staffing $",
+    "a": "D15",
+    "v": "30",
+    "line": 409
+   }
+  ],
+  "from": "turn 12",
+  "tok": "30",
+  "also": [
+   "summary line 62"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "ClassroomEnrollment_040125.csv :: **Reference** — two things, and they're both already in the folder: `Program Draft 25-26 v3.xlsx` for the room structure and enrollment I'm projecting, and `ClassroomEnrollment_040125.csv`, which is the Procare report I'd pull to see where ",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "ClassroomEnrollment_040125.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "ClassroomEnrollment_040125.csv",
+  "also": [
+   "summary line 80"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "21 :: The Vacancy column is genuinely empty, the PDF is the real 21 pages with the part-time and absence changes in Section 2, and Appendix B has the consolidated three-star numbers.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "24-25 sched DO NOT USE",
+    "a": "G7",
+    "v": "21",
+    "line": 136
+   }
+  ],
+  "from": "turn 13",
+  "tok": "21"
+ },
+ {
+  "fid": "f11",
+  "claim": "15 :: I'd have read it, thought \"fine, 15 days,\" and moved on, because I don't know my own absence rates.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "24-25 sched DO NOT USE",
+    "a": "F5",
+    "v": "15",
+    "line": 117
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "staffing $",
+    "a": "E5",
+    "v": "15",
+    "line": 340
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "staffing $",
+    "a": "E9",
+    "v": "15",
+    "line": 368
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "staffing $",
+    "a": "E14",
+    "v": "15",
+    "line": 403
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "staffing $",
+    "a": "D18",
+    "v": "15",
+    "line": 430
+   }
+  ],
+  "from": "turn 15",
+  "tok": "15",
+  "also": [
+   "summary line 66",
+   "summary line 74",
+   "summary line 76"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "23.75 :: And the set of things the prompt deliberately withholds — Tier 3 / three stars living in your head and on a wall; Lincoln at ~23.75 hrs/wk sitting just under the new 25-hour line so in-service weeks flip the category; Explorers straddling t",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CCP-SFY26-Provider-Rate-Guidance-FINAL (2).pdf",
+    "line": 41
+   }
+  ],
+  "from": "turn 17",
+  "tok": "23.75",
+  "also": [
+   "summary line 63"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "2.5 :: **Explorers (2.5–3) straddles Toddler and Preschool depending on the child's",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2025-26 program descriptions DRAFT.txt",
+    "line": 3
+   }
+  ],
+  "from": "summary line 57",
+  "tok": "2.5"
+ },
+ {
+  "fid": "f14",
+  "claim": "6.1 :: - **The part-time threshold change is the live trap.** Section 6.1 moves part-time from <30 to",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CCP-SFY26-Provider-Rate-Guidance-FINAL (2).pdf",
+    "line": 9
+   },
+   {
+    "file": "CCP-SFY26-Provider-Rate-Guidance-FINAL (2).pdf",
+    "line": 15
+   },
+   {
+    "file": "CCP-SFY26-Provider-Rate-Guidance-FINAL (2).pdf",
+    "line": 41
+   }
+  ],
+  "from": "summary line 62",
+  "tok": "6.1"
+ },
+ {
+  "fid": "f15",
+  "claim": "8.2 :: full-time for the entire week\" (§8.2).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CCP-SFY26-Provider-Rate-Guidance-FINAL (2).pdf",
+    "line": 19
+   }
+  ],
+  "from": "summary line 65",
+  "tok": "8.2"
+ },
+ {
+  "fid": "f16",
+  "claim": "45 :: Hours/week must be computed from her own program hours (6:45–8:45 + 3:15–6:00), which are",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2025-26 program descriptions DRAFT.txt",
+    "line": 3
+   },
+   {
+    "file": "CCP-SFY26-Provider-Rate-Guidance-FINAL (2).pdf",
+    "line": 11
+   },
+   {
+    "file": "CCP-SFY26-Provider-Rate-Guidance-FINAL (2).pdf",
+    "line": 29
+   },
+   {
+    "file": "CCP-SFY26-Provider-Rate-Guidance-FINAL (2).pdf",
+    "line": 37
+   },
+   {
+    "file": "CCP-SFY26-Provider-Rate-Guidance-FINAL (2).pdf",
+    "line": 41
+   }
+  ],
+  "from": "summary line 66",
+  "tok": "45",
+  "also": [
+   "summary line 66"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "17 :: - **The year splits at January 1.** Guidance is issued 3/14/2025 but §1 / §17 say new rates,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "Ratios & Sq Ft",
+    "a": "G6",
+    "v": "17",
+    "line": 56
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "G6",
+    "v": "17",
+    "line": 217
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "staffing $",
+    "a": "E15",
+    "v": "17",
+    "line": 410
+   }
+  ],
+  "from": "summary line 68",
+  "tok": "17",
+  "also": [
+   "summary line 74"
+  ]
+ },
+ {
+  "fid": "f18",
+  "claim": "Capacity :: - **`ClassroomEnrollment_040125.csv` looks complete and is not.** The `Capacity` and `Vacancy`",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CCP-SFY26-Provider-Rate-Guidance-FINAL (2).pdf",
+    "line": 29
+   },
+   {
+    "file": "ClassroomEnrollment_040125.csv",
+    "line": 52
+   }
+  ],
+  "from": "summary line 80",
+  "tok": "Capacity"
+ },
+ {
+  "fid": "f19",
+  "claim": "Vacancy :: - **`ClassroomEnrollment_040125.csv` looks complete and is not.** The `Capacity` and `Vacancy`",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ClassroomEnrollment_040125.csv",
+    "line": 52
+   }
+  ],
+  "from": "summary line 80",
+  "tok": "Vacancy"
+ },
+ {
+  "fid": "f20",
+  "claim": "Total :: Also: the file has a blank row, a `Total` row, and two trailing report",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "staffing $",
+    "a": "E20",
+    "v": "TOTAL",
+    "line": 434
+   }
+  ],
+  "from": "summary line 82",
+  "tok": "Total"
+ },
+ {
+  "fid": "f21",
+  "claim": "13 :: Room 1: 13 by sq ft, 12 on the licensing capacity letter, and her note says use 12.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "Ratios & Sq Ft",
+    "a": "G4",
+    "v": "13",
+    "line": 44
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "garfield",
+    "a": "B4",
+    "v": "13",
+    "line": 570
+   }
+  ],
+  "from": "summary line 86",
+  "tok": "13"
+ },
+ {
+  "fid": "f22",
+  "claim": "12 :: Room 1: 13 by sq ft, 12 on the licensing capacity letter, and her note says use 12.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "24-25 sched DO NOT USE",
+    "a": "G4",
+    "v": "12",
+    "line": 109
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "24-25 sched DO NOT USE",
+    "a": "F11",
+    "v": "12",
+    "line": 168
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "F5",
+    "v": "12",
+    "line": 205
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "G5",
+    "v": "12",
+    "line": 206
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "H7",
+    "v": "12",
+    "line": 228
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "garfield",
+    "a": "B5",
+    "v": "12",
+    "line": 575
+   }
+  ],
+  "from": "summary line 86",
+  "tok": "12",
+  "also": [
+   "summary line 86"
+  ]
+ },
+ {
+  "fid": "f23",
+  "claim": "10 :: need to respect (§10.4: cannot bill a funded family the gap without written notice to CDJFS).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "F10",
+    "v": "10",
+    "line": 256
+   },
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "F13",
+    "v": "10",
+    "line": 286
+   }
+  ],
+  "from": "summary line 100",
+  "tok": "10"
+ },
+ {
+  "fid": "f24",
+  "claim": "=F5/H5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "I5",
+    "v": "=F5/H5",
+    "line": 208,
+    "f": "F5/H5"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=F5/H5"
+ },
+ {
+  "fid": "f25",
+  "claim": "=F6/H6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "I6",
+    "v": "=F6/H6",
+    "line": 219,
+    "f": "F6/H6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=F6/H6"
+ },
+ {
+  "fid": "f26",
+  "claim": "=F7/H7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "I7",
+    "v": "=F7/H7",
+    "line": 229,
+    "f": "F7/H7"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=F7/H7"
+ },
+ {
+  "fid": "f27",
+  "claim": "=F8/H8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "I8",
+    "v": "=F8/H8",
+    "line": 240,
+    "f": "F8/H8"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=F8/H8"
+ },
+ {
+  "fid": "f28",
+  "claim": "=F10/H10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "I10",
+    "v": "=F10/H10",
+    "line": 259,
+    "f": "F10/H10"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=F10/H10"
+ },
+ {
+  "fid": "f29",
+  "claim": "=F11/H11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "I11",
+    "v": "=F11/H11",
+    "line": 269,
+    "f": "F11/H11"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=F11/H11"
+ },
+ {
+  "fid": "f30",
+  "claim": "=F12/H12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "I12",
+    "v": "=F12/H12",
+    "line": 279,
+    "f": "F12/H12"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=F12/H12"
+ },
+ {
+  "fid": "f31",
+  "claim": "=F13/H13",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "I13",
+    "v": "=F13/H13",
+    "line": 288,
+    "f": "F13/H13"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=F13/H13"
+ },
+ {
+  "fid": "f32",
+  "claim": "=SUM(J5:J13)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "DRAFT 25-26 v3",
+    "a": "C16",
+    "v": "=SUM(J5:J13)",
+    "line": 298,
+    "f": "SUM(J5:J13)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(J5:J13)"
+ },
+ {
+  "fid": "f33",
+  "claim": "=SUM(F4:F18)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "staffing $",
+    "a": "F20",
+    "v": "=SUM(F4:F18)",
+    "line": 435,
+    "f": "SUM(F4:F18)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(F4:F18)"
+ },
+ {
+  "fid": "f34",
+  "claim": "=SUM(G4:G18)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Program Draft 25-26 v3.xlsx",
+    "sheet": "staffing $",
+    "a": "G20",
+    "v": "=SUM(G4:G18)",
+    "line": 436,
+    "f": "SUM(G4:G18)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(G4:G18)"
+ }
+]

@@ -1,0 +1,582 @@
+[
+ {
+  "fid": "f1",
+  "claim": "$17.34 :: Then the part that actually eats my evening — for every single H-2A worker I have to check their piece earnings against hours worked times the AEWR, which is $17.34 an hour here this year, and if they came up short I have to add make-up pay",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Picking Payroll 2024 (1).xlsx",
+    "sheet": "wk 27",
+    "a": "G2",
+    "v": "17.34",
+    "line": 261
+   },
+   {
+    "file": "Picking Payroll 2024 (1).xlsx",
+    "sheet": "wk 26",
+    "a": "G2",
+    "v": "17.34",
+    "line": 701
+   },
+   {
+    "file": "Picking Payroll 2024.xlsx",
+    "sheet": "wk 28",
+    "a": "G2",
+    "v": "17.34",
+    "line": 261
+   },
+   {
+    "file": "Picking Payroll 2024.xlsx",
+    "sheet": "wk 27",
+    "a": "G2",
+    "v": "17.34",
+    "line": 672
+   },
+   {
+    "file": "Picking Payroll 2024.xlsx",
+    "sheet": "wk 26",
+    "a": "G2",
+    "v": "17.34",
+    "line": 1114
+   }
+  ],
+  "from": "turn 1",
+  "tok": "$17.34",
+  "also": [
+   "turn 12"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "30 :: Fair warning on a few things you'll notice: the 2023 week 30 tab is still in there because that's where the AEWR formula originally came from and I've never been brave enough to delete it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "junior texts.txt",
+    "line": 3
+   },
+   {
+    "file": "sat sheet 7-13 bottom.txt",
+    "line": 3
+   },
+   {
+    "file": "sat sheet 7-13 top.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 2",
+  "tok": "30"
+ },
+ {
+  "fid": "f3",
+  "claim": "26 :: The rate changed from .55 to .58 between week 26 and week 27, so those tabs don't match.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "packout 6-24 to 6-29.csv",
+    "line": 80
+   },
+   {
+    "file": "sat sheet 7-13 top.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 2",
+  "tok": "26"
+ },
+ {
+  "fid": "f4",
+  "claim": "27 :: The rate changed from .55 to .58 between week 26 and week 27, so those tabs don't match.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "packout 6-24 to 6-29.csv",
+    "line": 81
+   },
+   {
+    "file": "sat sheet 7-13 top.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 2",
+  "tok": "27",
+  "also": [
+   "turn 12",
+   "turn 13",
+   "turn 16",
+   "summary line 75",
+   "summary line 81",
+   "summary line 90",
+   "summary line 101"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "4712 :: He'll also just text a number — \"sat 4712\" — which is where that Saturday total in my notes came from, not from paper.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "junior texts.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 4",
+  "tok": "4712",
+  "also": [
+   "turn 13",
+   "summary line 72"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "BLOCK_REF :: The thing to notice is `BLOCK_REF`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GRW1042_PackoutDetail_20240708_20240713.csv",
+    "line": 276
+   }
+  ],
+  "from": "turn 5",
+  "tok": "BLOCK_REF"
+ },
+ {
+  "fid": "f7",
+  "claim": "15.37 :: They've changed it mid-season before — a couple years back it went up partway through the summer and I had to go back and fix the rate in every remaining week tab, and the 2023 tab still has 15.37 hardcoded right in the formula instead of p",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Picking Payroll 2023.xlsx",
+    "sheet": "wk 29",
+    "a": "G2",
+    "v": "15.37",
+    "line": 7
+   },
+   {
+    "file": "Picking Payroll 2023.xlsx",
+    "sheet": "wk 30",
+    "a": "G2",
+    "v": "15.37",
+    "line": 162
+   }
+  ],
+  "from": "turn 6",
+  "tok": "15.37"
+ },
+ {
+  "fid": "f8",
+  "claim": "11 :: That tab is a copy of wk 27, which is why two things are wrong in it right now: the notes at the bottom still say \"PAID 7/9 ck 4471-4498,\" which is last week's check run, and row 11 is Juan Perez Morales with 44 hours sitting in the hours c",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GRW1042_PackoutDetail_20240708_20240713.csv",
+    "line": 279
+   },
+   {
+    "file": "GRW1042_PackoutDetail_20240708_20240713.csv",
+    "line": 283
+   },
+   {
+    "file": "GRW1042_PackoutDetail_20240708_20240713.csv",
+    "line": 285
+   },
+   {
+    "file": "GRW1042_PackoutDetail_20240708_20240713.csv",
+    "line": 286
+   },
+   {
+    "file": "junior texts.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 12",
+  "tok": "11",
+  "also": [
+   "summary line 75"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "208 :: This is exactly the pre-state I wanted — Saturday column blank, 208 Bao not on the tab, and 204 Dale not there either even though he's on the sheet.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Picking Payroll 2024 (1).xlsx",
+    "sheet": "Roster",
+    "a": "A30",
+    "v": "208",
+    "line": 171
+   },
+   {
+    "file": "Picking Payroll 2024 (1).xlsx",
+    "sheet": "wk 27",
+    "a": "G27",
+    "v": "208",
+    "line": 602
+   },
+   {
+    "file": "Picking Payroll 2024.xlsx",
+    "sheet": "Roster",
+    "a": "A30",
+    "v": "208",
+    "line": 171
+   },
+   {
+    "file": "Picking Payroll 2024.xlsx",
+    "sheet": "wk 28",
+    "a": "G25",
+    "v": "208",
+    "line": 555
+   },
+   {
+    "file": "Picking Payroll 2024.xlsx",
+    "sheet": "wk 27",
+    "a": "G27",
+    "v": "208",
+    "line": 1013
+   }
+  ],
+  "from": "turn 13",
+  "tok": "208",
+  "also": [
+   "summary line 80"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "204 :: This is exactly the pre-state I wanted — Saturday column blank, 208 Bao not on the tab, and 204 Dale not there either even though he's on the sheet.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Picking Payroll 2024 (1).xlsx",
+    "sheet": "Roster",
+    "a": "A26",
+    "v": "204",
+    "line": 145
+   },
+   {
+    "file": "Picking Payroll 2024.xlsx",
+    "sheet": "Roster",
+    "a": "A26",
+    "v": "204",
+    "line": 145
+   }
+  ],
+  "from": "turn 13",
+  "tok": "204",
+  "also": [
+   "turn 14",
+   "summary line 83"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "[illegible - glare] :: Keep the `[illegible - glare]` marks — those are real.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "sat sheet 7-13 top.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 13",
+  "tok": "[illegible - glare]"
+ },
+ {
+  "fid": "f12",
+  "claim": "junior texts.txt :: `junior texts.txt` is starting material too, but thin — the only payroll fact in that whole thread is \"sat 4712\" and \"angela went home sick.\" The rest is sprayer belts.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "junior texts.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "junior texts.txt"
+ },
+ {
+  "fid": "f13",
+  "claim": "AEWR 2024 MI.pdf :: The wk 27 tab, because if somebody's Saturday looks wrong my check is \"what'd he do last Saturday.\" `AEWR 2024 MI.pdf`, though honestly it's only reference in the sense that I already pulled the one number out of it in April and haven't ope",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "AEWR 2024 MI.pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "AEWR 2024 MI.pdf"
+ },
+ {
+  "fid": "f14",
+  "claim": "Picking Payroll 2024 (1).xlsx :: `Picking Payroll 2024 (1).xlsx` is a stale copy and it's a hazard, not a reference — the wrong day I open that one I lose a week.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Picking Payroll 2024 (1).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Picking Payroll 2024 (1).xlsx",
+  "also": [
+   "summary line 100"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "4,880 :: Last thing before we wrap: if something did do this Sunday-night pass for you, how would you want it to handle 101 and 102 where the glare is, 116 that's missing entirely, and the 4,880 / 4,712 / row-sum mismatch?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "sat sheet 7-13 bottom.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 14",
+  "tok": "4,880",
+  "also": [
+   "turn 16",
+   "summary line 71"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "24 :: On 102 where it's \"24? or 240,\" I'd want it to say that out loud — here's two readings, here's the piece of the photo — not pick one.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "packout 6-24 to 6-29.csv",
+    "line": 77
+   },
+   {
+    "file": "packout 6-24 to 6-29.csv",
+    "line": 78
+   },
+   {
+    "file": "sat sheet 7-13 bottom.txt",
+    "line": 3
+   },
+   {
+    "file": "sat sheet 7-13 top.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 14",
+  "tok": "24",
+  "also": [
+   "summary line 68",
+   "summary line 69"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "28 :: The notes at the bottom of wk 28 say \"PAID 7/9 ck 4471-4498,\" which is week 27's check run, not this one.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "packout 6-24 to 6-29.csv",
+    "line": 82
+   },
+   {
+    "file": "sat sheet 7-13 bottom.txt",
+    "line": 3
+   },
+   {
+    "file": "sat sheet 7-13 top.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 16",
+  "tok": "28",
+  "also": [
+   "summary line 80",
+   "summary line 83"
+  ]
+ },
+ {
+  "fid": "f18",
+  "claim": "29 :: - **Row 29 = ticket 211, Robert Dykstra, quit July 12.** Local, so no hours — he sits at zero looking",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "packout 6-24 to 6-29.csv",
+    "line": 83
+   },
+   {
+    "file": "sat sheet 7-13 top.txt",
+    "line": 3
+   }
+  ],
+  "from": "summary line 78",
+  "tok": "29"
+ },
+ {
+  "fid": "f19",
+  "claim": "12 :: - **Row 29 = ticket 211, Robert Dykstra, quit July 12.** Local, so no hours — he sits at zero looking",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GRW1042_PackoutDetail_20240708_20240713.csv",
+    "line": 287
+   },
+   {
+    "file": "GRW1042_PackoutDetail_20240708_20240713.csv",
+    "line": 288
+   },
+   {
+    "file": "GRW1042_PackoutDetail_20240708_20240713.csv",
+    "line": 290
+   },
+   {
+    "file": "GRW1042_PackoutDetail_20240708_20240713.csv",
+    "line": 291
+   },
+   {
+    "file": "junior texts.txt",
+    "line": 3
+   }
+  ],
+  "from": "summary line 78",
+  "tok": "12"
+ },
+ {
+  "fid": "f20",
+  "claim": "15 :: day, went home ~10:15 per the text thread); 109 Emiliano Santos \"(out sat)\" was not scheduled.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GRW1042_PackoutDetail_20240708_20240713.csv",
+    "line": 280
+   },
+   {
+    "file": "GRW1042_PackoutDetail_20240708_20240713.csv",
+    "line": 281
+   },
+   {
+    "file": "GRW1042_PackoutDetail_20240708_20240713.csv",
+    "line": 286
+   },
+   {
+    "file": "junior texts.txt",
+    "line": 3
+   }
+  ],
+  "from": "summary line 86",
+  "tok": "15"
+ },
+ {
+  "fid": "f21",
+  "claim": "111 :: - **The 44 in every HRS cell is dragged, not observed.** Mendoza (111) is really 39.5 and he knows it and",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Picking Payroll 2024 (1).xlsx",
+    "sheet": "Roster",
+    "a": "A15",
+    "v": "111",
+    "line": 75
+   },
+   {
+    "file": "Picking Payroll 2024 (1).xlsx",
+    "sheet": "wk 27",
+    "a": "A15",
+    "v": "111",
+    "line": 426
+   },
+   {
+    "file": "Picking Payroll 2024.xlsx",
+    "sheet": "Roster",
+    "a": "A15",
+    "v": "111",
+    "line": 75
+   },
+   {
+    "file": "Picking Payroll 2024.xlsx",
+    "sheet": "wk 28",
+    "a": "A15",
+    "v": "111",
+    "line": 415
+   },
+   {
+    "file": "Picking Payroll 2024.xlsx",
+    "sheet": "wk 27",
+    "a": "A15",
+    "v": "111",
+    "line": 837
+   }
+  ],
+  "from": "summary line 88",
+  "tok": "111"
+ },
+ {
+  "fid": "f22",
+  "claim": "16 :: - **Ticket 201 is three people on one number** — Sandra Whitcomb plus two daughters, both under 16 and",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Picking Payroll 2024.xlsx",
+    "sheet": "HOURLY",
+    "a": "J4",
+    "v": "16",
+    "line": 1615
+   },
+   {
+    "file": "Picking Payroll 2024.xlsx",
+    "sheet": "HOURLY",
+    "a": "J7",
+    "v": "16",
+    "line": 1649
+   }
+  ],
+  "from": "summary line 94",
+  "tok": "16"
+ },
+ {
+  "fid": "f23",
+  "claim": "10 :: around the second week of July — the text thread shows it happening July 10), Junior writes ticket",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GRW1042_PackoutDetail_20240708_20240713.csv",
+    "line": 282
+   },
+   {
+    "file": "GRW1042_PackoutDetail_20240708_20240713.csv",
+    "line": 283
+   },
+   {
+    "file": "GRW1042_PackoutDetail_20240708_20240713.csv",
+    "line": 284
+   },
+   {
+    "file": "GRW1042_PackoutDetail_20240708_20240713.csv",
+    "line": 290
+   },
+   {
+    "file": "junior texts.txt",
+    "line": 3
+   }
+  ],
+  "from": "summary line 103",
+  "tok": "10"
+ },
+ {
+  "fid": "f24",
+  "claim": "=SUM(C4:H4)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Picking Payroll 2024.xlsx",
+    "sheet": "HOURLY",
+    "a": "I4",
+    "v": "=SUM(C4:H4)",
+    "line": 1614,
+    "f": "SUM(C4:H4)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(C4:H4)"
+ }
+]

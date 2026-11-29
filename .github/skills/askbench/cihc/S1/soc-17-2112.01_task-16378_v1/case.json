@@ -1,0 +1,26 @@
+{
+ "id": "S1-soc-17-2112.01_task-16378_v1",
+ "scenario": "S1",
+ "source": "microcosmo",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-17-2112.01_task-16378_v1",
+ "requirement": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-17-2112.01_task-16378_v1/requirement.md",
+ "inputs": [
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-17-2112.01_task-16378_v1/files/HF-2431_Formative2_Report_signed.docx",
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-17-2112.01_task-16378_v1/files/HF-2431_HomePump_Formative2_Notes_MASTER.xlsx"
+ ],
+ "join": "Appendix A participants.id (docx) = Session Notes.pid (xlsx)",
+ "questions": [
+  {
+   "id": "S1-soc-17-2112.01_task-16378_v1-q1",
+   "qid": "q1",
+   "workbook": "HF-2431_HomePump_Formative2_Notes_MASTER.xlsx",
+   "fids": [
+    "HF-2431_Formative2_Report_signed.docx",
+    "HF-2431_HomePump_Formative2_Notes_MASTER.xlsx"
+   ],
+   "phase": "final",
+   "query": "For each Appendix A participant in the signed Formative 2 report who has at least one severity-3 observation in the notes master, list on a 'Sev3_Findings' sheet one row per such observation: Key (PID/Task), PID, Group (from the report), Task, and the Source row (Session Notes!A<r>:J<r>).",
+   "why": "cross-file: participant group lives only in the docx appendix; observations only in the xlsx"
+  }
+ ]
+}

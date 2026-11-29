@@ -1,0 +1,7 @@
+[
+  {
+    "qid": "cd05_office-retail-bench_78-q1",
+    "jclass": "J2",
+    "sql": "SELECT sm.rowid AS _row_sm, cl.rowid AS _row_cl, sm.store_id, sm.store_name, sm.avg_monthly_transactions, cl.complaint_id FROM query6input_xlsx_store_master AS sm JOIN query6input_xlsx_complaint_log AS cl ON cl.store_id = sm.store_id ORDER BY sm.store_id, cl.complaint_id"
+  }
+]

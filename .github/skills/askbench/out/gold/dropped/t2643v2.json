@@ -1,0 +1,137 @@
+[
+ {
+  "tok": "branchcode",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "dateexpiry",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 1",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "12",
+  "from": "turn 1",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "141",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "23",
+  "from": "turn 1",
+  "why": "ambiguous:103"
+ },
+ {
+  "tok": "23",
+  "from": "turn 1",
+  "why": "ambiguous:103"
+ },
+ {
+  "tok": "borrowernotes",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reportresults",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reportresults",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "202",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "koha patron import TEMPLATE",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "turn 12",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "24",
+  "from": "turn 13",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "borrowernotes",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Files",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "101",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "101",
+  "from": "summary line 97",
+  "why": "unresolved"
+ },
+ {
+  "tok": "has a literal",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Student, Gr, HR, Notes",
+  "from": "summary line 102",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Last,First",
+  "from": "summary line 104",
+  "why": "unresolved"
+ }
+]

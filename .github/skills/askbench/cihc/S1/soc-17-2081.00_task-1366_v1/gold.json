@@ -1,0 +1,166 @@
+{
+ "caseId": "S1-soc-17-2081.00_task-1366_v1",
+ "kind": "derived",
+ "derivation": {
+  "db": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-17-2081.00_task-1366_v1/files/case.prg.db",
+  "sql": "SELECT x.rowid AS _row, x.analyte, CAST(x.nc_2l_std AS REAL) AS std, x.mw_3 FROM table_3_gw_analytical_oldconcordrd_master_xlsx_2024_2h x WHERE x.analyte IN (SELECT analyte FROM _1147_03_pmf_gwmr_2h2024_final_rev1_docx UNION SELECT analyte FROM _1147_03_pmf_gwmr_2h2024_final_rev1_docx_r1) AND x.mw_3 NOT LIKE '<%' AND CAST(x.mw_3 AS REAL) > CAST(x.nc_2l_std AS REAL) ORDER BY x.rowid"
+ },
+ "expected_table": {
+  "sheet": "MW3_Exceedances",
+  "fields": [
+   "Analyte",
+   "NC 2L Std",
+   "MW-3",
+   "Source row"
+  ],
+  "rows": [
+   {
+    "Analyte": "Trichloroethene (TCE)",
+    "NC 2L Std": "5",
+    "MW-3": "582",
+    "Source row": "2024-2H!A7:L7"
+   },
+   {
+    "Analyte": "Tetrachloroethene (PCE)",
+    "NC 2L Std": "5",
+    "MW-3": "8.4",
+    "Source row": "2024-2H!A8:L8"
+   },
+   {
+    "Analyte": "cis-1,2-Dichloroethene",
+    "NC 2L Std": "70",
+    "MW-3": "168",
+    "Source row": "2024-2H!A9:L9"
+   },
+   {
+    "Analyte": "Chromium, total",
+    "NC 2L Std": "10",
+    "MW-3": "38",
+    "Source row": "2024-2H!A16:L16"
+   },
+   {
+    "Analyte": "Nickel",
+    "NC 2L Std": "100",
+    "MW-3": "170",
+    "Source row": "2024-2H!A18:L18"
+   }
+  ]
+ },
+ "phases": {
+  "final": {
+   "artifacts": {
+    "primary": {
+     "checks": [
+      {
+       "type": "table_row_rules",
+       "sheet": "MW3_Exceedances",
+       "headerAliases": {
+        "Analyte": [
+         "Analyte"
+        ],
+        "NC 2L Std": [
+         "NC 2L Std"
+        ],
+        "MW-3": [
+         "MW-3"
+        ],
+        "Source row": [
+         "Source row"
+        ]
+       },
+       "keyField": "Analyte",
+       "allowExtraRows": false,
+       "rows": {
+        "Trichloroethene (TCE)": {
+         "Analyte": {
+          "equals": "Trichloroethene (TCE)"
+         },
+         "NC 2L Std": {
+          "equals": "5"
+         },
+         "MW-3": {
+          "equals": "582"
+         },
+         "Source row": {
+          "containsAny": [
+           "2024-2H!A7:L7",
+           "2024-2H row 7"
+          ]
+         }
+        },
+        "Tetrachloroethene (PCE)": {
+         "Analyte": {
+          "equals": "Tetrachloroethene (PCE)"
+         },
+         "NC 2L Std": {
+          "equals": "5"
+         },
+         "MW-3": {
+          "equals": "8.4"
+         },
+         "Source row": {
+          "containsAny": [
+           "2024-2H!A8:L8",
+           "2024-2H row 8"
+          ]
+         }
+        },
+        "cis-1,2-Dichloroethene": {
+         "Analyte": {
+          "equals": "cis-1,2-Dichloroethene"
+         },
+         "NC 2L Std": {
+          "equals": "70"
+         },
+         "MW-3": {
+          "equals": "168"
+         },
+         "Source row": {
+          "containsAny": [
+           "2024-2H!A9:L9",
+           "2024-2H row 9"
+          ]
+         }
+        },
+        "Chromium, total": {
+         "Analyte": {
+          "equals": "Chromium, total"
+         },
+         "NC 2L Std": {
+          "equals": "10"
+         },
+         "MW-3": {
+          "equals": "38"
+         },
+         "Source row": {
+          "containsAny": [
+           "2024-2H!A16:L16",
+           "2024-2H row 16"
+          ]
+         }
+        },
+        "Nickel": {
+         "Analyte": {
+          "equals": "Nickel"
+         },
+         "NC 2L Std": {
+          "equals": "100"
+         },
+         "MW-3": {
+          "equals": "170"
+         },
+         "Source row": {
+          "containsAny": [
+           "2024-2H!A18:L18",
+           "2024-2H row 18"
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

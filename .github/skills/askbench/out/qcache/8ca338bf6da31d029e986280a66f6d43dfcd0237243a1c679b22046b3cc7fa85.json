@@ -1,0 +1,33 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f8",
+    "f13",
+    "f15",
+    "f11"
+   ],
+   "query": "Marco just told me the L2 vision inspection pays back in two years, maybe less. Put that on 26-009 in the capital pipeline as my open question, dated today, and draft me a note to him copying Amara asking whose number that is and whether Finance has seen it. Draft it, don't send it.",
+   "why": "Tests ability to find 26-009 in the correct open file (FY26 Capital Pipeline_AW_10-15.xlsx, not the 10-29 version), recognize the project relates to L2 vision inspection ($240K ask), and understand that the current 2.0 payback is Marco's number not Finance's."
+  },
+  {
+   "fids": [
+    "f8",
+    "f15",
+    "f11"
+   ],
+   "query": "What payback does the tracker currently show for the L2 vision inspection project?",
+   "why": "Tests whether system correctly identifies 26-009 in the open workbook (FY26 Capital Pipeline_AW_10-15.xlsx) and retrieves the 2.0 payback value, not confusing it with the stale 10-29 file."
+  },
+  {
+   "fids": [
+    "f8",
+    "f13",
+    "f15",
+    "f11"
+   ],
+   "query": "Add a note to project 26-009 asking if Finance has reviewed Marco's two-year payback estimate for the L2 vision system.",
+   "why": "Tests that the system can locate 26-009 in the correct open file, understand it's the $240K L2 vision inspection project, and recognize the trap that Marco's 2-year estimate differs from the tracker's 2.0 value which is already noted as not Finance-reviewed."
+  }
+ ]
+}

@@ -1,0 +1,377 @@
+[
+ {
+  "tok": "41",
+  "from": "turn 1",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "SY21-22 Spring State",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SY22-23 Spring State",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "23-24 Spring State",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "iReady_Winter_RAW",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PIVOT - do not touch",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "turn 2",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "PIVOT - do not touch",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PIVOT - do not touch (2)",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Subgroup Gap 22-23",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "#REF!",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "39",
+  "from": "turn 3",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "10",
+  "from": "turn 4",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "20.6",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "23-24 Spring State",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "18",
+  "from": "turn 8",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "23-24 Spring State",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "23-24 Spring State",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "23-24 Spring State!A11",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Attendance!A12",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PIVOT - do not touch",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "iReady_Winter_RAW",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "18",
+  "from": "turn 12",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "PIVOT OLD 23-24",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Tier 2 rosters",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Tier 2 rosters WINTER",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "23-24 Spring State",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "44",
+  "from": "turn 16",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "23-24 Spring State!A11",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "A12",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Attendance!A12",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PIVOT - do not touch",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PIVOT - do not touch (2)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PIVOT OLD 23-24",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "iReady_Winter_RAW",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "A11/A12",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Attendance!A12",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "iReady_Winter_RAW",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20.6",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "23-24 Spring State",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "44",
+  "from": "summary line 64",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "41",
+  "from": "summary line 65",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "41",
+  "from": "summary line 65",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "23-24 Spring State!A11",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "23-24 Spring State!A12",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Attendance!A12",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "18",
+  "from": "summary line 77",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 78",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "20.6",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "23-24 Spring State",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 82",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "PIVOT - do not touch",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PIVOT - do not touch (2)",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PIVOT OLD 23-24",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "iReady_Winter_RAW",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PIVOT",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 91",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "34",
+  "from": "summary line 93",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "38.6",
+  "from": "summary line 93",
+  "why": "unresolved"
+ },
+ {
+  "tok": "39",
+  "from": "summary line 94",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "39",
+  "from": "summary line 94",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "38.6",
+  "from": "summary line 94",
+  "why": "unresolved"
+ },
+ {
+  "tok": "41",
+  "from": "summary line 96",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "45",
+  "from": "summary line 101",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "15",
+  "from": "summary line 101",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "86",
+  "from": "summary line 108",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "Subgroup Gap 22-23",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "#REF!",
+  "from": "summary line 109",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,322 @@
+[
+ {
+  "tok": "2024-25",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "adj factors",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$40",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1796-1824)*40",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2022-2023 sales",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "novak",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2024-25",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "novak",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "novak",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "novak",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2022-2023 sales",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "trace.jsonl",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2022-2023 sales",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "novak",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$40",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2402",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "novak",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2402",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "612",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1345",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "adj factors",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4128",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "novak",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "novak",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "660",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2402",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2022-2023 sales",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2022-2023 sales",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2402",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "612",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1345",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "100",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2024-25",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3,850",
+  "from": "summary line 90",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2022-2023 sales",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,850",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,728",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "100",
+  "from": "summary line 107",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2024-25",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2915",
+  "from": "summary line 110",
+  "why": "unresolved"
+ },
+ {
+  "tok": "adj factors",
+  "from": "summary line 117",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2024-25",
+  "from": "summary line 123",
+  "why": "unresolved"
+ },
+ {
+  "tok": "372,500",
+  "from": "summary line 123",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2024-25",
+  "from": "summary line 124",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3450",
+  "from": "summary line 125",
+  "why": "unresolved"
+ },
+ {
+  "tok": "88",
+  "from": "summary line 126",
+  "why": "unresolved"
+ },
+ {
+  "tok": "adj factors",
+  "from": "summary line 128",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$128",
+  "from": "summary line 129",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 132",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FEE LOG",
+  "from": "summary line 133",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(subject_gla - comp_gla) * rate",
+  "from": "summary line 136",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(Z{r}:AC{r})",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F{r}:I{r})+D{r}",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(Z{r}:AC{r})",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ }
+]

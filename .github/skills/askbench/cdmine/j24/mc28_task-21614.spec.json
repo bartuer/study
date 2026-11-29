@@ -1,0 +1,8 @@
+[
+ {
+  "qid": "mc28_task-21614-q1",
+  "jclass": "J1",
+  "query": "For each risk factor and bucket in the November risk extract, what total GBP value does the stress calculation grid assign?",
+  "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.rf_name, a.bucket, a.sens_val_gbp, b.total_gbp FROM risk_extract_20241112_csv a JOIN stress_calc_q4_24_xlsx_grid b ON a.rf_name=b.rf_name AND a.bucket=b.bucket"
+ }
+]

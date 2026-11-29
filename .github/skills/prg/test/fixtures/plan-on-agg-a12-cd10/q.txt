@@ -1,0 +1,4 @@
+Use ctxcore (ASK, then WRITE) to answer from the attached files. Department-Level SaaS Sprawl
+Use the application, application-department, department and monthly usage records and the Assumptions tab to analyze SaaS sprawl by department. Create a new tab named “Dept Sprawl” and calculate, for each department, the number of unique applications used, total annual SaaS spend, weighted average utilization rate (weighted by Licensed_Seats, i.e. SUM(MAU) / SUM(Licensed_Seats) across applications used, applications per employee, and spend per employee. Use the application-department records as the application-to-department mapping table and the department records for headcount.
+Flag departments exceeding the Apps_Per_Employee_Benchmark and Spend_Per_Employee_Benchmark from the Assumptions tab by conditional formatting (red bold font).
+Sort Annual Spend per Employee from largest to smallest

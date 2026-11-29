@@ -1,0 +1,303 @@
+[
+ {
+  "fid": "f1",
+  "claim": "AttendanceReport 2-13-25.csv :: - `AttendanceReport 2-13-25.csv` and `Heart Month Know Your Numbers(1-11).xlsx` — those two are leftovers from February that I copied out of Downloads and never cleaned up.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "AttendanceReport 2-13-25.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "AttendanceReport 2-13-25.csv"
+ },
+ {
+  "fid": "f2",
+  "claim": "Heart Month Know Your Numbers(1-11).xlsx :: - `AttendanceReport 2-13-25.csv` and `Heart Month Know Your Numbers(1-11).xlsx` — those two are leftovers from February that I copied out of Downloads and never cleaned up.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Heart Month Know Your Numbers(1-11).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Heart Month Know Your Numbers(1-11).xlsx"
+ },
+ {
+  "fid": "f3",
+  "claim": "Vendor QBR numbers - running.xlsx :: **Reference** — `Vendor QBR numbers - running.xlsx` with the Q3 FY25 column added and empty, which is where I'll type off the PDF; `Webinar Tracking FY25_v2 USE THIS ONE (MG copy).xlsx`, which is where the count I actually trust comes from;",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Vendor QBR numbers - running.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Vendor QBR numbers - running.xlsx"
+ },
+ {
+  "fid": "f4",
+  "claim": "Webinar Tracking FY25_v2 USE THIS ONE (MG copy).xlsx :: **Reference** — `Vendor QBR numbers - running.xlsx` with the Q3 FY25 column added and empty, which is where I'll type off the PDF; `Webinar Tracking FY25_v2 USE THIS ONE (MG copy).xlsx`, which is where the count I actually trust comes from;",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Webinar Tracking FY25_v2 USE THIS ONE (MG copy).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Webinar Tracking FY25_v2 USE THIS ONE (MG copy).xlsx"
+ },
+ {
+  "fid": "f5",
+  "claim": "badge crosswalk from Yolanda 3-2025.xlsx :: **Reference** — `Vendor QBR numbers - running.xlsx` with the Q3 FY25 column added and empty, which is where I'll type off the PDF; `Webinar Tracking FY25_v2 USE THIS ONE (MG copy).xlsx`, which is where the count I actually trust comes from;",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "badge crosswalk from Yolanda 3-2025.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "badge crosswalk from Yolanda 3-2025.xlsx"
+ },
+ {
+  "fid": "f6",
+  "claim": "wellness cmte agenda 5-29-25 DRAFT.docx :: **Reference** — `Vendor QBR numbers - running.xlsx` with the Q3 FY25 column added and empty, which is where I'll type off the PDF; `Webinar Tracking FY25_v2 USE THIS ONE (MG copy).xlsx`, which is where the count I actually trust comes from;",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "wellness cmte agenda 5-29-25 DRAFT.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "wellness cmte agenda 5-29-25 DRAFT.docx"
+ },
+ {
+  "fid": "f7",
+  "claim": "11 :: The Q3 FY25 column is genuinely empty, the deck is still February's with your red notes, and the appendix on page 11 of the PDF is where the \"active member\" definition change actually lives — which is the thing you've been carrying in your ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Group Ex + FC stats thru 4-30 (Ann).xlsx",
+    "sheet": "Sheet1",
+    "a": "F30",
+    "v": "11",
+    "line": 199
+   },
+   {
+    "file": "Group Ex + FC stats thru 4-30 (Ann).xlsx",
+    "sheet": "Sheet1",
+    "a": "F36",
+    "v": "11",
+    "line": 241
+   },
+   {
+    "file": "Group Ex + FC stats thru 4-30 (Ann).xlsx",
+    "sheet": "Sheet1",
+    "a": "F56",
+    "v": "11",
+    "line": 381
+   },
+   {
+    "file": "Group Ex + FC stats thru 4-30 (Ann).xlsx",
+    "sheet": "Sheet1",
+    "a": "E62",
+    "v": "11",
+    "line": 422
+   },
+   {
+    "file": "Group Ex + FC stats thru 4-30 (Ann).xlsx",
+    "sheet": "Sheet1",
+    "a": "F97",
+    "v": "11",
+    "line": 668
+   },
+   {
+    "file": "Group Ex + FC stats thru 4-30 (Ann).xlsx",
+    "sheet": "Sheet1",
+    "a": "E103",
+    "v": "11",
+    "line": 709
+   }
+  ],
+  "from": "turn 13",
+  "tok": "11",
+  "also": [
+   "turn 18",
+   "summary line 44"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "214 :: - **The two webinar numbers disagree and mine is the right one.** The vendor's 214 for Q3 includes member self-reported activity *and* my own points upload, so it double-counts.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "StMargarets_QBR_Q3FY25_FINAL_v2.pdf",
+    "line": 17
+   },
+   {
+    "file": "Wellness cmte deck 5-29-25.pptx",
+    "line": 33
+   }
+  ],
+  "from": "turn 16",
+  "tok": "214",
+  "also": [
+   "turn 18",
+   "summary line 43"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "201 :: It's that the number on the vendor's slide can't be verified from anything you hold, and what you actually want — who is in that 201 — is not in any file you own.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Vendor QBR numbers - running.xlsx",
+    "sheet": "QBR running",
+    "a": "G13",
+    "v": "201",
+    "line": 88
+   }
+  ],
+  "from": "turn 18",
+  "tok": "201"
+ },
+ {
+  "fid": "f10",
+  "claim": "cferraro@stmargaretsfoundation.org :: - **Rows in `FY25 - CURRENT` that look complete but are not.** Two attendees typed off the January paper sign-in sheet with no employee ID (Luis Ortega has one, Rosa Sandoval did not at the time); one row literally recorded as \"(illegible)\"",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Webinar Tracking FY25_v2 USE THIS ONE (MG copy).xlsx",
+    "sheet": "FY25 - CURRENT",
+    "a": "D19",
+    "v": "cferraro@stmargaretsfoundation.org",
+    "line": 467
+   }
+  ],
+  "from": "summary line 45",
+  "tok": "cferraro@stmargaretsfoundation.org"
+ },
+ {
+  "fid": "f11",
+  "claim": "2,331 :: - **Vendor \"eligible population\" (2,331–2,344) disagrees with HR's benefits-eligible figure (2,290)** and has never been reconciled.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "StMargarets_QBR_Q3FY25_FINAL_v2.pdf",
+    "line": 7
+   }
+  ],
+  "from": "summary line 51",
+  "tok": "2,331"
+ },
+ {
+  "fid": "f12",
+  "claim": "2,344 :: - **Vendor \"eligible population\" (2,331–2,344) disagrees with HR's benefits-eligible figure (2,290)** and has never been reconciled.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Vendor QBR numbers - running.xlsx",
+    "sheet": "QBR running",
+    "a": "G5",
+    "v": "2344",
+    "line": 22
+   }
+  ],
+  "from": "summary line 51",
+  "tok": "2,344"
+ },
+ {
+  "fid": "f13",
+  "claim": "Reg? :: - **Format debris in the tracker:** the `Reg?` column contains both `Y` and `yes`; one Employee ID is stored as text `41520` in old-badge five-digit form rather than the `E00` format; the workbook contains a `Q1 DO NOT USE` tab and a `Sheet",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Webinar Tracking FY25_v2 USE THIS ONE (MG copy).xlsx",
+    "sheet": "FY25 - CURRENT",
+    "a": "I1",
+    "v": "Reg?",
+    "line": 225
+   }
+  ],
+  "from": "summary line 52",
+  "tok": "Reg?"
+ },
+ {
+  "fid": "f14",
+  "claim": "41520 :: - **Format debris in the tracker:** the `Reg?` column contains both `Y` and `yes`; one Employee ID is stored as text `41520` in old-badge five-digit form rather than the `E00` format; the workbook contains a `Q1 DO NOT USE` tab and a `Sheet",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Webinar Tracking FY25_v2 USE THIS ONE (MG copy).xlsx",
+    "sheet": "2023-2024 Webinars",
+    "a": "A7",
+    "v": "41520",
+    "line": 71
+   },
+   {
+    "file": "Webinar Tracking FY25_v2 USE THIS ONE (MG copy).xlsx",
+    "sheet": "2023-2024 Webinars",
+    "a": "A17",
+    "v": "41520",
+    "line": 151
+   },
+   {
+    "file": "badge crosswalk from Yolanda 3-2025.xlsx",
+    "sheet": "crosswalk",
+    "a": "A2",
+    "v": "41520",
+    "line": 10
+   }
+  ],
+  "from": "summary line 52",
+  "tok": "41520"
+ },
+ {
+  "fid": "f15",
+  "claim": "=SUM(H2:H21)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Webinar Tracking FY25_v2 USE THIS ONE (MG copy).xlsx",
+    "sheet": "2023-2024 Webinars",
+    "a": "H23",
+    "v": "=SUM(H2:H21)",
+    "line": 192,
+    "f": "SUM(H2:H21)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(H2:H21)",
+  "also": [
+   "tool_call 13"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "=LEFT(C4,2)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Webinar Tracking FY25_v2 USE THIS ONE (MG copy).xlsx",
+    "sheet": "Sheet1",
+    "a": "E4",
+    "v": "=LEFT(C4,2)",
+    "line": 1152,
+    "f": "LEFT(C4,2)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=LEFT(C4,2)",
+  "also": [
+   "tool_call 13"
+  ]
+ }
+]

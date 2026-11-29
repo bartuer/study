@@ -1,0 +1,372 @@
+[
+ {
+  "tok": "3.0",
+  "from": "turn 2",
+  "why": "ambiguous:239"
+ },
+ {
+  "tok": "12",
+  "from": "turn 2",
+  "why": "ambiguous:72"
+ },
+ {
+  "tok": "5300",
+  "from": "turn 3",
+  "why": "ambiguous:318"
+ },
+ {
+  "tok": "GRD_Lease_Amend_FINAL_signed_2022.pdf",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_FINAL_v2",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5300",
+  "from": "turn 9",
+  "why": "ambiguous:318"
+ },
+ {
+  "tok": "5300",
+  "from": "turn 9",
+  "why": "ambiguous:318"
+ },
+ {
+  "tok": "5300",
+  "from": "turn 9",
+  "why": "ambiguous:318"
+ },
+ {
+  "tok": "480,000",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$22K",
+  "from": "turn 10",
+  "why": "ambiguous:29"
+ },
+ {
+  "tok": "execute_python",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Copy of ...5300_MRodriguez(1).xlsx",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "S:\\Finance\\Budget\\FY26",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5310",
+  "from": "turn 14",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "$1.8M",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1.8M",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5310",
+  "from": "turn 16",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "$4K",
+  "from": "turn 16",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "$4K",
+  "from": "turn 17",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "8.1",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5310",
+  "from": "turn 17",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "$4K",
+  "from": "summary line 56",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "5300",
+  "from": "summary line 64",
+  "why": "ambiguous:318"
+ },
+ {
+  "tok": "$38K",
+  "from": "summary line 68",
+  "why": "unresolved"
+ },
+ {
+  "tok": "8.1",
+  "from": "summary line 69",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5310",
+  "from": "summary line 70",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "5310",
+  "from": "summary line 73",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "62100 Fuel - yard/vans",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5300",
+  "from": "summary line 74",
+  "why": "ambiguous:318"
+ },
+ {
+  "tok": "5310",
+  "from": "summary line 74",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "60100",
+  "from": "summary line 75",
+  "why": "ambiguous:83"
+ },
+ {
+  "tok": "5310",
+  "from": "summary line 75",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "60400",
+  "from": "summary line 75",
+  "why": "ambiguous:80"
+ },
+ {
+  "tok": "62100",
+  "from": "summary line 76",
+  "why": "ambiguous:25"
+ },
+ {
+  "tok": "5310",
+  "from": "summary line 76",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "61200",
+  "from": "summary line 76",
+  "why": "ambiguous:24"
+ },
+ {
+  "tok": "5310",
+  "from": "summary line 76",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "61200",
+  "from": "summary line 77",
+  "why": "ambiguous:24"
+ },
+ {
+  "tok": "5310",
+  "from": "summary line 78",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "5300",
+  "from": "summary line 79",
+  "why": "ambiguous:318"
+ },
+ {
+  "tok": "$292K",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5300",
+  "from": "summary line 89",
+  "why": "ambiguous:318"
+ },
+ {
+  "tok": "5310",
+  "from": "summary line 89",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "5310",
+  "from": "summary line 90",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "5300",
+  "from": "summary line 90",
+  "why": "ambiguous:318"
+ },
+ {
+  "tok": "$1.8M",
+  "from": "summary line 93",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({cl}5:{cl}{r-1})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E{r}:P{r})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({cl}5:{cl}{r-1})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{r}:F{r})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({cl}5:{cl}{r-1})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E{r}:P{r})",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C6:C{r-1})",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D6:D{r-1})",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(Q6:Q{r-1})",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{r}:F{r})",
+  "from": "tool_call 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({cl}5:{cl}{r-1})",
+  "from": "tool_call 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F{r}:Q{r})",
+  "from": "tool_call 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({cl}5:{cl}{r-1})",
+  "from": "tool_call 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F{r}:Q{r})",
+  "from": "tool_call 22",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({cl}5:{cl}{r-1})",
+  "from": "tool_call 22",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{r}:F{r})",
+  "from": "tool_call 22",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({cl}5:{cl}{r-1})",
+  "from": "tool_call 22",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({cl}5:{cl}{r-1})",
+  "from": "tool_call 22",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E{r}:P{r})",
+  "from": "tool_call 23",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C6:C{r-1})",
+  "from": "tool_call 23",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D6:D{r-1})",
+  "from": "tool_call 23",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(Q6:Q{r-1})",
+  "from": "tool_call 23",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({cl}5:{cl}{r-1})",
+  "from": "tool_call 24",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,167 @@
+[
+ {
+  "tok": "GR105872",
+  "from": "turn 1",
+  "why": "ambiguous:41"
+ },
+ {
+  "tok": "90",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sept (from Cognos 10/7)",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5115",
+  "from": "turn 3",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "$2,708.33",
+  "from": "turn 3",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "27.4",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "82",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BIOL_AllFunds_*.xlsx",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".msg",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "NoA...",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(downloaded twice),",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": ", and",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FW_ Annual faculty review...",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.5",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "31",
+  "from": "turn 17",
+  "why": "ambiguous:21"
+ },
+ {
+  "tok": "$2,118",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$2,118",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C4:C12)",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D4:D12)",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E4:E12)",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F4:F12)",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=E13/B13",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D{hdr+1}:D{r-1})",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E{hdr+1}:E{r-1})",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:E{r})",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}6:{col}11)",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{r}:H{r})",
+  "from": "tool_call 18",
+  "why": "unresolved"
+ }
+]

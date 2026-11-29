@@ -1,0 +1,338 @@
+[
+ {
+  "fid": "f1",
+  "claim": "SIP_DataPull_Wentworth.xlsx :: I started where I always start, which is not the plan itself — it's a spreadsheet my data clerk and I have been dragging along since 2022 called `SIP_DataPull_Wentworth.xlsx`.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 1",
+  "tok": "SIP_DataPull_Wentworth.xlsx"
+ },
+ {
+  "fid": "f2",
+  "claim": "22.4 :: The 22.4% chronic absenteeism baseline and the 18% target are on that slide and nowhere else — there's no file behind it, no portal page I can go verify, and the footnote is the only place the district's methodology is even described.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "N Area Principals Mtg 8-19-24 (1).pptx",
+    "line": 179
+   },
+   {
+    "file": "Wentworth SIP 2024-25 SUBMITTED 9-27.docx",
+    "line": 56
+   }
+  ],
+  "from": "turn 8",
+  "tok": "22.4",
+  "also": [
+   "turn 12",
+   "turn 17",
+   "summary line 77"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "Attendance :: Into `Attendance`, cell **A12**, I typed \"SIP GOAL 3: reduce chronic abs from 22.4% to 18% by June\" — both of those are straight off slide 3.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Wentworth SIP 2024-25 SUBMITTED 9-27.docx",
+    "line": 75
+   },
+   {
+    "file": "Wentworth SIP 2024-25 SUBMITTED 9-27.docx",
+    "line": 76
+   }
+  ],
+  "from": "turn 9",
+  "tok": "Attendance"
+ },
+ {
+  "fid": "f4",
+  "claim": "50 :: I have heard \"we need to get to 50%\" said about grade 4 in a meeting, which is not what any version of the goal says.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "iReady_Winter_RAW",
+    "a": "P98",
+    "v": "50",
+    "line": 2050
+   },
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "iReady_Winter_RAW",
+    "a": "P322",
+    "v": "50",
+    "line": 6201
+   },
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "iReady_Winter_RAW",
+    "a": "P351",
+    "v": "50",
+    "line": 6735
+   }
+  ],
+  "from": "turn 11",
+  "tok": "50",
+  "also": [
+   "turn 12",
+   "summary line 68",
+   "summary line 70",
+   "summary line 71"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "SIP MidYear ProgressCheck TEMPLATE v4.docx :: - `SIP MidYear ProgressCheck TEMPLATE v4.docx` — **starting material.** It's the shape of the answer, empty.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "SIP MidYear ProgressCheck TEMPLATE v4.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "SIP MidYear ProgressCheck TEMPLATE v4.docx"
+ },
+ {
+  "fid": "f6",
+  "claim": "Diagnostic_Results_Reading_Wentworth_ES_10-4-24.csv :: - `Diagnostic_Results_Reading_Wentworth_ES_10-4-24.csv` — **debris now, but it was starting material in October,** and it's the only reason I could reconstruct fall if the pivot ever got clobbered.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Diagnostic_Results_Reading_Wentworth_ES_10-4-24.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Diagnostic_Results_Reading_Wentworth_ES_10-4-24.csv"
+ },
+ {
+  "fid": "f7",
+  "claim": "12 :: Putting them in the same row implies a comparison that isn't valid, and the only place that's documented is a 12-point footnote on slide 3.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "SY22-23 Spring State",
+    "a": "G4",
+    "v": "12",
+    "line": 98
+   },
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "iReady_Winter_RAW",
+    "a": "P56",
+    "v": "12",
+    "line": 1274
+   },
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "iReady_Winter_RAW",
+    "a": "P287",
+    "v": "12",
+    "line": 5553
+   },
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "iReady_Winter_RAW",
+    "a": "P445",
+    "v": "12",
+    "line": 8477
+   }
+  ],
+  "from": "turn 16",
+  "tok": "12"
+ },
+ {
+  "fid": "f8",
+  "claim": "88 :: - **Published percentages are rounded and will not reproduce.** Grade 3 winter is 34 of 88 = 38.6%,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "SY22-23 Spring State",
+    "a": "C5",
+    "v": "88",
+    "line": 103
+   },
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "23-24 Spring State",
+    "a": "B19",
+    "v": "88",
+    "line": 238
+   },
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "iReady_Winter_RAW",
+    "a": "P24",
+    "v": "88",
+    "line": 692
+   },
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "iReady_Winter_RAW",
+    "a": "P50",
+    "v": "88",
+    "line": 1165
+   },
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "iReady_Winter_RAW",
+    "a": "P467",
+    "v": "88",
+    "line": 8891
+   }
+  ],
+  "from": "summary line 93",
+  "tok": "88"
+ },
+ {
+  "fid": "f9",
+  "claim": "4.12 :: policy 4.12 (stated only in slide 2's footnote).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "N Area Principals Mtg 8-19-24 (1).pptx",
+    "line": 96
+   }
+  ],
+  "from": "summary line 97",
+  "tok": "4.12"
+ },
+ {
+  "fid": "f10",
+  "claim": "Focus :: - **The Tier 2 roster's `Focus` and `Interventionist` columns are not derived from the placement",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "Tier 2 rosters",
+    "a": "F4",
+    "v": "Focus",
+    "line": 10249
+   }
+  ],
+  "from": "summary line 98",
+  "tok": "Focus",
+  "also": [
+   "summary line 99"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "Interventionist :: - **The Tier 2 roster's `Focus` and `Interventionist` columns are not derived from the placement",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "Tier 2 rosters",
+    "a": "H4",
+    "v": "Interventionist",
+    "line": 10251
+   }
+  ],
+  "from": "summary line 98",
+  "tok": "Interventionist",
+  "also": [
+   "summary line 101"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "TIER? :: columns (`TIER?`, `in group?`) in columns T/U that sit outside any original source range.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "iReady_Winter_RAW",
+    "a": "T3",
+    "v": "TIER?",
+    "line": 311
+   }
+  ],
+  "from": "summary line 106",
+  "tok": "TIER?"
+ },
+ {
+  "fid": "f13",
+  "claim": "in group? :: columns (`TIER?`, `in group?`) in columns T/U that sit outside any original source range.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "iReady_Winter_RAW",
+    "a": "U3",
+    "v": "in group?",
+    "line": 312
+   }
+  ],
+  "from": "summary line 106",
+  "tok": "in group?"
+ },
+ {
+  "fid": "f14",
+  "claim": "84 :: - **Row counts disagree with PowerSchool** by design: a note on the pivot records \"gr2 n is 84 here but",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "SY22-23 Spring State",
+    "a": "C6",
+    "v": "84",
+    "line": 112
+   },
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "23-24 Spring State",
+    "a": "C4",
+    "v": "84",
+    "line": 170
+   },
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "23-24 Spring State",
+    "a": "C5",
+    "v": "84",
+    "line": 179
+   },
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "PIVOT - do not touch",
+    "a": "B6",
+    "v": "84",
+    "line": 10122
+   }
+  ],
+  "from": "summary line 107",
+  "tok": "84"
+ },
+ {
+  "fid": "f15",
+  "claim": "=B5/B4",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "SIP_DataPull_Wentworth.xlsx",
+    "sheet": "Sheet1",
+    "a": "B6",
+    "v": "=B5/B4",
+    "line": 10784,
+    "f": "B5/B4"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B5/B4",
+  "also": [
+   "tool_call 4",
+   "tool_call 13"
+  ]
+ }
+]

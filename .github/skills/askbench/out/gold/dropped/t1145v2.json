@@ -1,0 +1,252 @@
+[
+ {
+  "tok": "4.2",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$21.50",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$18.35",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$29",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$29.20",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "80",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$248.9K",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$231.4K",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$179,500",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "turn 11",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "30",
+  "from": "turn 11",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "rev2",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 12",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "BidTab_24-118",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Price Increase Log 2024 (2)",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Trilliant CBD",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$179,500",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$6,500",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "60",
+  "from": "turn 17",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "10",
+  "from": "turn 17",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "$179,500",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 17",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "word",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "create",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "heavy",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "turn 18",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "24",
+  "from": "turn 18",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "60",
+  "from": "turn 18",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "14",
+  "from": "turn 18",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "10",
+  "from": "turn 18",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "$179,500",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$46K",
+  "from": "summary line 59",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 64",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "20",
+  "from": "summary line 66",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 73",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 77",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "60",
+  "from": "summary line 78",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 87",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "14",
+  "from": "summary line 94",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "30",
+  "from": "summary line 94",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "30",
+  "from": "summary line 113",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 115",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "$179,500",
+  "from": "summary line 119",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$6,500",
+  "from": "summary line 122",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 132",
+  "why": "ambiguous:12"
+ }
+]

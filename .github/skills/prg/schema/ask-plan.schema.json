@@ -1,0 +1,16 @@
+{"type":"object","required":["terms","tables"],
+ "properties":{
+  "terms":{"type":"array","items":{"type":"string"},"description":"key terms that name the evidence rows (IDs, names, codes as written in the data)"},
+  "alias":{"type":"array","items":{"type":"string"},"description":"158 B.1: other names the data may use for the terms (synonyms, full/short forms, units, other-language forms, e.g. 车位配比 -> 停车位配建比例); merged into the one term list every evidence search uses"},
+  "tables":{"type":"array","items":{"type":"object","required":["table","where"],
+    "properties":{"table":{"type":"string","description":"sqlname from the schema, exactly"},
+                  "where":{"type":"string","description":"SQLite boolean over alias t keeping only evidence rows; empty = all rows"},
+                  "cols":{"type":"array","items":{"type":"string"},"description":"OPTIONAL projection: only these column sqlnames (the row id _row is always kept); omit = every column"},
+                  "agg":{"type":"string","description":"OPTIONAL, aggregate questions: an SQLite select-list over alias t run on the WHERE rows, e.g. COUNT(*) AS n, MIN(t.\"ts\") AS first_ts; the rows are then cited by a capped rowid SELECT (truncated + rows_total)"},
+                  "why":{"type":"string"}}},
+    "description":"ONLY the tables holding evidence; one per linked file; drop near-copies"},
+  "cover":{"type":"array","items":{"type":"object","required":["table","where"],
+    "properties":{"table":{"type":"string","description":"sqlname of a table the plan's tables lack"},"where":{"type":"string","description":"SQLite boolean over alias t, or empty"}}},
+    "description":"OPTIONAL (97 D.1): tables of files the question refers to that tables does not read; [] when tables covers every piece"},
+  "on":{"type":"array","items":{"type":"object","properties":{"a":{"type":"string"},"b":{"type":"string"}}},
+    "description":"join keys table.col = table.col when the question links files"}}}

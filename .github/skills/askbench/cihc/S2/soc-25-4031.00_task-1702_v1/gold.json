@@ -1,0 +1,107 @@
+[
+ {
+  "qid": "s2",
+  "query": "Build one sheet comparing Reference transactions (PLS item 3.07) across the annual reports across all documents",
+  "sql": "SELECT '2022 PLS submitted.pdf' AS document, '_2022_pls_submitted_pdf_r4' AS tbl, rowid AS _row, \"library_visits_physical_entries_to_all_outlets\" AS label, \"_104_660\" AS \"Reference transactions\" FROM \"_2022_pls_submitted_pdf_r4\" WHERE rowid = 2\nUNION ALL\nSELECT 'annual report FY23.pdf' AS document, 'annual_report_fy23_pdf_r4' AS tbl, rowid AS _row, \"library_visits_physical_entries_to_all_outlets\" AS label, \"_128_540\" AS \"Reference transactions\" FROM \"annual_report_fy23_pdf_r4\" WHERE rowid = 2\nUNION ALL\nSELECT 'annual report FY24.pdf' AS document, 'annual_report_fy24_pdf_r4' AS tbl, rowid AS _row, \"library_visits_physical_entries_to_all_outlets\" AS label, \"_131_092\" AS \"Reference transactions\" FROM \"annual_report_fy24_pdf_r4\" WHERE rowid = 2\nUNION ALL\nSELECT 'annualreport_fy21_v2.pdf' AS document, 'annualreport_fy21_v2_pdf_r4' AS tbl, rowid AS _row, \"library_visits_physical_entries_to_all_outlets\" AS label, \"_61_208\" AS \"Reference transactions\" FROM \"annualreport_fy21_v2_pdf_r4\" WHERE rowid = 2\nORDER BY document",
+  "files": [
+   "2022 PLS submitted.pdf",
+   "annual report FY23.pdf",
+   "annual report FY24.pdf",
+   "annualreport_fy21_v2.pdf"
+  ],
+  "tables": [
+   "_2022_pls_submitted_pdf_r4",
+   "annual_report_fy23_pdf_r4",
+   "annual_report_fy24_pdf_r4",
+   "annualreport_fy21_v2_pdf_r4"
+  ],
+  "rows": [
+   {
+    "document": "2022 PLS submitted.pdf",
+    "tbl": "_2022_pls_submitted_pdf_r4",
+    "_row": 2,
+    "label": "Reference transactions",
+    "Reference transactions": "12,880"
+   },
+   {
+    "document": "annual report FY23.pdf",
+    "tbl": "annual_report_fy23_pdf_r4",
+    "_row": 2,
+    "label": "Reference transactions",
+    "Reference transactions": "14,206"
+   },
+   {
+    "document": "annual report FY24.pdf",
+    "tbl": "annual_report_fy24_pdf_r4",
+    "_row": 2,
+    "label": "Reference transactions",
+    "Reference transactions": "13,940"
+   },
+   {
+    "document": "annualreport_fy21_v2.pdf",
+    "tbl": "annualreport_fy21_v2_pdf_r4",
+    "_row": 2,
+    "label": "Reference transactions",
+    "Reference transactions": "9,140"
+   }
+  ],
+  "addr": [
+   {
+    "file": "2022 PLS submitted.pdf",
+    "tbl": 2,
+    "r": 6,
+    "c": 2,
+    "v": "Reference transactions"
+   },
+   {
+    "file": "2022 PLS submitted.pdf",
+    "tbl": 2,
+    "r": 6,
+    "c": 3,
+    "v": "12,880"
+   },
+   {
+    "file": "annual report FY23.pdf",
+    "tbl": 2,
+    "r": 6,
+    "c": 2,
+    "v": "Reference transactions"
+   },
+   {
+    "file": "annual report FY23.pdf",
+    "tbl": 2,
+    "r": 6,
+    "c": 3,
+    "v": "14,206"
+   },
+   {
+    "file": "annual report FY24.pdf",
+    "tbl": 2,
+    "r": 6,
+    "c": 2,
+    "v": "Reference transactions"
+   },
+   {
+    "file": "annual report FY24.pdf",
+    "tbl": 2,
+    "r": 6,
+    "c": 3,
+    "v": "13,940"
+   },
+   {
+    "file": "annualreport_fy21_v2.pdf",
+    "tbl": 2,
+    "r": 6,
+    "c": 2,
+    "v": "Reference transactions"
+   },
+   {
+    "file": "annualreport_fy21_v2.pdf",
+    "tbl": 2,
+    "r": 6,
+    "c": 3,
+    "v": "9,140"
+   }
+  ]
+ }
+]

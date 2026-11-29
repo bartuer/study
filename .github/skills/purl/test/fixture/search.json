@@ -1,0 +1,6 @@
+{"hits": [
+  {"title": "Doc One",   "path": "doc1.md"},
+  {"title": "Doc Two",   "path": "doc2.md"},
+  {"title": "Doc Three", "path": "doc3.md"},
+  {"title": "Doc Four (missing, cut by -n 3)", "path": "doc4.md"}
+]}

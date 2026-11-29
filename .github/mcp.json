@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "cserver": {
+      "type": "local",
+      "command": "python3",
+      "args": ["bin/cserver.py"],
+      "tools": ["*"]
+    }
+  }
+}

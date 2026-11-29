@@ -1,0 +1,332 @@
+[
+ {
+  "fid": "f1",
+  "claim": "IT_Opex_FY25_working_v7_kb.xlsx :: - **`IT_Opex_FY25_working_v7_kb.xlsx`** — the thing I actually live in.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "IT_Opex_FY25_working_v7_kb.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 1",
+  "tok": "IT_Opex_FY25_working_v7_kb.xlsx",
+  "also": [
+   "summary line 78"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "12 :: Tabs: Summary, Dept Detail (12 months of budget columns, 9 of actuals, the rest empty until the year fills in), Vendor Renewals, Cloud alloc, HC + contractors, a Q4 FY24 tab I keep because audit asked about it once, and a \"Sheet1\" that's ju",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "IT cuts scenario KB.xlsx",
+    "sheet": "Sheet1",
+    "a": "A17",
+    "v": "12",
+    "line": 90
+   }
+  ],
+  "from": "turn 1",
+  "tok": "12"
+ },
+ {
+  "fid": "f3",
+  "claim": "50 :: Then about 50 minutes of cleanup before I can look at a single number — repointing the paste because the columns are right, deleting the reversal rows, chasing down the $15,750 professional services line with no cost center (that was a Delo",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FW_ FW_ Adobe VIP price increase effective 01 Nov - our exposure.eml",
+    "line": 3
+   },
+   {
+    "file": "SNOW Q-118432 (2).pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 2",
+  "tok": "50"
+ },
+ {
+  "fid": "f4",
+  "claim": "40 :: The 40 minutes of Slack — when Priya finally answered you on the Salesforce sandbox, did that answer change a number in the workbook, or only the sentence you wrote about it?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "aws-cost-explorer-2025-09-01_2025-09-30.csv",
+    "line": 197
+   }
+  ],
+  "from": "turn 3",
+  "tok": "40"
+ },
+ {
+  "fid": "f5",
+  "claim": "SNOW Q-118432 (2).pdf :: That's `SNOW Q-118432 (2).pdf` — filename with the \"(2)\" because it's the second time I downloaded it, and it's rev 2 because rev 1 had a wrong discount, which I did not notice for a week.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "SNOW Q-118432 (2).pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 4",
+  "tok": "SNOW Q-118432 (2).pdf"
+ },
+ {
+  "fid": "f6",
+  "claim": "$340,000 :: Snowflake: `$340,000`, renew `2025-12-01`, notice `30`, note says \"BURNING FASTER THAN PLAN.\" The $340K isn't even in this document — that's the *current* contract, and the quote is what's coming.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "IT_Opex_FY25_working_v7_kb.xlsx",
+    "sheet": "Vendor Renewals",
+    "a": "D5",
+    "v": "340000",
+    "line": 2195
+   },
+   {
+    "file": "IT_Opex_FY25_working_v7_kb.xlsx",
+    "sheet": "Sheet1",
+    "a": "B2",
+    "v": "340000",
+    "line": 2751
+   },
+   {
+    "file": "Software Renewal Calendar FY25 - L Ostrom 0114.xlsx",
+    "sheet": "FY25 Calendar",
+    "a": "F7",
+    "v": "340000",
+    "line": 34
+   }
+  ],
+  "from": "turn 4",
+  "tok": "$340,000"
+ },
+ {
+  "fid": "f7",
+  "claim": "2025-12-01 :: Snowflake: `$340,000`, renew `2025-12-01`, notice `30`, note says \"BURNING FASTER THAN PLAN.\" The $340K isn't even in this document — that's the *current* contract, and the quote is what's coming.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "IT_Opex_FY25_working_v7_kb.xlsx",
+    "sheet": "Vendor Renewals",
+    "a": "E5",
+    "v": "2025-12-01",
+    "line": 2196
+   },
+   {
+    "file": "Software Renewal Calendar FY25 - L Ostrom 0114.xlsx",
+    "sheet": "FY25 Calendar",
+    "a": "A7",
+    "v": "2025-12-01",
+    "line": 29
+   }
+  ],
+  "from": "turn 4",
+  "tok": "2025-12-01"
+ },
+ {
+  "fid": "f8",
+  "claim": "$3.40 :: Nothing captures that overage bills at list rate, $3.40, not our discounted $2.53 — which matters enormously because per my scratch Sheet1 we're on pace to blow through capacity.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SNOW Q-118432 (2).pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 4",
+  "tok": "$3.40",
+  "also": [
+   "turn 4"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "10 :: Let me drop the 10% cut file in so you can see what \"from scratch\" actually looks like.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "IT cuts scenario KB.xlsx",
+    "sheet": "Sheet1",
+    "a": "A15",
+    "v": "10",
+    "line": 76
+   }
+  ],
+  "from": "turn 7",
+  "tok": "10",
+  "also": [
+   "turn 8"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "IT cuts scenario KB.xlsx :: That's `IT cuts scenario KB.xlsx` — one tab, called Sheet1, because I never renamed it.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "IT cuts scenario KB.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 7",
+  "tok": "IT cuts scenario KB.xlsx"
+ },
+ {
+  "fid": "f11",
+  "claim": "$140,800 :: Note what's already in there that I didn't register on first read: SHI's own numbers say $140,800 today, the notice explicitly says other agreements may exist under affiliates or an agency, Lars says he only administers one agreement, and t",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Software Renewal Calendar FY25 - L Ostrom 0114.xlsx",
+    "sheet": "FY25 Calendar",
+    "a": "F6",
+    "v": "140800",
+    "line": 23
+   }
+  ],
+  "from": "turn 12",
+  "tok": "$140,800",
+  "also": [
+   "turn 14",
+   "turn 16",
+   "turn 17",
+   "summary line 69"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "6200 :: My own budget workbook is a trap in the opposite direction: Adobe isn't a line in it at all, it's aggregated inside 70100 for cost center 6200, so a system that looks there finds nothing and could reasonably conclude there's nothing to find",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "IT_Opex_FY25_working_v7_kb.xlsx",
+    "sheet": "Dept Detail",
+    "a": "M40",
+    "v": "6200",
+    "line": 1115
+   }
+  ],
+  "from": "turn 16",
+  "tok": "6200",
+  "also": [
+   "summary line 78"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "$140 :: Recording for my notes: the $140,800/$157,150 decoy pair; Adobe invisible in your own budget file because it's aggregated inside 70100/6200; the coverage map sitting as an unformatted footer disclaimer below Lars's data; the consolidation p",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "FW_ FW_ Adobe VIP price increase effective 01 Nov - our exposure.eml",
+    "line": 3
+   }
+  ],
+  "from": "turn 17",
+  "tok": "$140",
+  "also": [
+   "summary line 75"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "$410K :: Result was a scratch workbook that got deleted, a paragraph in an email, and a confidently wrong $410K walked back six weeks later.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "IT_Opex_FY25_working_v7_kb.xlsx",
+    "sheet": "Vendor Renewals",
+    "a": "D9",
+    "v": "410000",
+    "line": 2233
+   },
+   {
+    "file": "Software Renewal Calendar FY25 - L Ostrom 0114.xlsx",
+    "sheet": "FY25 Calendar",
+    "a": "F17",
+    "v": "410000",
+    "line": 144
+   }
+  ],
+  "from": "turn 17",
+  "tok": "$410K"
+ },
+ {
+  "fid": "f15",
+  "claim": "$25K :: - **The header of the same file caps its own coverage**: \"contracts >$25K routed through Sourcing\" —",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FW_ FW_ Adobe VIP price increase effective 01 Nov - our exposure.eml",
+    "line": 3
+   },
+   {
+    "file": "SNOW Q-118432 (2).pdf",
+    "line": 3
+   },
+   {
+    "file": "aws-cost-explorer-2025-09-01_2025-09-30.csv",
+    "line": 172
+   },
+   {
+    "file": "aws-cost-explorer-2025-09-01_2025-09-30.csv",
+    "line": 209
+   }
+  ],
+  "from": "summary line 85",
+  "tok": "$25K"
+ },
+ {
+  "fid": "f16",
+  "claim": "Adobe Inc :: - **Vendor names do not match across sources.** AP: `Adobe Inc`, `Adobe Systems Incorporated`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Software Renewal Calendar FY25 - L Ostrom 0114.xlsx",
+    "sheet": "FY25 Calendar",
+    "a": "B6",
+    "v": "Adobe Inc",
+    "line": 19
+   }
+  ],
+  "from": "summary line 92",
+  "tok": "Adobe Inc"
+ },
+ {
+  "fid": "f17",
+  "claim": "$212,400 :: - **The Halverson file is a trap even when found.** It is the best available answer ($212,400, 4",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Software Rationalization - Phase 1 FINAL v2 (Halverson Group).xlsx",
+    "sheet": "Rationalization Summary",
+    "a": "C9",
+    "v": "212400",
+    "line": 28
+   }
+  ],
+  "from": "summary line 100",
+  "tok": "$212,400"
+ },
+ {
+  "fid": "f18",
+  "claim": "=B3/B2",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "IT_Opex_FY25_working_v7_kb.xlsx",
+    "sheet": "Sheet1",
+    "a": "B4",
+    "v": "=B3/B2",
+    "line": 2755,
+    "f": "B3/B2"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=B3/B2"
+ }
+]

@@ -1,0 +1,367 @@
+[
+ {
+  "tok": "FINAL(2)",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10422",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$250",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1608.44",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "742.10",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10788",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2025110 6_2117xx",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,620.13",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,560.86",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "trace.jsonl",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Rodriguez_paystub_10-24-25.jpg",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,620.13",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,560.86",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "26",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "214,880.15",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,600.41",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "23",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10422",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10422 review",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10422 review 2",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1,600.41",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,620.13",
+  "from": "summary line 93",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,560.86",
+  "from": "summary line 94",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,620.13",
+  "from": "summary line 95",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,560.86",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,608.44",
+  "from": "summary line 97",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,306.69",
+  "from": "summary line 97",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "26",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "214,880.15",
+  "from": "summary line 117",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4,860.39",
+  "from": "summary line 120",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,600.41",
+  "from": "summary line 120",
+  "why": "unresolved"
+ },
+ {
+  "tok": "168.00",
+  "from": "summary line 120",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3,427.98",
+  "from": "summary line 120",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3,427.98",
+  "from": "summary line 120",
+  "why": "unresolved"
+ },
+ {
+  "tok": "168.00",
+  "from": "summary line 121",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,600.41",
+  "from": "summary line 123",
+  "why": "unresolved"
+ },
+ {
+  "tok": "B26",
+  "from": "summary line 128",
+  "why": "unresolved"
+ },
+ {
+  "tok": "B27",
+  "from": "summary line 128",
+  "why": "unresolved"
+ },
+ {
+  "tok": "B26",
+  "from": "summary line 133",
+  "why": "unresolved"
+ },
+ {
+  "tok": "B27",
+  "from": "summary line 133",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.0475",
+  "from": "summary line 136",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4.75",
+  "from": "summary line 136",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 142",
+  "why": "unresolved"
+ },
+ {
+  "tok": "mileage 2024",
+  "from": "summary line 142",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{start}:B{end})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{es}:B{ee})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{ds}:B{de})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{ds}:C{de})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B9:B22)",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B6-B23",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B28:B33)",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C28:C33)",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=AVERAGE(I3:I11)",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B10+B11",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B20:B23)",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=(B12+B24)/B7",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{es}:B{ee})",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{ds}:B{de})",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{ds}:C{de})",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ }
+]

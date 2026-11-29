@@ -1,0 +1,856 @@
+[
+ {
+  "fid": "f1",
+  "claim": "24-118 Bid Tab_MASTER.xlsx :: That file's called something like `24-118 Bid Tab_MASTER.xlsx` but it's actually a save-as of the bid tab from the last job, so there's still a tab in there labeled \"Roofing - Fairview\" that nobody's deleted.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "24-118 Bid Tab_MASTER.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 1",
+  "tok": "24-118 Bid Tab_MASTER.xlsx"
+ },
+ {
+  "fid": "f2",
+  "claim": "10 :: In that case I don't have a prior tab worth copying, so I build the left column off the spec section itself: open 27 10 00, walk Part 2 Products and Part 3 Execution, and each paragraph heading becomes a row.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 VE Log_rev3.xlsx",
+    "sheet": "VE Log",
+    "a": "A14",
+    "v": "10",
+    "line": 73
+   }
+  ],
+  "from": "turn 6",
+  "tok": "10"
+ },
+ {
+  "fid": "f3",
+  "claim": "$25K :: And on the clinic job I know for a fact I got that wrong on flooring — I picked up his LVT line and forgot the carpet line, which is why that trade looked like it was $25K under budget until it wasn't.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H25",
+    "v": "25000",
+    "line": 205
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J25",
+    "v": "25000",
+    "line": 207
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H24",
+    "v": "25000",
+    "line": 195
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J24",
+    "v": "25000",
+    "line": 197
+   }
+  ],
+  "from": "turn 7",
+  "tok": "$25K"
+ },
+ {
+  "fid": "f4",
+  "claim": "$26K :: Say Kevin decides in GMP-3 that roof curb flashing belongs in 23 with mechanical instead of 07 with roofing, and drops $26K from one and adds it to the other.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H18",
+    "v": "26000",
+    "line": 135
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J18",
+    "v": "26000",
+    "line": 137
+   },
+   {
+    "file": "24-118 VE Log_rev3.xlsx",
+    "sheet": "VE Log",
+    "a": "D6",
+    "v": "26000",
+    "line": 23
+   }
+  ],
+  "from": "turn 10",
+  "tok": "$26K",
+  "also": [
+   "summary line 72"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "24-118 GMP Recap_ESTIMATING.xlsx :: The file sits there named `24-118 GMP Recap_ESTIMATING.xlsx` right on top of `24-118 GMP Recap_ESTIMATING_GMP2.xlsx`, which is what I renamed the old one when I had to keep both — which tells you the naming convention started as a descripti",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 11",
+  "tok": "24-118 GMP Recap_ESTIMATING.xlsx"
+ },
+ {
+  "fid": "f6",
+  "claim": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx :: The file sits there named `24-118 GMP Recap_ESTIMATING.xlsx` right on top of `24-118 GMP Recap_ESTIMATING_GMP2.xlsx`, which is what I renamed the old one when I had to keep both — which tells you the naming convention started as a descripti",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 11",
+  "tok": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx"
+ },
+ {
+  "fid": "f7",
+  "claim": "$145,000 :: Also notice the Summary header still says \"$4,187,500 / Contingency $145,000\" — the GMP number is stale, it's off the conceptual estimate from August before the owner cut the shell scope, and I never fixed it.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J43",
+    "v": "145000",
+    "line": 339
+   }
+  ],
+  "from": "turn 12",
+  "tok": "$145,000",
+  "also": [
+   "turn 16",
+   "summary line 97",
+   "summary line 111"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "$17K :: **Two phase codes are new in GMP-3 that don't exist in GMP-2** — 23-050 Test & Balance ($17K) and 06-410 Lab Casework allowance ($22K).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H34",
+    "v": "17000",
+    "line": 295
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J34",
+    "v": "17000",
+    "line": 297
+   }
+  ],
+  "from": "turn 16",
+  "tok": "$17K",
+  "also": [
+   "summary line 74"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "$125K :: **The Summary header says GMP $4,187,500 / Contingency $145,000.** Both stale — the real GMP-3 is $3.14M and contingency dropped to $125K.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J45",
+    "v": "125000",
+    "line": 359
+   }
+  ],
+  "from": "turn 16",
+  "tok": "$125K",
+  "also": [
+   "summary line 98",
+   "summary line 111"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "$470,000 :: 23-100 (mechanical, $470,000); GMP-3 drops mechanical to $441,000 and raises 07-540 roofing from",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H31",
+    "v": "470000",
+    "line": 265
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J31",
+    "v": "470000",
+    "line": 267
+   }
+  ],
+  "from": "summary line 71",
+  "tok": "$470,000"
+ },
+ {
+  "fid": "f11",
+  "claim": "$441,000 :: 23-100 (mechanical, $470,000); GMP-3 drops mechanical to $441,000 and raises 07-540 roofing from",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H32",
+    "v": "441000",
+    "line": 275
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J32",
+    "v": "441000",
+    "line": 277
+   }
+  ],
+  "from": "summary line 71",
+  "tok": "$441,000"
+ },
+ {
+  "fid": "f12",
+  "claim": "$14,500 :: - **Five of Kevin's lines have no row on DM's Summary at all** — 07-210 insulation ($14,500), 07-840",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H17",
+    "v": "14500",
+    "line": 125
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J17",
+    "v": "14500",
+    "line": 127
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H16",
+    "v": "14500",
+    "line": 115
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J16",
+    "v": "14500",
+    "line": 117
+   }
+  ],
+  "from": "summary line 86",
+  "tok": "$14,500"
+ },
+ {
+  "fid": "f13",
+  "claim": "$11,500 :: firestopping ($11,500), 01-740 final clean ($18,900), 10-100 signage/toilet acc ($18,400), 28-100",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H19",
+    "v": "11500",
+    "line": 145
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J19",
+    "v": "11500",
+    "line": 147
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H18",
+    "v": "11500",
+    "line": 135
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J18",
+    "v": "11500",
+    "line": 137
+   }
+  ],
+  "from": "summary line 87",
+  "tok": "$11,500"
+ },
+ {
+  "fid": "f14",
+  "claim": "$18,900 :: firestopping ($11,500), 01-740 final clean ($18,900), 10-100 signage/toilet acc ($18,400), 28-100",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H10",
+    "v": "18900",
+    "line": 55
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J10",
+    "v": "18900",
+    "line": 57
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H10",
+    "v": "18900",
+    "line": 55
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J10",
+    "v": "18900",
+    "line": 57
+   },
+   {
+    "file": "24-118 VE Log_rev3.xlsx",
+    "sheet": "VE Log",
+    "a": "D22",
+    "v": "18900",
+    "line": 129
+   }
+  ],
+  "from": "summary line 87",
+  "tok": "$18,900"
+ },
+ {
+  "fid": "f15",
+  "claim": "$18,400 :: firestopping ($11,500), 01-740 final clean ($18,900), 10-100 signage/toilet acc ($18,400), 28-100",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H27",
+    "v": "18400",
+    "line": 225
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J27",
+    "v": "18400",
+    "line": 227
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H26",
+    "v": "18400",
+    "line": 215
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J26",
+    "v": "18400",
+    "line": 217
+   }
+  ],
+  "from": "summary line 87",
+  "tok": "$18,400"
+ },
+ {
+  "fid": "f16",
+  "claim": "$44,000 :: access control/CCTV ($44,000).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H39",
+    "v": "44000",
+    "line": 345
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J39",
+    "v": "44000",
+    "line": 347
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H37",
+    "v": "44000",
+    "line": 325
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J37",
+    "v": "44000",
+    "line": 327
+   }
+  ],
+  "from": "summary line 88",
+  "tok": "$44,000"
+ },
+ {
+  "fid": "f17",
+  "claim": "24-118 VE Log_rev3.xlsx :: - **The VE log does not tie and says so.** `24-118 VE Log_rev3.xlsx` carries a note at the bottom:",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "24-118 VE Log_rev3.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 91",
+  "tok": "24-118 VE Log_rev3.xlsx"
+ },
+ {
+  "fid": "f18",
+  "claim": "$14k :: ($22k) and roof curb flashing ($14k) that were previously buried; \"Do not use this tab for the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 VE Log_rev3.xlsx",
+    "sheet": "VE Log",
+    "a": "D20",
+    "v": "14000",
+    "line": 117
+   }
+  ],
+  "from": "summary line 93",
+  "tok": "$14k"
+ },
+ {
+  "fid": "f19",
+  "claim": "14 :: VE item 14 also carries \"*adds roof curb $ back - see note\".",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 VE Log_rev3.xlsx",
+    "sheet": "VE Log",
+    "a": "A18",
+    "v": "14",
+    "line": 100
+   }
+  ],
+  "from": "summary line 95",
+  "tok": "14"
+ },
+ {
+  "fid": "f20",
+  "claim": "$16,000 :: - **Temp heat (01-560) goes from $16,000 in GMP-2 to $0 in GMP-3** because the owner took it",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H9",
+    "v": "16000",
+    "line": 45
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J9",
+    "v": "16000",
+    "line": 47
+   },
+   {
+    "file": "24-118 VE Log_rev3.xlsx",
+    "sheet": "VE Log",
+    "a": "D15",
+    "v": "16000",
+    "line": 83
+   }
+  ],
+  "from": "summary line 100",
+  "tok": "$16,000"
+ },
+ {
+  "fid": "f21",
+  "claim": "11 :: (VE item 11).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 VE Log_rev3.xlsx",
+    "sheet": "VE Log",
+    "a": "A15",
+    "v": "11",
+    "line": 80
+   }
+  ],
+  "from": "summary line 101",
+  "tok": "11"
+ },
+ {
+  "fid": "f22",
+  "claim": "$168,000 :: $168,000 → $142,000; gyp board 09-250 $298,000 → $286,000; ACT 09-510 $132,000 → $126,000;",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H15",
+    "v": "168000",
+    "line": 105
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J15",
+    "v": "168000",
+    "line": 107
+   }
+  ],
+  "from": "summary line 108",
+  "tok": "$168,000"
+ },
+ {
+  "fid": "f23",
+  "claim": "$142,000 :: $168,000 → $142,000; gyp board 09-250 $298,000 → $286,000; ACT 09-510 $132,000 → $126,000;",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H15",
+    "v": "142000",
+    "line": 105
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J15",
+    "v": "142000",
+    "line": 107
+   }
+  ],
+  "from": "summary line 108",
+  "tok": "$142,000"
+ },
+ {
+  "fid": "f24",
+  "claim": "$298,000 :: $168,000 → $142,000; gyp board 09-250 $298,000 → $286,000; ACT 09-510 $132,000 → $126,000;",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H21",
+    "v": "298000",
+    "line": 165
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J21",
+    "v": "298000",
+    "line": 167
+   }
+  ],
+  "from": "summary line 108",
+  "tok": "$298,000"
+ },
+ {
+  "fid": "f25",
+  "claim": "$286,000 :: $168,000 → $142,000; gyp board 09-250 $298,000 → $286,000; ACT 09-510 $132,000 → $126,000;",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H22",
+    "v": "286000",
+    "line": 175
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J22",
+    "v": "286000",
+    "line": 177
+   }
+  ],
+  "from": "summary line 108",
+  "tok": "$286,000"
+ },
+ {
+  "fid": "f26",
+  "claim": "$132,000 :: $168,000 → $142,000; gyp board 09-250 $298,000 → $286,000; ACT 09-510 $132,000 → $126,000;",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 Bid Tab_MASTER.xlsx",
+    "sheet": "Summary",
+    "a": "C19",
+    "v": "132000",
+    "line": 90
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H22",
+    "v": "132000",
+    "line": 175
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J22",
+    "v": "132000",
+    "line": 177
+   }
+  ],
+  "from": "summary line 108",
+  "tok": "$132,000"
+ },
+ {
+  "fid": "f27",
+  "claim": "$126,000 :: $168,000 → $142,000; gyp board 09-250 $298,000 → $286,000; ACT 09-510 $132,000 → $126,000;",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H23",
+    "v": "126000",
+    "line": 185
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J23",
+    "v": "126000",
+    "line": 187
+   }
+  ],
+  "from": "summary line 108",
+  "tok": "$126,000"
+ },
+ {
+  "fid": "f28",
+  "claim": "$74,000 :: painting 09-900 $74,000 → $67,000; lighting allowance 26-500 $52,000 → $40,000; and on the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 Bid Tab_MASTER.xlsx",
+    "sheet": "Summary",
+    "a": "C14",
+    "v": "74000",
+    "line": 63
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H25",
+    "v": "74000",
+    "line": 205
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J25",
+    "v": "74000",
+    "line": 207
+   }
+  ],
+  "from": "summary line 109",
+  "tok": "$74,000"
+ },
+ {
+  "fid": "f29",
+  "claim": "$67,000 :: painting 09-900 $74,000 → $67,000; lighting allowance 26-500 $52,000 → $40,000; and on the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H26",
+    "v": "67000",
+    "line": 215
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J26",
+    "v": "67000",
+    "line": 217
+   }
+  ],
+  "from": "summary line 109",
+  "tok": "$67,000"
+ },
+ {
+  "fid": "f30",
+  "claim": "$52,000 :: painting 09-900 $74,000 → $67,000; lighting allowance 26-500 $52,000 → $40,000; and on the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H34",
+    "v": "52000",
+    "line": 295
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J34",
+    "v": "52000",
+    "line": 297
+   }
+  ],
+  "from": "summary line 109",
+  "tok": "$52,000"
+ },
+ {
+  "fid": "f31",
+  "claim": "$40,000 :: painting 09-900 $74,000 → $67,000; lighting allowance 26-500 $52,000 → $40,000; and on the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "H36",
+    "v": "40000",
+    "line": 315
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING.xlsx",
+    "sheet": "Estimate Recap",
+    "a": "J36",
+    "v": "40000",
+    "line": 317
+   }
+  ],
+  "from": "summary line 109",
+  "tok": "$40,000"
+ },
+ {
+  "fid": "f32",
+  "claim": "$41,000 :: Alternates tab Alt 1 (VRF) goes $41,000 pending → $0 ACCEPTED-in-base while Alt 3 (delete suite 240)",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 Bid Tab_MASTER.xlsx",
+    "sheet": "Roofing - Fairview",
+    "a": "B7",
+    "v": "41000",
+    "line": 135
+   },
+   {
+    "file": "24-118 GMP Recap_ESTIMATING_GMP2.xlsx",
+    "sheet": "Alternates",
+    "a": "D4",
+    "v": "41000",
+    "line": 405
+   }
+  ],
+  "from": "summary line 110",
+  "tok": "$41,000"
+ },
+ {
+  "fid": "f33",
+  "claim": "240 :: Alternates tab Alt 1 (VRF) goes $41,000 pending → $0 ACCEPTED-in-base while Alt 3 (delete suite 240)",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 GMP-3 Cover Ltr to Meridian 11-26-24.pdf",
+    "line": 3
+   },
+   {
+    "file": "24-118 GMP-3 Cover Ltr to Meridian 11-26-24.pdf",
+    "line": 5
+   }
+  ],
+  "from": "summary line 110",
+  "tok": "240"
+ },
+ {
+  "fid": "f34",
+  "claim": "09b :: - **The bid tab's own conventions are informal**: CSI codes `09b` and `09c` are invented (\"I made those",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 Bid Tab_MASTER.xlsx",
+    "sheet": "Summary",
+    "a": "A13",
+    "v": "09b",
+    "line": 55
+   }
+  ],
+  "from": "summary line 116",
+  "tok": "09b"
+ },
+ {
+  "fid": "f35",
+  "claim": "09c :: - **The bid tab's own conventions are informal**: CSI codes `09b` and `09c` are invented (\"I made those",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24-118 Bid Tab_MASTER.xlsx",
+    "sheet": "Summary",
+    "a": "A14",
+    "v": "09c",
+    "line": 61
+   }
+  ],
+  "from": "summary line 116",
+  "tok": "09c"
+ },
+ {
+  "fid": "f36",
+  "claim": "=IF(D6=\"\",\"\",C6-D6) :: up so the sort would hold\"); the variance formula is `=IF(D6=\"\",\"\",C6-D6)` and must survive; the",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "24-118 Bid Tab_MASTER.xlsx",
+    "sheet": "Summary",
+    "a": "E6",
+    "v": "=IF(D6=\"\",\"\",C6-D6)",
+    "line": 18,
+    "f": "IF(D6=\"\",\"\",C6-D6)"
+   }
+  ],
+  "from": "summary line 117",
+  "tok": "=IF(D6=\"\",\"\",C6-D6)"
+ }
+]

@@ -1,0 +1,27 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f5"
+   ],
+   "query": "here's a slide someone sent me - compare these six numbers to this workbook, tell me which month they came from and which ones don't tie.",
+   "why": "Tests the trap that Teams thread is not a real file - user says 'slide someone sent me' but the slide data is actually in a transcribed Teams thread text file that shouldn't be treated as a standard data source."
+  },
+  {
+   "fids": [
+    "f6",
+    "f9"
+   ],
+   "query": "I have six numbers from a slide - which period in the MASTER workbook do they match?",
+   "why": "Tests multiple traps: the conflicted copy file trap (f6) and the stale P10 data trap where SUMIF formulas stop at row 26 while data runs to 28 (f9), plus requires comparing across monthly period sheets."
+  },
+  {
+   "fids": [
+    "f5",
+    "f10"
+   ],
+   "query": "Someone sent me numbers in a Teams message - can you check them against the cost tracking master and tell me if any are off?",
+   "why": "Combines the Teams thread trap-file (f5) with the suspense account trap (f10) - if numbers include 4471.99.00 account data, that's mischarges, not real program cost."
+  }
+ ]
+}

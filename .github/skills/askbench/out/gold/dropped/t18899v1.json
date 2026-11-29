@@ -1,0 +1,92 @@
+[
+ {
+  "tok": "100",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B2-A2",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=AVERAGE()",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "21",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "024",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "024",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SNA",
+  "from": "summary line 71",
+  "why": "ambiguous:22"
+ },
+ {
+  "tok": "024",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2 rollup (old)",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 95",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 95",
+  "why": "unresolved"
+ },
+ {
+  "tok": "21",
+  "from": "summary line 97",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 106",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2 rollup (old)",
+  "from": "summary line 107",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,7 @@
+[
+  {
+    "qid": "cd04_biz-ops-bench_37-q1",
+    "jclass": "J2",
+    "sql": "SELECT _row_sd, site_name, _row_ea, expense_category, amount_usd, _row_eb, fy2025_budget_usd, _row_cv, contacts_handled, actual_2025, budget_2025, contacts_2025 FROM (SELECT sd.rowid AS _row_sd, sd.site_name, ea.rowid AS _row_ea, ea.expense_category, ea.amount_usd, eb.rowid AS _row_eb, eb.fy2025_budget_usd, cv.rowid AS _row_cv, cv.contacts_handled, SUM(ea.amount_usd) OVER (PARTITION BY sd.site_id, ea.expense_category) AS actual_2025, SUM(eb.fy2025_budget_usd) OVER (PARTITION BY sd.site_id, ea.expense_category) AS budget_2025, SUM(cv.contacts_handled) OVER (PARTITION BY sd.site_id, ea.expense_category) AS contacts_2025, ROW_NUMBER() OVER (PARTITION BY sd.site_id, ea.expense_category ORDER BY ea.month) AS rn FROM query2_input_xlsx_site_directory sd JOIN query2_input_xlsx_expense_actuals ea ON ea.site_id = sd.site_id AND ea.fiscal_year = 2025 JOIN query2_input_xlsx_expense_budget eb ON eb.site_id = ea.site_id AND eb.expense_category = ea.expense_category AND eb.month = ea.month JOIN query2_input_xlsx_contact_volume cv ON cv.site_id = ea.site_id AND cv.month = ea.month AND cv.fiscal_year = 2025 WHERE ea.expense_category IN ('Training & QA', 'Management & Overhead')) WHERE rn = 1 ORDER BY expense_category, actual_2025 DESC"
+  }
+]

@@ -1,0 +1,32 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f10",
+    "f11"
+   ],
+   "query": "What labor rate should I use for this estimate?",
+   "why": "Tests whether user catches the stale 2022 labor rate ($29.50) in the pond bank file they're told to start from."
+  },
+  {
+   "fids": [
+    "f6",
+    "f14",
+    "f19",
+    "f21"
+   ],
+   "query": "What does the Ridgeline contract say about mulch on the berms?",
+   "why": "Tests the contract interpretation trap (Section 3.1 appears to include mulch but contradicts the enhancement log showing $9,072 already invoiced for mulch)."
+  },
+  {
+   "fids": [
+    "f12",
+    "f13",
+    "f17",
+    "f18"
+   ],
+   "query": "What markup should I apply to the plants?",
+   "why": "Tests whether user notices inconsistent markups across files (1.30 in the '22 file they're starting from vs. 1.45 in Riverbend vs. 1.35/1.20 in maintenance master)."
+  }
+ ]
+}

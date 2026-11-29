@@ -1,0 +1,182 @@
+[
+ {
+  "tok": "$43,000",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$18,000",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,560",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "68",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL(2)",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.60",
+  "from": "turn 12",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "$6,930",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$12,745",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "8.60",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "27,000",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.60",
+  "from": "turn 18",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "27,000",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "27,000",
+  "from": "summary line 90",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.43",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$6,930",
+  "from": "summary line 94",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$12,745",
+  "from": "summary line 94",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$15,590",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.8",
+  "from": "summary line 108",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet2",
+  "from": "summary line 120",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Bergstrom (old)",
+  "from": "summary line 122",
+  "why": "unresolved"
+ },
+ {
+  "tok": "EXAMPLE",
+  "from": "summary line 124",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SCM-114 Rev6 ... 2023 SUBMITTED.xlsx",
+  "from": "summary line 126",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.60",
+  "from": "summary line 130",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "0.60",
+  "from": "summary line 130",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": ".txt",
+  "from": "summary line 135",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.35",
+  "from": "summary line 139",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$78",
+  "from": "summary line 140",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$15,590",
+  "from": "summary line 156",
+  "why": "unresolved"
+ }
+]

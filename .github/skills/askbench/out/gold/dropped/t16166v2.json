@@ -1,0 +1,197 @@
+[
+ {
+  "tok": "FY26_Capital_Request_Template",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ITP-25-###",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PRJ-####",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CHECK: capex total vs Capex!E28",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "528,240",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$310K",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RE FY26 capital plan tie-out - IT compute refresh.eml",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "583,600",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$3.9M",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Capex!E28",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 Fcst DO NOT USE",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".eml",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".eml",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$3.9M",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "583,600",
+  "from": "summary line 54",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CHECK: capex total vs Capex!E28",
+  "from": "summary line 69",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3,900,000",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 Fcst DO NOT USE",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "528,240",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "583.6",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E4:E{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E5:E{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F5:F{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E5:E{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G{r}:J{r})",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(K2:K{r-1})",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F{r}:I{r})",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(J2:J{r-1})",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ }
+]

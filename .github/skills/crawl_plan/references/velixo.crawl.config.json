@@ -1,0 +1,32 @@
+{
+  "_comment": [
+    "GitBook shape: complete llms.txt index, filtered to the documentation product."
+  ],
+  "vendor": "velixo",
+  "base_url": "https://help.velixo.com",
+  "discovery": {
+    "mode": "llms",
+    "index_url": "https://help.velixo.com/llms.txt"
+  },
+  "include_url_patterns": [
+    "^https://help\\.velixo\\.com/doc/main/acumatica(?:/|\\.md$)"
+  ],
+  "url_rules": [
+    {
+      "match": "-function(?:\\.md)?$",
+      "category": "functions"
+    },
+    {
+      "match": "issues|error|discrepanc|troubleshoot|installation-setup",
+      "category": "troubleshooting"
+    },
+    {
+      "match": "install|guide|reference|advanced|using-|report",
+      "category": "user-guides"
+    }
+  ],
+  "default_category": "pages",
+  "noise_class_re": "breadcrumb|toc",
+  "fetch_workers": 4,
+  "user_agent": "SymbolicSkillGenerator/1.0 (documentation crawler; contact: repository maintainers)"
+}

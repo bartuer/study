@@ -1,0 +1,242 @@
+[
+ {
+  "tok": "039",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "041",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "03.31.00",
+  "from": "turn 3",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "03.31.00",
+  "from": "turn 3",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "03.31",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "94",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "J:\\2022\\22-118 Rte 9 MOB\\05 - Purchasing",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "265",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "039",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "039",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "035",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "039",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "96",
+  "from": "turn 8",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "RE RE 22-118 Rte 9 Bldg B - need revised qty w ASI-02.eml",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "039",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "...MATERIAL REQ 037 formwork.xlsx",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "...MATL REQ 038 (VOID ferguson).xlsx",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "035",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "039",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$133",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "035",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "035",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "035",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "037",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "035",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$416",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "035",
+  "from": "summary line 59",
+  "why": "unresolved"
+ },
+ {
+  "tok": "039",
+  "from": "summary line 62",
+  "why": "unresolved"
+ },
+ {
+  "tok": "035",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "22",
+  "from": "summary line 72",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "035",
+  "from": "summary line 73",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$133",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$549",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "03-2000",
+  "from": "summary line 94",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "03.31.00",
+  "from": "summary line 95",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "REQ (2)",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "035",
+  "from": "summary line 102",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.05",
+  "from": "summary line 106",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G10:G%d)",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ }
+]

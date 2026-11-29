@@ -1,0 +1,202 @@
+[
+ {
+  "tok": "XJ4-882031",
+  "from": "turn 1",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "AAPL  250919C00210000",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "XJ4-771902",
+  "from": "turn 16",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "AAPL  250919C00210000",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Splits-Ochoa",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Splits-Ochoa",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "XJ4-771902",
+  "from": "summary line 79",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "AAPL  250919C00210000",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.5",
+  "from": "summary line 92",
+  "why": "unresolved"
+ },
+ {
+  "tok": "42",
+  "from": "summary line 92",
+  "why": "ambiguous:28"
+ },
+ {
+  "tok": "Splits-Ochoa",
+  "from": "summary line 95",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ticket chgs old",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$4.95",
+  "from": "summary line 104",
+  "why": "ambiguous:29"
+ },
+ {
+  "tok": "$4.95",
+  "from": "summary line 104",
+  "why": "ambiguous:29"
+ },
+ {
+  "tok": "42",
+  "from": "summary line 105",
+  "why": "ambiguous:28"
+ },
+ {
+  "tok": "XJ4-771902",
+  "from": "summary line 108",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 111",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$262.50",
+  "from": "summary line 113",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4.75",
+  "from": "summary line 114",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Notes",
+  "from": "summary line 116",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "1.25",
+  "from": "summary line 116",
+  "why": "unresolved"
+ },
+ {
+  "tok": "42",
+  "from": "summary line 117",
+  "why": "ambiguous:28"
+ },
+ {
+  "tok": "=SUM(I4:I{last})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(K4:K{last})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(M4:M{last})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(I4:I{l2})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(K4:K{l2})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(M4:M{l2})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(I4:I{l3})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(K4:K{l3})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(M4:M{l3})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(I4:I{l})",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(K4:K{l})",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(M4:M{l})",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ }
+]

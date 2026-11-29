@@ -1,0 +1,309 @@
+[
+ {
+  "fid": "f1",
+  "claim": "164 :: The Word memo is where I say *why* the gross margin fell 164 basis points, why I'm not adding back the $310K of ERP consulting, and why there's no CFO.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ARC Mech - annual review memo DRAFT 3-27 jw.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 2",
+  "tok": "164",
+  "also": [
+   "turn 2"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "45 :: Of my 45–50 relationships, only about a dozen are borrowing-base governed, and those get exams annually, or semiannually if they're shaky or newly booked.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ARC Mechanical - FY24 Annual Review - working v3.xlsx",
+    "sheet": "Ratios",
+    "a": "E7",
+    "v": "45",
+    "line": 225
+   }
+  ],
+  "from": "turn 6",
+  "tok": "45",
+  "also": [
+   "turn 8",
+   "turn 20"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "50 :: Of my 45–50 relationships, only about a dozen are borrowing-base governed, and those get exams annually, or semiannually if they're shaky or newly booked.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ridgeline Foods - Credit Memo DRAFT v3.txt",
+    "line": 3
+   },
+   {
+    "file": "Tolliver - Credit Agreement 4-19-21 EXECUTED (excerpt pp4-8).pdf",
+    "line": 3
+   },
+   {
+    "file": "Tolliver BB cert 05.31.24 (scan).pdf",
+    "line": 3
+   },
+   {
+    "file": "Tolliver Industrial Fasteners_FE Report_06.2024_FINAL.pdf",
+    "line": 11
+   },
+   {
+    "file": "Tolliver Industrial Fasteners_FE Report_06.2024_FINAL.pdf",
+    "line": 53
+   }
+  ],
+  "from": "turn 6",
+  "tok": "50",
+  "also": [
+   "turn 20"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "40 :: The hour and a half of actual pain is sitting with a 40-page PDF hunting for the four pages that matter, and then flipping to the credit agreement to check whether what the examiner called ineligible is what our documents actually say is in",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ridgeline Foods - Credit Memo DRAFT v3.txt",
+    "line": 3
+   },
+   {
+    "file": "Tolliver Industrial Fasteners_FE Report_06.2024_FINAL.pdf",
+    "line": 13
+   },
+   {
+    "file": "Tolliver Industrial Fasteners_FE Report_06.2024_FINAL.pdf",
+    "line": 23
+   },
+   {
+    "file": "Tolliver Industrial Fasteners_FE Report_06.2024_FINAL.pdf",
+    "line": 79
+   },
+   {
+    "file": "Tolliver Industrial Fasteners_FE Report_06.2024_FINAL.pdf",
+    "line": 81
+   }
+  ],
+  "from": "turn 6",
+  "tok": "40",
+  "also": [
+   "turn 13"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "$340K :: It does not have my working spreadsheet, it does not have the RM's email telling me the $340K of add-backs was personal auto and family payroll, and it does not have my site visit notes.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Tolliver Industrial Fasteners_FE Report_06.2024_FINAL.pdf",
+    "line": 27
+   }
+  ],
+  "from": "turn 9",
+  "tok": "$340K",
+  "also": [
+   "summary line 70"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "Guarantor :: Look at the `Guarantor` tab in the spread: the CRE mortgages are a lump sum of \"various $2,140\" off the 2022 PFS, and there's a note saying I asked Ray in February and never got the entity returns and moved on.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ARC Mech - annual review memo DRAFT 3-27 jw.txt",
+    "line": 3
+   },
+   {
+    "file": "Delmarva Sign - annual review memo 3-2024 v2 (SB edits) APPROVED.txt",
+    "line": 3
+   },
+   {
+    "file": "Ridgeline Foods - Credit Memo DRAFT v3.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Guarantor"
+ },
+ {
+  "fid": "f7",
+  "claim": "$2,140 :: Look at the `Guarantor` tab in the spread: the CRE mortgages are a lump sum of \"various $2,140\" off the 2022 PFS, and there's a note saying I asked Ray in February and never got the entity returns and moved on.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Tolliver Industrial Fasteners_FE Report_06.2024_FINAL.pdf",
+    "line": 43
+   }
+  ],
+  "from": "turn 12",
+  "tok": "$2,140",
+  "also": [
+   "summary line 70"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "041 :: The Whitfield discussion-points file with the Management Response column empty, the working copy with your four added columns and only rows 041 and 043 started, the Guarantor tab with `CRE mortgages ... ?` and the note about asking Ray in F",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ridgeline Foods_Spread_FY23_v4_JS.xlsx",
+    "sheet": "Ratios",
+    "a": "F12",
+    "v": "41",
+    "line": 359
+   }
+  ],
+  "from": "turn 13",
+  "tok": "041"
+ },
+ {
+  "fid": "f9",
+  "claim": "043 :: The Whitfield discussion-points file with the Management Response column empty, the working copy with your four added columns and only rows 041 and 043 started, the Guarantor tab with `CRE mortgages ... ?` and the note about asking Ray in F",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RE 2024 Credit Review Exam - preliminary discussion points (JWhitfield).txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 13",
+  "tok": "043"
+ },
+ {
+  "fid": "f10",
+  "claim": "ASKED ON :: `ASKED ON` is a date I own — it's the thing I look at to know whether it's time to nag Ray again.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2024 CR Exam - Discussion Points - Whitfield - JW WORKING.xlsx",
+    "sheet": "Discussion Points",
+    "a": "N6",
+    "v": "ASKED ON",
+    "line": 21
+   }
+  ],
+  "from": "turn 15",
+  "tok": "ASKED ON",
+  "also": [
+   "turn 16",
+   "summary line 66"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "2,900 :: There are three — the memo's 2,900, CreditLens's 2,840, and 2,884 in my working spread on the shared drive, because I updated it once more after the correction and never pushed it back.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2024 CR Exam - Discussion Points - Whitfield - JW WORKING.xlsx",
+    "sheet": "Discussion Points",
+    "a": "D12",
+    "v": "2900",
+    "line": 72
+   },
+   {
+    "file": "2024 CR Exam - Discussion Points - Whitfield.xlsx",
+    "sheet": "Discussion Points",
+    "a": "D12",
+    "v": "2900",
+    "line": 62
+   }
+  ],
+  "from": "turn 17",
+  "tok": "2,900"
+ },
+ {
+  "fid": "f12",
+  "claim": "95 :: **Confident-and-wrong is disqualifying, not annoying.** Needs Improvement off a $60K typo that changed no decision. 95% without knowing which 5% costs you more than it saves, because you re-check everything and lose the ability to say you d",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Delmarva - FY23 annual review - working.xlsx",
+    "sheet": "Sheet2",
+    "a": "B4",
+    "v": "95",
+    "line": 196
+   }
+  ],
+  "from": "turn 20",
+  "tok": "95"
+ },
+ {
+  "fid": "f13",
+  "claim": "15 :: **The volume case is covenant certificates, not annual reviews** — 10–15 a quarter, every one a recompute, and \"EBITDA\" is defined differently in every credit agreement you've ever signed.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ARC Mechanical - FY24 Annual Review - working v3.xlsx",
+    "sheet": "Spread",
+    "a": "C14",
+    "v": "15",
+    "line": 50
+   }
+  ],
+  "from": "turn 20",
+  "tok": "15"
+ },
+ {
+  "fid": "f14",
+  "claim": "$2,900M :: **There are three**: memo $2,900M, CreditLens $2,840M, and **$2,884M in the analyst's own working spread on the shared drive**, because they updated it once more after the correction and never pushed it back.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Tolliver Industrial Fasteners_FE Report_06.2024_FINAL.pdf",
+    "line": 79
+   }
+  ],
+  "from": "summary line 60",
+  "tok": "$2,900M"
+ },
+ {
+  "fid": "f15",
+  "claim": "5,250 :: - **Silent format issues in the artifacts:** `$M` in this bank's convention means **thousands**, not millions (commitment 5,250 = $5.25MM; \"$340M of owner discretionary\" = $340,000).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2024 CR Exam - Discussion Points - Whitfield - JW WORKING.xlsx",
+    "sheet": "Discussion Points",
+    "a": "D7",
+    "v": "5250",
+    "line": 26
+   },
+   {
+    "file": "2024 CR Exam - Discussion Points - Whitfield - JW WORKING.xlsx",
+    "sheet": "Discussion Points",
+    "a": "D8",
+    "v": "5250",
+    "line": 38
+   },
+   {
+    "file": "2024 CR Exam - Discussion Points - Whitfield.xlsx",
+    "sheet": "Discussion Points",
+    "a": "D7",
+    "v": "5250",
+    "line": 22
+   },
+   {
+    "file": "2024 CR Exam - Discussion Points - Whitfield.xlsx",
+    "sheet": "Discussion Points",
+    "a": "D8",
+    "v": "5250",
+    "line": 31
+   }
+  ],
+  "from": "summary line 70",
+  "tok": "5,250"
+ }
+]

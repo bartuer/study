@@ -1,0 +1,257 @@
+[
+ {
+  "tok": "Day 14",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "D28",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.1",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.0",
+  "from": "turn 1",
+  "why": "ambiguous:53"
+ },
+ {
+  "tok": "log reduction calc",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "log reduction calc",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_v3_JLcopy",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "JLcopy",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.1",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_v3",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "JLcopy",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OLD - 23-198 counts",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "turn 8",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "\\\\LAB-EPOCH2\\Gen5Export",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".txt",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OD600(1)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "turn 12",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "1.0",
+  "from": "turn 12",
+  "why": "ambiguous:53"
+ },
+ {
+  "tok": ".xpt",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".prt",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OD600(1)",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "turn 13",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "OD600(1)",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.0",
+  "from": "turn 16",
+  "why": "ambiguous:53"
+ },
+ {
+  "tok": "24",
+  "from": "turn 17",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "24",
+  "from": "turn 17",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "(1)",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OD600(1)",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 79",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "(1)",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "supp",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OD600",
+  "from": "summary line 81",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 89",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "1.0",
+  "from": "summary line 90",
+  "why": "ambiguous:53"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 100",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "0.2",
+  "from": "summary line 106",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.0",
+  "from": "summary line 110",
+  "why": "ambiguous:53"
+ },
+ {
+  "tok": "1.0",
+  "from": "summary line 111",
+  "why": "ambiguous:53"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 115",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "0.063",
+  "from": "summary line 118",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 120",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "0.011",
+  "from": "summary line 130",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".xpt",
+  "from": "summary line 131",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".prt",
+  "from": "summary line 131",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=A3+B3",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,1 @@
+Complete missing inputs for Weighted Carrier Performance Scorecard: for EVERY carrier C01 through C08 retrieve carrierref, carrier name from carrier register, total shipment count, on-time shipment count (actual delivery <= promised delivery, using shipment source status if available), damaged shipm

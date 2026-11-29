@@ -1,0 +1,57 @@
+[
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MC1/MC2/MC3",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OFF",
+  "from": "summary line 65",
+  "why": "ambiguous:246"
+ },
+ {
+  "tok": "48",
+  "from": "summary line 68",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "MC1/MC2/MC3",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "First Last",
+  "from": "summary line 97",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LAST, FIRST M",
+  "from": "summary line 98",
+  "why": "unresolved"
+ }
+]

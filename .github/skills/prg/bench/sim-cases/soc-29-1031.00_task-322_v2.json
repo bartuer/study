@@ -1,0 +1,54 @@
+{
+  "id": "soc-29-1031.00_task-322_v2",
+  "corpus_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-29-1031.00_task-322_v2",
+  "query": "New pharmacy resident emails me the diabetes medications deck for Session 4, forwarded\ndown a chain of residents going back to 2022. Class is Thursday. I review it at my desk\nto cut it to time, take the jargon out, and check it against the printed med chart\nhandout the patients actually take home. Every rotation I find two or three things that\nare wrong in a way that outlives the rotation - a closed sharps drop-off address, a\nmanufacturer logo, AADE7 in the footer - and every rotation those findings die in my\nsent folder because there is nowhere to put them.\n\nFor each session in \"DSMES_Curriculum_Map_2023_v2_KD.xlsx\" [Sheet1], total the min values from \"curriculum crosswalk 2023 (working).xlsx\" [Crosswalk 2023] for that session, and put the total next to it.",
+  "expected": {
+    "chain": "bin2md --corpus -> schema.prg.json .fk[].join -> bin2md --query (rowid, JOIN + CAST aggregate) -> addressed cells",
+    "join": {
+      "L": "dsmes_curriculum_map_2023_v2_kd_xlsx_sheet1",
+      "file": "DSMES_Curriculum_Map_2023_v2_KD.xlsx",
+      "sheet": "Sheet1",
+      "key": "session",
+      "R": "curriculum_crosswalk_2023_working_xlsx_crosswalk_2023",
+      "rfile": "curriculum crosswalk 2023 (working).xlsx",
+      "rsheet": "Crosswalk 2023",
+      "rkey": "session",
+      "num": "min",
+      "jaccard": 1,
+      "shared": 4
+    },
+    "sql": "SELECT l.rowid AS _row, l.\"session\" AS \"session\", SUM(CAST(r.\"min\" AS REAL)) AS agg, COUNT(r.rowid) AS n FROM \"dsmes_curriculum_map_2023_v2_kd_xlsx_sheet1\" l JOIN \"curriculum_crosswalk_2023_working_xlsx_crosswalk_2023\" r ON TRIM(l.\"session\") = TRIM(r.\"session\") WHERE r.\"min\" IS NOT NULL GROUP BY l.rowid ORDER BY l.rowid",
+    "sheet": "Sheet1",
+    "file": "DSMES_Curriculum_Map_2023_v2_KD.xlsx",
+    "gold": [
+      {
+        "row": 1,
+        "a": "A3",
+        "key": "1",
+        "agg": 85.0,
+        "n": 5
+      },
+      {
+        "row": 2,
+        "a": "A4",
+        "key": "2",
+        "agg": 95.0,
+        "n": 5
+      },
+      {
+        "row": 3,
+        "a": "A5",
+        "key": "3",
+        "agg": 135.0,
+        "n": 7
+      },
+      {
+        "row": 4,
+        "a": "A6",
+        "key": "4",
+        "agg": 90.0,
+        "n": 5
+      }
+    ]
+  }
+}

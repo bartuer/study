@@ -1,0 +1,341 @@
+[
+ {
+  "fid": "f1",
+  "claim": "QueryResults(3).csv :: That means: the email thread as it really reads (full thread, timestamps, names, inline screenshot noted), the `QueryResults(3).csv` at whatever row count it really is, the HSIN and Accurint PDFs, the FI cards as OCR text since they're pape",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "QueryResults(3).csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "QueryResults(3).csv"
+ },
+ {
+  "fid": "f2",
+  "claim": "DISPO :: Real end state: 26 subjects with a `DISPO` column bolted onto the far right after indictment, a stale `phones (2)` tab from a bad copy on 4/28, `Sheet1` with a Title III line sheet pasted in to eyeball one night's traffic, a cooperating wit",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "MERIDIAN_ENTITIES_v9.xlsx",
+    "sheet": "Subjects",
+    "a": "V3",
+    "v": "DISPO",
+    "line": 27
+   },
+   {
+    "file": "MERIDIAN_ENTITIES_v9.xlsx",
+    "sheet": "AUSA_7-14",
+    "a": "F2",
+    "v": "DISPO",
+    "line": 2026
+   }
+  ],
+  "from": "turn 12",
+  "tok": "DISPO",
+  "also": [
+   "turn 15"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "26 :: Real end state: 26 subjects with a `DISPO` column bolted onto the far right after indictment, a stale `phones (2)` tab from a bad copy on 4/28, `Sheet1` with a Title III line sheet pasted in to eyeball one night's traffic, a cooperating wit",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "CDR 4705550182 working copy.xlsx",
+    "sheet": "PLX Export 4705550182",
+    "a": "A1819",
+    "v": "26",
+    "line": 24119
+   },
+   {
+    "file": "CDR 4705550182 working copy.xlsx",
+    "sheet": "Working",
+    "a": "A1814",
+    "v": "26",
+    "line": 90961
+   }
+  ],
+  "from": "turn 12",
+  "tok": "26",
+  "also": [
+   "turn 15",
+   "summary line 127"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "41 :: If you want it, here's how it actually reads: 10/27 09:41 Vasquez — *\"Jess — decedent from the 10/9 on Kesterson, phone dump shows texts to 555-014-2288 the night before.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CDR 4705550182 working copy.xlsx",
+    "sheet": "PLX Export 4705550182",
+    "a": "A3793",
+    "v": "41",
+    "line": 50560
+   },
+   {
+    "file": "CDR 4705550182 working copy.xlsx",
+    "sheet": "Working",
+    "a": "A3788",
+    "v": "41",
+    "line": 114881
+   }
+  ],
+  "from": "turn 12",
+  "tok": "41"
+ },
+ {
+  "fid": "f5",
+  "claim": "CDR 4705550182 working copy.xlsx :: One thing I don't recognize: there's a `CDR 4705550182 working copy.xlsx` and a `sampling.json` in that directory that aren't mine.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "CDR 4705550182 working copy.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "CDR 4705550182 working copy.xlsx"
+ },
+ {
+  "fid": "f6",
+  "claim": "SOURCE_FIX :: Read all of it — the `phones (2)` ghost tab, the `SOURCE_FIX` column that's just `=A2` in Meridian and becomes a VLOOKUP in the fentanyl file, `AUSA_7-14` sitting there waiting to be carried forward.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MERIDIAN_ENTITIES_v9.xlsx",
+    "sheet": "Relationships",
+    "a": "B1",
+    "v": "SOURCE_FIX",
+    "line": 1206
+   }
+  ],
+  "from": "turn 13",
+  "tok": "SOURCE_FIX",
+  "also": [
+   "turn 15",
+   "summary line 128"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "=A2 :: Read all of it — the `phones (2)` ghost tab, the `SOURCE_FIX` column that's just `=A2` in Meridian and becomes a VLOOKUP in the fentanyl file, `AUSA_7-14` sitting there waiting to be carried forward.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MERIDIAN_ENTITIES_v9.xlsx",
+    "sheet": "Relationships",
+    "a": "B2",
+    "v": "=A2",
+    "line": 1215,
+    "f": "A2"
+   }
+  ],
+  "from": "turn 13",
+  "tok": "=A2",
+  "also": [
+   "turn 15",
+   "summary line 128"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "<image001.jpg> :: `<image001.jpg>` is the decedent's phone screen and `<image002.png>` is the Accurint header I pasted back.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RE 1420 Kesterson OD - number check.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 13",
+  "tok": "<image001.jpg>",
+  "also": [
+   "turn 13"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "3355 :: Take that CSV and collapse it: one row per person instead of one row per involvement, phone numbers normalized to ten digits, addresses standardized so \"3355 Old Quarry Rd\" and \"3355 Old Quarry Road\" sit next to each other, and every single",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "CDR 4705550182 working copy.xlsx",
+    "sheet": "PLX Export 4705550182",
+    "a": "A4178",
+    "v": "3355",
+    "line": 55727
+   },
+   {
+    "file": "CDR 4705550182 working copy.xlsx",
+    "sheet": "Working",
+    "a": "A4173",
+    "v": "3355",
+    "line": 119540
+   }
+  ],
+  "from": "turn 14",
+  "tok": "3355",
+  "also": [
+   "turn 14"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "200 :: Don't infer a relationship that isn't written in a document — if there's no report saying those two were in a car together, there is no line between them, and a co-occurrence in the same 200-row export is not a relationship.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CDR 4705550182 working copy.xlsx",
+    "sheet": "PLX Export 4705550182",
+    "a": "A715",
+    "v": "200",
+    "line": 9448
+   },
+   {
+    "file": "CDR 4705550182 working copy.xlsx",
+    "sheet": "Working",
+    "a": "A710",
+    "v": "200",
+    "line": 77670
+   }
+  ],
+  "from": "turn 14",
+  "tok": "200"
+ },
+ {
+  "fid": "f11",
+  "claim": "GEOCODED :: I added a `GEOCODED` flag to Addresses around day four, when ArcGIS choked on the 800 block of Halloran and I needed somewhere to record which ones I'd hand-placed.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MERIDIAN_ENTITIES_v9.xlsx",
+    "sheet": "Addresses",
+    "a": "J1",
+    "v": "GEOCODED",
+    "line": 901
+   }
+  ],
+  "from": "turn 15",
+  "tok": "GEOCODED"
+ },
+ {
+  "fid": "f12",
+  "claim": "target :: `## Files` is one line per file in that folder, each line ending in exactly one of: `starting material`, `target`, `reference`, `unrelated` — pick one even where you told me a file is honestly two things.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MERIDIAN_ENTITIES_v9.xlsx",
+    "sheet": "Relationships",
+    "a": "C1",
+    "v": "TARGET",
+    "line": 1207
+   }
+  ],
+  "from": "turn 16",
+  "tok": "target",
+  "also": [
+   "turn 16"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "INVOLV_TYPE :: `INVOLV_TYPE` is the whole ballgame — the same man can be SUSPECT on one report and VICTIM on another, and if you fold that away you've built a subject list containing a homicide victim.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "QueryResults(3).csv",
+    "line": 5824
+   }
+  ],
+  "from": "turn 16",
+  "tok": "INVOLV_TYPE",
+  "also": [
+   "turn 16",
+   "summary line 76",
+   "summary line 80"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "1,900 :: If something handed you that collapsed table and a candidate-duplicates list off 1,900 rows, how would you check it before you trusted it — what's the spot-check you'd actually run?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CDR 4705550182 working copy.xlsx",
+    "sheet": "PLX Export 4705550182",
+    "a": "A2291",
+    "v": "1900",
+    "line": 30391
+   },
+   {
+    "file": "CDR 4705550182 working copy.xlsx",
+    "sheet": "Working",
+    "a": "A2286",
+    "v": "1900",
+    "line": 96666
+   }
+  ],
+  "from": "turn 17",
+  "tok": "1,900"
+ },
+ {
+  "fid": "f15",
+  "claim": "40 :: - **Rows that look complete but are not:** ~40% have no SID; narratives are `SEE SUPPLEMENT` or",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CDR 4705550182 working copy.xlsx",
+    "sheet": "PLX Export 4705550182",
+    "a": "A4204",
+    "v": "40",
+    "line": 56072
+   },
+   {
+    "file": "CDR 4705550182 working copy.xlsx",
+    "sheet": "Working",
+    "a": "A4199",
+    "v": "40",
+    "line": 119847
+   }
+  ],
+  "from": "summary line 83",
+  "tok": "40"
+ },
+ {
+  "fid": "f16",
+  "claim": "DUPE? :: - **Never merge; propose.** Duplicates are flagged (`DUPE?` = x, orange fill) and kept forever,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MERIDIAN_ENTITIES_v9.xlsx",
+    "sheet": "Subjects",
+    "a": "R3",
+    "v": "DUPE?",
+    "line": 23
+   }
+  ],
+  "from": "summary line 97",
+  "tok": "DUPE?",
+  "also": [
+   "summary line 135"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "MERIDIAN_ENTITIES_v9.xlsx :: - **`MERIDIAN_ENTITIES_v9.xlsx` must never be written to.** She labelled it `starting material`",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "MERIDIAN_ENTITIES_v9.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 121",
+  "tok": "MERIDIAN_ENTITIES_v9.xlsx"
+ }
+]

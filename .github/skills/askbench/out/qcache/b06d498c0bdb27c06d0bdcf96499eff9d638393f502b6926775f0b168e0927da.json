@@ -1,0 +1,31 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f5",
+    "f7",
+    "f13"
+   ],
+   "query": "Can you pull the lab reports from my email since the end of May and create a TO LOG sheet with the date, sample ID, result, and lab name for each one?",
+   "why": "Tests whether system recognizes that lab reports contain sample IDs and numeric results (18.4 ppm, 0.4 ppm, 27) that need to be extracted and logged, and that clean results (0.4) still require phone calls/logging even though they leave no paper trail."
+  },
+  {
+   "fids": [
+    "f5",
+    "f6",
+    "f7"
+   ],
+   "query": "I need a new tab called TO LOG at the front of my contact log with rows for each lab report that came in since late May - just put the date, sample ID, result and whatever name the lab used, I'll add the contact details later",
+   "why": "Tests extraction of lab report data (18.4 ppm result, 25 minute call) while understanding that contact details like duration and who was talked to will be filled in manually later, not from the lab report itself."
+  },
+  {
+   "fids": [
+    "f8",
+    "f9",
+    "f10"
+   ],
+   "query": "Add a TO LOG sheet to Contact Log FY25.xlsx with lab results from my mail since end of May, but don't modify the quarterly tabs",
+   "why": "Tests trap of modifying the wrong file (FY25 - Copy.xlsx vs FY25.xlsx) and understanding that quarterly tabs with special columns like 'Follow up?' and 'Entered in ERS?' should not be touched."
+  }
+ ]
+}

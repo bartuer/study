@@ -1,0 +1,143 @@
+{
+ "plan": "79",
+ "phase": "S2",
+ "case": "soc-17-2061.00_task-7393_v1",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-17-2061.00_task-7393_v1",
+ "metric": "the VDD_CORE recommended operating range (min, typ, max) across the XM8000 datasheet revisions",
+ "prompt": "Build one sheet comparing the VDD_CORE recommended operating range (min, typ, max) across the XM8000 datasheet revisions across all documents. Sheet name \"Comparison\": one row per document, column \"Document\" = the PDF file name, then columns \"Min\", \"Typ\", \"Max\".",
+ "inputs": [
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-17-2061.00_task-7393_v1/files/XM8000_datasheet_XM-DS-8000_v1p4 (2).pdf",
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-17-2061.00_task-7393_v1/files/XM8000_datasheet_XM-DS-8000_v1p4.pdf",
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-17-2061.00_task-7393_v1/files/ds_xm8000_v1p2.pdf"
+ ],
+ "note": "the two v1p4 PDFs are byte-identical (md5); grade-l2 collapses them to one canonical name",
+ "sql": "SELECT 'ds_xm8000_v1p2.pdf' AS document, 'ds_xm8000_v1p2_pdf_r0' AS tbl, rowid AS _row, \"c1\" AS label, \"c3\" AS \"Min\", \"c4\" AS \"Typ\", \"c5\" AS \"Max\" FROM \"ds_xm8000_v1p2_pdf_r0\" WHERE rowid = 1\nUNION ALL\nSELECT 'XM8000_datasheet_XM-DS-8000_v1p4.pdf' AS document, 'xm8000_datasheet_xm_ds_8000_v1p4_pdf_r0' AS tbl, rowid AS _row, \"c1\" AS label, \"c3\" AS \"Min\", \"c4\" AS \"Typ\", \"c5\" AS \"Max\" FROM \"xm8000_datasheet_xm_ds_8000_v1p4_pdf_r0\" WHERE rowid = 1\nUNION ALL\nSELECT 'XM8000_datasheet_XM-DS-8000_v1p4 (2).pdf' AS document, 'xm8000_datasheet_xm_ds_8000_v1p4_2_pdf_r0' AS tbl, rowid AS _row, \"c1\" AS label, \"c3\" AS \"Min\", \"c4\" AS \"Typ\", \"c5\" AS \"Max\" FROM \"xm8000_datasheet_xm_ds_8000_v1p4_2_pdf_r0\" WHERE rowid = 1\nORDER BY document",
+ "fields": [
+  "Min",
+  "Typ",
+  "Max"
+ ],
+ "questions_row": {
+  "id": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-17-2061.00_task-7393_v1",
+  "qid": "s2",
+  "challenge": true,
+  "fids": [
+   "s2"
+  ],
+  "join": {
+   "files": [
+    "XM8000_datasheet_XM-DS-8000_v1p4 (2).pdf",
+    "XM8000_datasheet_XM-DS-8000_v1p4.pdf",
+    "ds_xm8000_v1p2.pdf"
+   ],
+   "jgold": "/workspace/cluster/.github/skills/askbench/cihc/S2/soc-17-2061.00_task-7393_v1/gold.json"
+  }
+ },
+ "evidence": [
+  {
+   "file": "XM8000_datasheet_XM-DS-8000_v1p4 (2).pdf",
+   "tbl": 2,
+   "label": "VDD_CORE",
+   "values": {
+    "Min": 0.776,
+    "Typ": 0.8,
+    "Max": 0.824
+   },
+   "bin2md_line": "VDD_CORE SoC core supply 0.776 0.800 0.824 V 1,3"
+  },
+  {
+   "file": "XM8000_datasheet_XM-DS-8000_v1p4.pdf",
+   "tbl": 2,
+   "label": "VDD_CORE",
+   "values": {
+    "Min": 0.776,
+    "Typ": 0.8,
+    "Max": 0.824
+   },
+   "bin2md_line": "VDD_CORE SoC core supply 0.776 0.800 0.824 V 1,3"
+  },
+  {
+   "file": "ds_xm8000_v1p2.pdf",
+   "tbl": 2,
+   "label": "VDD_CORE",
+   "values": {
+    "Min": 0.76,
+    "Typ": 0.8,
+    "Max": 0.84
+   },
+   "bin2md_line": "VDD_CORE SoC core supply 0.760 0.800 0.840 V 1,3"
+  }
+ ],
+ "ground_truth": {
+  "caseId": "soc-17-2061.00_task-7393_v1",
+  "phases": {
+   "final": {
+    "artifacts": {
+     "primary": {
+      "checks": [
+       {
+        "id": "s2-comparison",
+        "type": "table_row_rules",
+        "sheet": "Comparison",
+        "headerAliases": {
+         "Document": [
+          "Document",
+          "File",
+          "Source"
+         ],
+         "Min": [
+          "Min"
+         ],
+         "Typ": [
+          "Typ"
+         ],
+         "Max": [
+          "Max"
+         ]
+        },
+        "keyField": "Document",
+        "allowExtraRows": false,
+        "rows": {
+         "XM8000_datasheet_XM-DS-8000_v1p4 (2).pdf": {
+          "Min": {
+           "regex": "^0\\.7760*$"
+          },
+          "Typ": {
+           "regex": "^0\\.80*$"
+          },
+          "Max": {
+           "regex": "^0\\.8240*$"
+          }
+         },
+         "XM8000_datasheet_XM-DS-8000_v1p4.pdf": {
+          "Min": {
+           "regex": "^0\\.7760*$"
+          },
+          "Typ": {
+           "regex": "^0\\.80*$"
+          },
+          "Max": {
+           "regex": "^0\\.8240*$"
+          }
+         },
+         "ds_xm8000_v1p2.pdf": {
+          "Min": {
+           "regex": "^0\\.760*$"
+          },
+          "Typ": {
+           "regex": "^0\\.80*$"
+          },
+          "Max": {
+           "regex": "^0\\.840*$"
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    "semanticAssertions": []
+   }
+  }
+ }
+}

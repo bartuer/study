@@ -1,0 +1,197 @@
+[
+ {
+  "tok": "HMP_2025_Update.aprx",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Parcels_YYYYMM.zip",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "parcels_1-31-25.zip",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "383",
+  "from": "turn 9",
+  "why": "ambiguous:29"
+ },
+ {
+  "tok": "46",
+  "from": "turn 9",
+  "why": "ambiguous:2790"
+ },
+ {
+  "tok": "46",
+  "from": "turn 10",
+  "why": "ambiguous:2790"
+ },
+ {
+  "tok": "...\\HMP_2025\\source\\parcels\\",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "parcels_2-28-25.zip",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Parcels.shp/.shx/.dbf/.prj",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "schema.ini",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Parcels_flood_symbology.lyrx",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "~$unmatched_parcels_working.xlsx",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HMP_2025_Update.aprx",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "parcels_2-28-25.zip",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Parcels.shp/.shx/.dbf/.prj",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "schema.ini",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Parcels_flood_symbology.lyrx",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "schema.ini",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Book1",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "\"08331543\"",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "\"08331543   \"",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MMDDYY",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "m-d-yy",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".csv",
+  "from": "summary line 38",
+  "why": "unresolved"
+ },
+ {
+  "tok": "schema.ini",
+  "from": "summary line 39",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$11M",
+  "from": "summary line 41",
+  "why": "ambiguous:9441"
+ },
+ {
+  "tok": "\"08331543\"",
+  "from": "summary line 43",
+  "why": "unresolved"
+ },
+ {
+  "tok": "\"08331543   \"",
+  "from": "summary line 43",
+  "why": "unresolved"
+ },
+ {
+  "tok": "19,400",
+  "from": "summary line 44",
+  "why": "unresolved"
+ },
+ {
+  "tok": "50",
+  "from": "summary line 44",
+  "why": "ambiguous:707"
+ },
+ {
+  "tok": "0.25",
+  "from": "summary line 44",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "MMDDYY",
+  "from": "summary line 54",
+  "why": "unresolved"
+ },
+ {
+  "tok": "m-d-yy",
+  "from": "summary line 54",
+  "why": "unresolved"
+ }
+]

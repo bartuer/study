@@ -1,0 +1,10 @@
+{ "name":   "adorepo",
+  "from":   ["https://github.com/microsoft/azure-devops-python-api/blob/dev/azure-devops/azure/devops/v7_1/git/git_client.py (get_repositories: GET {org}/_apis/git/repositories, org-wide when project is omitted; get_item_zip: GET .../repositories/{id}/items?path=/&$format=zip (recursionLevel with path -> HTTP 400), accept application/zip)",
+             "https://learn.microsoft.com/en-us/rest/api/azure/devops/git/repositories/list?view=azure-devops-rest-7.1",
+             "https://learn.microsoft.com/en-us/rest/api/azure/devops/git/items/get?view=azure-devops-rest-7.1"],
+  "notes":  "QUERY = '<org> <name-substring> [branch]', e.g. 'MSRADKI EAEval_calibration' or 'ardincubation eaeval master'. Search lists every repo of the org (one call, no paging: the list is not paged in 7.1), keeps enabled repos whose name contains word 2 (case-insensitive), and fetches each as a zip of the default branch (word 3 overrides; EAEval_calibration's code lives on master, main is a 3-file scaffold -- MEASURED 2026-10-22). The same repo can exist in two orgs (EAEval_calibration: MSRADKI/Excel and ardincubation/Succinct, both 221 MB, identical size): run once per org. fetch.post reuses ado.sh unpack (tree in DIR/.purl/<repo>/, doc files linked flat). Big repos: raise PURL_MAX_TIME. Disabled repos (isDisabled) are skipped: bin/ado-repo-alive.sh re-enables one.",
+  "auth":   "ado",
+  "search": { "url": "https://dev.azure.com/{q1}/_apis/git/repositories?api-version=7.1",
+              "items": "([$q | splits(\"\\\\s+\") | select(. != \"\")]) as $w | ($w[1] // \"\" | ascii_downcase) as $s | .value[] | select(.isDisabled != true) | select(.name | ascii_downcase | contains($s)) | {url: (.url + \"/items?path=%2F&%24format=zip&download=true&api-version=7.1\" + (if $w[2] then \"&versionDescriptor.version=\" + ($w[2]|@uri) + \"&versionDescriptor.versionType=branch\" else \"\" end)), name: (.project.name + \"__\" + .name), size: .size}" },
+  "fetch":  { "url": "{url}", "ext": "prg.zip", "post": "recipes/ado.sh unpack" },
+  "rate":   { "parallel": 2, "retry": 3, "delay_ms": 0, "max_time": 1800, "stall_s": 60 } }

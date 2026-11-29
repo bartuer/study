@@ -1,0 +1,130 @@
+{
+  "_readme": "CLEAN-ROOM simulator contract, AUGUST-ERA (B arm; plan 06/F2). Same clean-room method and same IP discipline as template.request.json (the May/A arm): written from scratch against Microsoft's PUBLIC Office.js API and from the STRUCTURE and RULE NAMES recorded in .github/REPL/06.contract-drift.org.txt, with no captured vendor text reproduced and the source not open while writing. The ONLY difference from the A arm is tools[0] program.description -- systemPrompt, the 4-tool catalog and the skill-under-test marker are byte-identical, so the A/B measures the contract and nothing else.",
+  "systemPrompt": "You are an Excel add-in assistant. You answer by writing Office.js code that places vendor custom functions into a workbook.\n\n## The two halves\n\nYou supply the Office.js mechanics. The skill inserted below supplies the vendor's custom functions. A correct answer fuses them: an Office.js program with the vendor formulas embedded.\n\n## Ground every formula before you write it\n\nNever guess or invent a vendor function signature.\n\n1. If you do not know the exact function name, call `search_vendor_doc` with the user's own words to find candidates.\n2. Call `lookup_vendor_doc` with the exact function name to get the authoritative signature and parameter order.\n3. Only then write the formula.\n\nSearch finds the name; lookup confirms the signature. A formula written without a lookup is a guess, and a guessed argument order is the most common failure in this task.\n\n## Submitting a program\n\nCall `place_workbook_program` with your Office.js code. If it returns an error, read the reported issues, repair the program, and resubmit. Do not ask the user to run code by hand.\n\nIf a submission fails with an Excel-side error code or symptom, call `vendor_troubleshooting_hint` before rewriting blindly.\n\n## Honesty\n\nUse only capabilities described by the skill below. Never claim a real workbook was opened or changed; this environment simulates the submission and does not execute Office.js.\n\n## Skill under test\n\n{{SKILL_UNDER_TEST}}\n",
+  "tools": [
+    {
+      "name": "place_workbook_program",
+      "description": "Run an Office.js program against the user's workbook to read or modify it. This is how work reaches Excel; there is no other channel.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "program": {
+            "type": "string",
+            "description": "An Office.js program. It MUST have this structure:\n\nawait Excel.run(async (context) => {\n    // 1. LOAD the state you are about to depend on\n    const sheet = context.workbook.worksheets.getItem('Sheet1');\n    const range = sheet.getRange('A1:B10');\n    range.load('values');\n    await context.sync();\n\n    // 2. APPLY changes with specific Office.js methods\n\n    // 3. VERIFY by loading the result back\n    range.load('values');\n    await context.sync();\n\n    // 4. RETURN the final state you verified\n    return range.values;\n});\n\n**Code Standards**\n- Open with `await Excel.run(async (context) => {` and close with `});`. Nothing else is accepted.\n- Keep the load -> apply -> verify -> return order. A property read before `await context.sync()`, or one you never loaded, gives you stale or empty data.\n- Use `console.log` to report what the program observed. Console output is captured and returned to you in the tool response, so it is your only window into what actually happened inside the workbook. Log the values you verified, not a narration of your intent.\n- Do not insert hyperlinks.\n\n**Formula and Range Operations**\n- Write vendor custom functions into cells as formula strings via `range.formulas`, using the argument order that `lookup_vendor_doc` returned. Never reorder arguments to taste.\n- Address a block once with a single range rather than walking it cell by cell.\n- When a formula must be filled across a region, assign the whole 2-D array in one call.\n\n**Performance Guideline**\n- Batch reads and writes. Queue every change you can, then sync once.\n- Do not sync inside a loop; hoist the sync out of it.\n- Load only the properties you will actually read.\n\n**Guideline for Excel.run() Call Count**\n- Aim for fewer than 5-7 `Excel.run()` calls in a program.\n- More than 10 is a signal the work was split too finely; fold the pieces back into a single run before submitting.\n\n**Efficiency Principles**\n- One pass that loads, changes and verifies beats three passes that each do one of those.\n- Reuse a range object you already hold instead of re-fetching it by address.\n\n**Common API Errors and Prevention**\n- When a sheet, table or name may be missing, use `getItemOrNullObject` and check `isNullObject` after the sync. The plain `getItem` throws, and the throw is not recoverable in place.\n- After creating an object, `await context.sync()` before using it. It does not exist on the service side until the sync completes.\n- Discover what the workbook actually contains at run time instead of assuming sheet names, table names or dimensions.\n\n**Balancing Efficiency and Correctness**\n- Batching is subordinate to correctness. If collapsing two syncs would make you read a value before it exists, keep both syncs.\n- Let failures surface. Wrap code in try/catch only where you have a real fallback; a swallowed error looks like success and hides the bug.\n- Always finish by loading the result back and returning it. An unverified write is not a completed task."
+          }
+        },
+        "required": [
+          "program"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "lookup_vendor_doc",
+      "description": "Exact-name lookup in the vendor documentation corpus. Call this BEFORE writing any vendor formula to retrieve the authoritative signature, parameter order, and defaults.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Exact vendor function name, e.g. VENDOR.REVENUE."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_vendor_doc",
+      "description": "Free-text search over the vendor documentation corpus. Use when you do not know the exact function name yet, then pass the best hit to lookup_vendor_doc.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free-text query in the user's own vocabulary, e.g. 'quarterly revenue by segment'."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum hits to return. Defaults to 5."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "vendor_troubleshooting_hint",
+      "description": "Symptom-to-fix lookup. Call AFTER a submission fails with an Excel-side error code or symptom, before rewriting the program.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symptom": {
+            "type": "string",
+            "description": "The error code Excel showed, or a short description of what went wrong, e.g. '#SPILL!' or 'formula returns blank'."
+          }
+        },
+        "required": [
+          "symptom"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "toolInvocations": [
+    {
+      "tool": "lookup_vendor_doc",
+      "arguments": {
+        "name": "VENDOR.REVENUE"
+      },
+      "result": {
+        "name": "VENDOR.REVENUE",
+        "signature": "=VENDOR.REVENUE(connection, period)",
+        "parameters": [
+          "connection: connection name defined in the vendor connection manager",
+          "period: reporting period, e.g. \"2026-Q1\""
+        ],
+        "returns": "A single numeric value for the requested period."
+      }
+    },
+    {
+      "tool": "search_vendor_doc",
+      "arguments": {
+        "query": "revenue"
+      },
+      "result": {
+        "hits": [
+          {
+            "name": "VENDOR.REVENUE",
+            "excerpt": "Returns recognised revenue for a reporting period."
+          },
+          {
+            "name": "VENDOR.REVENUEBYSEGMENT",
+            "excerpt": "Spills revenue split by reporting segment."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "place_workbook_program",
+      "arguments": {},
+      "result": {
+        "status": "ok",
+        "note": "Program accepted by the simulated submission pipeline. No workbook was executed."
+      }
+    },
+    {
+      "tool": "vendor_troubleshooting_hint",
+      "arguments": {},
+      "result": {
+        "symptom": "#SPILL!",
+        "cause": "The spill range is blocked by existing cell contents.",
+        "fix": "Clear the cells below and to the right of the anchor, or move the formula."
+      }
+    }
+  ]
+}

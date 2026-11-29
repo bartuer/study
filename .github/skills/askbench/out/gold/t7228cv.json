@@ -1,0 +1,638 @@
+[
+ {
+  "fid": "f1",
+  "claim": "$9,420 :: And the roof claim — I've got $9,420 sitting in CapEx that may or may not come back from the carrier and nobody's told me either way since October 3rd.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Oakmont_OwnerPackage_2025.xlsx",
+    "sheet": "Check Reg Oct",
+    "a": "F16",
+    "v": "9420",
+    "line": 927
+   },
+   {
+    "file": "Oakmont_OwnerPackage_2025.xlsx",
+    "sheet": "CapEx Tracker",
+    "a": "C5",
+    "v": "9420",
+    "line": 1016
+   },
+   {
+    "file": "Oakmont_OwnerPackage_2025.xlsx",
+    "sheet": "CapEx Tracker",
+    "a": "D5",
+    "v": "9420",
+    "line": 1017
+   }
+  ],
+  "from": "turn 2",
+  "tok": "$9,420"
+ },
+ {
+  "fid": "f2",
+  "claim": "140 :: That's where my 140-versus-142 unit count error came from — I typed last month's occupied count and didn't catch it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Oakmont_OwnerPackage_2025 (Sam Okafor's conflicted copy 2025-10-06).xlsx",
+    "sheet": "Exec Summary",
+    "a": "B13",
+    "v": "140",
+    "line": 56
+   },
+   {
+    "file": "Oakmont_OwnerPackage_2025.xlsx",
+    "sheet": "RUBS calc",
+    "a": "B8",
+    "v": "140",
+    "line": 1098
+   }
+  ],
+  "from": "turn 5",
+  "tok": "140",
+  "also": [
+   "turn 12",
+   "summary line 105"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "$86,400 :: The reserve balance is also from Marla but that one's in the *body* of an email, not a file — I retyped $86,400 off her message from 11/04.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RE_ RE_ FW_ Q3 insurance.eml",
+    "line": 3
+   }
+  ],
+  "from": "turn 5",
+  "tok": "$86,400",
+  "also": [
+   "turn 8",
+   "summary line 68",
+   "summary line 84"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "$4,966 :: When that Q3 attachment landed in the workbook, what happened to it next — how did that $4,966 actually get from her tab into the income statement and the package?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Oakmont_OwnerPackage_2025 (Sam Okafor's conflicted copy 2025-10-06).xlsx",
+    "sheet": "IS Budget Comp",
+    "a": "D44",
+    "v": "4966",
+    "line": 306
+   },
+   {
+    "file": "Oakmont_OwnerPackage_2025.xlsx",
+    "sheet": "IS Budget Comp",
+    "a": "D45",
+    "v": "4966",
+    "line": 465
+   },
+   {
+    "file": "Oakmont_OwnerPackage_2025.xlsx",
+    "sheet": "Ins Alloc (from Marla)",
+    "a": "F5",
+    "v": "4966",
+    "line": 1139
+   },
+   {
+    "file": "Q3 ins alloc (1).xlsx",
+    "sheet": "Alloc",
+    "a": "G6",
+    "v": "4966",
+    "line": 21
+   },
+   {
+    "file": "Q3 ins alloc.xlsx",
+    "sheet": "Alloc",
+    "a": "G6",
+    "v": "4966",
+    "line": 21
+   }
+  ],
+  "from": "turn 9",
+  "tok": "$4,966",
+  "also": [
+   "summary line 63",
+   "summary line 82"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "$4,966.52 :: I went with the pair that agreed, and then I checked it against what had actually posted in Yardi on 6510 — $4,966.52 — and that matched, so I called it settled.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Oakmont_OwnerPackage_2025 (Sam Okafor's conflicted copy 2025-10-06).xlsx",
+    "sheet": "IS Budget Comp",
+    "a": "C44",
+    "v": "4966.52",
+    "line": 305
+   },
+   {
+    "file": "Oakmont_OwnerPackage_2025.xlsx",
+    "sheet": "IS Budget Comp",
+    "a": "C45",
+    "v": "4966.52",
+    "line": 464
+   }
+  ],
+  "from": "turn 10",
+  "tok": "$4,966.52",
+  "also": [
+   "summary line 82"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "Q3 ins alloc.xlsx :: Right now they're all just `Q3 ins alloc.xlsx`, `Q3 ins alloc (1).xlsx`, and `Q3 ins alloc final.xlsx`, and \"final\" is not the final one.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Q3 ins alloc.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 10",
+  "tok": "Q3 ins alloc.xlsx",
+  "also": [
+   "summary line 62"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "Q3 ins alloc (1).xlsx :: Right now they're all just `Q3 ins alloc.xlsx`, `Q3 ins alloc (1).xlsx`, and `Q3 ins alloc final.xlsx`, and \"final\" is not the final one.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Q3 ins alloc (1).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 10",
+  "tok": "Q3 ins alloc (1).xlsx",
+  "also": [
+   "summary line 62"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "Q3 ins alloc final.xlsx :: Right now they're all just `Q3 ins alloc.xlsx`, `Q3 ins alloc (1).xlsx`, and `Q3 ins alloc final.xlsx`, and \"final\" is not the final one.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Q3 ins alloc final.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 10",
+  "tok": "Q3 ins alloc final.xlsx",
+  "also": [
+   "summary line 59"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "142 :: The rest is what's actually sitting in that folder: the raw Yardi aging export I saved there instead of Downloads, the Conservice PDF I key the RUBS numbers from — and if you compare it to my RUBS tab you'll see it says 142 occupied units a",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Conservice stmt 110525.pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 12",
+  "tok": "142",
+  "also": [
+   "turn 12",
+   "summary line 106"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "$71.68 :: The rest is what's actually sitting in that folder: the raw Yardi aging export I saved there instead of Downloads, the Conservice PDF I key the RUBS numbers from — and if you compare it to my RUBS tab you'll see it says 142 occupied units a",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Oakmont_OwnerPackage_2025.xlsx",
+    "sheet": "RUBS calc",
+    "a": "B9",
+    "v": "71.68000000000001",
+    "line": 1100
+   }
+  ],
+  "from": "turn 12",
+  "tok": "$71.68",
+  "also": [
+   "summary line 105"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "149 :: A couple of observations before I ask you to label them: the .eml carries only the doors-basis attachment, \"final\" is TIV-basis and dated 9/30, and all three show 149 units.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q3 ins alloc (1).xlsx",
+    "sheet": "Alloc",
+    "a": "C6",
+    "v": "149",
+    "line": 17
+   },
+   {
+    "file": "Q3 ins alloc final.xlsx",
+    "sheet": "Alloc",
+    "a": "C6",
+    "v": "149",
+    "line": 17
+   },
+   {
+    "file": "Q3 ins alloc.xlsx",
+    "sheet": "Alloc",
+    "a": "C6",
+    "v": "149",
+    "line": 17
+   }
+  ],
+  "from": "turn 13",
+  "tok": "149",
+  "also": [
+   "summary line 74"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "Conservice stmt 110525.pdf :: - **`Conservice stmt 110525.pdf`** — starting material, but for the RUBS tab, not for insurance.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Conservice stmt 110525.pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Conservice stmt 110525.pdf"
+ },
+ {
+  "fid": "f13",
+  "claim": "Oakmont_OwnerPackage_2025 (Sam Okafor's conflicted copy 2025-10-06).xlsx :: - **`Oakmont_OwnerPackage_2025 (Sam Okafor's conflicted copy 2025-10-06).xlsx`** — this one doesn't fit your three buckets and I don't want to pretend it does.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Oakmont_OwnerPackage_2025 (Sam Okafor's conflicted copy 2025-10-06).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Oakmont_OwnerPackage_2025 (Sam Okafor's conflicted copy 2025-10-06).xlsx",
+  "also": [
+   "summary line 99"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "$59,592 :: identical.** Correct monthly figure for Oakmont is **$4,966** (annual $59,592).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "0142_2026Budget_WORKING_v3_DW.xlsx",
+    "sheet": "OPEX",
+    "a": "D16",
+    "v": "59592",
+    "line": 117
+   },
+   {
+    "file": "0142_2026Budget_WORKING_v3_DW.xlsx",
+    "sheet": "OPEX",
+    "a": "F16",
+    "v": "59592",
+    "line": 119
+   },
+   {
+    "file": "Oakmont_OwnerPackage_2025.xlsx",
+    "sheet": "IS Budget Comp",
+    "a": "J45",
+    "v": "59592",
+    "line": 471
+   },
+   {
+    "file": "Oakmont_OwnerPackage_2025.xlsx",
+    "sheet": "Ins Alloc (from Marla)",
+    "a": "E5",
+    "v": "59592",
+    "line": 1138
+   },
+   {
+    "file": "Q3 ins alloc (1).xlsx",
+    "sheet": "Alloc",
+    "a": "F6",
+    "v": "59592",
+    "line": 20
+   },
+   {
+    "file": "Q3 ins alloc.xlsx",
+    "sheet": "Alloc",
+    "a": "F6",
+    "v": "59592",
+    "line": 20
+   }
+  ],
+  "from": "summary line 63",
+  "tok": "$59,592"
+ },
+ {
+  "fid": "f15",
+  "claim": "$5,102 :: figure is $5,102 (annual $61,224).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q3 ins alloc final.xlsx",
+    "sheet": "Alloc",
+    "a": "G6",
+    "v": "5102",
+    "line": 21
+   }
+  ],
+  "from": "summary line 64",
+  "tok": "$5,102",
+  "also": [
+   "summary line 64"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "$61,224 :: figure is $5,102 (annual $61,224).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q3 ins alloc final.xlsx",
+    "sheet": "Alloc",
+    "a": "F6",
+    "v": "61224",
+    "line": 20
+   }
+  ],
+  "from": "summary line 64",
+  "tok": "$61,224"
+ },
+ {
+  "fid": "f17",
+  "claim": "148 :: - **The allocation files say Oakmont has 149 units; the property has 148.** The 149th is the model unit.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Oakmont_OwnerPackage_2025.xlsx",
+    "sheet": "Ins Alloc (from Marla)",
+    "a": "C5",
+    "v": "148",
+    "line": 1136
+   }
+  ],
+  "from": "summary line 74",
+  "tok": "148"
+ },
+ {
+  "fid": "f18",
+  "claim": "97 :: - **Rowan Flats (0160, 97 units, acquired 8/2025) is absent from all three files.** The direct answer to the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Oakmont_OwnerPackage_2025.xlsx",
+    "sheet": "Ins Alloc (from Marla)",
+    "a": "C9",
+    "v": "97",
+    "line": 1160
+   }
+  ],
+  "from": "summary line 76",
+  "tok": "97"
+ },
+ {
+  "fid": "f19",
+  "claim": "0142 :: Consequence: 0142 is knowingly carrying too much premium and the denominator (521 units across four",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Conservice stmt 110525.pdf",
+    "line": 3
+   },
+   {
+    "file": "RE_ RE_ FW_ Q3 insurance.eml",
+    "line": 3
+   }
+  ],
+  "from": "summary line 79",
+  "tok": "0142"
+ },
+ {
+  "fid": "f20",
+  "claim": "521 :: Consequence: 0142 is knowingly carrying too much premium and the denominator (521 units across four",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q3 ins alloc (1).xlsx",
+    "sheet": "Alloc",
+    "a": "C10",
+    "v": "521",
+    "line": 48
+   },
+   {
+    "file": "Q3 ins alloc final.xlsx",
+    "sheet": "Alloc",
+    "a": "C10",
+    "v": "521",
+    "line": 48
+   },
+   {
+    "file": "Q3 ins alloc.xlsx",
+    "sheet": "Alloc",
+    "a": "C10",
+    "v": "521",
+    "line": 48
+   }
+  ],
+  "from": "summary line 79",
+  "tok": "521"
+ },
+ {
+  "fid": "f21",
+  "claim": "Basis % :: data; `Basis %` is a raw float with full precision while `Monthly` is pre-rounded; the .eml is",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q3 ins alloc (1).xlsx",
+    "sheet": "Alloc",
+    "a": "E5",
+    "v": "Basis %",
+    "line": 11
+   },
+   {
+    "file": "Q3 ins alloc final.xlsx",
+    "sheet": "Alloc",
+    "a": "E5",
+    "v": "Basis %",
+    "line": 11
+   },
+   {
+    "file": "Q3 ins alloc.xlsx",
+    "sheet": "Alloc",
+    "a": "E5",
+    "v": "Basis %",
+    "line": 11
+   }
+  ],
+  "from": "summary line 96",
+  "tok": "Basis %"
+ },
+ {
+  "fid": "f22",
+  "claim": "Monthly :: data; `Basis %` is a raw float with full precision while `Monthly` is pre-rounded; the .eml is",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Oakmont_OwnerPackage_2025.xlsx",
+    "sheet": "Ins Alloc (from Marla)",
+    "a": "F4",
+    "v": "Monthly",
+    "line": 1133
+   },
+   {
+    "file": "Q3 ins alloc (1).xlsx",
+    "sheet": "Alloc",
+    "a": "G5",
+    "v": "Monthly",
+    "line": 13
+   },
+   {
+    "file": "Q3 ins alloc final.xlsx",
+    "sheet": "Alloc",
+    "a": "G5",
+    "v": "Monthly",
+    "line": 13
+   },
+   {
+    "file": "Q3 ins alloc.xlsx",
+    "sheet": "Alloc",
+    "a": "G5",
+    "v": "Monthly",
+    "line": 13
+   }
+  ],
+  "from": "summary line 96",
+  "tok": "Monthly"
+ },
+ {
+  "fid": "f23",
+  "claim": "COI tracker.xlsx :: `COI tracker.xlsx`, `holiday party signup.xlsx` (Dec 2024)",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "COI tracker.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 101",
+  "tok": "COI tracker.xlsx"
+ },
+ {
+  "fid": "f24",
+  "claim": "holiday party signup.xlsx :: `COI tracker.xlsx`, `holiday party signup.xlsx` (Dec 2024)",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "holiday party signup.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 101",
+  "tok": "holiday party signup.xlsx"
+ },
+ {
+  "fid": "f25",
+  "claim": "1,858,204.66 :: compound:** Exec Summary YTD revenue is keyed as 1,858,204.66 against 1,918,204.66 on the income statement",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Oakmont_OwnerPackage_2025.xlsx",
+    "sheet": "Exec Summary",
+    "a": "C4",
+    "v": "1858204.66",
+    "line": 74
+   }
+  ],
+  "from": "summary line 104",
+  "tok": "1,858,204.66"
+ },
+ {
+  "fid": "f26",
+  "claim": "1,918,204.66 :: compound:** Exec Summary YTD revenue is keyed as 1,858,204.66 against 1,918,204.66 on the income statement",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Oakmont_OwnerPackage_2025.xlsx",
+    "sheet": "IS Budget Comp",
+    "a": "G24",
+    "v": "1918204.66",
+    "line": 277
+   }
+  ],
+  "from": "summary line 104",
+  "tok": "1,918,204.66"
+ },
+ {
+  "fid": "f27",
+  "claim": "=AVERAGE(C2:C6)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Oakmont_OwnerPackage_2025.xlsx",
+    "sheet": "Sheet1",
+    "a": "E2",
+    "v": "=AVERAGE(C2:C6)",
+    "line": 1270,
+    "f": "AVERAGE(C2:C6)"
+   }
+  ],
+  "from": "tool_call 4",
+  "tok": "=AVERAGE(C2:C6)"
+ },
+ {
+  "fid": "f28",
+  "claim": "=SUM(C5:C12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "holiday party signup.xlsx",
+    "sheet": "Sheet1",
+    "a": "C13",
+    "v": "=SUM(C5:C12)",
+    "line": 50,
+    "f": "SUM(C5:C12)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(C5:C12)"
+ },
+ {
+  "fid": "f29",
+  "claim": "=SUM(D5:D12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "holiday party signup.xlsx",
+    "sheet": "Sheet1",
+    "a": "D13",
+    "v": "=SUM(D5:D12)",
+    "line": 51,
+    "f": "SUM(D5:D12)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(D5:D12)"
+ }
+]

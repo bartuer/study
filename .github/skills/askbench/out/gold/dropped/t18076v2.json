@@ -1,0 +1,242 @@
+[
+ {
+  "tok": "22",
+  "from": "turn 2",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "213,847",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "214,000",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 6",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "121,000",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "396",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$40,000",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,265",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,252",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "execute_python",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$22",
+  "from": "turn 14",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "396",
+  "from": "summary line 60",
+  "why": "unresolved"
+ },
+ {
+  "tok": "18",
+  "from": "summary line 70",
+  "why": "ambiguous:31"
+ },
+ {
+  "tok": "18",
+  "from": "summary line 74",
+  "why": "ambiguous:31"
+ },
+ {
+  "tok": "18",
+  "from": "summary line 75",
+  "why": "ambiguous:31"
+ },
+ {
+  "tok": "$20",
+  "from": "summary line 78",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "128",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1,280",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 85",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "18",
+  "from": "summary line 87",
+  "why": "ambiguous:31"
+ },
+ {
+  "tok": "2024.1",
+  "from": "summary line 92",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LTG-INT-042",
+  "from": "summary line 97",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "100",
+  "from": "summary line 98",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "372",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 98",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "18",
+  "from": "summary line 98",
+  "why": "ambiguous:31"
+ },
+ {
+  "tok": "1,265",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,252",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "22",
+  "from": "summary line 103",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "=SUM(E3:E{last})",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G3:G{last})",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(J3:J{last})",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E{r0}:E{last})",
+  "from": "tool_call 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G{r0}:G{last})",
+  "from": "tool_call 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(J{r0}:J{last})",
+  "from": "tool_call 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E{r0}:E{last})",
+  "from": "tool_call 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G{r0}:G{last})",
+  "from": "tool_call 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(J{r0}:J{last})",
+  "from": "tool_call 15",
+  "why": "unresolved"
+ }
+]

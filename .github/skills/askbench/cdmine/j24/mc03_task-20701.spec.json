@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc03_task-20701-q1",
+    "jclass": "J3",
+    "query": "Which employees on the current roster have approved time-off requests, and what are their department, shift, requested dates, and hours?",
+    "sql": "SELECT r.rowid AS _row_r, t.rowid AS _row_t, r.emp, r.name, r.dept, r.shift, t.employee_id, t.employee_name, t.start_date, t.end_date, t.hours_requested, t.status FROM master_schedule_2025_xlsx_roster r JOIN timeoffrequest_export_06052025_csv t ON t.employee_id = r.emp WHERE t.status = 'Approved' ORDER BY t.start_date, r.dept, r.name"
+  }
+]

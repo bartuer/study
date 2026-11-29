@@ -1,0 +1,7 @@
+[
+  {
+    "qid": "cd10_itbench_133-q1",
+    "jclass": "J5",
+    "sql": "WITH usage_by_app AS (SELECT app_id, SUM(monthly_active_users) AS annual_mau FROM query5input_xlsx_monthly_usage GROUP BY app_id) SELECT ad.rowid AS _row_ad, a.rowid AS _row_a, d.rowid AS _row_d, ad.department, ad.app_id, a.application_name, a.annual_subscription_cost, a.licensed_seats, u.annual_mau, d.headcount FROM query5input_xlsx_application_departments AS ad JOIN query5input_xlsx_applications AS a ON a.app_id = ad.app_id JOIN query5input_xlsx_departments AS d ON d.department = ad.department JOIN usage_by_app AS u ON u.app_id = ad.app_id ORDER BY ad.department, ad.app_id"
+  }
+]

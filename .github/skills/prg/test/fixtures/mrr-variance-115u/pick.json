@@ -1,0 +1,1 @@
+{"sqlname":"mrrdata_xlsx_consolidated_mrr_data_b2","filter":"","kind":"cite","sql":"SELECT t.rowid AS _row, t.* FROM \"mrrdata_xlsx_consolidated_mrr_data_b2\" t"}

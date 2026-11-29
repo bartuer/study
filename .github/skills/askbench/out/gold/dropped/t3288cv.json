@@ -1,0 +1,212 @@
+[
+ {
+  "tok": "#N/A",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.315",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1/Q2/Q3/Q4",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY25 - FY26",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "31.5",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1045",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "36",
+  "from": "turn 10",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "S:\\HR\\Compensation\\Budget\\FY26",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1045",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "trace.jsonl",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "named exactly",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "31.5",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "#N/A",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Adaptive_FY26_v2_SALARY ONLY",
+  "from": "summary line 58",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.0",
+  "from": "summary line 62",
+  "why": "ambiguous:47"
+ },
+ {
+  "tok": "4.0",
+  "from": "summary line 63",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "$3.75",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$0.00",
+  "from": "summary line 87",
+  "why": "ambiguous:55"
+ },
+ {
+  "tok": "Q2/Q3",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "31.5",
+  "from": "summary line 94",
+  "why": "unresolved"
+ },
+ {
+  "tok": "31.50",
+  "from": "summary line 95",
+  "why": "unresolved"
+ },
+ {
+  "tok": "31.5",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 101",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "11",
+  "from": "summary line 104",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 106",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "..._v4_KM edits.xlsx",
+  "from": "summary line 107",
+  "why": "unresolved"
+ },
+ {
+  "tok": "#N/A",
+  "from": "summary line 111",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15",
+  "from": "summary line 116",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "16",
+  "from": "summary line 120",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "17",
+  "from": "summary line 123",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "~$FY26 Headcount Forecast_v4_KM edits.xlsx",
+  "from": "summary line 123",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1045",
+  "from": "summary line 126",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1045",
+  "from": "summary line 127",
+  "why": "unresolved"
+ },
+ {
+  "tok": "19",
+  "from": "summary line 129",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "$1.56M",
+  "from": "summary line 133",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$2.09M",
+  "from": "summary line 133",
+  "why": "unresolved"
+ }
+]

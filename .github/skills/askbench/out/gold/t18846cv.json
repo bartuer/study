@@ -1,0 +1,381 @@
+[
+ {
+  "fid": "f1",
+  "claim": "[CHECK DD-214 - dates?] :: The Iwanski one still has a bracket in it — `[CHECK DD-214 - dates?]` — because the family thought he was discharged in '55 but the discharge paper said something different and we were waiting on the son to bring it in.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "iwanski obituary 1-13 rev2.docx",
+    "line": 5
+   }
+  ],
+  "from": "turn 8",
+  "tok": "[CHECK DD-214 - dates?]",
+  "also": [
+   "turn 9"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "$1,495 :: The range on the GPL — caskets $1,495 to $11,500 — I got by looking at the cheapest and most expensive rows on that sheet, so the Word doc was populated from the spreadsheet, but the spreadsheet never got updated back.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Casket inv.xlsx",
+    "sheet": "Caskets",
+    "a": "E10",
+    "v": "1495",
+    "line": 94
+   }
+  ],
+  "from": "turn 9",
+  "tok": "$1,495",
+  "also": [
+   "summary line 97"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "$11,500 :: The range on the GPL — caskets $1,495 to $11,500 — I got by looking at the cheapest and most expensive rows on that sheet, so the Word doc was populated from the spreadsheet, but the spreadsheet never got updated back.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Casket inv.xlsx",
+    "sheet": "Caskets",
+    "a": "E8",
+    "v": "11500",
+    "line": 75
+   }
+  ],
+  "from": "turn 9",
+  "tok": "$11,500",
+  "also": [
+   "summary line 97"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "$2,295 :: And the Brenner says $2,295 here and $2,495 on my inventory sheet, so one of those is wrong and the customer-facing one is the older number, which at least errs in the family's favor.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Casket inv.xlsx",
+    "sheet": "2023 count",
+    "a": "D4",
+    "v": "2295",
+    "line": 267
+   }
+  ],
+  "from": "turn 10",
+  "tok": "$2,295",
+  "also": [
+   "turn 12",
+   "summary line 56",
+   "summary line 58",
+   "summary line 103"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "$2,495 :: And the Brenner says $2,295 here and $2,495 on my inventory sheet, so one of those is wrong and the customer-facing one is the older number, which at least errs in the family's favor.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Casket inv.xlsx",
+    "sheet": "Caskets",
+    "a": "E4",
+    "v": "2495",
+    "line": 37
+   }
+  ],
+  "from": "turn 10",
+  "tok": "$2,495",
+  "also": [
+   "turn 11",
+   "turn 12",
+   "summary line 57"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "Matthews price sheet 2-1-25.xlsx :: **Open alongside** — `Matthews price sheet 2-1-25.xlsx`, which is the wholesale sheet Matthews emailed in February and I saved off the email; that's where my Cost column comes from and it's the only reason I'd know a Devon is still orderabl",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Matthews price sheet 2-1-25.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Matthews price sheet 2-1-25.xlsx",
+  "also": [
+   "summary line 71"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "GPL 1-1-2024.docx :: **Just living there** — `GPL 1-1-2024.docx`, last year's price list, which I have never deleted and which is a genuine hazard because the filenames sort next to each other.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "GPL 1-1-2024.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "GPL 1-1-2024.docx",
+  "also": [
+   "turn 16",
+   "summary line 93"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "Casket inv.xlsx :: If you did this reconciliation today, walk me through what actually changes in `Casket inv.xlsx` — and specifically what happens to the Devon, which is on the price list but not on your sheet, and the Grafton, which is on your sheet but not",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Casket inv.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Casket inv.xlsx",
+  "also": [
+   "turn 15",
+   "summary line 57",
+   "summary line 64"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "GPL 1-1-2025.docx :: **The two GPLs.** `GPL 1-1-2024.docx` and `GPL 1-1-2025.docx` sort right next to each other and every price in the 2024 one is wrong now.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "GPL 1-1-2025.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 16",
+  "tok": "GPL 1-1-2025.docx",
+  "also": [
+   "summary line 93",
+   "summary line 96"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "Casket price list 2025.docx :: `Casket price list 2025.docx` and $2,495 in `Casket inv.xlsx`.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Casket price list 2025.docx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 57",
+  "tok": "Casket price list 2025.docx"
+ },
+ {
+  "fid": "f11",
+  "claim": "3395 :: `Casket inv.xlsx` has \"Matthews / Grafton / 18ga, veteran emblem opt / retail 3395 / qty 2\", and",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Casket inv.xlsx",
+    "sheet": "Caskets",
+    "a": "E9",
+    "v": "3395",
+    "line": 85
+   }
+  ],
+  "from": "summary line 64",
+  "tok": "3395"
+ },
+ {
+  "fid": "f12",
+  "claim": "$2,595 :: $2,595, is not in the workbook at all (unstocked since 2023), and is still orderable — it is on",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Casket price list 2025.docx",
+    "line": 10
+   },
+   {
+    "file": "GPL 1-1-2025.docx",
+    "line": 6
+   }
+  ],
+  "from": "summary line 70",
+  "tok": "$2,595"
+ },
+ {
+  "fid": "f13",
+  "claim": "$735 :: `Matthews price sheet 2-1-25.xlsx` at $735 wholesale.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Matthews price sheet 2-1-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "E10",
+    "v": "735",
+    "line": 46
+   }
+  ],
+  "from": "summary line 71",
+  "tok": "$735",
+  "also": [
+   "summary line 73"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "15 :: row 15 column J holds a loose sentence — \"rental inserts on hand: 3  (ord 6 at a time)\" — that is",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Bergstrom obit FINAL.docx",
+    "line": 10
+   }
+  ],
+  "from": "summary line 82",
+  "tok": "15"
+ },
+ {
+  "fid": "f15",
+  "claim": "Urns :: - **The Urns \"ASK\" row is not a discrepancy.** `Urns` row 9: \"Veteran urn (flag case?)\", no material,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Casket price list 2025.docx",
+    "line": 18
+   },
+   {
+    "file": "GPL 1-1-2024.docx",
+    "line": 20
+   },
+   {
+    "file": "GPL 1-1-2025.docx",
+    "line": 36
+   }
+  ],
+  "from": "summary line 87",
+  "tok": "Urns"
+ },
+ {
+  "fid": "f16",
+  "claim": "995 :: the Word list and the Urns tab ($110/$125/$395/$525/$595/$995).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Casket inv.xlsx",
+    "sheet": "Urns",
+    "a": "D7",
+    "v": "995",
+    "line": 184
+   },
+   {
+    "file": "Matthews price sheet 2-1-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "D13",
+    "v": "995",
+    "line": 66
+   }
+  ],
+  "from": "summary line 92",
+  "tok": "995",
+  "also": [
+   "summary line 97"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "$110 :: \"CASKETS $1,495 to $11,500\" and \"URNS $110 to $995\" — those ranges were derived *from* the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Casket inv.xlsx",
+    "sheet": "Urns",
+    "a": "D6",
+    "v": "110",
+    "line": 178
+   }
+  ],
+  "from": "summary line 97",
+  "tok": "$110"
+ },
+ {
+  "fid": "f18",
+  "claim": "2995 :: - **The \"2023 count\" tab is dead** (a stale snapshot: Cameron 2995, Brenner 2295 etc.).",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Casket inv.xlsx",
+    "sheet": "2023 count",
+    "a": "D2",
+    "v": "2995",
+    "line": 259
+   }
+  ],
+  "from": "summary line 103",
+  "tok": "2995"
+ },
+ {
+  "fid": "f19",
+  "claim": "Last counted :: - **`Last counted` (4/8/2025) is the only trustworthy field in a row.** Nobody updates Qty when a",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Casket inv.xlsx",
+    "sheet": "Caskets",
+    "a": "H1",
+    "v": "Last counted",
+    "line": 11
+   },
+   {
+    "file": "Casket inv.xlsx",
+    "sheet": "Urns",
+    "a": "F1",
+    "v": "Last counted",
+    "line": 148
+   }
+  ],
+  "from": "summary line 106",
+  "tok": "Last counted"
+ },
+ {
+  "fid": "f20",
+  "claim": "=SUM(A1:A2)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Case Tracking MASTER.xlsx",
+    "sheet": "Sheet1",
+    "a": "A3",
+    "v": "=SUM(A1:A2)",
+    "line": 6,
+    "f": "SUM(A1:A2)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(A1:A2)"
+ },
+ {
+  "fid": "f21",
+  "claim": "=SUM(J2:J8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Case Tracking MASTER.xlsx",
+    "sheet": "2019",
+    "a": "J10",
+    "v": "=SUM(J2:J8)",
+    "line": 113,
+    "f": "SUM(J2:J8)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(J2:J8)"
+ }
+]

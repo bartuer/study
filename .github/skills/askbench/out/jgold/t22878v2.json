@@ -1,0 +1,286 @@
+[
+ {
+  "qid": "j1",
+  "query": "Which patients appear on both the 1-11-24 unbilled list and the 2024-01-04 tracker tab, and what reason is logged for each?",
+  "why": "Links the daily unbilled CSV bill status to the tracker's hold reason/notes for the same patient; each file holds only half of that picture.",
+  "model": "claude-opus-5",
+  "cached": 0,
+  "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.name AS csv_name, a.acct AS csv_acct, a.bill_stat AS csv_bill_stat, a.last_note_dt AS csv_last_note, b.patient AS tracker_patient, b.reason AS tracker_reason, b.days AS tracker_days, b.notes AS tracker_notes FROM unbilled_1_11_24_csv a JOIN unbilled_tracker_master_copy_xlsx_2024_01_04_unbilled b ON upper(replace(replace(a.name,' ',''),',','')) = upper(replace(replace(b.patient,' ',''),',','')) ORDER BY a.name",
+  "files": [
+   "UNBILLED 1-11-24.csv",
+   "Unbilled Tracker MASTER - Copy.xlsx"
+  ],
+  "tables": [
+   "unbilled_1_11_24_csv",
+   "unbilled_tracker_master_copy_xlsx_2024_01_04_unbilled"
+  ],
+  "rows": 1,
+  "addr": [
+   {
+    "file": "UNBILLED 1-11-24.csv",
+    "tbl": 2,
+    "r": 4,
+    "c": 3,
+    "v": "SEABROOK,MILDRED"
+   },
+   {
+    "file": "UNBILLED 1-11-24.csv",
+    "tbl": 2,
+    "r": 4,
+    "c": 1,
+    "v": "4455131"
+   },
+   {
+    "file": "UNBILLED 1-11-24.csv",
+    "tbl": 2,
+    "r": 4,
+    "c": 9,
+    "v": "UNCODED"
+   },
+   {
+    "file": "Unbilled Tracker MASTER - Copy.xlsx",
+    "sheet": "2024-01-04 unbilled",
+    "a": "C6",
+    "v": "SEABROOK, MILDRED"
+   },
+   {
+    "file": "Unbilled Tracker MASTER - Copy.xlsx",
+    "sheet": "2024-01-04 unbilled",
+    "a": "H6",
+    "v": "CODE"
+   },
+   {
+    "file": "Unbilled Tracker MASTER - Copy.xlsx",
+    "sheet": "2024-01-04 unbilled",
+    "a": "G6",
+    "v": "0"
+   }
+  ],
+  "edge": {
+   "a": {
+    "file": "UNBILLED 1-11-24.csv",
+    "tbl": "unbilled_1_11_24_csv",
+    "col": "name",
+    "name": "NAME",
+    "type": "s"
+   },
+   "b": {
+    "file": "Unbilled Tracker MASTER - Copy.xlsx",
+    "tbl": "unbilled_tracker_master_copy_xlsx_2024_01_04_unbilled",
+    "col": "patient",
+    "name": "Patient",
+    "type": "s"
+   },
+   "shared": 0,
+   "jaccard": 0,
+   "xtype": true,
+   "xname": true,
+   "exact_n": 0,
+   "norm_n": 1,
+   "norm": "upper(replace(replace(X,' ',''),',',''))",
+   "score": 8
+  }
+ },
+ {
+  "qid": "j2",
+  "query": "Which patients on the 1-11-24 unbilled list also show up on the 2024-01-04 unbilled tracker tab, and do the account numbers and total charges line up?",
+  "why": "Matches patient names across the UNBILLED 1-11-24.csv extract and the Unbilled Tracker MASTER tab; neither file alone shows both the billing status and the tracker reason/notes.",
+  "model": "claude-opus-5",
+  "cached": 0,
+  "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.name AS csv_name, a.acct AS csv_acct, a.tot_chg AS csv_total_chg, a.fc AS csv_fin_class, a.bill_stat AS csv_bill_stat, b.patient AS tracker_patient, b.acct AS tracker_acct, b.total_chg AS tracker_total_chg, b.fin_class AS tracker_fin_class, b.reason AS tracker_reason, b.notes AS tracker_notes FROM unbilled_1_11_24_csv a JOIN unbilled_tracker_master_copy_xlsx_2024_01_04_unbilled b ON upper(replace(replace(a.name,' ',''),',','')) = upper(replace(replace(b.patient,' ',''),',','')) ORDER BY a.name",
+  "files": [
+   "UNBILLED 1-11-24.csv",
+   "Unbilled Tracker MASTER - Copy.xlsx"
+  ],
+  "tables": [
+   "unbilled_1_11_24_csv",
+   "unbilled_tracker_master_copy_xlsx_2024_01_04_unbilled"
+  ],
+  "rows": 1,
+  "addr": [
+   {
+    "file": "UNBILLED 1-11-24.csv",
+    "tbl": 2,
+    "r": 4,
+    "c": 3,
+    "v": "SEABROOK,MILDRED"
+   },
+   {
+    "file": "UNBILLED 1-11-24.csv",
+    "tbl": 2,
+    "r": 4,
+    "c": 1,
+    "v": "4455131"
+   },
+   {
+    "file": "UNBILLED 1-11-24.csv",
+    "tbl": 2,
+    "r": 4,
+    "c": 8,
+    "v": "46462.97"
+   },
+   {
+    "file": "UNBILLED 1-11-24.csv",
+    "tbl": 2,
+    "r": 4,
+    "c": 7,
+    "v": "MDP"
+   },
+   {
+    "file": "UNBILLED 1-11-24.csv",
+    "tbl": 2,
+    "r": 4,
+    "c": 9,
+    "v": "UNCODED"
+   },
+   {
+    "file": "Unbilled Tracker MASTER - Copy.xlsx",
+    "sheet": "2024-01-04 unbilled",
+    "a": "C6",
+    "v": "SEABROOK, MILDRED"
+   },
+   {
+    "file": "Unbilled Tracker MASTER - Copy.xlsx",
+    "sheet": "2024-01-04 unbilled",
+    "a": "A6",
+    "v": "4455131"
+   },
+   {
+    "file": "Unbilled Tracker MASTER - Copy.xlsx",
+    "sheet": "2024-01-04 unbilled",
+    "a": "F6",
+    "v": "46462.97"
+   },
+   {
+    "file": "Unbilled Tracker MASTER - Copy.xlsx",
+    "sheet": "2024-01-04 unbilled",
+    "a": "E6",
+    "v": "MCD PEND"
+   },
+   {
+    "file": "Unbilled Tracker MASTER - Copy.xlsx",
+    "sheet": "2024-01-04 unbilled",
+    "a": "H6",
+    "v": "CODE"
+   }
+  ],
+  "edge": {
+   "a": {
+    "file": "UNBILLED 1-11-24.csv",
+    "tbl": "unbilled_1_11_24_csv",
+    "col": "name",
+    "name": "NAME",
+    "type": "s"
+   },
+   "b": {
+    "file": "Unbilled Tracker MASTER - Copy.xlsx",
+    "tbl": "unbilled_tracker_master_copy_xlsx_2024_01_04_unbilled",
+    "col": "patient",
+    "name": "Patient",
+    "type": "s"
+   },
+   "shared": 0,
+   "jaccard": 0,
+   "xtype": true,
+   "xname": true,
+   "exact_n": 0,
+   "norm_n": 1,
+   "norm": "upper(replace(replace(X,' ',''),',',''))",
+   "score": 8
+  }
+ },
+ {
+  "qid": "j3",
+  "query": "For accounts that are on both the 1-11-24 unbilled csv and the tracker's 2024-01-04 tab, pull the discharge dates from each so I can see if the tracker is stale.",
+  "why": "Compares discharge/aging info recorded in the csv extract versus the tracker workbook tab for the same patient, which requires both files.",
+  "model": "claude-opus-5",
+  "cached": 0,
+  "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.acct AS csv_acct, a.name AS csv_name, a.dis_dt AS csv_disch_dt, a.last_note_dt AS csv_last_note_dt, b.acct AS tracker_acct, b.patient AS tracker_patient, b.disch_dt AS tracker_disch_dt, b.days AS tracker_days, b.reason AS tracker_reason FROM unbilled_1_11_24_csv a JOIN unbilled_tracker_master_copy_xlsx_2024_01_04_unbilled b ON upper(replace(replace(a.name,' ',''),',','')) = upper(replace(replace(b.patient,' ',''),',','')) ORDER BY b.disch_dt",
+  "files": [
+   "UNBILLED 1-11-24.csv",
+   "Unbilled Tracker MASTER - Copy.xlsx"
+  ],
+  "tables": [
+   "unbilled_1_11_24_csv",
+   "unbilled_tracker_master_copy_xlsx_2024_01_04_unbilled"
+  ],
+  "rows": 1,
+  "addr": [
+   {
+    "file": "UNBILLED 1-11-24.csv",
+    "tbl": 2,
+    "r": 4,
+    "c": 1,
+    "v": "4455131"
+   },
+   {
+    "file": "UNBILLED 1-11-24.csv",
+    "tbl": 2,
+    "r": 4,
+    "c": 3,
+    "v": "SEABROOK,MILDRED"
+   },
+   {
+    "file": "UNBILLED 1-11-24.csv",
+    "tbl": 2,
+    "r": 4,
+    "c": 6,
+    "v": "01/04/24"
+   },
+   {
+    "file": "Unbilled Tracker MASTER - Copy.xlsx",
+    "sheet": "2024-01-04 unbilled",
+    "a": "A6",
+    "v": "4455131"
+   },
+   {
+    "file": "Unbilled Tracker MASTER - Copy.xlsx",
+    "sheet": "2024-01-04 unbilled",
+    "a": "C6",
+    "v": "SEABROOK, MILDRED"
+   },
+   {
+    "file": "Unbilled Tracker MASTER - Copy.xlsx",
+    "sheet": "2024-01-04 unbilled",
+    "a": "D6",
+    "v": "01/04/2024"
+   },
+   {
+    "file": "Unbilled Tracker MASTER - Copy.xlsx",
+    "sheet": "2024-01-04 unbilled",
+    "a": "G6",
+    "v": "0"
+   },
+   {
+    "file": "Unbilled Tracker MASTER - Copy.xlsx",
+    "sheet": "2024-01-04 unbilled",
+    "a": "H6",
+    "v": "CODE"
+   }
+  ],
+  "edge": {
+   "a": {
+    "file": "UNBILLED 1-11-24.csv",
+    "tbl": "unbilled_1_11_24_csv",
+    "col": "name",
+    "name": "NAME",
+    "type": "s"
+   },
+   "b": {
+    "file": "Unbilled Tracker MASTER - Copy.xlsx",
+    "tbl": "unbilled_tracker_master_copy_xlsx_2024_01_04_unbilled",
+    "col": "patient",
+    "name": "Patient",
+    "type": "s"
+   },
+   "shared": 0,
+   "jaccard": 0,
+   "xtype": true,
+   "xname": true,
+   "exact_n": 0,
+   "norm_n": 1,
+   "norm": "upper(replace(replace(X,' ',''),',',''))",
+   "score": 8
+  }
+ }
+]

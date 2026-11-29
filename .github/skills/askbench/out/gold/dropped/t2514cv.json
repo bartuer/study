@@ -1,0 +1,122 @@
+[
+ {
+  "tok": "$1,700",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6720",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6730",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "50",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6720",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6730",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MICROSOFT*M365 BUSINESS STD MSBILL.INFO 53.85",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "trace.jsonl",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$17.95",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$2,900",
+  "from": "summary line 73",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25-0007",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6410-IT",
+  "from": "summary line 90",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "6410-IT",
+  "from": "summary line 92",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "PO Log FY24 (DO NOT USE)",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet3",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Vendors",
+  "from": "summary line 102",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ULINE",
+  "from": "summary line 102",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "ZOOM.US 888-799-9666  $149.90",
+  "from": "summary line 105",
+  "why": "unresolved"
+ }
+]

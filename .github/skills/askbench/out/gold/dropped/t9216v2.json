@@ -1,0 +1,172 @@
+[
+ {
+  "tok": "12",
+  "from": "turn 4",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "_v2",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_v3",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Deb's copy of",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "COPY OF FY24 tracker (do not edit)",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=COUNTIF",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "-12",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "-12",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "portal confirmation OCT 11-4.png",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 16",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "14",
+  "from": "turn 16",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "-12",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2 OCT-DEC",
+  "from": "summary line 59",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1 JUL-SEP",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MONTHLY (old)",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q4 FY24 FINAL do not use",
+  "from": "summary line 64",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Presentation Log (old format)",
+  "from": "summary line 65",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 65",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 85",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "14",
+  "from": "summary line 85",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 92",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "Sept FY25",
+  "from": "summary line 97",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sept 2024",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=COUNTIF",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "198",
+  "from": "summary line 102",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".txt",
+  "from": "summary line 111",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,168 @@
+{
+  "schema": "purl.model-cost/1",
+  "asof": "2026-10-19",
+  "window": "2026-10-01..2026-10-19 (October MTD)",
+  "source": {
+    "usd": "aka.ms/MyAISpend Power BI by-model MTD (bin/copilot-quota.sh --spend-only)",
+    "calls": "cloud session_store session_usage.api_call_count, October, whole-session aggregates",
+    "quota_mult": "session_usage.cost / api_call_count (GHE premium_interactions units per call)"
+  },
+  "limits": {
+    "myaispend_usd_month": 2000,
+    "myaispend_ai_credits_month": 200000,
+    "ghe_premium_interactions_month": 1000000,
+    "ghe_reset": "2026-11-01"
+  },
+  "spend_mtd_usd": 9827.85,
+  "caveat": "usd_per_call = MyAISpend MTD $ / session-store calls; the two sources overlap imperfectly, so it is an estimate. calls < 300 is a weak sample. Quota units are NOT dollars: every GPT model costs 1 premium request per call, but dollars differ up to ~70x.",
+  "default_model": "gpt-6.1-sol",
+  "models": {
+    "gpt-5.6-sol": {
+      "label": "GPT-5.6 Sol",
+      "mtd_usd": 9619.3,
+      "calls": 180575,
+      "usd_per_call": 0.0533,
+      "quota_mult": 1.0,
+      "note": "former bench default; 99.5% of calls were /prg ask askbench runs Oct 4-10"
+    },
+    "gpt-6.1-sol": {
+      "label": "GPT-6.1 Sol",
+      "mtd_usd": 17.76,
+      "calls": 1288,
+      "usd_per_call": 0.0138,
+      "quota_mult": 1.0,
+      "note": "new default: rate card = gpt-6-sol with cache_read halved; ~2x cheaper per token than gpt-5.6-sol, ~4x per call on the /prg ask mix"
+    },
+    "gpt-6-sol": {
+      "label": "GPT-6 Sol",
+      "mtd_usd": 99.5,
+      "calls": 5647,
+      "usd_per_call": 0.0204,
+      "quota_mult": 1.0,
+      "note": "ssg-sim container legs (h4.28/h20/h30 Oct 13-16) are invisible to session_store; 5647 reqs from aserver telemetry, 2.04 AIU/req"
+    },
+    "gpt-6-astra": {
+      "label": "GPT-6 Astra",
+      "mtd_usd": 65.82,
+      "calls": 231,
+      "usd_per_call": 0.285,
+      "quota_mult": 0.92,
+      "note": "most expensive per call; weak sample"
+    },
+    "gpt-6-luna": {
+      "label": "GPT-6 Luna",
+      "mtd_usd": 0.93,
+      "calls": 54,
+      "usd_per_call": 0.0172,
+      "quota_mult": 1.0,
+      "note": "weak sample"
+    },
+    "gpt-5.6-luna": {
+      "label": "GPT-5.6 Luna",
+      "mtd_usd": 21.79,
+      "calls": 5422,
+      "usd_per_call": 0.004,
+      "quota_mult": 1.0,
+      "note": "cheapest GPT per call"
+    },
+    "mai-code-1.1-flash": {
+      "label": "MAI-Code-1.1-Flash",
+      "mtd_usd": 2.73,
+      "calls": 358,
+      "usd_per_call": 0.0076,
+      "quota_mult": 1.0,
+      "note": ""
+    },
+    "claude-opus-5-5": {
+      "label": "Claude Opus 5.5",
+      "mtd_usd": 0,
+      "calls": null,
+      "usd_per_call": 0,
+      "quota_mult": 0,
+      "note": "not in MyAISpend / GHE quota (other billing path)"
+    },
+    "dev-gpt56-sol": {
+      "label": "dev GPT-5.6 Sol",
+      "mtd_usd": 0,
+      "calls": null,
+      "usd_per_call": 0,
+      "quota_mult": 0,
+      "note": "substrate dev endpoint (prg-llm.sh default); not GHE-billed"
+    },
+    "gpt-54-mini": {
+      "label": "GPT-5.4 mini",
+      "mtd_usd": 0,
+      "calls": null,
+      "usd_per_call": 0,
+      "quota_mult": 0,
+      "note": "quota_mult 0 in session_usage"
+    }
+  },
+  "estimate": "usd = calls * models[m].usd_per_call ; premium = calls * models[m].quota_mult",
+  "rate_card": {
+    "unit": "AIU credits per 1M tokens (1 AIU = $0.01: myaispend 200k credits = $2000)",
+    "source": "session.shutdown modelMetrics.totalNanoAiu (1e9 nano = 1 AIU) vs tokenDetails, least-squares over every session on 27 boxes (WSL ~/.copilot + ssg-sim aserver events.jsonl), R2=1.0000 per model, 2026-10-19",
+    "models": {
+      "gpt-5.6-sol": {
+        "input": 400,
+        "cache_read": 40,
+        "cache_write": 500,
+        "output": 2000,
+        "n_sessions": 8554
+      },
+      "gpt-6-sol": {
+        "input": 200,
+        "cache_read": 20,
+        "cache_write": 250,
+        "output": 1000,
+        "n_sessions": 775
+      },
+      "gpt-6.1-sol": {
+        "input": 200,
+        "cache_read": 10,
+        "cache_write": 250,
+        "output": 1000,
+        "n_sessions": 343
+      },
+      "gpt-5.6-luna": {
+        "input": 20,
+        "cache_read": 2,
+        "cache_write": 25,
+        "output": 120,
+        "n_sessions": 395
+      },
+      "gpt-6-luna": {
+        "input": 10,
+        "cache_read": 1,
+        "cache_write": 12.5,
+        "output": 50,
+        "n_sessions": 47
+      }
+    },
+    "per_call_measured": {
+      "gpt-5.6-sol": {
+        "aiu_per_req": 10.19,
+        "cache_read": 49168,
+        "cache_write": 15030,
+        "output": 191,
+        "where": "WSL /prg ask sessions"
+      },
+      "gpt-6-sol": {
+        "aiu_per_req": 2.04,
+        "cache_read": 28827,
+        "cache_write": 4087,
+        "output": 445,
+        "where": "ssg-sim aserver h4/h20/h30"
+      },
+      "gpt-6.1-sol": {
+        "aiu_per_req": 2.52,
+        "cache_read": 63362,
+        "cache_write": 6254,
+        "output": 320,
+        "where": "WSL sessions"
+      }
+    },
+    "why": "gpt-6.1-sol = gpt-6-sol except cache_read is half (10 vs 20). gpt-5.6-sol is 2x gpt-6-sol on every token type. Same workload priced on 6.1 is ~14% below 6 (cache_read ~30% of the bill). The ~4x vs 5.6-sol = 2x rate card x ~2x cache_write share (cold prompt prefix per short /prg ask session: 15k cw/req = 74% of a 5.6 call).",
+    "routing_rule": "Pick by $/task, not by task difficulty. On GHE the newest sol is the cheapest AND best: gpt-6.1-sol for all GHE legs (easy /prg ask included). gpt-5.6-sol is dominated (2x price, lower score: h4.28 84.8% vs 6-sol 90.9%, 264 ERR over 64 gold250 iters). For truly cheap legs use Substrate dev-gpt56-sol (0.055 AIU/req) or luna, never GHE 5.6-sol. Short legs also pay a ~15k-token cache_write each (74% of a 5.6-sol call): batch questions per session to reuse the prefix."
+  }
+}

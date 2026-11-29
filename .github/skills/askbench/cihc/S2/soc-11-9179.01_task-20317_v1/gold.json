@@ -1,0 +1,108 @@
+[
+ {
+  "qid": "s2",
+  "query": "Build one sheet comparing Registered members (this quarter vs prior quarter) across the quarterly business reviews across all documents",
+  "sql": "SELECT 'StMargarets_QBR_Q1FY25.pdf' AS document, 'stmargarets_qbr_q1fy25_pdf' AS tbl, rowid AS _row, \"metric\" AS label, \"this_quarter\" AS \"This quarter\", \"prior_quarter\" AS \"Prior quarter\" FROM \"stmargarets_qbr_q1fy25_pdf\" WHERE rowid = 1\nUNION ALL\nSELECT 'StMargarets_QBR_Q2FY25_FINAL_v3.pdf' AS document, 'stmargarets_qbr_q2fy25_final_v3_pdf' AS tbl, rowid AS _row, \"metric\" AS label, \"this_quarter\" AS \"This quarter\", \"prior_quarter\" AS \"Prior quarter\" FROM \"stmargarets_qbr_q2fy25_final_v3_pdf\" WHERE rowid = 1\nUNION ALL\nSELECT 'StMargarets_QBR_Q3FY25_FINAL_v2.pdf' AS document, 'stmargarets_qbr_q3fy25_final_v2_pdf' AS tbl, rowid AS _row, \"metric\" AS label, \"this_quarter\" AS \"This quarter\", \"prior_quarter\" AS \"Prior quarter\" FROM \"stmargarets_qbr_q3fy25_final_v2_pdf\" WHERE rowid = 1\nORDER BY document",
+  "files": [
+   "StMargarets_QBR_Q1FY25.pdf",
+   "StMargarets_QBR_Q2FY25_FINAL_v3.pdf",
+   "StMargarets_QBR_Q3FY25_FINAL_v2.pdf"
+  ],
+  "tables": [
+   "stmargarets_qbr_q1fy25_pdf",
+   "stmargarets_qbr_q2fy25_final_v3_pdf",
+   "stmargarets_qbr_q3fy25_final_v2_pdf"
+  ],
+  "rows": [
+   {
+    "document": "StMargarets_QBR_Q1FY25.pdf",
+    "tbl": "stmargarets_qbr_q1fy25_pdf",
+    "_row": 1,
+    "label": "Registered members",
+    "This quarter": "1,571",
+    "Prior quarter": "1,544"
+   },
+   {
+    "document": "StMargarets_QBR_Q2FY25_FINAL_v3.pdf",
+    "tbl": "stmargarets_qbr_q2fy25_final_v3_pdf",
+    "_row": 1,
+    "label": "Registered members",
+    "This quarter": "1,602",
+    "Prior quarter": "1,571"
+   },
+   {
+    "document": "StMargarets_QBR_Q3FY25_FINAL_v2.pdf",
+    "tbl": "stmargarets_qbr_q3fy25_final_v2_pdf",
+    "_row": 1,
+    "label": "Registered members",
+    "This quarter": "1,634",
+    "Prior quarter": "1,602"
+   }
+  ],
+  "addr": [
+   {
+    "file": "StMargarets_QBR_Q1FY25.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 1,
+    "v": "Registered members"
+   },
+   {
+    "file": "StMargarets_QBR_Q1FY25.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 2,
+    "v": "1,571"
+   },
+   {
+    "file": "StMargarets_QBR_Q1FY25.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 3,
+    "v": "1,544"
+   },
+   {
+    "file": "StMargarets_QBR_Q2FY25_FINAL_v3.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 1,
+    "v": "Registered members"
+   },
+   {
+    "file": "StMargarets_QBR_Q2FY25_FINAL_v3.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 2,
+    "v": "1,602"
+   },
+   {
+    "file": "StMargarets_QBR_Q2FY25_FINAL_v3.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 3,
+    "v": "1,571"
+   },
+   {
+    "file": "StMargarets_QBR_Q3FY25_FINAL_v2.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 1,
+    "v": "Registered members"
+   },
+   {
+    "file": "StMargarets_QBR_Q3FY25_FINAL_v2.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 2,
+    "v": "1,634"
+   },
+   {
+    "file": "StMargarets_QBR_Q3FY25_FINAL_v2.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 3,
+    "v": "1,602"
+   }
+  ]
+ }
+]

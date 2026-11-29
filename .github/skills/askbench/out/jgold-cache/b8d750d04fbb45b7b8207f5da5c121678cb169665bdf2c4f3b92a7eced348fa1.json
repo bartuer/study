@@ -1,0 +1,19 @@
+{
+ "questions": [
+  {
+   "query": "Cross the critical tasks from the trace file against the F2 report's participants so I can see which hazard IDs each nurse and caregiver would be tested on \u2014 just the task, hazard ID, participant ID and group, nothing filled in yet.",
+   "sql": "SELECT tr.rowid AS _row_tr, p.rowid AS _row_p, tr.task_analysis_step, tr.hazard_id_jama, tr.observed_event_hf, p.id, p.\"group\", p.role_setting FROM use_error_to_hazard_trace_hf_2431_mcole_template_mr_filled_12_08_xlsx_trace tr JOIN hf_2431_formative2_report_signed_docx_appendix_a_participants p WHERE trim(coalesce(tr.hazard_id_jama,'')) <> '' ORDER BY tr.hazard_id_jama, p.id LIMIT 200",
+   "why": "Builds the empty validation session grid by crossing trace-file critical tasks (hazard IDs) with the F2 report participant roster \u2014 neither file alone has both tasks and participants."
+  },
+  {
+   "query": "For each critical task in the trace file, pull the matching row from the AMB-200 task analysis so I can see the task analysis step next to its hazard ID, harm and severity.",
+   "sql": "SELECT tr.rowid AS _row_tr, ta.rowid AS _row_ta, tr.task_analysis_step, tr.hazard_id_jama, tr.harm, tr.hf_severity, ta.step, ta.jama_id, ta.task_step, ta.potential_harm, ta.sev_1_5 FROM use_error_to_hazard_trace_hf_2431_mcole_template_mr_filled_12_08_xlsx_trace tr JOIN amb_200_use_related_task_analysis_rev4_working_xlsx_task_analysis ta ON upper(replace(trim(tr.task_analysis_step),' ','')) LIKE '%'||upper(replace(trim(ta.step),' ',''))||'%' WHERE trim(coalesce(tr.hazard_id_jama,'')) <> '' ORDER BY tr.hazard_id_jama LIMIT 200",
+   "why": "Links the HF trace file's task analysis step references to the actual AMB-200 task analysis rows; the hazard ID lives only in the trace and the step text/severity only in the workbook."
+  },
+  {
+   "query": "Go through the tags JT and I used in the F2 session notes in both master copies and show me each distinct tag with who noted it, so I can see which ones are really the same thing.",
+   "sql": "SELECT jt.rowid AS _row_jt, mr.rowid AS _row_mr, jt.tag AS jt_copy_tag, jt.noted_by AS jt_copy_noted_by, mr.tag AS master_tag, mr.noted_by AS master_noted_by, jt.pid, jt.task FROM hf_2431_homepump_formative2_notes_master_jt_copy_xlsx_session_notes jt JOIN hf_2431_homepump_formative2_notes_master_xlsx_session_notes mr ON jt.pid = mr.pid AND jt.task = mr.task AND jt.time_in_vid = mr.time_in_vid WHERE trim(coalesce(jt.tag,'')) <> '' ORDER BY jt.tag, jt.pid LIMIT 200",
+   "why": "Compares the tag vocabulary row-by-row across JT's copy and the MR master of the F2 notes; only by joining both files can near-duplicate tag spellings be identified."
+  }
+ ]
+}

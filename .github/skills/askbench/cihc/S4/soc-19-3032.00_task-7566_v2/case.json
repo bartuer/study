@@ -1,0 +1,25 @@
+{
+ "phase": "79/S4",
+ "case": "soc-19-3032.00_task-7566_v2",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-19-3032.00_task-7566_v2",
+ "class": "person",
+ "entity": "employees answering 2024-10-01..11",
+ "window": {
+  "t1": "2024-10-01",
+  "t2": "2024-10-11"
+ },
+ "qid": "s4-person",
+ "query": "Which employees (external data reference) have a verbatim recorded between 2024-10-01 and 2024-10-11 and a response-level record on the same day, and do the leader and location agree?",
+ "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.externaldatareference, a.leader_vlookup, a.location, b.externaldatareference, b.recordeddate, b.emp_leader, b.emp_location FROM ex24_verbatims_master_workingcopy_xlsx_raw_verbatims_10_14 a JOIN ex2024_responselevel_restricted_10_14_24_csv b ON a.externaldatareference=b.externaldatareference AND a.recordeddate=substr(b.recordeddate,1,10) WHERE b.recordeddate BETWEEN '2024-10-01' AND '2024-10-11 23:59:59'",
+ "files": [
+  "EX24_verbatims_MASTER_workingcopy.xlsx",
+  "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv"
+ ],
+ "tables": [
+  "ex24_verbatims_master_workingcopy_xlsx_raw_verbatims_10_14",
+  "ex2024_responselevel_restricted_10_14_24_csv"
+ ],
+ "gold": "gold.json",
+ "rows": 13,
+ "cells": 88
+}

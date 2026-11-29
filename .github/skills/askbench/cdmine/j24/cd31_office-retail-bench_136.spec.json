@@ -1,0 +1,7 @@
+[
+  {
+    "qid": "cd31_office-retail-bench_136-q1",
+    "jclass": "J5",
+    "sql": "SELECT s.rowid AS _row_s, a.rowid AS _row_a, f.rowid AS _row_f, s.shift_id, s.associate_id, a.pay_rate, s.date, s.shift_start, s.scheduled_hours, f.customer_traffic, f.forecast_sales FROM query8input_xlsx_schedule AS s JOIN query8input_xlsx_associates AS a ON a.associate_id = s.associate_id JOIN query8input_xlsx_hourly_forecast AS f ON f.date = s.date AND f.hour = s.shift_start ORDER BY s.date, s.shift_start, s.shift_id"
+  }
+]

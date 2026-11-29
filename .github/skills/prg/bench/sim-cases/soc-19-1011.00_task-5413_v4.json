@@ -1,0 +1,131 @@
+{
+  "id": "soc-19-1011.00_task-5413_v4",
+  "corpus_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-19-1011.00_task-5413_v4",
+  "query": "Sponsor kickoff call for an industry-funded nursery trial. The vendor's rep walks through\na deck and emails it as a PDF. The only description of the product I have to formulate\nwith is one slide in that deck, and the analysis table on it is a pasted image, so nothing\ncan be selected or copied. I keep the deck full-screen on the left monitor and my\ningredient matrix on the right and type the values across by hand while he is still\ntalking, because if I wait for the spec sheet it will not come. Same afternoon I send the\nvendor my standard list of everything the slide did not answer. Six months later the mill\nmixes 9.5 tons of feed off that row and 320 pigs eat it.\n\nFor each ingredient in \"JRM ingredient matrix MASTER (2-9-23 restored from version history).xlsx\" [matrix], total the avail_p values from \"JRM ingredient matrix MASTER.xlsx\" [matrix] for that ingredient, and put the total next to it.",
+  "expected": {
+    "chain": "bin2md --corpus -> schema.prg.json .fk[].join -> bin2md --query (rowid, JOIN + CAST aggregate) -> addressed cells",
+    "join": {
+      "L": "jrm_ingredient_matrix_master_2_9_23_restored_from_version_history_xlsx_matrix",
+      "file": "JRM ingredient matrix MASTER (2-9-23 restored from version history).xlsx",
+      "sheet": "matrix",
+      "key": "ingredient",
+      "R": "jrm_ingredient_matrix_master_xlsx_matrix",
+      "rfile": "JRM ingredient matrix MASTER.xlsx",
+      "rsheet": "matrix",
+      "rkey": "ingredient",
+      "num": "avail_p",
+      "jaccard": 0.833,
+      "shared": 15
+    },
+    "sql": "SELECT l.rowid AS _row, l.\"ingredient\" AS \"ingredient\", SUM(CAST(r.\"avail_p\" AS REAL)) AS agg, COUNT(r.rowid) AS n FROM \"jrm_ingredient_matrix_master_2_9_23_restored_from_version_history_xlsx_matrix\" l JOIN \"jrm_ingredient_matrix_master_xlsx_matrix\" r ON TRIM(l.\"ingredient\") = TRIM(r.\"ingredient\") WHERE r.\"avail_p\" IS NOT NULL GROUP BY l.rowid ORDER BY l.rowid",
+    "sheet": "matrix",
+    "file": "JRM ingredient matrix MASTER (2-9-23 restored from version history).xlsx",
+    "gold": [
+      {
+        "row": 1,
+        "a": "A5",
+        "key": "Corn, yellow dent",
+        "agg": 0.08,
+        "n": 1
+      },
+      {
+        "row": 2,
+        "a": "A6",
+        "key": "SBM, 47.5%",
+        "agg": 0.21,
+        "n": 1
+      },
+      {
+        "row": 3,
+        "a": "A7",
+        "key": "Whey permeate",
+        "agg": 0.55,
+        "n": 1
+      },
+      {
+        "row": 4,
+        "a": "A8",
+        "key": "Fish meal, menhaden select",
+        "agg": 2.6,
+        "n": 1
+      },
+      {
+        "row": 5,
+        "a": "A9",
+        "key": "Spray-dried plasma",
+        "agg": 1.1,
+        "n": 1
+      },
+      {
+        "row": 7,
+        "a": "A11",
+        "key": "L-Lys HCl",
+        "agg": 0.0,
+        "n": 1
+      },
+      {
+        "row": 8,
+        "a": "A12",
+        "key": "DL-Met",
+        "agg": 0.0,
+        "n": 1
+      },
+      {
+        "row": 9,
+        "a": "A13",
+        "key": "L-Thr",
+        "agg": 0.0,
+        "n": 1
+      },
+      {
+        "row": 10,
+        "a": "A14",
+        "key": "L-Trp",
+        "agg": 0.0,
+        "n": 1
+      },
+      {
+        "row": 11,
+        "a": "A15",
+        "key": "Soybean oil",
+        "agg": 0.0,
+        "n": 1
+      },
+      {
+        "row": 12,
+        "a": "A16",
+        "key": "Limestone",
+        "agg": 0.0,
+        "n": 1
+      },
+      {
+        "row": 13,
+        "a": "A17",
+        "key": "Monocalcium P",
+        "agg": 21.0,
+        "n": 1
+      },
+      {
+        "row": 14,
+        "a": "A18",
+        "key": "Salt",
+        "agg": 0.0,
+        "n": 1
+      },
+      {
+        "row": 15,
+        "a": "A19",
+        "key": "VTM premix (nursery)",
+        "agg": 0.0,
+        "n": 1
+      },
+      {
+        "row": 17,
+        "a": "A21",
+        "key": "Fibrx-35",
+        "agg": 0.1,
+        "n": 1
+      }
+    ]
+  }
+}

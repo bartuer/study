@@ -1,0 +1,147 @@
+[
+ {
+  "tok": "20",
+  "from": "turn 2",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "S:\\Pharmacy\\Quality\\Med Safety\\Recalls",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "45",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FW URGENT ACTION REQUIRED - Pinnacle Sterile Solutions LLC...eml",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".eml",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "scan0091.pdf",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11",
+  "from": "turn 15",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "100",
+  "from": "turn 15",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "60",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "45",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 17",
+  "why": "ambiguous:43"
+ },
+ {
+  "tok": "10",
+  "from": "turn 17",
+  "why": "ambiguous:43"
+ },
+ {
+  "tok": "BX/10",
+  "from": "turn 17",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "10",
+  "from": "turn 18",
+  "why": "ambiguous:43"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 74",
+  "why": "ambiguous:43"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 75",
+  "why": "ambiguous:43"
+ },
+ {
+  "tok": "BX/10",
+  "from": "summary line 83",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 85",
+  "why": "ambiguous:43"
+ },
+ {
+  "tok": "ED-OMNI-B",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11",
+  "from": "summary line 95",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "~$Med Recall Log FY25 (DR).xlsx",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11",
+  "from": "summary line 103",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "23",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "\"AUG paste \"",
+  "from": "summary line 114",
+  "why": "unresolved"
+ }
+]

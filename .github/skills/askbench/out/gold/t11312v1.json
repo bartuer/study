@@ -1,0 +1,287 @@
+[
+ {
+  "fid": "f1",
+  "claim": "200 :: Anything over 200% of the 12-month average or under 50% gets kicked out, and it has to be cleared before the bill run on the 15th or the code 41s bill estimated and then customer service is dealing with it, not me.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "cyc2_exception_090924.pdf",
+    "line": 3
+   },
+   {
+    "file": "cyc2_exception_101024.pdf",
+    "line": 3
+   },
+   {
+    "file": "exception reg aug.pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 2",
+  "tok": "200",
+  "also": [
+   "turn 2",
+   "turn 3"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "18 :: One, the register has the 12-month average and the percent variance on it, and I don't carry those into my sheet — no room and I'm already typing enough — so when Dana in customer service calls me in December asking why 18 River Rd got a 40",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "cyc2_exception_101024.pdf",
+    "line": 3
+   },
+   {
+    "file": "exception reg aug.pdf",
+    "line": 3
+   },
+   {
+    "file": "pit list sent to ron 11-2023.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 3",
+  "tok": "18",
+  "also": [
+   "summary line 66",
+   "summary line 94"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "845 :: Last one was maybe a week and a half ago — Dana called, not emailed, about 845 Grand Ave.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "cyc2_exception_101024.pdf",
+    "line": 3
+   },
+   {
+    "file": "pit list sent to ron 11-2023.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 5",
+  "tok": "845",
+  "also": [
+   "summary line 58"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "Highlow_recheck.xlsx :: And would you actually want it to end up as a tab in `Highlow_recheck.xlsx`, or somewhere else entirely?",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Highlow_recheck.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 9",
+  "tok": "Highlow_recheck.xlsx"
+ },
+ {
+  "fid": "f5",
+  "claim": "Highlow_recheck - Copy.xlsx :: - **`Highlow_recheck - Copy.xlsx`** — reference, and only by accident.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Highlow_recheck - Copy.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Highlow_recheck - Copy.xlsx",
+  "also": [
+   "turn 16",
+   "turn 18",
+   "summary line 65"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "88 :: And it'll miss ones that matter, because a bad pit that still reads fine never flags. 88 Quarry Rd has no lid on it — somebody took it, it's a hole in a field, that's a liability — and it reads perfect every month, so it will not be on your",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "cyc2_exception_090924.pdf",
+    "line": 3
+   },
+   {
+    "file": "cyc2_exception_101024.pdf",
+    "line": 3
+   },
+   {
+    "file": "pit list sent to ron 11-2023.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 14",
+  "tok": "88",
+  "also": [
+   "turn 16",
+   "turn 18",
+   "summary line 57",
+   "summary line 61"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "12318 :: It contains three July rows the shared file does not (12318 19 SYCAMORE CIR, 12690 41 HILLCREST",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Highlow_recheck - Copy.xlsx",
+    "sheet": "July",
+    "a": "A6",
+    "v": "12318",
+    "line": 421
+   }
+  ],
+  "from": "summary line 66",
+  "tok": "12318"
+ },
+ {
+  "fid": "f8",
+  "claim": "12690 :: It contains three July rows the shared file does not (12318 19 SYCAMORE CIR, 12690 41 HILLCREST",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Highlow_recheck - Copy.xlsx",
+    "sheet": "July",
+    "a": "A7",
+    "v": "12690",
+    "line": 431
+   }
+  ],
+  "from": "summary line 66",
+  "tok": "12690"
+ },
+ {
+  "fid": "f9",
+  "claim": "13114 :: DR, 13114 9 TOWNSEND ALY — the last two carrying codes 41 and 42) and it is **missing August,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Highlow_recheck - Copy.xlsx",
+    "sheet": "July",
+    "a": "A8",
+    "v": "13114",
+    "line": 442
+   }
+  ],
+  "from": "summary line 67",
+  "tok": "13114"
+ },
+ {
+  "fid": "f10",
+  "claim": "42 :: DR, 13114 9 TOWNSEND ALY — the last two carrying codes 41 and 42) and it is **missing August,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Highlow_recheck - Copy.xlsx",
+    "sheet": "July",
+    "a": "I8",
+    "v": "42",
+    "line": 449
+   },
+   {
+    "file": "Highlow_recheck - Copy.xlsx",
+    "sheet": "codes",
+    "a": "A7",
+    "v": "42",
+    "line": 471
+   },
+   {
+    "file": "Highlow_recheck.xlsx",
+    "sheet": "codes",
+    "a": "A7",
+    "v": "42",
+    "line": 651
+   }
+  ],
+  "from": "summary line 67",
+  "tok": "42",
+  "also": [
+   "summary line 82"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "43 :: 32, 41, 42, 43, 47 — 21 and 47 are not on that tab at all.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Highlow_recheck - Copy.xlsx",
+    "sheet": "codes",
+    "a": "A8",
+    "v": "43",
+    "line": 473
+   },
+   {
+    "file": "Highlow_recheck.xlsx",
+    "sheet": "codes",
+    "a": "A8",
+    "v": "43",
+    "line": 653
+   }
+  ],
+  "from": "summary line 82",
+  "tok": "43"
+ },
+ {
+  "fid": "f12",
+  "claim": "47 :: 32, 41, 42, 43, 47 — 21 and 47 are not on that tab at all.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Highlow_recheck - Copy.xlsx",
+    "sheet": "JUNE 2024",
+    "a": "I4",
+    "v": "47",
+    "line": 348
+   },
+   {
+    "file": "Highlow_recheck - Copy.xlsx",
+    "sheet": "codes",
+    "a": "A9",
+    "v": "47",
+    "line": 475
+   },
+   {
+    "file": "Highlow_recheck.xlsx",
+    "sheet": "JUNE 2024",
+    "a": "I4",
+    "v": "47",
+    "line": 348
+   },
+   {
+    "file": "Highlow_recheck.xlsx",
+    "sheet": "codes",
+    "a": "A9",
+    "v": "47",
+    "line": 655
+   }
+  ],
+  "from": "summary line 82",
+  "tok": "47",
+  "also": [
+   "summary line 82"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "pit list sent to ron 11-2023.txt :: - **Last year's list is dirty and must be filtered, not copied.** `pit list sent to ron 11-2023.txt`",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "pit list sent to ron 11-2023.txt",
+    "line": 2
+   }
+  ],
+  "from": "summary line 92",
+  "tok": "pit list sent to ron 11-2023.txt"
+ }
+]

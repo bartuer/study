@@ -1,0 +1,700 @@
+[
+ {
+  "fid": "f1",
+  "claim": "4100 :: Rick's email doesn't say \"from Dept 4400 Shift 2 to Dept 4100 Shift 1,\" it says \"Wei-Lin's coming to days.\" I have to go look up what department days actually is and what his current one is before I can fill the row.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "report(3).csv",
+    "line": 3746
+   }
+  ],
+  "from": "turn 4",
+  "tok": "4100"
+ },
+ {
+  "fid": "f2",
+  "claim": "401 :: The 401(k) deferral changes don't come from HR at all — Fidelity posts a file on the plan sponsor site, I download it every Monday, and it's a CSV of everybody who changed their percentage on the participant website.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DeferralChangeRpt_20250127.csv",
+    "line": 129
+   }
+  ],
+  "from": "turn 5",
+  "tok": "401"
+ },
+ {
+  "fid": "f3",
+  "claim": "41.25 :: And when I'm doing a termination I pull the accrual balance report out of UKG to get the PTO hours, which is where the 41.25 for Duffey came from — I don't take the number from the manager, I take it from that report.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Payroll Change Log 2025.xlsx",
+    "sheet": "TERMS - checklist",
+    "a": "E2",
+    "v": "41.25",
+    "line": 276
+   },
+   {
+    "file": "Payroll Change Log 2025.xlsx",
+    "sheet": "TERMS - checklist",
+    "a": "F2",
+    "v": "41.25",
+    "line": 277
+   }
+  ],
+  "from": "turn 5",
+  "tok": "41.25"
+ },
+ {
+  "fid": "f4",
+  "claim": "130 :: The UKG report is \"active employees with badge,\" so it leaves out everybody salaried exempt — that's roughly 130 people who show up as \"in ADP, not in UKG\" every single time I run it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "report(3).csv",
+    "line": 3588
+   },
+   {
+    "file": "report(3).csv",
+    "line": 3726
+   },
+   {
+    "file": "report(3).csv",
+    "line": 3850
+   }
+  ],
+  "from": "turn 9",
+  "tok": "130",
+  "also": [
+   "turn 10",
+   "turn 11",
+   "turn 21"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "report(3).csv :: Both land in my Downloads folder with names like `EmployeeRoster_20241218_1041.xlsx` and `report(3).csv`, and I don't rename them.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "report(3).csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 10",
+  "tok": "report(3).csv",
+  "also": [
+   "turn 14",
+   "turn 17"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "Payroll Change Log 2025.xlsx :: **On the shared drive** (not the desktop): `Payroll Change Log 2025.xlsx`, the one from earlier.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Payroll Change Log 2025.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Payroll Change Log 2025.xlsx"
+ },
+ {
+  "fid": "f7",
+  "claim": "roster compare sept.xlsx :: - `roster compare sept.xlsx` — **debris.** I would not open that.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "roster compare sept.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "roster compare sept.xlsx"
+ },
+ {
+  "fid": "f8",
+  "claim": "Total Employees: 640 :: a trailing blank row and a `Total Employees: 640` footer row that must not be treated as data.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "EmployeeRoster_20250129_0906.xlsx",
+    "sheet": "Employee Roster",
+    "a": "A648",
+    "v": "Total Employees: 640",
+    "line": 7121
+   }
+  ],
+  "from": "summary line 56",
+  "tok": "Total Employees: 640"
+ },
+ {
+  "fid": "f9",
+  "claim": "Emp ID :: - **UKG `Emp ID` is text with leading zeros (`009277`); ADP `Position ID` is numeric (`9277`).**",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "ukg",
+    "a": "A4",
+    "v": "Emp ID",
+    "line": 7758
+   },
+   {
+    "file": "roster compare sept.xlsx",
+    "sheet": "Sheet2",
+    "a": "A1",
+    "v": "Emp ID",
+    "line": 6994
+   }
+  ],
+  "from": "summary line 57",
+  "tok": "Emp ID",
+  "also": [
+   "summary line 63"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "009277 :: - **UKG `Emp ID` is text with leading zeros (`009277`); ADP `Position ID` is numeric (`9277`).**",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "ukg",
+    "a": "A5",
+    "v": "9277",
+    "line": 7765
+   },
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "compare",
+    "a": "A7",
+    "v": "9277",
+    "line": 11763
+   }
+  ],
+  "from": "summary line 57",
+  "tok": "009277",
+  "also": [
+   "summary line 57"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "Position ID :: - **UKG `Emp ID` is text with leading zeros (`009277`); ADP `Position ID` is numeric (`9277`).**",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "EmployeeRoster_20250129_0906.xlsx",
+    "sheet": "Employee Roster",
+    "a": "A6",
+    "v": "Position ID",
+    "line": 8
+   },
+   {
+    "file": "Payroll Change Log 2025.xlsx",
+    "sheet": "Sheet1",
+    "a": "A3",
+    "v": "Position ID",
+    "line": 330
+   },
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "adp",
+    "a": "A6",
+    "v": "Position ID",
+    "line": 8
+   },
+   {
+    "file": "roster compare sept.xlsx",
+    "sheet": "Sheet1",
+    "a": "A1",
+    "v": "Position ID",
+    "line": 4
+   }
+  ],
+  "from": "summary line 57",
+  "tok": "Position ID",
+  "also": [
+   "summary line 66"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "4173 :: Meade, Ronnie = UKG `4173` / ADP `10188`; Riffle, Carl = UKG `4012` / ADP `9080`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "ukg",
+    "a": "A246",
+    "v": "4173",
+    "line": 9452
+   }
+  ],
+  "from": "summary line 64",
+  "tok": "4173"
+ },
+ {
+  "fid": "f13",
+  "claim": "10188 :: Meade, Ronnie = UKG `4173` / ADP `10188`; Riffle, Carl = UKG `4012` / ADP `9080`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "compare",
+    "a": "A326",
+    "v": "10188",
+    "line": 13757
+   }
+  ],
+  "from": "summary line 64",
+  "tok": "10188"
+ },
+ {
+  "fid": "f14",
+  "claim": "4012 :: Meade, Ronnie = UKG `4173` / ADP `10188`; Riffle, Carl = UKG `4012` / ADP `9080`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "ukg",
+    "a": "A337",
+    "v": "4012",
+    "line": 10089
+   }
+  ],
+  "from": "summary line 64",
+  "tok": "4012"
+ },
+ {
+  "fid": "f15",
+  "claim": "9080 :: Meade, Ronnie = UKG `4173` / ADP `10188`; Riffle, Carl = UKG `4012` / ADP `9080`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "compare",
+    "a": "A441",
+    "v": "9080",
+    "line": 14472
+   }
+  ],
+  "from": "summary line 64",
+  "tok": "9080"
+ },
+ {
+  "fid": "f16",
+  "claim": "Badge :: UKG `Badge` to ADP `Position ID` does *not* fix this either — the badge field and the ID field",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Payroll Change Log 2025.xlsx",
+    "sheet": "TERMS - checklist",
+    "a": "K1",
+    "v": "Badge",
+    "line": 270
+   },
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "ukg",
+    "a": "B4",
+    "v": "Badge",
+    "line": 7759
+   },
+   {
+    "file": "roster compare sept.xlsx",
+    "sheet": "Sheet2",
+    "a": "B1",
+    "v": "Badge",
+    "line": 6995
+   }
+  ],
+  "from": "summary line 66",
+  "tok": "Badge"
+ },
+ {
+  "fid": "f17",
+  "claim": "Alvarez, Katherine :: and both files contain genuine duplicate names (two different `Alvarez, Katherine`, EEIDs 9201 and",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "ukg",
+    "a": "C7",
+    "v": "Alvarez, Katherine",
+    "line": 7781
+   },
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "ukg",
+    "a": "C8",
+    "v": "Alvarez, Katherine",
+    "line": 7788
+   },
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "compare",
+    "a": "B10",
+    "v": "Alvarez, Katherine",
+    "line": 11783
+   },
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "compare",
+    "a": "B11",
+    "v": "Alvarez, Katherine",
+    "line": 11789
+   },
+   {
+    "file": "roster compare sept.xlsx",
+    "sheet": "Sheet2",
+    "a": "C4",
+    "v": "Alvarez, Katherine",
+    "line": 7017
+   },
+   {
+    "file": "roster compare sept.xlsx",
+    "sheet": "Sheet2",
+    "a": "C5",
+    "v": "Alvarez, Katherine",
+    "line": 7024
+   }
+  ],
+  "from": "summary line 70",
+  "tok": "Alvarez, Katherine"
+ },
+ {
+  "fid": "f18",
+  "claim": "9201 :: and both files contain genuine duplicate names (two different `Alvarez, Katherine`, EEIDs 9201 and",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "ukg",
+    "a": "A7",
+    "v": "9201",
+    "line": 7779
+   },
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "compare",
+    "a": "A10",
+    "v": "9201",
+    "line": 11782
+   }
+  ],
+  "from": "summary line 70",
+  "tok": "9201"
+ },
+ {
+  "fid": "f19",
+  "claim": "9564 :: 9564; two `Adkins` and five `Zickefoose` surnames).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "ukg",
+    "a": "A8",
+    "v": "9564",
+    "line": 7786
+   },
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "compare",
+    "a": "A11",
+    "v": "9564",
+    "line": 11788
+   }
+  ],
+  "from": "summary line 71",
+  "tok": "9564"
+ },
+ {
+  "fid": "f20",
+  "claim": "Last Name :: - **Name formats disagree**: ADP has separate `Last Name`/`First Name`; UKG has a single `Name` field",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "EmployeeRoster_20250129_0906.xlsx",
+    "sheet": "Employee Roster",
+    "a": "B6",
+    "v": "Last Name",
+    "line": 9
+   },
+   {
+    "file": "Payroll Change Log 2025.xlsx",
+    "sheet": "PP 2025",
+    "a": "D1",
+    "v": "Last Name",
+    "line": 7
+   },
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "adp",
+    "a": "B6",
+    "v": "Last Name",
+    "line": 9
+   },
+   {
+    "file": "roster compare sept.xlsx",
+    "sheet": "Sheet1",
+    "a": "B1",
+    "v": "Last Name",
+    "line": 5
+   }
+  ],
+  "from": "summary line 72",
+  "tok": "Last Name"
+ },
+ {
+  "fid": "f21",
+  "claim": "First Name :: - **Name formats disagree**: ADP has separate `Last Name`/`First Name`; UKG has a single `Name` field",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "EmployeeRoster_20250129_0906.xlsx",
+    "sheet": "Employee Roster",
+    "a": "C6",
+    "v": "First Name",
+    "line": 10
+   },
+   {
+    "file": "Payroll Change Log 2025.xlsx",
+    "sheet": "PP 2025",
+    "a": "E1",
+    "v": "First Name",
+    "line": 8
+   },
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "adp",
+    "a": "C6",
+    "v": "First Name",
+    "line": 10
+   },
+   {
+    "file": "roster compare sept.xlsx",
+    "sheet": "Sheet1",
+    "a": "C1",
+    "v": "First Name",
+    "line": 6
+   }
+  ],
+  "from": "summary line 72",
+  "tok": "First Name"
+ },
+ {
+  "fid": "f22",
+  "claim": "Name :: - **Name formats disagree**: ADP has separate `Last Name`/`First Name`; UKG has a single `Name` field",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Payroll Change Log 2025.xlsx",
+    "sheet": "2024 Changes",
+    "a": "C1",
+    "v": "Name",
+    "line": 195
+   },
+   {
+    "file": "Payroll Change Log 2025.xlsx",
+    "sheet": "TERMS - checklist",
+    "a": "B1",
+    "v": "Name",
+    "line": 261
+   },
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "ukg",
+    "a": "C4",
+    "v": "Name",
+    "line": 7760
+   },
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "compare",
+    "a": "B5",
+    "v": "Name",
+    "line": 11750
+   },
+   {
+    "file": "roster compare sept.xlsx",
+    "sheet": "Sheet2",
+    "a": "C1",
+    "v": "Name",
+    "line": 6996
+   }
+  ],
+  "from": "summary line 72",
+  "tok": "Name"
+ },
+ {
+  "fid": "f23",
+  "claim": "Home Department :: pulls will show a different ADP `Home Department` than UKG `Home Labor Acct`; that is the two",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "EmployeeRoster_20250129_0906.xlsx",
+    "sheet": "Employee Roster",
+    "a": "I6",
+    "v": "Home Department",
+    "line": 16
+   },
+   {
+    "file": "Payroll Change Log 2025.xlsx",
+    "sheet": "Sheet1",
+    "a": "A4",
+    "v": "Home Department",
+    "line": 332
+   },
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "adp",
+    "a": "I6",
+    "v": "Home Department",
+    "line": 16
+   },
+   {
+    "file": "roster compare sept.xlsx",
+    "sheet": "Sheet1",
+    "a": "I1",
+    "v": "Home Department",
+    "line": 12
+   }
+  ],
+  "from": "summary line 83",
+  "tok": "Home Department"
+ },
+ {
+  "fid": "f24",
+  "claim": "Home Labor Acct :: pulls will show a different ADP `Home Department` than UKG `Home Labor Acct`; that is the two",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "ukg",
+    "a": "E4",
+    "v": "Home Labor Acct",
+    "line": 7762
+   },
+   {
+    "file": "roster compare sept.xlsx",
+    "sheet": "Sheet2",
+    "a": "E1",
+    "v": "Home Labor Acct",
+    "line": 6998
+   }
+  ],
+  "from": "summary line 83",
+  "tok": "Home Labor Acct"
+ },
+ {
+  "fid": "f25",
+  "claim": "9530 :: In the 1/29 data: Dunlap (9530, termed 02/20/2024), Ortiz (9187, termed 09/01/2024),",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "compare",
+    "a": "A143",
+    "v": "9530",
+    "line": 12612
+   }
+  ],
+  "from": "summary line 87",
+  "tok": "9530"
+ },
+ {
+  "fid": "f26",
+  "claim": "9187 :: In the 1/29 data: Dunlap (9530, termed 02/20/2024), Ortiz (9187, termed 09/01/2024),",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "compare",
+    "a": "A375",
+    "v": "9187",
+    "line": 14060
+   }
+  ],
+  "from": "summary line 87",
+  "tok": "9187"
+ },
+ {
+  "fid": "f27",
+  "claim": "9251 :: Mullins (9251, termed 11/14/2024).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "compare",
+    "a": "A349",
+    "v": "9251",
+    "line": 13898
+   }
+  ],
+  "from": "summary line 88",
+  "tok": "9251"
+ },
+ {
+  "fid": "f28",
+  "claim": "Inactive :: Active **hourly** in ADP and missing or `Inactive` in UKG — cannot punch, is not accruing.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "ukg",
+    "a": "D483",
+    "v": "Inactive",
+    "line": 11114
+   }
+  ],
+  "from": "summary line 89",
+  "tok": "Inactive",
+  "also": [
+   "summary line 90"
+  ]
+ },
+ {
+  "fid": "f29",
+  "claim": "10214 :: In the 1/29 data: Whitt, Danny (10214) is `Inactive` in UKG; and hourly PLT1 names absent from",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "ukg",
+    "a": "A483",
+    "v": "10214",
+    "line": 11111
+   },
+   {
+    "file": "roster compare 12-18.xlsx",
+    "sheet": "compare",
+    "a": "A619",
+    "v": "10214",
+    "line": 15574
+   }
+  ],
+  "from": "summary line 90",
+  "tok": "10214"
+ },
+ {
+  "fid": "f30",
+  "claim": "120 :: 13 badge people, the ~120 salaried) and check the count.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "report(3).csv",
+    "line": 3496
+   }
+  ],
+  "from": "summary line 103",
+  "tok": "120"
+ }
+]

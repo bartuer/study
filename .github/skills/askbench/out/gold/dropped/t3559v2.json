@@ -1,0 +1,82 @@
+[
+ {
+  "tok": "0.4472",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "N:\\Projects\\22-4471 NEUT2\\",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "06 - Instrumentation",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Instruments (old)",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".msg",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "word",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "read",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "light",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "38 m",
+  "from": "summary line 96",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "TW wake freq calc",
+  "from": "summary line 116",
+  "why": "unresolved"
+ }
+]

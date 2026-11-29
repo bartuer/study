@@ -1,0 +1,513 @@
+[
+ {
+  "fid": "f1",
+  "claim": "118535 :: WK 07 row 2 says \"rev 2 updated 2/13 8am RS — added 118535 sample shot / moved Grote to P-05.\" So the Monday build isn't the only time you're in that tab.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "wo_open_export_021224.csv",
+    "line": 473
+   }
+  ],
+  "from": "turn 2",
+  "tok": "118535"
+ },
+ {
+  "fid": "f2",
+  "claim": "92 :: Eighty-five percent, which is a number I made up years ago from watching that press — the standard in DELMIAworks says something closer to 92 and it has never once been right for that tool.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DPR 11-6-23 REVISED.xlsx",
+    "sheet": "11-06-23",
+    "a": "H31",
+    "v": "92",
+    "line": 292
+   },
+   {
+    "file": "DPR 12-22-23.xlsx",
+    "sheet": "12-22-23",
+    "a": "H9",
+    "v": "92",
+    "line": 65
+   },
+   {
+    "file": "DPR 12-22-23.xlsx",
+    "sheet": "12-22-23",
+    "a": "H37",
+    "v": "92",
+    "line": 361
+   },
+   {
+    "file": "DPR 12-7-23.xlsx",
+    "sheet": "12-07-23",
+    "a": "H36",
+    "v": "92",
+    "line": 351
+   },
+   {
+    "file": "Daily Prod Report 10-30-23 (1).xlsx",
+    "sheet": "10-30-23",
+    "a": "H34",
+    "v": "92",
+    "line": 322
+   },
+   {
+    "file": "daily prod 10.30.xlsx",
+    "sheet": "10-30-23",
+    "a": "H34",
+    "v": "92",
+    "line": 322
+   }
+  ],
+  "from": "turn 4",
+  "tok": "92"
+ },
+ {
+  "fid": "f3",
+  "claim": "11.2 :: The file names aren't consistent either — some are \"Daily Prod Report 10-17-23,\" some are \"daily prod 11.2,\" there's at least one \"DPR 11-6-23 REVISED\" because he sent the wrong day's numbers.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MASTER SCHEDULE 2024 rev.xlsx",
+    "sheet": "WK 07",
+    "a": "J8",
+    "v": "11.2",
+    "line": 90
+   },
+   {
+    "file": "MASTER SCHEDULE 2024 rev.xlsx",
+    "sheet": "Sheet1",
+    "a": "B3",
+    "v": "11.2",
+    "line": 1261
+   }
+  ],
+  "from": "turn 9",
+  "tok": "11.2"
+ },
+ {
+  "fid": "f4",
+  "claim": "FY24 Budget - Ops Input v3.xlsx :: And `FY24 Budget - Ops Input v3.xlsx`, the template exactly as it landed: yellow cells empty, Jan–Sep overtime already prefilled by finance from payroll, the Monroe tab already sitting in there.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "FY24 Budget - Ops Input v3.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "FY24 Budget - Ops Input v3.xlsx"
+ },
+ {
+  "fid": "f5",
+  "claim": "Scanned from MFP-2 (0217).txt :: Ten are the copier scans — `Scanned from MFP-2 (0217).txt` and so on, which are the handwritten forms; I've typed out what's actually legible on the screen, including the spots where it isn't.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Scanned from MFP-2 (0217).txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Scanned from MFP-2 (0217).txt"
+ },
+ {
+  "fid": "f6",
+  "claim": "DPR 11-6-23.xlsx :: There's `DPR 11-6-23.xlsx` which contains Friday the 3rd's numbers because he replied to the wrong thread, and `DPR 11-6-23 REVISED.xlsx` sent after I called him.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "DPR 11-6-23.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "DPR 11-6-23.xlsx",
+  "also": [
+   "turn 17",
+   "summary line 59"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "DPR 11-6-23 REVISED.xlsx :: There's `DPR 11-6-23.xlsx` which contains Friday the 3rd's numbers because he replied to the wrong thread, and `DPR 11-6-23 REVISED.xlsx` sent after I called him.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "DPR 11-6-23 REVISED.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "DPR 11-6-23 REVISED.xlsx",
+  "also": [
+   "summary line 62"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "91 :: Her 91% isn't a wrong calculation, it's a different definition — hers counts a mold sitting in a press as running.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DPR 12-8-23.xlsx",
+    "sheet": "12-08-23",
+    "a": "H39",
+    "v": "91",
+    "line": 372
+   },
+   {
+    "file": "Daily Prod Report 10-16-23.xlsx",
+    "sheet": "10-16-23",
+    "a": "H27",
+    "v": "91",
+    "line": 249
+   },
+   {
+    "file": "Daily Prod Report 10-19-23.xlsx",
+    "sheet": "10-19-23",
+    "a": "H11",
+    "v": "91",
+    "line": 88
+   }
+  ],
+  "from": "turn 15",
+  "tok": "91"
+ },
+ {
+  "fid": "f9",
+  "claim": "180 :: Because what Ron or Angela will actually ask is \"P-20's got a hundred and fifty downtime hours, what happened,\" and I need to land on November 14th, second shift, water line, 180 minutes.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DPR 11-6-23.xlsx",
+    "sheet": "11-03-23",
+    "a": "I19",
+    "v": "180",
+    "line": 170
+   },
+   {
+    "file": "DPR 11-7-23.xlsx",
+    "sheet": "11-07-23",
+    "a": "H44",
+    "v": "180",
+    "line": 420
+   },
+   {
+    "file": "Daily Prod Report 10-17-23.xlsx",
+    "sheet": "10-17-23",
+    "a": "H18",
+    "v": "180",
+    "line": 163
+   },
+   {
+    "file": "daily prod 11.2.xlsx",
+    "sheet": "11-02-23",
+    "a": "I17",
+    "v": "180",
+    "line": 150
+   }
+  ],
+  "from": "turn 15",
+  "tok": "180",
+  "also": [
+   "summary line 101"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "1.5 :: Recording for the file, from your own words: run hours = stop − start − downtime, per press per shift; trust the date inside the file, not the filename, and check for twins (`DPR 11-6-23` is really 11/3, `10-30-23 (1)` is a duplicate); thir",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "wo_open_export_021224.csv",
+    "line": 453
+   },
+   {
+    "file": "wo_open_export_021224.csv",
+    "line": 454
+   }
+  ],
+  "from": "turn 18",
+  "tok": "1.5",
+  "also": [
+   "summary line 93"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "daily prod 11.3.xlsx :: `daily prod 11.3.xlsx`) and silently loses 11/6.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "daily prod 11.3.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 61",
+  "tok": "daily prod 11.3.xlsx"
+ },
+ {
+  "fid": "f12",
+  "claim": "Daily Prod Report 10-30-23 (1).xlsx :: - **`Daily Prod Report 10-30-23 (1).xlsx` is a duplicate download of the same attachment as",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Daily Prod Report 10-30-23 (1).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 63",
+  "tok": "Daily Prod Report 10-30-23 (1).xlsx"
+ },
+ {
+  "fid": "f13",
+  "claim": "daily prod 10.30.xlsx :: `daily prod 10.30.xlsx`.** Counting both doubles the 30th.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "daily prod 10.30.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 64",
+  "tok": "daily prod 10.30.xlsx"
+ },
+ {
+  "fid": "f14",
+  "claim": "150 :: to the press-day rows, because the meeting question is \"P-20 has 150 downtime hours, what happened\" and he",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DPR 11-27-23.xlsx",
+    "sheet": "11-27-23",
+    "a": "H19",
+    "v": "150",
+    "line": 167
+   },
+   {
+    "file": "MASTER SCHEDULE 2024 rev.xlsx",
+    "sheet": "resin on order",
+    "a": "D17",
+    "v": "150",
+    "line": 1229
+   },
+   {
+    "file": "daily prod 10.27.xlsx",
+    "sheet": "10-27-23",
+    "a": "H16",
+    "v": "150",
+    "line": 139
+   }
+  ],
+  "from": "summary line 100",
+  "tok": "150"
+ },
+ {
+  "fid": "f15",
+  "claim": "56 :: *didn't* have — \"this is built on 56 of 58 days, 2 estimated\".",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DPR 11-7-23.xlsx",
+    "sheet": "11-07-23",
+    "a": "H30",
+    "v": "56",
+    "line": 283
+   },
+   {
+    "file": "Daily Prod Report 10-16-23.xlsx",
+    "sheet": "10-16-23",
+    "a": "H28",
+    "v": "56",
+    "line": 259
+   },
+   {
+    "file": "MASTER SCHEDULE 2024 rev.xlsx",
+    "sheet": "WK04 old format",
+    "a": "G9",
+    "v": "56",
+    "line": 821
+   }
+  ],
+  "from": "summary line 102",
+  "tok": "56"
+ },
+ {
+  "fid": "f16",
+  "claim": "=SUM(L5:L32)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MASTER SCHEDULE 2024 rev.xlsx",
+    "sheet": "WK 07",
+    "a": "L34",
+    "v": "=SUM(L5:L32)",
+    "line": 429,
+    "f": "SUM(L5:L32)"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=SUM(L5:L32)"
+ },
+ {
+  "fid": "f17",
+  "claim": "=3600/B3*B4",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MASTER SCHEDULE 2024 rev.xlsx",
+    "sheet": "Sheet1",
+    "a": "B5",
+    "v": "=3600/B3*B4",
+    "line": 1265,
+    "f": "3600/B3*B4"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=3600/B3*B4"
+ },
+ {
+  "fid": "f18",
+  "claim": "=B5*B6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MASTER SCHEDULE 2024 rev.xlsx",
+    "sheet": "Sheet1",
+    "a": "B7",
+    "v": "=B5*B6",
+    "line": 1269,
+    "f": "B5*B6"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=B5*B6"
+ },
+ {
+  "fid": "f19",
+  "claim": "=B8/B7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MASTER SCHEDULE 2024 rev.xlsx",
+    "sheet": "Sheet1",
+    "a": "B9",
+    "v": "=B8/B7",
+    "line": 1273,
+    "f": "B8/B7"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=B8/B7"
+ },
+ {
+  "fid": "f20",
+  "claim": "=SUM(D3:D24)/SUM(C3:C24)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MASTER SCHEDULE 2024 rev.xlsx",
+    "sheet": "Q4 CAPACITY DONT DELETE",
+    "a": "E26",
+    "v": "=SUM(D3:D24)/SUM(C3:C24)",
+    "line": 1403,
+    "f": "SUM(D3:D24)/SUM(C3:C24)"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=SUM(D3:D24)/SUM(C3:C24)"
+ },
+ {
+  "fid": "f21",
+  "claim": "=SUM(E4:E12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FY24 Budget - Ops Input v3.xlsx",
+    "sheet": "Headcount",
+    "a": "E14",
+    "v": "=SUM(E4:E12)",
+    "line": 79,
+    "f": "SUM(E4:E12)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(E4:E12)",
+  "also": [
+   "tool_call 19"
+  ]
+ },
+ {
+  "fid": "f22",
+  "claim": "=SUM(G4:G12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FY24 Budget - Ops Input v3.xlsx",
+    "sheet": "Headcount",
+    "a": "G14",
+    "v": "=SUM(G4:G12)",
+    "line": 80,
+    "f": "SUM(G4:G12)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(G4:G12)",
+  "also": [
+   "tool_call 19"
+  ]
+ },
+ {
+  "fid": "f23",
+  "claim": "=SUM(D5:D26)/SUM(C5:C26)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FY24 Budget - Ops Input v3.xlsx",
+    "sheet": "Machine Util",
+    "a": "F28",
+    "v": "=SUM(D5:D26)/SUM(C5:C26)",
+    "line": 274,
+    "f": "SUM(D5:D26)/SUM(C5:C26)"
+   }
+  ],
+  "from": "tool_call 19",
+  "tok": "=SUM(D5:D26)/SUM(C5:C26)"
+ },
+ {
+  "fid": "f24",
+  "claim": "=SUM(G4:G13)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FY24 Budget - Ops Input v3.xlsx",
+    "sheet": "Scrap & Rework",
+    "a": "G15",
+    "v": "=SUM(G4:G13)",
+    "line": 323,
+    "f": "SUM(G4:G13)"
+   }
+  ],
+  "from": "tool_call 19",
+  "tok": "=SUM(G4:G13)"
+ },
+ {
+  "fid": "f25",
+  "claim": "=SUM(C3:C24)/SUM(B3:B24)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FY23 Budget Ops Input v2 PLANT2 rs FINAL.xlsx",
+    "sheet": "Machine Util",
+    "a": "D26",
+    "v": "=SUM(C3:C24)/SUM(B3:B24)",
+    "line": 178,
+    "f": "SUM(C3:C24)/SUM(B3:B24)"
+   }
+  ],
+  "from": "tool_call 19",
+  "tok": "=SUM(C3:C24)/SUM(B3:B24)"
+ }
+]

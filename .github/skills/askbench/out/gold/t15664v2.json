@@ -1,0 +1,1130 @@
+[
+ {
+  "fid": "f1",
+  "claim": "AppraisalWithAccruals_CRDOPP01_09302024 (1).xlsx :: `AppraisalWithAccruals_CRDOPP01_09302024 (1).xlsx` — and yes, the \"(1)\" is in the filename because I downloaded it twice and never cleaned up.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "AppraisalWithAccruals_CRDOPP01_09302024 (1).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 4",
+  "tok": "AppraisalWithAccruals_CRDOPP01_09302024 (1).xlsx"
+ },
+ {
+  "fid": "f2",
+  "claim": "820 :: **Deck — sort of, but I don't build it.** There's a quarterly board pack that Whelan's team assembles for the fund boards, and I contribute the Level 3 rollforward and the unobservable-inputs table that feeds the ASC 820 footnote.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Valuation Policy 2023.12.07 board approved.pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 5",
+  "tok": "820",
+  "also": [
+   "turn 17",
+   "summary line 119"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "89.50 :: And I would not want it deciding that Meridian is worth 89.50 or that the SVB tag should be Level 3 — those are committee calls.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "Sep Exceptions",
+    "a": "M4",
+    "v": "89.5",
+    "line": 145
+   },
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "Sep Exceptions",
+    "a": "M5",
+    "v": "89.5",
+    "line": 156
+   },
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "Overrides",
+    "a": "E3",
+    "v": "89.5",
+    "line": 430
+   }
+  ],
+  "from": "turn 11",
+  "tok": "89.50",
+  "also": [
+   "turn 17",
+   "summary line 75",
+   "summary line 106",
+   "summary line 142"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "Q3-24 board pack production schedule (DW).xlsx :: What came with it is `Q3-24 board pack production schedule (DW).xlsx`, which is the thing I'd actually have open.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Q3-24 board pack production schedule (DW).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Q3-24 board pack production schedule (DW).xlsx"
+ },
+ {
+  "fid": "f5",
+  "claim": "Val Committee Package_Sep2024_v7.xlsx :: **The three committee packages.** September is `Val Committee Package_Sep2024_v7.xlsx`, August is `_Aug2024_v5.xlsx`, and July is `Valuation Cmte Package 7.31.24.xlsx` — different name because I changed the convention in August, and differe",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Val Committee Package_Sep2024_v7.xlsx"
+ },
+ {
+  "fid": "f6",
+  "claim": "Valuation Cmte Package 7.31.24.xlsx :: **The three committee packages.** September is `Val Committee Package_Sep2024_v7.xlsx`, August is `_Aug2024_v5.xlsx`, and July is `Valuation Cmte Package 7.31.24.xlsx` — different name because I changed the convention in August, and differe",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Valuation Cmte Package 7.31.24.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Valuation Cmte Package 7.31.24.xlsx",
+  "also": [
+   "summary line 89"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "HYTR0001 :: The four appraisals are `CRDOPP01` at 9/30 and 6/30 and `HYTR0001` at both — note the June HY one is called `HYTR appraisal 6.30.24.xlsx` because I renamed it by hand that day for some reason.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Valuation Cmte Package 7.31.24.xlsx",
+    "sheet": "Exceptions",
+    "a": "C9",
+    "v": "HYTR0001",
+    "line": 130
+   }
+  ],
+  "from": "turn 13",
+  "tok": "HYTR0001"
+ },
+ {
+  "fid": "f8",
+  "claim": "SEP24 quote support.docx :: `SEP24 quote support.docx` and `AUG24 quote support.docx` — that's audit evidence, not rollforward input.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "SEP24 quote support.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 14",
+  "tok": "SEP24 quote support.docx"
+ },
+ {
+  "fid": "f9",
+  "claim": "AUG24 quote support.docx :: `SEP24 quote support.docx` and `AUG24 quote support.docx` — that's audit evidence, not rollforward input.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "AUG24 quote support.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 14",
+  "tok": "AUG24 quote support.docx"
+ },
+ {
+  "fid": "f10",
+  "claim": "Valuation Policy 2023.12.07 board approved.pdf :: And `Valuation Policy 2023.12.07 board approved.pdf` — I did not open it Monday.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Valuation Policy 2023.12.07 board approved.pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 14",
+  "tok": "Valuation Policy 2023.12.07 board approved.pdf"
+ },
+ {
+  "fid": "f11",
+  "claim": "79.00 :: **The one that nets to zero and vanishes.** Avaya Term Loan B, $6.48mm par, Level 3 for July only at 79.00, back to Level 2 on August 22 at 81.75.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Val Committee Package_Aug2024_v5.xlsx",
+    "sheet": "Aug Exceptions",
+    "a": "F4",
+    "v": "79",
+    "line": 134
+   },
+   {
+    "file": "Valuation Cmte Package 7.31.24.xlsx",
+    "sheet": "Exceptions",
+    "a": "I3",
+    "v": "79",
+    "line": 74
+   },
+   {
+    "file": "Valuation Cmte Package 7.31.24.xlsx",
+    "sheet": "Sheet1",
+    "a": "B3",
+    "v": "79",
+    "line": 241
+   },
+   {
+    "file": "Valuation Cmte Package 7.31.24.xlsx",
+    "sheet": "Sheet1",
+    "a": "B6",
+    "v": "79",
+    "line": 247
+   }
+  ],
+  "from": "turn 17",
+  "tok": "79.00",
+  "also": [
+   "summary line 82"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "22 :: **The one that nets to zero and vanishes.** Avaya Term Loan B, $6.48mm par, Level 3 for July only at 79.00, back to Level 2 on August 22 at 81.75.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Book1.xlsx",
+    "sheet": "Sheet1",
+    "a": "B7",
+    "v": "22",
+    "line": 16
+   },
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "Cover-Summary",
+    "a": "B15",
+    "v": "22",
+    "line": 41
+   },
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "L3 Support",
+    "a": "B16",
+    "v": "22",
+    "line": 339
+   }
+  ],
+  "from": "turn 17",
+  "tok": "22"
+ },
+ {
+  "fid": "f13",
+  "claim": "81.75 :: **The one that nets to zero and vanishes.** Avaya Term Loan B, $6.48mm par, Level 3 for July only at 79.00, back to Level 2 on August 22 at 81.75.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Val Committee Package_Aug2024_v5.xlsx",
+    "sheet": "Aug Exceptions",
+    "a": "E4",
+    "v": "81.75",
+    "line": 133
+   },
+   {
+    "file": "Val Committee Package_Aug2024_v5.xlsx",
+    "sheet": "Aug Exceptions",
+    "a": "M4",
+    "v": "81.75",
+    "line": 137
+   }
+  ],
+  "from": "turn 17",
+  "tok": "81.75",
+  "also": [
+   "summary line 83"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "2,188,000 :: **Small ones that still cost you.** The Haverford paydown — $212k principal, $18k realized — exists only as free text in a Notes cell in the August package; the sole structured trace is that par goes from 2,400,000 to 2,188,000 between the ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AppraisalWithAccruals_HYTR0001_09302024.xlsx",
+    "sheet": "Report",
+    "a": "C151",
+    "v": "2188000",
+    "line": 1773
+   },
+   {
+    "file": "AppraisalWithAccruals_HYTR0001_09302024.xlsx",
+    "sheet": "Report",
+    "a": "E151",
+    "v": "2188000",
+    "line": 1775
+   },
+   {
+    "file": "AppraisalWithAccruals_HYTR0001_09302024.xlsx",
+    "sheet": "Report",
+    "a": "E152",
+    "v": "2188000",
+    "line": 1785
+   },
+   {
+    "file": "Val Committee Package_Aug2024_v5.xlsx",
+    "sheet": "Aug Exceptions",
+    "a": "D9",
+    "v": "2188000",
+    "line": 191
+   }
+  ],
+  "from": "turn 17",
+  "tok": "2,188,000",
+  "also": [
+   "summary line 120"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "Book1.xlsx :: `Book1.xlsx` has three different GHTR multiples on it — 4.5x, 4.9×0.8, and a 4.2x I was trying — and only one of them is the answer.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Book1.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 17",
+  "tok": "Book1.xlsx",
+  "also": [
+   "summary line 126"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "4.9 :: `Book1.xlsx` has three different GHTR multiples on it — 4.5x, 4.9×0.8, and a 4.2x I was trying — and only one of them is the answer.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "L3 Support",
+    "a": "B8",
+    "v": "4.9",
+    "line": 319
+   }
+  ],
+  "from": "turn 17",
+  "tok": "4.9",
+  "also": [
+   "summary line 126"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "93 :: Recorded on my side, outside the prompt: appraisal carries pre-committee prices (Meridian 93.25/L2, GHTR 0.00/blank level, Chevron stale L3 tag); SVB level disagreement with no tiebreaker; policy-vs-practice conflict on beginning- vs end-of",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "NT_PRICE_EXCEPTION_CRDOPP_09302024.csv",
+    "line": 187
+   },
+   {
+    "file": "NT_PRICE_EXCEPTION_CRDOPP_09302024.csv",
+    "line": 188
+   }
+  ],
+  "from": "turn 18",
+  "tok": "93"
+ },
+ {
+  "fid": "f18",
+  "claim": "8.25 :: - **GHTR Holdings 8.25% PFD has price 0.00 and a BLANK FV Level in the appraisal.** The security-master field was",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GHTR pfd memo DRAFT v2.docx",
+    "line": 5
+   },
+   {
+    "file": "GHTR pfd memo DRAFT v2.docx",
+    "line": 7
+   },
+   {
+    "file": "GHTR pfd memo DRAFT v2.docx",
+    "line": 8
+   },
+   {
+    "file": "NT_PRICE_EXCEPTION_CRDOPP_09302024.csv",
+    "line": 192
+   },
+   {
+    "file": "VC Minutes 10.04.2024 DRAFT.docx",
+    "line": 9
+   }
+  ],
+  "from": "summary line 77",
+  "tok": "8.25"
+ },
+ {
+  "fid": "f19",
+  "claim": "25,000 :: Correct value is 25,000 × 76.00 = $1,900k, Level 3, transfer IN this quarter.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AppraisalWithAccruals_CRDOPP01_09302024 (1).xlsx",
+    "sheet": "Report",
+    "a": "C229",
+    "v": "25000",
+    "line": 2787
+   },
+   {
+    "file": "Book1.xlsx",
+    "sheet": "Sheet1",
+    "a": "B9",
+    "v": "25000",
+    "line": 20
+   },
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "Sep Exceptions",
+    "a": "D9",
+    "v": "25000",
+    "line": 201
+   }
+  ],
+  "from": "summary line 78",
+  "tok": "25,000"
+ },
+ {
+  "fid": "f20",
+  "claim": "76.00 :: Correct value is 25,000 × 76.00 = $1,900k, Level 3, transfer IN this quarter.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "Sep Exceptions",
+    "a": "M9",
+    "v": "76",
+    "line": 203
+   },
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "L3 Support",
+    "a": "B18",
+    "v": "76",
+    "line": 343
+   }
+  ],
+  "from": "summary line 78",
+  "tok": "76.00"
+ },
+ {
+  "fid": "f21",
+  "claim": "6,480,000 :: dropped to 1 contributor... 6,480,000 par, MV 5,119,200\") — not from any transfers block, because the block",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Val Committee Package_Aug2024_v5.xlsx",
+    "sheet": "Aug Exceptions",
+    "a": "D4",
+    "v": "6480000",
+    "line": 132
+   },
+   {
+    "file": "Valuation Cmte Package 7.31.24.xlsx",
+    "sheet": "Exceptions",
+    "a": "D3",
+    "v": "6480000",
+    "line": 70
+   },
+   {
+    "file": "Valuation Cmte Package 7.31.24.xlsx",
+    "sheet": "Sheet1",
+    "a": "B2",
+    "v": "6480000",
+    "line": 239
+   }
+  ],
+  "from": "summary line 86",
+  "tok": "6,480,000"
+ },
+ {
+  "fid": "f22",
+  "claim": "5,119,200 :: dropped to 1 contributor... 6,480,000 par, MV 5,119,200\") — not from any transfers block, because the block",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Valuation Cmte Package 7.31.24.xlsx",
+    "sheet": "L3",
+    "a": "B3",
+    "v": "5119200",
+    "line": 174
+   }
+  ],
+  "from": "summary line 86",
+  "tok": "5,119,200"
+ },
+ {
+  "fid": "f23",
+  "claim": "Exceptions :: `Valuation Cmte Package 7.31.24.xlsx` (old convention), its tabs are `Summary` / `Exceptions` / `L3` /",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "VC Minutes 10.04.2024 DRAFT.docx",
+    "line": 6
+   },
+   {
+    "file": "VC Minutes 9.6.2024.docx",
+    "line": 6
+   },
+   {
+    "file": "Valuation Committee Minutes - August 2024 FINAL.docx",
+    "line": 7
+   }
+  ],
+  "from": "summary line 89",
+  "tok": "Exceptions"
+ },
+ {
+  "fid": "f24",
+  "claim": "219,880 :: The same tab carries his own note that it does not agree to the Summary tab's 219,880.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Valuation Cmte Package 7.31.24.xlsx",
+    "sheet": "Summary",
+    "a": "B7",
+    "v": "219880",
+    "line": 12
+   }
+  ],
+  "from": "summary line 93",
+  "tok": "219,880"
+ },
+ {
+  "fid": "f25",
+  "claim": "2,469 :: - **Two different definitions of value are mixed in one column.** Lakebridge in the Q2 file is 2,469 = market value",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "L3 rollfwd Q2 - for DW.xlsx",
+    "sheet": "L3 Rollfwd",
+    "a": "B20",
+    "v": "2469",
+    "line": 67
+   }
+  ],
+  "from": "summary line 102",
+  "tok": "2,469"
+ },
+ {
+  "fid": "f26",
+  "claim": "AVAYAT L B :: - **Identifiers do not join.** `AVAYAT L B` is typed text, not an identifier.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Val Committee Package_Aug2024_v5.xlsx",
+    "sheet": "Aug Exceptions",
+    "a": "A4",
+    "v": "AVAYAT L B",
+    "line": 129
+   },
+   {
+    "file": "Valuation Cmte Package 7.31.24.xlsx",
+    "sheet": "Exceptions",
+    "a": "A3",
+    "v": "AVAYAT L B",
+    "line": 67
+   }
+  ],
+  "from": "summary line 128",
+  "tok": "AVAYAT L B"
+ },
+ {
+  "fid": "f27",
+  "claim": "SMA-HARTZ :: `CRD OPP` / `CRDOPP01` / full legal name, and `SMA-HARTZ` / `HARTZSMA`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Val Committee Package_Aug2024_v5.xlsx",
+    "sheet": "Aug Exceptions",
+    "a": "C12",
+    "v": "SMA-HARTZ",
+    "line": 219
+   },
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "Sep Exceptions",
+    "a": "C5",
+    "v": "SMA-HARTZ",
+    "line": 151
+   },
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "Sep Exceptions",
+    "a": "C11",
+    "v": "SMA-HARTZ",
+    "line": 225
+   }
+  ],
+  "from": "summary line 129",
+  "tok": "SMA-HARTZ"
+ },
+ {
+  "fid": "f28",
+  "claim": "HARTZSMA :: `CRD OPP` / `CRDOPP01` / full legal name, and `SMA-HARTZ` / `HARTZSMA`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRC_SMA_pricing_exceptions_093024.csv",
+    "line": 56
+   },
+   {
+    "file": "MRC_SMA_pricing_exceptions_093024.csv",
+    "line": 57
+   },
+   {
+    "file": "MRC_SMA_pricing_exceptions_093024.csv",
+    "line": 58
+   },
+   {
+    "file": "NT_PRICE_EXCEPTION_CRDOPP_09302024.csv",
+    "line": 188
+   },
+   {
+    "file": "NT_PRICE_EXCEPTION_CRDOPP_09302024.csv",
+    "line": 194
+   }
+  ],
+  "from": "summary line 129",
+  "tok": "HARTZSMA"
+ },
+ {
+  "fid": "f29",
+  "claim": "=B9/$B$12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Val Committee Package_Aug2024_v5.xlsx",
+    "sheet": "Cover-Summary",
+    "a": "C9",
+    "v": "=B9/$B$12",
+    "line": 21,
+    "f": "B9/$B$12"
+   },
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "Cover-Summary",
+    "a": "C9",
+    "v": "=B9/$B$12",
+    "line": 21,
+    "f": "B9/$B$12"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B9/$B$12",
+  "also": [
+   "tool_call 24"
+  ]
+ },
+ {
+  "fid": "f30",
+  "claim": "=B10/$B$12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Val Committee Package_Aug2024_v5.xlsx",
+    "sheet": "Cover-Summary",
+    "a": "C10",
+    "v": "=B10/$B$12",
+    "line": 25,
+    "f": "B10/$B$12"
+   },
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "Cover-Summary",
+    "a": "C10",
+    "v": "=B10/$B$12",
+    "line": 26,
+    "f": "B10/$B$12"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B10/$B$12",
+  "also": [
+   "tool_call 24"
+  ]
+ },
+ {
+  "fid": "f31",
+  "claim": "=B11/$B$12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Val Committee Package_Aug2024_v5.xlsx",
+    "sheet": "Cover-Summary",
+    "a": "C11",
+    "v": "=B11/$B$12",
+    "line": 29,
+    "f": "B11/$B$12"
+   },
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "Cover-Summary",
+    "a": "C11",
+    "v": "=B11/$B$12",
+    "line": 31,
+    "f": "B11/$B$12"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B11/$B$12",
+  "also": [
+   "tool_call 24"
+  ]
+ },
+ {
+  "fid": "f32",
+  "claim": "=SUM(B9:B11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Val Committee Package_Aug2024_v5.xlsx",
+    "sheet": "Cover-Summary",
+    "a": "B12",
+    "v": "=SUM(B9:B11)",
+    "line": 32,
+    "f": "SUM(B9:B11)"
+   },
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "Cover-Summary",
+    "a": "B12",
+    "v": "=SUM(B9:B11)",
+    "line": 35,
+    "f": "SUM(B9:B11)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(B9:B11)",
+  "also": [
+   "tool_call 24"
+  ]
+ },
+ {
+  "fid": "f33",
+  "claim": "=SUM(C9:C11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Val Committee Package_Aug2024_v5.xlsx",
+    "sheet": "Cover-Summary",
+    "a": "C12",
+    "v": "=SUM(C9:C11)",
+    "line": 33,
+    "f": "SUM(C9:C11)"
+   },
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "Cover-Summary",
+    "a": "C12",
+    "v": "=SUM(C9:C11)",
+    "line": 36,
+    "f": "SUM(C9:C11)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(C9:C11)",
+  "also": [
+   "tool_call 24"
+  ]
+ },
+ {
+  "fid": "f34",
+  "claim": "=C9-D9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "Cover-Summary",
+    "a": "E9",
+    "v": "=C9-D9",
+    "line": 23,
+    "f": "C9-D9"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=C9-D9"
+ },
+ {
+  "fid": "f35",
+  "claim": "=C10-D10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "Cover-Summary",
+    "a": "E10",
+    "v": "=C10-D10",
+    "line": 28,
+    "f": "C10-D10"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=C10-D10"
+ },
+ {
+  "fid": "f36",
+  "claim": "=C11-D11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "Cover-Summary",
+    "a": "E11",
+    "v": "=C11-D11",
+    "line": 33,
+    "f": "C11-D11"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=C11-D11"
+ },
+ {
+  "fid": "f37",
+  "claim": "=MEDIAN(B6:B8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "L3 Support",
+    "a": "B10",
+    "v": "=MEDIAN(B6:B8)",
+    "line": 325,
+    "f": "MEDIAN(B6:B8)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=MEDIAN(B6:B8)"
+ },
+ {
+  "fid": "f38",
+  "claim": "=B11*B12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "L3 Support",
+    "a": "B13",
+    "v": "=B11*B12",
+    "line": 333,
+    "f": "B11*B12"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B11*B12"
+ },
+ {
+  "fid": "f39",
+  "claim": "=B13-B14",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "L3 Support",
+    "a": "B15",
+    "v": "=B13-B14",
+    "line": 337,
+    "f": "B13-B14"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B13-B14"
+ },
+ {
+  "fid": "f40",
+  "claim": "=MIN(1,B15/B16)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "L3 Support",
+    "a": "B17",
+    "v": "=MIN(1,B15/B16)",
+    "line": 341,
+    "f": "MIN(1,B15/B16)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=MIN(1,B15/B16)"
+ },
+ {
+  "fid": "f41",
+  "claim": "=NPV($E$21/2,B22:B28)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Val Committee Package_Sep2024_v7.xlsx",
+    "sheet": "L3 Support",
+    "a": "B29",
+    "v": "=NPV($E$21/2,B22:B28)",
+    "line": 365,
+    "f": "NPV($E$21/2,B22:B28)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=NPV($E$21/2,B22:B28)"
+ },
+ {
+  "fid": "f42",
+  "claim": "=NPV($E$4/2,B5:B11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Val Committee Package_Aug2024_v5.xlsx",
+    "sheet": "L3 Support",
+    "a": "B12",
+    "v": "=NPV($E$4/2,B5:B11)",
+    "line": 266,
+    "f": "NPV($E$4/2,B5:B11)"
+   }
+  ],
+  "from": "tool_call 24",
+  "tok": "=NPV($E$4/2,B5:B11)"
+ },
+ {
+  "fid": "f43",
+  "claim": "=B18*B19",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Val Committee Package_Aug2024_v5.xlsx",
+    "sheet": "L3 Support",
+    "a": "B20",
+    "v": "=B18*B19",
+    "line": 280,
+    "f": "B18*B19"
+   }
+  ],
+  "from": "tool_call 24",
+  "tok": "=B18*B19"
+ },
+ {
+  "fid": "f44",
+  "claim": "=SUM(B5:B7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Valuation Cmte Package 7.31.24.xlsx",
+    "sheet": "Summary",
+    "a": "B8",
+    "v": "=SUM(B5:B7)",
+    "line": 14,
+    "f": "SUM(B5:B7)"
+   }
+  ],
+  "from": "tool_call 25",
+  "tok": "=SUM(B5:B7)"
+ },
+ {
+  "fid": "f45",
+  "claim": "=SUM(B3:B8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Valuation Cmte Package 7.31.24.xlsx",
+    "sheet": "L3",
+    "a": "B9",
+    "v": "=SUM(B3:B8)",
+    "line": 192,
+    "f": "SUM(B3:B8)"
+   }
+  ],
+  "from": "tool_call 25",
+  "tok": "=SUM(B3:B8)"
+ },
+ {
+  "fid": "f46",
+  "claim": "=B2*B6/100",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Valuation Cmte Package 7.31.24.xlsx",
+    "sheet": "Sheet1",
+    "a": "B7",
+    "v": "=B2*B6/100",
+    "line": 249,
+    "f": "B2*B6/100"
+   }
+  ],
+  "from": "tool_call 25",
+  "tok": "=B2*B6/100"
+ },
+ {
+  "fid": "f47",
+  "claim": "=B12*B13",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Valuation Cmte Package 7.31.24.xlsx",
+    "sheet": "Sheet1",
+    "a": "B14",
+    "v": "=B12*B13",
+    "line": 260,
+    "f": "B12*B13"
+   }
+  ],
+  "from": "tool_call 25",
+  "tok": "=B12*B13"
+ },
+ {
+  "fid": "f48",
+  "claim": "=B2*B3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Book1.xlsx",
+    "sheet": "Sheet1",
+    "a": "B4",
+    "v": "=B2*B3",
+    "line": 10,
+    "f": "B2*B3"
+   }
+  ],
+  "from": "tool_call 27",
+  "tok": "=B2*B3"
+ },
+ {
+  "fid": "f49",
+  "claim": "=B4-B5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Book1.xlsx",
+    "sheet": "Sheet1",
+    "a": "B6",
+    "v": "=B4-B5",
+    "line": 14,
+    "f": "B4-B5"
+   }
+  ],
+  "from": "tool_call 27",
+  "tok": "=B4-B5"
+ },
+ {
+  "fid": "f50",
+  "claim": "=MIN(1,B6/B7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Book1.xlsx",
+    "sheet": "Sheet1",
+    "a": "B8",
+    "v": "=MIN(1,B6/B7)",
+    "line": 18,
+    "f": "MIN(1,B6/B7)"
+   }
+  ],
+  "from": "tool_call 27",
+  "tok": "=MIN(1,B6/B7)"
+ },
+ {
+  "fid": "f51",
+  "claim": "=B7*B8*1000000/B9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Book1.xlsx",
+    "sheet": "Sheet1",
+    "a": "B10",
+    "v": "=B7*B8*1000000/B9",
+    "line": 22,
+    "f": "B7*B8*1000000/B9"
+   }
+  ],
+  "from": "tool_call 27",
+  "tok": "=B7*B8*1000000/B9"
+ },
+ {
+  "fid": "f52",
+  "claim": "=B17-B18",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Book1.xlsx",
+    "sheet": "Sheet1",
+    "a": "B19",
+    "v": "=B17-B18",
+    "line": 35,
+    "f": "B17-B18"
+   }
+  ],
+  "from": "tool_call 27",
+  "tok": "=B17-B18"
+ },
+ {
+  "fid": "f53",
+  "claim": "=B20*B19/100",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Book1.xlsx",
+    "sheet": "Sheet1",
+    "a": "B22",
+    "v": "=B20*B19/100",
+    "line": 41,
+    "f": "B20*B19/100"
+   }
+  ],
+  "from": "tool_call 27",
+  "tok": "=B20*B19/100"
+ },
+ {
+  "fid": "f54",
+  "claim": "=(B20+B21)*B19/100",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Book1.xlsx",
+    "sheet": "Sheet1",
+    "a": "B23",
+    "v": "=(B20+B21)*B19/100",
+    "line": 43,
+    "f": "(B20+B21)*B19/100"
+   }
+  ],
+  "from": "tool_call 27",
+  "tok": "=(B20+B21)*B19/100"
+ },
+ {
+  "fid": "f55",
+  "claim": "=B22-B25",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Book1.xlsx",
+    "sheet": "Sheet1",
+    "a": "B26",
+    "v": "=B22-B25",
+    "line": 47,
+    "f": "B22-B25"
+   }
+  ],
+  "from": "tool_call 27",
+  "tok": "=B22-B25"
+ }
+]

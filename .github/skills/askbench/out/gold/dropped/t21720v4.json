@@ -1,0 +1,262 @@
+[
+ {
+  "tok": "141",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15",
+  "from": "turn 8",
+  "why": "ambiguous:26"
+ },
+ {
+  "tok": "pipes",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "127 LF – 24\" RCP @ 0.22%",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "80",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "60",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "839.02",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15",
+  "from": "turn 12",
+  "why": "ambiguous:26"
+ },
+ {
+  "tok": "_KLcopy_0505",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Subdivision_Plat_Tracking",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15",
+  "from": "turn 16",
+  "why": "ambiguous:26"
+ },
+ {
+  "tok": "15",
+  "from": "turn 17",
+  "why": "ambiguous:26"
+ },
+ {
+  "tok": "1046790.1",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SOURCE_DOC",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HORIZ_SRC",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SRC_STR_ID",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SOURCE_DOC",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HORIZ_SRC",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HORIZ_SRC",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SRC_STR_ID",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HORIZ_SRC",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "A1:J1",
+  "from": "summary line 45",
+  "why": "unresolved"
+ },
+ {
+  "tok": "A4:J4",
+  "from": "summary line 45",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15",
+  "from": "summary line 46",
+  "why": "ambiguous:26"
+ },
+ {
+  "tok": "N/A",
+  "from": "summary line 48",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "15",
+  "from": "summary line 48",
+  "why": "ambiguous:26"
+ },
+ {
+  "tok": "15",
+  "from": "summary line 49",
+  "why": "ambiguous:26"
+ },
+ {
+  "tok": "'842.66'",
+  "from": "summary line 51",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TYPE 1 CB",
+  "from": "summary line 52",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "80",
+  "from": "summary line 52",
+  "why": "unresolved"
+ },
+ {
+  "tok": "INL",
+  "from": "summary line 52",
+  "why": "unresolved"
+ },
+ {
+  "tok": "and",
+  "from": "summary line 53",
+  "why": "unresolved"
+ },
+ {
+  "tok": "→ she keeps **the lower** in",
+  "from": "summary line 53",
+  "why": "unresolved"
+ },
+ {
+  "tok": "and types the other into",
+  "from": "summary line 53",
+  "why": "unresolved"
+ },
+ {
+  "tok": "839.02",
+  "from": "summary line 53",
+  "why": "unresolved"
+ },
+ {
+  "tok": "300",
+  "from": "summary line 54",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RCP",
+  "from": "summary line 55",
+  "why": "ambiguous:32"
+ },
+ {
+  "tok": "Reinforced Concrete",
+  "from": "summary line 55",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RCP",
+  "from": "summary line 55",
+  "why": "ambiguous:32"
+ },
+ {
+  "tok": "SD-1051 on up",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SD-999",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SD-1000",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "STM-",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SD-",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SD-1012",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1046790.1",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15",
+  "from": "summary line 61",
+  "why": "ambiguous:26"
+ }
+]

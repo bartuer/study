@@ -1,0 +1,262 @@
+[
+ {
+  "tok": "FENT_Nexus_wrkg_v4_JG.xlsx",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MERIDIAN_subj",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "old_ids",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "S-1",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "V1/V6",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6,000",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "S:\\Intel\\Cases\\2025\\FENT_Nexus\\",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "v7_FINAL_MR",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "v7_final_JG_use_this_one",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "phones (2)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "AUSA_7-14",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MERIDIAN_subj",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "..._JG",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "phones (2)",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "AUSA_7-14",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "S-1",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SUB001",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "old_ids",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Subjects!$A$4:$D$29",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$A$4:$D$25",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SUB023",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$A$4:$D$25",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SEE SUPPLEMENT",
+  "from": "turn 16",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "QueryResults(3).csv r0147, r0402, r0918",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DOB: 03/14/1991 (r0147, r0402) / 3/14/91 (r0918)",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CDR ...xlsx",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DELGADILLO, JOSé",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SEE SUPPLEMENT",
+  "from": "summary line 83",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "starting material",
+  "from": "summary line 121",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ANB_import",
+  "from": "summary line 126",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Subjects!$A$4:$D$29",
+  "from": "summary line 127",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$A$4:$D$25",
+  "from": "summary line 127",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ANB_import",
+  "from": "summary line 135",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Relationships",
+  "from": "summary line 135",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IFERROR(VLOOKUP(A%d,old_ids!$A:$B,2,0),A%d)",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IFERROR(VLOOKUP(Relationships!B%d,Subjects!$A$4:$D$25,3,0)&",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(LEFT(Relationships!B%d,3)=",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(LEFT(Relationships!C%d,3)=",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IFERROR(VLOOKUP(Relationships!B%d,Subjects!$A$4:$D$29,3,0)&",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(LEFT(Relationships!B%d,1)=",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(LEFT(Relationships!C%d,1)=",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,562 @@
+[
+ {
+  "fid": "f1",
+  "claim": "FillDate :: The `FillDate` column inside is the only way to tell them apart: they're 1/2, 1/3 and 1/4. 47, 43 and 62 lines.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TPRejectDetail_20241224.csv",
+    "line": 359
+   },
+   {
+    "file": "TPRejectDetail_20250106 (1).csv",
+    "line": 655
+   },
+   {
+    "file": "TPRejectDetail_20250106 (2).csv",
+    "line": 934
+   },
+   {
+    "file": "TPRejectDetail_20250106.csv",
+    "line": 712
+   }
+  ],
+  "from": "turn 12",
+  "tok": "FillDate"
+ },
+ {
+  "fid": "f2",
+  "claim": "47 :: The `FillDate` column inside is the only way to tell them apart: they're 1/2, 1/3 and 1/4. 47, 43 and 62 lines.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ozempic pts.xlsx",
+    "sheet": "Sheet1",
+    "a": "O10",
+    "v": "47",
+    "line": 101
+   }
+  ],
+  "from": "turn 12",
+  "tok": "47"
+ },
+ {
+  "fid": "f3",
+  "claim": "62 :: The `FillDate` column inside is the only way to tell them apart: they're 1/2, 1/3 and 1/4. 47, 43 and 62 lines.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TPRejectDetail_20250106 (1).csv",
+    "line": 693
+   },
+   {
+    "file": "TPRejectDetail_20250106 (1).csv",
+    "line": 699
+   }
+  ],
+  "from": "turn 12",
+  "tok": "62"
+ },
+ {
+  "fid": "f4",
+  "claim": "25 :: That's what \"three CSVs\" actually means — 152 rows, of which maybe 25 mattered.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ozempic pts.xlsx",
+    "sheet": "Sheet1",
+    "a": "O6",
+    "v": "25",
+    "line": 37
+   },
+   {
+    "file": "ozempic pts.xlsx",
+    "sheet": "Sheet1",
+    "a": "O7",
+    "v": "25",
+    "line": 53
+   },
+   {
+    "file": "ozempic pts.xlsx",
+    "sheet": "Sheet1",
+    "a": "O11",
+    "v": "25",
+    "line": 116
+   }
+  ],
+  "from": "turn 12",
+  "tok": "25",
+  "also": [
+   "turn 18",
+   "summary line 67"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "ozempic pts.xlsx :: `ozempic pts.xlsx` — that's the dead snapshot I told you about, straight out of Pioneer with all the columns it gave me plus a \"called?\" column somebody typed on the end.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "ozempic pts.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "ozempic pts.xlsx",
+  "also": [
+   "summary line 124"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "Dr NPI list.xlsx :: `Dr NPI list.xlsx` is reference in theory and mostly stale in practice.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Dr NPI list.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Dr NPI list.xlsx",
+  "also": [
+   "summary line 90"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "PA log 2024.xlsx :: The `Q4 2024` tab and `PA log 2024.xlsx` are reference in the sense that I'd look something up in them once a quarter — they're history, not live.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "PA log 2024.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "PA log 2024.xlsx",
+  "also": [
+   "summary line 81",
+   "summary line 112",
+   "summary line 125"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "2214603 :: **Row identity is the effort, not the claim:** Kowalczyk 2214603 across 1/2, 1/3, 1/4 = one row, follow-up dates into Notes.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TPRejectDetail_20250106 (1).csv",
+    "line": 661
+   },
+   {
+    "file": "TPRejectDetail_20250106 (2).csv",
+    "line": 940
+   },
+   {
+    "file": "TPRejectDetail_20250106.csv",
+    "line": 734
+   }
+  ],
+  "from": "turn 18",
+  "tok": "2214603",
+  "also": [
+   "summary line 72"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "2214940 :: Santelli 2214940 + 2214941 (Xarelto 20mg + 15mg starter) = two Rx numbers, one PA, one row — the trap the old file got wrong.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "TPRejectDetail_20250106 (2).csv",
+    "line": 987
+   }
+  ],
+  "from": "turn 18",
+  "tok": "2214940",
+  "also": [
+   "summary line 80"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "2214941 :: Santelli 2214940 + 2214941 (Xarelto 20mg + 15mg starter) = two Rx numbers, one PA, one row — the trap the old file got wrong.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "TPRejectDetail_20250106 (2).csv",
+    "line": 988
+   }
+  ],
+  "from": "turn 18",
+  "tok": "2214941",
+  "also": [
+   "summary line 80"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "Pending :: Only `Pending` is in scope.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PA log 2024.xlsx",
+    "sheet": "PA log",
+    "a": "G9",
+    "v": "PENDING",
+    "line": 106
+   }
+  ],
+  "from": "summary line 63",
+  "tok": "Pending"
+ },
+ {
+  "fid": "f12",
+  "claim": "41 :: pharmacist's, not the tech's), 65, 25, 41, 54.** These are handled at the terminal and never written",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TPRejectDetail_20250106 (1).csv",
+    "line": 671
+   },
+   {
+    "file": "TPRejectDetail_20250106.csv",
+    "line": 717
+   },
+   {
+    "file": "TPRejectDetail_20250106.csv",
+    "line": 755
+   }
+  ],
+  "from": "summary line 67",
+  "tok": "41"
+ },
+ {
+  "fid": "f13",
+  "claim": "54 :: pharmacist's, not the tech's), 65, 25, 41, 54.** These are handled at the terminal and never written",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TPRejectDetail_20241224.csv",
+    "line": 364
+   },
+   {
+    "file": "TPRejectDetail_20241224.csv",
+    "line": 378
+   },
+   {
+    "file": "TPRejectDetail_20250106 (2).csv",
+    "line": 963
+   }
+  ],
+  "from": "summary line 67",
+  "tok": "54"
+ },
+ {
+  "fid": "f14",
+  "claim": "2214555 :: Same for Feinstein 2214555, Marchetti 2214567,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TPRejectDetail_20250106 (1).csv",
+    "line": 657
+   },
+   {
+    "file": "TPRejectDetail_20250106 (2).csv",
+    "line": 936
+   },
+   {
+    "file": "TPRejectDetail_20250106.csv",
+    "line": 715
+   }
+  ],
+  "from": "summary line 74",
+  "tok": "2214555"
+ },
+ {
+  "fid": "f15",
+  "claim": "2214567 :: Same for Feinstein 2214555, Marchetti 2214567,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TPRejectDetail_20250106 (1).csv",
+    "line": 658
+   },
+   {
+    "file": "TPRejectDetail_20250106 (2).csv",
+    "line": 937
+   },
+   {
+    "file": "TPRejectDetail_20250106.csv",
+    "line": 719
+   }
+  ],
+  "from": "summary line 74",
+  "tok": "2214567"
+ },
+ {
+  "fid": "f16",
+  "claim": "2214572 :: Nguyen 2214572, Brzezinski 2214590, Eberhardt 2214610, Al-Rashid 2214614 — all three-day repeats.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TPRejectDetail_20250106 (1).csv",
+    "line": 659
+   },
+   {
+    "file": "TPRejectDetail_20250106 (2).csv",
+    "line": 938
+   },
+   {
+    "file": "TPRejectDetail_20250106.csv",
+    "line": 721
+   }
+  ],
+  "from": "summary line 75",
+  "tok": "2214572"
+ },
+ {
+  "fid": "f17",
+  "claim": "2214590 :: Nguyen 2214572, Brzezinski 2214590, Eberhardt 2214610, Al-Rashid 2214614 — all three-day repeats.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TPRejectDetail_20250106 (1).csv",
+    "line": 660
+   },
+   {
+    "file": "TPRejectDetail_20250106 (2).csv",
+    "line": 939
+   },
+   {
+    "file": "TPRejectDetail_20250106.csv",
+    "line": 727
+   }
+  ],
+  "from": "summary line 75",
+  "tok": "2214590"
+ },
+ {
+  "fid": "f18",
+  "claim": "2214610 :: Nguyen 2214572, Brzezinski 2214590, Eberhardt 2214610, Al-Rashid 2214614 — all three-day repeats.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TPRejectDetail_20250106 (1).csv",
+    "line": 662
+   },
+   {
+    "file": "TPRejectDetail_20250106 (2).csv",
+    "line": 941
+   },
+   {
+    "file": "TPRejectDetail_20250106.csv",
+    "line": 737
+   }
+  ],
+  "from": "summary line 75",
+  "tok": "2214610"
+ },
+ {
+  "fid": "f19",
+  "claim": "2214614 :: Nguyen 2214572, Brzezinski 2214590, Eberhardt 2214610, Al-Rashid 2214614 — all three-day repeats.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TPRejectDetail_20250106 (1).csv",
+    "line": 663
+   },
+   {
+    "file": "TPRejectDetail_20250106 (2).csv",
+    "line": 942
+   },
+   {
+    "file": "TPRejectDetail_20250106.csv",
+    "line": 738
+   }
+  ],
+  "from": "summary line 75",
+  "tok": "2214614"
+ },
+ {
+  "fid": "f20",
+  "claim": "NGUYEN, THAO :: have DOB 5/12/1968 in their system, and there is a `NGUYEN, THAO` patient alongside a `Nguyen, P`",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TPRejectDetail_20241224.csv",
+    "line": 373
+   },
+   {
+    "file": "TPRejectDetail_20250106 (1).csv",
+    "line": 659
+   },
+   {
+    "file": "TPRejectDetail_20250106 (1).csv",
+    "line": 695
+   },
+   {
+    "file": "TPRejectDetail_20250106 (2).csv",
+    "line": 938
+   },
+   {
+    "file": "TPRejectDetail_20250106.csv",
+    "line": 721
+   },
+   {
+    "file": "TPRejectDetail_20250106.csv",
+    "line": 750
+   }
+  ],
+  "from": "summary line 87",
+  "tok": "NGUYEN, THAO"
+ },
+ {
+  "fid": "f21",
+  "claim": "Status :: - **The `Status` column must be left empty on every row.** Do not pre-write \"DENIED\" or \"not covered\"",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PA Tracker 2025 (use this one).xlsx",
+    "sheet": "2025",
+    "a": "K4",
+    "v": "Status",
+    "line": 15
+   },
+   {
+    "file": "PA Tracker 2025 (use this one).xlsx",
+    "sheet": "Q4 2024",
+    "a": "G2",
+    "v": "STATUS",
+    "line": 29
+   },
+   {
+    "file": "PA log 2024.xlsx",
+    "sheet": "PA log",
+    "a": "G1",
+    "v": "Status",
+    "line": 44
+   }
+  ],
+  "from": "summary line 94",
+  "tok": "Status"
+ },
+ {
+  "fid": "f22",
+  "claim": "Date :: - **The `Date` on a collapsed row should be the date the problem first appeared** (the effort start),",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PA Tracker 2025 (use this one).xlsx",
+    "sheet": "2025",
+    "a": "A4",
+    "v": "Date",
+    "line": 5
+   },
+   {
+    "file": "PA Tracker 2025 (use this one).xlsx",
+    "sheet": "Q4 2024",
+    "a": "A2",
+    "v": "DATE",
+    "line": 23
+   },
+   {
+    "file": "PA log 2024.xlsx",
+    "sheet": "Sheet1",
+    "a": "A2",
+    "v": "Date",
+    "line": 5
+   }
+  ],
+  "from": "summary line 102",
+  "tok": "Date"
+ },
+ {
+  "fid": "f23",
+  "claim": "00169413213 :: - **Silent format hazard: leading zeros.** NDC `00169413213` and BIN `004336` lose their leading zeros",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TPRejectDetail_20241224.csv",
+    "line": 362
+   },
+   {
+    "file": "TPRejectDetail_20241224.csv",
+    "line": 363
+   },
+   {
+    "file": "TPRejectDetail_20241224.csv",
+    "line": 376
+   },
+   {
+    "file": "TPRejectDetail_20250106 (2).csv",
+    "line": 974
+   },
+   {
+    "file": "TPRejectDetail_20250106 (2).csv",
+    "line": 976
+   },
+   {
+    "file": "TPRejectDetail_20250106 (2).csv",
+    "line": 977
+   }
+  ],
+  "from": "summary line 105",
+  "tok": "00169413213"
+ },
+ {
+  "fid": "f24",
+  "claim": "PA Tracker 2025 (use this one).xlsx :: - **Do not write into `PA Tracker 2025 (use this one).xlsx`.** It is on a network share and was locked",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "PA Tracker 2025 (use this one).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 108",
+  "tok": "PA Tracker 2025 (use this one).xlsx"
+ },
+ {
+  "fid": "f25",
+  "claim": "2214878 :: - **A history flag must never read as \"already approved, skip.\"** Yamamoto Rx 2214878 (Ozempic 1mg,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TPRejectDetail_20250106 (2).csv",
+    "line": 961
+   }
+  ],
+  "from": "summary line 117",
+  "tok": "2214878"
+ },
+ {
+  "fid": "f26",
+  "claim": "TPRejectDetail_20241224.csv :: - **Debris must be left alone**: `TPRejectDetail_20241224.csv` (pre-Christmas export nobody cleaned",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "TPRejectDetail_20241224.csv",
+    "line": 2
+   }
+  ],
+  "from": "summary line 123",
+  "tok": "TPRejectDetail_20241224.csv"
+ },
+ {
+  "fid": "f27",
+  "claim": "sched 12-30.xlsx :: off), `ozempic pts.xlsx` (dead snapshot), `sched 12-30.xlsx` (staff schedule).",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "sched 12-30.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 124",
+  "tok": "sched 12-30.xlsx"
+ }
+]

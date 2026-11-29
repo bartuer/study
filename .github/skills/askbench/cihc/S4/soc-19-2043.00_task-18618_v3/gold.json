@@ -1,0 +1,259 @@
+[
+ {
+  "qid": "s4-place",
+  "query": "What manual water levels were recorded at site LC-BV-001 from 2021 through 2022, across the 2021 master sheet and the 2022 clean export?",
+  "why": "S4 time-keyed place join, window 2021-01-01..2022-12-31",
+  "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.site_name, a.dtw_btoc_ft, a.wl_elev_ft, b.std_site, b.date, b.wl_elev_ft FROM lowercedar_manualwl_master_copy_20250206_xlsx_2021 a JOIN wl_clean_2022_csv b ON trim(a.site_name)=trim(b.std_site) WHERE trim(a.site_name)='LC-BV-001' AND a.date BETWEEN '2021-01-01' AND '2022-12-31' AND b.date BETWEEN '2021-01-01' AND '2022-12-31'",
+  "files": [
+   "LowerCedar_ManualWL_MASTER_copy_20250206.xlsx",
+   "wl_clean_2022.csv"
+  ],
+  "tables": [
+   "lowercedar_manualwl_master_copy_20250206_xlsx_2021",
+   "wl_clean_2022_csv"
+  ],
+  "rows": 32,
+  "addr": [
+   {
+    "file": "LowerCedar_ManualWL_MASTER_copy_20250206.xlsx",
+    "sheet": "2021",
+    "a": "A278",
+    "v": "LC-BV-001"
+   },
+   {
+    "file": "LowerCedar_ManualWL_MASTER_copy_20250206.xlsx",
+    "sheet": "2021",
+    "a": "E278",
+    "v": "17.61"
+   },
+   {
+    "file": "LowerCedar_ManualWL_MASTER_copy_20250206.xlsx",
+    "sheet": "2021",
+    "a": "F278",
+    "v": "828.1799999999999"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1553,
+    "c": 1,
+    "v": "LC-BV-001"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1553,
+    "c": 2,
+    "v": "2021-03-20"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1553,
+    "c": 5,
+    "v": "828.18"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1554,
+    "c": 1,
+    "v": "LC-BV-001"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1554,
+    "c": 2,
+    "v": "2021-06-06"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1554,
+    "c": 5,
+    "v": "830.64"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1555,
+    "c": 1,
+    "v": "LC-BV-001"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1555,
+    "c": 2,
+    "v": "2021-09-20"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1555,
+    "c": 5,
+    "v": "826.06"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1556,
+    "c": 1,
+    "v": "LC-BV-001"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1556,
+    "c": 2,
+    "v": "2021-11-21"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1556,
+    "c": 5,
+    "v": "823.91"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1907,
+    "c": 1,
+    "v": "LC-BV-001"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1907,
+    "c": 2,
+    "v": "2022-03-06"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1907,
+    "c": 5,
+    "v": "827.38"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1908,
+    "c": 1,
+    "v": "LC-BV-001"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1908,
+    "c": 2,
+    "v": "2022-06-06"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1908,
+    "c": 5,
+    "v": "831.26"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1909,
+    "c": 1,
+    "v": "LC-BV-001"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1909,
+    "c": 2,
+    "v": "2022-09-19"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1909,
+    "c": 5,
+    "v": "827.09"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1910,
+    "c": 1,
+    "v": "LC-BV-001"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1910,
+    "c": 2,
+    "v": "2022-11-12"
+   },
+   {
+    "file": "wl_clean_2022.csv",
+    "tbl": 1,
+    "r": 1910,
+    "c": 5,
+    "v": "824.51"
+   },
+   {
+    "file": "LowerCedar_ManualWL_MASTER_copy_20250206.xlsx",
+    "sheet": "2021",
+    "a": "A279",
+    "v": "LC-BV-001"
+   },
+   {
+    "file": "LowerCedar_ManualWL_MASTER_copy_20250206.xlsx",
+    "sheet": "2021",
+    "a": "E279",
+    "v": "15.15"
+   },
+   {
+    "file": "LowerCedar_ManualWL_MASTER_copy_20250206.xlsx",
+    "sheet": "2021",
+    "a": "F279",
+    "v": "830.64"
+   },
+   {
+    "file": "LowerCedar_ManualWL_MASTER_copy_20250206.xlsx",
+    "sheet": "2021",
+    "a": "A280",
+    "v": "LC-BV-001"
+   },
+   {
+    "file": "LowerCedar_ManualWL_MASTER_copy_20250206.xlsx",
+    "sheet": "2021",
+    "a": "E280",
+    "v": "19.73"
+   },
+   {
+    "file": "LowerCedar_ManualWL_MASTER_copy_20250206.xlsx",
+    "sheet": "2021",
+    "a": "F280",
+    "v": "826.0599999999999"
+   },
+   {
+    "file": "LowerCedar_ManualWL_MASTER_copy_20250206.xlsx",
+    "sheet": "2021",
+    "a": "A281",
+    "v": "LC-BV-001"
+   },
+   {
+    "file": "LowerCedar_ManualWL_MASTER_copy_20250206.xlsx",
+    "sheet": "2021",
+    "a": "E281",
+    "v": "21.88"
+   },
+   {
+    "file": "LowerCedar_ManualWL_MASTER_copy_20250206.xlsx",
+    "sheet": "2021",
+    "a": "F281",
+    "v": "823.91"
+   }
+  ]
+ }
+]

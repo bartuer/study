@@ -1,0 +1,65 @@
+{
+ "caseId": "S3-3508-tx-hail-ay2023",
+ "derivedFrom": "soc-15-2011.00_task-3508_v3",
+ "goldMethod": "sql:case.prg.db",
+ "sql": {
+  "claim_count": "SELECT count(*) FROM clm_prop_allperil_20150101_20240630_csv WHERE st='TX' AND peril_desc='HAIL' AND CAST(ay AS INTEGER)=2023",
+  "incd_loss_total": "SELECT sum(incd_loss) FROM clm_prop_allperil_20150101_20240630_csv WHERE st='TX' AND peril_desc='HAIL' AND CAST(ay AS INTEGER)=2023",
+  "max_incd_loss_claim": "SELECT rowid,clm_nbr FROM clm_prop_allperil_20150101_20240630_csv WHERE st='TX' AND peril_desc='HAIL' AND CAST(ay AS INTEGER)=2023 ORDER BY CAST(incd_loss AS REAL) DESC, rowid LIMIT 1"
+ },
+ "phases": {
+  "final": {
+   "artifacts": {
+    "primary": {
+     "checks": [
+      {
+       "type": "table_row_rules",
+       "sheet": "Answer",
+       "headerAliases": {
+        "Metric": [
+         "Metric"
+        ],
+        "Value": [
+         "Value"
+        ],
+        "Source cells": [
+         "Source cells",
+         "Source",
+         "Source row"
+        ]
+       },
+       "keyField": "Metric",
+       "allowExtraRows": true,
+       "rows": {
+        "claim_count": {
+         "Value": 1103,
+         "Source cells": {
+          "containsAll": [
+           "CLM_PROP_ALLPERIL_20150101_20240630.csv"
+          ]
+         }
+        },
+        "incd_loss_total": {
+         "Value": 27965550,
+         "Source cells": {
+          "containsAll": [
+           "CLM_PROP_ALLPERIL_20150101_20240630.csv"
+          ]
+         }
+        },
+        "max_incd_loss_claim": {
+         "Value": {
+          "equals": "CL3023146"
+         },
+         "Source cells": {
+          "regex": "CLM_PROP_ALLPERIL_20150101_20240630\\.csv.*\\brow\\s*23148(?!\\d)"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

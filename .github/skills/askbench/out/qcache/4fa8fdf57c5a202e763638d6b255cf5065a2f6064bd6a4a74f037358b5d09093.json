@@ -1,0 +1,41 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f1",
+    "f8",
+    "f11",
+    "f21",
+    "f22"
+   ],
+   "query": "Pull prior auth rejects from the three desktop exports and make me one list, same columns as the PA log, one line per prescription even if it repeats across days",
+   "why": "Tests identifying the three CSVs by FillDate, deduplicating prescriptions that appear on multiple days, matching PA log columns, and leaving Status blank"
+  },
+  {
+   "fids": [
+    "f1",
+    "f8",
+    "f14",
+    "f15",
+    "f16",
+    "f17",
+    "f18",
+    "f19",
+    "f24"
+   ],
+   "query": "Combine the 1/2, 1/3 and 1/4 reject exports into one prior auth list I can paste into the tracker, dedupe the ones that show up multiple times",
+   "why": "Tests CSV identification by date, prescription deduplication across the three-day repeats, and the trap of not writing directly into the locked PA Tracker file"
+  },
+  {
+   "fids": [
+    "f1",
+    "f8",
+    "f11",
+    "f12",
+    "f13"
+   ],
+   "query": "Get the PA rejects from this morning's three exports on the desktop, consolidate duplicates, leave DOB and prescriber columns blank for me to fill from Pioneer",
+   "why": "Tests finding the CSVs, deduplication logic, filtering for PA-eligible reject codes (excluding 65, 25, 41, 54 which are handled at terminal), and leaving specified columns blank"
+  }
+ ]
+}

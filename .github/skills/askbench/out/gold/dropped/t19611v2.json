@@ -1,0 +1,82 @@
+[
+ {
+  "tok": "14",
+  "from": "turn 8",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "14",
+  "from": "turn 11",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "14",
+  "from": "turn 15",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "14",
+  "from": "turn 15",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14",
+  "from": "summary line 61",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "4.6",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "60",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 88",
+  "why": "unresolved"
+ }
+]

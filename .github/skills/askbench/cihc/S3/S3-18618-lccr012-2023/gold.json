@@ -1,0 +1,74 @@
+{
+ "caseId": "S3-18618-lccr012-2023",
+ "derivedFrom": "soc-19-2043.00_task-18618_v3",
+ "goldMethod": "sql:case.prg.db",
+ "sql": {
+  "day_count": "SELECT count(*) FROM aq_export_lowercedar_gwlevel_dailymean_20150101_20241231_csv WHERE location='LC-CR-012' AND date LIKE '2023-%'",
+  "value_min": "SELECT min(CAST(value AS REAL)) FROM aq_export_lowercedar_gwlevel_dailymean_20150101_20241231_csv WHERE location='LC-CR-012' AND date LIKE '2023-%'",
+  "value_max": "SELECT max(CAST(value AS REAL)) FROM aq_export_lowercedar_gwlevel_dailymean_20150101_20241231_csv WHERE location='LC-CR-012' AND date LIKE '2023-%'",
+  "max_value_date": "SELECT rowid,date FROM aq_export_lowercedar_gwlevel_dailymean_20150101_20241231_csv WHERE location='LC-CR-012' AND date LIKE '2023-%' ORDER BY CAST(value AS REAL) DESC, rowid LIMIT 1"
+ },
+ "phases": {
+  "final": {
+   "artifacts": {
+    "primary": {
+     "checks": [
+      {
+       "type": "table_row_rules",
+       "sheet": "Answer",
+       "headerAliases": {
+        "Metric": [
+         "Metric"
+        ],
+        "Value": [
+         "Value"
+        ],
+        "Source cells": [
+         "Source cells",
+         "Source",
+         "Source row"
+        ]
+       },
+       "keyField": "Metric",
+       "allowExtraRows": true,
+       "rows": {
+        "day_count": {
+         "Value": 365,
+         "Source cells": {
+          "containsAll": [
+           "AQ_export_LowerCedar_GWlevel_dailymean_20150101-20241231.csv"
+          ]
+         }
+        },
+        "value_min": {
+         "Value": 799.32,
+         "Source cells": {
+          "containsAll": [
+           "AQ_export_LowerCedar_GWlevel_dailymean_20150101-20241231.csv"
+          ]
+         }
+        },
+        "value_max": {
+         "Value": 806.26,
+         "Source cells": {
+          "containsAll": [
+           "AQ_export_LowerCedar_GWlevel_dailymean_20150101-20241231.csv"
+          ]
+         }
+        },
+        "max_value_date": {
+         "Value": {
+          "equals": "2023-07-08"
+         },
+         "Source cells": {
+          "regex": "AQ_export_LowerCedar_GWlevel_dailymean_20150101\\-20241231\\.csv.*\\brow\\s*17540(?!\\d)"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

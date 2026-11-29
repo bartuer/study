@@ -1,0 +1,349 @@
+[
+ {
+  "fid": "f1",
+  "claim": "22 :: Same with the two missing weigh-ins where the tech was out, and the fifty hours in Run 22 where the setpoint drifted low — that's a footnote in the report that exists only because I remembered it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "spray run sheet 23-041 (RB) - copy for MH.xlsx",
+    "sheet": "run 23-041",
+    "a": "B15",
+    "v": "22",
+    "line": 24
+   }
+  ],
+  "from": "turn 2",
+  "tok": "22"
+ },
+ {
+  "fid": "f2",
+  "claim": "EBC_analysis_v3.xlsx :: It's one running file per project, not per quarter — `EBC_analysis_v3.xlsx`.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "EBC_analysis_v3.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 3",
+  "tok": "EBC_analysis_v3.xlsx"
+ },
+ {
+  "fid": "f3",
+  "claim": "thermal conductivity YDS.xlsx :: That's `thermal conductivity YDS.xlsx` — a separate little workbook, not part of the analysis file, because it arrived on a different schedule and I never merged it.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "thermal conductivity YDS.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 4",
+  "tok": "thermal conductivity YDS.xlsx"
+ },
+ {
+  "fid": "f4",
+  "claim": "$340 :: There's no per-coupon figure anywhere; I carry a rough $340 in my head from the last time I worked it out and it's certainly stale.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "spray run sheet 23-041 (RB) - copy for MH.xlsx",
+    "sheet": "run 23-041",
+    "a": "B17",
+    "v": "340",
+    "line": 28
+   }
+  ],
+  "from": "turn 9",
+  "tok": "$340",
+  "also": [
+   "turn 12",
+   "turn 16"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "spray run sheet 23-041 (RB) - copy for MH.xlsx :: That's Rick's format, not mine — `spray run sheet 23-041 (RB) - copy for MH.xlsx`.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "spray run sheet 23-041 (RB) - copy for MH.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 11",
+  "tok": "spray run sheet 23-041 (RB) - copy for MH.xlsx"
+ },
+ {
+  "fid": "f6",
+  "claim": "18 :: What I hand him is either the matrix emailed as an attachment or, more often, me walking down and saying \"I need six of the fifty-fifty on the hafnia bond coat.\" He types the coupon IDs himself, continuing from his last run number, which is",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DE-FE0032101 continuation proposal FY24_v2.docx",
+    "line": 14
+   },
+   {
+    "file": "Q3 FY23 quarterly report_FINAL_MH.docx",
+    "line": 10
+   },
+   {
+    "file": "Q3 FY23 quarterly report_FINAL_MH_RK edits.docx",
+    "line": 10
+   }
+  ],
+  "from": "turn 11",
+  "tok": "18"
+ },
+ {
+  "fid": "f7",
+  "claim": "4.2 :: I'd like the files as they'd actually exist on your drive at the **moment before you sit down** to build the FY24 matrix — October, Word open at Section 4.2, nothing typed in Excel yet.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DE-FE0032101 continuation proposal FY24_v2.docx",
+    "line": 18
+   }
+  ],
+  "from": "turn 12",
+  "tok": "4.2",
+  "also": [
+   "turn 13"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "[INSERT TABLE 3] :: Section 4.2 is one sentence and `[INSERT TABLE 3]`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DE-FE0032101 continuation proposal FY24_v2.docx",
+    "line": 20
+   }
+  ],
+  "from": "turn 12",
+  "tok": "[INSERT TABLE 3]",
+  "also": [
+   "turn 13"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "[waiting on Sheila] :: The milestone table is still the BP2 milestones because I Save-As'd from last year and haven't renumbered, the budget section says `[waiting on Sheila]`, and there's a note to myself that I changed \"500 h\" to \"1000 h\" in the objectives and ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DE-FE0032101 continuation proposal FY24_v2.docx",
+    "line": 45
+   }
+  ],
+  "from": "turn 12",
+  "tok": "[waiting on Sheila]",
+  "also": [
+   "summary line 101"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "EBC_analysis_v2.xlsx :: - `EBC_analysis_v2.xlsx`, the superseded one with the wrong areas, plus the master, JR's Monday copy, the analysis file, the thermal conductivity workbook, and my copy of Rick's spray run sheet.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "EBC_analysis_v2.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "EBC_analysis_v2.xlsx"
+ },
+ {
+  "fid": "f11",
+  "claim": "$62,000 :: Section 4.2 is genuinely just `[INSERT TABLE 3]`, the FY23 matrix has the priority column and the \"as run 8-23\" tab you need to argue the carryover, and Sheila's file really does have no coupon anywhere in it, only `Materials & lab supplies",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "EBC financials thru Sep-23 (from Sheila).xlsx",
+    "sheet": "Summary",
+    "a": "E7",
+    "v": "62000",
+    "line": 724
+   }
+  ],
+  "from": "turn 13",
+  "tok": "$62,000",
+  "also": [
+   "summary line 94"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "DE-FE0032101 continuation proposal FY24_v2.docx :: The trigger sitting in front of me is `DE-FE0032101 continuation proposal FY24_v2.docx` — that's where I'm sitting and why I'm doing this at all, but I don't build the table in it, so I'd call it the reason rather than the source.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "DE-FE0032101 continuation proposal FY24_v2.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "DE-FE0032101 continuation proposal FY24_v2.docx"
+ },
+ {
+  "fid": "f13",
+  "claim": "1000 :: What it wouldn't know is that not every row goes to 1000 — the low-priority screening cells stay at 500, and the process-sensitivity cell is 250, because those exist to answer a narrow question, not to demonstrate life.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "thermal conductivity YDS.xlsx",
+    "sheet": "TPRL 23-0417",
+    "a": "A11",
+    "v": "1000",
+    "line": 55
+   }
+  ],
+  "from": "turn 15",
+  "tok": "1000",
+  "also": [
+   "turn 15",
+   "turn 16",
+   "turn 17",
+   "summary line 63",
+   "summary line 64",
+   "summary line 65",
+   "summary line 102"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "test matrix FY23_FINAL.xlsx :: One flag on the file list: I put the proposal doc as starting material because that's where I'm sitting, but the file that actually gets copied is `test matrix FY23_FINAL.xlsx`.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "test matrix FY23_FINAL.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 16",
+  "tok": "test matrix FY23_FINAL.xlsx",
+  "also": [
+   "summary line 98"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "=SUM(E5:E11) :: `=SUM(E5:E11)`.",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "test matrix FY23_FINAL.xlsx",
+    "sheet": "FY23 matrix",
+    "a": "E13",
+    "v": "=SUM(E5:E11)",
+    "line": 99,
+    "f": "SUM(E5:E11)"
+   }
+  ],
+  "from": "summary line 80",
+  "tok": "=SUM(E5:E11)",
+  "also": [
+   "tool_call 10"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "15 :: under a 15% reduction.\" A version of the table without those columns has lost the thinking.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q3 FY23 quarterly report_FINAL_MH.docx",
+    "line": 12
+   },
+   {
+    "file": "Q3 FY23 quarterly report_FINAL_MH_RK edits.docx",
+    "line": 12
+   }
+  ],
+  "from": "summary line 86",
+  "tok": "15"
+ },
+ {
+  "fid": "f17",
+  "claim": "EBC financials thru Sep-23 (from Sheila).xlsx :: - **`EBC financials thru Sep-23 (from Sheila).xlsx` cannot answer \"how many coupons.\"** It has",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "EBC financials thru Sep-23 (from Sheila).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 93",
+  "tok": "EBC financials thru Sep-23 (from Sheila).xlsx"
+ },
+ {
+  "fid": "f18",
+  "claim": "=A3/B3*1000",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "EBC steam rig mass change_MASTER - Copy (JR).xlsx",
+    "sheet": "Sheet1",
+    "a": "C3",
+    "v": "=A3/B3*1000",
+    "line": 892,
+    "f": "A3/B3*1000"
+   },
+   {
+    "file": "EBC steam rig mass change_MASTER.xlsx",
+    "sheet": "Sheet1",
+    "a": "C3",
+    "v": "=A3/B3*1000",
+    "line": 891,
+    "f": "A3/B3*1000"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=A3/B3*1000"
+ },
+ {
+  "fid": "f19",
+  "claim": "=SUM(A3:A5)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "EBC steam rig mass change_MASTER - Copy (JR).xlsx",
+    "sheet": "Sheet1",
+    "a": "A6",
+    "v": "=SUM(A3:A5)",
+    "line": 896,
+    "f": "SUM(A3:A5)"
+   },
+   {
+    "file": "EBC steam rig mass change_MASTER.xlsx",
+    "sheet": "Sheet1",
+    "a": "A6",
+    "v": "=SUM(A3:A5)",
+    "line": 895,
+    "f": "SUM(A3:A5)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(A3:A5)"
+ },
+ {
+  "fid": "f20",
+  "claim": "=0.00045*SQRT(500)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "EBC_analysis_v3.xlsx",
+    "sheet": "scratch",
+    "a": "A1",
+    "v": "=0.00045*SQRT(500)",
+    "line": 657,
+    "f": "0.00045*SQRT(500)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=0.00045*SQRT(500)"
+ }
+]

@@ -1,0 +1,122 @@
+[
+ {
+  "tok": "T:\\GIS\\Training\\",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "jgarcia@county",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "portal export 10-9",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".docx",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".pptx",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Roads_2022",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 23 Lunch&Learn",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "portal export 10-9",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "90",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Lastname, Firstname",
+  "from": "summary line 33",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Firstname Lastname",
+  "from": "summary line 33",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Roads_2022",
+  "from": "summary line 36",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 23 Lunch&Learn",
+  "from": "summary line 37",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ArcPro migration 24",
+  "from": "summary line 39",
+  "why": "unresolved"
+ },
+ {
+  "tok": "portal export 10-9",
+  "from": "summary line 45",
+  "why": "unresolved"
+ },
+ {
+  "tok": "iAAAAAAAAAA",
+  "from": "summary line 49",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "iBBBBBBBBBB",
+  "from": "summary line 49",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "_v2",
+  "from": "summary line 56",
+  "why": "unresolved"
+ }
+]

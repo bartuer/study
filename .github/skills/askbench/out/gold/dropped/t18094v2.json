@@ -1,0 +1,162 @@
+[
+ {
+  "tok": ".sql",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "S:\\Nursing Quality\\",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.31",
+  "from": "turn 7",
+  "why": "ambiguous:21"
+ },
+ {
+  "tok": "3.32",
+  "from": "turn 7",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "31",
+  "from": "turn 11",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "SHERRY BOARD QUESTION",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "read",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "edit",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.20",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.94",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.04",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.04",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.94",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.85",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.94",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Falls_Raw_AugNov",
+  "from": "summary line 44",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Rates by Unit",
+  "from": "summary line 49",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 old DO NOT USE",
+  "from": "summary line 49",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.04",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.94",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.85",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.94",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2W-Peds",
+  "from": "summary line 78",
+  "why": "ambiguous:25"
+ },
+ {
+  "tok": "Unit_Crosswalk",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:D{r})",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}5:{col}{r-1})",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,33 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f5",
+    "f7",
+    "f8"
+   ],
+   "query": "What's the total FY25 net revenue in the operating plan that finance sent?",
+   "why": "Tests whether user understands to use NET REVENUE ($11,968K) from the P&L, not Gross Revenue which is the trap."
+  },
+  {
+   "fids": [
+    "f7",
+    "f8",
+    "f6",
+    "f22",
+    "f23"
+   ],
+   "query": "Show me FY25 net revenue by channel from the operating plan next to the forecast, and calculate the gap for each channel.",
+   "why": "Tests the full request: pulling plan net revenue by channel, comparing to bottom-up forecast summary (net), and calculating gaps."
+  },
+  {
+   "fids": [
+    "f10",
+    "f7",
+    "f6"
+   ],
+   "query": "Where is the biggest gap between the operating plan and our forecast by channel?",
+   "why": "Tests finding specific channel-level variances, especially the Other retail/distributor trap where plan has 578K but forecast assumes Coastal Home is lost."
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc32_task-16357-q1",
+    "jclass": "J3",
+    "query": "At reader P-15-A during the September 16 shipment run, which shipment, ASN, carton, SKU, door, and trailer correspond to each observed EPC, and what antenna, peak RSSI, and transmit power were recorded?",
+    "sql": "SELECT r.rowid AS _row_r, w.rowid AS _row_w, r.timestamp || '' AS observed_at, r.readername, r.antennaport, r.epc, r.peakrssi, r.txpower, w.shipment_id, w.asn_nbr, w.carton_nbr, w.sku, w.units, w.door, w.trailer, w.carrier FROM dc04_read_rate_wk38_v2_jt_xlsx_sep16_raw r JOIN dc04_read_rate_wk38_v2_jt_xlsx_wms_9_16 w ON w.epc = r.epc WHERE r.readername = 'P-15-A' ORDER BY r.timestamp, w.carton_nbr"
+  }
+]

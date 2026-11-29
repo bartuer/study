@@ -1,0 +1,197 @@
+[
+ {
+  "tok": "40",
+  "from": "turn 4",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "214",
+  "from": "turn 5",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "812",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "862",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.5",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "turn 12",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$20",
+  "from": "turn 16",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "TIP POOL wk 10-6-25.xlsx",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$20",
+  "from": "turn 16",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "20",
+  "from": "turn 16",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "20",
+  "from": "turn 16",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "TIP POOL wk 10-6-25.xlsx",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(2)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TIP POOL wk 10-6-25.xlsx",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "turn 18",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "360",
+  "from": "summary line 54",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "summary line 54",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "20",
+  "from": "summary line 55",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "TIP POOL wk 10-6-25.xlsx",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(2)",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "wk 9-22 (2)",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MARCUS HRS",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CATER BAG",
+  "from": "summary line 95",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "ALOHA",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BANK INFO",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({dep_col}4:{dep_col}{last})",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=ROUND(B{r}*0.035,2)",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}5:{col}{tr-1})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=ROUND(D{r}*$B${tr+2},2)",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{first}:C{r-1})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E{first}:E{r-1})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(L4:L{last})",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ }
+]

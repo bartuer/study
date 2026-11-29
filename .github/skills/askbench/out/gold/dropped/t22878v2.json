@@ -1,0 +1,382 @@
+[
+ {
+  "tok": "10.10",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10.03",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "G:\\HIM\\Coding Unbilled\\",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "365",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "werner 4471902 whats the query history",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "werner sepsis query how many times did we ask and when",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10.03",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DNFB 9.26 (2)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DNFB 10.1 DONT USE",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "~$Unbilled Tracker MASTER.xlsx",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DNFB 10.15",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "codes",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1 (2)",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "werner sepsis query how many times did we ask",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "werner sepsis query how many times did we ask and when",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PHYS-Q",
+  "from": "turn 16",
+  "why": "ambiguous:212"
+ },
+ {
+  "tok": "MR-OP",
+  "from": "turn 16",
+  "why": "ambiguous:468"
+ },
+ {
+  "tok": "MR-OP",
+  "from": "turn 16",
+  "why": "ambiguous:468"
+ },
+ {
+  "tok": "OP NOTE",
+  "from": "turn 16",
+  "why": "ambiguous:289"
+ },
+ {
+  "tok": "DNFB 9.26 (2)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DNFB 10.1 DONT USE",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2023 YE carryover",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0338421",
+  "from": "turn 16",
+  "why": "ambiguous:33"
+ },
+ {
+  "tok": "- Copy.xlsx",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "~$Unbilled Tracker MASTER.xlsx",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PHYS-Q",
+  "from": "turn 17",
+  "why": "ambiguous:212"
+ },
+ {
+  "tok": "MR-OP",
+  "from": "turn 17",
+  "why": "ambiguous:468"
+ },
+ {
+  "tok": "OP NOTE",
+  "from": "turn 17",
+  "why": "ambiguous:289"
+ },
+ {
+  "tok": "); carry-forward notes that contradict their own reason code; junk tabs (",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "); the TJC audit tab that shares MRNs but belongs to a different job; the stale",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "9.26",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10.1",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "82",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0338421",
+  "from": "summary line 48",
+  "why": "ambiguous:33"
+ },
+ {
+  "tok": "30",
+  "from": "summary line 51",
+  "why": "ambiguous:29"
+ },
+ {
+  "tok": "PHYS-Q",
+  "from": "summary line 56",
+  "why": "ambiguous:212"
+ },
+ {
+  "tok": "DNFB 10.08",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PHYS-Q",
+  "from": "summary line 58",
+  "why": "ambiguous:212"
+ },
+ {
+  "tok": "codes",
+  "from": "summary line 58",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Owner",
+  "from": "summary line 67",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "Prior Reason",
+  "from": "summary line 67",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "13",
+  "from": "summary line 68",
+  "why": "ambiguous:90"
+ },
+ {
+  "tok": "4469887",
+  "from": "summary line 70",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "9.17",
+  "from": "summary line 70",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PATH",
+  "from": "summary line 71",
+  "why": "ambiguous:321"
+ },
+ {
+  "tok": "10.08",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MR-OP",
+  "from": "summary line 74",
+  "why": "ambiguous:468"
+ },
+ {
+  "tok": "MR-OP",
+  "from": "summary line 74",
+  "why": "ambiguous:468"
+ },
+ {
+  "tok": "OP NOTE",
+  "from": "summary line 75",
+  "why": "ambiguous:289"
+ },
+ {
+  "tok": "DNFB 9.26 (2)",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DNFB 10.1 DONT USE",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2023 YE carryover",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TJC chart audit Q2 DO NOT DEL",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0338421",
+  "from": "summary line 81",
+  "why": "ambiguous:33"
+ },
+ {
+  "tok": "~$Unbilled Tracker MASTER.xlsx",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2024-07-30 unbilled",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DNFB 8.01",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DNFB 10.15",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DNFB 10.1",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DNFB 10.10",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MCR",
+  "from": "summary line 89",
+  "why": "ambiguous:627"
+ },
+ {
+  "tok": "MDP",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MCR ADV",
+  "from": "summary line 89",
+  "why": "ambiguous:240"
+ },
+ {
+  "tok": "BCBS",
+  "from": "summary line 89",
+  "why": "ambiguous:226"
+ },
+ {
+  "tok": "MCD PEND",
+  "from": "summary line 90",
+  "why": "ambiguous:298"
+ },
+ {
+  "tok": "TOTAL ACCTS",
+  "from": "summary line 97",
+  "why": "ambiguous:78"
+ },
+ {
+  "tok": "10/02/24",
+  "from": "summary line 98",
+  "why": "ambiguous:21"
+ },
+ {
+  "tok": "(1)",
+  "from": "summary line 99",
+  "why": "unresolved"
+ }
+]

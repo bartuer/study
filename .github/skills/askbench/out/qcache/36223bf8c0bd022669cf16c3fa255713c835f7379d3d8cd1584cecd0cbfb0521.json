@@ -1,0 +1,31 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f9",
+    "f11"
+   ],
+   "query": "Which slots have alerted more than once since September 1st, and what were the dates?",
+   "why": "Tests whether the system correctly parses the Fastenal alerts folder to identify repeat alerts by slot and extract the 'Last Vend' date."
+  },
+  {
+   "fids": [
+    "f12",
+    "f13",
+    "f17",
+    "f20"
+   ],
+   "query": "For each slot that's alerted multiple times, what's the monthly dispense rate and coil capacity?",
+   "why": "Exercises the unit-of-measure trap (pairs vs boxes, packs) and whether the system correctly joins dispense data with planogram coil capacity."
+  },
+  {
+   "fids": [
+    "f13",
+    "f18",
+    "f19"
+   ],
+   "query": "Can you put Machine 1 first, then Machine 2, both in slot order, on one printable page?",
+   "why": "Tests whether the system respects the machine ordering, slot sequencing, and layout requirements from the planogram sheets."
+  }
+ ]
+}

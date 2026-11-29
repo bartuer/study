@@ -1,0 +1,29 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f1",
+    "f5"
+   ],
+   "query": "Can you grab the boxes from slide 1 of the Ops Structure deck and match them to job profiles from the career path file?",
+   "why": "Tests whether the system recognizes the deck is Ops Structure FY25 v3.pptx and that the career path reference file is Career Path_MfgEng_v5_kj.xlsx"
+  },
+  {
+   "fids": [
+    "f1",
+    "f11",
+    "f12"
+   ],
+   "query": "Pull the job titles from the first slide and add the grade ranges \u2014 use thousands format so I can tell what's what",
+   "why": "Tests the file trap (Ops Structure FY25 v3.pptx) and the silent unit mismatch between salary structure whole dollars vs. abbreviated thousands"
+  },
+  {
+   "fids": [
+    "f1",
+    "f13"
+   ],
+   "query": "Extract the org boxes from slide 1 into a list with their matching grades and tell me if any can't be matched",
+   "why": "Tests whether extraction preserves structure/uncertainty from the deck vs. producing a flat tidy list that loses context"
+  }
+ ]
+}

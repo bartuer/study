@@ -1,0 +1,38 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f5",
+    "f8",
+    "f9",
+    "f10",
+    "f11",
+    "f4"
+   ],
+   "query": "I've got the ADP roster open and there's a UKG export in my downloads called report(3).csv. Line them up on employee number and show me anybody who's active in one and not the other. I only care about the ones that don't match - don't give me back all 640.",
+   "why": "Tests finding the correct UKG file (report(3).csv trap-file), joining on employee ID despite format mismatch (leading zeros vs numeric), filtering to mismatches only, and understanding that ~130 salaried employees legitimately appear in ADP but not UKG."
+  },
+  {
+   "fids": [
+    "f8",
+    "f4"
+   ],
+   "query": "Can you compare the two rosters and just give me the mismatches? I don't need all 640 rows back.",
+   "why": "Tests filtering to mismatches only (not returning all 640 rows) and understanding that the ~130 salaried exempt employees who appear as 'in ADP, not in UKG' are expected and may need to be explained or filtered."
+  },
+  {
+   "fids": [
+    "f5",
+    "f9",
+    "f10",
+    "f11",
+    "f12",
+    "f13",
+    "f14",
+    "f15"
+   ],
+   "query": "Join the ADP roster with report(3).csv on employee ID and show me who's active in one system but not the other.",
+   "why": "Tests correct file identification (report(3).csv), handling the employee ID format mismatch between UKG text with leading zeros and ADP numeric values, and awareness that some employees have completely different IDs across systems."
+  }
+ ]
+}

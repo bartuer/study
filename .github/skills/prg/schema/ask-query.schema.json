@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AskQuery",
+  "description": "plan 90 B.1, step 3 of prg ask: ONE answer.json sql[] manifest entry (the NN.sql it ran + counts).  The SQL text itself is free-form (91% the row-pull template), so the entry is validated, not the SQL.  $defs.batch = a commits.json op of kind batch (84 V3: several ops in one commit).  op = answer.schema.json sql[].op (kept equal, check-embed.sh).",
+  "type": "object",
+  "required": [
+    "q",
+    "file",
+    "sheet",
+    "table",
+    "sql",
+    "sql_file",
+    "rows_returned",
+    "rows_total",
+    "truncated"
+  ],
+  "properties": {
+    "q": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "file": {
+      "type": "string"
+    },
+    "sheet": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "table": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sql": {
+      "type": "string",
+      "pattern": "^\\s*([Ss][Ee][Ll][Ee][Cc][Tt]|[Ww][Ii][Tt][Hh])\\b"
+    },
+    "sql_file": {
+      "type": "string",
+      "pattern": "^[0-9]{2,}\\.sql$"
+    },
+    "rows_returned": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rows_total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "filter": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "at": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "tbl",
+        "hdr_row",
+        "cols"
+      ],
+      "properties": {
+        "tbl": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "hdr_row": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "cols": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cap": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "agg",
+        "cite",
+        "cols"
+      ]
+    },
+    "join_tbl": {
+      "type": "string"
+    },
+    "on": {
+      "type": "object"
+    },
+    "srcs": {
+      "type": "object"
+    },
+    "op": {
+      "$ref": "#/$defs/op"
+    }
+  },
+  "$defs": {
+    "op": {
+      "type": "object",
+      "description": "84 L.7 op descriptor (optional, D5 back-compat): what this SQL computes, so the writer emits the Excel twin -- filter->FILTER, lookup(JOIN)->XLOOKUP, group->GROUPBY/SUMIFS, pivot->PIVOTBY, distinct->UNIQUE, sort->SORTBY, rows->a range ref; CTE->LET.",
+      "required": [
+        "kind",
+        "table"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "filter",
+            "lookup",
+            "group",
+            "pivot",
+            "distinct",
+            "sort",
+            "rows"
+          ]
+        },
+        "table": {
+          "type": "string"
+        },
+        "where": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "join": {
+          "type": "string"
+        },
+        "aggs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "fn",
+              "col"
+            ],
+            "properties": {
+              "fn": {
+                "enum": [
+                  "count",
+                  "sum",
+                  "avg",
+                  "max",
+                  "min"
+                ]
+              },
+              "col": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "col",
+              "dir"
+            ],
+            "properties": {
+              "col": {
+                "type": "string"
+              },
+              "dir": {
+                "enum": [
+                  "asc",
+                  "desc"
+                ]
+              }
+            }
+          }
+        },
+        "limit": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "batch": {
+      "type": "object",
+      "required": [
+        "kind",
+        "ops"
+      ],
+      "properties": {
+        "kind": {
+          "const": "batch"
+        },
+        "ops": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/op"
+          }
+        }
+      }
+    }
+  }
+}

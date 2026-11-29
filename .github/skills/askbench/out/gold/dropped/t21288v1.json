@@ -1,0 +1,122 @@
+[
+ {
+  "tok": "78",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$310,000",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BI per day by site",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SOV FINAL 3-22-24",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "loss run recon SEPT - Copy (2).xlsx",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SOV FINAL 3-22-24",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6-1-25 renewal",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SOV FINAL 3-22-24",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "excel",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "create",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "heavy",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 17",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "SOV FINAL 3-22-24",
+  "from": "summary line 70",
+  "why": "unresolved"
+ },
+ {
+  "tok": "012",
+  "from": "summary line 72",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "012",
+  "from": "summary line 93",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 96",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 102",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "FY24 Register (DO NOT EDIT)",
+  "from": "summary line 108",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 110",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "=SUM(R{r}:T{r})",
+  "from": "tool_call 14",
+  "why": "unresolved"
+ }
+]

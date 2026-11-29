@@ -1,0 +1,192 @@
+[
+ {
+  "tok": "20",
+  "from": "turn 1",
+  "why": "ambiguous:307"
+ },
+ {
+  "tok": "0.874",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "9.1",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "605",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "575",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6,400",
+  "from": "summary line 82",
+  "why": "ambiguous:75"
+ },
+ {
+  "tok": "3,400",
+  "from": "summary line 82",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "8,760",
+  "from": "summary line 82",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "4,800",
+  "from": "summary line 83",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "4,160",
+  "from": "summary line 84",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "6,400",
+  "from": "summary line 85",
+  "why": "ambiguous:75"
+ },
+ {
+  "tok": "4,800",
+  "from": "summary line 86",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "Savings summary",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.00",
+  "from": "summary line 89",
+  "why": "ambiguous:53"
+ },
+ {
+  "tok": "Count by area",
+  "from": "summary line 90",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "summary line 107",
+  "why": "ambiguous:307"
+ },
+ {
+  "tok": "292",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "292",
+  "from": "summary line 110",
+  "why": "unresolved"
+ },
+ {
+  "tok": "count 9-24 Bay1-3 only",
+  "from": "summary line 115",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4.84M",
+  "from": "summary line 128",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.4M",
+  "from": "summary line 128",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r-12}:B{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E{r-12}:E{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G{r-12}:G{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=MIN(E{r}*0.2+G{r}*2,K{r}*0.7)",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({l}4:{l}7)",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=MAX(0,B{r}-D{r})",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D5:D{last})",
+  "from": "tool_call 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(K5:K{last})",
+  "from": "tool_call 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(L5:L{last})",
+  "from": "tool_call 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(M5:M{last})",
+  "from": "tool_call 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(H8:H{r-1})",
+  "from": "tool_call 16",
+  "why": "unresolved"
+ }
+]

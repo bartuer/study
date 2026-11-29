@@ -1,0 +1,143 @@
+{
+ "plan": "79",
+ "phase": "S2",
+ "case": "soc-11-9072.00_task-21415_cv-be521f30",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-11-9072.00_task-21415_cv-be521f30",
+ "metric": "OCCUPANCY % (actual, last year, budget) across the PACE summaries",
+ "prompt": "Build one sheet comparing OCCUPANCY % (actual, last year, budget) across the PACE summaries across all documents. Sheet name \"Comparison\": one row per document, column \"Document\" = the PDF file name, then columns \"Actual\", \"Last year\", \"Budget\".",
+ "inputs": [
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-11-9072.00_task-21415_cv-be521f30/files/PACE Summary - Pinecrest Bay - 10.03.24.pdf",
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-11-9072.00_task-21415_cv-be521f30/files/PACE Summary - Pinecrest Bay - 11.04.24 (1).pdf",
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-11-9072.00_task-21415_cv-be521f30/files/PACE Summary - Pinecrest Bay - 11.04.24.pdf"
+ ],
+ "note": "11.04.24 and 11.04.24 (1) differ in md5 but carry the same OCCUPANCY row",
+ "sql": "SELECT 'PACE Summary - Pinecrest Bay - 10.03.24.pdf' AS document, 'pace_summary_pinecrest_bay_10_03_24_pdf' AS tbl, rowid AS _row, \"metric\" AS label, \"actual\" AS \"Actual\", \"last_year\" AS \"Last year\", \"budget\" AS \"Budget\" FROM \"pace_summary_pinecrest_bay_10_03_24_pdf\" WHERE rowid = 1\nUNION ALL\nSELECT 'PACE Summary - Pinecrest Bay - 11.04.24.pdf' AS document, 'pace_summary_pinecrest_bay_11_04_24_pdf' AS tbl, rowid AS _row, \"metric\" AS label, \"actual\" AS \"Actual\", \"last_year\" AS \"Last year\", \"budget\" AS \"Budget\" FROM \"pace_summary_pinecrest_bay_11_04_24_pdf\" WHERE rowid = 1\nUNION ALL\nSELECT 'PACE Summary - Pinecrest Bay - 11.04.24 (1).pdf' AS document, 'pace_summary_pinecrest_bay_11_04_24_1_pdf' AS tbl, rowid AS _row, \"metric\" AS label, \"actual\" AS \"Actual\", \"last_year\" AS \"Last year\", \"budget\" AS \"Budget\" FROM \"pace_summary_pinecrest_bay_11_04_24_1_pdf\" WHERE rowid = 1\nORDER BY document",
+ "fields": [
+  "Actual",
+  "Last year",
+  "Budget"
+ ],
+ "questions_row": {
+  "id": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-11-9072.00_task-21415_cv-be521f30",
+  "qid": "s2",
+  "challenge": true,
+  "fids": [
+   "s2"
+  ],
+  "join": {
+   "files": [
+    "PACE Summary - Pinecrest Bay - 10.03.24.pdf",
+    "PACE Summary - Pinecrest Bay - 11.04.24 (1).pdf",
+    "PACE Summary - Pinecrest Bay - 11.04.24.pdf"
+   ],
+   "jgold": "/workspace/cluster/.github/skills/askbench/cihc/S2/soc-11-9072.00_task-21415_cv-be521f30/gold.json"
+  }
+ },
+ "evidence": [
+  {
+   "file": "PACE Summary - Pinecrest Bay - 10.03.24.pdf",
+   "tbl": 1,
+   "label": "OCCUPANCY %",
+   "values": {
+    "Actual": 72.4,
+    "Last year": 68.5,
+    "Budget": 76.3
+   },
+   "bin2md_line": "OCCUPANCY % 72.4 68.5 +5.7 76.3 -5.1"
+  },
+  {
+   "file": "PACE Summary - Pinecrest Bay - 11.04.24 (1).pdf",
+   "tbl": 1,
+   "label": "OCCUPANCY %",
+   "values": {
+    "Actual": 60.8,
+    "Last year": 63.5,
+    "Budget": 59.4
+   },
+   "bin2md_line": "OCCUPANCY % 60.8 63.5 -4.3 59.4 +2.4"
+  },
+  {
+   "file": "PACE Summary - Pinecrest Bay - 11.04.24.pdf",
+   "tbl": 1,
+   "label": "OCCUPANCY %",
+   "values": {
+    "Actual": 60.8,
+    "Last year": 63.5,
+    "Budget": 59.4
+   },
+   "bin2md_line": "OCCUPANCY % 60.8 63.5 -4.3 59.4 +2.4"
+  }
+ ],
+ "ground_truth": {
+  "caseId": "soc-11-9072.00_task-21415_cv-be521f30",
+  "phases": {
+   "final": {
+    "artifacts": {
+     "primary": {
+      "checks": [
+       {
+        "id": "s2-comparison",
+        "type": "table_row_rules",
+        "sheet": "Comparison",
+        "headerAliases": {
+         "Document": [
+          "Document",
+          "File",
+          "Source"
+         ],
+         "Actual": [
+          "Actual"
+         ],
+         "Last year": [
+          "Last year"
+         ],
+         "Budget": [
+          "Budget"
+         ]
+        },
+        "keyField": "Document",
+        "allowExtraRows": false,
+        "rows": {
+         "PACE Summary - Pinecrest Bay - 10.03.24.pdf": {
+          "Actual": {
+           "regex": "^72\\.40*$"
+          },
+          "Last year": {
+           "regex": "^68\\.50*$"
+          },
+          "Budget": {
+           "regex": "^76\\.30*$"
+          }
+         },
+         "PACE Summary - Pinecrest Bay - 11.04.24 (1).pdf": {
+          "Actual": {
+           "regex": "^60\\.80*$"
+          },
+          "Last year": {
+           "regex": "^63\\.50*$"
+          },
+          "Budget": {
+           "regex": "^59\\.40*$"
+          }
+         },
+         "PACE Summary - Pinecrest Bay - 11.04.24.pdf": {
+          "Actual": {
+           "regex": "^60\\.80*$"
+          },
+          "Last year": {
+           "regex": "^63\\.50*$"
+          },
+          "Budget": {
+           "regex": "^59\\.40*$"
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    "semanticAssertions": []
+   }
+  }
+ }
+}

@@ -1,0 +1,187 @@
+{
+  "id": "soc-25-1011.00_task-5662_v1",
+  "corpus_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-25-1011.00_task-5662_v1",
+  "query": "Diane, the assessment coordinator, emails the whole college in late January asking for fall\nAssurance of Learning data, due the 31st. MGT 3320 is the course mapped to Goal 3 (quantitative),\nso I owe her counts of students at four performance levels on each of four traits. I am in Outlook\nwhen it lands. The multiple-choice half of Exam 2 is a scantron export sitting in my course folder;\nthe hand-graded problems are paper in a box in my office and the team memos only exist in\nSpeedGrader, so I can only get part of this out of files at all.\n\nFor each student in \"F24 3320 grade calc.xlsx\" [calc], total the assignments_current_points values from \"2024-12-18T1042_Grades-MGT3320-002.csv\" [] for that student, and put the total next to it.",
+  "expected": {
+    "chain": "bin2md --corpus -> schema.prg.json .fk[].join -> bin2md --query (rowid, JOIN + CAST aggregate) -> addressed cells",
+    "join": {
+      "L": "f24_3320_grade_calc_xlsx_calc",
+      "file": "F24 3320 grade calc.xlsx",
+      "sheet": "calc",
+      "key": "student",
+      "R": "_2024_12_18t1042_grades_mgt3320_002_csv",
+      "rfile": "2024-12-18T1042_Grades-MGT3320-002.csv",
+      "rsheet": "",
+      "rkey": "student",
+      "num": "assignments_current_points",
+      "jaccard": 0.857,
+      "shared": 24
+    },
+    "sql": "SELECT l.rowid AS _row, l.\"student\" AS \"student\", SUM(CAST(r.\"assignments_current_points\" AS REAL)) AS agg, COUNT(r.rowid) AS n FROM \"f24_3320_grade_calc_xlsx_calc\" l JOIN \"_2024_12_18t1042_grades_mgt3320_002_csv\" r ON TRIM(l.\"student\") = TRIM(r.\"student\") WHERE r.\"assignments_current_points\" IS NOT NULL GROUP BY l.rowid ORDER BY l.rowid",
+    "sheet": "calc",
+    "file": "F24 3320 grade calc.xlsx",
+    "gold": [
+      {
+        "row": 1,
+        "a": "A4",
+        "key": "Bautista-Reyes, Maria",
+        "agg": 357.2,
+        "n": 1
+      },
+      {
+        "row": 2,
+        "a": "A5",
+        "key": "Okonkwo, Daniel",
+        "agg": 442.9,
+        "n": 1
+      },
+      {
+        "row": 3,
+        "a": "A6",
+        "key": "Smith, John",
+        "agg": 394.6,
+        "n": 1
+      },
+      {
+        "row": 4,
+        "a": "A7",
+        "key": "Nguyen, Thi-Lan",
+        "agg": 390.8,
+        "n": 1
+      },
+      {
+        "row": 5,
+        "a": "A8",
+        "key": "Patel, Rohit",
+        "agg": 405.2,
+        "n": 1
+      },
+      {
+        "row": 6,
+        "a": "A9",
+        "key": "Williams, Jakayla",
+        "agg": 446.8,
+        "n": 1
+      },
+      {
+        "row": 8,
+        "a": "A11",
+        "key": "Delgado, Emily",
+        "agg": 470.3,
+        "n": 1
+      },
+      {
+        "row": 9,
+        "a": "A12",
+        "key": "Ferraro, Marcus",
+        "agg": 387.6,
+        "n": 1
+      },
+      {
+        "row": 10,
+        "a": "A13",
+        "key": "Kim, Sofia",
+        "agg": 380.5,
+        "n": 1
+      },
+      {
+        "row": 11,
+        "a": "A14",
+        "key": "Anderson, Tyler",
+        "agg": 463.5,
+        "n": 1
+      },
+      {
+        "row": 12,
+        "a": "A15",
+        "key": "Mbeki, Aisha",
+        "agg": 385.6,
+        "n": 1
+      },
+      {
+        "row": 13,
+        "a": "A16",
+        "key": "Vance, Brandon",
+        "agg": 460.9,
+        "n": 1
+      },
+      {
+        "row": 14,
+        "a": "A17",
+        "key": "Lindqvist, Grace",
+        "agg": 378.5,
+        "n": 1
+      },
+      {
+        "row": 15,
+        "a": "A18",
+        "key": "Ortiz, Luis",
+        "agg": 318.1,
+        "n": 1
+      },
+      {
+        "row": 16,
+        "a": "A19",
+        "key": "Byrne, Hannah",
+        "agg": 431.3,
+        "n": 1
+      },
+      {
+        "row": 17,
+        "a": "A20",
+        "key": "Carter, Devon",
+        "agg": 353.4,
+        "n": 1
+      },
+      {
+        "row": 18,
+        "a": "A21",
+        "key": "Raghavan, Priya",
+        "agg": 423.3,
+        "n": 1
+      },
+      {
+        "row": 19,
+        "a": "A22",
+        "key": "Wolfe, Nathan",
+        "agg": 449.0,
+        "n": 1
+      },
+      {
+        "row": 20,
+        "a": "A23",
+        "key": "Doyle, Chloe",
+        "agg": 419.4,
+        "n": 1
+      },
+      {
+        "row": 21,
+        "a": "A24",
+        "key": "Freeman, Isaiah",
+        "agg": 483.7,
+        "n": 1
+      },
+      {
+        "row": 22,
+        "a": "A25",
+        "key": "Stanton, Megan",
+        "agg": 394.1,
+        "n": 1
+      },
+      {
+        "row": 23,
+        "a": "A26",
+        "key": "Beauchamp, Cole",
+        "agg": 435.3,
+        "n": 1
+      },
+      {
+        "row": 24,
+        "a": "A27",
+        "key": "Haddad, Fatima",
+        "agg": 424.2,
+        "n": 1
+      }
+    ]
+  }
+}

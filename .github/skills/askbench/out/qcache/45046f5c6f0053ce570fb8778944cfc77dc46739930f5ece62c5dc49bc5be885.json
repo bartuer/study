@@ -1,0 +1,31 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f8",
+    "f13"
+   ],
+   "query": "Copy the chain sheet from 24-04903 to set up the new file 24-08290, and show me what exceptions were still open when the June search died.",
+   "why": "Tests whether system recognizes the correct old file (24-04903) and can locate the prior search report to identify outstanding exceptions."
+  },
+  {
+   "fids": [
+    "f4",
+    "f6",
+    "f8"
+   ],
+   "query": "Pull up everything on 4412 Bacons Bridge from the file we did in June so I can start the new order 24-08290.",
+   "why": "Tests address-based retrieval (4412 Bacons Bridge) to find the prior file 24-04903, not just keyword matching."
+  },
+  {
+   "fids": [
+    "f9",
+    "f10",
+    "f11",
+    "f12"
+   ],
+   "query": "What lot number issue do I need to watch for on this property when I re-search it?",
+   "why": "Tests the critical re-indexing trap: Lot 14 in PR deed vs Lot 41 in tax records for 4412 Bacons Bridge."
+  }
+ ]
+}

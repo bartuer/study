@@ -1,0 +1,182 @@
+[
+ {
+  "tok": "1099",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1099",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2553",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1245",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".msg",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "700",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1245",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "net to seller",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1245 recap",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15,000",
+  "from": "turn 17",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "net to seller",
+  "from": "summary line 111",
+  "why": "unresolved"
+ },
+ {
+  "tok": "300,275",
+  "from": "summary line 113",
+  "why": "unresolved"
+ },
+ {
+  "tok": "513,600",
+  "from": "summary line 113",
+  "why": "unresolved"
+ },
+ {
+  "tok": "allocation",
+  "from": "summary line 115",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15,000",
+  "from": "summary line 117",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "1245 recap",
+  "from": "summary line 118",
+  "why": "unresolved"
+ },
+ {
+  "tok": "allocation",
+  "from": "summary line 121",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1245 recap",
+  "from": "summary line 122",
+  "why": "unresolved"
+ },
+ {
+  "tok": "est pmts",
+  "from": "summary line 126",
+  "why": "unresolved"
+ },
+ {
+  "tok": "open items",
+  "from": "summary line 129",
+  "why": "unresolved"
+ },
+ {
+  "tok": "net to seller",
+  "from": "summary line 134",
+  "why": "unresolved"
+ },
+ {
+  "tok": "35",
+  "from": "summary line 134",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "summary line 134",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1040",
+  "from": "summary line 136",
+  "why": "unresolved"
+ },
+ {
+  "tok": "open items",
+  "from": "summary line 141",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1411",
+  "from": "summary line 141",
+  "why": "unresolved"
+ }
+]

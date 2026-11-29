@@ -1,0 +1,167 @@
+[
+ {
+  "tok": "..._FY25_worksheet_FINAL_v3.xlsx",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "85",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$32,270",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$325",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Budget",
+  "from": "turn 11",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "Budget",
+  "from": "turn 12",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "FINAL_v2",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$290",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "61150",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$32,270",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL_v2",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL_v2",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$700",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$9,641",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "61150",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$32,270",
+  "from": "summary line 93",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL_v2",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL_v3",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 107",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$290",
+  "from": "summary line 117",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}6:{col}{r-1})",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=-SUM(F{r-3}:F{r-1})",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}5:{col}11)",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D6:D{r-1})",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F5:F{r-1})",
+  "from": "tool_call 17",
+  "why": "unresolved"
+ }
+]

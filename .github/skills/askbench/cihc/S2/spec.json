@@ -1,0 +1,249 @@
+[
+ {
+  "case": "soc-19-4031.00_task-1538_v1",
+  "metric": "the Water (% w/w, ASTM E1064 KF) test result of each certificate of analysis",
+  "fields": [
+   "Water % w/w"
+  ],
+  "aliases": {
+   "Water % w/w": [
+    "Water"
+   ]
+  },
+  "parts": [
+   {
+    "table": "c_24_0069_pdf_r3",
+    "label_col": "ethylene_glycol_w_w",
+    "cols": {
+     "Water % w/w": "nd"
+    },
+    "rowid": 1
+   },
+   {
+    "table": "c_24_0070_24_3117_pdf_r1",
+    "label_col": "purity_w_w",
+    "cols": {
+     "Water % w/w": "_99_38"
+    },
+    "rowid": 3
+   },
+   {
+    "table": "coa_24_0407r_retest_pdf_r1",
+    "label_col": "purity_w_w",
+    "cols": {
+     "Water % w/w": "_99_56"
+    },
+    "rowid": 3
+   },
+   {
+    "table": "coa_24_0503_pdf_r1",
+    "label_col": "purity_w_w",
+    "cols": {
+     "Water % w/w": "_99_47"
+    },
+    "rowid": 3
+   },
+   {
+    "table": "coa_24_0505_pdf_r1",
+    "label_col": "purity_w_w",
+    "cols": {
+     "Water % w/w": "_99_52"
+    },
+    "rowid": 3
+   }
+  ],
+  "note": "result column sqlname differs per PDF (bin2md promoted the purity row to header); C-24-0069 is a different product (Water row is rowid 1 of its _r3 table)"
+ },
+ {
+  "case": "soc-25-4031.00_task-1702_v1",
+  "metric": "Reference transactions (PLS item 3.07) across the annual reports",
+  "fields": [
+   "Reference transactions"
+  ],
+  "parts": [
+   {
+    "table": "_2022_pls_submitted_pdf_r4",
+    "label_col": "library_visits_physical_entries_to_all_outlets",
+    "cols": {
+     "Reference transactions": "_104_660"
+    },
+    "rowid": 2
+   },
+   {
+    "table": "annual_report_fy23_pdf_r4",
+    "label_col": "library_visits_physical_entries_to_all_outlets",
+    "cols": {
+     "Reference transactions": "_128_540"
+    },
+    "rowid": 2
+   },
+   {
+    "table": "annual_report_fy24_pdf_r4",
+    "label_col": "library_visits_physical_entries_to_all_outlets",
+    "cols": {
+     "Reference transactions": "_131_092"
+    },
+    "rowid": 2
+   },
+   {
+    "table": "annualreport_fy21_v2_pdf_r4",
+    "label_col": "library_visits_physical_entries_to_all_outlets",
+    "cols": {
+     "Reference transactions": "_61_208"
+    },
+    "rowid": 2
+   }
+  ],
+  "note": "value column is named after the header-row value (library visits), so it differs per PDF"
+ },
+ {
+  "case": "soc-11-9179.01_task-20317_v1",
+  "metric": "Registered members (this quarter vs prior quarter) across the quarterly business reviews",
+  "fields": [
+   "This quarter",
+   "Prior quarter"
+  ],
+  "parts": [
+   {
+    "table": "stmargarets_qbr_q1fy25_pdf",
+    "label_col": "metric",
+    "cols": {
+     "This quarter": "this_quarter",
+     "Prior quarter": "prior_quarter"
+    },
+    "rowid": 1
+   },
+   {
+    "table": "stmargarets_qbr_q2fy25_final_v3_pdf",
+    "label_col": "metric",
+    "cols": {
+     "This quarter": "this_quarter",
+     "Prior quarter": "prior_quarter"
+    },
+    "rowid": 1
+   },
+   {
+    "table": "stmargarets_qbr_q3fy25_final_v2_pdf",
+    "label_col": "metric",
+    "cols": {
+     "This quarter": "this_quarter",
+     "Prior quarter": "prior_quarter"
+    },
+    "rowid": 1
+   }
+  ]
+ },
+ {
+  "case": "soc-11-9072.00_task-21415_cv-be521f30",
+  "metric": "OCCUPANCY % (actual, last year, budget) across the PACE summaries",
+  "fields": [
+   "Actual",
+   "Last year",
+   "Budget"
+  ],
+  "parts": [
+   {
+    "table": "pace_summary_pinecrest_bay_10_03_24_pdf",
+    "label_col": "metric",
+    "cols": {
+     "Actual": "actual",
+     "Last year": "last_year",
+     "Budget": "budget"
+    },
+    "rowid": 1
+   },
+   {
+    "table": "pace_summary_pinecrest_bay_11_04_24_pdf",
+    "label_col": "metric",
+    "cols": {
+     "Actual": "actual",
+     "Last year": "last_year",
+     "Budget": "budget"
+    },
+    "rowid": 1
+   },
+   {
+    "table": "pace_summary_pinecrest_bay_11_04_24_1_pdf",
+    "label_col": "metric",
+    "cols": {
+     "Actual": "actual",
+     "Last year": "last_year",
+     "Budget": "budget"
+    },
+    "rowid": 1
+   }
+  ],
+  "note": "11.04.24 and 11.04.24 (1) differ in md5 but carry the same OCCUPANCY row"
+ },
+ {
+  "case": "soc-17-2061.00_task-7393_v1",
+  "metric": "the VDD_CORE recommended operating range (min, typ, max) across the XM8000 datasheet revisions",
+  "fields": [
+   "Min",
+   "Typ",
+   "Max"
+  ],
+  "parts": [
+   {
+    "table": "ds_xm8000_v1p2_pdf_r0",
+    "label_col": "c1",
+    "cols": {
+     "Min": "c3",
+     "Typ": "c4",
+     "Max": "c5"
+    },
+    "rowid": 1
+   },
+   {
+    "table": "xm8000_datasheet_xm_ds_8000_v1p4_pdf_r0",
+    "label_col": "c1",
+    "cols": {
+     "Min": "c3",
+     "Typ": "c4",
+     "Max": "c5"
+    },
+    "rowid": 1
+   },
+   {
+    "table": "xm8000_datasheet_xm_ds_8000_v1p4_2_pdf_r0",
+    "label_col": "c1",
+    "cols": {
+     "Min": "c3",
+     "Typ": "c4",
+     "Max": "c5"
+    },
+    "rowid": 1
+   }
+  ],
+  "note": "the two v1p4 PDFs are byte-identical (md5); grade-l2 collapses them to one canonical name"
+ },
+ {
+  "case": "soc-13-1023.00_task-1153_cv-cffb8073",
+  "metric": "the price of MSC part 09348852 (list and current agreement price -- not the proposed price) across the price agreements",
+  "fields": [
+   "List",
+   "Price"
+  ],
+  "parts": [
+   {
+    "table": "cpa_118844_r2_signed_8_19_24_pdf",
+    "label_col": "msc_part_no",
+    "cols": {
+     "List": "list",
+     "Price": "contract"
+    },
+    "rowid": 1
+   },
+   {
+    "table": "msc_price_agreement_25_26_rec_d_6_12_pdf",
+    "label_col": "msc_part_no",
+    "cols": {
+     "List": "list",
+     "Price": "current"
+    },
+    "rowid": 1
+   }
+  ],
+  "note": "agreement price = CPA 'contract' vs 25-26 agreement 'current'"
+ }
+]

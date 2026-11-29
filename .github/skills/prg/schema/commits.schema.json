@@ -1,0 +1,419 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Commits",
+  "description": "plan 84 K.3 Contract v2: commits.json, the ordered log of one over-budget prg ask (written by ask-commits.js next to answer.json).  ctxcore (OA 54 H) applies commits in seq order; the LAST commit is the answer (sheet null = where the task asks), earlier commits go to a sheet named after their step.  84 V3 (PRG_ASK_COMMITS_V3=1, Commits protocol v3): + data/name/op/input/check/src_sha; sha = sha256(canonical op + src_sha), answer_sha = sha256(answer file); data=ref has no answer/bytes (its rows are in the open workbook).  No data field = v2 (D5).  90 F.1: the ctxcore reader contract (OA ctxcore-officejs.js loadCommits/buildV3Scripts/coerceCell) is fix.archive/90.commits.contract.md; limits: one runOfficeJs script <= 100000 chars (ctxcore cuts at CHUNK_CHARS 90000), an answer file <= 20 MiB, 60 s per script.",
+  "type": "array",
+  "minItems": 2,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "seq",
+      "step",
+      "sql",
+      "parent",
+      "rows",
+      "sha",
+      "sheet"
+    ],
+    "properties": {
+      "seq": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "1-based apply order"
+      },
+      "step": {
+        "type": "string",
+        "pattern": "^(rows|filter|batch|group|join|lookup|sort|shape|page[0-9]+)$",
+        "description": "plan 90 B.1: ask-commits.js stepOf() + batch/shape/pageN"
+      },
+      "sql": {
+        "type": "string",
+        "pattern": "^sql\\.[0-9a-f-]{36}\\.[0-9]{2,}_[a-z]+[0-9]*\\.txt$",
+        "description": "file (same dir) with the exact step SQL"
+      },
+      "answer": {
+        "type": "string",
+        "pattern": "^answer\\.[0-9a-f-]{36}\\.[0-9]{2,}_[a-z]+[0-9]*\\.json$",
+        "description": "file (same dir): answer.schema.json + {id, sql_id, step, seq, parent}, <= 100000 chars"
+      },
+      "parent": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "description": "seqs read; [] = base step"
+      },
+      "rows": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "source rows in this commit"
+      },
+      "bytes": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "chars of the answer file (compact JSON, no trailing newline); <= PRG_ASK_COMMIT_LIMIT (default 100000) unless one row alone is larger, never > 20 MiB (ask-commits.js MAXB)",
+        "maximum": 20971520
+      },
+      "sha": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$",
+        "description": "v2: sha256 of the answer file; v3: sha256(canonical op + src_sha)"
+      },
+      "sheet": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "placement hint: step sheet for earlier commits, null for the last (answer) commit"
+      },
+      "answer_sha": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$",
+        "description": "v3 value commit: sha256 of the answer file"
+      },
+      "data": {
+        "enum": [
+          "ref",
+          "value"
+        ],
+        "description": "v3: ref = op over open-workbook inputs, no rows; value = base rows (Table t_<step>) + op"
+      },
+      "name": {
+        "type": "string",
+        "pattern": "^[tn]_[a-z]+[0-9]*(_[0-9]+)?$",
+        "description": "v3 workbook name: t_<step> Table (value) | n_<step> Name (ref); pages of one pick share it"
+      },
+      "page": {
+        "type": "object",
+        "required": [
+          "n",
+          "of"
+        ],
+        "properties": {
+          "n": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "of": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "op": {
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "description": "v3 L.7 op{} (always); table = parent name(s) when it reads earlier commits; 90 F.1: the fields ctxcore renderOpOrThrow/commitInputs read (answer.schema sql[].op + batch)",
+        "properties": {
+          "kind": {
+            "enum": [
+              "filter",
+              "lookup",
+              "group",
+              "pivot",
+              "distinct",
+              "sort",
+              "rows",
+              "batch"
+            ]
+          },
+          "table": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ],
+            "description": "input table / parent t_|n_ name(s); ctxcore resolves each to a range"
+          },
+          "join": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "table"
+                ],
+                "properties": {
+                  "table": {
+                    "type": "string"
+                  },
+                  "on": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "where": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "closed comparison grammar ctxcore whereToExcel parses"
+          },
+          "aggs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "fn",
+                "col"
+              ],
+              "properties": {
+                "fn": {
+                  "enum": [
+                    "count",
+                    "sum",
+                    "avg",
+                    "max",
+                    "min"
+                  ]
+                },
+                "col": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "order": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "col",
+                "dir"
+              ],
+              "properties": {
+                "col": {
+                  "type": "string"
+                },
+                "dir": {
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ]
+                }
+              }
+            }
+          },
+          "limit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "ops": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": [
+                "kind"
+              ]
+            },
+            "description": "kind=batch only: the merged picks (ctxcore: no formula twin)"
+          }
+        },
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "batch"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "ops"
+          ]
+        }
+      },
+      "input": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "table",
+            "file"
+          ],
+          "properties": {
+            "table": {
+              "type": "string"
+            },
+            "file": {
+              "type": "string"
+            },
+            "sheet": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "at": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "description": "open-workbook range of a ref input"
+            }
+          }
+        },
+        "description": "v3 sqlite tables the op reads, with source file/sheet"
+      },
+      "check": {
+        "type": "object",
+        "required": [
+          "rows",
+          "cols",
+          "sha"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "rows": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "ctxcore: height of the written range (chooseRung, page offsets)"
+          },
+          "cols": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "ctxcore: the projected columns (renderOpOrThrow want); rowid/_row dropped"
+          },
+          "sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "description": "v3 sqlite result of sql: rows, cols, sha256 of the sorted canonical-JSON rows (rowid dropped)"
+      },
+      "js": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "v3.1 (84 J) vanilla js twin (input) => rows, node-verified == sqlite rows; present only when js_status ok; rides VERBATIM in one ctxcore kernel script, so <= CHUNK_CHARS 90000 (runOfficeJs refuses > 100000)",
+        "maxLength": 90000
+      },
+      "js_status": {
+        "enum": [
+          "ok",
+          "fail",
+          "none"
+        ],
+        "description": "v3.1 judge verdict: ok = node(js) == sqlite rows; fail = red after 3 rounds (js dropped); none = no expression to twin"
+      },
+      "js_bytes": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 1,
+        "description": "v3.1 UTF-8 bytes of js (after J.3 minimize)",
+        "maximum": 90000
+      },
+      "src_sha": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$",
+        "description": "v3 ref: sha256 of the input tables' identities (name, DDL, row count, source file sha256; bin2md 15 F.2: no row scan); value: check.sha"
+      },
+      "at": {
+        "type": "string",
+        "description": "step shape: top-left cell of the shaped answer (default A1)",
+        "pattern": "^[A-Z]{1,3}[1-9][0-9]*$"
+      },
+      "layout": {
+        "enum": [
+          "table",
+          "metric_value"
+        ],
+        "description": "step shape: intent.slots.shape.layout"
+      }
+    },
+    "allOf": [
+      {
+        "if": {
+          "required": [
+            "data"
+          ],
+          "properties": {
+            "data": {
+              "const": "ref"
+            }
+          }
+        },
+        "then": {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "answer"
+                ]
+              },
+              {
+                "required": [
+                  "bytes"
+                ]
+              }
+            ]
+          },
+          "required": [
+            "name",
+            "op",
+            "check",
+            "src_sha"
+          ]
+        },
+        "else": {
+          "required": [
+            "answer",
+            "bytes"
+          ]
+        }
+      },
+      {
+        "if": {
+          "required": [
+            "data"
+          ],
+          "properties": {
+            "data": {
+              "const": "value"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "name",
+            "op",
+            "check",
+            "src_sha",
+            "answer_sha"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,607 @@
+[
+ {
+  "tok": "24",
+  "from": "turn 1",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "0.09",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.11",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "02_immune_longitudinal.R",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "perm_lmm_test()",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "stopifnot",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Batch1",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Batch2",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "batch4_rerun",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "left_join(flow, manifest, by = c(\"tube_id\" = \"TubeID\"))",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Baseline",
+  "from": "turn 2",
+  "why": "ambiguous:44"
+ },
+ {
+  "tok": "baseline",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "recode()",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "rbind",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "stopifnot",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_JLcopy",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "data/raw/",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "...9",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "...10",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DONOTUSE",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ren",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cd8_cm_v1",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cd8_cm_v2",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "S:\\ImmuneMonitoring\\IIT-2101\\",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_JLcopy",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".Renviron",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "redcapAPI::exportRecords()",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "00_pull_redcap.R",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "014",
+  "from": "turn 4",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "019",
+  "from": "turn 4",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "data/derived/",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IIT2101_correlative_SAP_draft_v2.docx",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IIT2101_immune_2023-11-21.html",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "S:\\...\\IIT-2101\\presentations\\",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "scratch_treg_fig.R",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "18",
+  "from": "turn 8",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "nrow(d2) # 18",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IIT2101-013",
+  "from": "turn 9",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "-018",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "stopifnot",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "stopifnot",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CD25+CD127",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_JLcopy",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Downloads",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "scratch_treg_fig.R",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_complete",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IIT2101-0NN",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "182",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IIT2101_immune_2023-11-21.html",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "boot_ci_helpers_from_2022_ovarian.R",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "data/raw",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "data/derived",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".msg",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RE Treg fig for R01 resub.msg",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".msg",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".msg",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "stopifnot",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "scratch_treg_fig.R",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IIT2101_immune_2023-11-21.html",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "boot_ci_helpers_from_2022_ovarian.R",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "scratch_treg_fig.R",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "26",
+  "from": "turn 15",
+  "why": "ambiguous:21"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Batch1",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Batch2",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "batch4_rerun",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Batch5",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "QNS",
+  "from": "turn 16",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "Baseline",
+  "from": "turn 16",
+  "why": "ambiguous:44"
+ },
+ {
+  "tok": "baseline",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Screening",
+  "from": "turn 16",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "C2 D1",
+  "from": "turn 16",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "EOT",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IIT2101-0NN",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IIT2101-011",
+  "from": "turn 16",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "QNS",
+  "from": "turn 17",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "do not source",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".txt",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".png",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Batch1",
+  "from": "summary line 69",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Batch2",
+  "from": "summary line 69",
+  "why": "unresolved"
+ },
+ {
+  "tok": "batch4_rerun",
+  "from": "summary line 70",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Batch5",
+  "from": "summary line 70",
+  "why": "unresolved"
+ },
+ {
+  "tok": "batch4_rerun",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Batch1",
+  "from": "summary line 73",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Batch1",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Batch2",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "batch4_rerun",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Batch5",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "QNS",
+  "from": "summary line 86",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "QNS",
+  "from": "summary line 92",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "FL-…",
+  "from": "summary line 102",
+  "why": "unresolved"
+ },
+ {
+  "tok": "S-…",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P-…",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FL-",
+  "from": "summary line 104",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Baseline",
+  "from": "summary line 105",
+  "why": "ambiguous:44"
+ },
+ {
+  "tok": "baseline",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Screening",
+  "from": "summary line 105",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "C2 D1",
+  "from": "summary line 106",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "EOT",
+  "from": "summary line 106",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IIT2101-0NN",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "bor",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "___n",
+  "from": "summary line 111",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_complete",
+  "from": "summary line 111",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IIT2101-011",
+  "from": "summary line 118",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "scratch_treg_fig.R",
+  "from": "summary line 119",
+  "why": "unresolved"
+ },
+ {
+  "tok": "nrow(d2) # 18",
+  "from": "summary line 126",
+  "why": "unresolved"
+ },
+ {
+  "tok": "18",
+  "from": "summary line 128",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "CD45RA-CCR7+",
+  "from": "summary line 130",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CD45RO+CCR7+",
+  "from": "summary line 131",
+  "why": "unresolved"
+ }
+]

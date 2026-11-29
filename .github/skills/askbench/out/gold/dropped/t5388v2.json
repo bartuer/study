@@ -1,0 +1,317 @@
+[
+ {
+  "tok": "220",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MAP2308.out",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MAP2308.out",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "193",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.996",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "150",
+  "from": "turn 9",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "75",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "S:\\Reactor Engineering\\Core Performance\\Unit 2\\C23\\",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "U2C23 Flux Map Comparison (1).xlsx",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "September PHC - slides due COB Thursday 9-5 - EDIT IN PLACE.eml",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11",
+  "from": "turn 13",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "September PHC - slides due... .eml",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MAP2308.out",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MAP2307.out",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "100",
+  "from": "turn 14",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "11",
+  "from": "turn 15",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "5,960",
+  "from": "turn 15",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "12",
+  "from": "turn 15",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "11",
+  "from": "turn 15",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "5,960",
+  "from": "turn 15",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "7,050",
+  "from": "turn 15",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "MAP2308.out",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11",
+  "from": "turn 16",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "12",
+  "from": "turn 16",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "388",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Summary (2)",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "C22 EOC carryover",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 17",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "MAP2308.out",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11",
+  "from": "turn 17",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "Summary!A2",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MAP2308.out",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Summary!A2",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MAP2308.out",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "A14/A15",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Summary (2)",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "C22 EOC carryover",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MAP2308.out",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "388",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Summary (2)",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "C22 EOC carryover",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MAP2308.out",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CR-2024-01887 *",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 98",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": ".out",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "A15/A16",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "A14/A15",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11",
+  "from": "summary line 111",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 111",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "60",
+  "from": "summary line 111",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "193",
+  "from": "summary line 117",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".out",
+  "from": "summary line 120",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.996",
+  "from": "summary line 120",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.32",
+  "from": "summary line 121",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "=SQRT(SUMSQ(E11:E%d)/193)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=MAX(ABS(E11:E%d))",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SQRT(SUMSQ(E11:E%d)/193)",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=MAX(ABS(E11:E%d))",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ }
+]

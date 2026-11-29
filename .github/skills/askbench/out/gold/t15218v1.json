@@ -1,0 +1,361 @@
+[
+ {
+  "fid": "f1",
+  "claim": "8270 :: The 1,4-dioxane by 8270 SIM gets subbed out to Eurofins' Pittsburgh lab for us, and those results come back in the PDF report but *not* in the EDD about half the time — so I read the number off page 14 of a PDF and type it into the workbook",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "680-41880-1 Q3-2018 lab report p22-23 (8270 SIM subcontract).txt",
+    "line": 3
+   },
+   {
+    "file": "680-47205-1_EDD_RESAMPLE.csv",
+    "line": 79
+   },
+   {
+    "file": "COC 680-41880 Q3-2018 (scan).txt",
+    "line": 3
+   },
+   {
+    "file": "Teams - Dan Rutkowski - dioxane question.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 4",
+  "tok": "8270"
+ },
+ {
+  "fid": "f2",
+  "claim": "14 :: The 1,4-dioxane by 8270 SIM gets subbed out to Eurofins' Pittsburgh lab for us, and those results come back in the PDF report but *not* in the EDD about half the time — so I read the number off page 14 of a PDF and type it into the workbook",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_FieldForm_Export_9-17-24 (1).xlsx",
+    "sheet": "FormExport",
+    "a": "W2",
+    "v": "14",
+    "line": 64
+   },
+   {
+    "file": "GW_FieldForm_Export_9-17-24 (1).xlsx",
+    "sheet": "FormExport",
+    "a": "AD2",
+    "v": "14",
+    "line": 71
+   },
+   {
+    "file": "GW_MasterData_Landfill_thru Q3-2024 (JD working copy).xlsx",
+    "sheet": "Q2 2023 checks",
+    "a": "D5",
+    "v": "14",
+    "line": 27103
+   }
+  ],
+  "from": "turn 4",
+  "tok": "14"
+ },
+ {
+  "fid": "f3",
+  "claim": "equis_xtab_LF01_Q3-2024.xlsx :: The other is `equis_xtab_LF01_Q3-2024.xlsx` — that's an EQuIS crosstab export, and it's what actually feeds the Word summary tables, not the master workbook.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "equis_xtab_LF01_Q3-2024.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 5",
+  "tok": "equis_xtab_LF01_Q3-2024.xlsx",
+  "also": [
+   "summary line 89"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "30 :: So the flow is: open the file off the shared drive, which takes a good 20–30 seconds because of the row count and the chart links, sometimes it opens read-only because our GIS person has it open, filter Location and Analyte, eyeball, then t",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_MasterData_Landfill_thru Q3-2024 (JD working copy).xlsx",
+    "sheet": "ALL_RESULTS",
+    "a": "H1442",
+    "v": "30",
+    "line": 19056
+   }
+  ],
+  "from": "turn 7",
+  "tok": "30",
+  "also": [
+   "turn 7"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "1.1 :: There's nothing in the workbook that distinguishes \"we analyzed it and didn't find it\" from \"we never loaded it.\" I ended up in the project folder opening lab PDFs one at a time, and found two 2018 quarters where dioxane was run and never m",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_MasterData_Landfill_thru Q3-2024 (JD working copy).xlsx",
+    "sheet": "ALL_RESULTS",
+    "a": "H1426",
+    "v": "1.1",
+    "line": 18844
+   },
+   {
+    "file": "GW_MasterData_Landfill_thru Q3-2024 (JD working copy).xlsx",
+    "sheet": "ALL_RESULTS",
+    "a": "H1807",
+    "v": "1.1",
+    "line": 23884
+   }
+  ],
+  "from": "turn 8",
+  "tok": "1.1",
+  "also": [
+   "summary line 80"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "680-41880 :: In ALL_RESULTS, Q3 2018 dioxane exists for all seven wells under Lab WO `680-41874-1`, RL 0.2, MW-03 at 3.117 — while your COC and lab report pages are WO `680-41880`, three wells, RL 0.50, MW-03 at 1.1.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "680-41880-1 Q3-2018 lab report p22-23 (8270 SIM subcontract).txt",
+    "line": 3
+   },
+   {
+    "file": "COC 680-41880 Q3-2018 (scan).txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 13",
+  "tok": "680-41880",
+  "also": [
+   "turn 16",
+   "summary line 59",
+   "summary line 77"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "FW_ LF01 permit renewal pre-app call agenda.txt :: `FW_ LF01 permit renewal pre-app call agenda.txt` I'd call starting material too, one step upstream — it's what put me on the call and it's the only place the question is stated in DEP's own words, which matters because \"first detected\" ver",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "FW_ LF01 permit renewal pre-app call agenda.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 14",
+  "tok": "FW_ LF01 permit renewal pre-app call agenda.txt"
+ },
+ {
+  "fid": "f8",
+  "claim": "LF-DUP-01 :: And `LF-DUP-01` and `LF-EB-092024` are a field duplicate and an equipment blank, not locations; neither can ever be reported as a result at a well.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "680-47188-1_EDD.csv",
+    "line": 262
+   },
+   {
+    "file": "680-47188-1_EDD.csv",
+    "line": 263
+   }
+  ],
+  "from": "turn 16",
+  "tok": "LF-DUP-01",
+  "also": [
+   "summary line 62"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "LF-EB-092024 :: And `LF-DUP-01` and `LF-EB-092024` are a field duplicate and an equipment blank, not locations; neither can ever be reported as a result at a well.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "680-47188-1_EDD.csv",
+    "line": 264
+   }
+  ],
+  "from": "turn 16",
+  "tok": "LF-EB-092024"
+ },
+ {
+  "fid": "f10",
+  "claim": "0.5 U :: **What \"no result\" means.** Non-detects are stored as the RL with a U flag, so `0.5 U` is not a detection and must never be returned as the first one.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "equis_xtab_LF01_Q3-2024.xlsx",
+    "sheet": "Sheet1",
+    "a": "C5",
+    "v": "0.5 U",
+    "line": 21
+   },
+   {
+    "file": "equis_xtab_LF01_Q3-2024.xlsx",
+    "sheet": "Sheet1",
+    "a": "C9",
+    "v": "0.5 U",
+    "line": 73
+   },
+   {
+    "file": "equis_xtab_LF01_Q3-2024.xlsx",
+    "sheet": "Sheet1",
+    "a": "C11",
+    "v": "0.5 U",
+    "line": 99
+   }
+  ],
+  "from": "turn 16",
+  "tok": "0.5 U",
+  "also": [
+   "turn 18"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "LF-DUP-01-20240917 :: (`LF-DUP-01-20240917` is stored under Location `MW-4S`.)",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_MasterData_Landfill_thru Q3-2024 (JD working copy).xlsx",
+    "sheet": "ALL_RESULTS",
+    "a": "A1814",
+    "v": "LF-DUP-01-20240917",
+    "line": 23972
+   }
+  ],
+  "from": "summary line 63",
+  "tok": "LF-DUP-01-20240917"
+ },
+ {
+  "fid": "f12",
+  "claim": "0.44 :: - **`J` qualifier = detected above MDL but below RL, estimated.** The Q3 2018 `MW-02` result of `0.44 J`",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_FieldForm_Export_9-17-24 (1).xlsx",
+    "sheet": "FormExport",
+    "a": "Q3",
+    "v": "0.44",
+    "line": 94
+   }
+  ],
+  "from": "summary line 66",
+  "tok": "0.44",
+  "also": [
+   "summary line 80"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "1,4-D :: The Q3 2018 COC records `1,4-D` requested on **three wells only**",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "COC 680-41880 Q3-2018 (scan).txt",
+    "line": 3
+   }
+  ],
+  "from": "summary line 70",
+  "tok": "1,4-D"
+ },
+ {
+  "fid": "f14",
+  "claim": "3.117 :: (`3.117`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_MasterData_Landfill_thru Q3-2024 (JD working copy).xlsx",
+    "sheet": "ALL_RESULTS",
+    "a": "H462",
+    "v": "3.117",
+    "line": 6101
+   }
+  ],
+  "from": "summary line 77",
+  "tok": "3.117"
+ },
+ {
+  "fid": "f15",
+  "claim": "Sample Date :: - Minor format debris that will trip parsing: `Sample Date` is text in most rows but at least one Q3 2024",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_MasterData_Landfill_thru Q3-2024 (JD working copy).xlsx",
+    "sheet": "ALL_RESULTS",
+    "a": "C1",
+    "v": "Sample Date",
+    "line": 6
+   }
+  ],
+  "from": "summary line 103",
+  "tok": "Sample Date"
+ },
+ {
+  "fid": "f16",
+  "claim": "9/19/2024 :: row is `9/19/2024` rather than `09/19/2024`; the `Analyte_Xref` tab maps historic lab synonyms",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_MasterData_Landfill_thru Q3-2024 (JD working copy).xlsx",
+    "sheet": "ALL_RESULTS",
+    "a": "C1812",
+    "v": "9/19/2024",
+    "line": 23946
+   },
+   {
+    "file": "equis_xtab_LF01_Q3-2024.xlsx",
+    "sheet": "Sheet1",
+    "a": "B7",
+    "v": "9/19/2024",
+    "line": 46
+   }
+  ],
+  "from": "summary line 104",
+  "tok": "9/19/2024"
+ },
+ {
+  "fid": "f17",
+  "claim": "cis-1,2-Dichloroethylene :: (`cis-1,2-Dichloroethylene` -> `cis-1,2-Dichloroethene`, `Arsenic, Total` -> `Arsenic`) and is the only",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_MasterData_Landfill_thru Q3-2024 (JD working copy).xlsx",
+    "sheet": "Analyte_Xref",
+    "a": "A6",
+    "v": "cis-1,2-Dichloroethylene",
+    "line": 26943
+   }
+  ],
+  "from": "summary line 105",
+  "tok": "cis-1,2-Dichloroethylene"
+ },
+ {
+  "fid": "f18",
+  "claim": "Arsenic, Total :: (`cis-1,2-Dichloroethylene` -> `cis-1,2-Dichloroethene`, `Arsenic, Total` -> `Arsenic`) and is the only",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_MasterData_Landfill_thru Q3-2024 (JD working copy).xlsx",
+    "sheet": "PASTE_EDD",
+    "a": "H7",
+    "v": "Arsenic, Total",
+    "line": 26890
+   },
+   {
+    "file": "GW_MasterData_Landfill_thru Q3-2024 (JD working copy).xlsx",
+    "sheet": "Analyte_Xref",
+    "a": "A9",
+    "v": "Arsenic, Total",
+    "line": 26953
+   }
+  ],
+  "from": "summary line 105",
+  "tok": "Arsenic, Total"
+ }
+]

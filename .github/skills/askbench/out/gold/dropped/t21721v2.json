@@ -1,0 +1,212 @@
+[
+ {
+  "tok": "90",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "45",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "C:\\Users\\...\\Documents\\ArcGIS\\Projects\\",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(2)",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "180",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "45",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Domains? = N",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Loaded to SDE",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(2)",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "45",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "bizchat",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "edit",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Proj OK? = N",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Loaded to SDE",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(2)",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2021-2022 (old)",
+  "from": "summary line 60",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Parcel Pulls 2025",
+  "from": "summary line 60",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Contacts",
+  "from": "summary line 60",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Loaded to SDE",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Loaded to SDE",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Domains? = N",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Loaded to SDE",
+  "from": "summary line 94",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "summary line 108",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(2)",
+  "from": "summary line 120",
+  "why": "unresolved"
+ },
+ {
+  "tok": "45",
+  "from": "summary line 122",
+  "why": "unresolved"
+ }
+]

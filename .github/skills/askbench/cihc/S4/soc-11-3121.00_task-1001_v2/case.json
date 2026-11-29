@@ -1,0 +1,25 @@
+{
+ "phase": "79/S4",
+ "case": "soc-11-3121.00_task-1001_v2",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-11-3121.00_task-1001_v2",
+ "class": "place",
+ "entity": "Ashland",
+ "window": {
+  "t1": "2025-01-01",
+  "t2": "2025-12-31"
+ },
+ "qid": "s4-place",
+ "query": "Who was hired at the Ashland site between 2025-01-01 and 2025-12-31, per the ADP active roster, and are they carried in the FY26 budget headcount detail?",
+ "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.associate_id, a.last_name, a.location_description, a.hire_date, b.assoc_id, b.last, b.site FROM adp_wfn_export_active_roster_09222025_csv a JOIN fy26_personnel_budget_working_v7_kh_xlsx_headcount_detail b ON trim(a.associate_id)=trim(b.assoc_id) WHERE trim(a.location_description)='Ashland' AND a.hire_date BETWEEN '2025-01-01' AND '2025-12-31'",
+ "files": [
+  "ADP_WFN_export_active_roster_09222025.csv",
+  "FY26 Personnel Budget WORKING v7 kh.xlsx"
+ ],
+ "tables": [
+  "adp_wfn_export_active_roster_09222025_csv",
+  "fy26_personnel_budget_working_v7_kh_xlsx_headcount_detail"
+ ],
+ "gold": "gold.json",
+ "rows": 6,
+ "cells": 42
+}

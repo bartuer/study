@@ -1,0 +1,477 @@
+[
+ {
+  "tok": "Fcst_Roll12_v3",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Recon - SFDC",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BPT1/HAR2/NHV3",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "\\\\NESP-FS01\\Finance\\Branch Reporting\\FY25\\Oct25\\",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.8",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=LEFT(B7,3)",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "100",
+  "from": "turn 8",
+  "why": "ambiguous:71"
+ },
+ {
+  "tok": "110",
+  "from": "turn 8",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "=LEFT(A7,4)",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LEFT(...,3)",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "200",
+  "from": "turn 8",
+  "why": "ambiguous:71"
+ },
+ {
+  "tok": "100",
+  "from": "turn 8",
+  "why": "ambiguous:71"
+ },
+ {
+  "tok": "200",
+  "from": "turn 8",
+  "why": "ambiguous:71"
+ },
+ {
+  "tok": "300",
+  "from": "turn 8",
+  "why": "ambiguous:69"
+ },
+ {
+  "tok": "900",
+  "from": "turn 8",
+  "why": "ambiguous:31"
+ },
+ {
+  "tok": "Branch P&L Nov25",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6420",
+  "from": "turn 10",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "6420",
+  "from": "turn 11",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "$4K",
+  "from": "turn 11",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "Comp Accr - Oct",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Branch P&L Oct25",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Recon - SFDC",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 Oct (do not delete)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Fcst_Roll12_v3",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "\\\\NESP-FS01\\Finance\\Budget\\FY25\\",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PY Nov",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 Oct",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 Oct (do not delete)",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 Nov (do not delete)",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "\\\\NESP-FS01\\Finance\\Branch Reporting\\FY24\\Nov24\\",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1103",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1105",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6110",
+  "from": "turn 16",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "6125",
+  "from": "turn 16",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "6150",
+  "from": "turn 16",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "4900",
+  "from": "turn 16",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "0.00",
+  "from": "turn 16",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "FY24 Oct (do not delete)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 Nov",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1105",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1201",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1103",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1105",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4900",
+  "from": "turn 18",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "FY24 Oct (do not delete)",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Period: Nov 2025    As of 12/1/2025 6:04 am",
+  "from": "summary line 59",
+  "why": "unresolved"
+ },
+ {
+  "tok": "100 Bridgeport : 110 Sales",
+  "from": "summary line 64",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "110",
+  "from": "summary line 65",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "120",
+  "from": "summary line 65",
+  "why": "ambiguous:45"
+ },
+ {
+  "tok": "130",
+  "from": "summary line 65",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "4900 Sales Discounts & Allowances",
+  "from": "summary line 67",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "6110 Bonus Accrual, HAR2 - Hartford (legacy - do not use)",
+  "from": "summary line 69",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LEFT(...,3)",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "900",
+  "from": "summary line 78",
+  "why": "ambiguous:31"
+ },
+ {
+  "tok": "10K",
+  "from": "summary line 81",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "Comp Accr - Oct",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6110",
+  "from": "summary line 85",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "6125",
+  "from": "summary line 86",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "6150",
+  "from": "summary line 86",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "6420 Software Subscriptions",
+  "from": "summary line 92",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "4000",
+  "from": "summary line 94",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "4010",
+  "from": "summary line 94",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "4050",
+  "from": "summary line 95",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "4900",
+  "from": "summary line 95",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "5000",
+  "from": "summary line 95",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "5010",
+  "from": "summary line 95",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "5100",
+  "from": "summary line 95",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "6100",
+  "from": "summary line 95",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "6105",
+  "from": "summary line 95",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "6130",
+  "from": "summary line 95",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "6140",
+  "from": "summary line 95",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "6110",
+  "from": "summary line 96",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "6125",
+  "from": "summary line 96",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "6150",
+  "from": "summary line 96",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "6200",
+  "from": "summary line 96",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "6210",
+  "from": "summary line 96",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "6220",
+  "from": "summary line 96",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "6300",
+  "from": "summary line 96",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "Comp Accr - Oct",
+  "from": "summary line 100",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Branch P&L Oct25",
+  "from": "summary line 100",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Recon - SFDC",
+  "from": "summary line 100",
+  "why": "unresolved"
+ },
+ {
+  "tok": "header says \"updated thru Oct actual\" and Nov-25 is still an",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "\\\\NESP-FS01\\Finance\\Budget\\FY25\\",
+  "from": "summary line 108",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 Oct (do not delete)",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 Nov",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$235,400",
+  "from": "summary line 111",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{i}:F{i})",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF({c}5=0,0,{c}9/{c}5)",
+  "from": "tool_call 14",
+  "why": "unresolved"
+ }
+]

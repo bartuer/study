@@ -1,0 +1,11 @@
+shard	box	cids
+w01	c14	cd01_finbench-ext_643,cd11_repbench-rule_163,cd21_office-retail-bench_76,cd31_office-retail-bench_136,mc01_task-9523,mc11_task-672,mc21_task-8957,mc31_task-333
+w02	cj01	cd02_spreadsheet-bench_1112,cd12_consulting-bench_153,cd22_finbench-ext_266,cd32_repbench-rule_158,mc02_task-22439,mc12_task-16336,mc22_task-7543,mc32_task-16357
+w03	c03	cd03_biz-ops-bench_38,cd13_consulting-bench_157,cd23_biz-ops-bench_110,cd33_repbench-rule_148,mc03_task-20701,mc13_task-735,mc23_task-3368,mc33_task-18551
+w04	c04	cd04_biz-ops-bench_37,cd14_healthcare-bench_195,cd24_manufacturing-bench_174,cd34_conda-bench_102,mc04_task-2916,mc14_task-18077,mc24_task-16283,mc34_task-2689
+w05	c06	cd05_office-retail-bench_78,cd15_consulting-bench_128,cd25_healthcare-bench_229,cd35_conda-bench_186,mc05_task-8452,mc15_task-21199,mc25_task-1752,mc35_task-3569
+w06	c15	cd06_finbench-ext_649,cd16_manufacturing-bench_144,cd26_manufacturing-bench_111,cd36_finance_74,mc06_task-2165,mc16_task-17565,mc26_task-206,mc36_task-17217
+w07	c16	cd07_healthcare-bench_146,cd17_spreadsheet-bench_378,cd27_finance_103,cd37_uxbench_265,mc07_task-16429,mc17_task-16383,mc27_task-20214,mc37_task-17721
+w08	c17	cd08_itbench_119,cd18_supply-chain-bench_127,cd28_finance_26,cd38_instruct-excel_107,mc08_task-3288,mc18_task-11146,mc28_task-21614,mc38_task-21280
+w09	cj03	cd09_supply-chain-bench_132,cd19_supply-chain-bench_128,cd29_conda-bench_83,cd39_baseline-compete_19,mc09_task-7525,mc19_task-8941,mc29_task-5416,mc39_task-10885
+w10	cj05	cd10_itbench_133,cd20_itbench_236,cd30_spreadsheet-bench_228,cd40_else_83,mc10_task-15995,mc20_task-8583,mc30_task-11211,mc40_task-993

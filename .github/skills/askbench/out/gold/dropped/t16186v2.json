@@ -1,0 +1,302 @@
+[
+ {
+  "tok": "Northbound > SEO > Q1 2025",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q4 gap analysis",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "KW Gaps v2",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DO NOT UPDATE",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "KW Gaps v2",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q4 gap analysis",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "KW Gaps v2",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "raw_semrush_0114",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Comp URL type",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MSV (GKP)",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1K",
+  "from": "turn 3",
+  "why": "ambiguous:29"
+ },
+ {
+  "tok": "10K",
+  "from": "turn 3",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "FW24 (old)",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "kids scratch",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet2",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Style # (merch)",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "URL",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "URL mapping (old redirect proj)",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "404",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "kw bank",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "22",
+  "from": "turn 7",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "5.5",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$9,440",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ga4 export",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GA4 (mine)",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "URL mapping (old redirect proj)",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "404",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "31",
+  "from": "turn 12",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "kids scratch",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Northbound > SEO > Q1 2025",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "kids scratch",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "50",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "45",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "45",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "claims",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "footnotes",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "conflicts",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 18",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "50",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "claims",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "footnotes",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "conflicts",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Referral",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "impact.com",
+  "from": "summary line 94",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 98",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "Unassigned",
+  "from": "summary line 102",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$9,440",
+  "from": "summary line 102",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$3,954,000",
+  "from": "summary line 106",
+  "why": "unresolved"
+ },
+ {
+  "tok": "claims",
+  "from": "summary line 115",
+  "why": "unresolved"
+ },
+ {
+  "tok": "footnotes",
+  "from": "summary line 117",
+  "why": "unresolved"
+ },
+ {
+  "tok": "conflicts",
+  "from": "summary line 118",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B1:B9)",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ }
+]

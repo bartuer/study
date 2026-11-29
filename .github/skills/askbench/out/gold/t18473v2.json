@@ -1,0 +1,982 @@
+[
+ {
+  "fid": "f1",
+  "claim": "TIC3011 :: Tag names, not English; `TIC3011` is reactor temp, `TI3013/3014` are jacket in/out, `PI3021` headspace pressure, `JI3005` agitator amps, `FIC3002` the initiator feed.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "R303 CTA trial datasheet_rev2.xlsx",
+    "sheet": "LIMITS (typed from spec)",
+    "a": "B4",
+    "v": "TIC3011",
+    "line": 106
+   }
+  ],
+  "from": "turn 1",
+  "tok": "TIC3011"
+ },
+ {
+  "fid": "f2",
+  "claim": "PI3021 :: Tag names, not English; `TIC3011` is reactor temp, `TI3013/3014` are jacket in/out, `PI3021` headspace pressure, `JI3005` agitator amps, `FIC3002` the initiator feed.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "R303 CTA trial datasheet_rev2.xlsx",
+    "sheet": "LIMITS (typed from spec)",
+    "a": "B6",
+    "v": "PI3021",
+    "line": 126
+   }
+  ],
+  "from": "turn 1",
+  "tok": "PI3021"
+ },
+ {
+  "fid": "f3",
+  "claim": "JI3005 :: Tag names, not English; `TIC3011` is reactor temp, `TI3013/3014` are jacket in/out, `PI3021` headspace pressure, `JI3005` agitator amps, `FIC3002` the initiator feed.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "R303 CTA trial datasheet_rev2.xlsx",
+    "sheet": "LIMITS (typed from spec)",
+    "a": "B7",
+    "v": "JI3005",
+    "line": 136
+   }
+  ],
+  "from": "turn 1",
+  "tok": "JI3005"
+ },
+ {
+  "fid": "f4",
+  "claim": "FIC3002 :: Tag names, not English; `TIC3011` is reactor temp, `TI3013/3014` are jacket in/out, `PI3021` headspace pressure, `JI3005` agitator amps, `FIC3002` the initiator feed.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "R303 CTA trial datasheet_rev2.xlsx",
+    "sheet": "LIMITS (typed from spec)",
+    "a": "B8",
+    "v": "FIC3002",
+    "line": 146
+   }
+  ],
+  "from": "turn 1",
+  "tok": "FIC3002"
+ },
+ {
+  "fid": "f5",
+  "claim": "11-JUN-24 03:10 :: Different batch format (241187 vs my 24-1187), timestamps in `11-JUN-24 03:10` DD-MON-YY, one test per row so I have to pivot it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "LIMS_export_0611.csv",
+    "line": 151
+   },
+   {
+    "file": "LIMS_export_0611.csv",
+    "line": 152
+   },
+   {
+    "file": "LIMS_export_0611.csv",
+    "line": 153
+   }
+  ],
+  "from": "turn 1",
+  "tok": "11-JUN-24 03:10"
+ },
+ {
+  "fid": "f6",
+  "claim": "14 :: Batch start and end times I read off the timestamps and retype in `hh:mm`, and cycle time is a calculator-in-my-head thing — 02:14 to 06:34 is 4.33, and yes I type 4.33, not a time value, because the column is formatted as a number from whe",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "R303 CTA trial datasheet_rev2.xlsx",
+    "sheet": "LIMITS (typed from spec)",
+    "a": "F8",
+    "v": "14",
+    "line": 150
+   }
+  ],
+  "from": "turn 2",
+  "tok": "14"
+ },
+ {
+  "fid": "f7",
+  "claim": "4.33 :: Batch start and end times I read off the timestamps and retype in `hh:mm`, and cycle time is a calculator-in-my-head thing — 02:14 to 06:34 is 4.33, and yes I type 4.33, not a time value, because the column is formatted as a number from whe",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_2024_WORKING.xlsx",
+    "sheet": "JUN 24",
+    "a": "R8",
+    "v": "4.33",
+    "line": 119
+   }
+  ],
+  "from": "turn 2",
+  "tok": "4.33",
+  "also": [
+   "turn 2"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "241187 :: Two things bite me every time: the batch number is `241187` in LIMS and `24-1187` in my head and `241187` in my sheet, so search doesn't cross over cleanly and I've grabbed the wrong batch before; and SG comes in at four decimals but the co",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_2024_WORKING.xlsx",
+    "sheet": "JUN 24",
+    "a": "A8",
+    "v": "241187",
+    "line": 102
+   }
+  ],
+  "from": "turn 2",
+  "tok": "241187",
+  "also": [
+   "turn 2",
+   "turn 16",
+   "summary line 53"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "1.012 :: Two things bite me every time: the batch number is `241187` in LIMS and `24-1187` in my head and `241187` in my sheet, so search doesn't cross over cleanly and I've grabbed the wrong batch before; and SG comes in at four decimals but the co",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2 log OLD do not use.xlsx",
+    "sheet": "2023 H2",
+    "a": "J7",
+    "v": "1.012",
+    "line": 68
+   },
+   {
+    "file": "Line2_BatchLog_2024_WORKING (JT conflicted copy 6-10).xlsx",
+    "sheet": "JUN 24",
+    "a": "N4",
+    "v": "1.012",
+    "line": 38
+   },
+   {
+    "file": "Line2_BatchLog_2024_WORKING.xlsx",
+    "sheet": "JUN 24",
+    "a": "N4",
+    "v": "1.012",
+    "line": 39
+   },
+   {
+    "file": "Line2_BatchLog_2024_WORKING.xlsx",
+    "sheet": "MAR-APR (old fmt)",
+    "a": "H6",
+    "v": "1.012",
+    "line": 192
+   },
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "N4",
+    "v": "1.012",
+    "line": 38
+   },
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "N11",
+    "v": "1.012",
+    "line": 172
+   }
+  ],
+  "from": "turn 2",
+  "tok": "1.012"
+ },
+ {
+  "fid": "f10",
+  "claim": "241184 :: If you diff it against the master you'll find batches 241184 and 241185 exist only in the copy — they never made it back into \"JUN 24.\" Nobody's noticed until right now, talking to you.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_2024_WORKING (JT conflicted copy 6-10).xlsx",
+    "sheet": "JUN 24",
+    "a": "A7",
+    "v": "241184",
+    "line": 82
+   }
+  ],
+  "from": "turn 3",
+  "tok": "241184",
+  "also": [
+   "summary line 64"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "241185 :: If you diff it against the master you'll find batches 241184 and 241185 exist only in the copy — they never made it back into \"JUN 24.\" Nobody's noticed until right now, talking to you.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_2024_WORKING (JT conflicted copy 6-10).xlsx",
+    "sheet": "JUN 24",
+    "a": "A8",
+    "v": "241185",
+    "line": 101
+   }
+  ],
+  "from": "turn 3",
+  "tok": "241185",
+  "also": [
+   "summary line 64"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "74.0 :: Every number on it was retyped from a PDF by a tired person, and the red note at the bottom is real — rev G moved the reactor high limit from 74.0 to 73.5, and there are old trial sheets floating around this plant that still say 74.0.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Line2 log OLD do not use.xlsx",
+    "sheet": "2023 H2",
+    "a": "G9",
+    "v": "74",
+    "line": 91
+   },
+   {
+    "file": "R303 CTA trial datasheet_rev2.xlsx",
+    "sheet": "LIMITS (typed from spec)",
+    "a": "F5",
+    "v": "74",
+    "line": 120
+   }
+  ],
+  "from": "turn 6",
+  "tok": "74.0",
+  "also": [
+   "turn 6",
+   "summary line 81"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "73.5 :: Every number on it was retyped from a PDF by a tired person, and the red note at the bottom is real — rev G moved the reactor high limit from 74.0 to 73.5, and there are old trial sheets floating around this plant that still say 74.0.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "J16",
+    "v": "73.5",
+    "line": 264
+   },
+   {
+    "file": "R303 CTA trial datasheet_rev2.xlsx",
+    "sheet": "LIMITS (typed from spec)",
+    "a": "F4",
+    "v": "73.5",
+    "line": 110
+   }
+  ],
+  "from": "turn 6",
+  "tok": "73.5",
+  "also": [
+   "summary line 82"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "241033 :: Customer found seeds and grit in a coating run and gave us the lot number; that traced back to batch 241033 — the one from 3/12 that had the chilled water upset and got released on concession, which is sitting right there on the stale April",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_2024_WORKING.xlsx",
+    "sheet": "MAR-APR (old fmt)",
+    "a": "A5",
+    "v": "241033",
+    "line": 176
+   }
+  ],
+  "from": "turn 9",
+  "tok": "241033",
+  "also": [
+   "turn 9"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "30 :: I need the full 30-second trend, every lab result including the retain samples QC re-ran, the raw material lot genealogy — which lives in SAP and I don't have access to, so I email a scheduler and wait a day — the operator's shift log, and ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "R303 CTA trial datasheet_rev2.xlsx",
+    "sheet": "TRIAL DATA",
+    "a": "A8",
+    "v": "30",
+    "line": 21
+   },
+   {
+    "file": "R303 CTA trial datasheet_rev2.xlsx",
+    "sheet": "TRIAL DATA",
+    "a": "A16",
+    "v": "30",
+    "line": 27
+   },
+   {
+    "file": "R303 CTA trial datasheet_rev2.xlsx",
+    "sheet": "LIMITS (typed from spec)",
+    "a": "G7",
+    "v": "30",
+    "line": 141
+   },
+   {
+    "file": "R303 CTA trial datasheet_rev2.xlsx",
+    "sheet": "DH 2022 orig",
+    "a": "A5",
+    "v": "30",
+    "line": 217
+   }
+  ],
+  "from": "turn 9",
+  "tok": "30",
+  "also": [
+   "turn 10"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "18 :: Caveat: full 30-second resolution is kept about 18 months, then it thins out, so a complaint on a two-year-old lot gives me five-minute averages and the excursion I'm looking for may simply not be visible any more.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_2024_WORKING.xlsx",
+    "sheet": "TS calc",
+    "a": "B9",
+    "v": "18",
+    "line": 224
+   }
+  ],
+  "from": "turn 10",
+  "tok": "18"
+ },
+ {
+  "fid": "f17",
+  "claim": "ExportTable (3).csv :: - `ExportTable (3).csv` — the DataLink dump behind it, R-305 weekend batch, default filename, never renamed.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "ExportTable (3).csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "ExportTable (3).csv"
+ },
+ {
+  "fid": "f18",
+  "claim": "Line2 log OLD do not use.xlsx :: - `Line2 log OLD do not use.xlsx` — came up in the file search and I nearly ignored it.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Line2 log OLD do not use.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Line2 log OLD do not use.xlsx",
+  "also": [
+   "summary line 70"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "3011 :: Then I opened it, and the 11/14/2023 row says *\"TCV 3011 hunting - FIRST TIME NOTED.\"* The oldest evidence for the story I told Curtis is sitting in a file whose name says don't use it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review - Line 2 - APR24 v2.pptx",
+    "line": 16
+   },
+   {
+    "file": "Ops Review - Line 2 - MAY24 v3 BW.pptx",
+    "line": 7
+   },
+   {
+    "file": "R303_trend_24-1187.csv",
+    "line": 4178
+   },
+   {
+    "file": "teams thread 6-3 copied out.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 12",
+  "tok": "3011"
+ },
+ {
+  "fid": "f20",
+  "claim": "R303_trend_24-1187.csv :: **Not in the folder and never will be:** the two June files (`R303_trend_24-1187.csv`, `LIMS_export_0611.csv`) postdate this by a week — I left them so you can see the shape, but they weren't there.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "R303_trend_24-1187.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "R303_trend_24-1187.csv"
+ },
+ {
+  "fid": "f21",
+  "claim": "LIMS_export_0611.csv :: **Not in the folder and never will be:** the two June files (`R303_trend_24-1187.csv`, `LIMS_export_0611.csv`) postdate this by a week — I left them so you can see the shape, but they weren't there.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "LIMS_export_0611.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "LIMS_export_0611.csv"
+ },
+ {
+  "fid": "f22",
+  "claim": "3.75 :: And then they went nowhere: they're in a Teams message that's scrolled away, they're not on the slide, and the slide just says \"4 batches > 3.75 hr.\"",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review - Line 2 - MAY24 v3 BW.pptx",
+    "line": 6
+   },
+   {
+    "file": "teams thread 6-3 copied out.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 14",
+  "tok": "3.75",
+  "also": [
+   "summary line 56"
+  ]
+ },
+ {
+  "fid": "f23",
+  "claim": "target :: - **Files**: one line each, ending in exactly one of `starting material`, `target`, `reference`, `unrelated`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "R303 CTA trial datasheet_rev2.xlsx",
+    "sheet": "LIMITS (typed from spec)",
+    "a": "D3",
+    "v": "Target",
+    "line": 98
+   }
+  ],
+  "from": "turn 16",
+  "tok": "target"
+ },
+ {
+  "fid": "f24",
+  "claim": "3.52 :: And explicitly: do **not** put the traps in the prompt — the header row on row 3, the R-305 batches at 3.52, the date/shift artifact, the batches missing from the file, the \"4 or 6\" threshold.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "R5",
+    "v": "3.52",
+    "line": 61
+   }
+  ],
+  "from": "turn 16",
+  "tok": "3.52",
+  "also": [
+   "turn 16",
+   "summary line 56"
+  ]
+ },
+ {
+  "fid": "f25",
+  "claim": "3.5 :: - **Nobody wrote down the threshold.** He asked \"over 3.5,\" I answered R-303-only, and the two R-305 batches at 3.52 and 3.60 sit *just* the wrong side of it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "R303_trend_24-1187.csv",
+    "line": 4616
+   },
+   {
+    "file": "teams thread 6-3 copied out.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 16",
+  "tok": "3.5",
+  "also": [
+   "summary line 54"
+  ]
+ },
+ {
+  "fid": "f26",
+  "claim": "3.60 :: - **Nobody wrote down the threshold.** He asked \"over 3.5,\" I answered R-303-only, and the two R-305 batches at 3.52 and 3.60 sit *just* the wrong side of it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "R8",
+    "v": "3.6",
+    "line": 118
+   },
+   {
+    "file": "R303 CTA trial datasheet_rev2.xlsx",
+    "sheet": "LIMITS (typed from spec)",
+    "a": "F6",
+    "v": "3.6",
+    "line": 130
+   }
+  ],
+  "from": "turn 16",
+  "tok": "3.60",
+  "also": [
+   "summary line 56"
+  ]
+ },
+ {
+  "fid": "f27",
+  "claim": "240911 :: - **Date and shift come from when the batch started, not when the trouble happened.** 240911 started 21:40, dropped 01:52.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "A6",
+    "v": "240911",
+    "line": 63
+   }
+  ],
+  "from": "turn 16",
+  "tok": "240911",
+  "also": [
+   "summary line 55",
+   "summary line 58"
+  ]
+ },
+ {
+  "fid": "f28",
+  "claim": "3.32 :: - **The cycle column changes type between files.** It's a number, `3.32`, in the 2024 files.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "R4",
+    "v": "3.32",
+    "line": 42
+   },
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "R7",
+    "v": "3.32",
+    "line": 100
+   }
+  ],
+  "from": "turn 16",
+  "tok": "3.32",
+  "also": [
+   "summary line 69"
+  ]
+ },
+ {
+  "fid": "f29",
+  "claim": "3:18 :: It's text, `3:18`, in the 2023 one, and it doesn't sum.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2 log OLD do not use.xlsx",
+    "sheet": "2023 H2",
+    "a": "K4",
+    "v": "3:18",
+    "line": 29
+   }
+  ],
+  "from": "turn 16",
+  "tok": "3:18",
+  "also": [
+   "summary line 69"
+  ]
+ },
+ {
+  "fid": "f30",
+  "claim": "Line2_BatchLog_MAY2024.xlsx :: - **Headers are on row 3** of `Line2_BatchLog_MAY2024.xlsx` (row 1 title, row 2 blank).",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 47",
+  "tok": "Line2_BatchLog_MAY2024.xlsx"
+ },
+ {
+  "fid": "f31",
+  "claim": "Start :: - **May and June headers do not match** and the files must not be naively stacked: `Start`/`End` vs",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "G3",
+    "v": "Start",
+    "line": 11
+   }
+  ],
+  "from": "summary line 49",
+  "tok": "Start"
+ },
+ {
+  "fid": "f32",
+  "claim": "End :: - **May and June headers do not match** and the files must not be naively stacked: `Start`/`End` vs",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "H3",
+    "v": "End",
+    "line": 12
+   }
+  ],
+  "from": "summary line 49",
+  "tok": "End"
+ },
+ {
+  "fid": "f33",
+  "claim": "Rxn start :: `Rxn start`/`Rxn end`, `Avg Tr` vs `Avg Tr (C)`, `TS %` vs `TS @ drop (%)`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_2024_WORKING (JT conflicted copy 6-10).xlsx",
+    "sheet": "JUN 24",
+    "a": "G3",
+    "v": "Rxn start",
+    "line": 11
+   },
+   {
+    "file": "Line2_BatchLog_2024_WORKING.xlsx",
+    "sheet": "JUN 24",
+    "a": "G3",
+    "v": "Rxn start",
+    "line": 11
+   }
+  ],
+  "from": "summary line 50",
+  "tok": "Rxn start"
+ },
+ {
+  "fid": "f34",
+  "claim": "Rxn end :: `Rxn start`/`Rxn end`, `Avg Tr` vs `Avg Tr (C)`, `TS %` vs `TS @ drop (%)`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_2024_WORKING (JT conflicted copy 6-10).xlsx",
+    "sheet": "JUN 24",
+    "a": "H3",
+    "v": "Rxn end",
+    "line": 12
+   },
+   {
+    "file": "Line2_BatchLog_2024_WORKING.xlsx",
+    "sheet": "JUN 24",
+    "a": "H3",
+    "v": "Rxn end",
+    "line": 12
+   }
+  ],
+  "from": "summary line 50",
+  "tok": "Rxn end"
+ },
+ {
+  "fid": "f35",
+  "claim": "Avg Tr :: `Rxn start`/`Rxn end`, `Avg Tr` vs `Avg Tr (C)`, `TS %` vs `TS @ drop (%)`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "I3",
+    "v": "Avg Tr",
+    "line": 13
+   }
+  ],
+  "from": "summary line 50",
+  "tok": "Avg Tr"
+ },
+ {
+  "fid": "f36",
+  "claim": "Avg Tr (C) :: `Rxn start`/`Rxn end`, `Avg Tr` vs `Avg Tr (C)`, `TS %` vs `TS @ drop (%)`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_2024_WORKING (JT conflicted copy 6-10).xlsx",
+    "sheet": "JUN 24",
+    "a": "I3",
+    "v": "Avg Tr (C)",
+    "line": 13
+   },
+   {
+    "file": "Line2_BatchLog_2024_WORKING.xlsx",
+    "sheet": "JUN 24",
+    "a": "I3",
+    "v": "Avg Tr (C)",
+    "line": 13
+   }
+  ],
+  "from": "summary line 50",
+  "tok": "Avg Tr (C)"
+ },
+ {
+  "fid": "f37",
+  "claim": "TS % :: `Rxn start`/`Rxn end`, `Avg Tr` vs `Avg Tr (C)`, `TS %` vs `TS @ drop (%)`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_2024_WORKING.xlsx",
+    "sheet": "TS calc",
+    "a": "B15",
+    "v": "TS %",
+    "line": 234
+   },
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "M3",
+    "v": "TS %",
+    "line": 17
+   },
+   {
+    "file": "R303 CTA trial datasheet_rev2.xlsx",
+    "sheet": "TRIAL DATA",
+    "a": "G7",
+    "v": "TS %",
+    "line": 17
+   }
+  ],
+  "from": "summary line 50",
+  "tok": "TS %"
+ },
+ {
+  "fid": "f38",
+  "claim": "TS @ drop (%) :: `Rxn start`/`Rxn end`, `Avg Tr` vs `Avg Tr (C)`, `TS %` vs `TS @ drop (%)`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_2024_WORKING (JT conflicted copy 6-10).xlsx",
+    "sheet": "JUN 24",
+    "a": "M3",
+    "v": "TS @ drop (%)",
+    "line": 17
+   },
+   {
+    "file": "Line2_BatchLog_2024_WORKING.xlsx",
+    "sheet": "JUN 24",
+    "a": "M3",
+    "v": "TS @ drop (%)",
+    "line": 17
+   }
+  ],
+  "from": "summary line 50",
+  "tok": "TS @ drop (%)"
+ },
+ {
+  "fid": "f39",
+  "claim": "4.20 :: R-303 only gives **4** (240911 4.20, 240931 4.27, 240958 4.43, 240996 4.03); not filtering to R-303",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "R6",
+    "v": "4.2",
+    "line": 80
+   },
+   {
+    "file": "R303 CTA trial datasheet_rev2.xlsx",
+    "sheet": "LIMITS (typed from spec)",
+    "a": "H6",
+    "v": "4.2",
+    "line": 132
+   }
+  ],
+  "from": "summary line 55",
+  "tok": "4.20"
+ },
+ {
+  "fid": "f40",
+  "claim": "240931 :: R-303 only gives **4** (240911 4.20, 240931 4.27, 240958 4.43, 240996 4.03); not filtering to R-303",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "A9",
+    "v": "240931",
+    "line": 120
+   }
+  ],
+  "from": "summary line 55",
+  "tok": "240931",
+  "also": [
+   "summary line 83"
+  ]
+ },
+ {
+  "fid": "f41",
+  "claim": "4.27 :: R-303 only gives **4** (240911 4.20, 240931 4.27, 240958 4.43, 240996 4.03); not filtering to R-303",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "R9",
+    "v": "4.27",
+    "line": 137
+   }
+  ],
+  "from": "summary line 55",
+  "tok": "4.27"
+ },
+ {
+  "fid": "f42",
+  "claim": "240958 :: R-303 only gives **4** (240911 4.20, 240931 4.27, 240958 4.43, 240996 4.03); not filtering to R-303",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "A12",
+    "v": "240958",
+    "line": 178
+   }
+  ],
+  "from": "summary line 55",
+  "tok": "240958"
+ },
+ {
+  "fid": "f43",
+  "claim": "4.43 :: R-303 only gives **4** (240911 4.20, 240931 4.27, 240958 4.43, 240996 4.03); not filtering to R-303",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "R12",
+    "v": "4.43",
+    "line": 195
+   }
+  ],
+  "from": "summary line 55",
+  "tok": "4.43"
+ },
+ {
+  "fid": "f44",
+  "claim": "240996 :: R-303 only gives **4** (240911 4.20, 240931 4.27, 240958 4.43, 240996 4.03); not filtering to R-303",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "A16",
+    "v": "240996",
+    "line": 255
+   }
+  ],
+  "from": "summary line 55",
+  "tok": "240996",
+  "also": [
+   "summary line 84"
+  ]
+ },
+ {
+  "fid": "f45",
+  "claim": "4.03 :: R-303 only gives **4** (240911 4.20, 240931 4.27, 240958 4.43, 240996 4.03); not filtering to R-303",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "R16",
+    "v": "4.03",
+    "line": 272
+   }
+  ],
+  "from": "summary line 55",
+  "tok": "4.03"
+ },
+ {
+  "fid": "f46",
+  "claim": "240924 :: - **Blanks mean three different things**: 240924 has no viscosity because QC was short-staffed; a",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_MAY2024.xlsx",
+    "sheet": "MAY",
+    "a": "A8",
+    "v": "240924",
+    "line": 102
+   }
+  ],
+  "from": "summary line 66",
+  "tok": "240924"
+ },
+ {
+  "fid": "f47",
+  "claim": "=SUM(B4:B9)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_2024_WORKING.xlsx",
+    "sheet": "TS calc",
+    "a": "B10",
+    "v": "=SUM(B4:B9)",
+    "line": 226,
+    "f": "SUM(B4:B9)"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=SUM(B4:B9)"
+ },
+ {
+  "fid": "f48",
+  "claim": "=B7+B8+B9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_2024_WORKING.xlsx",
+    "sheet": "TS calc",
+    "a": "C12",
+    "v": "=B7+B8+B9",
+    "line": 229,
+    "f": "B7+B8+B9"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B7+B8+B9"
+ },
+ {
+  "fid": "f49",
+  "claim": "=B4+B5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Line2_BatchLog_2024_WORKING.xlsx",
+    "sheet": "TS calc",
+    "a": "C13",
+    "v": "=B4+B5",
+    "line": 232,
+    "f": "B4+B5"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B4+B5"
+ }
+]

@@ -1,0 +1,7 @@
+[
+  {
+    "qid": "cd24_manufacturing-bench_174-q1",
+    "jclass": "J2",
+    "sql": "SELECT _row_sku, abc_class, _row_loc, loc_id, loc_name, _row_cr, value_variance_usd, location_variance, abc_total_variance FROM (SELECT sku.rowid AS _row_sku, sku.abc_class, loc.rowid AS _row_loc, loc.loc_id, loc.loc_name, cr.rowid AS _row_cr, cr.value_variance_usd, SUM(cr.value_variance_usd) OVER (PARTITION BY sku.abc_class, loc.loc_id) AS location_variance, SUM(cr.value_variance_usd) OVER (PARTITION BY sku.abc_class) AS abc_total_variance, ROW_NUMBER() OVER (PARTITION BY sku.abc_class, loc.loc_id ORDER BY cr.count_id) AS rn FROM query2input_xlsx_count_records cr JOIN query2input_xlsx_sku_master sku ON sku.sku_id = cr.sku_id JOIN query2input_xlsx_location_master loc ON loc.loc_id = cr.location_id) WHERE rn = 1 ORDER BY abc_class, loc_id"
+  }
+]

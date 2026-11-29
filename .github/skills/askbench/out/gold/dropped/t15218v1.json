@@ -1,0 +1,302 @@
+[
+ {
+  "tok": "40,000",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "***CHECK***",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1000",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "turn 7",
+  "why": "ambiguous:108"
+ },
+ {
+  "tok": "dioxane check.xlsx",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "\\\\fileserv\\Projects\\2016\\16-0412 LF Post-Closure\\05 Lab Data\\",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "680-41874-1",
+  "from": "turn 13",
+  "why": "ambiguous:104"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LF-MW-3-20240919",
+  "from": "turn 16",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "0.44 J",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Exceed Q3-24",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2 2023 checks",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.44 J",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Exceed Q3-24",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2 2023 checks",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MW-01, MW-02, MW-03, MW-05, MW-06",
+  "from": "summary line 54",
+  "why": "unresolved"
+ },
+ {
+  "tok": "68",
+  "from": "summary line 54",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MW-1, MW-2, MW-3, MW-5, MW-6, MW-7",
+  "from": "summary line 55",
+  "why": "unresolved"
+ },
+ {
+  "tok": "144",
+  "from": "summary line 55",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MW-4S",
+  "from": "summary line 55",
+  "why": "ambiguous:237"
+ },
+ {
+  "tok": "MW-4D",
+  "from": "summary line 55",
+  "why": "ambiguous:232"
+ },
+ {
+  "tok": "LF-MW-3-20240919",
+  "from": "summary line 60",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "LF-EB-...",
+  "from": "summary line 62",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MW-4S",
+  "from": "summary line 63",
+  "why": "ambiguous:237"
+ },
+ {
+  "tok": "in the Q column.**",
+  "from": "summary line 64",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.5",
+  "from": "summary line 64",
+  "why": "ambiguous:487"
+ },
+ {
+  "tok": "qualifier = detected above MDL but below RL, estimated.** The Q3 2018",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "result of",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ALL_RESULTS",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "680-41874-1",
+  "from": "summary line 76",
+  "why": "ambiguous:104"
+ },
+ {
+  "tok": "0.2",
+  "from": "summary line 76",
+  "why": "ambiguous:300"
+ },
+ {
+  "tok": "0.50",
+  "from": "summary line 77",
+  "why": "ambiguous:487"
+ },
+ {
+  "tok": "0.2",
+  "from": "summary line 78",
+  "why": "ambiguous:300"
+ },
+ {
+  "tok": "MW-03",
+  "from": "summary line 80",
+  "why": "ambiguous:68"
+ },
+ {
+  "tok": "MW-02",
+  "from": "summary line 80",
+  "why": "ambiguous:68"
+ },
+ {
+  "tok": "Exceed Q3-24",
+  "from": "summary line 90",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2 2023 checks",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "mg/L",
+  "from": "summary line 92",
+  "why": "ambiguous:765"
+ },
+ {
+  "tok": "ug/L",
+  "from": "summary line 93",
+  "why": "ambiguous:1072"
+ },
+ {
+  "tok": "Standards",
+  "from": "summary line 93",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.9",
+  "from": "summary line 94",
+  "why": "unresolved"
+ },
+ {
+  "tok": "300",
+  "from": "summary line 94",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "ALL_RESULTS",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "09/19/2024",
+  "from": "summary line 104",
+  "why": "ambiguous:38"
+ },
+ {
+  "tok": "Analyte_Xref",
+  "from": "summary line 104",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cis-1,2-Dichloroethene",
+  "from": "summary line 105",
+  "why": "ambiguous:162"
+ },
+ {
+  "tok": "Arsenic",
+  "from": "summary line 105",
+  "why": "ambiguous:143"
+ },
+ {
+  "tok": "=IFERROR(VLOOKUP(H{i},Analyte_Xref!$A:$B,2,FALSE),",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUBSTITUTE(MID(A{i},4,LEN(A{i})-12),",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(COUNTIFS(ALL_RESULTS!$A:$A,A{i},ALL_RESULTS!$F:$F,Q{i})>0,",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ }
+]

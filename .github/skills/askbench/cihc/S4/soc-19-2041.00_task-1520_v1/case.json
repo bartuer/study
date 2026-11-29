@@ -1,0 +1,25 @@
+{
+ "phase": "79/S4",
+ "case": "soc-19-2041.00_task-1520_v1",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-19-2041.00_task-1520_v1",
+ "class": "place",
+ "entity": "BC-3",
+ "window": {
+  "t1": "2024-08-01",
+  "t2": "2024-09-30"
+ },
+ "qid": "s4-place",
+ "query": "Which samples were taken at station BC-3 between 2024-08-01 and 2024-09-30, matched by sample day between the AWQMS upload and the nutrients working EDD?",
+ "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.monitoringlocationidentifier, a.activitystartdate, b.locid, b.sampledate FROM bearcr_q3_2024_awqms_upload_v3_csv a JOIN bearcr_nutrients_q3_2024_working_v4_jt_xlsx_edd_paste b ON trim(a.monitoringlocationidentifier)=trim(b.locid) AND a.activitystartdate=substr(b.sampledate,1,10) WHERE trim(a.monitoringlocationidentifier)='BC-3' AND a.activitystartdate BETWEEN '2024-08-01' AND '2024-09-30'",
+ "files": [
+  "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+  "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx"
+ ],
+ "tables": [
+  "bearcr_q3_2024_awqms_upload_v3_csv",
+  "bearcr_nutrients_q3_2024_working_v4_jt_xlsx_edd_paste"
+ ],
+ "gold": "gold.json",
+ "rows": 72,
+ "cells": 48
+}

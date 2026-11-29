@@ -1,0 +1,157 @@
+[
+ {
+  "tok": "L-4471_UsePermit_2016.pdf",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4471_UP_AMD2_signed_final_v2.pdf",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24-FY25",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2024-EC-1xx",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "EC-25-xxxx",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20240914",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "means null;",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "877",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24-FY25",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24-FY25",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "75",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "38",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "38",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4471",
+  "from": "turn 17",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "38",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "38",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4471",
+  "from": "summary line 100",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4471",
+  "from": "summary line 104",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "4471",
+  "from": "summary line 104",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "2200",
+  "from": "summary line 107",
+  "why": "unresolved"
+ },
+ {
+  "tok": "7712",
+  "from": "summary line 111",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4471",
+  "from": "summary line 112",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "20240914",
+  "from": "summary line 117",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CLOSED",
+  "from": "summary line 123",
+  "why": "ambiguous:16"
+ }
+]

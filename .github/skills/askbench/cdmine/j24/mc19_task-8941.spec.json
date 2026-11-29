@@ -1,0 +1,8 @@
+[
+ {
+  "qid": "mc19_task-8941-q1",
+  "jclass": "J1",
+  "query": "For each current draft provisioned part, what revision and state appear in the latest engineering export?",
+  "sql": "SELECT p.rowid AS _row_p, w.rowid AS _row_w, p.part_number, p.nomenclature, p.prov_status, w.revision, w.state FROM tpdu30_b2_ppl_working_v5_jg_xlsx_ppl_draft p JOIN wc_export_tpdu30_b2_revd_12122024_csv w ON w.number=p.part_number LIMIT 200"
+ }
+]

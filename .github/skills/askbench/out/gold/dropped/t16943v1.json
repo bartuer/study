@@ -1,0 +1,472 @@
+[
+ {
+  "tok": "15",
+  "from": "turn 3",
+  "why": "ambiguous:129"
+ },
+ {
+  "tok": "40",
+  "from": "turn 3",
+  "why": "ambiguous:2687"
+ },
+ {
+  "tok": "60",
+  "from": "turn 3",
+  "why": "ambiguous:48"
+ },
+ {
+  "tok": "Maple_2045_Build_v4.syn",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Maple_2045_Build_v4b_TedComments.syn",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "51.3",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Maple_Ave_LOS_calcs_v3_JR.xlsx",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T:\\Planning\\2024\\Maple Ave Corridor\\03 Counts\\",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.9",
+  "from": "turn 5",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "1.9",
+  "from": "turn 8",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "14",
+  "from": "turn 8",
+  "why": "ambiguous:130"
+ },
+ {
+  "tok": "MapleAve_SL_2045_v2_rev_DK_JRworking.xlsx",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "^(1/26)",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.4",
+  "from": "turn 8",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "_JRworking",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "39",
+  "from": "turn 9",
+  "why": "ambiguous:61"
+ },
+ {
+  "tok": "_JRworking",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_JRworking",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2045 growth",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1/26",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14",
+  "from": "turn 10",
+  "why": "ambiguous:130"
+ },
+ {
+  "tok": "0.9",
+  "from": "turn 10",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "1.6",
+  "from": "turn 10",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "T:\\Planning\\...",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 11",
+  "why": "ambiguous:2730"
+ },
+ {
+  "tok": "365",
+  "from": "turn 11",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "v3_JR",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2045 growth",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,300",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2045 growth",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_JRworking",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "39",
+  "from": "turn 12",
+  "why": "ambiguous:61"
+ },
+ {
+  "tok": "19",
+  "from": "turn 12",
+  "why": "ambiguous:128"
+ },
+ {
+  "tok": "_JRworking",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MAPLE AVE",
+  "from": "turn 13",
+  "why": "ambiguous:36"
+ },
+ {
+  "tok": "MAPLE AVENUE",
+  "from": "turn 13",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "1.9",
+  "from": "turn 13",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "03 Counts",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".syn",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "- Copy",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.9",
+  "from": "turn 14",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "20",
+  "from": "turn 15",
+  "why": "ambiguous:86"
+ },
+ {
+  "tok": "39",
+  "from": "turn 15",
+  "why": "ambiguous:61"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 16",
+  "why": "ambiguous:137"
+ },
+ {
+  "tok": "MAPLE AVE",
+  "from": "turn 16",
+  "why": "ambiguous:36"
+ },
+ {
+  "tok": "MAPLE AVENUE",
+  "from": "turn 16",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "595",
+  "from": "turn 16",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "14",
+  "from": "turn 16",
+  "why": "ambiguous:130"
+ },
+ {
+  "tok": "26",
+  "from": "turn 16",
+  "why": "ambiguous:92"
+ },
+ {
+  "tok": "21",
+  "from": "turn 16",
+  "why": "ambiguous:117"
+ },
+ {
+  "tok": "2045 growth",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_JRworking",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 17",
+  "why": "ambiguous:137"
+ },
+ {
+  "tok": "14",
+  "from": "turn 17",
+  "why": "ambiguous:130"
+ },
+ {
+  "tok": "27",
+  "from": "turn 17",
+  "why": "ambiguous:104"
+ },
+ {
+  "tok": "595",
+  "from": "turn 17",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "1.9",
+  "from": "turn 17",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "26",
+  "from": "turn 17",
+  "why": "ambiguous:92"
+ },
+ {
+  "tok": "21",
+  "from": "turn 17",
+  "why": "ambiguous:117"
+ },
+ {
+  "tok": "70",
+  "from": "summary line 67",
+  "why": "ambiguous:35"
+ },
+ {
+  "tok": "MAPLE AVE",
+  "from": "summary line 70",
+  "why": "ambiguous:36"
+ },
+ {
+  "tok": "MAPLE AVENUE",
+  "from": "summary line 71",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "595",
+  "from": "summary line 71",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "14",
+  "from": "summary line 71",
+  "why": "ambiguous:130"
+ },
+ {
+  "tok": "27",
+  "from": "summary line 71",
+  "why": "ambiguous:104"
+ },
+ {
+  "tok": "20",
+  "from": "summary line 74",
+  "why": "ambiguous:86"
+ },
+ {
+  "tok": "10,000",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25,000",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4,000",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.9",
+  "from": "summary line 82",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "14",
+  "from": "summary line 84",
+  "why": "ambiguous:130"
+ },
+ {
+  "tok": "418",
+  "from": "summary line 89",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "1.9",
+  "from": "summary line 93",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "14",
+  "from": "summary line 93",
+  "why": "ambiguous:130"
+ },
+ {
+  "tok": "(2045/2019)^(1/26)-1",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "26",
+  "from": "summary line 96",
+  "why": "ambiguous:92"
+ },
+ {
+  "tok": "21",
+  "from": "summary line 96",
+  "why": "ambiguous:117"
+ },
+ {
+  "tok": "2045 growth",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "USED? = yes",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "39",
+  "from": "summary line 99",
+  "why": "ambiguous:61"
+ },
+ {
+  "tok": "=(C/B)^(1/26)-1",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "19",
+  "from": "summary line 102",
+  "why": "ambiguous:128"
+ },
+ {
+  "tok": "..._JRworking.xlsx",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E{r}:H{r})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=MAX(C{r}:J{r})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(K5:K{r-1})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E{r}:H{r})",
+  "from": "tool_call 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=MAX(C{r}:J{r})",
+  "from": "tool_call 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(K5:K{r-1})",
+  "from": "tool_call 15",
+  "why": "unresolved"
+ }
+]

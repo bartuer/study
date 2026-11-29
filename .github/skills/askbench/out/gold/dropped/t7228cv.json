@@ -1,0 +1,192 @@
+[
+ {
+  "tok": "OakmontRidge_MonthlyRpt_...",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$6,800",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "936,317",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "996,317",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.5",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IncomeStatement_11122025_0947.xlsx",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$250",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$37,000",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6510",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RE_ RE_ FW_ Q3 insurance.eml",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.5",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RE_ RE_ FW_ Q3 insurance.eml",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".eml",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0142_Sep2025_OwnerReport.pdf",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "trace.jsonl",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$250",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0160",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6510",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.5",
+  "from": "summary line 100",
+  "why": "unresolved"
+ },
+ {
+  "tok": "trace.jsonl",
+  "from": "summary line 102",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$60k",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}5:{col}{r-1})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F4:F{r-1})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}4:{col}{r-1})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B4:B{r-1})",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUMPRODUCT(B4:B{r-1},D4:D{r-1})/B{r}",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B4:B{r-1})",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F6:F{r-1})",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G6:G{r-1})",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}9:{col}{r-1})",
+  "from": "tool_call 14",
+  "why": "unresolved"
+ }
+]

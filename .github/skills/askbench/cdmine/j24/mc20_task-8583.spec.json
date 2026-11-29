@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc20_task-8583-q1",
+    "jclass": "J1",
+    "query": "For each current count-sheet item, show its description, par level, and the corresponding Veritiv unit price from the vendor comparison.",
+    "sql": "SELECT c.rowid AS _row_c, v.rowid AS _row_v, c.item, c.description, c.par, v.ver_price FROM supply_count_master_rev4_xlsx_count_sheet c JOIN uline_vs_veritiv_compare_v3_dana_xlsx_compare v ON v.veritiv=c.item ORDER BY c.item"
+  }
+]

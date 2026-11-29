@@ -1,0 +1,102 @@
+[
+ {
+  "tok": "40",
+  "from": "turn 10",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "40",
+  "from": "turn 12",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "40",
+  "from": "turn 12",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "40 92 00 - PROCESS CONTROL VALVES...docx",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "turn 16",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1).docx",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "turn 18",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "1.5",
+  "from": "summary line 79",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "40",
+  "from": "summary line 81",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "$180",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TM131/TR66",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "summary line 109",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "CRM 40 05 00 notes",
+  "from": "summary line 122",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(K2:K21)",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ }
+]

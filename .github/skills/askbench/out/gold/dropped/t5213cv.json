@@ -1,0 +1,497 @@
+[
+ {
+  "tok": "**** TOTAL",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10 3021 1100 5610 000",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5610",
+  "from": "turn 2",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "1100",
+  "from": "turn 2",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "5610",
+  "from": "turn 2",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "1400",
+  "from": "turn 2",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "**** TOTAL",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "crosswalk",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "crosswalk",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1400",
+  "from": "turn 3",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "41",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "47",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "chair requests",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "36",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "38",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "611",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "611",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Supplies & Materials",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "crosswalk",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "v4 KM",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Supplies & Materials",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "crosswalk",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "munis paste",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "munis paste",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "crosswalk!$H$4:$I$40",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "58400*1.368",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Intent to Return",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Supplies & Materials",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "crosswalk",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$3,300",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "23",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "???",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$242,200",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "611",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Supplies & Materials",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "crosswalk",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "munis paste",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1100-5300 PURCHASED PROF/TECH SERVICES $15,000",
+  "from": "summary line 64",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Supplies & Materials",
+  "from": "summary line 65",
+  "why": "unresolved"
+ },
+ {
+  "tok": "???  - see note",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2130-5610 SUPPLIES-HEALTH OFFICE $3,400",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1100-5613 CTE/TECHNOLOGY ED SUPPLIES",
+  "from": "summary line 68",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$3,300",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2600-5430 REPAIRS & MAINTENANCE SVCS",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2210-5580 TRAVEL-STAFF/CONFERENCE",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2410-5580 TRAVEL-ADMIN",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1100-5735 EQUIP-REPLACEMENT",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2210-5320 PROF DEVELOPMENT",
+  "from": "summary line 90",
+  "why": "unresolved"
+ },
+ {
+  "tok": "611",
+  "from": "summary line 95",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$242,200",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$18,400",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SUBMITTED",
+  "from": "summary line 104",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1400-5611 SUPPLIES-MUSIC/BAND",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2410-5550 PRINTING & BINDING",
+  "from": "summary line 112",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1400-5611 MUSIC/BAND",
+  "from": "summary line 113",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$4,900",
+  "from": "summary line 117",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 carryover DO NOT USE",
+  "from": "summary line 118",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 119",
+  "why": "unresolved"
+ },
+ {
+  "tok": "positions",
+  "from": "summary line 119",
+  "why": "unresolved"
+ },
+ {
+  "tok": "munis paste",
+  "from": "summary line 120",
+  "why": "unresolved"
+ },
+ {
+  "tok": "chair requests",
+  "from": "summary line 120",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Supplies & Materials",
+  "from": "summary line 121",
+  "why": "unresolved"
+ },
+ {
+  "tok": "crosswalk",
+  "from": "summary line 121",
+  "why": "unresolved"
+ },
+ {
+  "tok": "crosswalk",
+  "from": "summary line 122",
+  "why": "unresolved"
+ },
+ {
+  "tok": "chair requests",
+  "from": "summary line 125",
+  "why": "unresolved"
+ },
+ {
+  "tok": "func-obj",
+  "from": "summary line 129",
+  "why": "unresolved"
+ },
+ {
+  "tok": "func&\"-\"&obj",
+  "from": "summary line 129",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C2:C%d)",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D2:D%d)",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E2:E%d)",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D2:D%d)",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B5+B6",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B10:B12)",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B7+B13",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=-ROUND(B15*0.03,0)",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B15+B16+B17+B18",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B20-B21",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(%s2:%s%d)",
+  "from": "tool_call 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IFERROR(VLOOKUP(E%d,crosswalk!$H$4:$I$40,2,FALSE),",
+  "from": "tool_call 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G4:G%d)",
+  "from": "tool_call 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D2:D%d)",
+  "from": "tool_call 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B2:B%d)",
+  "from": "tool_call 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C2:C%d)",
+  "from": "tool_call 17",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,277 @@
+[
+ {
+  "tok": "Raw_Trends",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Raw_Trends (2)",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Calcs_Post",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ECM-3 OLD do not use",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Baseline_2023",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.85",
+  "from": "turn 4",
+  "why": "ambiguous:59"
+ },
+ {
+  "tok": "15",
+  "from": "turn 4",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "0.85",
+  "from": "turn 5",
+  "why": "ambiguous:59"
+ },
+ {
+  "tok": "rev2",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CHWP1_SPD_FB",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CV(RMSE)",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "E3 Report Template 2019.dotx",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Fixture Sched (audit)",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Crosswalk",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Crosswalk",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Crosswalk",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LTG-ALL",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IMG_4471.JPG",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IMG_4478.JPG",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LTG-ALL",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LTG-ALL",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "turn 17",
+  "why": "ambiguous:35"
+ },
+ {
+  "tok": "150",
+  "from": "turn 17",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "Crosswalk",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet2",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LTG-ALL",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LTG-ALL",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Crosswalk",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet2",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "33",
+  "from": "turn 18",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "Raw_Trends (2)",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LTG-ALL",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LTG-ALL",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "33",
+  "from": "summary line 88",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "61",
+  "from": "summary line 90",
+  "why": "ambiguous:33"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 92",
+  "why": "ambiguous:35"
+ },
+ {
+  "tok": "150",
+  "from": "summary line 93",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "$0.0968",
+  "from": "summary line 96",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "2,600",
+  "from": "summary line 99",
+  "why": "ambiguous:31"
+ },
+ {
+  "tok": "Lincoln ES",
+  "from": "summary line 102",
+  "why": "ambiguous:32"
+ },
+ {
+  "tok": "LINCOLN EL",
+  "from": "summary line 102",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "Crosswalk",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet2",
+  "from": "summary line 106",
+  "why": "unresolved"
+ },
+ {
+  "tok": "[insert fixture schedule table]",
+  "from": "summary line 119",
+  "why": "unresolved"
+ },
+ {
+  "tok": "[insert photos]",
+  "from": "summary line 120",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(OR(ISBLANK(Raw_Trends!D{r}),Raw_Trends!D{r}<0),\\",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(H4:H{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=MIN(J{r}*0.07,N{r}*0.5)",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({L}5:{L}{r-1})",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ }
+]

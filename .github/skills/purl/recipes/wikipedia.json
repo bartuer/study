@@ -1,0 +1,36 @@
+{
+  "name": "wikipedia",
+  "from": [
+    "https://www.mediawiki.org/wiki/API:Search",
+    "https://www.mediawiki.org/wiki/Extension:TextExtracts#API",
+    "https://www.mediawiki.org/wiki/API:Etiquette",
+    "https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy",
+    "https://www.mediawiki.org/wiki/Manual:Maxlag_parameter",
+    "https://github.com/mwclient/mwclient/blob/master/mwclient/client.py"
+  ],
+  "notes": "search = Action API list=search (srlimit default 10, max 500; srnamespace=0 articles; srprop= empty: titles only). fetch = prop=extracts&explaintext=1 per title (TextExtracts: exlimit max 20, whole-article plain text only for ONE page per request, so one request per item; exsectionformat=wiki keeps '== Heading ==' lines). formatversion=2 + redirects=1 -> .query.pages[0].extract. The JSON is saved as <title>.prg.json (bin2md skips .prg.) and fetch.post recipes/wikipedia.sh text writes <title>.md = title + URL + extract, so prg reads plain text, not the JSON wrapper. Page HTML (REST /page/html) and action=raw (text/x-wiki, templates/refs) were rejected: bin2md keeps HTML/wikitext markup as text (MEASURED in plan 106). User-Agent: the WMF policy requires a descriptive UA with contact info, generic curl UAs may be blocked. maxlag=5 (mwclient default max_lag=3; Manual:Maxlag recommends 5) on SEARCH only: a lagged server answers HTTP 200 + error JSON + Retry-After, so on search it fails loud (0 items, re-run) while on fetch it would save the error as a file. API:Etiquette: serial requests, not parallel -> parallel 1. retry 5 (mwclient max_retries=25 x retry_timeout=30 s is for bots; curl honors Retry-After).",
+  "auth": "none",
+  "intent": ["\\bwikipedia\\b", "\\bwiki (?:page|article)s?\\b"],
+  "search": {
+    "url": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch={q}&srlimit={n}&srnamespace=0&srprop=&format=json&formatversion=2&maxlag=5",
+    "headers": [
+      "User-Agent: purl/1.0 (https://dev.azure.com/MSRADKI/Excel/_git/cluster; bazhou@microsoft.com) curl",
+      "Accept: application/json"
+    ],
+    "items": ".query.search[] | {url: \"https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&exsectionformat=wiki&redirects=1&format=json&formatversion=2&titles=\\(.title|@uri)\", name: .title}"
+  },
+  "fetch": {
+    "url": "{url}",
+    "headers": [
+      "User-Agent: purl/1.0 (https://dev.azure.com/MSRADKI/Excel/_git/cluster; bazhou@microsoft.com) curl",
+      "Accept: application/json"
+    ],
+    "ext": "prg.json",
+    "post": "recipes/wikipedia.sh text"
+  },
+  "rate": {
+    "parallel": 1,
+    "retry": 5,
+    "delay_ms": 0
+  }
+}

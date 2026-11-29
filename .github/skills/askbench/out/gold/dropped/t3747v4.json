@@ -1,0 +1,362 @@
+[
+ {
+  "tok": "wk06_plate2",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "blank, pos ctrl, 1000, 300 … 0.1, 0",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 3",
+  "why": "ambiguous:39"
+ },
+ {
+  "tok": "11",
+  "from": "turn 3",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "120",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "38.2",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CMPD-D dilutions scratch.xlsx",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1000",
+  "from": "turn 8",
+  "why": "ambiguous:32"
+ },
+ {
+  "tok": "114",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.55",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11",
+  "from": "turn 9",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "Okonjo_B24-0722-3_LCMS_results_JM converted.xlsx",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 9",
+  "why": "ambiguous:36"
+ },
+ {
+  "tok": "300",
+  "from": "turn 9",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "1000",
+  "from": "turn 9",
+  "why": "ambiguous:32"
+ },
+ {
+  "tok": "35",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "300",
+  "from": "turn 11",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "78",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "26",
+  "from": "turn 11",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "for AO",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PRIYA EMAIL TRANSCRIBED - not a real file.txt",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "for AO",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "310.8",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Reviewed:",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Signature:",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 16",
+  "why": "ambiguous:57"
+ },
+ {
+  "tok": "100",
+  "from": "turn 16",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "30",
+  "from": "turn 16",
+  "why": "ambiguous:36"
+ },
+ {
+  "tok": "35",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "300",
+  "from": "turn 16",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "114",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11",
+  "from": "turn 16",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "11",
+  "from": "turn 18",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "114",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 18",
+  "why": "ambiguous:57"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "wk06_plate2",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "13",
+  "from": "turn 18",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "290",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Accession | Client sample ID | ...",
+  "from": "summary line 58",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 59",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 69",
+  "why": "ambiguous:57"
+ },
+ {
+  "tok": "3.55",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11",
+  "from": "summary line 72",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "114",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 74",
+  "why": "ambiguous:57"
+ },
+ {
+  "tok": "0.000",
+  "from": "summary line 80",
+  "why": "ambiguous:39"
+ },
+ {
+  "tok": "µg/mL ÷ MW × 1000",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "292.4",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "310.8",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "100",
+  "from": "summary line 89",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "30",
+  "from": "summary line 89",
+  "why": "ambiguous:36"
+ },
+ {
+  "tok": "35",
+  "from": "summary line 90",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.9",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "290",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 98",
+  "why": "ambiguous:39"
+ },
+ {
+  "tok": "11",
+  "from": "summary line 98",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "wk06_plate2",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "180",
+  "from": "summary line 100",
+  "why": "unresolved"
+ },
+ {
+  "tok": "blank",
+  "from": "summary line 101",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "pos ctrl",
+  "from": "summary line 101",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "0.3",
+  "from": "summary line 102",
+  "why": "ambiguous:28"
+ },
+ {
+  "tok": "310.8",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Signature:",
+  "from": "summary line 115",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Reviewed:",
+  "from": "summary line 115",
+  "why": "unresolved"
+ }
+]

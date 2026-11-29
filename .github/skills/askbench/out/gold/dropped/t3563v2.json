@@ -1,0 +1,362 @@
+[
+ {
+  "tok": "11",
+  "from": "turn 1",
+  "why": "ambiguous:25"
+ },
+ {
+  "tok": "GT curve",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GT curve",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4900-07N",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "49-07-N",
+  "from": "turn 4",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "12",
+  "from": "turn 4",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "Sep-23 (redo)",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "bolt density check",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GT curve",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 8",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "14",
+  "from": "turn 8",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "GT curve",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14",
+  "from": "turn 11",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "GT curve",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "rev3",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "rev4 (kb edits)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 12",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "rev4 (kb edits)-JT-LAPTOP",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "~$EastFault_ResEval_rev4...",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GT curve",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "'econ inputs'!$B$18",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GT curve",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$B$18",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$B$19",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14",
+  "from": "turn 14",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "econ inputs",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GT curve",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "econ inputs",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "econ inputs",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 15",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "-JT-LAPTOP",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "econ inputs",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GT curve",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$B$18",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 17",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "GT curve",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1M",
+  "from": "turn 17",
+  "why": "ambiguous:44"
+ },
+ {
+  "tok": "GT curve",
+  "from": "summary line 38",
+  "why": "unresolved"
+ },
+ {
+  "tok": "econ inputs",
+  "from": "summary line 39",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GT curve",
+  "from": "summary line 39",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B*(1+'econ inputs'!$B$18)",
+  "from": "summary line 39",
+  "why": "unresolved"
+ },
+ {
+  "tok": "US$/oz",
+  "from": "summary line 40",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "rev3",
+  "from": "summary line 41",
+  "why": "unresolved"
+ },
+ {
+  "tok": "rev4 (kb edits)",
+  "from": "summary line 41",
+  "why": "unresolved"
+ },
+ {
+  "tok": "rev4 (kb edits)-JT-LAPTOP",
+  "from": "summary line 41",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14",
+  "from": "summary line 43",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 43",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "GT curve",
+  "from": "summary line 44",
+  "why": "unresolved"
+ },
+ {
+  "tok": "econ inputs",
+  "from": "summary line 45",
+  "why": "unresolved"
+ },
+ {
+  "tok": "econ inputs",
+  "from": "summary line 46",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GT curve",
+  "from": "summary line 47",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5.0",
+  "from": "summary line 47",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "EFZ_MAIN",
+  "from": "summary line 48",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "EFZ_HW",
+  "from": "summary line 48",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "GT curve",
+  "from": "summary line 48",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OLD Sept run DO NOT USE",
+  "from": "summary line 50",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2 stope list",
+  "from": "summary line 51",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 51",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sep-23 (redo)",
+  "from": "summary line 52",
+  "why": "unresolved"
+ },
+ {
+  "tok": "bolt density check",
+  "from": "summary line 52",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 52",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "=SUM(B4:B{r-1})",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUMPRODUCT(B4:B{r-1},C4:C{r-1})/B{r}",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D4:D{r-1})",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E4:E{r-1})",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUMPRODUCT(E4:E{r-1},F4:F{r-1})/E{r}",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ }
+]

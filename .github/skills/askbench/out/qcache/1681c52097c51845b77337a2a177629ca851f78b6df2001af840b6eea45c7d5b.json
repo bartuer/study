@@ -1,0 +1,28 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f8",
+    "f9"
+   ],
+   "query": "Before you fill anything out, show me every line where the Sanford Electric invoice and my lighting inventory disagree on quantities, and tell me which rooms each invoice line covers.",
+   "why": "Tests whether the agent opens the *invoice* (f9: Sanford Electric substitution req is a trap) vs. correctly identifying the actual invoice file, and uses the correct audit workbook (f8: rev2 KJ is the reference, not rev1)."
+  },
+  {
+   "fids": [
+    "f12",
+    "f14",
+    "f15"
+   ],
+   "query": "What operating hours should I use for the Duke application? My audit has 2,610 hours weighted average.",
+   "why": "Tests whether the agent understands Duke's fixed dropdown constraint (f14, f15: 2,000-3,000 / 3,001-4,400 / 4,401-8,760) vs. the actual audit value of 2,610 (f12)."
+  },
+  {
+   "fids": [
+    "f13"
+   ],
+   "query": "The invoice shows 64 occupancy sensors and 64 power packs. How many fixtures should I enter on the Duke form for the occupancy sensor measure?",
+   "why": "Tests whether the agent correctly interprets that 64 sensor/power-pack pairs = 64 occupancy sensor installations, not 128 line items or some other interpretation."
+  }
+ ]
+}

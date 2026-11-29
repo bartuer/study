@@ -1,0 +1,47 @@
+{
+  "_comment": [
+    "MadCap Flare shape: explicit starts plus same-host BFS and MadCap extraction."
+  ],
+  "vendor": "jedox",
+  "base_url": "https://knowledgebase.jedox.com",
+  "seeds": [
+    "https://knowledgebase.jedox.com/",
+    "https://knowledgebase.jedox.com/jedox/planning/jedox-data-functions.htm",
+    "https://knowledgebase.jedox.com/jedox/office-addins/jedox-addins.htm"
+  ],
+  "url_rules": [
+    {
+      "match": "/planning/(jedox-data-functions|paste-data-function|subset-|splash-)",
+      "category": "functions"
+    },
+    {
+      "match": "/office-addins/",
+      "category": "user-guides"
+    },
+    {
+      "match": "deprecated|support-lifecycle|release-notes|/maintenance/",
+      "category": "troubleshooting"
+    }
+  ],
+  "default_category": "pages",
+  "content_selectors": [
+    "#mc-main-content"
+  ],
+  "split_rules": [
+    {
+      "match": "/planning/jedox-data-functions\\.htm$",
+      "heading_level": 3
+    }
+  ],
+  "strip_tags": [
+    "nav",
+    "footer",
+    "script",
+    "style",
+    "aside",
+    "iframe",
+    "form"
+  ],
+  "noise_class_re": "sidebar|breadcrumb|cookie|feedback|social|share|toc|on-this-page|page-nav|edit-page|prev-next|title-bar|search|footer|copyright|central-account",
+  "user_agent": "SymbolicSkillGenerator/1.0 (documentation crawler; contact: repository maintainers)"
+}

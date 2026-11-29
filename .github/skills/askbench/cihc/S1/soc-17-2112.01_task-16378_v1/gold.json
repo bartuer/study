@@ -1,0 +1,295 @@
+{
+ "caseId": "S1-soc-17-2112.01_task-16378_v1",
+ "kind": "derived",
+ "derivation": {
+  "db": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-17-2112.01_task-16378_v1/files/case.prg.db",
+  "sql": "SELECT n.rowid AS _row, n.pid||'/'||n.task AS k, n.pid, p.\"group\" AS grp, n.task FROM hf_2431_homepump_formative2_notes_master_xlsx_session_notes n JOIN hf_2431_formative2_report_signed_docx_appendix_a_participants p ON p.id=n.pid WHERE CAST(n.sev_1_3 AS INTEGER)=3 ORDER BY n.rowid"
+ },
+ "expected_table": {
+  "sheet": "Sev3_Findings",
+  "fields": [
+   "Key",
+   "PID",
+   "Group",
+   "Task",
+   "Source row"
+  ],
+  "rows": [
+   {
+    "PID": "P01",
+    "Group": "RN",
+    "Task": "T3 alarm",
+    "Key": "P01/T3 alarm",
+    "Source row": "Session Notes!A4:J4"
+   },
+   {
+    "PID": "P02",
+    "Group": "RN",
+    "Task": "T2 program",
+    "Key": "P02/T2 program",
+    "Source row": "Session Notes!A7:J7"
+   },
+   {
+    "PID": "P04",
+    "Group": "Caregiver",
+    "Task": "T1 prime",
+    "Key": "P04/T1 prime",
+    "Source row": "Session Notes!A11:J11"
+   },
+   {
+    "PID": "P04",
+    "Group": "Caregiver",
+    "Task": "T2 program",
+    "Key": "P04/T2 program",
+    "Source row": "Session Notes!A12:J12"
+   },
+   {
+    "PID": "P08",
+    "Group": "Caregiver",
+    "Task": "T1 prime",
+    "Key": "P08/T1 prime",
+    "Source row": "Session Notes!A17:J17"
+   },
+   {
+    "PID": "P08",
+    "Group": "Caregiver",
+    "Task": "T2 program",
+    "Key": "P08/T2 program",
+    "Source row": "Session Notes!A18:J18"
+   },
+   {
+    "PID": "P08",
+    "Group": "Caregiver",
+    "Task": "T3 alarm",
+    "Key": "P08/T3 alarm",
+    "Source row": "Session Notes!A19:J19"
+   },
+   {
+    "PID": "HCN-09",
+    "Group": "RN",
+    "Task": "T2 program",
+    "Key": "HCN-09/T2 program",
+    "Source row": "Session Notes!A20:J20"
+   },
+   {
+    "PID": "CG-13",
+    "Group": "Caregiver",
+    "Task": "T2 program",
+    "Key": "CG-13/T2 program",
+    "Source row": "Session Notes!A28:J28"
+   },
+   {
+    "PID": "CG-15",
+    "Group": "Caregiver",
+    "Task": "T1 prime",
+    "Key": "CG-15/T1 prime",
+    "Source row": "Session Notes!A32:J32"
+   }
+  ]
+ },
+ "phases": {
+  "final": {
+   "artifacts": {
+    "primary": {
+     "checks": [
+      {
+       "type": "table_row_rules",
+       "sheet": "Sev3_Findings",
+       "headerAliases": {
+        "Key": [
+         "Key"
+        ],
+        "PID": [
+         "PID"
+        ],
+        "Group": [
+         "Group"
+        ],
+        "Task": [
+         "Task"
+        ],
+        "Source row": [
+         "Source row"
+        ]
+       },
+       "keyField": "Key",
+       "allowExtraRows": false,
+       "rows": {
+        "P01/T3 alarm": {
+         "PID": {
+          "equals": "P01"
+         },
+         "Group": {
+          "equals": "RN"
+         },
+         "Task": {
+          "equals": "T3 alarm"
+         },
+         "Source row": {
+          "containsAny": [
+           "Session Notes!A4:J4",
+           "Session Notes row 4"
+          ]
+         }
+        },
+        "P02/T2 program": {
+         "PID": {
+          "equals": "P02"
+         },
+         "Group": {
+          "equals": "RN"
+         },
+         "Task": {
+          "equals": "T2 program"
+         },
+         "Source row": {
+          "containsAny": [
+           "Session Notes!A7:J7",
+           "Session Notes row 7"
+          ]
+         }
+        },
+        "P04/T1 prime": {
+         "PID": {
+          "equals": "P04"
+         },
+         "Group": {
+          "equals": "Caregiver"
+         },
+         "Task": {
+          "equals": "T1 prime"
+         },
+         "Source row": {
+          "containsAny": [
+           "Session Notes!A11:J11",
+           "Session Notes row 11"
+          ]
+         }
+        },
+        "P04/T2 program": {
+         "PID": {
+          "equals": "P04"
+         },
+         "Group": {
+          "equals": "Caregiver"
+         },
+         "Task": {
+          "equals": "T2 program"
+         },
+         "Source row": {
+          "containsAny": [
+           "Session Notes!A12:J12",
+           "Session Notes row 12"
+          ]
+         }
+        },
+        "P08/T1 prime": {
+         "PID": {
+          "equals": "P08"
+         },
+         "Group": {
+          "equals": "Caregiver"
+         },
+         "Task": {
+          "equals": "T1 prime"
+         },
+         "Source row": {
+          "containsAny": [
+           "Session Notes!A17:J17",
+           "Session Notes row 17"
+          ]
+         }
+        },
+        "P08/T2 program": {
+         "PID": {
+          "equals": "P08"
+         },
+         "Group": {
+          "equals": "Caregiver"
+         },
+         "Task": {
+          "equals": "T2 program"
+         },
+         "Source row": {
+          "containsAny": [
+           "Session Notes!A18:J18",
+           "Session Notes row 18"
+          ]
+         }
+        },
+        "P08/T3 alarm": {
+         "PID": {
+          "equals": "P08"
+         },
+         "Group": {
+          "equals": "Caregiver"
+         },
+         "Task": {
+          "equals": "T3 alarm"
+         },
+         "Source row": {
+          "containsAny": [
+           "Session Notes!A19:J19",
+           "Session Notes row 19"
+          ]
+         }
+        },
+        "HCN-09/T2 program": {
+         "PID": {
+          "equals": "HCN-09"
+         },
+         "Group": {
+          "equals": "RN"
+         },
+         "Task": {
+          "equals": "T2 program"
+         },
+         "Source row": {
+          "containsAny": [
+           "Session Notes!A20:J20",
+           "Session Notes row 20"
+          ]
+         }
+        },
+        "CG-13/T2 program": {
+         "PID": {
+          "equals": "CG-13"
+         },
+         "Group": {
+          "equals": "Caregiver"
+         },
+         "Task": {
+          "equals": "T2 program"
+         },
+         "Source row": {
+          "containsAny": [
+           "Session Notes!A28:J28",
+           "Session Notes row 28"
+          ]
+         }
+        },
+        "CG-15/T1 prime": {
+         "PID": {
+          "equals": "CG-15"
+         },
+         "Group": {
+          "equals": "Caregiver"
+         },
+         "Task": {
+          "equals": "T1 prime"
+         },
+         "Source row": {
+          "containsAny": [
+           "Session Notes!A32:J32",
+           "Session Notes row 32"
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

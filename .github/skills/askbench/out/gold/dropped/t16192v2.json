@@ -1,0 +1,182 @@
+[
+ {
+  "tok": "Sheet1 (2)",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4.2",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(C-B)/B",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "budget pacing",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "UA archive Q3'22",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$8k",
+  "from": "turn 8",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "NL | NB |",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".md",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".txt",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "budget pacing",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1 (2)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IMG_4471.PNG",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "budget pacing",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IMG_4471.PNG",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "80",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "80",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "/22*30",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$8k",
+  "from": "turn 16",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "$8k",
+  "from": "turn 17",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "$77k",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$8k",
+  "from": "turn 18",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "$8k",
+  "from": "summary line 33",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "8k",
+  "from": "summary line 33",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "budget pacing",
+  "from": "summary line 35",
+  "why": "unresolved"
+ },
+ {
+  "tok": "77",
+  "from": "summary line 36",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$77k",
+  "from": "summary line 38",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4.33",
+  "from": "summary line 43",
+  "why": "unresolved"
+ },
+ {
+  "tok": "41,880",
+  "from": "summary line 44",
+  "why": "unresolved"
+ },
+ {
+  "tok": "NL | NB |",
+  "from": "summary line 46",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IFERROR(G{i}/H{i},0)",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IFERROR(H{i}/D{i},0)",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ }
+]

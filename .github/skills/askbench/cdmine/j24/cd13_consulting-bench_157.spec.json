@@ -1,0 +1,7 @@
+[
+  {
+    "qid": "cd13_consulting-bench_157-q1",
+    "jclass": "J5",
+    "sql": "WITH drill_ranked AS (SELECT rowid AS _row_s, kpi_id, root_cause_driver, month, ROW_NUMBER() OVER (PARTITION BY kpi_id ORDER BY month DESC, rowid) AS rn FROM query8input_xlsx_strategic_kpi_drilldown), scenarios(capture_pct) AS (VALUES (70), (85), (100)) SELECT d.rowid AS _row_d, a.rowid AS _row_a, s._row_s, d.kpi_id, d.kpi_name, d.status, d.variance_to_target, a.performance_issue, COALESCE(s.root_cause_driver, a.root_cause) AS root_cause, a.recommended_action, a.expected_impact, a.confidence_level, a.priority, a.timing, scenarios.capture_pct FROM query8input_xlsx_dashboard_performance_summary d JOIN query8input_xlsx_action_roadmap a ON a.related_kpi_id = d.kpi_id LEFT JOIN drill_ranked s ON s.kpi_id = a.related_kpi_id AND s.rn = 1 CROSS JOIN scenarios WHERE d.status <> 'Green' ORDER BY CASE a.priority WHEN 'High' THEN 1 WHEN 'Medium' THEN 2 ELSE 3 END, CASE a.confidence_level WHEN 'High' THEN 1 WHEN 'Medium' THEN 2 ELSE 3 END, a.timing, d.kpi_id, scenarios.capture_pct"
+  }
+]

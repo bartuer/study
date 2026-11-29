@@ -1,0 +1,7 @@
+[
+  {
+    "qid": "cd22_finbench-ext_266-q1",
+    "jclass": "J3",
+    "sql": "SELECT f.rowid AS _row_f, u.rowid AS _row_u, s.rowid AS _row_s, f.project_id, f.project_name, f.status, u.compliance_mandatory, u.capex_required + 0 AS capex_required, s.weighted_score + 0 AS composite_score, s.rank + 0 AS score_rank, SUM(CASE WHEN f.status = 'PASS' AND u.compliance_mandatory = 'No' THEN u.capex_required ELSE 0 END) OVER (ORDER BY s.weighted_score DESC, f.project_id) AS cumulative_eligible_capex, CASE WHEN u.compliance_mandatory = 'Yes' THEN 'COMPLIANCE' WHEN f.status = 'PASS' AND SUM(CASE WHEN f.status = 'PASS' AND u.compliance_mandatory = 'No' THEN u.capex_required ELSE 0 END) OVER (ORDER BY s.weighted_score DESC, f.project_id) <= 150 THEN 'FUND' ELSE 'DEFER' END AS decision FROM query4_input_xlsx_filter_application f JOIN query4_input_xlsx_project_universe u ON u.project_id = f.project_id JOIN query4_input_xlsx_project_scoring s ON s.project_id = f.project_id ORDER BY s.weighted_score DESC, f.project_id"
+  }
+]

@@ -1,0 +1,625 @@
+[
+ {
+  "fid": "f1",
+  "claim": "FY25_FB_Budget_Template_v3.xlsx :: Every September the corporate template shows up — `FY25_FB_Budget_Template_v3.xlsx`, tabs per outlet, half the cells locked, and it wants covers and average check by month, which is not how I think about anything.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "FY25_FB_Budget_Template_v3.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 5",
+  "tok": "FY25_FB_Budget_Template_v3.xlsx",
+  "also": [
+   "turn 12"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "Banquet Menus 2023 pricing.xlsx :: It's a tab in an old file called `Banquet Menus 2023 pricing.xlsx` that I keep re-using and I have never renamed it to 2024.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Banquet Menus 2023 pricing.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 7",
+  "tok": "Banquet Menus 2023 pricing.xlsx",
+  "also": [
+   "turn 12"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "300 :: Q4 that turned up two things: we bought a ridiculous amount of frozen green beans for Banquets because the sous over-ordered for a party that got cut from 300 to 180 and we ate it, and the Cafe's disposables were way up, which isn't food at",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q4-2023 FB Review_REGION EAST_FINAL.pptx",
+    "line": 74
+   }
+  ],
+  "from": "turn 10",
+  "tok": "300"
+ },
+ {
+  "fid": "f4",
+  "claim": "180 :: Q4 that turned up two things: we bought a ridiculous amount of frozen green beans for Banquets because the sous over-ordered for a party that got cut from 300 to 180 and we ate it, and the Cafe's disposables were way up, which isn't food at",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Inventory Master 2024 (2).xlsx",
+    "sheet": "GRILL WI+DRY",
+    "a": "F12",
+    "v": "180",
+    "line": 57
+   }
+  ],
+  "from": "turn 10",
+  "tok": "180"
+ },
+ {
+  "fid": "f5",
+  "claim": "Q4-2023 FB Review_REGION EAST_FINAL.pptx :: There's also an Entegra penetration slide showing me at 68% against an 85% target, and I'll have to say something about that, and the honest answer is \"my fish guy and my bakery aren't on contract and I'm not switching.\" I've got `Q4-2023 F",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Q4-2023 FB Review_REGION EAST_FINAL.pptx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Q4-2023 FB Review_REGION EAST_FINAL.pptx"
+ },
+ {
+  "fid": "f6",
+  "claim": "68 :: There's also an Entegra penetration slide showing me at 68% against an 85% target, and I'll have to say something about that, and the honest answer is \"my fish guy and my bakery aren't on contract and I'm not switching.\" I've got `Q4-2023 F",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Inventory Master 2024 (2).xlsx",
+    "sheet": "TAVERN",
+    "a": "D17",
+    "v": "68",
+    "line": 248
+   }
+  ],
+  "from": "turn 12",
+  "tok": "68"
+ },
+ {
+  "fid": "f7",
+  "claim": "Copy of P1 24 summary.xlsx :: Plus `Copy of P1 24 summary.xlsx`, which I don't know the origin of and won't delete.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Copy of P1 24 summary.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Copy of P1 24 summary.xlsx"
+ },
+ {
+  "fid": "f8",
+  "claim": "Banquet Revenue Recap P3.pdf :: `Banquet Revenue Recap P3.pdf` is Denise's — and look at note 5, her food total is 92,690 and my summary says 104,200 for Banquets, because of an IRD split she does that I've never fully understood.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Banquet Revenue Recap P3.pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Banquet Revenue Recap P3.pdf",
+  "also": [
+   "summary line 89"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "92,690 :: `Banquet Revenue Recap P3.pdf` is Denise's — and look at note 5, her food total is 92,690 and my summary says 104,200 for Banquets, because of an IRD split she does that I've never fully understood.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Banquet Revenue Recap P3.pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 12",
+  "tok": "92,690",
+  "also": [
+   "summary line 90"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "104,200 :: `Banquet Revenue Recap P3.pdf` is Denise's — and look at note 5, her food total is 92,690 and my summary says 104,200 for Banquets, because of an IRD split she does that I've never fully understood.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "P3 Food Cost Summary FINAL v2.xlsx",
+    "sheet": "P3",
+    "a": "F8",
+    "v": "104200",
+    "line": 47
+   }
+  ],
+  "from": "turn 12",
+  "tok": "104,200",
+  "also": [
+   "summary line 90"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "spring 24 costing.xlsx :: The rest is just what lives there: the Entegra price file, `FY25_FB_Budget_Template_v3.xlsx` with the Banquets tab blank because Sales never gave me a pace report, `spring 24 costing.xlsx` half-priced with a yellow \"?\" on the soft shells, `",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "spring 24 costing.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "spring 24 costing.xlsx"
+ },
+ {
+  "fid": "f12",
+  "claim": "Menu Engineering_Grill_Q4.xlsx :: The rest is just what lives there: the Entegra price file, `FY25_FB_Budget_Template_v3.xlsx` with the Banquets tab blank because Sales never gave me a pace report, `spring 24 costing.xlsx` half-priced with a yellow \"?\" on the soft shells, `",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Menu Engineering_Grill_Q4.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Menu Engineering_Grill_Q4.xlsx"
+ },
+ {
+  "fid": "f13",
+  "claim": "Kaplan options.docx :: The rest is just what lives there: the Entegra price file, `FY25_FB_Budget_Template_v3.xlsx` with the Banquets tab blank because Sales never gave me a pace report, `spring 24 costing.xlsx` half-priced with a yellow \"?\" on the soft shells, `",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Kaplan options.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Kaplan options.docx"
+ },
+ {
+  "fid": "f14",
+  "claim": "Entegra Contract Price File 03-2024.xlsx :: And `Entegra Contract Price File 03-2024.xlsx`, but only because of the penetration slide — otherwise no.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Entegra Contract Price File 03-2024.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Entegra Contract Price File 03-2024.xlsx"
+ },
+ {
+  "fid": "f15",
+  "claim": "Inventory Master 2024 (2).xlsx :: **Would not have open:** `Inventory Master 2024 (2).xlsx` — that's period-close work, done weeks earlier, the numbers are already baked into the summaries.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Inventory Master 2024 (2).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Inventory Master 2024 (2).xlsx"
+ },
+ {
+  "fid": "f16",
+  "claim": "Period 12 Summary (Denise copy).xlsx :: `Period 12 Summary (Denise copy).xlsx` has the columns shifted one right — that's not this quarter so it doesn't bite here, but it's the same trap sitting there.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Period 12 Summary (Denise copy).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 17",
+  "tok": "Period 12 Summary (Denise copy).xlsx",
+  "also": [
+   "summary line 69"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "P10 Food Cost Summary.xlsx :: - **Four outlets, not five.** `P10 Food Cost Summary.xlsx` and `P11 food cost FINAL.xlsx` carry",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "P10 Food Cost Summary.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 63",
+  "tok": "P10 Food Cost Summary.xlsx"
+ },
+ {
+  "fid": "f18",
+  "claim": "P11 food cost FINAL.xlsx :: - **Four outlets, not five.** `P10 Food Cost Summary.xlsx` and `P11 food cost FINAL.xlsx` carry",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "P11 food cost FINAL.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 63",
+  "tok": "P11 food cost FINAL.xlsx"
+ },
+ {
+  "fid": "f19",
+  "claim": "Open :: - **Outlet order and header names drift between files.** P10 is roughly alphabetical (`Open`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "P10 Food Cost Summary.xlsx",
+    "sheet": "Sheet1",
+    "a": "B3",
+    "v": "Open",
+    "line": 6
+   },
+   {
+    "file": "P11 food cost FINAL.xlsx",
+    "sheet": "Sheet1",
+    "a": "B3",
+    "v": "Open",
+    "line": 6
+   }
+  ],
+  "from": "summary line 66",
+  "tok": "Open"
+ },
+ {
+  "fid": "f20",
+  "claim": "Purch :: `Purch`, `Close`, `FC %`); P1/P2/P3 use Grill/Tavern/Cafe/Banquets with `Opening Inv`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "P10 Food Cost Summary.xlsx",
+    "sheet": "Sheet1",
+    "a": "C3",
+    "v": "Purch",
+    "line": 7
+   },
+   {
+    "file": "P11 food cost FINAL.xlsx",
+    "sheet": "Sheet1",
+    "a": "C3",
+    "v": "Purch",
+    "line": 7
+   }
+  ],
+  "from": "summary line 67",
+  "tok": "Purch"
+ },
+ {
+  "fid": "f21",
+  "claim": "Close :: `Purch`, `Close`, `FC %`); P1/P2/P3 use Grill/Tavern/Cafe/Banquets with `Opening Inv`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "P10 Food Cost Summary.xlsx",
+    "sheet": "Sheet1",
+    "a": "D3",
+    "v": "Close",
+    "line": 8
+   },
+   {
+    "file": "P11 food cost FINAL.xlsx",
+    "sheet": "Sheet1",
+    "a": "D3",
+    "v": "Close",
+    "line": 8
+   }
+  ],
+  "from": "summary line 67",
+  "tok": "Close"
+ },
+ {
+  "fid": "f22",
+  "claim": "P2 Food Cost Summary.xlsx :: - **P2 exists twice** — as `P2 Food Cost Summary.xlsx` and as a second tab inside",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "P2 Food Cost Summary.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 72",
+  "tok": "P2 Food Cost Summary.xlsx"
+ },
+ {
+  "fid": "f23",
+  "claim": "P3 Food Cost Summary FINAL v2.xlsx :: `P3 Food Cost Summary FINAL v2.xlsx` (a leftover of the save-as habit).",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "P3 Food Cost Summary FINAL v2.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 73",
+  "tok": "P3 Food Cost Summary FINAL v2.xlsx"
+ },
+ {
+  "fid": "f24",
+  "claim": "31 :: - **Variance is inconsistently present.** Budget percentages are in all three files (31 Grill,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Inventory Master 2024 (2).xlsx",
+    "sheet": "TAVERN",
+    "a": "D11",
+    "v": "31",
+    "line": 212
+   }
+  ],
+  "from": "summary line 75",
+  "tok": "31"
+ },
+ {
+  "fid": "f25",
+  "claim": "30 :: 28 Tavern, 30 Cafe, 30 Banquets — unchanged all year, he knows them by heart).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Inventory Master 2024 (2).xlsx",
+    "sheet": "TAVERN",
+    "a": "F5",
+    "v": "30",
+    "line": 178
+   }
+  ],
+  "from": "summary line 76",
+  "tok": "30",
+  "also": [
+   "summary line 76"
+  ]
+ },
+ {
+  "fid": "f26",
+  "claim": "Grill Room :: where he has four outlets (`Grill Room` + `Grill Room - IRD` both roll into Grill; `Tavern Dining`",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q1 2024 FB Review_EAST REGION_v2.pptx",
+    "line": 42
+   },
+   {
+    "file": "Q4-2023 FB Review_REGION EAST_FINAL.pptx",
+    "line": 42
+   },
+   {
+    "file": "SalesSummary_RevenueCenter_030324-033024.csv",
+    "line": 91
+   },
+   {
+    "file": "SalesSummary_RevenueCenter_030324-033024.csv",
+    "line": 92
+   }
+  ],
+  "from": "summary line 94",
+  "tok": "Grill Room"
+ },
+ {
+  "fid": "f27",
+  "claim": "Grill Room - IRD :: where he has four outlets (`Grill Room` + `Grill Room - IRD` both roll into Grill; `Tavern Dining`",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SalesSummary_RevenueCenter_030324-033024.csv",
+    "line": 92
+   }
+  ],
+  "from": "summary line 94",
+  "tok": "Grill Room - IRD"
+ },
+ {
+  "fid": "f28",
+  "claim": "Tavern Dining :: where he has four outlets (`Grill Room` + `Grill Room - IRD` both roll into Grill; `Tavern Dining`",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SalesSummary_RevenueCenter_030324-033024.csv",
+    "line": 93
+   }
+  ],
+  "from": "summary line 94",
+  "tok": "Tavern Dining"
+ },
+ {
+  "fid": "f29",
+  "claim": "Tavern Bar :: + `Tavern Bar` both roll into Tavern), and Banquets is absent entirely — \"Banquet & Catering not",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SalesSummary_RevenueCenter_030324-033024.csv",
+    "line": 94
+   }
+  ],
+  "from": "summary line 95",
+  "tok": "Tavern Bar"
+ },
+ {
+  "fid": "f30",
+  "claim": "=SUM(F4:F8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "P10 Food Cost Summary.xlsx",
+    "sheet": "Sheet1",
+    "a": "F9",
+    "v": "=SUM(F4:F8)",
+    "line": 52,
+    "f": "SUM(F4:F8)"
+   },
+   {
+    "file": "P11 food cost FINAL.xlsx",
+    "sheet": "Sheet1",
+    "a": "F9",
+    "v": "=SUM(F4:F8)",
+    "line": 58,
+    "f": "SUM(F4:F8)"
+   },
+   {
+    "file": "spring 24 costing.xlsx",
+    "sheet": "GRILL",
+    "a": "G4",
+    "v": "=SUM(F4:F8)",
+    "line": 20,
+    "f": "SUM(F4:F8)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(F4:F8)"
+ },
+ {
+  "fid": "f31",
+  "claim": "=G4/H4",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "spring 24 costing.xlsx",
+    "sheet": "GRILL",
+    "a": "I4",
+    "v": "=G4/H4",
+    "line": 22,
+    "f": "G4/H4"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=G4/H4"
+ },
+ {
+  "fid": "f32",
+  "claim": "=SUM(F9:F12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "spring 24 costing.xlsx",
+    "sheet": "GRILL",
+    "a": "G9",
+    "v": "=SUM(F9:F12)",
+    "line": 49,
+    "f": "SUM(F9:F12)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(F9:F12)"
+ },
+ {
+  "fid": "f33",
+  "claim": "=G9/H9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "spring 24 costing.xlsx",
+    "sheet": "GRILL",
+    "a": "I9",
+    "v": "=G9/H9",
+    "line": 51,
+    "f": "G9/H9"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=G9/H9"
+ },
+ {
+  "fid": "f34",
+  "claim": "=SUM(F13:F16)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "spring 24 costing.xlsx",
+    "sheet": "GRILL",
+    "a": "G13",
+    "v": "=SUM(F13:F16)",
+    "line": 73,
+    "f": "SUM(F13:F16)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(F13:F16)"
+ },
+ {
+  "fid": "f35",
+  "claim": "=SUM(D4:D8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Banquet Menus 2023 pricing.xlsx",
+    "sheet": "PLATED",
+    "a": "D9",
+    "v": "=SUM(D4:D8)",
+    "line": 31,
+    "f": "SUM(D4:D8)"
+   },
+   {
+    "file": "P10 Food Cost Summary.xlsx",
+    "sheet": "Sheet1",
+    "a": "D9",
+    "v": "=SUM(D4:D8)",
+    "line": 50,
+    "f": "SUM(D4:D8)"
+   },
+   {
+    "file": "P11 food cost FINAL.xlsx",
+    "sheet": "Sheet1",
+    "a": "D9",
+    "v": "=SUM(D4:D8)",
+    "line": 56,
+    "f": "SUM(D4:D8)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(D4:D8)"
+ },
+ {
+  "fid": "f36",
+  "claim": "=SUM(D10:D14)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Banquet Menus 2023 pricing.xlsx",
+    "sheet": "PLATED",
+    "a": "D15",
+    "v": "=SUM(D10:D14)",
+    "line": 55,
+    "f": "SUM(D10:D14)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(D10:D14)"
+ },
+ {
+  "fid": "f37",
+  "claim": "=SUM(D16:D20)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Banquet Menus 2023 pricing.xlsx",
+    "sheet": "PLATED",
+    "a": "D21",
+    "v": "=SUM(D16:D20)",
+    "line": 80,
+    "f": "SUM(D16:D20)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(D16:D20)"
+ }
+]

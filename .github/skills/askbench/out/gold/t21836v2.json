@@ -1,0 +1,834 @@
+[
+ {
+  "fid": "f1",
+  "claim": "raw_pull_0611 :: The `raw_pull_0611` tab is a straight export from DBeaver — right-click, export resultset to xlsx, then drag the sheet in.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "winback_cohorts.sql",
+    "line": 3
+   }
+  ],
+  "from": "turn 2",
+  "tok": "raw_pull_0611",
+  "also": [
+   "turn 12",
+   "summary line 93"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "flag :: The `flag` column in `by_segment` I typed in by hand too, after eyeballing which rows were negative.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+    "sheet": "by_segment",
+    "a": "I1",
+    "v": "flag",
+    "line": 51
+   },
+   {
+    "file": "winback_offer_depth_v4_jun18.xlsx",
+    "sheet": "by_segment",
+    "a": "I1",
+    "v": "flag",
+    "line": 51
+   }
+  ],
+  "from": "turn 2",
+  "tok": "flag",
+  "also": [
+   "turn 8",
+   "turn 9",
+   "turn 12",
+   "turn 16",
+   "turn 19",
+   "summary line 63"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "1.92 :: I only caught it because the number next to it was 1.92 and my gut said that's not a negative.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+    "sheet": "by_segment",
+    "a": "H2",
+    "v": "1.92",
+    "line": 59
+   },
+   {
+    "file": "winback_offer_depth_v4_jun18.xlsx",
+    "sheet": "by_segment",
+    "a": "H2",
+    "v": "1.92",
+    "line": 59
+   }
+  ],
+  "from": "turn 8",
+  "tok": "1.92",
+  "also": [
+   "summary line 66"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "121 :: There's also one hardcoded override: the 121–180d high-AOV AOV of 76.90 is typed, not pasted, because the model was pulling a bad value for that cell from an order with a data-entry error that we haven't fixed at source.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+    "sheet": "Q4_holdout_OLD",
+    "a": "C16",
+    "v": "121",
+    "line": 217
+   },
+   {
+    "file": "winback_offer_depth_v4_jun18.xlsx",
+    "sheet": "Q4_holdout_OLD",
+    "a": "C16",
+    "v": "121",
+    "line": 218
+   }
+  ],
+  "from": "turn 9",
+  "tok": "121",
+  "also": [
+   "summary line 78"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "76.90 :: There's also one hardcoded override: the 121–180d high-AOV AOV of 76.90 is typed, not pasted, because the model was pulling a bad value for that cell from an order with a data-entry error that we haven't fixed at source.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+    "sheet": "by_segment",
+    "a": "G5",
+    "v": "76.90000000000001",
+    "line": 83
+   },
+   {
+    "file": "winback_offer_depth_v4_jun18.xlsx",
+    "sheet": "by_segment",
+    "a": "G5",
+    "v": "76.90000000000001",
+    "line": 83
+   }
+  ],
+  "from": "turn 9",
+  "tok": "76.90",
+  "also": [
+   "turn 12",
+   "turn 16",
+   "summary line 67"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "Sheet1 :: The scratch file is usually one sheet, `Sheet1`, straight `to_excel` — but on a bigger run I'll use an ExcelWriter and get three tabs: the segment table, the scenario rollup, and a diagnostics tab with the model's calibration and sample cou",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "winback_uplift.ipynb",
+    "line": 3
+   }
+  ],
+  "from": "turn 10",
+  "tok": "Sheet1",
+  "also": [
+   "turn 10",
+   "turn 12",
+   "turn 18"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "segment :: Worse, the index is a MultiIndex of lapse window and AOV band as two separate levels — the single readable `segment` column in my workbook is something I glue together, sometimes with a line in the notebook and sometimes by hand in Excel, d",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+    "sheet": "by_segment",
+    "a": "A1",
+    "v": "segment",
+    "line": 43
+   },
+   {
+    "file": "winback_offer_depth_v4_jun18.xlsx",
+    "sheet": "by_segment",
+    "a": "A1",
+    "v": "segment",
+    "line": 43
+   }
+  ],
+  "from": "turn 10",
+  "tok": "segment"
+ },
+ {
+  "fid": "f8",
+  "claim": "margin_per_user :: The model still calls it `margin_per_user`; my sheet says `incr_margin_per_targeted`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "scratch_seg.xlsx",
+    "sheet": "Sheet1",
+    "a": "I1",
+    "v": "margin_per_user",
+    "line": 12
+   }
+  ],
+  "from": "turn 10",
+  "tok": "margin_per_user",
+  "also": [
+   "turn 12",
+   "turn 16",
+   "turn 19",
+   "summary line 54"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "incr_margin_per_targeted :: The model still calls it `margin_per_user`; my sheet says `incr_margin_per_targeted`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+    "sheet": "by_segment",
+    "a": "H1",
+    "v": "incr_margin_per_targeted",
+    "line": 50
+   },
+   {
+    "file": "winback_offer_depth_v4_jun18.xlsx",
+    "sheet": "by_segment",
+    "a": "H1",
+    "v": "incr_margin_per_targeted",
+    "line": 50
+   }
+  ],
+  "from": "turn 10",
+  "tok": "incr_margin_per_targeted",
+  "also": [
+   "turn 12",
+   "turn 16",
+   "turn 19",
+   "summary line 54"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "uplift_pp :: For `uplift_pp` the meaningful comparison isn't a fixed number, it's against the standard error in the next column: if a segment's uplift moved by more than its own SE between runs, something real changed in the model or the data, and I wan",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "scratch_seg.xlsx",
+    "sheet": "Sheet1",
+    "a": "F1",
+    "v": "uplift_pp",
+    "line": 9
+   },
+   {
+    "file": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+    "sheet": "by_segment",
+    "a": "E1",
+    "v": "uplift_pp",
+    "line": 47
+   },
+   {
+    "file": "winback_offer_depth_v4_jun18.xlsx",
+    "sheet": "by_segment",
+    "a": "E1",
+    "v": "uplift_pp",
+    "line": 47
+   }
+  ],
+  "from": "turn 11",
+  "tok": "uplift_pp",
+  "also": [
+   "turn 19",
+   "summary line 64",
+   "summary line 74"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "lapse_window :: Three tabs: `Sheet1` is the segment table with the MultiIndex, so `lapse_window` and `aov_band` are two separate columns and there's no glued-together label anywhere; `scenario` is the rollup that Summary gets retyped from; `diag` has the d",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "scratch_seg.xlsx",
+    "sheet": "Sheet1",
+    "a": "A1",
+    "v": "lapse_window",
+    "line": 4
+   }
+  ],
+  "from": "turn 12",
+  "tok": "lapse_window",
+  "also": [
+   "turn 13",
+   "turn 16",
+   "summary line 49",
+   "summary line 50"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "aov_band :: Three tabs: `Sheet1` is the segment table with the MultiIndex, so `lapse_window` and `aov_band` are two separate columns and there's no glued-together label anywhere; `scenario` is the rollup that Summary gets retyped from; `diag` has the d",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "scratch_seg.xlsx",
+    "sheet": "Sheet1",
+    "a": "B1",
+    "v": "aov_band",
+    "line": 5
+   },
+   {
+    "file": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+    "sheet": "raw_pull_0611",
+    "a": "F1",
+    "v": "aov_band",
+    "line": 248
+   },
+   {
+    "file": "winback_offer_depth_v4_jun18.xlsx",
+    "sheet": "raw_pull_0611",
+    "a": "F1",
+    "v": "aov_band",
+    "line": 249
+   }
+  ],
+  "from": "turn 12",
+  "tok": "aov_band",
+  "also": [
+   "turn 16",
+   "summary line 49"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "scenario :: Three tabs: `Sheet1` is the segment table with the MultiIndex, so `lapse_window` and `aov_band` are two separate columns and there's no glued-together label anywhere; `scenario` is the rollup that Summary gets retyped from; `diag` has the d",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "scratch_seg.xlsx",
+    "sheet": "scenario",
+    "a": "A1",
+    "v": "scenario",
+    "line": 114
+   },
+   {
+    "file": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+    "sheet": "Summary",
+    "a": "A5",
+    "v": "Scenario",
+    "line": 7
+   },
+   {
+    "file": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+    "sheet": "Sheet1 (2)",
+    "a": "A2",
+    "v": "Scenario",
+    "line": 2597
+   },
+   {
+    "file": "winback_offer_depth_v4_jun18.xlsx",
+    "sheet": "Summary",
+    "a": "A5",
+    "v": "Scenario",
+    "line": 7
+   },
+   {
+    "file": "winback_offer_depth_v4_jun18.xlsx",
+    "sheet": "Sheet1 (2)",
+    "a": "A2",
+    "v": "Scenario",
+    "line": 2598
+   }
+  ],
+  "from": "turn 12",
+  "tok": "scenario",
+  "also": [
+   "turn 13",
+   "turn 16",
+   "summary line 84"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "scratch_seg.xlsx :: I overwrite `scratch_seg.xlsx` every run, so the June 11 numbers now exist *only* inside `by_segment` in the workbook.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "scratch_seg.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "scratch_seg.xlsx",
+  "also": [
+   "turn 19",
+   "summary line 88"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "30 :: Though I'll flag the honest version: the thing that actually *made* me go looking was the VP asking for 30% out loud in a meeting.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ltv_365d_check_priya.csv",
+    "line": 3661
+   },
+   {
+    "file": "ltv_365d_check_priya.csv",
+    "line": 3734
+   },
+   {
+    "file": "ltv_365d_check_priya.csv",
+    "line": 3887
+   },
+   {
+    "file": "ltv_365d_check_priya.csv",
+    "line": 3901
+   },
+   {
+    "file": "winback_cohorts.sql",
+    "line": 3
+   },
+   {
+    "file": "winback_uplift.ipynb",
+    "line": 3
+   }
+  ],
+  "from": "turn 13",
+  "tok": "30",
+  "also": [
+   "summary line 86"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "wb_send_export_2024-06-11.csv :: **Not part of this at all:** `wb_send_export_2024-06-11.csv` is upstream — the notebook reads it, I don't.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "wb_send_export_2024-06-11.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "wb_send_export_2024-06-11.csv",
+  "also": [
+   "turn 19"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "winback_offer_depth_v3_FINAL_jun12.xlsx :: And `winback_offer_depth_v3_FINAL_jun12.xlsx` is closed; it only matters because v4 is a copy of it and it's the version two stakeholders still have the link to.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+  "also": [
+   "turn 19"
+  ]
+ },
+ {
+  "fid": "f18",
+  "claim": "n_treated :: `n_treated` is in the scratch and isn't in the sheet at all.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "scratch_seg.xlsx",
+    "sheet": "Sheet1",
+    "a": "J1",
+    "v": "n_treated",
+    "line": 13
+   }
+  ],
+  "from": "turn 16",
+  "tok": "n_treated",
+  "also": [
+   "turn 19",
+   "summary line 56"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "365 :: What would actually be worth something is the handful of things that made the numbers what they are, written as text so they survive on their own: COGS 0.413 from the finance April file, lapse window 90–365 days, gift subs excluded this run",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+    "sheet": "raw_pull_0611",
+    "a": "E121",
+    "v": "365",
+    "line": 1059
+   },
+   {
+    "file": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+    "sheet": "raw_pull_0611",
+    "a": "E151",
+    "v": "365",
+    "line": 1265
+   },
+   {
+    "file": "winback_offer_depth_v4_jun18.xlsx",
+    "sheet": "raw_pull_0611",
+    "a": "E121",
+    "v": "365",
+    "line": 1060
+   },
+   {
+    "file": "winback_offer_depth_v4_jun18.xlsx",
+    "sheet": "raw_pull_0611",
+    "a": "E151",
+    "v": "365",
+    "line": 1266
+   }
+  ],
+  "from": "turn 18",
+  "tok": "365"
+ },
+ {
+  "fid": "f20",
+  "claim": "winback_offer_depth_v4_jun18.xlsx :: **Files:** `scratch_seg.xlsx` (starting material), `winback_offer_depth_v4_jun18.xlsx` (target), `winback_uplift.ipynb` / `COGS_by_category_FY24_v2.xlsx` / `winback_cohorts.sql` (reference), `wb_send_export_2024-06-11.csv` / `ltv_365d_check",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "winback_offer_depth_v4_jun18.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 19",
+  "tok": "winback_offer_depth_v4_jun18.xlsx",
+  "also": [
+   "turn 19"
+  ]
+ },
+ {
+  "fid": "f21",
+  "claim": "COGS_by_category_FY24_v2.xlsx :: **Files:** `scratch_seg.xlsx` (starting material), `winback_offer_depth_v4_jun18.xlsx` (target), `winback_uplift.ipynb` / `COGS_by_category_FY24_v2.xlsx` / `winback_cohorts.sql` (reference), `wb_send_export_2024-06-11.csv` / `ltv_365d_check",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "COGS_by_category_FY24_v2.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 19",
+  "tok": "COGS_by_category_FY24_v2.xlsx"
+ },
+ {
+  "fid": "f22",
+  "claim": "ltv_365d_check_priya.csv :: **Files:** `scratch_seg.xlsx` (starting material), `winback_offer_depth_v4_jun18.xlsx` (target), `winback_uplift.ipynb` / `COGS_by_category_FY24_v2.xlsx` / `winback_cohorts.sql` (reference), `wb_send_export_2024-06-11.csv` / `ltv_365d_check",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "ltv_365d_check_priya.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 19",
+  "tok": "ltv_365d_check_priya.csv"
+ },
+ {
+  "fid": "f23",
+  "claim": "10 :: the `lapse_window` cell **blank** on rows 8 and 10 (must be forward-filled).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "scratch_seg.xlsx",
+    "sheet": "diag",
+    "a": "A11",
+    "v": "10",
+    "line": 192
+   }
+  ],
+  "from": "summary line 50",
+  "tok": "10",
+  "also": [
+   "summary line 58",
+   "summary line 80"
+  ]
+ },
+ {
+  "fid": "f24",
+  "claim": "unknown AOV (no order hist) :: `unknown AOV (no order hist)` (gift subs), filtered out of this run.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+    "sheet": "by_segment",
+    "a": "A11",
+    "v": "unknown AOV (no order hist)",
+    "line": 127
+   },
+   {
+    "file": "winback_offer_depth_v4_jun18.xlsx",
+    "sheet": "by_segment",
+    "a": "A11",
+    "v": "unknown AOV (no order hist)",
+    "line": 127
+   }
+  ],
+  "from": "summary line 59",
+  "tok": "unknown AOV (no order hist)"
+ },
+ {
+  "fid": "f25",
+  "claim": "avg_order_value :: - **G5 (`avg_order_value` = 76.90, coloured blue) is a manual override** of a bad source value caused",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "scratch_seg.xlsx",
+    "sheet": "Sheet1",
+    "a": "H1",
+    "v": "avg_order_value",
+    "line": 11
+   },
+   {
+    "file": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+    "sheet": "by_segment",
+    "a": "G1",
+    "v": "avg_order_value",
+    "line": 49
+   },
+   {
+    "file": "winback_offer_depth_v4_jun18.xlsx",
+    "sheet": "by_segment",
+    "a": "G1",
+    "v": "avg_order_value",
+    "line": 49
+   }
+  ],
+  "from": "summary line 67",
+  "tok": "avg_order_value"
+ },
+ {
+  "fid": "f26",
+  "claim": "71.08 :: The source run says 71.08 for that segment.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "scratch_seg.xlsx",
+    "sheet": "Sheet1",
+    "a": "H3",
+    "v": "71.08",
+    "line": 31
+   }
+  ],
+  "from": "summary line 68",
+  "tok": "71.08"
+ },
+ {
+  "fid": "f27",
+  "claim": "uplift_se :: - **Silent type breakage:** on one run `uplift_se` came in as text because pandas wrote NaN for a",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "scratch_seg.xlsx",
+    "sheet": "Sheet1",
+    "a": "G1",
+    "v": "uplift_se",
+    "line": 10
+   },
+   {
+    "file": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+    "sheet": "by_segment",
+    "a": "F1",
+    "v": "uplift_se",
+    "line": 48
+   },
+   {
+    "file": "winback_offer_depth_v4_jun18.xlsx",
+    "sheet": "by_segment",
+    "a": "F1",
+    "v": "uplift_se",
+    "line": 48
+   }
+  ],
+  "from": "summary line 70",
+  "tok": "uplift_se",
+  "also": [
+   "summary line 74"
+  ]
+ },
+ {
+  "fid": "f28",
+  "claim": "0.09 :: (In this run 121–180d/low moves −0.09 → −0.05 and 181–365d/low −0.31 → −0.28;",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "scratch_seg.xlsx",
+    "sheet": "Sheet1",
+    "a": "I6",
+    "v": "0.09",
+    "line": 62
+   }
+  ],
+  "from": "summary line 78",
+  "tok": "0.09",
+  "also": [
+   "summary line 79"
+  ]
+ },
+ {
+  "fid": "f29",
+  "claim": "0.05 :: (In this run 121–180d/low moves −0.09 → −0.05 and 181–365d/low −0.31 → −0.28;",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "COGS_by_category_FY24_v2.xlsx",
+    "sheet": "COGS by Cat",
+    "a": "I11",
+    "v": "0.05",
+    "line": 65
+   }
+  ],
+  "from": "summary line 78",
+  "tok": "0.05"
+ },
+ {
+  "fid": "f30",
+  "claim": "181 :: (In this run 121–180d/low moves −0.09 → −0.05 and 181–365d/low −0.31 → −0.28;",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+    "sheet": "raw_pull_0611",
+    "a": "E33",
+    "v": "181",
+    "line": 462
+   },
+   {
+    "file": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+    "sheet": "raw_pull_0611",
+    "a": "E64",
+    "v": "181",
+    "line": 671
+   },
+   {
+    "file": "winback_offer_depth_v4_jun18.xlsx",
+    "sheet": "raw_pull_0611",
+    "a": "E33",
+    "v": "181",
+    "line": 463
+   },
+   {
+    "file": "winback_offer_depth_v4_jun18.xlsx",
+    "sheet": "raw_pull_0611",
+    "a": "E64",
+    "v": "181",
+    "line": 672
+   }
+  ],
+  "from": "summary line 78",
+  "tok": "181"
+ },
+ {
+  "fid": "f31",
+  "claim": "n_lapsed :: - `n_lapsed` / sample counts — looser, ~10%, because they drift naturally.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "scratch_seg.xlsx",
+    "sheet": "Sheet1",
+    "a": "C1",
+    "v": "n_lapsed",
+    "line": 6
+   },
+   {
+    "file": "winback_offer_depth_v3_FINAL_jun12.xlsx",
+    "sheet": "by_segment",
+    "a": "B1",
+    "v": "n_lapsed",
+    "line": 44
+   },
+   {
+    "file": "winback_offer_depth_v4_jun18.xlsx",
+    "sheet": "by_segment",
+    "a": "B1",
+    "v": "n_lapsed",
+    "line": 44
+   }
+  ],
+  "from": "summary line 80",
+  "tok": "n_lapsed"
+ },
+ {
+  "fid": "f32",
+  "claim": "offer_30 :: `Summary` in v4 still has only 3 scenarios and lacks the new 30% row (`offer_30`, 16,640 redemptions,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "scratch_seg.xlsx",
+    "sheet": "scenario",
+    "a": "A3",
+    "v": "offer_30",
+    "line": 124
+   }
+  ],
+  "from": "summary line 86",
+  "tok": "offer_30"
+ },
+ {
+  "fid": "f33",
+  "claim": "16,640 :: `Summary` in v4 still has only 3 scenarios and lacks the new 30% row (`offer_30`, 16,640 redemptions,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "scratch_seg.xlsx",
+    "sheet": "scenario",
+    "a": "B3",
+    "v": "16640",
+    "line": 125
+   }
+  ],
+  "from": "summary line 86",
+  "tok": "16,640"
+ },
+ {
+  "fid": "f34",
+  "claim": "$15.02 :: $15.02, $249,965).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "scratch_seg.xlsx",
+    "sheet": "scenario",
+    "a": "C3",
+    "v": "15.02",
+    "line": 126
+   }
+  ],
+  "from": "summary line 87",
+  "tok": "$15.02"
+ },
+ {
+  "fid": "f35",
+  "claim": "$249,965 :: $15.02, $249,965).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "scratch_seg.xlsx",
+    "sheet": "scenario",
+    "a": "D3",
+    "v": "249965",
+    "line": 127
+   }
+  ],
+  "from": "summary line 87",
+  "tok": "$249,965"
+ }
+]

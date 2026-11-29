@@ -1,0 +1,132 @@
+Template for .github/REPL/NN.<case-slug>.org.txt — one case, one plan.
+Copy it, fill <CASE>, run /exec_plan.  Like .github/REPL/kickstart it is
+an INSTRUCTION file a human pastes, not a generator.
+
+It restates NOTHING.  The org header comes from org_plan; the "no jail"
+ruling, the two-layer split and the artefact contract come from
+solve/SKILL.md and its copilot-instructions.md; the parse comes from prg.
+What lives here is the ORDER those get applied in, because that order is
+what went wrong before: a solver written from the sidecar alone, then a
+gate that passed because nothing had been produced.
+
+solve is the TEACHER — read =summary.md= FIRST to understand the ask, then
+dig into files/ with widely expanded prg search terms.  summary.md /
+transcript.json are the brief, not a forbidden zone (the old solver jail is
+repealed).  The ONE rule that stands: =solve.sh= must regenerate answer/
+from files/ ALONE — reading answer/ back is not reproducible.
+
+---8<--- paste below, after org_plan's "Dev process setup" block ---8<---
+
+* Goal
+  The user's ask, verbatim: "<PROMPT from utterance.json>"
+
+  DONE means both, and nothing less:
+  - [ ] =solver/= — TWO LAYERS: =extract.sh= (the CAPTURE reach: rg/jq off
+        the sidecars) feeds =solve.py= (COMPUTE: no directory search).
+        solve.sh RUNS both and regenerates the answer from files/ alone.
+  - [ ] =answer/*.xlsx= — produced BY that run, never typed by hand
+
+  Anything else (a chat answer, a number in a commit message) is not this
+  plan's deliverable.  A correct figure that no script reproduces scores 0.
+
+* Dependencies
+  - the case:  (link "<CASE_DIR>/utterance.json" 0)
+  - the rules: (link ".github/skills/solve/SKILL.md" 0)  — no jail, two-layer, artefacts
+  - the invariants: (link ".github/skills/solve/copilot-instructions.md" 0)
+  - the parse: (link ".github/skills/prg/SKILL.md" 0)    — SOURCE/TERM/TASK
+  - the gate:  =bash .github/skills/solve/tests/assert-two-layer.sh <CASE_DIR>=
+    exit 0 PASS · 1 split-broken · 2 usage · 4 INCOMPLETE (unimplemented stub).
+  :read-first: =summary.md= is the BRIEF — open it FIRST to understand the
+  ask, then expand prg search terms widely over files/.  The old "never read
+  the answer key" jail is repealed: solve is the teacher.  The rule that
+  stands: =solve.sh= regenerates answer/ from files/ ALONE (never reads
+  answer/), and COMPUTE (=solve.py=) never searches — extract.sh reaches.
+
+* TODO G1 — understand, and scan before solving [0/2]
+  - [ ] G1.1 parse the prompt into SOURCE / TERM / TASK.  Write the three
+        slots into this plan.  A prompt fuses a search clause with an
+        operation clause; naming them is what stops the operation being
+        dropped.
+  - [ ] G1.2 inventory the corpus FIRST:
+        :test_tool: =.github/skills/prg/prg-case.sh ls <CASE_DIR>/files=
+        Route on =source=, never on the extension — and read =sidecar=,
+        because =source= has FOUR outcomes, not two (measured over 595
+        files / 60 cases):
+          index + =.prg.jsonl=  cells        -> rg / jq / silo   330 (55%)
+          index + =.prg.md=     bin2md prose -> grep / read it   140 (24%)
+          text  + no sidecar    read directly                    122 (21%)
+          binary+ no sidecar    UNREADABLE — say so, don't guess    3 (0.5%)
+        :trap: a =.prg.md= file is NOT reachable by any cell query.  Assuming
+        pptx/pdf were unreadable is a real error made while authoring this
+        template — bin2md had already indexed them.  Ask the tool.
+        :trap: =source=binary= on a pdf does NOT mean "same as the other
+        pdfs".  A neighbouring =*.prg.md.failed= holds the reason —
+        =degraded: EmptyDocument: no text layer= is a SCANNED page.  Read
+        that breadcrumb and report the file as unreadable; a scanned
+        contract silently contributing nothing is how a case goes wrong.
+        Measured: 67% of cases (39/58) mix THREE OR MORE of these paths;
+        exactly one case is single-path.  Planning for one is planning wrong.
+        The stated figure a case argues about often lives in the =.prg.md=
+        (a board slide, a fee schedule), while the data that refutes it is
+        in the csv.  Neither is a workbook.
+        List the decoys here: wrong period, superseded, ~$lock.
+        :hard-rule: if a =source=text= file (email, README, manifest) states
+        SOURCE or TERM, that file DECIDES it.  Open it and quote it.  Never
+        infer those from workbook structure — "the delivered copy is the one
+        with a README tab" is a heuristic that is right until it is silently
+        wrong, and it leaves the answer unfalsifiable.  Assert, don't guess:
+        fail loudly if the record does not say what you relied on.
+
+* TODO G2 — solve, balancing the engines [0/2]
+  - [ ] G2.1 derive the answer.  Route each extraction: =rg= to cut lines,
+        =jq= to decide, =awk= to pivot, =prg-case.sh= to reach text files.
+        :hard-rule: ONE TOOL FOR EVERY EXTRACTION IS THE SMELL.  Mostly not
+        a speed rule — a monoculture decides what you LOOK AT.  But on bulk
+        cells it is a speed rule too:
+        :hard-rule: BULK CELLS COME OFF THE SIDECAR, NOT THE =.xlsx=.
+        Measured, 32MB sidecar / 939k cells / 60k rows:
+          openpyxl over the 3.3MB .xlsx      3.98s   <- obvious, slowest
+          json.loads over the sidecar        2.24s
+          rg prefilter -> jq -> awk pivot    1.37s   <- 2.9x
+        The =.xlsx= is 10x SMALLER on disk and still slowest: zipped XML
+        costs inflate+parse per row.  The sidecar is already flat, so =rg=
+        discards ~80% of it as BYTES before any JSON parser starts.
+        Reach for =openpyxl= to WRITE the answer, not to read the corpus.
+        :trap: do NOT =group_by= in jq over the survivors — that one call
+        can cost more than the rest of the pipeline combined.  Emit flat
+        =[.s,.r,.c,.v]= and pivot in awk.
+        :trap: the sidecar is SPARSE — a blank cell emits NO record.  Key
+        the pivot on (sheet,row), never on a value column; keying on a
+        name column silently drops real rows whose name is blank.
+        :trap: meta rows carry =k=, cell rows do not.  Filter =.k==null=
+        before any row rebuild or meta collapses into a phantom row.
+  - [ ] G2.2 falsify before believing.  Tie one derived total to a second,
+        independent path.  Record disagreements as a RANGE; do not pick a
+        side.  If a number cannot be re-derived from files/, that is a
+        FINDING — record it, never paper over it with a literal.
+
+* TODO G3 — make it reproducible [0/2]
+  - [ ] G3.1 wire it in TWO LAYERS: =solver/extract.sh= reaches the corpus
+        (rg/jq off the sidecars) and emits the survivors; =solver/solve.py=
+        consumes ONLY that and computes — it never globs/os.walk/listdir the
+        files/ tree.  =solve.sh= execs both.  Replace the stub's =exit 3=.
+        An unwired solve.py is why a finished 24KB solver once graded as an
+        empty folder; a solve.py that re-searches is a cosmetic split.
+  - [ ] G3.2 run it, then gate the split.
+        :test_tool: =bash solver/solve.sh && bash .github/skills/solve/tests/assert-two-layer.sh <CASE_DIR>=
+        Not done until exit 0 AND =answer/*.xlsx= exists on disk.  The gate
+        neuters extract.sh and asserts solve.py then FAILS — proving the
+        answer flows THROUGH the capture layer, not around it.
+
+* Main Loop
+  :kiss: the LAZIEST reach that reproduces the answer is the right reach.
+  Do not over-extract: pulling columns the ask never mentions, or widening
+  a filter "while we are in there", buys nothing and adds surface the
+  verify step must then defend.  Applies to the plan too — an extra work
+  item is extra state to keep true.
+  Per work item: read it → smallest edit → run its :test_tool: → mark [X].
+  Run start to finish without pausing.  Do NOT author :interrupt: gates
+  into a solve plan: every fork a solve run hits is decidable from the
+  corpus, so decide it, record the evidence under the work item, and keep
+  going.  A human gate here buys nothing and costs a stall.
+  A RED gate (:test_tool: non-zero) still stops that item — fix, re-run.

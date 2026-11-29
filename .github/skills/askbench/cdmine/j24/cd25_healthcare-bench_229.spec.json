@@ -1,0 +1,7 @@
+[
+  {
+    "qid": "cd25_healthcare-bench_229-q1",
+    "jclass": "J5",
+    "sql": "SELECT s.rowid AS _row_s, u.rowid AS _row_u, f.rowid AS _row_f, s.unit_code, s.rn_agency_hours, u.rn_regular_rate, u.rn_agency_rate, f.filled_fte, 2026 AS model_year FROM query8input_xlsx_staffing_log AS s JOIN query8input_xlsx_units AS u ON u.unit_code = s.unit_code JOIN query8input_xlsx_unit_month_fte AS f ON f.unit_code = s.unit_code AND f.month_end = '2026-03-31' WHERE s.date BETWEEN '2026-01-01' AND '2026-03-31' ORDER BY s.date, s.unit_code LIMIT 200"
+  }
+]

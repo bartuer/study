@@ -1,0 +1,382 @@
+[
+ {
+  "tok": "JT questions for MR",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Use error? = y",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_FINAL_v2_rev",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "180",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IMG_4471.HEIC",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HF-2431_HomePump_Formative2_Notes_MASTER",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.5",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HF-2105",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15",
+  "from": "turn 11",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "30",
+  "from": "turn 11",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "HF-2298",
+  "from": "turn 12",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "_Product reference/AMB-200",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "<p>",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "&nbsp;",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15",
+  "from": "turn 13",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "30",
+  "from": "turn 13",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "30",
+  "from": "turn 13",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "15",
+  "from": "turn 13",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "15",
+  "from": "turn 13",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "360",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 13",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "critical",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "critical",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "critical",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "critical",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HF-2508_...",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "critical",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "<p>",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "<b>",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "&nbsp;",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "AMB-200 ... rev4 (working).xlsx",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Discomfort",
+  "from": "turn 18",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HF-2105",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HF-2508_...",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "critical",
+  "from": "summary line 42",
+  "why": "unresolved"
+ },
+ {
+  "tok": "critical",
+  "from": "summary line 43",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.5",
+  "from": "summary line 45",
+  "why": "unresolved"
+ },
+ {
+  "tok": "<p>",
+  "from": "summary line 50",
+  "why": "unresolved"
+ },
+ {
+  "tok": "</p>",
+  "from": "summary line 50",
+  "why": "unresolved"
+ },
+ {
+  "tok": "<b>",
+  "from": "summary line 50",
+  "why": "unresolved"
+ },
+ {
+  "tok": "<i>",
+  "from": "summary line 50",
+  "why": "unresolved"
+ },
+ {
+  "tok": "&nbsp;",
+  "from": "summary line 50",
+  "why": "unresolved"
+ },
+ {
+  "tok": "..._MASTER.xlsx",
+  "from": "summary line 52",
+  "why": "unresolved"
+ },
+ {
+  "tok": "..._MASTER (JT copy).xlsx",
+  "from": "summary line 52",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Borg_stapler_JUL",
+  "from": "summary line 55",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Discomfort",
+  "from": "summary line 56",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "15",
+  "from": "summary line 57",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "Task Times (from video)",
+  "from": "summary line 58",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 58",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "Reconciled? = y",
+  "from": "summary line 59",
+  "why": "unresolved"
+ },
+ {
+  "tok": "JT questions for MR",
+  "from": "summary line 60",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CONFLICT w/ MR row 26",
+  "from": "summary line 60",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RC_..._rev (1).xlsx",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HF-2105",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HF-2508_...",
+  "from": "summary line 62",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15",
+  "from": "summary line 63",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "15",
+  "from": "summary line 63",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 63",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "360",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "summary line 63",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "30",
+  "from": "summary line 63",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "=AVERAGE(F2,F3,F4,F7,F9,F10)",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=COUNTA(P{n:02d}!B10:B20)",
+  "from": "tool_call 20",
+  "why": "unresolved"
+ }
+]

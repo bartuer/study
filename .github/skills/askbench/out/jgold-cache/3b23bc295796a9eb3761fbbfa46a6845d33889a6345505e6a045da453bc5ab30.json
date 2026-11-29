@@ -1,0 +1,19 @@
+{
+ "questions": [
+  {
+   "query": "For each subject in my Enrollment tab, pull the status from the monitoring letter Danielle sent in August and flag the ones where the letter's status doesn't line up with my Current status column.",
+   "sql": "SELECT e.rowid AS _row_e, l.rowid AS _row_l, e.subject, e.initials, e.current_status, l.status, l.off_study_date_reason FROM onc_2214_screening_and_enrollment_log_xlsx_enrollment e JOIN onc_2214_site014_imv5_followupletter_12aug2025_pdf_r1 l ON TRIM(l.subject) = TRIM(e.subject) WHERE (CASE WHEN l.status LIKE '%off study%' THEN 'OFF' WHEN l.status LIKE '%on treatment%' THEN 'ON' ELSE 'OTHER' END) <> (CASE WHEN e.current_status LIKE '%Off study%' THEN 'OFF' WHEN e.current_status LIKE '%treatment%' OR e.current_status LIKE '%On tx%' THEN 'ON' ELSE 'OTHER' END)",
+   "why": "Status per subject only exists in the Aug 2025 monitoring follow-up letter PDF; the comparison column lives in the workbook's Enrollment sheet."
+  },
+  {
+   "query": "Which subjects in the August monitoring letter are listed as off study, and what off-study date/reason do I have for them in my enrollment log versus the letter?",
+   "sql": "SELECT e.rowid AS _row_e, l.rowid AS _row_l, l.subject, l.status, l.off_study_date_reason, e.off_study_date, e.off_study_reason, e.current_status FROM onc_2214_site014_imv5_followupletter_12aug2025_pdf_r1 l JOIN onc_2214_screening_and_enrollment_log_xlsx_enrollment e ON TRIM(e.subject) = TRIM(l.subject) WHERE l.status LIKE '%off study%'",
+   "why": "Letter-reported off-study status/date must be aligned against the workbook's off-study date and reason columns, which only exist in the Enrollment sheet."
+  },
+  {
+   "query": "Using the subject status listing in Danielle's August monitoring letter, show the status next to each subject's consent date in my recon tab where the letter's ICF date doesn't match what I recorded.",
+   "sql": "SELECT r.rowid AS _row_r, l.rowid AS _row_l, r.subject, r.consent_date, r.rave, l.icf_date, l.status FROM onc_2214_screening_and_enrollment_log_xlsx_recon r JOIN onc_2214_site014_imv5_followupletter_12aug2025_pdf_r1 l ON TRIM(l.subject) = TRIM(r.subject) WHERE r.consent_date__dt IS NULL OR r.consent_date__dt <> date(substr(l.icf_date,8,4) || '-' || CASE substr(l.icf_date,4,3) WHEN 'JAN' THEN '01' WHEN 'FEB' THEN '02' WHEN 'MAR' THEN '03' WHEN 'APR' THEN '04' WHEN 'MAY' THEN '05' WHEN 'JUN' THEN '06' WHEN 'JUL' THEN '07' WHEN 'AUG' THEN '08' WHEN 'SEP' THEN '09' WHEN 'OCT' THEN '10' WHEN 'NOV' THEN '11' WHEN 'DEC' THEN '12' END || '-' || substr(l.icf_date,1,2))",
+   "why": "Requires matching the PDF letter's DD-MMM-YYYY ICF dates and status against the workbook recon sheet's consent dates; neither file alone has both."
+  }
+ ]
+}

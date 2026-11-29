@@ -1,0 +1,19 @@
+{
+ "questions": [
+  {
+   "query": "For each of our RFQ part numbers, show the Veritiv item and quoted price from the proposal next to our annual usage, and flag the ones Veritiv never quoted.",
+   "sql": "SELECT r.rowid AS _row_r, v.rowid AS _row_v, p.rowid AS _row_p, r.our_p_n, r.description, r.uom, r.est_annual_usage, v.veritiv_item, p.veritiv_price, p.case_pack FROM packaging_rfq_2023_sent_xlsx_rfq r LEFT JOIN veritiv_proposal_retyped_xlsx_sheet1 v ON TRIM(UPPER(v.our_p_n)) = TRIM(UPPER(r.our_p_n)) LEFT JOIN fmd_cost_savings_proposal_vrtv_030223_pdf p ON TRIM(UPPER(p.item)) = TRIM(UPPER(v.veritiv_item)) ORDER BY (p.veritiv_price IS NULL) DESC, r.our_p_n",
+   "why": "RFQ part numbers/usage live only in packaging RFQ 2023 - SENT.xlsx; the Veritiv item mapping and quoted price only exist in the retyped Veritiv proposal (crosswalk) plus the PDF price list \u2014 no single file has both."
+  },
+  {
+   "query": "Build me the comparison: our part number and annual usage from the RFQ, the Veritiv quoted price from the deck, our current Epicor unit cost, and the annual dollar difference, one row per item.",
+   "sql": "SELECT r.rowid AS _row_r, v.rowid AS _row_v, p.rowid AS _row_p, b.rowid AS _row_b, r.our_p_n, r.description, r.est_annual_usage, v.veritiv_item, p.veritiv_price, b.unitcost, b.vendorname, b.trandate FROM packaging_rfq_2023_sent_xlsx_rfq r JOIN veritiv_proposal_retyped_xlsx_sheet1 v ON TRIM(UPPER(v.our_p_n)) = TRIM(UPPER(r.our_p_n)) JOIN fmd_cost_savings_proposal_vrtv_030223_pdf p ON TRIM(UPPER(p.item)) = TRIM(UPPER(v.veritiv_item)) JOIN baqexport_7_csv b ON TRIM(UPPER(b.partnum)) = TRIM(UPPER(r.our_p_n)) ORDER BY r.our_p_n, b.trandate",
+   "why": "Annual usage is only in the RFQ file, the quoted price only in the Veritiv proposal PDF (via the item-number crosswalk), and the current paid price only in the Epicor BAQ export."
+  },
+  {
+   "query": "Where our current price comes from the Uline order history, how does the last Uline unit price compare to what Veritiv quoted for the same item, using the 2019 shipping supplies list to match Uline models to our parts?",
+   "sql": "SELECT s.rowid AS _row_s, o.rowid AS _row_o, v.rowid AS _row_v, p.rowid AS _row_p, s.item, s.uline_model, o.order_date, o.unit_price, v.our_p_n, v.annual_usage, v.veritiv_item, p.veritiv_price FROM shipping_supplies_2019_angie_xlsx_2019 s JOIN orderhistory_csv o ON TRIM(UPPER(o.model)) = TRIM(UPPER(s.uline_model)) JOIN veritiv_proposal_retyped_xlsx_sheet1 v ON TRIM(UPPER(v.description)) = TRIM(UPPER(s.item)) OR TRIM(UPPER(v.our_p_n)) = TRIM(UPPER(s.item)) JOIN fmd_cost_savings_proposal_vrtv_030223_pdf p ON TRIM(UPPER(p.item)) = TRIM(UPPER(v.veritiv_item)) ORDER BY s.uline_model, o.order_date",
+   "why": "Uline model-to-item mapping is only in SHIPPING SUPPLIES 2019 (Angie).xlsx, the actual paid price only in orderhistory.csv, and the quoted price only in the Veritiv proposal PDF/crosswalk."
+  }
+ ]
+}

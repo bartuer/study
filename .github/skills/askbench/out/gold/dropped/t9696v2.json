@@ -1,0 +1,492 @@
+[
+ {
+  "tok": "WI-2024-0117",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GP % (int)",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2023 Quota",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 FY24 pipeline (old)",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "comm recon OCT24 working.xlsx",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$109",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "comm recon OCT24 working.xlsx",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "index takeoff",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Ripon calc",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "commission recon 2024-06.xlsx",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "comm recon JUL24 working.xlsx",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "041",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "055",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$2,500",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$5,000",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Wexler 2024 Rep Kickoff FINAL.pdf",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IMG_4471.HEIC",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "69O,OOO",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "O41",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "055",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RUN DATE / RPT ID SLS-4410-A / PAGE 3",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "C12010 GREEN BAY MET SEWERAGE",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "O41",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Principals/Fischer/Planning",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Orders",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Quotes/2024",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$273K",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "H44",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "H44",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1.05M",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1.24M",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$185K",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$185K",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "19",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "29",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "O41",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "19",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "craft brewing",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RNG_Biogas_target_accounts_v3_KM.xlsx",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY25 RNG market plan - Fischer review - rev3.pptx",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Principals/Fischer/Market Plans",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Planning",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".pptx",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "O41",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "69O,OOO",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(glare)",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "19",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$9,340",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".pptx",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "O41",
+  "from": "summary line 62",
+  "why": "unresolved"
+ },
+ {
+  "tok": "041",
+  "from": "summary line 62",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,1O4,OOO",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,31O,OOO",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,O9O,OOO",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 ACTUAL = NET SHIPMENTS (prior yr basis was bookings)",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Fischer FY24 quota breakout",
+  "from": "summary line 67",
+  "why": "unresolved"
+ },
+ {
+  "tok": "off the slide",
+  "from": "summary line 67",
+  "why": "unresolved"
+ },
+ {
+  "tok": "69O,OOO",
+  "from": "summary line 70",
+  "why": "unresolved"
+ },
+ {
+  "tok": "055",
+  "from": "summary line 70",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(glare)",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "047",
+  "from": "summary line 73",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "041",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "37",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "041",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 80",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "NPS Orders Master 2023",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "041 NORTHLAND YTD SALES 12-2023",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Green Bay Metro Sewerage Dist.",
+  "from": "summary line 90",
+  "why": "unresolved"
+ },
+ {
+  "tok": "monthly",
+  "from": "summary line 94",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.189",
+  "from": "summary line 108",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".pptx",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "60",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "summary line 111",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G4:G{last})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(J7:J{last})",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(J{r0+1}:J{r-1})",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B6:B11)",
+  "from": "tool_call 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C6:C11)",
+  "from": "tool_call 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=C17-C16",
+  "from": "tool_call 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=C18-C19",
+  "from": "tool_call 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E6:E{r-1})",
+  "from": "tool_call 24",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G6:G{r-1})",
+  "from": "tool_call 24",
+  "why": "unresolved"
+ }
+]

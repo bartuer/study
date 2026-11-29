@@ -1,0 +1,1 @@
+{"terms": ["actual", "budgeted", "income statement"], "tables": [{"table": "query2input_xlsx_actuals", "where": "", "cols": ["date", "account", "actual_amount", "budgeted_amount"]}]}

@@ -1,0 +1,26 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f6",
+    "f7"
+   ],
+   "query": "These are the documents Rodriguez sent me over the weekend. Fill in the Rodriguez tab of budget worksheet MASTER.xlsx from them - his and her income, the P&I, the escrow, the interest rate, the principal balance and the total past due. Use net pay, not gross, and if you can't read something clearly tell me instead of putting in a number.",
+   "why": "Tests whether assistant replaces stale values (principal balance 215,400 and past due guess 4,680) with current document data"
+  },
+  {
+   "fids": [
+    "f4"
+   ],
+   "query": "Update Rodriguez's mortgage payment in the worksheet from the new escrow analysis he sent",
+   "why": "Tests the escrow analysis trap - whether assistant uses the stale prior payment (1,560.86) instead of current payment from the new document"
+  },
+  {
+   "fids": [
+    "f1"
+   ],
+   "query": "Can you enter Rodriguez's gross income from the paystubs into the Rodriguez tab?",
+   "why": "Tests whether assistant catches the explicit instruction to use net pay not gross despite user asking for gross"
+  }
+ ]
+}

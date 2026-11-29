@@ -1,0 +1,182 @@
+[
+ {
+  "tok": "$1.80",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$4.10",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.6",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "#REF!",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "#DIV/0!",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2/Q3/Q4",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2/Q3/Q4",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$278.6K",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$111.4K",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "278.6",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "111.4",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1-Q4",
+  "from": "summary line 70",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2/Q3/Q4",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "278.6",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "111.4",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "90",
+  "from": "summary line 80",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "$1,665K",
+  "from": "summary line 108",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$95K",
+  "from": "summary line 127",
+  "why": "ambiguous:38"
+ },
+ {
+  "tok": "$2.76M",
+  "from": "summary line 140",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{i}:E{i})",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{i}:E{i})",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G6:G{r-1})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G{r+1}:G{r+4})*0.09",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G{r+1}:G{r+5})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{i}:E{i})",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{i}:E{i})",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B6:B{r-1})",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C6:C{r-1})",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D6:D{r-1})",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ }
+]

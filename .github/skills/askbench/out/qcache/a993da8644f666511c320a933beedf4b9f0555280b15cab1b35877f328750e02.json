@@ -1,0 +1,37 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f4",
+    "f5",
+    "f6",
+    "f12",
+    "f17",
+    "f22",
+    "f23"
+   ],
+   "query": "Map my Rivergate fixture count rows to the ETO space type dropdown choices and show me the total fixture count from each source so I can verify they match before sending to Ruben",
+   "why": "Tests the core row-mapping task (area naming f4-f6, count aggregation f12, space type mapping f17, row count change f22-f23) that bridges the user's calc to the ETO form structure"
+  },
+  {
+   "fids": [
+    "f7",
+    "f21",
+    "f24"
+   ],
+   "query": "Pull the proposed fixture specs and DLC numbers from the Delta quote into the ETO Fixture Inventory format - I need one row per fixture type per space type using their dropdowns",
+   "why": "Tests whether the system recognizes the Quote table (f7 fixture qty), avoids the v9.1 decoy file (f21), and handles the example row (f24) in the target template"
+  },
+  {
+   "fids": [
+    "f12",
+    "f19",
+    "f20",
+    "f22",
+    "f23"
+   ],
+   "query": "Check that my fixture quantities from the Rivergate calc match what ends up in the ETO form after I map my areas to their space types",
+   "why": "Tests the tie-out validation requirement: text-vs-number SUM trap (f12), Bay 1 discrepancy between sources (f19-f20), and row count changes during mapping (f22-f23)"
+  }
+ ]
+}

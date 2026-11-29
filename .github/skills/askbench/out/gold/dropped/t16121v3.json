@@ -1,0 +1,287 @@
+[
+ {
+  "tok": "dbt_test_results",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "240",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "dbt test --select fct_gl_transaction",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_v3",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Close Documentation > FY24 > 06-June",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "C:\\Users\\jtran\\Documents\\Recon\\",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL(1)",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.88M",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".yml",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "dw_insert_ts > '2024-03-31'",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FCT_GL_TRANSACTION_BKP_0212",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "batch_id",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ACCOUNTADMIN",
+  "from": "turn 10",
+  "why": "ambiguous:59"
+ },
+ {
+  "tok": "PBC List FY25 Interim...",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "500",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "500",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "\\\\fileshare\\EDW\\audit\\FY25\\",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FW FY25 interim PBC - IT and Data section.eml",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "JT working copy",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_MAedits",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL(1)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "task_instance",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "dag_run",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ETL_RUN_LOG",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OPB_SESS_TASK_LOG",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "prod_",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_PRD",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DWH-",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DATA-",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ETL_RUN_LOG",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "prod_",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_PRD",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DWH-",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DATA-",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "dag_run",
+  "from": "summary line 52",
+  "why": "unresolved"
+ },
+ {
+  "tok": "task_instance",
+  "from": "summary line 52",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ETL_RUN_LOG",
+  "from": "summary line 59",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OPB_SESS_TASK_LOG",
+  "from": "summary line 62",
+  "why": "unresolved"
+ },
+ {
+  "tok": "state",
+  "from": "summary line 70",
+  "why": "unresolved"
+ },
+ {
+  "tok": "prod_",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_PRD",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DWH-",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DATA-",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "300",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "<Ref> - <short description>.xlsx",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C7:C{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D7:D{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E7:E{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D4:D{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r+4}:B{rr-1})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}7:{col}{r-1})",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ }
+]

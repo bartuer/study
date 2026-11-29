@@ -1,0 +1,1410 @@
+[
+ {
+  "fid": "f1",
+  "claim": "40 :: Then I walked the crib with our crib attendant and counted the bins that matter — the top 40 or so — because the Fastenal VMI scan report only covers their bins and the last one was a week stale.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "L8",
+    "v": "40",
+    "line": 125
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "L15",
+    "v": "40",
+    "line": 234
+   }
+  ],
+  "from": "turn 1",
+  "tok": "40",
+  "also": [
+   "summary line 65",
+   "summary line 70"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "AB-1187 :: Note two things: `AB-1187` and `AB-1190` are old part numbers from before we switched to a supplier-SKU-ish convention in 2019, and building 2 shows up as separate rows with zero on hand, which is why my counts never tie.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "A4",
+    "v": "AB-1187",
+    "line": 54
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q1 (old) do not use",
+    "a": "A4",
+    "v": "AB-1187",
+    "line": 657
+   }
+  ],
+  "from": "turn 1",
+  "tok": "AB-1187",
+  "also": [
+   "turn 13",
+   "turn 14",
+   "turn 16",
+   "turn 22",
+   "summary line 55"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "AB-1190 :: Note two things: `AB-1187` and `AB-1190` are old part numbers from before we switched to a supplier-SKU-ish convention in 2019, and building 2 shows up as separate rows with zero on hand, which is why my counts never tie.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q1 (old) do not use",
+    "a": "A5",
+    "v": "AB-1190",
+    "line": 664
+   }
+  ],
+  "from": "turn 1",
+  "tok": "AB-1190"
+ },
+ {
+  "fid": "f4",
+  "claim": "GLV-NIT-L :: For `GLV-NIT-L` — the row that says \"pulled from AP lines not Epicor\" and shows 310 used in Q3 — walk me through what you actually did to get to 310.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "A6",
+    "v": "GLV-NIT-L",
+    "line": 82
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "CRIB MIN-MAX",
+    "a": "B5",
+    "v": "GLV-NIT-L",
+    "line": 474
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q1 (old) do not use",
+    "a": "A6",
+    "v": "GLV-NIT-L",
+    "line": 671
+   }
+  ],
+  "from": "turn 2",
+  "tok": "GLV-NIT-L"
+ },
+ {
+  "fid": "f5",
+  "claim": "90 :: If you add up the `6MG27` lines in that AP file you get 24 + 36 + 30 = 90 boxes, not 310.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "J20",
+    "v": "90",
+    "line": 309
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "K24",
+    "v": "90",
+    "line": 372
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "CRIB MIN-MAX",
+    "a": "D16",
+    "v": "90",
+    "line": 564
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "CRIB MIN-MAX",
+    "a": "E19",
+    "v": "90",
+    "line": 587
+   }
+  ],
+  "from": "turn 2",
+  "tok": "90"
+ },
+ {
+  "fid": "f6",
+  "claim": "$290 :: That's roughly $290 of premium plus two hours of a lead's time, which nobody tracks anywhere, and the P-card charge landed in a completely different GL account so it never shows up in my usage data either.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "G6",
+    "v": "290",
+    "line": 88
+   }
+  ],
+  "from": "turn 3",
+  "tok": "$290"
+ },
+ {
+  "fid": "f7",
+  "claim": "74.25 :: The 74.25 made it into the sheet, the note about the three-year hold made it in, and I'm fairly sure a couple of the other pen marks never did — I think I wrote something about consignment on the inserts in the margin and I don't see it any",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MSC Price Agreement 25-26 (rec'd 6-12).pdf",
+    "line": 5
+   }
+  ],
+  "from": "turn 4",
+  "tok": "74.25"
+ },
+ {
+  "fid": "f8",
+  "claim": "ABR-4520 :: When you're looking at \"FLAP DISC T29 4-1/2 X 7/8 60 GRIT ZIRC\" on paper and trying to find it in your sheet — what's the tell that makes you sure it's your `ABR-4520`?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "A2",
+    "v": "ABR-4520",
+    "line": 20
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "CRIB MIN-MAX",
+    "a": "B2",
+    "v": "ABR-4520",
+    "line": 447
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q1 (old) do not use",
+    "a": "A2",
+    "v": "ABR-4520",
+    "line": 645
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "MSC 0724",
+    "a": "A4",
+    "v": "ABR-4520",
+    "line": 716
+   }
+  ],
+  "from": "turn 10",
+  "tok": "ABR-4520",
+  "also": [
+   "turn 13",
+   "turn 14"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "80 :: Which means whatever 80 grit we've bought is almost certainly buried inside my ABR-4520 usage number, and I've never separated them.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "F19",
+    "v": "80",
+    "line": 289
+   }
+  ],
+  "from": "turn 10",
+  "tok": "80",
+  "also": [
+   "turn 22",
+   "summary line 58"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "640 :: So it was prose: something like \"at roughly 3,200 flap discs and 640 inserts a year,\" \"the carbide end mill increase is about $1,200 annually at our volumes,\" and then the two asks — three-year hold on the CNMG grades, and what the vending ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ohlman Rigging jib crane quote 5-2025.pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 11",
+  "tok": "640"
+ },
+ {
+  "fid": "f11",
+  "claim": "$2,500 :: So it was prose: something like \"at roughly 3,200 flap discs and 640 inserts a year,\" \"the carbide end mill increase is about $1,200 annually at our volumes,\" and then the two asks — three-year hold on the CNMG grades, and what the vending ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MSC Price Agreement 25-26 (rec'd 6-12).pdf",
+    "line": 9
+   }
+  ],
+  "from": "turn 11",
+  "tok": "$2,500"
+ },
+ {
+  "fid": "f12",
+  "claim": "PartUsage_Extract_042225.csv :: In `PartUsage_Extract_042225.csv`, `ABR-4520` comes through as \"FLAP DISC 7 X 7/8 100G T29\" and `AB-1187` as \"STONE INDIA 4IN (OLD 1187)\" — different items than the same part numbers in your workbook.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "PartUsage_Extract_042225.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "PartUsage_Extract_042225.csv",
+  "also": [
+   "turn 22"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "1187 :: In `PartUsage_Extract_042225.csv`, `ABR-4520` comes through as \"FLAP DISC 7 X 7/8 100G T29\" and `AB-1187` as \"STONE INDIA 4IN (OLD 1187)\" — different items than the same part numbers in your workbook.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "PartUsage_Extract_042225.csv",
+    "line": 15500
+   }
+  ],
+  "from": "turn 13",
+  "tok": "1187"
+ },
+ {
+  "fid": "f14",
+  "claim": "INS-CNMG432 :: And `INS-CNMG432` and `EM-.500-4F` don't appear in that file at all.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "A11",
+    "v": "INS-CNMG432",
+    "line": 161
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "CRIB MIN-MAX",
+    "a": "B8",
+    "v": "INS-CNMG432",
+    "line": 495
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q1 (old) do not use",
+    "a": "A8",
+    "v": "INS-CNMG432",
+    "line": 683
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "MSC 0724",
+    "a": "A7",
+    "v": "INS-CNMG432",
+    "line": 743
+   }
+  ],
+  "from": "turn 13",
+  "tok": "INS-CNMG432",
+  "also": [
+   "turn 13",
+   "turn 14"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "EM-.500-4F :: And `INS-CNMG432` and `EM-.500-4F` don't appear in that file at all.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "A14",
+    "v": "EM-.500-4F",
+    "line": 207
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "CRIB MIN-MAX",
+    "a": "B11",
+    "v": "EM-.500-4F",
+    "line": 521
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q1 (old) do not use",
+    "a": "A7",
+    "v": "EM-.500-4F",
+    "line": 677
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "MSC 0724",
+    "a": "A10",
+    "v": "EM-.500-4F",
+    "line": 770
+   }
+  ],
+  "from": "turn 13",
+  "tok": "EM-.500-4F",
+  "also": [
+   "turn 13",
+   "turn 14"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "DRL-LET-SET :: `DRL-LET-SET` has no cost at all, so any extended-cost math silently drops it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "A17",
+    "v": "DRL-LET-SET",
+    "line": 253
+   }
+  ],
+  "from": "turn 16",
+  "tok": "DRL-LET-SET",
+  "also": [
+   "turn 22",
+   "summary line 60"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "100 :: And the Fastenal file says min 100 on safety glasses where my sheet says 120 — that's a real disagreement between two live systems, not a stale copy.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "L20",
+    "v": "100",
+    "line": 311
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q1 (old) do not use",
+    "a": "E9",
+    "v": "100",
+    "line": 693
+   }
+  ],
+  "from": "turn 16",
+  "tok": "100",
+  "also": [
+   "turn 22",
+   "summary line 79"
+  ]
+ },
+ {
+  "fid": "f18",
+  "claim": "120 :: And the Fastenal file says min 100 on safety glasses where my sheet says 120 — that's a real disagreement between two live systems, not a stale copy.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "FAST Solutions usage export (2).xlsx",
+    "sheet": "Sheet1",
+    "a": "H14",
+    "v": "120",
+    "line": 104
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "F4",
+    "v": "120",
+    "line": 59
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "D8",
+    "v": "120",
+    "line": 117
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "J22",
+    "v": "120",
+    "line": 340
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "CRIB MIN-MAX",
+    "a": "D17",
+    "v": "120",
+    "line": 571
+   }
+  ],
+  "from": "turn 16",
+  "tok": "120",
+  "also": [
+   "turn 22",
+   "summary line 79"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "$200 :: One page, landscape, sorted by annual dollar impact biggest to smallest — because that's the order I argue in, and whatever's below about $200 a year I'm not spending meeting time on.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "L2",
+    "v": "200",
+    "line": 31
+   }
+  ],
+  "from": "turn 18",
+  "tok": "$200"
+ },
+ {
+  "fid": "f20",
+  "claim": "1.87 :: \"1.87 per the R2 agreement, page 1.\" \"762 from the Q2 tab, one quarter, not annualized.\" If it multiplies my quarter by four to get an annual figure, I need to see that it did, in words, because that's the exact thing that burned me.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "N2",
+    "v": "1.87",
+    "line": 33
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "MSC 0724",
+    "a": "D4",
+    "v": "1.87",
+    "line": 719
+   }
+  ],
+  "from": "turn 18",
+  "tok": "1.87",
+  "also": [
+   "summary line 88"
+  ]
+ },
+ {
+  "fid": "f21",
+  "claim": "762 :: \"1.87 per the R2 agreement, page 1.\" \"762 from the Q2 tab, one quarter, not annualized.\" If it multiplies my quarter by four to get an annual figure, I need to see that it did, in words, because that's the exact thing that burned me.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "D2",
+    "v": "762",
+    "line": 23
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Sheet1",
+    "a": "A3",
+    "v": "762",
+    "line": 820
+   }
+  ],
+  "from": "turn 18",
+  "tok": "762",
+  "also": [
+   "summary line 88"
+  ]
+ },
+ {
+  "fid": "f22",
+  "claim": "31 :: - **The case**: MSC's 31-line renewal agreement PDF arrives by email; Mark reads it on paper against a two-year-old MRO reorder workbook on a mapped S: drive, hunting row-by-row for which of their part numbers is which of his.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "D10",
+    "v": "31",
+    "line": 149
+   }
+  ],
+  "from": "turn 22",
+  "tok": "31"
+ },
+ {
+  "fid": "f23",
+  "claim": "MSC Price Agreement 25-26 (rec'd 6-12).pdf :: - **Labels as he gave them**: `MSC Price Agreement 25-26 (rec'd 6-12).pdf` = starting material; `MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx` = target; `CPA-118844-R2 signed 8-19-24.pdf` and `PartUsage_Extract_042225.csv` = reference; `F",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "MSC Price Agreement 25-26 (rec'd 6-12).pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 22",
+  "tok": "MSC Price Agreement 25-26 (rec'd 6-12).pdf"
+ },
+ {
+  "fid": "f24",
+  "claim": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx :: - **Labels as he gave them**: `MSC Price Agreement 25-26 (rec'd 6-12).pdf` = starting material; `MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx` = target; `CPA-118844-R2 signed 8-19-24.pdf` and `PartUsage_Extract_042225.csv` = reference; `F",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 22",
+  "tok": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx"
+ },
+ {
+  "fid": "f25",
+  "claim": "CPA-118844-R2 signed 8-19-24.pdf :: - **Labels as he gave them**: `MSC Price Agreement 25-26 (rec'd 6-12).pdf` = starting material; `MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx` = target; `CPA-118844-R2 signed 8-19-24.pdf` and `PartUsage_Extract_042225.csv` = reference; `F",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "CPA-118844-R2 signed 8-19-24.pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 22",
+  "tok": "CPA-118844-R2 signed 8-19-24.pdf"
+ },
+ {
+  "fid": "f26",
+  "claim": "FAST Solutions usage export (2).xlsx :: - **Labels as he gave them**: `MSC Price Agreement 25-26 (rec'd 6-12).pdf` = starting material; `MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx` = target; `CPA-118844-R2 signed 8-19-24.pdf` and `PartUsage_Extract_042225.csv` = reference; `F",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "FAST Solutions usage export (2).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 22",
+  "tok": "FAST Solutions usage export (2).xlsx"
+ },
+ {
+  "fid": "f27",
+  "claim": "Ohlman Rigging jib crane quote 5-2025.pdf :: - **Labels as he gave them**: `MSC Price Agreement 25-26 (rec'd 6-12).pdf` = starting material; `MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx` = target; `CPA-118844-R2 signed 8-19-24.pdf` and `PartUsage_Extract_042225.csv` = reference; `F",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Ohlman Rigging jib crane quote 5-2025.pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 22",
+  "tok": "Ohlman Rigging jib crane quote 5-2025.pdf"
+ },
+ {
+  "fid": "f28",
+  "claim": "60 :: - **The traps the prompt does not say**: annual quantities on the MSC tab are one quarter × 4 (the number that lost him the end mill argument, and it misses engineering's punch-out orders); the quarter columns shift position every three mon",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "I4",
+    "v": "60",
+    "line": 62
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "L6",
+    "v": "60",
+    "line": 93
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "J16",
+    "v": "60",
+    "line": 247
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "G21",
+    "v": "60",
+    "line": 321
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "CRIB MIN-MAX",
+    "a": "D13",
+    "v": "60",
+    "line": 541
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q1 (old) do not use",
+    "a": "D4",
+    "v": "60",
+    "line": 660
+   }
+  ],
+  "from": "turn 22",
+  "tok": "60",
+  "also": [
+   "turn 22",
+   "summary line 55",
+   "summary line 57"
+  ]
+ },
+ {
+  "fid": "f29",
+  "claim": "Annual qty (est) :: - **`Annual qty (est)` on the `MSC 0724` tab is one quarter x 4.** It ignores the December slowdown and",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "MSC 0724",
+    "a": "F3",
+    "v": "Annual qty (est)",
+    "line": 712
+   }
+  ],
+  "from": "summary line 44",
+  "tok": "Annual qty (est)"
+ },
+ {
+  "fid": "f30",
+  "claim": "MSC PN :: `MSC PN` column on the `MSC 0724` tab — nine rows, last year's version.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "MSC 0724",
+    "a": "B3",
+    "v": "MSC PN",
+    "line": 708
+   }
+  ],
+  "from": "summary line 50",
+  "tok": "MSC PN"
+ },
+ {
+  "fid": "f31",
+  "claim": "29 :: (\"FLAP DISC 4-1/2 X 7/8 60G T29\"); his sheet is typed prose (\"Flap disc 4-1/2 x 7/8 60g Type 29\"); MSC's",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "D13",
+    "v": "29",
+    "line": 195
+   }
+  ],
+  "from": "summary line 52",
+  "tok": "29"
+ },
+ {
+  "fid": "f32",
+  "claim": "ABR-6100 :: January; superseded by `ABR-6100` and marked DNU.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "A5",
+    "v": "ABR-6100",
+    "line": 67
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "CRIB MIN-MAX",
+    "a": "B4",
+    "v": "ABR-6100",
+    "line": 465
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "MSC 0724",
+    "a": "A6",
+    "v": "ABR-6100",
+    "line": 734
+   }
+  ],
+  "from": "summary line 56",
+  "tok": "ABR-6100"
+ },
+ {
+  "fid": "f33",
+  "claim": "09348852 :: - **Flap discs: one row on his sheet, two lines on the schedule.** MSC 09348852 (60 grit) and 09348860",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CPA-118844-R2 signed 8-19-24.pdf",
+    "line": 3
+   },
+   {
+    "file": "MSC Price Agreement 25-26 (rec'd 6-12).pdf",
+    "line": 5
+   }
+  ],
+  "from": "summary line 57",
+  "tok": "09348852"
+ },
+ {
+  "fid": "f34",
+  "claim": "09348860 :: - **Flap discs: one row on his sheet, two lines on the schedule.** MSC 09348852 (60 grit) and 09348860",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CPA-118844-R2 signed 8-19-24.pdf",
+    "line": 3
+   },
+   {
+    "file": "MSC Price Agreement 25-26 (rec'd 6-12).pdf",
+    "line": 7
+   }
+  ],
+  "from": "summary line 57",
+  "tok": "09348860"
+ },
+ {
+  "fid": "f35",
+  "claim": "22 :: - **The Epicor extract is a stale April 22 pull**, used for a late-June read-through; it was not re-run.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "FAST Solutions usage export (2).xlsx",
+    "sheet": "Sheet1",
+    "a": "I13",
+    "v": "22",
+    "line": 95
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "G10",
+    "v": "22",
+    "line": 152
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "N21",
+    "v": "22",
+    "line": 328
+   }
+  ],
+  "from": "summary line 62",
+  "tok": "22"
+ },
+ {
+  "fid": "f36",
+  "claim": "44 :: - **Schedule B tier changes are not modelled anywhere.** Solid carbide 46->44%, indexable 40->43%,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "I7",
+    "v": "44",
+    "line": 106
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "L7",
+    "v": "44",
+    "line": 109
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "G12",
+    "v": "44",
+    "line": 183
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "L14",
+    "v": "44",
+    "line": 218
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "D17",
+    "v": "44",
+    "line": 256
+   }
+  ],
+  "from": "summary line 70",
+  "tok": "44"
+ },
+ {
+  "fid": "f37",
+  "claim": "45 :: HSS/taps & drills 45->43%, measuring 28->26%, fasteners 30->28%.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "E4",
+    "v": "45",
+    "line": 58
+   },
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q1 (old) do not use",
+    "a": "C4",
+    "v": "45",
+    "line": 659
+   }
+  ],
+  "from": "summary line 71",
+  "tok": "45"
+ },
+ {
+  "fid": "f38",
+  "claim": "28 :: HSS/taps & drills 45->43%, measuring 28->26%, fasteners 30->28%.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "I18",
+    "v": "28",
+    "line": 276
+   }
+  ],
+  "from": "summary line 71",
+  "tok": "28",
+  "also": [
+   "summary line 71"
+  ]
+ },
+ {
+  "fid": "f39",
+  "claim": "=AVERAGE(D2:G2)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H2",
+    "v": "=AVERAGE(D2:G2)/3",
+    "line": 27,
+    "f": "AVERAGE(D2:G2)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D2:G2)/3"
+ },
+ {
+  "fid": "f40",
+  "claim": "=AVERAGE(D3:G3)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H3",
+    "v": "=AVERAGE(D3:G3)/3",
+    "line": 44,
+    "f": "AVERAGE(D3:G3)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D3:G3)/3"
+ },
+ {
+  "fid": "f41",
+  "claim": "=AVERAGE(D4:G4)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H4",
+    "v": "=AVERAGE(D4:G4)/3",
+    "line": 61,
+    "f": "AVERAGE(D4:G4)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D4:G4)/3"
+ },
+ {
+  "fid": "f42",
+  "claim": "=AVERAGE(D5:G5)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H5",
+    "v": "=AVERAGE(D5:G5)/3",
+    "line": 74,
+    "f": "AVERAGE(D5:G5)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D5:G5)/3"
+ },
+ {
+  "fid": "f43",
+  "claim": "=AVERAGE(D6:G6)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H6",
+    "v": "=AVERAGE(D6:G6)/3",
+    "line": 89,
+    "f": "AVERAGE(D6:G6)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D6:G6)/3"
+ },
+ {
+  "fid": "f44",
+  "claim": "=AVERAGE(D7:G7)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H7",
+    "v": "=AVERAGE(D7:G7)/3",
+    "line": 105,
+    "f": "AVERAGE(D7:G7)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D7:G7)/3"
+ },
+ {
+  "fid": "f45",
+  "claim": "=AVERAGE(D8:G8)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H8",
+    "v": "=AVERAGE(D8:G8)/3",
+    "line": 121,
+    "f": "AVERAGE(D8:G8)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D8:G8)/3"
+ },
+ {
+  "fid": "f46",
+  "claim": "=AVERAGE(D9:G9)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H9",
+    "v": "=AVERAGE(D9:G9)/3",
+    "line": 137,
+    "f": "AVERAGE(D9:G9)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D9:G9)/3"
+ },
+ {
+  "fid": "f47",
+  "claim": "=AVERAGE(D10:G10)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H10",
+    "v": "=AVERAGE(D10:G10)/3",
+    "line": 153,
+    "f": "AVERAGE(D10:G10)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D10:G10)/3"
+ },
+ {
+  "fid": "f48",
+  "claim": "=AVERAGE(D11:G11)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H11",
+    "v": "=AVERAGE(D11:G11)/3",
+    "line": 168,
+    "f": "AVERAGE(D11:G11)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D11:G11)/3"
+ },
+ {
+  "fid": "f49",
+  "claim": "=AVERAGE(D12:G12)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H12",
+    "v": "=AVERAGE(D12:G12)/3",
+    "line": 184,
+    "f": "AVERAGE(D12:G12)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D12:G12)/3"
+ },
+ {
+  "fid": "f50",
+  "claim": "=AVERAGE(D13:G13)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H13",
+    "v": "=AVERAGE(D13:G13)/3",
+    "line": 199,
+    "f": "AVERAGE(D13:G13)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D13:G13)/3"
+ },
+ {
+  "fid": "f51",
+  "claim": "=AVERAGE(D14:G14)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H14",
+    "v": "=AVERAGE(D14:G14)/3",
+    "line": 214,
+    "f": "AVERAGE(D14:G14)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D14:G14)/3"
+ },
+ {
+  "fid": "f52",
+  "claim": "=AVERAGE(D15:G15)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H15",
+    "v": "=AVERAGE(D15:G15)/3",
+    "line": 230,
+    "f": "AVERAGE(D15:G15)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D15:G15)/3"
+ },
+ {
+  "fid": "f53",
+  "claim": "=AVERAGE(D16:G16)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H16",
+    "v": "=AVERAGE(D16:G16)/3",
+    "line": 245,
+    "f": "AVERAGE(D16:G16)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D16:G16)/3"
+ },
+ {
+  "fid": "f54",
+  "claim": "=AVERAGE(D17:G17)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H17",
+    "v": "=AVERAGE(D17:G17)/3",
+    "line": 260,
+    "f": "AVERAGE(D17:G17)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D17:G17)/3"
+ },
+ {
+  "fid": "f55",
+  "claim": "=AVERAGE(D18:G18)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H18",
+    "v": "=AVERAGE(D18:G18)/3",
+    "line": 275,
+    "f": "AVERAGE(D18:G18)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D18:G18)/3"
+ },
+ {
+  "fid": "f56",
+  "claim": "=AVERAGE(D19:G19)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H19",
+    "v": "=AVERAGE(D19:G19)/3",
+    "line": 291,
+    "f": "AVERAGE(D19:G19)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D19:G19)/3"
+ },
+ {
+  "fid": "f57",
+  "claim": "=AVERAGE(D20:G20)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H20",
+    "v": "=AVERAGE(D20:G20)/3",
+    "line": 307,
+    "f": "AVERAGE(D20:G20)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D20:G20)/3"
+ },
+ {
+  "fid": "f58",
+  "claim": "=AVERAGE(D21:G21)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H21",
+    "v": "=AVERAGE(D21:G21)/3",
+    "line": 322,
+    "f": "AVERAGE(D21:G21)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D21:G21)/3"
+ },
+ {
+  "fid": "f59",
+  "claim": "=AVERAGE(D22:G22)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H22",
+    "v": "=AVERAGE(D22:G22)/3",
+    "line": 338,
+    "f": "AVERAGE(D22:G22)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D22:G22)/3"
+ },
+ {
+  "fid": "f60",
+  "claim": "=AVERAGE(D23:G23)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H23",
+    "v": "=AVERAGE(D23:G23)/3",
+    "line": 354,
+    "f": "AVERAGE(D23:G23)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D23:G23)/3"
+ },
+ {
+  "fid": "f61",
+  "claim": "=AVERAGE(D24:G24)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H24",
+    "v": "=AVERAGE(D24:G24)/3",
+    "line": 369,
+    "f": "AVERAGE(D24:G24)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D24:G24)/3"
+ },
+ {
+  "fid": "f62",
+  "claim": "=AVERAGE(D25:G25)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H25",
+    "v": "=AVERAGE(D25:G25)/3",
+    "line": 385,
+    "f": "AVERAGE(D25:G25)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D25:G25)/3"
+ },
+ {
+  "fid": "f63",
+  "claim": "=AVERAGE(D26:G26)/3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Q2 usage",
+    "a": "H26",
+    "v": "=AVERAGE(D26:G26)/3",
+    "line": 400,
+    "f": "AVERAGE(D26:G26)/3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(D26:G26)/3"
+ },
+ {
+  "fid": "f64",
+  "claim": "=SUM(A3:A6)/12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "Sheet1",
+    "a": "A7",
+    "v": "=SUM(A3:A6)/12",
+    "line": 827,
+    "f": "SUM(A3:A6)/12"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(A3:A6)/12",
+  "also": [
+   "tool_call 11"
+  ]
+ },
+ {
+  "fid": "f65",
+  "claim": "=SUM(G4:G12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "MSC 0724",
+    "a": "G15",
+    "v": "=SUM(G4:G12)",
+    "line": 798,
+    "f": "SUM(G4:G12)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=SUM(G4:G12)"
+ },
+ {
+  "fid": "f66",
+  "claim": "=SUM(H4:H12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "MSC 0724",
+    "a": "H15",
+    "v": "=SUM(H4:H12)",
+    "line": 799,
+    "f": "SUM(H4:H12)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=SUM(H4:H12)"
+ },
+ {
+  "fid": "f67",
+  "claim": "=SUM(I4:I12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MRO Reorder Review Q2 FY25 - mfr copy (1).xlsx",
+    "sheet": "MSC 0724",
+    "a": "I15",
+    "v": "=SUM(I4:I12)",
+    "line": 800,
+    "f": "SUM(I4:I12)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=SUM(I4:I12)"
+ },
+ {
+  "fid": "f68",
+  "claim": "=SUM(J6:J20)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FAST Solutions usage export (2).xlsx",
+    "sheet": "Sheet1",
+    "a": "J22",
+    "v": "=SUM(J6:J20)",
+    "line": 168,
+    "f": "SUM(J6:J20)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=SUM(J6:J20)"
+ }
+]

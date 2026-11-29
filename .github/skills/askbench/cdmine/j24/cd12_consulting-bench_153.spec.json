@@ -1,0 +1,7 @@
+[
+  {
+    "qid": "cd12_consulting-bench_153-q1",
+    "jclass": "J3",
+    "sql": "SELECT m.rowid AS _row_m, c.rowid AS _row_c, p.rowid AS _row_p, m.kpi_id, m.kpi_name, m.kpi_tier, m.unit, m.directionality, m.target_value, m.yellow_threshold, m.red_threshold, c.month || '' AS current_month, ROUND(c.actual_value, 4) AS current_actual, ROUND(p.actual_value, 4) AS prior_year_actual, ROUND((c.actual_value - p.actual_value) / NULLIF(ABS(p.actual_value), 0), 4) AS yoy_change, (SELECT ROUND(AVG(a.actual_value), 4) FROM query4input_xlsx_monthly_kpi_actuals a WHERE a.kpi_id = m.kpi_id AND a.month BETWEEN '2025-01-01' AND '2025-03-01') AS three_month_average, ROUND(c.actual_value - m.target_value, 4) AS variance_to_target FROM query4input_xlsx_kpi_master m JOIN query4input_xlsx_monthly_kpi_actuals c ON c.kpi_id = m.kpi_id AND c.month = '2025-03-01' JOIN query4input_xlsx_monthly_kpi_actuals p ON p.kpi_id = m.kpi_id AND p.month = '2024-03-01' WHERE m.included_in_proposed_coo_dashboard = 'Yes' ORDER BY m.kpi_id"
+  }
+]

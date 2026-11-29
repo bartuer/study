@@ -1,0 +1,25 @@
+{
+ "phase": "79/S4",
+ "case": "soc-15-1241.00_task-18983_v2",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-15-1241.00_task-18983_v2",
+ "class": "project",
+ "entity": "CIP-2025-114",
+ "window": {
+  "t1": "2025-06-01",
+  "t2": "2025-08-31"
+ },
+ "qid": "s4-project",
+ "query": "Which GL lines hit project CIP-2025-114 between 2025-06-01 and 2025-08-31, and are they in the budget tracker's 09/12 GL paste?",
+ "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.project, a.supplier, a.accounting_date, a.amount, b.project, b.supplier, b.accounting_date, b.amount FROM glproj_detail_09122025_0741_csv a JOIN mc_refresh_budget_tracker_v7_jtorres_xlsx_gl_paste_0912 b ON a.project=b.project AND a.supplier=b.supplier AND a.accounting_date=b.accounting_date AND a.amount=b.amount WHERE a.project='CIP-2025-114' AND a.accounting_date BETWEEN '2025-06-01' AND '2025-08-31'",
+ "files": [
+  "GLPROJ_DETAIL_09122025_0741.csv",
+  "MC Refresh Budget Tracker v7 jtorres.xlsx"
+ ],
+ "tables": [
+  "glproj_detail_09122025_0741_csv",
+  "mc_refresh_budget_tracker_v7_jtorres_xlsx_gl_paste_0912"
+ ],
+ "gold": "gold.json",
+ "rows": 12,
+ "cells": 96
+}

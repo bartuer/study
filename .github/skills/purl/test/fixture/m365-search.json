@@ -1,0 +1,5 @@
+{"value":[{"hitsContainers":[{"hits":[
+{"hitId":"AAMkMSG1","summary":"limit","resource":{"@odata.type":"#microsoft.graph.message","subject":"October Copilot limit","receivedDateTime":"2026-10-06T23:31:48Z"}},
+{"hitId":"AAMkMSG2","summary":"credits","resource":{"@odata.type":"#microsoft.graph.message","subject":"AI Credits","receivedDateTime":"2026-10-07T01:00:00Z"}},
+{"hitId":"X","summary":"chan","resource":{"@odata.type":"microsoft.graph.chatMessage","id":"179","createdDateTime":"2026-10-19T04:02:13Z","channelIdentity":{"teamId":"T1","channelId":"19:c@thread.tacv2"},"chatId":"19:c@thread.tacv2"}}
+],"total":3,"moreResultsAvailable":false}]}]}

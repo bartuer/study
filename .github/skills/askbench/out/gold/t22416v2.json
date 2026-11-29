@@ -1,0 +1,746 @@
+[
+ {
+  "fid": "f1",
+  "claim": "00021004458891 :: - The barcode `00021004458891` loses its leading zeros and becomes 21004458891.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_487_610s_lowcirc.csv",
+    "line": 118
+   }
+  ],
+  "from": "turn 3",
+  "tok": "00021004458891"
+ },
+ {
+  "fid": "f2",
+  "claim": "0471749478 :: - Short ISBNs like `0471749478` and `158081123X` — the first becomes a number, the second stays text, so now one column has two data types in it and sorting is nonsense.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_487_610s_lowcirc.csv",
+    "line": 119
+   }
+  ],
+  "from": "turn 3",
+  "tok": "0471749478",
+  "also": [
+   "summary line 122"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "158081123X :: - Short ISBNs like `0471749478` and `158081123X` — the first becomes a number, the second stays text, so now one column has two data types in it and sorting is nonsense.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_487_610s_lowcirc.csv",
+    "line": 126
+   }
+  ],
+  "from": "turn 3",
+  "tok": "158081123X",
+  "also": [
+   "summary line 122"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "The exchange : after the firm / :: Retype, because the title field comes out with ISBD punctuation — `The exchange : after the firm /` with the trailing slash — and authors come inverted, `McBride, James`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Copy of new items FEB - working.xlsx",
+    "sheet": "Sheet1",
+    "a": "B7",
+    "v": "The exchange : after the firm /",
+    "line": 48
+   },
+   {
+    "file": "new items FEB - working.xlsx",
+    "sheet": "Sheet1",
+    "a": "B7",
+    "v": "The exchange : after the firm /",
+    "line": 48
+   }
+  ],
+  "from": "turn 8",
+  "tok": "The exchange : after the firm /"
+ },
+ {
+  "fid": "f5",
+  "claim": "New items Feb 2024.docx :: And the file naming — this one's `New items Feb 2024.docx`, but if you look back far enough they're `newitems-jan24.docx`, because I changed how I named them around 2022 and never renamed the old ones.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "New items Feb 2024.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 8",
+  "tok": "New items Feb 2024.docx",
+  "also": [
+   "turn 17",
+   "turn 18",
+   "summary line 119"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "641.5 MAR :: I wrote \"?? added copy of an old one\" when I first saw `641.5 MAR` and assumed we already had it — we don't, it's the Hendry donation item I decided belonged in circulating cookbooks rather than the Heritage Room.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Copy of new items FEB - working.xlsx",
+    "sheet": "Sheet1",
+    "a": "D36",
+    "v": "641.5 MAR",
+    "line": 243
+   },
+   {
+    "file": "new items FEB - working.xlsx",
+    "sheet": "Sheet1",
+    "a": "D36",
+    "v": "641.5 MAR",
+    "line": 243
+   }
+  ],
+  "from": "turn 9",
+  "tok": "641.5 MAR"
+ },
+ {
+  "fid": "f7",
+  "claim": "J DVD LIT :: *The Little Mermaid* is `J DVD LIT` / ccode `JDVD` but it's under **DVDs** with \"(juvenile)\" appended, while *Divine Rivals* is `YA` and sits under **Children and Teens** with \"(teen)\".",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Copy of new items FEB - working.xlsx",
+    "sheet": "Sheet1",
+    "a": "D20",
+    "v": "J DVD LIT",
+    "line": 136
+   },
+   {
+    "file": "new items FEB - working.xlsx",
+    "sheet": "Sheet1",
+    "a": "D20",
+    "v": "J DVD LIT",
+    "line": 136
+   }
+  ],
+  "from": "turn 11",
+  "tok": "J DVD LIT"
+ },
+ {
+  "fid": "f8",
+  "claim": "JDVD :: *The Little Mermaid* is `J DVD LIT` / ccode `JDVD` but it's under **DVDs** with \"(juvenile)\" appended, while *Divine Rivals* is `YA` and sits under **Children and Teens** with \"(teen)\".",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "new items JAN - working.xlsx",
+    "sheet": "Sheet1",
+    "a": "E13",
+    "v": "JDVD",
+    "line": 78
+   }
+  ],
+  "from": "turn 11",
+  "tok": "JDVD",
+  "also": [
+   "turn 11",
+   "summary line 67",
+   "summary line 83"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "PublicLibStatsFY23_MARIONPL_v2_FINAL.xlsx :: - `PublicLibStatsFY23_MARIONPL_v2_FINAL.xlsx` — the State Library workbook, downloaded in December and never moved.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "PublicLibStatsFY23_MARIONPL_v2_FINAL.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "PublicLibStatsFY23_MARIONPL_v2_FINAL.xlsx"
+ },
+ {
+  "fid": "f10",
+  "claim": "koha_rpt_212_newitems_MAR (1).csv :: So `new items MAR - working.xlsx` will be born from `koha_rpt_212_newitems_MAR (1).csv`, not from the February workbook.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "koha_rpt_212_newitems_MAR (1).csv",
+  "also": [
+   "turn 18",
+   "summary line 111"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "29844 :: One thing I noticed: you spotted the three replacement copies in March at bibs 29844, 31207 and 34156 — and those are the only low biblionumbers in a file where everything else is 118600-ish.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 717
+   }
+  ],
+  "from": "turn 15",
+  "tok": "29844",
+  "also": [
+   "summary line 71"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "31207 :: One thing I noticed: you spotted the three replacement copies in March at bibs 29844, 31207 and 34156 — and those are the only low biblionumbers in a file where everything else is 118600-ish.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 718
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 719
+   }
+  ],
+  "from": "turn 15",
+  "tok": "31207",
+  "also": [
+   "summary line 72"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "34156 :: One thing I noticed: you spotted the three replacement copies in March at bibs 29844, 31207 and 34156 — and those are the only low biblionumbers in a file where everything else is 118600-ish.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 716
+   },
+   {
+    "file": "koha_rpt_487_610s_lowcirc.csv",
+    "line": 121
+   }
+  ],
+  "from": "turn 15",
+  "tok": "34156",
+  "also": [
+   "summary line 72"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "new items FEB - working.xlsx :: And `new items FEB - working.xlsx` I wouldn't open either — I build the new working file from the CSV, not from last month's workbook, which is the whole point about spreadsheets not inheriting.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "new items FEB - working.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 17",
+  "tok": "new items FEB - working.xlsx"
+ },
+ {
+  "fid": "f15",
+  "claim": "44 :: **Files:** `koha_rpt_212_newitems_MAR (1).csv` (starting material, 66 item rows), `New items Feb 2024.docx` (the only real reference — the de facto spec), `New items Mar 2024.docx` (target, doesn't exist yet), plus nine pieces of folder lan",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PublicLibStatsFY23_MARIONPL_v2_FINAL.xlsx",
+    "sheet": "2. Holdings",
+    "a": "C8",
+    "v": "44",
+    "line": 54
+   }
+  ],
+  "from": "turn 18",
+  "tok": "44",
+  "also": [
+   "summary line 109"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "118636 :: line (three copies of *Dog Man: The Scarlet Shedder*, bib 118636; two of *The Fury*, 118601;",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 699
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 700
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 701
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR.csv",
+    "line": 487
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR.csv",
+    "line": 488
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR.csv",
+    "line": 489
+   }
+  ],
+  "from": "summary line 61",
+  "tok": "118636"
+ },
+ {
+  "fid": "f17",
+  "claim": "118601 :: line (three copies of *Dog Man: The Scarlet Shedder*, bib 118636; two of *The Fury*, 118601;",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 658
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 659
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR.csv",
+    "line": 446
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR.csv",
+    "line": 447
+   }
+  ],
+  "from": "summary line 61",
+  "tok": "118601"
+ },
+ {
+  "fid": "f18",
+  "claim": "118603 :: two of *James*, 118603; two of *The Anxious Generation*, 118617; two of *Ferris*, 118634).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 662
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 663
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR.csv",
+    "line": 450
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR.csv",
+    "line": 451
+   }
+  ],
+  "from": "summary line 62",
+  "tok": "118603"
+ },
+ {
+  "fid": "f19",
+  "claim": "118617 :: two of *James*, 118603; two of *The Anxious Generation*, 118617; two of *Ferris*, 118634).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 677
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 678
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR.csv",
+    "line": 465
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR.csv",
+    "line": 466
+   }
+  ],
+  "from": "summary line 62",
+  "tok": "118617"
+ },
+ {
+  "fid": "f20",
+  "claim": "118634 :: two of *James*, 118603; two of *The Anxious Generation*, 118617; two of *Ferris*, 118634).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 696
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 697
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR.csv",
+    "line": 484
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR.csv",
+    "line": 485
+   }
+  ],
+  "from": "summary line 62",
+  "tok": "118634"
+ },
+ {
+  "fid": "f21",
+  "claim": "118602 :: prompt says \"don't list a title more than once.\" But *The Hunter* (bib 118602) is one bib with",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 660
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 661
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR.csv",
+    "line": 448
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR.csv",
+    "line": 449
+   }
+  ],
+  "from": "summary line 64",
+  "tok": "118602"
+ },
+ {
+  "fid": "f22",
+  "claim": "ALP :: an `AF` item and an `ALP` item and must appear **twice** — once under Adult Fiction, once under",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "new items JAN - working.xlsx",
+    "sheet": "Sheet1",
+    "a": "E18",
+    "v": "ALP",
+    "line": 108
+   }
+  ],
+  "from": "summary line 65",
+  "tok": "ALP",
+  "also": [
+   "summary line 69"
+  ]
+ },
+ {
+  "fid": "f23",
+  "claim": "118627 :: - **But *Wonka* (bib 118627, `DVD` + `JDVD` items) really is a single line.** Same data shape,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 688
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 689
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR.csv",
+    "line": 476
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR.csv",
+    "line": 477
+   }
+  ],
+  "from": "summary line 67",
+  "tok": "118627"
+ },
+ {
+  "fid": "f24",
+  "claim": "118604 :: - ***The Women* in large print (bib 118604, `ALP`) is a separate bib** and belongs under Large",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 664
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR.csv",
+    "line": 452
+   }
+  ],
+  "from": "summary line 69",
+  "tok": "118604"
+ },
+ {
+  "fid": "f25",
+  "claim": "J DVD MIG :: - **Therefore: *Migration* (bib 118628, `J DVD MIG` / `JDVD`) goes under DVDs with \"(juvenile)\"",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 690
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR.csv",
+    "line": 478
+   }
+  ],
+  "from": "summary line 83",
+  "tok": "J DVD MIG",
+  "also": [
+   "summary line 83"
+  ]
+ },
+ {
+  "fid": "f26",
+  "claim": "118448 :: end.** March has bibs 118448, 118460, 118461.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 713
+   }
+  ],
+  "from": "summary line 88",
+  "tok": "118448"
+ },
+ {
+  "fid": "f27",
+  "claim": "118460 :: end.** March has bibs 118448, 118460, 118461.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 714
+   }
+  ],
+  "from": "summary line 88",
+  "tok": "118460"
+ },
+ {
+  "fid": "f28",
+  "claim": "118461 :: end.** March has bibs 118448, 118460, 118461.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 715
+   }
+  ],
+  "from": "summary line 88",
+  "tok": "118461"
+ },
+ {
+  "fid": "f29",
+  "claim": "118645 :: - **Kits/Library of Things have no heading and are dropped.** Bibs 118645 (birding backpack, ×2)",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 710
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 711
+   }
+  ],
+  "from": "summary line 90",
+  "tok": "118645"
+ },
+ {
+  "fid": "f30",
+  "claim": "118646 :: and 118646 (ukulele).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 712
+   }
+  ],
+  "from": "summary line 91",
+  "tok": "118646"
+ },
+ {
+  "fid": "f31",
+  "claim": "118632 :: - **The Playaway (bib 118632, *Iron Flame*) has no home** — a format they only started buying",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 694
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR.csv",
+    "line": 482
+   }
+  ],
+  "from": "summary line 94",
+  "tok": "118632"
+ },
+ {
+  "fid": "f32",
+  "claim": "118640 :: - ***There Was a Party for Langston* is a duplicate bib record** (118640 in March, 118520 in",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 705
+   }
+  ],
+  "from": "summary line 96",
+  "tok": "118640"
+ },
+ {
+  "fid": "f33",
+  "claim": "118520 :: - ***There Was a Party for Langston* is a duplicate bib record** (118640 in March, 118520 in",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_FEB.csv",
+    "line": 426
+   }
+  ],
+  "from": "summary line 96",
+  "tok": "118520"
+ },
+ {
+  "fid": "f34",
+  "claim": "30 :: - **Length constraint that appears nowhere:** Marge takes about 30 titles.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "New items Feb 2024.docx",
+    "line": 4
+   },
+   {
+    "file": "koha_rpt_487_610s_lowcirc.csv",
+    "line": 120
+   },
+   {
+    "file": "koha_rpt_487_610s_lowcirc.csv",
+    "line": 121
+   },
+   {
+    "file": "koha_rpt_487_610s_lowcirc.csv",
+    "line": 125
+   }
+  ],
+  "from": "summary line 106",
+  "tok": "30"
+ },
+ {
+  "fid": "f35",
+  "claim": "koha_rpt_212_newitems_MAR.csv :: `koha_rpt_212_newitems_MAR.csv` (44 rows)",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_MAR.csv",
+    "line": 2
+   }
+  ],
+  "from": "summary line 109",
+  "tok": "koha_rpt_212_newitems_MAR.csv"
+ },
+ {
+  "fid": "f36",
+  "claim": "20 :: call-number column** — `020 LIB` becomes `20`, `070.5 SMI` becomes `70.5`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "koha_rpt_212_newitems_FEB.csv",
+    "line": 439
+   },
+   {
+    "file": "koha_rpt_212_newitems_FEB.csv",
+    "line": 440
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 702
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 703
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 704
+   },
+   {
+    "file": "koha_rpt_212_newitems_MAR (1).csv",
+    "line": 705
+   }
+  ],
+  "from": "summary line 124",
+  "tok": "20"
+ },
+ {
+  "fid": "f37",
+  "claim": "=SUM(C2:C7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "PublicLibStatsFY23_MARIONPL_v2_FINAL.xlsx",
+    "sheet": "2. Holdings",
+    "a": "C9",
+    "v": "=SUM(C2:C7)",
+    "line": 59,
+    "f": "SUM(C2:C7)"
+   }
+  ],
+  "from": "tool_call 21",
+  "tok": "=SUM(C2:C7)"
+ },
+ {
+  "fid": "f38",
+  "claim": "=SUM(D2:D7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "PublicLibStatsFY23_MARIONPL_v2_FINAL.xlsx",
+    "sheet": "2. Holdings",
+    "a": "D9",
+    "v": "=SUM(D2:D7)",
+    "line": 60,
+    "f": "SUM(D2:D7)"
+   }
+  ],
+  "from": "tool_call 21",
+  "tok": "=SUM(D2:D7)"
+ },
+ {
+  "fid": "f39",
+  "claim": "=D9-C9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "PublicLibStatsFY23_MARIONPL_v2_FINAL.xlsx",
+    "sheet": "2. Holdings",
+    "a": "E9",
+    "v": "=D9-C9",
+    "line": 61,
+    "f": "D9-C9"
+   }
+  ],
+  "from": "tool_call 21",
+  "tok": "=D9-C9"
+ }
+]

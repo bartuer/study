@@ -1,0 +1,97 @@
+[
+ {
+  "tok": "T1130/F2",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "516",
+  "from": "turn 14",
+  "why": "ambiguous:25"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "638",
+  "from": "turn 17",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24-0xx",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "C24-12xx",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "638",
+  "from": "summary line 80",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "SpotCk = FALSE",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "*** END OF REPORT ***",
+  "from": "summary line 104",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T3/F11",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$340",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "file rev",
+  "from": "summary line 114",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet3",
+  "from": "summary line 114",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$15,000",
+  "from": "summary line 120",
+  "why": "unresolved"
+ }
+]

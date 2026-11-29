@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc31_task-333-q1",
+    "jclass": "J1",
+    "query": "For each food-security score appearing in both the pilot export and enrollment tracker, show one matching export record with its A1c and one tracker participant with baseline and six-month A1c.",
+    "sql": "SELECT d.rowid AS _row_d, e.rowid AS _row_e, d.hfssm_total AS food_security_score, d.record_id, d.a1c AS export_a1c, e.study_id, e.a1c_baseline, e.a1c_6mo FROM mtmpilotstudy_data_2025_06_09_1447_csv AS d JOIN mtm_pilot_tracking_working_v4_kj_xlsx_enrollment AS e ON e.hfssm_score = d.hfssm_total WHERE d.hfssm_total IS NOT NULL AND d.rowid = (SELECT MIN(d2.rowid) FROM mtmpilotstudy_data_2025_06_09_1447_csv AS d2 WHERE d2.hfssm_total = d.hfssm_total) AND e.rowid = (SELECT MIN(e2.rowid) FROM mtm_pilot_tracking_working_v4_kj_xlsx_enrollment AS e2 WHERE e2.hfssm_score = e.hfssm_score) ORDER BY d.hfssm_total"
+  }
+]

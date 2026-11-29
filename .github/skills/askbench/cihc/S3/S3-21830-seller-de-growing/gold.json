@@ -1,0 +1,65 @@
+{
+ "caseId": "S3-21830-seller-de-growing",
+ "derivedFrom": "soc-15-2051.00_task-21830_v2",
+ "goldMethod": "sql:case.prg.db",
+ "sql": {
+  "seller_count": "SELECT count(*) FROM seller_pulse_frame_2024q4_csv WHERE country='DE' AND segment='Growing'",
+  "gmv_90d_total": "SELECT sum(gmv_90d) FROM seller_pulse_frame_2024q4_csv WHERE country='DE' AND segment='Growing'",
+  "max_gmv_seller": "SELECT rowid,seller_id FROM seller_pulse_frame_2024q4_csv WHERE country='DE' AND segment='Growing' ORDER BY CAST(gmv_90d AS REAL) DESC, rowid LIMIT 1"
+ },
+ "phases": {
+  "final": {
+   "artifacts": {
+    "primary": {
+     "checks": [
+      {
+       "type": "table_row_rules",
+       "sheet": "Answer",
+       "headerAliases": {
+        "Metric": [
+         "Metric"
+        ],
+        "Value": [
+         "Value"
+        ],
+        "Source cells": [
+         "Source cells",
+         "Source",
+         "Source row"
+        ]
+       },
+       "keyField": "Metric",
+       "allowExtraRows": true,
+       "rows": {
+        "seller_count": {
+         "Value": 1929,
+         "Source cells": {
+          "containsAll": [
+           "seller_pulse_frame_2024Q4.csv"
+          ]
+         }
+        },
+        "gmv_90d_total": {
+         "Value": 104977484,
+         "Source cells": {
+          "containsAll": [
+           "seller_pulse_frame_2024Q4.csv"
+          ]
+         }
+        },
+        "max_gmv_seller": {
+         "Value": {
+          "equals": "SLR-296483"
+         },
+         "Source cells": {
+          "regex": "seller_pulse_frame_2024Q4\\.csv.*\\brow\\s*96485(?!\\d)"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

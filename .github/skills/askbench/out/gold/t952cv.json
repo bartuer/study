@@ -1,0 +1,2675 @@
+[
+ {
+  "fid": "f1",
+  "claim": "US3_BusinessCase_v7_JL_10-14 (2).xlsx :: Okay — I dropped two of the real files in the workspace so you can poke at them: `US3_BusinessCase_v7_JL_10-14 (2).xlsx` (the \"(2)\" is because SharePoint made a conflict copy when Dana and I had it open at the same time, and I never renamed",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 1",
+  "tok": "US3_BusinessCase_v7_JL_10-14 (2).xlsx"
+ },
+ {
+  "fid": "f2",
+  "claim": "Under Sink Filt_BOM costing_RAJ_v11.xlsx :: Okay — I dropped two of the real files in the workspace so you can poke at them: `US3_BusinessCase_v7_JL_10-14 (2).xlsx` (the \"(2)\" is because SharePoint made a conflict copy when Dana and I had it open at the same time, and I never renamed",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Under Sink Filt_BOM costing_RAJ_v11.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 1",
+  "tok": "Under Sink Filt_BOM costing_RAJ_v11.xlsx"
+ },
+ {
+  "fid": "f3",
+  "claim": "14 :: What came out: the workbook, and then a 14-slide Gate deck in PowerPoint where I retype the summary numbers because linking Excel objects into PowerPoint has never once survived someone else opening the file.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Sheet3",
+    "a": "A18",
+    "v": "14",
+    "line": 661
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Sheet3",
+    "a": "A18",
+    "v": "14",
+    "line": 721
+   },
+   {
+    "file": "Under Sink Filt_BOM costing_RAJ_v11.xlsx",
+    "sheet": "BOM_US3_v11",
+    "a": "A19",
+    "v": "14",
+    "line": 126
+   }
+  ],
+  "from": "turn 1",
+  "tok": "14",
+  "also": [
+   "summary line 76",
+   "summary line 99"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "$79.99 :: And the honest answer on outcome is that we didn't pass — at $79.99 we miss the 38% gross margin hurdle, at $89.99 we clear it only if trade stays at 12%, and Raj is already telling me v12 of the BOM comes in $1.80 higher on the manifold, w",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Price Ladder",
+    "a": "B14",
+    "v": "79.98999999999999",
+    "line": 365
+   }
+  ],
+  "from": "turn 1",
+  "tok": "$79.99"
+ },
+ {
+  "fid": "f5",
+  "claim": "38 :: And the honest answer on outcome is that we didn't pass — at $79.99 we miss the 38% gross margin hurdle, at $89.99 we clear it only if trade stays at 12%, and Raj is already telling me v12 of the BOM comes in $1.80 higher on the manifold, w",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_Media_Plan_v2_REV.pptx",
+    "line": 47
+   },
+   {
+    "file": "US3_Media_Plan_v2_REV.pptx",
+    "line": 321
+   }
+  ],
+  "from": "turn 1",
+  "tok": "38",
+  "also": [
+   "turn 2"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "$89.99 :: And the honest answer on outcome is that we didn't pass — at $79.99 we miss the 38% gross margin hurdle, at $89.99 we clear it only if trade stays at 12%, and Raj is already telling me v12 of the BOM comes in $1.80 higher on the manifold, w",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Price Ladder",
+    "a": "B9",
+    "v": "89.98999999999999",
+    "line": 331
+   },
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Price Ladder",
+    "a": "B12",
+    "v": "89.98999999999999",
+    "line": 343
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Price Ladder",
+    "a": "B9",
+    "v": "89.98999999999999",
+    "line": 341
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Price Ladder",
+    "a": "B12",
+    "v": "89.98999999999999",
+    "line": 353
+   }
+  ],
+  "from": "turn 1",
+  "tok": "$89.99",
+  "also": [
+   "turn 1"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "12 :: And the honest answer on outcome is that we didn't pass — at $79.99 we miss the 38% gross margin hurdle, at $89.99 we clear it only if trade stays at 12%, and Raj is already telling me v12 of the BOM comes in $1.80 higher on the manifold, w",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Sheet3",
+    "a": "A16",
+    "v": "12",
+    "line": 653
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Sheet3",
+    "a": "A16",
+    "v": "12",
+    "line": 713
+   },
+   {
+    "file": "Under Sink Filt_BOM costing_RAJ_v11.xlsx",
+    "sheet": "BOM_US3_v11",
+    "a": "A17",
+    "v": "12",
+    "line": 109
+   }
+  ],
+  "from": "turn 1",
+  "tok": "12",
+  "also": [
+   "turn 17"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "100,000 :: But his file is quoted at 100,000 pieces a year, and my model needs three tiers, so I go to his VOLUME TIERS tab, which is verbal quotes he got on the phone, not requotes.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Under Sink Filt_BOM costing_RAJ_v11.xlsx",
+    "sheet": "VOLUME TIERS",
+    "a": "A4",
+    "v": "100000",
+    "line": 177
+   }
+  ],
+  "from": "turn 2",
+  "tok": "100,000"
+ },
+ {
+  "fid": "f9",
+  "claim": "25 :: The landed formula in column D adds duty at 25% and freight and the cartridge, and those freight numbers are from a different conversation with our logistics guy in July that I have in an email, not in the file.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Sheet3",
+    "a": "A29",
+    "v": "25",
+    "line": 705
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Sheet3",
+    "a": "A29",
+    "v": "25",
+    "line": 765
+   }
+  ],
+  "from": "turn 2",
+  "tok": "25"
+ },
+ {
+  "fid": "f10",
+  "claim": "$340k :: Because that's $340k of capex that lives in his file and not in mine — my Gate3 Summary tooling line is hardcoded at $1.42M and does not include it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "COGS Tiers",
+    "a": "B10",
+    "v": "340000",
+    "line": 387
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "COGS Tiers",
+    "a": "B10",
+    "v": "340000",
+    "line": 405
+   }
+  ],
+  "from": "turn 2",
+  "tok": "$340k",
+  "also": [
+   "turn 7"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "$1.42M :: Because that's $340k of capex that lives in his file and not in mine — my Gate3 Summary tooling line is hardcoded at $1.42M and does not include it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "B14",
+    "v": "1420000",
+    "line": 47
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "B14",
+    "v": "1420000",
+    "line": 48
+   }
+  ],
+  "from": "turn 2",
+  "tok": "$1.42M"
+ },
+ {
+  "fid": "f12",
+  "claim": "27 :: The payback number on that tab is typed in by hand — 27 months — because the calc on Sheet3 was giving me 19 and I don't believe it, it uses flat monthly contribution and our Q2 is 38% of the year.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "B21",
+    "v": "27",
+    "line": 63
+   },
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Sheet3",
+    "a": "A31",
+    "v": "27",
+    "line": 713
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "B21",
+    "v": "27",
+    "line": 64
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Sheet3",
+    "a": "A31",
+    "v": "27",
+    "line": 773
+   }
+  ],
+  "from": "turn 2",
+  "tok": "27",
+  "also": [
+   "turn 5"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "19 :: The payback number on that tab is typed in by hand — 27 months — because the calc on Sheet3 was giving me 19 and I don't believe it, it uses flat monthly contribution and our Q2 is 38% of the year.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Sheet3",
+    "a": "A23",
+    "v": "19",
+    "line": 681
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Sheet3",
+    "a": "A23",
+    "v": "19",
+    "line": 741
+   }
+  ],
+  "from": "turn 2",
+  "tok": "19"
+ },
+ {
+  "fid": "f14",
+  "claim": "$11.90 :: Filter COGS has the same problem — it's in Raj's BOM as a component of the device, and separately as a standalone SKU here at $11.90 for a 2-pack, and when he reprices the carbon block only one of those two moves.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Filter refill model_US2_US3_JL.xlsx",
+    "sheet": "US2 cohort (base)",
+    "a": "B8",
+    "v": "11.9",
+    "line": 14
+   }
+  ],
+  "from": "turn 3",
+  "tok": "$11.90"
+ },
+ {
+  "fid": "f15",
+  "claim": "=-C12*0.026 :: It's baked into the formula on the plant absorption row, three times, once per year column: `=-C12*0.026`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "3yr P&L",
+    "a": "C16",
+    "v": "=-C12*0.026",
+    "line": 153,
+    "f": "-C12*0.026"
+   }
+  ],
+  "from": "turn 5",
+  "tok": "=-C12*0.026"
+ },
+ {
+  "fid": "f16",
+  "claim": "90k :: Same with the COGS tier rows — the header row on that tab got overwritten at some point and the tiers are sitting in rows that look like headers, so I verify FY26 is pulling the 90k tier and not the 340k one.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US2 Launch A&P_plan vs actual_FY24.xlsx",
+    "sheet": "A&P plan vs act",
+    "a": "B11",
+    "v": "90000",
+    "line": 42
+   },
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "COGS Tiers",
+    "a": "B9",
+    "v": "90000",
+    "line": 382
+   },
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Launch Budget",
+    "a": "D12",
+    "v": "90000",
+    "line": 446
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "COGS Tiers",
+    "a": "B9",
+    "v": "90000",
+    "line": 400
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Launch Budget",
+    "a": "D6",
+    "v": "90000",
+    "line": 450
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Launch Budget",
+    "a": "D12",
+    "v": "90000",
+    "line": 485
+   }
+  ],
+  "from": "turn 7",
+  "tok": "90k"
+ },
+ {
+  "fid": "f17",
+  "claim": "52 :: If the model had told me 52% I'd have known something was wrong, and that's the only real test I have — my own sense of what's plausible.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_Media_Plan_v2_REV.pptx",
+    "line": 22
+   }
+  ],
+  "from": "turn 7",
+  "tok": "52"
+ },
+ {
+  "fid": "f18",
+  "claim": "22 :: What arrived was a PowerPoint — 22 slides, and the thing I actually need is one slide: a flowchart, weeks across the top, channels down the side, colored bars with dollar amounts in little text boxes on the bars.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Sheet3",
+    "a": "A26",
+    "v": "22",
+    "line": 693
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Sheet3",
+    "a": "A26",
+    "v": "22",
+    "line": 753
+   }
+  ],
+  "from": "turn 8",
+  "tok": "22"
+ },
+ {
+  "fid": "f19",
+  "claim": "4.5 :: So I back the commission out at 4.5% — actually no, we moved to a flat retainer last year, so now I don't back anything out, I add the retainer as its own line.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ratio_SOW_FY26_countersigned copy.docx",
+    "line": 11
+   }
+  ],
+  "from": "turn 8",
+  "tok": "4.5",
+  "also": [
+   "summary line 132"
+  ]
+ },
+ {
+  "fid": "f20",
+  "claim": "31 :: So I built a cut list at the bottom of the tab — three options, one of which Kim has already said no to — and none of it is decided, which is why there's a placeholder cell down at row 31 whose only job is to keep the P&L from breaking whil",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Sheet3",
+    "a": "A35",
+    "v": "31",
+    "line": 729
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Sheet3",
+    "a": "A35",
+    "v": "31",
+    "line": 789
+   }
+  ],
+  "from": "turn 8",
+  "tok": "31"
+ },
+ {
+  "fid": "f21",
+  "claim": "$200K :: Not \"here are your nine lines filled in\" — \"Online Video $200K → your YouTube pre-roll line\" with the CTV component called out, and a place where I say no, split it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY26 A&P planning_ALL BRANDS_v11.xlsx",
+    "sheet": "FY26 by brand",
+    "a": "F9",
+    "v": "200000",
+    "line": 44
+   },
+   {
+    "file": "Under Sink Filt_BOM costing_RAJ_v11.xlsx",
+    "sheet": "VOLUME TIERS",
+    "a": "A5",
+    "v": "200000",
+    "line": 181
+   }
+  ],
+  "from": "turn 11",
+  "tok": "$200K",
+  "also": [
+   "summary line 85"
+  ]
+ },
+ {
+  "fid": "f22",
+  "claim": "24 :: Could you build out, in this working directory, the files as they'd actually exist at the moment *before* you start that Launch Budget pass — the September 24 one?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Sheet3",
+    "a": "A28",
+    "v": "24",
+    "line": 701
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Sheet3",
+    "a": "A28",
+    "v": "24",
+    "line": 761
+   }
+  ],
+  "from": "turn 12",
+  "tok": "24"
+ },
+ {
+  "fid": "f23",
+  "claim": "Ratio_SOW_FY26_countersigned copy.docx :: And `Ratio_SOW_FY26_countersigned copy.docx`, which is where the retainer sits — it's $45K a quarter, not a month, and I've written that in the margin because I get it wrong every time.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Ratio_SOW_FY26_countersigned copy.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Ratio_SOW_FY26_countersigned copy.docx"
+ },
+ {
+  "fid": "f24",
+  "claim": "$45K :: And `Ratio_SOW_FY26_countersigned copy.docx`, which is where the retainer sits — it's $45K a quarter, not a month, and I've written that in the margin because I get it wrong every time.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Launch Budget",
+    "a": "C8",
+    "v": "45000",
+    "line": 461
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Launch Budget",
+    "a": "C20",
+    "v": "45000",
+    "line": 515
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Launch Budget",
+    "a": "D20",
+    "v": "45000",
+    "line": 516
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Launch Budget",
+    "a": "E20",
+    "v": "45000",
+    "line": 517
+   }
+  ],
+  "from": "turn 12",
+  "tok": "$45K",
+  "also": [
+   "turn 17",
+   "summary line 129"
+  ]
+ },
+ {
+  "fid": "f25",
+  "claim": "FY26 A&P planning_ALL BRANDS_v11.xlsx :: **Unrelated but lives in the same folder**: `FY26 A&P planning_ALL BRANDS_v11.xlsx`, the portfolio-level ask across all brands.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "FY26 A&P planning_ALL BRANDS_v11.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "FY26 A&P planning_ALL BRANDS_v11.xlsx"
+ },
+ {
+  "fid": "f26",
+  "claim": "$405K :: If I'd worked off the table instead of the flowchart I'd have looked at a column called Q1 and put it in a column called Q1, and I'd have moved $405K into a quarter that's already closed.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_Media_Plan_v2_REV.pptx",
+    "line": 315
+   }
+  ],
+  "from": "turn 13",
+  "tok": "$405K",
+  "also": [
+   "turn 17",
+   "summary line 72",
+   "summary line 108",
+   "summary line 114"
+  ]
+ },
+ {
+  "fid": "f27",
+  "claim": "15 :: Can you regenerate slide 15 as the real thing — week-commencing columns across the flight, bars spanning multiple weeks, the dollar figure sitting once on the bar, including the cases you described (a bar with a burst-and-sustain pair, and ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Sheet3",
+    "a": "A19",
+    "v": "15",
+    "line": 665
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Sheet3",
+    "a": "A19",
+    "v": "15",
+    "line": 725
+   }
+  ],
+  "from": "turn 15",
+  "tok": "15",
+  "also": [
+   "turn 17",
+   "summary line 130"
+  ]
+ },
+ {
+  "fid": "f28",
+  "claim": "390 :: So I sit there with a calculator and do 390 × 10/14 = $278.6K to Q2, $111.4K to Q3, and I know that's wrong because it's a launch burst tied to the reset and the money is front-loaded inside its own flight.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_Media_Plan_v2_REV.pptx",
+    "line": 239
+   }
+  ],
+  "from": "turn 15",
+  "tok": "390",
+  "also": [
+   "summary line 75"
+  ]
+ },
+ {
+  "fid": "f29",
+  "claim": "$120K :: Programmatic Display has a bar and no number on it at all, so the only place that line exists is the summary table on the next slide, at $120K, and the table is by calendar quarter, so I've got a number in the wrong calendar with no flight ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Launch Budget",
+    "a": "D7",
+    "v": "120000",
+    "line": 456
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Launch Budget",
+    "a": "C17",
+    "v": "120000",
+    "line": 497
+   }
+  ],
+  "from": "turn 15",
+  "tok": "$120K",
+  "also": [
+   "turn 17",
+   "summary line 105",
+   "summary line 106",
+   "summary line 108",
+   "summary line 126"
+  ]
+ },
+ {
+  "fid": "f30",
+  "claim": "$175K :: Their $175K is a forecast, not a commitment I'm placing through them.\n10.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_Media_Plan_v2_REV.pptx",
+    "line": 233
+   },
+   {
+    "file": "US3_Media_Plan_v2_REV.pptx",
+    "line": 310
+   }
+  ],
+  "from": "turn 17",
+  "tok": "$175K",
+  "also": [
+   "summary line 98"
+  ]
+ },
+ {
+  "fid": "f31",
+  "claim": "10 :: Their $175K is a forecast, not a commitment I'm placing through them.\n10.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Sheet3",
+    "a": "A14",
+    "v": "10",
+    "line": 645
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Sheet3",
+    "a": "A14",
+    "v": "10",
+    "line": 705
+   },
+   {
+    "file": "Under Sink Filt_BOM costing_RAJ_v11.xlsx",
+    "sheet": "BOM_US3_v11",
+    "a": "A15",
+    "v": "10",
+    "line": 92
+   }
+  ],
+  "from": "turn 17",
+  "tok": "10",
+  "also": [
+   "summary line 76"
+  ]
+ },
+ {
+  "fid": "f32",
+  "claim": "120 :: Whether 120 is live or a stale placeholder is genuinely unknown — it was a stale placeholder in the last round.\n12.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Ratio_SOW_FY26_countersigned copy.docx",
+    "line": 12
+   },
+   {
+    "file": "Ratio_SOW_FY26_countersigned copy.docx",
+    "line": 37
+   },
+   {
+    "file": "US3_Media_Plan_v2_REV.pptx",
+    "line": 309
+   },
+   {
+    "file": "US3_Media_Plan_v2_REV.pptx",
+    "line": 311
+   },
+   {
+    "file": "US3_Media_Plan_v2_REV.pptx",
+    "line": 312
+   },
+   {
+    "file": "US3_Media_Plan_v2_REV.pptx",
+    "line": 313
+   }
+  ],
+  "from": "turn 17",
+  "tok": "120"
+ },
+ {
+  "fid": "f33",
+  "claim": "13 :: That gap must not be closed by inventing a number or by trusting whichever total looks tidier.\n13.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Sheet3",
+    "a": "A17",
+    "v": "13",
+    "line": 657
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Sheet3",
+    "a": "A17",
+    "v": "13",
+    "line": 717
+   },
+   {
+    "file": "Under Sink Filt_BOM costing_RAJ_v11.xlsx",
+    "sheet": "BOM_US3_v11",
+    "a": "A18",
+    "v": "13",
+    "line": 117
+   }
+  ],
+  "from": "turn 17",
+  "tok": "13",
+  "also": [
+   "summary line 90"
+  ]
+ },
+ {
+  "fid": "f34",
+  "claim": "16 :: **Cells that must not be touched**\n16.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Sheet3",
+    "a": "A20",
+    "v": "16",
+    "line": 669
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Sheet3",
+    "a": "A20",
+    "v": "16",
+    "line": 729
+   }
+  ],
+  "from": "turn 17",
+  "tok": "16",
+  "also": [
+   "summary line 70",
+   "summary line 128"
+  ]
+ },
+ {
+  "fid": "f35",
+  "claim": "18 :: Blank is a state, not a gap.\n18.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Sheet3",
+    "a": "A22",
+    "v": "18",
+    "line": 677
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Sheet3",
+    "a": "A22",
+    "v": "18",
+    "line": 737
+   }
+  ],
+  "from": "turn 17",
+  "tok": "18"
+ },
+ {
+  "fid": "f36",
+  "claim": "20 :: The retainer is $45K per *quarter*, which I get wrong every time — it's why I wrote it in the margin.\n20.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Sheet3",
+    "a": "A24",
+    "v": "20",
+    "line": 685
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Sheet3",
+    "a": "A24",
+    "v": "20",
+    "line": 745
+   }
+  ],
+  "from": "turn 17",
+  "tok": "20"
+ },
+ {
+  "fid": "f37",
+  "claim": "21 :: **And after the fill is correct, it's still not done**\n21.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Sheet3",
+    "a": "A25",
+    "v": "21",
+    "line": 689
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Sheet3",
+    "a": "A25",
+    "v": "21",
+    "line": 749
+   }
+  ],
+  "from": "turn 17",
+  "tok": "21",
+  "also": [
+   "summary line 144"
+  ]
+ },
+ {
+  "fid": "f38",
+  "claim": "23 :: The output of this task is a problem, not an answer, and the resolution is a cut list I haven't decided.\n23.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Sheet3",
+    "a": "A27",
+    "v": "23",
+    "line": 697
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Sheet3",
+    "a": "A27",
+    "v": "23",
+    "line": 757
+   }
+  ],
+  "from": "turn 17",
+  "tok": "23"
+ },
+ {
+  "fid": "f39",
+  "claim": "40 :: The three things I'm taking away: typing is 40 minutes of a 4-hour job, so extraction alone saves the cheapest part; silent mapping is worse than no mapping, and unmappable material belongs in a visible pile rather than a plausible cell; an",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_Media_Plan_v2_REV.pptx",
+    "line": 95
+   },
+   {
+    "file": "US3_Media_Plan_v2_REV.pptx",
+    "line": 310
+   },
+   {
+    "file": "US3_Media_Plan_v2_REV.pptx",
+    "line": 311
+   },
+   {
+    "file": "US3_Media_Plan_v2_REV.pptx",
+    "line": 359
+   }
+  ],
+  "from": "turn 18",
+  "tok": "40"
+ },
+ {
+  "fid": "f40",
+  "claim": "140 :: - Paid Social carries a **burst-and-sustain pair (140 then 90)** — two figures, so the shape is knowable",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_Media_Plan_v2_REV.pptx",
+    "line": 228
+   }
+  ],
+  "from": "summary line 80",
+  "tok": "140"
+ },
+ {
+  "fid": "f41",
+  "claim": "30 :: - \"Creator & Advocacy\" **includes ~30% paid social amplification** (slide 13), bought as social but",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Sheet3",
+    "a": "A34",
+    "v": "30",
+    "line": 725
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Sheet3",
+    "a": "A34",
+    "v": "30",
+    "line": 785
+   }
+  ],
+  "from": "summary line 90",
+  "tok": "30"
+ },
+ {
+  "fid": "f42",
+  "claim": "17 :: - Slide 17 recommends **holding 8% of working budget unallocated**.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Sheet3",
+    "a": "A21",
+    "v": "17",
+    "line": 673
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Sheet3",
+    "a": "A21",
+    "v": "17",
+    "line": 733
+   }
+  ],
+  "from": "summary line 113",
+  "tok": "17"
+ },
+ {
+  "fid": "f43",
+  "claim": "$48K :: photo+video shoot ($95K), packaging design ($48K), agency retainer, trade show (KBIS).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Launch Budget",
+    "a": "C19",
+    "v": "48000",
+    "line": 464
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Launch Budget",
+    "a": "C19",
+    "v": "48000",
+    "line": 509
+   }
+  ],
+  "from": "summary line 127",
+  "tok": "$48K"
+ },
+ {
+  "fid": "f44",
+  "claim": "2.2 :: SOW section 2.2 says \"invoiced monthly",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ratio_SOW_FY26_countersigned copy.docx",
+    "line": 12
+   }
+  ],
+  "from": "summary line 129",
+  "tok": "2.2"
+ },
+ {
+  "fid": "f45",
+  "claim": "2.1 :: - The **4.5% commission model is dead** (SOW 2.1, effective 1 Jan 2025) — there is nothing to back out of",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Under Sink Filt_BOM costing_RAJ_v11.xlsx",
+    "sheet": "BOM_US3_v11",
+    "a": "G22",
+    "v": "2.1",
+    "line": 135
+   }
+  ],
+  "from": "summary line 132",
+  "tok": "2.1"
+ },
+ {
+  "fid": "f46",
+  "claim": "$2.45M :: - A correct fill totals **~$2.76M against Kim's approved ceiling of $2.45M** — over by ~$310K.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY26 A&P planning_ALL BRANDS_v11.xlsx",
+    "sheet": "FY26 by brand",
+    "a": "C8",
+    "v": "2450000",
+    "line": 36
+   }
+  ],
+  "from": "summary line 140",
+  "tok": "$2.45M"
+ },
+ {
+  "fid": "f47",
+  "claim": "$310K :: - A correct fill totals **~$2.76M against Kim's approved ceiling of $2.45M** — over by ~$310K.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "US2 Launch A&P_plan vs actual_FY24.xlsx",
+    "sheet": "A&P plan vs act",
+    "a": "B7",
+    "v": "310000",
+    "line": 20
+   }
+  ],
+  "from": "summary line 140",
+  "tok": "$310K"
+ },
+ {
+  "fid": "f48",
+  "claim": "=SUM(B6:D6)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "E6",
+    "v": "=SUM(B6:D6)",
+    "line": 16,
+    "f": "SUM(B6:D6)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "E6",
+    "v": "=SUM(B6:D6)",
+    "line": 16,
+    "f": "SUM(B6:D6)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(B6:D6)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f49",
+  "claim": "=SUM(B7:D7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "E7",
+    "v": "=SUM(B7:D7)",
+    "line": 21,
+    "f": "SUM(B7:D7)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "E7",
+    "v": "=SUM(B7:D7)",
+    "line": 21,
+    "f": "SUM(B7:D7)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(B7:D7)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f50",
+  "claim": "=SUM(B8:D8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "E8",
+    "v": "=SUM(B8:D8)",
+    "line": 26,
+    "f": "SUM(B8:D8)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "E8",
+    "v": "=SUM(B8:D8)",
+    "line": 26,
+    "f": "SUM(B8:D8)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(B8:D8)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f51",
+  "claim": "=SUM(B9:D9)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "E9",
+    "v": "=SUM(B9:D9)",
+    "line": 31,
+    "f": "SUM(B9:D9)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "E9",
+    "v": "=SUM(B9:D9)",
+    "line": 31,
+    "f": "SUM(B9:D9)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(B9:D9)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f52",
+  "claim": "=B9/B8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "B10",
+    "v": "=B9/B8",
+    "line": 33,
+    "f": "B9/B8"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "B10",
+    "v": "=B9/B8",
+    "line": 33,
+    "f": "B9/B8"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B9/B8",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f53",
+  "claim": "=C9/C8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "C10",
+    "v": "=C9/C8",
+    "line": 34,
+    "f": "C9/C8"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "C10",
+    "v": "=C9/C8",
+    "line": 34,
+    "f": "C9/C8"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=C9/C8",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f54",
+  "claim": "=D9/D8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "D10",
+    "v": "=D9/D8",
+    "line": 35,
+    "f": "D9/D8"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "D10",
+    "v": "=D9/D8",
+    "line": 35,
+    "f": "D9/D8"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D9/D8",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f55",
+  "claim": "=E9/E8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "E10",
+    "v": "=E9/E8",
+    "line": 36,
+    "f": "E9/E8"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "E10",
+    "v": "=E9/E8",
+    "line": 36,
+    "f": "E9/E8"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=E9/E8",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f56",
+  "claim": "=SUM(B11:D11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "E11",
+    "v": "=SUM(B11:D11)",
+    "line": 41,
+    "f": "SUM(B11:D11)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(B11:D11)"
+ },
+ {
+  "fid": "f57",
+  "claim": "=B9-B11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "B12",
+    "v": "=B9-B11",
+    "line": 42,
+    "f": "B9-B11"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "B12",
+    "v": "=B9-B11",
+    "line": 43,
+    "f": "B9-B11"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B9-B11",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f58",
+  "claim": "=C9-C11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "C12",
+    "v": "=C9-C11",
+    "line": 43,
+    "f": "C9-C11"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "C12",
+    "v": "=C9-C11",
+    "line": 44,
+    "f": "C9-C11"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=C9-C11",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f59",
+  "claim": "=D9-D11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "D12",
+    "v": "=D9-D11",
+    "line": 44,
+    "f": "D9-D11"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "D12",
+    "v": "=D9-D11",
+    "line": 45,
+    "f": "D9-D11"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D9-D11",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f60",
+  "claim": "=SUM(B12:D12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "E12",
+    "v": "=SUM(B12:D12)",
+    "line": 45,
+    "f": "SUM(B12:D12)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "E12",
+    "v": "=SUM(B12:D12)",
+    "line": 46,
+    "f": "SUM(B12:D12)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(B12:D12)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f61",
+  "claim": "=NPV(0.11,B12*1000,C12*1000,D12*1000)-B14-B19",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "B22",
+    "v": "=NPV(0.11,B12*1000,C12*1000,D12*1000)-B14-B19",
+    "line": 66,
+    "f": "NPV(0.11,B12*1000,C12*1000,D12*1000)-B14-B19"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Gate3 Summary",
+    "a": "B22",
+    "v": "=NPV(0.11,B12*1000,C12*1000,D12*1000)-B14-B19",
+    "line": 67,
+    "f": "NPV(0.11,B12*1000,C12*1000,D12*1000)-B14-B19"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=NPV(0.11,B12*1000,C12*1000,D12*1000)-B14-B19",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f62",
+  "claim": "=SUM(C6:C11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "3yr P&L",
+    "a": "C12",
+    "v": "=SUM(C6:C11)",
+    "line": 133,
+    "f": "SUM(C6:C11)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "3yr P&L",
+    "a": "C12",
+    "v": "=SUM(C6:C11)",
+    "line": 134,
+    "f": "SUM(C6:C11)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(C6:C11)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f63",
+  "claim": "=SUM(D6:D11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "3yr P&L",
+    "a": "D12",
+    "v": "=SUM(D6:D11)",
+    "line": 134,
+    "f": "SUM(D6:D11)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "3yr P&L",
+    "a": "D12",
+    "v": "=SUM(D6:D11)",
+    "line": 135,
+    "f": "SUM(D6:D11)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(D6:D11)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f64",
+  "claim": "=SUM(E6:E11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "3yr P&L",
+    "a": "E12",
+    "v": "=SUM(E6:E11)",
+    "line": 135,
+    "f": "SUM(E6:E11)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "3yr P&L",
+    "a": "E12",
+    "v": "=SUM(E6:E11)",
+    "line": 136,
+    "f": "SUM(E6:E11)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(E6:E11)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f65",
+  "claim": "=SUM(C12:C15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "3yr P&L",
+    "a": "C17",
+    "v": "=SUM(C12:C15)",
+    "line": 157,
+    "f": "SUM(C12:C15)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "3yr P&L",
+    "a": "C17",
+    "v": "=SUM(C12:C15)",
+    "line": 159,
+    "f": "SUM(C12:C15)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(C12:C15)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f66",
+  "claim": "=SUM(D12:D15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "3yr P&L",
+    "a": "D17",
+    "v": "=SUM(D12:D15)",
+    "line": 158,
+    "f": "SUM(D12:D15)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "3yr P&L",
+    "a": "D17",
+    "v": "=SUM(D12:D15)",
+    "line": 160,
+    "f": "SUM(D12:D15)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(D12:D15)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f67",
+  "claim": "=SUM(E12:E15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "3yr P&L",
+    "a": "E17",
+    "v": "=SUM(E12:E15)",
+    "line": 159,
+    "f": "SUM(E12:E15)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "3yr P&L",
+    "a": "E17",
+    "v": "=SUM(E12:E15)",
+    "line": 161,
+    "f": "SUM(E12:E15)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(E12:E15)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f68",
+  "claim": "=C16/C12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "3yr P&L",
+    "a": "C18",
+    "v": "=C16/C12",
+    "line": 161,
+    "f": "C16/C12"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "3yr P&L",
+    "a": "C18",
+    "v": "=C16/C12",
+    "line": 163,
+    "f": "C16/C12"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=C16/C12",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f69",
+  "claim": "=D16/D12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "3yr P&L",
+    "a": "D18",
+    "v": "=D16/D12",
+    "line": 162,
+    "f": "D16/D12"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "3yr P&L",
+    "a": "D18",
+    "v": "=D16/D12",
+    "line": 164,
+    "f": "D16/D12"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D16/D12",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f70",
+  "claim": "=E16/E12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "3yr P&L",
+    "a": "E18",
+    "v": "=E16/E12",
+    "line": 163,
+    "f": "E16/E12"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "3yr P&L",
+    "a": "E18",
+    "v": "=E16/E12",
+    "line": 165,
+    "f": "E16/E12"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=E16/E12",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f71",
+  "claim": "=C16-C19-C20+C21-C22",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "3yr P&L",
+    "a": "C24",
+    "v": "=C16-C19-C20+C21-C22",
+    "line": 186,
+    "f": "C16-C19-C20+C21-C22"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "3yr P&L",
+    "a": "C24",
+    "v": "=C16-C19-C20+C21-C22",
+    "line": 187,
+    "f": "C16-C19-C20+C21-C22"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=C16-C19-C20+C21-C22",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f72",
+  "claim": "=D16-D19-D20+D21-D22",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "3yr P&L",
+    "a": "D24",
+    "v": "=D16-D19-D20+D21-D22",
+    "line": 187,
+    "f": "D16-D19-D20+D21-D22"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "3yr P&L",
+    "a": "D24",
+    "v": "=D16-D19-D20+D21-D22",
+    "line": 188,
+    "f": "D16-D19-D20+D21-D22"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D16-D19-D20+D21-D22",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f73",
+  "claim": "=E16-E19-E20+E21-E22",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "3yr P&L",
+    "a": "E24",
+    "v": "=E16-E19-E20+E21-E22",
+    "line": 188,
+    "f": "E16-E19-E20+E21-E22"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "3yr P&L",
+    "a": "E24",
+    "v": "=E16-E19-E20+E21-E22",
+    "line": 189,
+    "f": "E16-E19-E20+E21-E22"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=E16-E19-E20+E21-E22",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f74",
+  "claim": "=SUM(C6:C13)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Volume Build",
+    "a": "C15",
+    "v": "=SUM(C6:C13)",
+    "line": 268,
+    "f": "SUM(C6:C13)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Volume Build",
+    "a": "C15",
+    "v": "=SUM(C6:C13)",
+    "line": 267,
+    "f": "SUM(C6:C13)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(C6:C13)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f75",
+  "claim": "=SUM(D6:D13)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Volume Build",
+    "a": "D15",
+    "v": "=SUM(D6:D13)",
+    "line": 269,
+    "f": "SUM(D6:D13)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Volume Build",
+    "a": "D15",
+    "v": "=SUM(D6:D13)",
+    "line": 268,
+    "f": "SUM(D6:D13)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(D6:D13)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f76",
+  "claim": "=SUM(E6:E13)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Volume Build",
+    "a": "E15",
+    "v": "=SUM(E6:E13)",
+    "line": 270,
+    "f": "SUM(E6:E13)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Volume Build",
+    "a": "E15",
+    "v": "=SUM(E6:E13)",
+    "line": 269,
+    "f": "SUM(E6:E13)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(E6:E13)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f77",
+  "claim": "=C15+C17",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Volume Build",
+    "a": "C24",
+    "v": "=C15+C17",
+    "line": 285,
+    "f": "C15+C17"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=C15+C17"
+ },
+ {
+  "fid": "f78",
+  "claim": "=D15+D17",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Volume Build",
+    "a": "D24",
+    "v": "=D15+D17",
+    "line": 286,
+    "f": "D15+D17"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D15+D17"
+ },
+ {
+  "fid": "f79",
+  "claim": "=E15+E17",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Volume Build",
+    "a": "E24",
+    "v": "=E15+E17",
+    "line": 287,
+    "f": "E15+E17"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=E15+E17"
+ },
+ {
+  "fid": "f80",
+  "claim": "=B5+C5*3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Price Ladder",
+    "a": "D5",
+    "v": "=B5+C5*3",
+    "line": 309,
+    "f": "B5+C5*3"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Price Ladder",
+    "a": "D5",
+    "v": "=B5+C5*3",
+    "line": 319,
+    "f": "B5+C5*3"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B5+C5*3",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f81",
+  "claim": "=B6+C6*3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Price Ladder",
+    "a": "D6",
+    "v": "=B6+C6*3",
+    "line": 315,
+    "f": "B6+C6*3"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Price Ladder",
+    "a": "D6",
+    "v": "=B6+C6*3",
+    "line": 325,
+    "f": "B6+C6*3"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B6+C6*3",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f82",
+  "claim": "=B7+C7*3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Price Ladder",
+    "a": "D7",
+    "v": "=B7+C7*3",
+    "line": 321,
+    "f": "B7+C7*3"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Price Ladder",
+    "a": "D7",
+    "v": "=B7+C7*3",
+    "line": 331,
+    "f": "B7+C7*3"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B7+C7*3",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f83",
+  "claim": "=B8+C8*3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Price Ladder",
+    "a": "D8",
+    "v": "=B8+C8*3",
+    "line": 327,
+    "f": "B8+C8*3"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Price Ladder",
+    "a": "D8",
+    "v": "=B8+C8*3",
+    "line": 337,
+    "f": "B8+C8*3"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B8+C8*3",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f84",
+  "claim": "=B9+C9*3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Price Ladder",
+    "a": "D9",
+    "v": "=B9+C9*3",
+    "line": 333,
+    "f": "B9+C9*3"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Price Ladder",
+    "a": "D9",
+    "v": "=B9+C9*3",
+    "line": 343,
+    "f": "B9+C9*3"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B9+C9*3",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f85",
+  "claim": "=B10+C10*3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Price Ladder",
+    "a": "D10",
+    "v": "=B10+C10*3",
+    "line": 339,
+    "f": "B10+C10*3"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Price Ladder",
+    "a": "D10",
+    "v": "=B10+C10*3",
+    "line": 349,
+    "f": "B10+C10*3"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B10+C10*3",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f86",
+  "claim": "=B12+C12*3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Price Ladder",
+    "a": "D12",
+    "v": "=B12+C12*3",
+    "line": 345,
+    "f": "B12+C12*3"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Price Ladder",
+    "a": "D12",
+    "v": "=B12+C12*3",
+    "line": 355,
+    "f": "B12+C12*3"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B12+C12*3",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f87",
+  "claim": "=B13+C13*3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Price Ladder",
+    "a": "D13",
+    "v": "=B13+C13*3",
+    "line": 352,
+    "f": "B13+C13*3"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Price Ladder",
+    "a": "D13",
+    "v": "=B13+C13*3",
+    "line": 362,
+    "f": "B13+C13*3"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B13+C13*3",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f88",
+  "claim": "=B14+C14*3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Price Ladder",
+    "a": "D14",
+    "v": "=B14+C14*3",
+    "line": 367,
+    "f": "B14+C14*3"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B14+C14*3"
+ },
+ {
+  "fid": "f89",
+  "claim": "=SUM(B4:B7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "COGS Tiers",
+    "a": "B8",
+    "v": "=SUM(B4:B7)",
+    "line": 380,
+    "f": "SUM(B4:B7)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "COGS Tiers",
+    "a": "B8",
+    "v": "=SUM(B4:B7)",
+    "line": 398,
+    "f": "SUM(B4:B7)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(B4:B7)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f90",
+  "claim": "=SUM(C4:C12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Launch Budget",
+    "a": "C14",
+    "v": "=SUM(C4:C12)",
+    "line": 450,
+    "f": "SUM(C4:C12)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Launch Budget",
+    "a": "C14",
+    "v": "=SUM(C4:C12)",
+    "line": 489,
+    "f": "SUM(C4:C12)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(C4:C12)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f91",
+  "claim": "=SUM(D4:D12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Launch Budget",
+    "a": "D14",
+    "v": "=SUM(D4:D12)",
+    "line": 451,
+    "f": "SUM(D4:D12)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Launch Budget",
+    "a": "D14",
+    "v": "=SUM(D4:D12)",
+    "line": 490,
+    "f": "SUM(D4:D12)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(D4:D12)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f92",
+  "claim": "=SUM(E4:E12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Launch Budget",
+    "a": "E14",
+    "v": "=SUM(E4:E12)",
+    "line": 452,
+    "f": "SUM(E4:E12)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Launch Budget",
+    "a": "E14",
+    "v": "=SUM(E4:E12)",
+    "line": 491,
+    "f": "SUM(E4:E12)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(E4:E12)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f93",
+  "claim": "=SUM(F4:F12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Launch Budget",
+    "a": "F14",
+    "v": "=SUM(F4:F12)",
+    "line": 453,
+    "f": "SUM(F4:F12)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Launch Budget",
+    "a": "F14",
+    "v": "=SUM(F4:F12)",
+    "line": 492,
+    "f": "SUM(F4:F12)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(F4:F12)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f94",
+  "claim": "=SUM(C17:C21)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Launch Budget",
+    "a": "C23",
+    "v": "=SUM(C17:C21)",
+    "line": 476,
+    "f": "SUM(C17:C21)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Launch Budget",
+    "a": "C23",
+    "v": "=SUM(C17:C21)",
+    "line": 525,
+    "f": "SUM(C17:C21)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(C17:C21)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f95",
+  "claim": "=SUM(D17:D21)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Launch Budget",
+    "a": "D23",
+    "v": "=SUM(D17:D21)",
+    "line": 477,
+    "f": "SUM(D17:D21)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Launch Budget",
+    "a": "D23",
+    "v": "=SUM(D17:D21)",
+    "line": 526,
+    "f": "SUM(D17:D21)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(D17:D21)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f96",
+  "claim": "=SUM(E17:E21)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Launch Budget",
+    "a": "E23",
+    "v": "=SUM(E17:E21)",
+    "line": 478,
+    "f": "SUM(E17:E21)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Launch Budget",
+    "a": "E23",
+    "v": "=SUM(E17:E21)",
+    "line": 527,
+    "f": "SUM(E17:E21)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(E17:E21)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f97",
+  "claim": "=SUM(F17:F21)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Launch Budget",
+    "a": "F23",
+    "v": "=SUM(F17:F21)",
+    "line": 479,
+    "f": "SUM(F17:F21)"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Launch Budget",
+    "a": "F23",
+    "v": "=SUM(F17:F21)",
+    "line": 528,
+    "f": "SUM(F17:F21)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(F17:F21)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f98",
+  "claim": "=F14+F23",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "US3_BusinessCase_v6_JL.xlsx",
+    "sheet": "Launch Budget",
+    "a": "F25",
+    "v": "=F14+F23",
+    "line": 481,
+    "f": "F14+F23"
+   },
+   {
+    "file": "US3_BusinessCase_v7_JL_10-14 (2).xlsx",
+    "sheet": "Launch Budget",
+    "a": "F25",
+    "v": "=F14+F23",
+    "line": 530,
+    "f": "F14+F23"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=F14+F23",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f99",
+  "claim": "=E5-D5*11.9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Filter refill model_US2_US3_JL.xlsx",
+    "sheet": "US3 cohort",
+    "a": "F5",
+    "v": "=E5-D5*11.9",
+    "line": 255,
+    "f": "E5-D5*11.9"
+   }
+  ],
+  "from": "tool_call 7",
+  "tok": "=E5-D5*11.9"
+ },
+ {
+  "fid": "f100",
+  "claim": "=F5/E5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Filter refill model_US2_US3_JL.xlsx",
+    "sheet": "US3 cohort",
+    "a": "G5",
+    "v": "=F5/E5",
+    "line": 256,
+    "f": "F5/E5"
+   }
+  ],
+  "from": "tool_call 7",
+  "tok": "=F5/E5"
+ },
+ {
+  "fid": "f101",
+  "claim": "=C5+B6*0.92",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Filter refill model_US2_US3_JL.xlsx",
+    "sheet": "US3 cohort",
+    "a": "C6",
+    "v": "=C5+B6*0.92",
+    "line": 260,
+    "f": "C5+B6*0.92"
+   }
+  ],
+  "from": "tool_call 7",
+  "tok": "=C5+B6*0.92"
+ },
+ {
+  "fid": "f102",
+  "claim": "=F6/E6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Filter refill model_US2_US3_JL.xlsx",
+    "sheet": "US3 cohort",
+    "a": "G6",
+    "v": "=F6/E6",
+    "line": 264,
+    "f": "F6/E6"
+   }
+  ],
+  "from": "tool_call 7",
+  "tok": "=F6/E6"
+ },
+ {
+  "fid": "f103",
+  "claim": "=C6+B7*0.92",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Filter refill model_US2_US3_JL.xlsx",
+    "sheet": "US3 cohort",
+    "a": "C7",
+    "v": "=C6+B7*0.92",
+    "line": 268,
+    "f": "C6+B7*0.92"
+   }
+  ],
+  "from": "tool_call 7",
+  "tok": "=C6+B7*0.92"
+ },
+ {
+  "fid": "f104",
+  "claim": "=E7-D7*11.9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Filter refill model_US2_US3_JL.xlsx",
+    "sheet": "US3 cohort",
+    "a": "F7",
+    "v": "=E7-D7*11.9",
+    "line": 271,
+    "f": "E7-D7*11.9"
+   }
+  ],
+  "from": "tool_call 7",
+  "tok": "=E7-D7*11.9"
+ },
+ {
+  "fid": "f105",
+  "claim": "=F7/E7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Filter refill model_US2_US3_JL.xlsx",
+    "sheet": "US3 cohort",
+    "a": "G7",
+    "v": "=F7/E7",
+    "line": 272,
+    "f": "F7/E7"
+   }
+  ],
+  "from": "tool_call 7",
+  "tok": "=F7/E7"
+ },
+ {
+  "fid": "f106",
+  "claim": "=SUM(F5:F7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Filter refill model_US2_US3_JL.xlsx",
+    "sheet": "US3 cohort",
+    "a": "B9",
+    "v": "=SUM(F5:F7)",
+    "line": 274,
+    "f": "SUM(F5:F7)"
+   }
+  ],
+  "from": "tool_call 7",
+  "tok": "=SUM(F5:F7)"
+ },
+ {
+  "fid": "f107",
+  "claim": "=SUM(B5:B12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FY26 A&P planning_ALL BRANDS_v11.xlsx",
+    "sheet": "FY26 by brand",
+    "a": "B14",
+    "v": "=SUM(B5:B12)",
+    "line": 66,
+    "f": "SUM(B5:B12)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(B5:B12)"
+ },
+ {
+  "fid": "f108",
+  "claim": "=SUM(C5:C12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FY26 A&P planning_ALL BRANDS_v11.xlsx",
+    "sheet": "FY26 by brand",
+    "a": "C14",
+    "v": "=SUM(C5:C12)",
+    "line": 67,
+    "f": "SUM(C5:C12)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(C5:C12)"
+ },
+ {
+  "fid": "f109",
+  "claim": "=SUM(E5:E12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FY26 A&P planning_ALL BRANDS_v11.xlsx",
+    "sheet": "FY26 by brand",
+    "a": "E14",
+    "v": "=SUM(E5:E12)",
+    "line": 68,
+    "f": "SUM(E5:E12)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(E5:E12)"
+ },
+ {
+  "fid": "f110",
+  "claim": "=SUM(F5:F12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FY26 A&P planning_ALL BRANDS_v11.xlsx",
+    "sheet": "FY26 by brand",
+    "a": "F14",
+    "v": "=SUM(F5:F12)",
+    "line": 69,
+    "f": "SUM(F5:F12)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(F5:F12)"
+ }
+]

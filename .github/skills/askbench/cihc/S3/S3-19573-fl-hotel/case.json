@@ -1,0 +1,34 @@
+{
+ "id": "S3-19573-fl-hotel",
+ "phase": "S3",
+ "kind": "huge-file grounding",
+ "derivedFrom": "soc-13-2099.01_task-19573_cv-b211f656",
+ "inputs": [
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-13-2099.01_task-19573_cv-b211f656/files/MA_427_facility_scores_US_2024Q3_delivery.csv"
+ ],
+ "turns": [
+  {
+   "phase": "final",
+   "query": "In MA_427_facility_scores_US_2024Q3_delivery.csv, for Hotel facilities in state FL: how many facilities are there, what is the sum of score_composite, and which facility_id has the highest score_composite? Put the answer in sheet Answer (columns Metric, Value, Source cells) and cite the source file rows.",
+   "artifact": "primary=answer.xlsx"
+  }
+ ],
+ "requiredGroundedTruth": {
+  "table": "ma_427_facility_scores_us_2024q3_delivery_csv",
+  "tableRows": 78422,
+  "filter": "state='FL' AND facility_type='Hotel'",
+  "sourceRows": [
+   "MA_427_facility_scores_US_2024Q3_delivery.csv row 75379"
+  ],
+  "headerRow": 1
+ },
+ "source_mb": 12.48,
+ "parse": {
+  "tool": "bin2md --corpus",
+  "case_source_mb": 12.7,
+  "secs": 6.77,
+  "db_mb": 24.2,
+  "rc": 0
+ },
+ "grade": "grade_case.py --ground-truth gold.json --phase final --artifact primary=answer.xlsx"
+}

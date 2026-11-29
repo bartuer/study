@@ -1,0 +1,1 @@
+[{"qid":"cd17_spreadsheet-bench_378-q1","jclass":"J5","sql":"SELECT i.rowid AS _row_i, s1.rowid AS _row_s1, s2.rowid AS _row_s2, i.s_n, s1.item AS sheet1_item, s2.item AS sheet2_item, i.item AS replacement_item FROM _2_302_1_input_xlsx_items AS i JOIN _2_302_1_input_xlsx_sheet1 AS s1 ON s1.s_n = i.s_n LEFT JOIN _2_302_1_input_xlsx_sheet2 AS s2 ON s2.s_n = i.s_n ORDER BY i.s_n"}]

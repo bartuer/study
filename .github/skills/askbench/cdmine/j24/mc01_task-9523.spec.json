@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc01_task-9523-q1",
+    "jclass": "J1",
+    "query": "For each housekeeping metric shared by the May 20, 2024 and May 19, 2025 weekly schedules, show the Monday value in each year.",
+    "sql": "SELECT y24.rowid AS _row_y24, y25.rowid AS _row_y25, y24.c1 AS metric, y24.mon AS monday_2024, y25.mon_5_19 AS monday_2025 FROM hskp_schedule_master_2024_xlsx_week_of_5_20 AS y24 JOIN hskp_schedule_master_2025_xlsx_wk_5_19 AS y25 ON y25.c1 = y24.c1 ORDER BY y24.rowid"
+  }
+]

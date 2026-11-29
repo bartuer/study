@@ -1,0 +1,217 @@
+[
+ {
+  "tok": "53",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "61",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$125",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SLR_KMP v2",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "9,750.00",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "APV885998",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HO237655?",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "NRP88190",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "038",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$125",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "APV885998",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HO237655?",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "NRP88190",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "038",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "80",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Jan (2)",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Dana Q2",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Oct24 old fmt",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "APV885998",
+  "from": "summary line 47",
+  "why": "unresolved"
+ },
+ {
+  "tok": "NRP88190",
+  "from": "summary line 47",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HO237655?",
+  "from": "summary line 49",
+  "why": "unresolved"
+ },
+ {
+  "tok": "038",
+  "from": "summary line 50",
+  "why": "unresolved"
+ },
+ {
+  "tok": "80",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Oct24 old fmt",
+  "from": "summary line 69",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Oct24 old fmt",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Jan (2)",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Jan",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Dana Q2",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Jan (2)",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Lookups",
+  "from": "summary line 81",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,342 @@
+[
+ {
+  "tok": "T9-T11",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T7-T10",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T9-T11",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "23",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "50",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T7-T10",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3890",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "L4-S1",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "L3-L5",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,600",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "L4-S1",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T5-T8",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T7-T10",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T8-T11",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4000",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "37.5",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "L3-L5",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4000",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6110",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5174",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4651",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "50",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4500",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "23",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T4-T7",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T8-T10",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T8-T10",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T4-T7",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T8-T10",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "L1-L2",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T11-L1",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T7-T10",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T9-T11",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "550",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "45",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "old format",
+  "from": "summary line 56",
+  "why": "unresolved"
+ },
+ {
+  "tok": "37.5",
+  "from": "summary line 56",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ReTx Log",
+  "from": "summary line 59",
+  "why": "unresolved"
+ },
+ {
+  "tok": "old format",
+  "from": "summary line 59",
+  "why": "unresolved"
+ },
+ {
+  "tok": "50",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6110",
+  "from": "summary line 67",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5174",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4651",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4500",
+  "from": "summary line 73",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cord constraints ref",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4500",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ReTx Log",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T4-T7",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T8-T10",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "13",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T11-L1",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T7-T10",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T9-T11",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "45",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "550",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "45",
+  "from": "summary line 91",
+  "why": "unresolved"
+ }
+]

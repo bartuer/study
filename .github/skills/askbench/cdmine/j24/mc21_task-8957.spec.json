@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc21_task-8957-q1",
+    "jclass": "J1",
+    "query": "For each county code represented in the 2024 Q3 community health survey, show its survey region plus the county name and highest-residence-ratio ZIP from the geographic crosswalk.",
+    "sql": "SELECT s.rowid AS _row_s, x.rowid AS _row_x, s.fips, s.region, x.county_name, x.zip, x.res_ratio FROM chws24q3_analysis_file_csv AS s JOIN county_zip_xwalk_2023_xlsx_xwalk AS x ON CAST(x.fips AS INTEGER) = s.fips AND x.rowid = (SELECT x2.rowid FROM county_zip_xwalk_2023_xlsx_xwalk AS x2 WHERE CAST(x2.fips AS INTEGER) = s.fips ORDER BY x2.res_ratio DESC, x2.rowid LIMIT 1) WHERE s.rowid = (SELECT MIN(s2.rowid) FROM chws24q3_analysis_file_csv AS s2 WHERE s2.fips = s.fips) ORDER BY s.fips"
+  }
+]

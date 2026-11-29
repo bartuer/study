@@ -1,0 +1,8 @@
+[
+ {
+  "qid": "mc39_task-10885-q1",
+  "jclass": "J1",
+  "query": "For each HF25-04 channel, what calibration status and certificate are recorded for its instrument serial number?",
+  "sql": "SELECT c.rowid AS _row_c, s.rowid AS _row_s, c.ch, c.tag, c.description, c.s_n, s.cal_due, s.cert, s.status FROM ts3_channel_list_hf25_04_revc_xlsx_chanlist c JOIN ts3_channel_list_hf25_04_revc_xlsx_cal_status s ON s.s_n=c.s_n LIMIT 200"
+ }
+]

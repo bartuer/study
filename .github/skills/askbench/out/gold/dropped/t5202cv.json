@@ -1,0 +1,52 @@
+[
+ {
+  "tok": "35",
+  "from": "turn 6",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Starting point",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Starting point: Word",
+  "from": "turn 17",
+  "why": "unresolved"
+ }
+]

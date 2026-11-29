@@ -1,0 +1,31 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f13",
+    "f23",
+    "f31"
+   ],
+   "query": "Extract the instrument schedule from the Voss & Krantz 40 91 00 spec in Downloads into this workbook",
+   "why": "User wants data from VK PGD Ph2 SPEC 40 91 00 Rev2.docx (f13 identifies the file) extracted into the currently open PGD Ph2 instr - spec extract KM.xlsx workbook (f31), testing that the system knows this is the 40 91 00 spec (f23) and targets the correct destination"
+  },
+  {
+   "fids": [
+    "f13",
+    "f31",
+    "f32"
+   ],
+   "query": "Pull the schedule from the V&K spec 40 91 00 into the sheet I have open",
+   "why": "Tests recognition of abbreviated 'V&K' as Voss & Krantz (f13), the target workbook (f31), and awareness that existing formulas like SUM(K5:K19) in K20 (f32) will need attention when inserting new data"
+  },
+  {
+   "fids": [
+    "f13",
+    "f23",
+    "f24"
+   ],
+   "query": "Import the instrument table from the 40 91 00 spec in my Downloads folder",
+   "why": "Tests identifying the correct spec file (f13), knowing 40 91 00 has the table (f23), and distinguishing it from 40 05 00 which has no table (f24)"
+  }
+ ]
+}

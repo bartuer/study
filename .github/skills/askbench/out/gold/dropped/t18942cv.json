@@ -1,0 +1,137 @@
+[
+ {
+  "tok": "budget_wksht_Lastname_MMDD",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Copy of Copy of...",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$700",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 7",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "$7,309",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "B2/B3/B4",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL(2)",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "existing plan",
+  "from": "turn 22",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$0.00",
+  "from": "summary line 67",
+  "why": "ambiguous:29"
+ },
+ {
+  "tok": "$13,716.05",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.00",
+  "from": "summary line 72",
+  "why": "ambiguous:29"
+ },
+ {
+  "tok": "0.00",
+  "from": "summary line 76",
+  "why": "ambiguous:29"
+ },
+ {
+  "tok": "0.00",
+  "from": "summary line 77",
+  "why": "ambiguous:29"
+ },
+ {
+  "tok": "creditor prop rates 2023",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "B2/B3/B4",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "hardship calc",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "creditor prop rates 2023",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Budget!B27",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Budget!B29",
+  "from": "summary line 102",
+  "why": "unresolved"
+ }
+]

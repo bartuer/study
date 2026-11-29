@@ -1,0 +1,197 @@
+[
+ {
+  "tok": "L2/L3",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "show version",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "60",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "show version",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$75K",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14",
+  "from": "turn 6",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "19",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3,244.00",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14",
+  "from": "turn 11",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "\\\\cpd-fs01\\IT\\Projects\\Reno Refresh FY25\\",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Drawings",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "412,000",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "\\\\cpd-fs01\\IT\\Projects\\Reno Refresh FY25\\",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "WS-",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "19",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "-24-5Y",
+  "from": "summary line 67",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1,028.50",
+  "from": "summary line 68",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$685.60",
+  "from": "summary line 68",
+  "why": "unresolved"
+ },
+ {
+  "tok": "A45",
+  "from": "summary line 69",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$375",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$840",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "'C9300-48P-A '",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "WS-",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "WS-C9300-48P-A",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "\"$ 3,244.00\"",
+  "from": "summary line 108",
+  "why": "unresolved"
+ },
+ {
+  "tok": "19",
+  "from": "summary line 111",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Columbus BOM (old)",
+  "from": "summary line 124",
+  "why": "unresolved"
+ },
+ {
+  "tok": "64",
+  "from": "summary line 135",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "64",
+  "from": "summary line 136",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "64",
+  "from": "summary line 137",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "$530",
+  "from": "summary line 137",
+  "why": "unresolved"
+ },
+ {
+  "tok": "545",
+  "from": "summary line 137",
+  "why": "unresolved"
+ }
+]

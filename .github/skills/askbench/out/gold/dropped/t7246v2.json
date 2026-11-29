@@ -1,0 +1,167 @@
+[
+ {
+  "tok": "24",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0455",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2025 OPEN",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3+Q4",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3+Q4",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "129",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "STFM",
+  "from": "turn 18",
+  "why": "ambiguous:436"
+ },
+ {
+  "tok": "owner home",
+  "from": "turn 18",
+  "why": "ambiguous:42"
+ },
+ {
+  "tok": "129",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "STFM",
+  "from": "summary line 72",
+  "why": "ambiguous:436"
+ },
+ {
+  "tok": "STFM",
+  "from": "summary line 74",
+  "why": "ambiguous:436"
+ },
+ {
+  "tok": "129",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "datetime",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "429",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4,307.47",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "owner home",
+  "from": "summary line 92",
+  "why": "ambiguous:42"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 94",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0455-####",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CLM-#####",
+  "from": "summary line 97",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q4 24",
+  "from": "summary line 104",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "rates",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2025 OPEN",
+  "from": "summary line 106",
+  "why": "unresolved"
+ }
+]

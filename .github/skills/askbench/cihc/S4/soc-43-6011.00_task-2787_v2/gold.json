@@ -1,0 +1,109 @@
+[
+ {
+  "qid": "s4-person",
+  "query": "On which days between 2025-11-01 and 2025-12-31 did Maureen Kessler both file a Concur expense and organize a room booking, and what were they?",
+  "why": "S4 time-keyed person join, window 2025-11-01..2025-12-31",
+  "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.employee, a.expense_type, a.vendor_description, a.approved_amount, b.organizer, b.subject, b.start FROM admin_ops_review_fy25_v4_mk_xlsx_concur_export_jul_dec a JOIN room_bookings_nov_dec_pull_csv b ON trim(a.employee)=trim(b.organizer) AND a.transaction_date=substr(b.start,1,10) WHERE trim(a.employee)='Kessler, Maureen' AND a.transaction_date BETWEEN '2025-11-01' AND '2025-12-31'",
+  "files": [
+   "Admin Ops Review FY25_v4 MK.xlsx",
+   "room bookings Nov-Dec pull.csv"
+  ],
+  "tables": [
+   "admin_ops_review_fy25_v4_mk_xlsx_concur_export_jul_dec",
+   "room_bookings_nov_dec_pull_csv"
+  ],
+  "rows": 2,
+  "addr": [
+   {
+    "file": "Admin Ops Review FY25_v4 MK.xlsx",
+    "sheet": "Concur export Jul-Dec",
+    "a": "C15",
+    "v": "Kessler, Maureen"
+   },
+   {
+    "file": "Admin Ops Review FY25_v4 MK.xlsx",
+    "sheet": "Concur export Jul-Dec",
+    "a": "E15",
+    "v": "Printing"
+   },
+   {
+    "file": "Admin Ops Review FY25_v4 MK.xlsx",
+    "sheet": "Concur export Jul-Dec",
+    "a": "G15",
+    "v": "RICOH USA"
+   },
+   {
+    "file": "Admin Ops Review FY25_v4 MK.xlsx",
+    "sheet": "Concur export Jul-Dec",
+    "a": "H15",
+    "v": "862.4"
+   },
+   {
+    "file": "room bookings Nov-Dec pull.csv",
+    "tbl": 1,
+    "r": 5,
+    "c": 2,
+    "v": "Kessler, Maureen"
+   },
+   {
+    "file": "room bookings Nov-Dec pull.csv",
+    "tbl": 1,
+    "r": 5,
+    "c": 1,
+    "v": "1:1 TB/Kim"
+   },
+   {
+    "file": "room bookings Nov-Dec pull.csv",
+    "tbl": 1,
+    "r": 5,
+    "c": 4,
+    "v": "2025-11-06 15:00"
+   },
+   {
+    "file": "Admin Ops Review FY25_v4 MK.xlsx",
+    "sheet": "Concur export Jul-Dec",
+    "a": "C17",
+    "v": "Kessler, Maureen"
+   },
+   {
+    "file": "Admin Ops Review FY25_v4 MK.xlsx",
+    "sheet": "Concur export Jul-Dec",
+    "a": "E17",
+    "v": "Subscriptions"
+   },
+   {
+    "file": "Admin Ops Review FY25_v4 MK.xlsx",
+    "sheet": "Concur export Jul-Dec",
+    "a": "G17",
+    "v": "WSJ SUBSCRIPTION"
+   },
+   {
+    "file": "Admin Ops Review FY25_v4 MK.xlsx",
+    "sheet": "Concur export Jul-Dec",
+    "a": "H17",
+    "v": "467.88"
+   },
+   {
+    "file": "room bookings Nov-Dec pull.csv",
+    "tbl": 1,
+    "r": 11,
+    "c": 2,
+    "v": "Kessler, Maureen"
+   },
+   {
+    "file": "room bookings Nov-Dec pull.csv",
+    "tbl": 1,
+    "r": 11,
+    "c": 1,
+    "v": "Ops staff mtg"
+   },
+   {
+    "file": "room bookings Nov-Dec pull.csv",
+    "tbl": 1,
+    "r": 11,
+    "c": 4,
+    "v": "2025-11-18 09:00"
+   }
+  ]
+ }
+]

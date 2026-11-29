@@ -1,0 +1,25 @@
+{
+ "id": "S1-CIH-04",
+ "scenario": "S1",
+ "source": "cih-native",
+ "case_file": "/workspace/datasets/Context_Intelligence_Harness_Eval_Set_-_10_Cases/cases/CIH-04-cross-reference-guidelines-and-data-into-a-third-excel-artifact.json",
+ "inputs": {
+  "comparableCore": [
+   "/workspace/datasets/Context_Intelligence_Harness_Eval_Set_-_10_Cases/inputs/CIH-04-Portable-Claims-Synthesis.xlsx"
+  ],
+  "nativeContext": [
+   "/workspace/datasets/Context_Intelligence_Harness_Eval_Set_-_10_Cases/inputs/CIH-04-Claims-Raw.xlsx",
+   "/workspace/datasets/Context_Intelligence_Harness_Eval_Set_-_10_Cases/inputs/CIH-04-Review-Guidelines.docx",
+   "/workspace/datasets/Context_Intelligence_Harness_Eval_Set_-_10_Cases/inputs/CIH-04-Claims-Report-Template.xlsx"
+  ]
+ },
+ "questions": [
+  {
+   "id": "S1-CIH-04-t1",
+   "qid": "t1",
+   "query": "Cross-reference CIH-04-Review-Guidelines.docx with CIH-04-Claims-Raw.xlsx and complete CIH-04-Claims-Report-Template.xlsx. Do not return CSV. Include the source row and guideline IDs for every decision. Flag source-data inconsistencies instead of fixing them silently, and do not copy client names.",
+   "session": 1,
+   "phase": "final"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc23_task-3368-q1",
+    "jclass": "J3",
+    "query": "Which active employees are paid outside the minimum-to-maximum range for their compensation grade, and how far is each salary from the applicable range?",
+    "sql": "SELECT e.rowid AS _row_e, s.rowid AS _row_s, e.employee_id, e.worker, e.business_title, e.compensation_grade, e.total_base_pay_annualized, e.worker_status, s.grade, s.min, s.mid, s.max, CASE WHEN e.total_base_pay_annualized < s.min THEN s.min - e.total_base_pay_annualized ELSE e.total_base_pay_annualized - s.max END AS outside_range_by FROM comp_review_extract_detail_xlsx_sheet1 e JOIN us_salary_structures_2024_eff_1_1_24_xlsx_us_exempt s ON s.grade = e.compensation_grade WHERE e.worker_status = 'Active' AND (e.total_base_pay_annualized < s.min OR e.total_base_pay_annualized > s.max) ORDER BY outside_range_by DESC, e.worker"
+  }
+]

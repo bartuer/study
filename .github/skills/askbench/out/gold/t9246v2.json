@@ -1,0 +1,362 @@
+[
+ {
+  "fid": "f1",
+  "claim": "100 :: Ohio is $34 for the first two pages and $8 for each page after, that part's uniform, but the conveyance/transfer tax is not — the state piece is $1 per thousand and then each county tacks on a permissive up to $3, so Franklin is different f",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "23-4471 EXECUTED PA w addenda.pdf",
+    "line": 3
+   },
+   {
+    "file": "DTE100.pdf",
+    "line": 3
+   },
+   {
+    "file": "Hollis WD draft (2).docx",
+    "line": 11
+   }
+  ],
+  "from": "turn 1",
+  "tok": "100",
+  "also": [
+   "summary line 104",
+   "summary line 105"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "$175 :: And honestly \"quote\" overstates it, because our prep fee on their work is already contracted at $175 and they won't pay a dollar over Fannie's allowable, so the only thing genuinely in question is the recording cost pass-through.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Recording Fee Calc - COPY (2).xlsx",
+    "sheet": "Q3 REO batch",
+    "a": "E3",
+    "v": "175",
+    "line": 377
+   },
+   {
+    "file": "Recording Fee Calc - COPY (2).xlsx",
+    "sheet": "Q3 REO batch",
+    "a": "E4",
+    "v": "175",
+    "line": 383
+   },
+   {
+    "file": "Recording Fee Calc - COPY (2).xlsx",
+    "sheet": "Q3 REO batch",
+    "a": "E5",
+    "v": "175",
+    "line": 389
+   },
+   {
+    "file": "Recording Fee Calc - COPY (2).xlsx",
+    "sheet": "Q3 REO batch",
+    "a": "E6",
+    "v": "175",
+    "line": 395
+   },
+   {
+    "file": "Recording Fee Calc - COPY (2).xlsx",
+    "sheet": "Q3 REO batch",
+    "a": "E7",
+    "v": "175",
+    "line": 401
+   }
+  ],
+  "from": "turn 9",
+  "tok": "$175"
+ },
+ {
+  "fid": "f3",
+  "claim": "130 :: Back to the question: on the 130-loan batch across thirty-five counties, how did you get the numbers for the counties you'd never touched, and what did you need per county beyond the recording fee itself?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "OH ASSIGNMENT REFERRAL - 130 - SLA 11-26.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 10",
+  "tok": "130",
+  "also": [
+   "turn 12",
+   "turn 16"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "OH ASSIGNMENT REFERRAL - 130 - SLA 11-26.txt :: **`OH ASSIGNMENT REFERRAL - 130 - SLA 11-26.txt`** — I should be straight about this one: I don't keep emails as .txt.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "OH ASSIGNMENT REFERRAL - 130 - SLA 11-26.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "OH ASSIGNMENT REFERRAL - 130 - SLA 11-26.txt"
+ },
+ {
+  "fid": "f5",
+  "claim": "FAY ASGN TRACKER 2018.xlsx :: **`FAY ASGN TRACKER 2018.xlsx`** — this is the honest answer to \"the workbook the new tabs land in.\" I would not start in my fee calc workbook.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "FAY ASGN TRACKER 2018.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "FAY ASGN TRACKER 2018.xlsx"
+ },
+ {
+  "fid": "f6",
+  "claim": "ASGN OF MTG - MERS - rev 10-19 USE THIS ONE.docx :: - **Reference:** the Word template `ASGN OF MTG - MERS - rev 10-19 USE THIS ONE.docx`; the email; my `Recording Fee Calc - COPY (2).xlsx` for the county rates and Kathy's tab, though as we established the fee's uniform on assignments so I'd",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "ASGN OF MTG - MERS - rev 10-19 USE THIS ONE.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "ASGN OF MTG - MERS - rev 10-19 USE THIS ONE.docx"
+ },
+ {
+  "fid": "f7",
+  "claim": "Recording Fee Calc - COPY (2).xlsx :: - **Reference:** the Word template `ASGN OF MTG - MERS - rev 10-19 USE THIS ONE.docx`; the email; my `Recording Fee Calc - COPY (2).xlsx` for the county rates and Kathy's tab, though as we established the fee's uniform on assignments so I'd",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Recording Fee Calc - COPY (2).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Recording Fee Calc - COPY (2).xlsx"
+ },
+ {
+  "fid": "f8",
+  "claim": "201704120311 :: Execution is by their power of attorney, do *not* send documents for signature, POA recorded in Cuyahoga as Instrument 201704120311.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ASGN OF MTG - MERS - rev 10-19 USE THIS ONE.docx",
+    "line": 16
+   },
+   {
+    "file": "OH ASSIGNMENT REFERRAL - 130 - SLA 11-26.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 13",
+  "tok": "201704120311"
+ },
+ {
+  "fid": "f9",
+  "claim": "27 :: Any count off \"the tracker\" misses 27 loans.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "OH_ASSIGNMENT_REFERRAL_110519.csv",
+    "line": 2430
+   },
+   {
+    "file": "OH_ASSIGNMENT_REFERRAL_110519.csv",
+    "line": 2435
+   },
+   {
+    "file": "OH_ASSIGNMENT_REFERRAL_110519.csv",
+    "line": 2459
+   },
+   {
+    "file": "OH_ASSIGNMENT_REFERRAL_110519.csv",
+    "line": 2471
+   },
+   {
+    "file": "OH_ASSIGNMENT_REFERRAL_110519.csv",
+    "line": 2501
+   }
+  ],
+  "from": "turn 17",
+  "tok": "27",
+  "also": [
+   "turn 18"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "25-0812 Commitment DRAFT.pdf :: - **Schedule B-I of `25-0812 Commitment DRAFT.pdf` is the list of what records.** Every requirement",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "25-0812 Commitment DRAFT.pdf",
+    "line": 2
+   }
+  ],
+  "from": "summary line 81",
+  "tok": "25-0812 Commitment DRAFT.pdf"
+ },
+ {
+  "fid": "f11",
+  "claim": "392 :: Beaty (Req. 5), (3) release of the 2006 First Volunteer Bank deed of trust, Bk 392",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "25-0812 Commitment DRAFT.pdf",
+    "line": 5
+   },
+   {
+    "file": "Tuggle search Hollis 7-8-25.pdf",
+    "line": 3
+   }
+  ],
+  "from": "summary line 84",
+  "tok": "392"
+ },
+ {
+  "fid": "f12",
+  "claim": "517 :: Pg 517 (Req. 6), (4) the warranty deed (Req. 3), (5) the new deed of trust (Req. 8).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "25-0812 Commitment DRAFT.pdf",
+    "line": 5
+   },
+   {
+    "file": "Tuggle search Hollis 7-8-25.pdf",
+    "line": 3
+   },
+   {
+    "file": "simplifile export 11-17.csv",
+    "line": 205
+   }
+  ],
+  "from": "summary line 85",
+  "tok": "517"
+ },
+ {
+  "fid": "f13",
+  "claim": "Hollis WD draft (2).docx :: `Hollis WD draft (2).docx`, not from any table.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Hollis WD draft (2).docx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 93",
+  "tok": "Hollis WD draft (2).docx"
+ },
+ {
+  "fid": "f14",
+  "claim": "$175,000 :: document**; transfer tax $0.37 per $100 of the $175,000 sale price; mortgage tax $0.115 per $100 of",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "25-0812 Commitment DRAFT.pdf",
+    "line": 3
+   },
+   {
+    "file": "25-0812 order.pdf",
+    "line": 3
+   },
+   {
+    "file": "Hollis WD draft (2).docx",
+    "line": 11
+   }
+  ],
+  "from": "summary line 104",
+  "tok": "$175,000"
+ },
+ {
+  "fid": "f15",
+  "claim": "$148,750 :: ($148,750 − $2,000), **rounded UP to the next full $100 before multiplying** (not to nearest — the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "25-0812 Commitment DRAFT.pdf",
+    "line": 3
+   },
+   {
+    "file": "25-0812 order.pdf",
+    "line": 3
+   }
+  ],
+  "from": "summary line 105",
+  "tok": "$148,750"
+ },
+ {
+  "fid": "f16",
+  "claim": "Fee Schedule (1).pdf :: - **`Fee Schedule (1).pdf` is Delaware County, OHIO, effective September 2019** — wrong state, wrong",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Fee Schedule (1).pdf",
+    "line": 2
+   }
+  ],
+  "from": "summary line 111",
+  "tok": "Fee Schedule (1).pdf"
+ },
+ {
+  "fid": "f17",
+  "claim": "RecFees_working_KH.xlsx :: `RecFees_working_KH.xlsx` and `OLD 2019 DO NOT USE` in JM's master.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "RecFees_working_KH.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 114",
+  "tok": "RecFees_working_KH.xlsx"
+ },
+ {
+  "fid": "f18",
+  "claim": "23-4471 prelim CD 11-9 DO NOT USE.pdf :: - **`23-4471 prelim CD 11-9 DO NOT USE.pdf` says it in the filename.**",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "23-4471 prelim CD 11-9 DO NOT USE.pdf",
+    "line": 2
+   }
+  ],
+  "from": "summary line 117",
+  "tok": "23-4471 prelim CD 11-9 DO NOT USE.pdf"
+ },
+ {
+  "fid": "f19",
+  "claim": "2024? :: - **Her own FEE SCHED tab is not authoritative for the tail:** Last Verified reads `2024?` for Wilson,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RecFees_working_KH.xlsx",
+    "sheet": "FEE SCHED",
+    "a": "J6",
+    "v": "2024?",
+    "line": 176
+   }
+  ],
+  "from": "summary line 122",
+  "tok": "2024?"
+ },
+ {
+  "fid": "f20",
+  "claim": "8/2024 :: `??` for Bedford, `8/2024` for Sumner, and the Sumner row carries an undocumented $1 archive fee she",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RecFees_working_KH.xlsx",
+    "sheet": "FEE SCHED",
+    "a": "J5",
+    "v": "8/2024",
+    "line": 167
+   }
+  ],
+  "from": "summary line 123",
+  "tok": "8/2024"
+ }
+]

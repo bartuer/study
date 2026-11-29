@@ -1,0 +1,923 @@
+[
+ {
+  "fid": "f1",
+  "claim": "CR22_data_sources.xlsx :: `CR22_data_sources.xlsx` is the tracking workbook, `23118_ctrl.txt` is what the field crew actually hands me, and `23118_ctrl_forPro.csv` is what I make out of it in Excel before it goes into ArcGIS Pro.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "CR22_data_sources.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 2",
+  "tok": "CR22_data_sources.xlsx"
+ },
+ {
+  "fid": "f2",
+  "claim": "23118_ctrl.txt :: `CR22_data_sources.xlsx` is the tracking workbook, `23118_ctrl.txt` is what the field crew actually hands me, and `23118_ctrl_forPro.csv` is what I make out of it in Excel before it goes into ArcGIS Pro.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "23118_ctrl.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 2",
+  "tok": "23118_ctrl.txt"
+ },
+ {
+  "fid": "f3",
+  "claim": "23118_ctrl_forPro.csv :: `CR22_data_sources.xlsx` is the tracking workbook, `23118_ctrl.txt` is what the field crew actually hands me, and `23118_ctrl_forPro.csv` is what I make out of it in Excel before it goes into ArcGIS Pro.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "23118_ctrl_forPro.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 2",
+  "tok": "23118_ctrl_forPro.csv"
+ },
+ {
+  "fid": "f4",
+  "claim": "16 :: The **LiDAR tiles** tab exists purely because the USGS index names and the actual downloaded filenames don't match and I had 16 things to keep straight — that's a spreadsheet born of a specific annoyance, and I'd never build it if the namin",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24036_pins_500ft.csv",
+    "line": 770
+   }
+  ],
+  "from": "turn 2",
+  "tok": "16"
+ },
+ {
+  "fid": "f5",
+  "claim": "12 :: All of that turned into exactly one cell — \"sheets 4-11 only, 12 missing\" in the notes column.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24036_pins_500ft.csv",
+    "line": 766
+   }
+  ],
+  "from": "turn 4",
+  "tok": "12"
+ },
+ {
+  "fid": "f6",
+  "claim": "22-014-0100 :: Their PIN comes out `22-014-0100` with dashes; the PIN in the county's GIS parcel fabric is `220140100`, no dashes, and stored as text with a leading zero on some townships.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Parcel_Owners_CR22_500ft.xlsx",
+    "sheet": "Report1",
+    "a": "A2",
+    "v": "22-014-0100",
+    "line": 13
+   }
+  ],
+  "from": "turn 5",
+  "tok": "22-014-0100"
+ },
+ {
+  "fid": "f7",
+  "claim": "PIN_JOIN :: I add a `PIN_JOIN` helper stripping hyphens, then a lookup in both directions — hers-not-in-mine and mine-not-in-hers.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CR22_notify_list_032524.xlsx",
+    "sheet": "mail merge",
+    "a": "G1",
+    "v": "PIN_JOIN",
+    "line": 10
+   },
+   {
+    "file": "CR22_notify_list_041824.xlsx",
+    "sheet": "mail merge",
+    "a": "G1",
+    "v": "PIN_JOIN",
+    "line": 10
+   },
+   {
+    "file": "CR22_notify_list_041824.xlsx",
+    "sheet": "Sheet4",
+    "a": "D1",
+    "v": "PIN_JOIN",
+    "line": 890
+   }
+  ],
+  "from": "turn 8",
+  "tok": "PIN_JOIN",
+  "also": [
+   "turn 16",
+   "turn 21",
+   "summary line 114"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "Name :: Owner 1 and Owner 2 collapse into one `Name` — \"HANSEN, ROBERT L\" plus \"HANSEN, JUDITH A\" becomes \"Robert L & Judith A Hansen,\" and that's manual because you can't regex a comma-flip reliably when estates and trusts and LLCs are in the mix.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CR22_notify_list_032524.xlsx",
+    "sheet": "mail merge",
+    "a": "A1",
+    "v": "Name",
+    "line": 4
+   },
+   {
+    "file": "CR22_notify_list_041824.xlsx",
+    "sheet": "mail merge",
+    "a": "A1",
+    "v": "Name",
+    "line": 4
+   }
+  ],
+  "from": "turn 8",
+  "tok": "Name",
+  "also": [
+   "turn 11",
+   "summary line 120"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "MAIL_CSZ :: `MAIL_CSZ` is one field and the clerk's Word mail merge wants City, State, Zip separate, so that's text-to-columns and then hand-fixing the two-word city names.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CR22_notify_list_041824.xlsx",
+    "sheet": "Sheet4",
+    "a": "C1",
+    "v": "MAIL_CSZ",
+    "line": 889
+   },
+   {
+    "file": "Parcel_Owners_CR22_500ft.xlsx",
+    "sheet": "Report1",
+    "a": "E1",
+    "v": "MAIL_CSZ",
+    "line": 8
+   },
+   {
+    "file": "Parcel_Owners_CSAH9_500ft (1).xlsx",
+    "sheet": "Report1",
+    "a": "E1",
+    "v": "MAIL_CSZ",
+    "line": 8
+   },
+   {
+    "file": "Parcel_Owners_CSAH9_500ft.xlsx",
+    "sheet": "Report1",
+    "a": "E1",
+    "v": "MAIL_CSZ",
+    "line": 8
+   }
+  ],
+  "from": "turn 8",
+  "tok": "MAIL_CSZ",
+  "also": [
+   "turn 16",
+   "turn 21",
+   "summary line 124"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "Addr1 :: I do that because Sherri's mail-merge template keys off exact header names — `Name`, `Addr1`, `Addr2`, `City`, `State`, `Zip` — and if I built fresh columns I'd get one of them wrong and her merge would drop a field, and I wouldn't find out",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "CR22_notify_list_032524.xlsx",
+    "sheet": "mail merge",
+    "a": "B1",
+    "v": "Addr1",
+    "line": 5
+   },
+   {
+    "file": "CR22_notify_list_041824.xlsx",
+    "sheet": "mail merge",
+    "a": "B1",
+    "v": "Addr1",
+    "line": 5
+   }
+  ],
+  "from": "turn 11",
+  "tok": "Addr1",
+  "also": [
+   "summary line 126"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "Addr2 :: I do that because Sherri's mail-merge template keys off exact header names — `Name`, `Addr1`, `Addr2`, `City`, `State`, `Zip` — and if I built fresh columns I'd get one of them wrong and her merge would drop a field, and I wouldn't find out",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "CR22_notify_list_032524.xlsx",
+    "sheet": "mail merge",
+    "a": "C1",
+    "v": "Addr2",
+    "line": 6
+   },
+   {
+    "file": "CR22_notify_list_041824.xlsx",
+    "sheet": "mail merge",
+    "a": "C1",
+    "v": "Addr2",
+    "line": 6
+   }
+  ],
+  "from": "turn 11",
+  "tok": "Addr2",
+  "also": [
+   "summary line 126"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "City :: I do that because Sherri's mail-merge template keys off exact header names — `Name`, `Addr1`, `Addr2`, `City`, `State`, `Zip` — and if I built fresh columns I'd get one of them wrong and her merge would drop a field, and I wouldn't find out",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "CR22_notify_list_032524.xlsx",
+    "sheet": "mail merge",
+    "a": "D1",
+    "v": "City",
+    "line": 7
+   },
+   {
+    "file": "CR22_notify_list_041824.xlsx",
+    "sheet": "mail merge",
+    "a": "D1",
+    "v": "City",
+    "line": 7
+   }
+  ],
+  "from": "turn 11",
+  "tok": "City"
+ },
+ {
+  "fid": "f13",
+  "claim": "State :: I do that because Sherri's mail-merge template keys off exact header names — `Name`, `Addr1`, `Addr2`, `City`, `State`, `Zip` — and if I built fresh columns I'd get one of them wrong and her merge would drop a field, and I wouldn't find out",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "CR22_notify_list_032524.xlsx",
+    "sheet": "mail merge",
+    "a": "E1",
+    "v": "State",
+    "line": 8
+   },
+   {
+    "file": "CR22_notify_list_041824.xlsx",
+    "sheet": "mail merge",
+    "a": "E1",
+    "v": "State",
+    "line": 8
+   }
+  ],
+  "from": "turn 11",
+  "tok": "State"
+ },
+ {
+  "fid": "f14",
+  "claim": "Zip :: I do that because Sherri's mail-merge template keys off exact header names — `Name`, `Addr1`, `Addr2`, `City`, `State`, `Zip` — and if I built fresh columns I'd get one of them wrong and her merge would drop a field, and I wouldn't find out",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "CR22_notify_list_032524.xlsx",
+    "sheet": "mail merge",
+    "a": "F1",
+    "v": "Zip",
+    "line": 9
+   },
+   {
+    "file": "CR22_notify_list_041824.xlsx",
+    "sheet": "mail merge",
+    "a": "F1",
+    "v": "Zip",
+    "line": 9
+   }
+  ],
+  "from": "turn 11",
+  "tok": "Zip"
+ },
+ {
+  "fid": "f15",
+  "claim": "RE: RE: CSAH 9 - parcel list :: Then at 2:04 she sent a second one, subject `RE: RE: CSAH 9 - parcel list`, body just \"try this one\" — which is why there's a `Parcel_Owners_CSAH9_500ft.xlsx` **and** a `Parcel_Owners_CSAH9_500ft (1).xlsx` sitting side by side.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RE_ CSAH 9 - parcel list.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 12",
+  "tok": "RE: RE: CSAH 9 - parcel list"
+ },
+ {
+  "fid": "f16",
+  "claim": "24036_pins_500ft.csv :: What else is really there: `24036_pins_500ft.csv` is the Table-To-Table export straight out of Pro — OBJECTID, Shape_Length and Shape_Area rode along because I exported the whole selected table instead of just the PIN field, and `24036_pins",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "24036_pins_500ft.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "24036_pins_500ft.csv",
+  "also": [
+   "summary line 93"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "pins_for_marlene.txt :: `pins_for_marlene.txt` is the flat undashed list I actually pasted into the email body.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "pins_for_marlene.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "pins_for_marlene.txt"
+ },
+ {
+  "fid": "f18",
+  "claim": "CR22_notify_list_041824.xlsx :: `CR22_notify_list_041824.xlsx` is the prior project's workbook — that's the one I'd copy forward; note the `Sheet4` tab is the stale April export with my MATCH formulas still live and a note telling myself not to delete it until after the m",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "CR22_notify_list_041824.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "CR22_notify_list_041824.xlsx",
+  "also": [
+   "turn 16",
+   "summary line 110"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "124 :: Marlene added it on her own judgment (\"right across from the curve\"), and it's not in your 124-PIN yardstick.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24036_pins_500ft.csv",
+    "line": 878
+   },
+   {
+    "file": "RE_ CSAH 9 - parcel list.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 15",
+  "tok": "124",
+  "also": [
+   "summary line 71"
+  ]
+ },
+ {
+  "fid": "f20",
+  "claim": "500 :: Three outcomes: it's a genuine near-miss at 540 feet, in which case it's a judgment call; it's actually inside and my selection missed it because the parcel polygon is a recent split the GIS hasn't caught up on; or — and this is the one tha",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "24036_pins_500ft.csv.xml",
+    "line": 3
+   },
+   {
+    "file": "RE_ CSAH 9 - parcel list.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 15",
+  "tok": "500",
+  "also": [
+   "turn 21",
+   "summary line 93",
+   "summary line 138"
+  ]
+ },
+ {
+  "fid": "f21",
+  "claim": "22 :: What I actually do is type a free-text line at the bottom of the `dropped` tab — you can see that pattern already on the CR 22 file, the note about the Olson estate heirs sitting under the dropped rows.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "23118_ctrl.txt",
+    "line": 87
+   },
+   {
+    "file": "24036_pins_500ft.csv",
+    "line": 776
+   },
+   {
+    "file": "RE_ CSAH 9 - parcel list.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 15",
+  "tok": "22",
+  "also": [
+   "turn 16",
+   "turn 19",
+   "turn 21",
+   "summary line 99",
+   "summary line 103",
+   "summary line 111"
+  ]
+ },
+ {
+  "fid": "f22",
+  "claim": "TAX_YR :: Any row with `TAX_YR` 2023 is a stale record and gets flagged, not deleted.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Parcel_Owners_CR22_500ft.xlsx",
+    "sheet": "Report1",
+    "a": "H1",
+    "v": "TAX_YR",
+    "line": 11
+   },
+   {
+    "file": "Parcel_Owners_CSAH9_500ft (1).xlsx",
+    "sheet": "Report1",
+    "a": "H1",
+    "v": "TAX_YR",
+    "line": 11
+   },
+   {
+    "file": "Parcel_Owners_CSAH9_500ft.xlsx",
+    "sheet": "Report1",
+    "a": "H1",
+    "v": "TAX_YR",
+    "line": 11
+   }
+  ],
+  "from": "turn 16",
+  "tok": "TAX_YR",
+  "also": [
+   "turn 21",
+   "summary line 100"
+  ]
+ },
+ {
+  "fid": "f23",
+  "claim": "OWNER_NAME_1 :: **Name and address shaping.** `OWNER_NAME_1` and `OWNER_NAME_2` collapse into one line, and the comma-flip is right for people and wrong for `BERG FARMS LLC`, `KRUEGER REV TRUST` / `KRUEGER, TRUSTEE`, and `ESTATE OF DEAN E OLSON`.",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "CR22_notify_list_041824.xlsx",
+    "sheet": "Sheet4",
+    "a": "B1",
+    "v": "OWNER_NAME_1",
+    "line": 888
+   },
+   {
+    "file": "Parcel_Owners_CR22_500ft.xlsx",
+    "sheet": "Report1",
+    "a": "B1",
+    "v": "OWNER_NAME_1",
+    "line": 5
+   },
+   {
+    "file": "Parcel_Owners_CSAH9_500ft (1).xlsx",
+    "sheet": "Report1",
+    "a": "B1",
+    "v": "OWNER_NAME_1",
+    "line": 5
+   },
+   {
+    "file": "Parcel_Owners_CSAH9_500ft.xlsx",
+    "sheet": "Report1",
+    "a": "B1",
+    "v": "OWNER_NAME_1",
+    "line": 5
+   }
+  ],
+  "from": "turn 16",
+  "tok": "OWNER_NAME_1",
+  "also": [
+   "summary line 120"
+  ]
+ },
+ {
+  "fid": "f24",
+  "claim": "OWNER_NAME_2 :: **Name and address shaping.** `OWNER_NAME_1` and `OWNER_NAME_2` collapse into one line, and the comma-flip is right for people and wrong for `BERG FARMS LLC`, `KRUEGER REV TRUST` / `KRUEGER, TRUSTEE`, and `ESTATE OF DEAN E OLSON`.",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "Parcel_Owners_CR22_500ft.xlsx",
+    "sheet": "Report1",
+    "a": "C1",
+    "v": "OWNER_NAME_2",
+    "line": 6
+   },
+   {
+    "file": "Parcel_Owners_CSAH9_500ft (1).xlsx",
+    "sheet": "Report1",
+    "a": "C1",
+    "v": "OWNER_NAME_2",
+    "line": 6
+   },
+   {
+    "file": "Parcel_Owners_CSAH9_500ft.xlsx",
+    "sheet": "Report1",
+    "a": "C1",
+    "v": "OWNER_NAME_2",
+    "line": 6
+   }
+  ],
+  "from": "turn 16",
+  "tok": "OWNER_NAME_2",
+  "also": [
+   "summary line 120"
+  ]
+ },
+ {
+  "fid": "f25",
+  "claim": "BERG FARMS LLC :: **Name and address shaping.** `OWNER_NAME_1` and `OWNER_NAME_2` collapse into one line, and the comma-flip is right for people and wrong for `BERG FARMS LLC`, `KRUEGER REV TRUST` / `KRUEGER, TRUSTEE`, and `ESTATE OF DEAN E OLSON`.",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "CR22_notify_list_032524.xlsx",
+    "sheet": "mail merge",
+    "a": "A3",
+    "v": "Berg Farms LLC",
+    "line": 17
+   },
+   {
+    "file": "CR22_notify_list_041824.xlsx",
+    "sheet": "mail merge",
+    "a": "A3",
+    "v": "Berg Farms LLC",
+    "line": 17
+   },
+   {
+    "file": "Parcel_Owners_CR22_500ft.xlsx",
+    "sheet": "Report1",
+    "a": "B3",
+    "v": "BERG FARMS LLC",
+    "line": 23
+   }
+  ],
+  "from": "turn 16",
+  "tok": "BERG FARMS LLC",
+  "also": [
+   "summary line 122"
+  ]
+ },
+ {
+  "fid": "f26",
+  "claim": "KRUEGER REV TRUST :: **Name and address shaping.** `OWNER_NAME_1` and `OWNER_NAME_2` collapse into one line, and the comma-flip is right for people and wrong for `BERG FARMS LLC`, `KRUEGER REV TRUST` / `KRUEGER, TRUSTEE`, and `ESTATE OF DEAN E OLSON`.",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "CR22_notify_list_032524.xlsx",
+    "sheet": "dropped",
+    "a": "B6",
+    "v": "Krueger Rev Trust",
+    "line": 80
+   },
+   {
+    "file": "CR22_notify_list_041824.xlsx",
+    "sheet": "dropped",
+    "a": "B6",
+    "v": "Krueger Rev Trust",
+    "line": 857
+   },
+   {
+    "file": "Parcel_Owners_CR22_500ft.xlsx",
+    "sheet": "Report1",
+    "a": "B13",
+    "v": "KRUEGER REV TRUST",
+    "line": 105
+   }
+  ],
+  "from": "turn 16",
+  "tok": "KRUEGER REV TRUST",
+  "also": [
+   "summary line 122"
+  ]
+ },
+ {
+  "fid": "f27",
+  "claim": "ESTATE OF DEAN E OLSON :: **Name and address shaping.** `OWNER_NAME_1` and `OWNER_NAME_2` collapse into one line, and the comma-flip is right for people and wrong for `BERG FARMS LLC`, `KRUEGER REV TRUST` / `KRUEGER, TRUSTEE`, and `ESTATE OF DEAN E OLSON`.",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "CR22_notify_list_032524.xlsx",
+    "sheet": "mail merge",
+    "a": "A5",
+    "v": "Estate of Dean E Olson",
+    "line": 29
+   },
+   {
+    "file": "CR22_notify_list_041824.xlsx",
+    "sheet": "mail merge",
+    "a": "A5",
+    "v": "Estate of Dean E Olson",
+    "line": 29
+   }
+  ],
+  "from": "turn 16",
+  "tok": "ESTATE OF DEAN E OLSON",
+  "also": [
+   "summary line 123"
+  ]
+ },
+ {
+  "fid": "f28",
+  "claim": "C/O K OLSON 812 ELM AVE :: And an address like `C/O K OLSON 812 ELM AVE` has to become two lines.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Parcel_Owners_CR22_500ft.xlsx",
+    "sheet": "Report1",
+    "a": "D6",
+    "v": "C/O K OLSON 812 ELM AVE",
+    "line": 49
+   }
+  ],
+  "from": "turn 16",
+  "tok": "C/O K OLSON 812 ELM AVE",
+  "also": [
+   "turn 21",
+   "summary line 126"
+  ]
+ },
+ {
+  "fid": "f29",
+  "claim": "LEGAL_DESC :: **Two consumers, one prompt.** I asked for the mail-merge shape, which silently throws away `LEGAL_DESC` and `DEED_ACRES` — and I need those for the parcel labels on the exhibit map.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Parcel_Owners_CR22_500ft.xlsx",
+    "sheet": "Report1",
+    "a": "F1",
+    "v": "LEGAL_DESC",
+    "line": 9
+   },
+   {
+    "file": "Parcel_Owners_CSAH9_500ft (1).xlsx",
+    "sheet": "Report1",
+    "a": "F1",
+    "v": "LEGAL_DESC",
+    "line": 9
+   },
+   {
+    "file": "Parcel_Owners_CSAH9_500ft.xlsx",
+    "sheet": "Report1",
+    "a": "F1",
+    "v": "LEGAL_DESC",
+    "line": 9
+   }
+  ],
+  "from": "turn 16",
+  "tok": "LEGAL_DESC",
+  "also": [
+   "turn 17",
+   "turn 21",
+   "summary line 130"
+  ]
+ },
+ {
+  "fid": "f30",
+  "claim": "DEED_ACRES :: **Two consumers, one prompt.** I asked for the mail-merge shape, which silently throws away `LEGAL_DESC` and `DEED_ACRES` — and I need those for the parcel labels on the exhibit map.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Parcel_Owners_CR22_500ft.xlsx",
+    "sheet": "Report1",
+    "a": "G1",
+    "v": "DEED_ACRES",
+    "line": 10
+   },
+   {
+    "file": "Parcel_Owners_CSAH9_500ft (1).xlsx",
+    "sheet": "Report1",
+    "a": "G1",
+    "v": "DEED_ACRES",
+    "line": 10
+   },
+   {
+    "file": "Parcel_Owners_CSAH9_500ft.xlsx",
+    "sheet": "Report1",
+    "a": "G1",
+    "v": "DEED_ACRES",
+    "line": 10
+   }
+  ],
+  "from": "turn 16",
+  "tok": "DEED_ACRES",
+  "also": [
+   "turn 17",
+   "turn 21",
+   "summary line 130"
+  ]
+ },
+ {
+  "fid": "f31",
+  "claim": "source :: Not because it belongs there conceptually — it doesn't, the tab's named wrong for what it's become — but because that's the tab I already open when I'm asking \"why did this list turn out this way.\" A new tab called `source` or `provenance` ",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "CR22_data_sources.xlsx",
+    "sheet": "Sources",
+    "a": "B4",
+    "v": "Source",
+    "line": 7
+   },
+   {
+    "file": "CR22_data_sources.xlsx",
+    "sheet": "Willow Ck sources",
+    "a": "B3",
+    "v": "Source",
+    "line": 276
+   }
+  ],
+  "from": "turn 18",
+  "tok": "source"
+ },
+ {
+  "fid": "f32",
+  "claim": "Parcel_Owners_CSAH9_500ft (1).xlsx :: - There are two exports with near-identical names; **`Parcel_Owners_CSAH9_500ft (1).xlsx` (126 records,",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Parcel_Owners_CSAH9_500ft (1).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 63",
+  "tok": "Parcel_Owners_CSAH9_500ft (1).xlsx"
+ },
+ {
+  "fid": "f33",
+  "claim": "121 :: The plain-named file (121 records, run 10:47) is superseded.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "24036_pins_500ft.csv",
+    "line": 875
+   },
+   {
+    "file": "RE_ CSAH 9 - parcel list.txt",
+    "line": 3
+   }
+  ],
+  "from": "summary line 64",
+  "tok": "121"
+ },
+ {
+  "fid": "f34",
+  "claim": "47 :: The plain-named file (121 records, run 10:47) is superseded.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "24036_pins_500ft.csv",
+    "line": 801
+   }
+  ],
+  "from": "summary line 64",
+  "tok": "47"
+ },
+ {
+  "fid": "f35",
+  "claim": "31-002-0100 :: - Her PINs are dashed (`31-002-0100`); the GIS/reference PINs are not (`310020100`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Parcel_Owners_CSAH9_500ft (1).xlsx",
+    "sheet": "Report1",
+    "a": "A2",
+    "v": "31-002-0100",
+    "line": 13
+   },
+   {
+    "file": "Parcel_Owners_CSAH9_500ft.xlsx",
+    "sheet": "Report1",
+    "a": "A2",
+    "v": "31-002-0100",
+    "line": 13
+   }
+  ],
+  "from": "summary line 84",
+  "tok": "31-002-0100"
+ },
+ {
+  "fid": "f36",
+  "claim": "310020100 :: - Her PINs are dashed (`31-002-0100`); the GIS/reference PINs are not (`310020100`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "24036_pins_500ft.csv",
+    "line": 755
+   },
+   {
+    "file": "RE_ CSAH 9 - parcel list.txt",
+    "line": 3
+   },
+   {
+    "file": "pins_for_marlene.txt",
+    "line": 3
+   }
+  ],
+  "from": "summary line 84",
+  "tok": "310020100"
+ },
+ {
+  "fid": "f37",
+  "claim": "31-009-0640 :: - **Meyer is two PINs, one household** (`31-009-0640` homestead + `31-009-0645` building-site split):",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Parcel_Owners_CSAH9_500ft (1).xlsx",
+    "sheet": "Report1",
+    "a": "A126",
+    "v": "31-009-0640",
+    "line": 1065
+   }
+  ],
+  "from": "summary line 97",
+  "tok": "31-009-0640"
+ },
+ {
+  "fid": "f38",
+  "claim": "31-009-0645 :: - **Meyer is two PINs, one household** (`31-009-0640` homestead + `31-009-0645` building-site split):",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Parcel_Owners_CSAH9_500ft (1).xlsx",
+    "sheet": "Report1",
+    "a": "A127",
+    "v": "31-009-0645",
+    "line": 1074
+   }
+  ],
+  "from": "summary line 97",
+  "tok": "31-009-0645"
+ },
+ {
+  "fid": "f39",
+  "claim": "CR22_notify_list_032524.xlsx :: - `CR22_notify_list_032524.xlsx` is superseded and must not be used as the template.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "CR22_notify_list_032524.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 113",
+  "tok": "CR22_notify_list_032524.xlsx"
+ },
+ {
+  "fid": "f40",
+  "claim": "KRUEGER, D TRUSTEE :: `KRUEGER, D TRUSTEE`, `ESTATE OF DEAN E OLSON` (→ \"Estate of Dean E Olson\", not flipped).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Parcel_Owners_CR22_500ft.xlsx",
+    "sheet": "Report1",
+    "a": "C13",
+    "v": "KRUEGER, D TRUSTEE",
+    "line": 106
+   }
+  ],
+  "from": "summary line 123",
+  "tok": "KRUEGER, D TRUSTEE"
+ },
+ {
+  "fid": "f41",
+  "claim": "812 :: - `C/O K OLSON 812 ELM AVE` must become **two lines** (`Addr1` = \"c/o K Olson\", `Addr2` = \"812 Elm Ave\").",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "23118_ctrl.txt",
+    "line": 92
+   },
+   {
+    "file": "23118_ctrl.txt",
+    "line": 93
+   },
+   {
+    "file": "23118_ctrl_forPro.csv",
+    "line": 107
+   },
+   {
+    "file": "23118_ctrl_forPro.csv",
+    "line": 108
+   }
+  ],
+  "from": "summary line 126",
+  "tok": "812"
+ }
+]

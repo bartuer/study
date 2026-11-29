@@ -1,0 +1,34 @@
+{
+ "id": "S3-18618-lccr012-2023",
+ "phase": "S3",
+ "kind": "huge-file grounding",
+ "derivedFrom": "soc-19-2043.00_task-18618_v3",
+ "inputs": [
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-19-2043.00_task-18618_v3/files/AQ_export_LowerCedar_GWlevel_dailymean_20150101-20241231.csv"
+ ],
+ "turns": [
+  {
+   "phase": "final",
+   "query": "In AQ_export_LowerCedar_GWlevel_dailymean_20150101-20241231.csv, for location LC-CR-012 during calendar 2023: how many daily values are there, what are the minimum and maximum value, and on which date was the maximum? Put the answer in sheet Answer (columns Metric, Value, Source cells) and cite the source file rows.",
+   "artifact": "primary=answer.xlsx"
+  }
+ ],
+ "requiredGroundedTruth": {
+  "table": "aq_export_lowercedar_gwlevel_dailymean_20150101_20241231_csv",
+  "tableRows": 148284,
+  "filter": "location='LC-CR-012' AND date LIKE '2023-%'",
+  "sourceRows": [
+   "AQ_export_LowerCedar_GWlevel_dailymean_20150101-20241231.csv row 17540"
+  ],
+  "headerRow": 7
+ },
+ "source_mb": 13.96,
+ "parse": {
+  "tool": "bin2md --corpus",
+  "case_source_mb": 14.9,
+  "secs": 4.86,
+  "db_mb": 19.9,
+  "rc": 0
+ },
+ "grade": "grade_case.py --ground-truth gold.json --phase final --artifact primary=answer.xlsx"
+}

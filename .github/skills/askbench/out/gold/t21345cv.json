@@ -1,0 +1,764 @@
+[
+ {
+  "fid": "f1",
+  "claim": "Freight Analysis MEM Outbound v6_JT.xlsx :: I dropped the actual files in the workspace — `Freight Analysis MEM Outbound v6_JT.xlsx` plus the two source extracts and the Averitt quote — go ahead and open them, they're not pretty.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 1",
+  "tok": "Freight Analysis MEM Outbound v6_JT.xlsx"
+ },
+ {
+  "fid": "f2",
+  "claim": "2,100 :: The misses are mostly weight, because the carrier reweighs and Cass shows billed weight, not what we said on the BOL, so an 1,850 becomes a 2,100 and the key breaks.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Averitt multistop quote 9-26-24.xlsx",
+    "sheet": "Quote",
+    "a": "D8",
+    "v": "2100",
+    "line": 25
+   },
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Lane Detail",
+    "a": "G10",
+    "v": "2100",
+    "line": 204
+   }
+  ],
+  "from": "turn 2",
+  "tok": "2,100",
+  "also": [
+   "summary line 72"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "61 :: That's what makes a pool viable — you need repeat density into the same few doors, not 61 random drops.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Lane Detail",
+    "a": "C2",
+    "v": "61",
+    "line": 116
+   }
+  ],
+  "from": "turn 3",
+  "tok": "61",
+  "also": [
+   "turn 15",
+   "summary line 119"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "$96k :: So no, it didn't kill the recommendation, but if I'm honest the real Florida number is more like $75-80k of addressable spend, not $96k, and I haven't rebuilt the tab yet because it means redoing the match.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8361
+   },
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8528
+   }
+  ],
+  "from": "turn 3",
+  "tok": "$96k"
+ },
+ {
+  "fid": "f5",
+  "claim": "180 :: Cass paste I clear and re-paste, still only the first 180 rows because the file drags.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8357
+   },
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8369
+   }
+  ],
+  "from": "turn 4",
+  "tok": "180",
+  "also": [
+   "summary line 112",
+   "summary line 126"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "$28,400 :: The fleet cost, that $28,400, comes from Kevin who runs our drivers — he emails me a figure and I've never audited how he builds it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Q2 - DO NOT USE",
+    "a": "D6",
+    "v": "28400",
+    "line": 4593
+   }
+  ],
+  "from": "turn 5",
+  "tok": "$28,400"
+ },
+ {
+  "fid": "f7",
+  "claim": "4.7 :: The January bid is the closest thing to a calendar trigger, and even that only got moving because my VP saw 4.7% against a 3.9% target three months running and asked what I was going to do about it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "FSC 9-24",
+    "a": "A21",
+    "v": "4.7",
+    "line": 4527
+   }
+  ],
+  "from": "turn 7",
+  "tok": "4.7"
+ },
+ {
+  "fid": "f8",
+  "claim": "3.9 :: The January bid is the closest thing to a calendar trigger, and even that only got moving because my VP saw 4.7% against a 3.9% target three months running and asked what I was going to do about it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "FSC 9-24",
+    "a": "A13",
+    "v": "3.9",
+    "line": 4503
+   }
+  ],
+  "from": "turn 7",
+  "tok": "3.9"
+ },
+ {
+  "fid": "f9",
+  "claim": "40 :: The 40% that missed on the first pass and the ones you never chased: do they sit in that sheet as rows with blanks on the right, or do they drop out?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8327
+   },
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8358
+   },
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8602
+   },
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8659
+   },
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8722
+   }
+  ],
+  "from": "turn 9",
+  "tok": "40"
+ },
+ {
+  "fid": "f10",
+  "claim": "$96,450 :: I don't delete anything on the Cass side because that's my spend source of truth — if I drop rows, my Florida total stops tying to the $96,450 and then I'm chasing two errors instead of one.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Lane Detail",
+    "a": "H2",
+    "v": "96450",
+    "line": 121
+   },
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Sheet3",
+    "a": "B2",
+    "v": "96450",
+    "line": 4614
+   }
+  ],
+  "from": "turn 9",
+  "tok": "$96,450",
+  "also": [
+   "turn 15",
+   "summary line 94"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "300 :: Real names you'd actually use on your drive, real sizes and shapes (if the extract is 300-some rows, generate 300-some rows in code, not a tidy sample), and nothing in there that only exists because I'm asking.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8386
+   },
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8510
+   }
+  ],
+  "from": "turn 12",
+  "tok": "300",
+  "also": [
+   "turn 12"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "Book1.xlsx :: And `Book1.xlsx` is five rows of PRO numbers Rachel sent me about damage claims that I pasted somewhere and never dealt with.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Book1.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Book1.xlsx"
+ },
+ {
+  "fid": "f13",
+  "claim": "54 :: Cass has DEST_CITY, so I could have counted Atlanta-plus-Marietta out of the 54 straight off the paste tab — the only judgment in it is what I decide counts as \"ATL metro.\" I wrote it during the match because I happened to be sorting by cit",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Lane Detail",
+    "a": "C3",
+    "v": "54",
+    "line": 126
+   }
+  ],
+  "from": "turn 13",
+  "tok": "54",
+  "also": [
+   "turn 14",
+   "summary line 121"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "38 :: Put back — GA row, Notes column now reads \"ATL metro is 38 of the 54\", and the three consolidation columns beside it are still empty where they should be.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v5_JT.xlsx",
+    "sheet": "Lane Detail",
+    "a": "B4",
+    "v": "38",
+    "line": 88
+   }
+  ],
+  "from": "turn 14",
+  "tok": "38"
+ },
+ {
+  "fid": "f15",
+  "claim": "SHIP_VIA :: - `SHIP_VIA` = \"LTL-BEST WAY\" is a routing rule, not the actual carrier; never join on carrier.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "P21_shipped_orders_SEPT_whse01.csv",
+    "line": 4519
+   }
+  ],
+  "from": "turn 19",
+  "tok": "SHIP_VIA",
+  "also": [
+   "turn 19",
+   "summary line 72",
+   "summary line 74",
+   "summary line 79",
+   "summary line 84",
+   "summary line 92",
+   "summary line 106",
+   "summary line 108"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "SCAC :: - `SCAC` is clean; `CARRIER_NAME` and city names are free-typed (SAIA / Saia Motor Freight; FT vs FORT LAUDERDALE).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Sept Cass paste",
+    "a": "D1",
+    "v": "SCAC",
+    "line": 267
+   },
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Carrier Matrix",
+    "a": "B4",
+    "v": "SCAC",
+    "line": 4380
+   }
+  ],
+  "from": "turn 19",
+  "tok": "SCAC",
+  "also": [
+   "summary line 105"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "CARRIER_NAME :: - `SCAC` is clean; `CARRIER_NAME` and city names are free-typed (SAIA / Saia Motor Freight; FT vs FORT LAUDERDALE).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Sept Cass paste",
+    "a": "C1",
+    "v": "CARRIER_NAME",
+    "line": 266
+   }
+  ],
+  "from": "turn 19",
+  "tok": "CARRIER_NAME",
+  "also": [
+   "summary line 103"
+  ]
+ },
+ {
+  "fid": "f18",
+  "claim": "GL_ACCT :: - `GL_ACCT` 51200-100 is outbound; -220 rows are not.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Sept Cass paste",
+    "a": "S1",
+    "v": "GL_ACCT",
+    "line": 282
+   }
+  ],
+  "from": "turn 19",
+  "tok": "GL_ACCT",
+  "also": [
+   "summary line 89"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "BILL_WT :: - **Do not join on weight.** `BILL_WT` in Cass is *billed* weight after the carrier reweighs; P21",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Sept Cass paste",
+    "a": "L1",
+    "v": "BILL_WT",
+    "line": 275
+   }
+  ],
+  "from": "summary line 71",
+  "tok": "BILL_WT"
+ },
+ {
+  "fid": "f20",
+  "claim": "SHIP_DATE :: (Note: in the supplied extract some P21 `SHIP_DATE`",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Sept Cass paste",
+    "a": "E1",
+    "v": "SHIP_DATE",
+    "line": 268
+   }
+  ],
+  "from": "summary line 78",
+  "tok": "SHIP_DATE"
+ },
+ {
+  "fid": "f21",
+  "claim": "BOL :: - **`BOL` does not carry back into P21 reliably**, and `CUST_REF` is populated on only a minority of",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Sept Cass paste",
+    "a": "T1",
+    "v": "BOL",
+    "line": 283
+   }
+  ],
+  "from": "summary line 83",
+  "tok": "BOL"
+ },
+ {
+  "fid": "f22",
+  "claim": "CUST_REF :: - **`BOL` does not carry back into P21 reliably**, and `CUST_REF` is populated on only a minority of",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Sept Cass paste",
+    "a": "U1",
+    "v": "CUST_REF",
+    "line": 284
+   }
+  ],
+  "from": "summary line 83",
+  "tok": "CUST_REF",
+  "also": [
+   "summary line 85"
+  ]
+ },
+ {
+  "fid": "f23",
+  "claim": "160 :: Cass rows (~160 of 420) in `SO#######` form which does not correspond to P21 `ORDER_NO`",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8374
+   },
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8689
+   }
+  ],
+  "from": "summary line 84",
+  "tok": "160"
+ },
+ {
+  "fid": "f24",
+  "claim": "420 :: Cass rows (~160 of 420) in `SO#######` form which does not correspond to P21 `ORDER_NO`",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Lane Detail",
+    "a": "C15",
+    "v": "420",
+    "line": 241
+   }
+  ],
+  "from": "summary line 84",
+  "tok": "420",
+  "also": [
+   "summary line 112"
+  ]
+ },
+ {
+  "fid": "f25",
+  "claim": "NET_AMT :: Summing `NET_AMT` across the whole file produces a number that is not outbound spend and",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Sept Cass paste",
+    "a": "R1",
+    "v": "NET_AMT",
+    "line": 281
+   }
+  ],
+  "from": "summary line 90",
+  "tok": "NET_AMT"
+ },
+ {
+  "fid": "f26",
+  "claim": "$75 :: ~$75–80k of genuinely addressable spend.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8451
+   },
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8495
+   },
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8521
+   },
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8558
+   },
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8611
+   },
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8622
+   }
+  ],
+  "from": "summary line 95",
+  "tok": "$75"
+ },
+ {
+  "fid": "f27",
+  "claim": "10 :: - **Vendor direct-ships.** ~8–10 Cass bills per month have no whse 01 P21 order at all (vendor ships",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MEM dock door assignment_OCT.xlsx",
+    "sheet": "OCT",
+    "a": "A14",
+    "v": "10",
+    "line": 41
+   }
+  ],
+  "from": "summary line 99",
+  "tok": "10"
+ },
+ {
+  "fid": "f28",
+  "claim": "13 :: Grouping by name yields ~13",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v5_JT.xlsx",
+    "sheet": "Averitt compare",
+    "a": "B2",
+    "v": "13",
+    "line": 50
+   }
+  ],
+  "from": "summary line 104",
+  "tok": "13"
+ },
+ {
+  "fid": "f29",
+  "claim": "DEST_CITY :: - **`DEST_CITY` and `SHIP_TO_CITY` are free-typed** — \"FT LAUDERDALE\" vs \"FORT LAUDERDALE\".",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Sept Cass paste",
+    "a": "I1",
+    "v": "DEST_CITY",
+    "line": 272
+   }
+  ],
+  "from": "summary line 106",
+  "tok": "DEST_CITY"
+ },
+ {
+  "fid": "f30",
+  "claim": "PRO_NUMBER :: - **`PRO_NUMBER` loses leading zeros** between the CSV and the pasted tab in the workbook.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Sept Cass paste",
+    "a": "B1",
+    "v": "PRO_NUMBER",
+    "line": 265
+   }
+  ],
+  "from": "summary line 111",
+  "tok": "PRO_NUMBER"
+ },
+ {
+  "fid": "f31",
+  "claim": "$524,300 :: - **The target's own totals do not reconcile.** Lane Detail sums to $524,300 against a Cass total of",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Lane Detail",
+    "a": "H15",
+    "v": "524300",
+    "line": 246
+   }
+  ],
+  "from": "summary line 115",
+  "tok": "$524,300"
+ },
+ {
+  "fid": "f32",
+  "claim": "$400 :: that makes people's eyes go wide — a $400 order with $180 of freight on it\"*), and a per-customer",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cass_paid_freight_202409_MEM.csv",
+    "line": 8326
+   }
+  ],
+  "from": "summary line 126",
+  "tok": "$400"
+ },
+ {
+  "fid": "f33",
+  "claim": "=SUM(B4:B6)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Q2 - DO NOT USE",
+    "a": "B7",
+    "v": "=SUM(B4:B6)",
+    "line": 4598,
+    "f": "SUM(B4:B6)"
+   }
+  ],
+  "from": "tool_call 5",
+  "tok": "=SUM(B4:B6)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f34",
+  "claim": "=SUM(C4:C6)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Q2 - DO NOT USE",
+    "a": "C7",
+    "v": "=SUM(C4:C6)",
+    "line": 4599,
+    "f": "SUM(C4:C6)"
+   }
+  ],
+  "from": "tool_call 5",
+  "tok": "=SUM(C4:C6)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f35",
+  "claim": "=SUM(D4:D6)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Q2 - DO NOT USE",
+    "a": "D7",
+    "v": "=SUM(D4:D6)",
+    "line": 4600,
+    "f": "SUM(D4:D6)"
+   }
+  ],
+  "from": "tool_call 5",
+  "tok": "=SUM(D4:D6)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f36",
+  "claim": "=SUM(E4:E6)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Q2 - DO NOT USE",
+    "a": "E7",
+    "v": "=SUM(E4:E6)",
+    "line": 4601,
+    "f": "SUM(E4:E6)"
+   }
+  ],
+  "from": "tool_call 5",
+  "tok": "=SUM(E4:E6)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f37",
+  "claim": "=SUM(F4:F6)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Q2 - DO NOT USE",
+    "a": "F7",
+    "v": "=SUM(F4:F6)",
+    "line": 4602,
+    "f": "SUM(F4:F6)"
+   }
+  ],
+  "from": "tool_call 5",
+  "tok": "=SUM(F4:F6)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f38",
+  "claim": "=SUM(G4:G6)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Q2 - DO NOT USE",
+    "a": "G7",
+    "v": "=SUM(G4:G6)",
+    "line": 4603,
+    "f": "SUM(G4:G6)"
+   }
+  ],
+  "from": "tool_call 5",
+  "tok": "=SUM(G4:G6)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f39",
+  "claim": "=B7*B8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Sheet3",
+    "a": "B9",
+    "v": "=B7*B8",
+    "line": 4620,
+    "f": "B7*B8"
+   }
+  ],
+  "from": "tool_call 5",
+  "tok": "=B7*B8",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f40",
+  "claim": "=E2*E3/100",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Freight Analysis MEM Outbound v6_JT.xlsx",
+    "sheet": "Sheet3",
+    "a": "E4",
+    "v": "=E2*E3/100",
+    "line": 4617,
+    "f": "E2*E3/100"
+   }
+  ],
+  "from": "tool_call 5",
+  "tok": "=E2*E3/100",
+  "also": [
+   "tool_call 12"
+  ]
+ }
+]

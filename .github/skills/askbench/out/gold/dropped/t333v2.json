@@ -1,0 +1,282 @@
+[
+ {
+  "tok": "enrollment",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MTM-002",
+  "from": "turn 3",
+  "why": "ambiguous:31"
+ },
+ {
+  "tok": "MTM-002",
+  "from": "turn 3",
+  "why": "ambiguous:31"
+ },
+ {
+  "tok": "MTM-024",
+  "from": "turn 3",
+  "why": "ambiguous:31"
+ },
+ {
+  "tok": "MTM026",
+  "from": "turn 3",
+  "why": "ambiguous:32"
+ },
+ {
+  "tok": "MTM048",
+  "from": "turn 3",
+  "why": "ambiguous:32"
+ },
+ {
+  "tok": "MTM-024",
+  "from": "turn 3",
+  "why": "ambiguous:31"
+ },
+ {
+  "tok": "MTM",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "vendor apr onward",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MTM",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "baseline_arm_1",
+  "from": "turn 5",
+  "why": "ambiguous:52"
+ },
+ {
+  "tok": "=COUNTA",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=COUNTIF",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "merged",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "rv-2-004",
+  "from": "turn 7",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "notes for Deb",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "48",
+  "from": "turn 7",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "12",
+  "from": "turn 8",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "48",
+  "from": "turn 8",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "Table 1",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Table 3 outcomes",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 9",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "12",
+  "from": "turn 10",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "12",
+  "from": "turn 10",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "12",
+  "from": "turn 10",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "12",
+  "from": "turn 11",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "12",
+  "from": "turn 11",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "v4_KJ",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "- Copy (DL)",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "~$M_...",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 14",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "12",
+  "from": "turn 15",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "9.1",
+  "from": "turn 17",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "43",
+  "from": "turn 19",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "41",
+  "from": "turn 19",
+  "why": "ambiguous:21"
+ },
+ {
+  "tok": "43",
+  "from": "turn 20",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "48",
+  "from": "turn 20",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "43",
+  "from": "turn 20",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "-0.8 (-1.4, -0.1)",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "48",
+  "from": "summary line 84",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "48",
+  "from": "summary line 97",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 105",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 126",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "MTM",
+  "from": "summary line 136",
+  "why": "unresolved"
+ },
+ {
+  "tok": "race___1..3",
+  "from": "summary line 136",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MTM-024",
+  "from": "summary line 139",
+  "why": "ambiguous:31"
+ },
+ {
+  "tok": "vendor_meals_JanMar",
+  "from": "summary line 143",
+  "why": "unresolved"
+ },
+ {
+  "tok": "vendor apr onward",
+  "from": "summary line 144",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=COUNTIF(...,\"Y\")",
+  "from": "summary line 153",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=COUNTA",
+  "from": "summary line 153",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "summary line 159",
+  "why": "unresolved"
+ }
+]

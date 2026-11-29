@@ -1,0 +1,7 @@
+[
+  {
+    "qid": "cd23_biz-ops-bench_110-q1",
+    "jclass": "J5",
+    "sql": "WITH base AS (SELECT p.rowid AS _row_p, d.rowid AS _row_d, c.rowid AS _row_c, d.role, d.month, p.status, d.required_hours, c.available_hours, SUM(d.required_hours) OVER (PARTITION BY d.role, d.month) AS demand_hours, ROW_NUMBER() OVER (PARTITION BY d.role, d.month ORDER BY p.project_id, d.rowid) AS rn FROM query4input_xlsx_projectmaster p JOIN query4input_xlsx_resourcedemand d ON d.project_id = p.project_id JOIN query4input_xlsx_resourcecapacity c ON c.role = d.role AND c.month = d.month WHERE p.status IN ('Active', 'Approved')), gaps AS (SELECT *, demand_hours - available_hours AS gap_hours, demand_hours * 1.0 / available_hours AS utilization_pct FROM base WHERE rn = 1) SELECT _row_p, _row_d, _row_c, role, month, status, required_hours, available_hours, demand_hours, gap_hours, utilization_pct FROM gaps WHERE gap_hours > 0 ORDER BY gap_hours DESC, role, month LIMIT 5"
+  }
+]

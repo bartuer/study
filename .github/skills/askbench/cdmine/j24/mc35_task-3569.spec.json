@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc35_task-3569-q1",
+    "jclass": "J1",
+    "query": "For each 5 East extensometer station, what are the latest 6-, 12-, and 20-foot displacement readings alongside its installed raw baseline readings?",
+    "sql": "SELECT e.rowid AS _row_e, s.rowid AS _row_s, e.station, e._6_disp, e._12_disp, e._20_disp, s._6, s._12, s._20, s.installed FROM gc_monitoring_master_xlsx_extenso AS e JOIN gc_monitoring_master_xlsx_sheet1 AS s ON s.station = e.station WHERE e.date = (SELECT MAX(e2.date) FROM gc_monitoring_master_xlsx_extenso AS e2 WHERE e2.station = e.station) ORDER BY e.station"
+  }
+]

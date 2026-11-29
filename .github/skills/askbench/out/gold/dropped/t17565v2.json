@@ -1,0 +1,252 @@
+[
+ {
+  "tok": "14",
+  "from": "turn 1",
+  "why": "ambiguous:24"
+ },
+ {
+  "tok": "0171",
+  "from": "turn 4",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "IMG_4471.jpg",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0171",
+  "from": "turn 6",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "RE MAR-APR LP REVIEW - district inputs.eml",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$4,118",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$4,118",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FW 0171 inventory results - this is wrong.eml",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0171 PI recon JAN25 working.xlsx",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FW 0171 inventory results - this is wrong.eml",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IMG_4471.jpg",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RE MAR-APR LP REVIEW - district inputs.eml",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0171",
+  "from": "turn 16",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1,900",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "336",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "61",
+  "from": "turn 17",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "$1,900",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$38,566",
+  "from": "summary line 68",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1,900",
+  "from": "summary line 68",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$11,170",
+  "from": "summary line 73",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11,170",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "61",
+  "from": "summary line 78",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "$4,118",
+  "from": "summary line 90",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(H5:H%d)",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(J5:J%d)",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(H5:H%d)",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(J5:J%d)",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(H5:H%d)",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(J5:J%d)",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D11-C11",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=E11/C11",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C5:C11)",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D5:D11)",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E5:E11)",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=F3*G3",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=F4*G4",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=F5*G5",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D4+D5",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C4:C%d)",
+  "from": "tool_call 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D4:D%d)",
+  "from": "tool_call 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E4:E%d)",
+  "from": "tool_call 15",
+  "why": "unresolved"
+ }
+]

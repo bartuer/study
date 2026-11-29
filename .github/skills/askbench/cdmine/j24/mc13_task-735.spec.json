@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc13_task-735-q1",
+    "jclass": "J1",
+    "query": "For each employee whose gross payroll matches the audit class recap, what adjusted payroll, auditor class, internal class, and duty basis were used?",
+    "sql": "SELECT p.rowid AS _row_p, c.rowid AS _row_c, p.employee_name, p.home_dept, p.total_gross, p.ot_earnings, c.employee, c.payroll_after_ot_credit, c.auditor_class, c.my_class, c.diff_est, c.basis_duties FROM kerrickelectric_payrolldetail_2024_from_sherry_9_24_xlsx_payroll_detail p JOIN kerrick_audit_dispute_class_recap_10_2_25_working_xlsx_class_alloc_working c ON c.total_gross = p.total_gross ORDER BY p.employee_name"
+  }
+]

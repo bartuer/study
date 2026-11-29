@@ -1,0 +1,292 @@
+[
+ {
+  "tok": "FINAL(1)",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL(1)",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Diff",
+  "from": "turn 2",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "=J5-I5",
+  "from": "turn 2",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "33",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 2",
+  "why": "ambiguous:70"
+ },
+ {
+  "tok": "222",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 11",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "FINAL(1)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL(1)",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL(1)",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "...FOR PM.xlsx",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL(1)",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL(1)",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.2024",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4.2024",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Copy of",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BIENNIAL 5-1-23",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BIENNIAL 5-2-21",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OLD Rx30 export",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OXYCODONE 5MG TAB 100 | 213",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Oxycodone HCl",
+  "from": "turn 16",
+  "why": "ambiguous:68"
+ },
+ {
+  "tok": "Oxycodone/APAP",
+  "from": "turn 16",
+  "why": "ambiguous:68"
+ },
+ {
+  "tok": "17",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Diff",
+  "from": "turn 16",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "3.2024",
+  "from": "summary line 55",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL(1)",
+  "from": "summary line 58",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL(1)",
+  "from": "summary line 60",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.2024",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4.2024",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BIENNIAL 5-1-23",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BIENNIAL 5-2-21",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OLD Rx30 export",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OXYCODONE 5MG TAB 100 | 213",
+  "from": "summary line 67",
+  "why": "unresolved"
+ },
+ {
+  "tok": "READ ME",
+  "from": "summary line 68",
+  "why": "unresolved"
+ },
+ {
+  "tok": "222 LOG",
+  "from": "summary line 68",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Disp",
+  "from": "summary line 70",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "Oxycodone HCl",
+  "from": "summary line 72",
+  "why": "ambiguous:68"
+ },
+ {
+  "tok": "Oxycodone/APAP",
+  "from": "summary line 72",
+  "why": "ambiguous:68"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 72",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "Morphine Oral Soln",
+  "from": "summary line 77",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "16",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "17",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "21",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Notes",
+  "from": "summary line 81",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "Rec'd",
+  "from": "summary line 82",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "Book Bal",
+  "from": "summary line 82",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "=J5-I5",
+  "from": "summary line 85",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "Diff",
+  "from": "summary line 85",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "Counted by:",
+  "from": "summary line 88",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "Witness:",
+  "from": "summary line 88",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "Date:",
+  "from": "summary line 88",
+  "why": "ambiguous:30"
+ }
+]

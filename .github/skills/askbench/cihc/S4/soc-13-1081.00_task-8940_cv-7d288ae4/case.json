@@ -1,0 +1,25 @@
+{
+ "phase": "79/S4",
+ "case": "soc-13-1081.00_task-8940_cv-7d288ae4",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-13-1081.00_task-8940_cv-7d288ae4",
+ "class": "place",
+ "entity": "DVL",
+ "window": {
+  "t1": "2025-09-01",
+  "t2": "2025-09-30"
+ },
+ "qid": "s4-place",
+ "query": "Which on-hand lots were received at Doraville (DVL) between 2025-09-01 and 2025-09-30, the month its consolidation tracker marks a milestone done?",
+ "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.site, a.milestone, a.status, b.facility, b.item, b.lot, b.qty_onhand, b.rcvd_dt FROM sedc_consolidation_tracker_v4_xlsx_milestones a JOIN onhand_by_loc_v2_20251013_csv b ON trim(a.site)=trim(b.facility) WHERE trim(a.site)='DVL' AND a.fcst_actual BETWEEN '2025-09-01' AND '2025-09-30' AND b.rcvd_dt BETWEEN '2025-09-01' AND '2025-09-30'",
+ "files": [
+  "SEDC_Consolidation_Tracker_v4.xlsx",
+  "ONHAND_BY_LOC_v2_20251013.csv"
+ ],
+ "tables": [
+  "sedc_consolidation_tracker_v4_xlsx_milestones",
+  "onhand_by_loc_v2_20251013_csv"
+ ],
+ "gold": "gold.json",
+ "rows": 3,
+ "cells": 18
+}

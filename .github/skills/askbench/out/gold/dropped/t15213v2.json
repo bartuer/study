@@ -1,0 +1,252 @@
+[
+ {
+  "tok": "30",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25BW0157",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "<10",
+  "from": "turn 3",
+  "why": "ambiguous:104"
+ },
+ {
+  "tok": "<10",
+  "from": "turn 3",
+  "why": "ambiguous:104"
+ },
+ {
+  "tok": "30",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "<10",
+  "from": "turn 10",
+  "why": "ambiguous:104"
+ },
+ {
+  "tok": "MB-05",
+  "from": "turn 11",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "Site List_OLD",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2025 Season",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Advisory Log",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25BW0268",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Advisory Log",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2025 Season",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "8/6",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "8/8",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MB-05",
+  "from": "turn 16",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "North Point Beach",
+  "from": "turn 16",
+  "why": "ambiguous:65"
+ },
+ {
+  "tok": "NP-01",
+  "from": "turn 16",
+  "why": "ambiguous:26"
+ },
+ {
+  "tok": "Site List_OLD",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Advisory Log",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Advisory Log",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2025 Season",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Site List_OLD",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2025 Season",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Advisory Log",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "<10",
+  "from": "summary line 58",
+  "why": "ambiguous:104"
+ },
+ {
+  "tok": "<10",
+  "from": "summary line 59",
+  "why": "ambiguous:104"
+ },
+ {
+  "tok": "others; non-bacterial rows carry",
+  "from": "summary line 59",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2025 Season",
+  "from": "summary line 65",
+  "why": "unresolved"
+ },
+ {
+  "tok": "63.8",
+  "from": "summary line 65",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "MB-05",
+  "from": "summary line 74",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "Municipal Beach - East",
+  "from": "summary line 74",
+  "why": "ambiguous:42"
+ },
+ {
+  "tok": "NP-01",
+  "from": "summary line 75",
+  "why": "ambiguous:26"
+ },
+ {
+  "tok": "North Point Beach",
+  "from": "summary line 75",
+  "why": "ambiguous:65"
+ },
+ {
+  "tok": "Site List_OLD",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2025 Season",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25BW0157",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Advisory Log",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2025 Season",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2025 Season",
+  "from": "summary line 93",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Advisory Log",
+  "from": "summary line 102",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2025 Season",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=GEOMEAN(K27:K31)",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ }
+]

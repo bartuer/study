@@ -1,0 +1,312 @@
+[
+ {
+  "tok": "Q2FY25",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1 FY25",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q4FY24 (old fmt)",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "atl01-wan-rtr03",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY26 ask",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "show interface",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY26 ask",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY26 ask",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RE: RE: FW: Pricing request - Miami / Denver bandwidth increase",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY26 ask",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 9",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "36",
+  "from": "turn 10",
+  "why": "ambiguous:43"
+ },
+ {
+  "tok": "200",
+  "from": "turn 11",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "24",
+  "from": "turn 12",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "RE_ RE_ FW_ Pricing request - MPLS replacement DIA (BOS-PIT-IND).eml",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY26 renewal",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 12",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "bakeoff APR24",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet3",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".eml",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY26 ask",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY26 ask",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1,500",
+  "from": "turn 16",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "$1,500",
+  "from": "turn 16",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "36",
+  "from": "turn 16",
+  "why": "ambiguous:43"
+ },
+ {
+  "tok": "FY26 ask",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY26 ask",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1,500",
+  "from": "summary line 73",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "36",
+  "from": "summary line 73",
+  "why": "ambiguous:43"
+ },
+ {
+  "tok": "$1,500",
+  "from": "summary line 74",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 76",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 76",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "30",
+  "from": "summary line 78",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "36",
+  "from": "summary line 86",
+  "why": "ambiguous:43"
+ },
+ {
+  "tok": "30",
+  "from": "summary line 92",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "FY26 ask",
+  "from": "summary line 95",
+  "why": "unresolved"
+ },
+ {
+  "tok": "WAN_Capacity_Review_FY25.xlsx",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 105",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 105",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "bakeoff APR24",
+  "from": "summary line 114",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 114",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "and",
+  "from": "summary line 116",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY26 renewal",
+  "from": "summary line 117",
+  "why": "unresolved"
+ },
+ {
+  "tok": "bakeoff APR24",
+  "from": "summary line 120",
+  "why": "unresolved"
+ },
+ {
+  "tok": ", an NTA export, a Lumen QBR deck for \"Hartwell Industries\", and",
+  "from": "summary line 126",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(H4:H9)",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(H4:H9)",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E5:E20)",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E5:E20)",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E4:E{rr-1})",
+  "from": "tool_call 15",
+  "why": "unresolved"
+ }
+]

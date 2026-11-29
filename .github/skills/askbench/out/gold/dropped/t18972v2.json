@@ -1,0 +1,157 @@
+[
+ {
+  "tok": "Q2/Q3",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "85.7k",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "72k",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "solarwinds atl-rtp 90day.png",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ATL campus topology v3.vsdx",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY27/FY28",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY27/FY28",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "21",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "EOX pull 03-11",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "254K",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "EOX pull 03-11",
+  "from": "summary line 53",
+  "why": "unresolved"
+ },
+ {
+  "tok": "EOX pull 03-11",
+  "from": "summary line 56",
+  "why": "unresolved"
+ },
+ {
+  "tok": "pid, hw_eos_date, ...",
+  "from": "summary line 59",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.58",
+  "from": "summary line 62",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "254K",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "21",
+  "from": "summary line 67",
+  "why": "unresolved"
+ },
+ {
+  "tok": "254K",
+  "from": "summary line 70",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "21",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "103",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "B7-SW3/SW4",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "48",
+  "from": "summary line 96",
+  "why": "ambiguous:21"
+ },
+ {
+  "tok": "FY25/FY26/FY27",
+  "from": "summary line 100",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY26/FY27/FY28",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$K, rounded to nearest 25",
+  "from": "summary line 106",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E5:E{last})",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ }
+]

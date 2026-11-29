@@ -1,0 +1,17 @@
+From: Alex <a@x>
+To: me@x
+Subject: October Copilot limit
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="b1"
+
+--b1
+Content-Type: text/plain
+
+Spend fewer AI Credits
+--b1
+Content-Type: text/csv; name="t.csv"
+Content-Disposition: attachment; filename="t.csv"
+Content-Transfer-Encoding: base64
+
+eWVhcixuCjIwMjAsMQo=
+--b1--

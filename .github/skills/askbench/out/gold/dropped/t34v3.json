@@ -1,0 +1,227 @@
+[
+ {
+  "tok": "40",
+  "from": "turn 1",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "10",
+  "from": "turn 1",
+  "why": "ambiguous:22"
+ },
+ {
+  "tok": "20",
+  "from": "turn 3",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "45",
+  "from": "turn 5",
+  "why": "ambiguous:55"
+ },
+ {
+  "tok": "45",
+  "from": "turn 5",
+  "why": "ambiguous:55"
+ },
+ {
+  "tok": "22",
+  "from": "turn 12",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "FW FY24 Budget - Ops Input - DUE 11-10.eml",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FW FY24 Budget - Ops Input - DUE 11-10.eml",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 17",
+  "why": "ambiguous:63"
+ },
+ {
+  "tok": "32",
+  "from": "turn 17",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "29",
+  "from": "turn 17",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "71",
+  "from": "turn 18",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "DPR 11-6-23",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10-30-23 (1)",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,560",
+  "from": "turn 18",
+  "why": "ambiguous:66"
+ },
+ {
+  "tok": "24",
+  "from": "turn 18",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "16",
+  "from": "summary line 65",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "30",
+  "from": "summary line 69",
+  "why": "ambiguous:63"
+ },
+ {
+  "tok": "32",
+  "from": "summary line 71",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "29",
+  "from": "summary line 71",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "1,560",
+  "from": "summary line 75",
+  "why": "ambiguous:66"
+ },
+ {
+  "tok": "22",
+  "from": "summary line 75",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "Scanned from MFP-2 (*).txt",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "[illegible]",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Production Report 10-25/11-8/12-13.xlsx",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "22",
+  "from": "summary line 95",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "120",
+  "from": "summary line 95",
+  "why": "ambiguous:67"
+ },
+ {
+  "tok": "13",
+  "from": "summary line 95",
+  "why": "ambiguous:28"
+ },
+ {
+  "tok": "1,560",
+  "from": "summary line 95",
+  "why": "ambiguous:66"
+ },
+ {
+  "tok": "14",
+  "from": "summary line 101",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "58",
+  "from": "summary line 102",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "71",
+  "from": "summary line 102",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "71",
+  "from": "summary line 103",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "PLANT 3 (do not use)",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{i}:M{i})",
+  "from": "tool_call 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D6:D27)/SUM(C6:C27)",
+  "from": "tool_call 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G4:G11)",
+  "from": "tool_call 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{i}:M{i})",
+  "from": "tool_call 19",
+  "why": "unresolved"
+ }
+]

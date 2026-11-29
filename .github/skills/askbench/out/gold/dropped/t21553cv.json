@@ -1,0 +1,207 @@
+[
+ {
+  "tok": "S:\\Assessing\\Permits\\2025\\",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RPT_ASSESS_MASTER_2",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RPT_ASSESS_MASTER_2A",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11",
+  "from": "turn 9",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "S:\\Building\\Reports\\",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "S:\\Assessing\\Permits\\2025\\",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1487 NORTH WESTFIELD RD REAR UNIT B",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1487 NORTH WESTFIELD RD REAR UNIT B",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "** DECK / PORCH   COUNT: 3 **",
+  "from": "summary line 40",
+  "why": "unresolved"
+ },
+ {
+  "tok": "NOTE: EST COST AS REPORTED BY APPLICANT...",
+  "from": "summary line 40",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TOWN OF WESTFIELD...",
+  "from": "summary line 41",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PERMITS ISSUED REPORT PERIOD...",
+  "from": "summary line 41",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Page n",
+  "from": "summary line 41",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OpenGov PLC  rpt_permits_issued_v2",
+  "from": "summary line 41",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RES ADD",
+  "from": "summary line 43",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "Fee",
+  "from": "summary line 44",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2025 AV",
+  "from": "summary line 45",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11",
+  "from": "summary line 51",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "NEW LOT - GIS hasn't cut it",
+  "from": "summary line 52",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Visit? = Y",
+  "from": "summary line 54",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3-7",
+  "from": "summary line 55",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q4 carryover DO NOT DELETE",
+  "from": "summary line 55",
+  "why": "unresolved"
+ },
+ {
+  "tok": "exempt check",
+  "from": "summary line 55",
+  "why": "unresolved"
+ },
+ {
+  "tok": "codes",
+  "from": "summary line 55",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3-14 (2)",
+  "from": "summary line 56",
+  "why": "unresolved"
+ },
+ {
+  "tok": "55",
+  "from": "summary line 57",
+  "why": "ambiguous:7"
+ }
+]

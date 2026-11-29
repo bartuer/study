@@ -1,0 +1,552 @@
+[
+ {
+  "tok": "SHOW COLUMNS",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "INFORMATION_SCHEMA.COLUMNS",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CURATED_PROD",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "schema.yml",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "turn 1",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "FACT_CLAIM_LINE",
+  "from": "turn 1",
+  "why": "ambiguous:28"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "INFORMATION_SCHEMA.COLUMNS",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FACT_CLAIM_LINE",
+  "from": "turn 2",
+  "why": "ambiguous:28"
+ },
+ {
+  "tok": "SHOW COLUMNS IN SCHEMA CURATED_PROD",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "NUMBER(18,2)",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SHOW COLUMNS",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "{\"type\":\"NUMBER\",\"precision\":18,\"scale\":2,...}",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FACT_CLAIM_LINE",
+  "from": "turn 2",
+  "why": "ambiguous:28"
+ },
+ {
+  "tok": "schema.yml",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CREATE TABLE",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "schema.yml",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "schema.yml",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "v4_JT",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "v4_JT",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "INFORMATION_SCHEMA",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "old mapping (v1)",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FACT_CLAIM_LINE",
+  "from": "turn 5",
+  "why": "ambiguous:28"
+ },
+ {
+  "tok": "_FLG",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_CD",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_DT",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DIM_MEASURE?",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "QUALITY_",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "VBC_",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TO_DATE(x,'YYYYMMDD')",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "'1'->'Y' else 'N'",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SANDBOX",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "COPY INTO",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ATTRIB_TIN",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BLOCKED",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "'Detail'!C7:C4000",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Interior.ColorIndex",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "9(6)",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PERIOD_START",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "150",
+  "from": "turn 8",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "9(6)",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FACT_CLAIM_LINE",
+  "from": "turn 9",
+  "why": "ambiguous:28"
+ },
+ {
+  "tok": "COUNT(*)",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "V - Void",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CASE WHEN",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 11",
+  "why": "ambiguous:22"
+ },
+ {
+  "tok": "BLOCKED",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "36",
+  "from": "turn 12",
+  "why": "ambiguous:37"
+ },
+ {
+  "tok": "Sheet2",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Claims mart col check",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet2",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ATTRIB-PROV-NPI",
+  "from": "turn 13",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "CONTRACT-ID",
+  "from": "turn 13",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "2200",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "150",
+  "from": "turn 15",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "E0nn",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Req",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "trace.jsonl",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "E0nn",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Req",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14",
+  "from": "turn 16",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "Req",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 17",
+  "why": "ambiguous:22"
+ },
+ {
+  "tok": "13",
+  "from": "turn 17",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "13",
+  "from": "turn 17",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "..._v2.1.pdf",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ATTRIB-PROV-NPI",
+  "from": "summary line 82",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "CONTRACT-ID",
+  "from": "summary line 83",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "RUN-DT",
+  "from": "summary line 83",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "E0nn",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "150",
+  "from": "summary line 91",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "150",
+  "from": "summary line 92",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "9(6)",
+  "from": "summary line 92",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PERIOD_START",
+  "from": "summary line 92",
+  "why": "unresolved"
+ },
+ {
+  "tok": "150",
+  "from": "summary line 95",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "ATTRIB-TIN 77-85 X(09) N",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "13",
+  "from": "summary line 96",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 97",
+  "why": "ambiguous:22"
+ },
+ {
+  "tok": "13",
+  "from": "summary line 99",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "CONTRACT-ID",
+  "from": "summary line 101",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "13",
+  "from": "summary line 101",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "14",
+  "from": "summary line 101",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "14",
+  "from": "summary line 103",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "and",
+  "from": "summary line 106",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Req",
+  "from": "summary line 108",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 110",
+  "why": "ambiguous:22"
+ },
+ {
+  "tok": "Req",
+  "from": "summary line 110",
+  "why": "unresolved"
+ },
+ {
+  "tok": "NOT NULL",
+  "from": "summary line 110",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 120",
+  "why": "ambiguous:23"
+ },
+ {
+  "tok": "IN PRODUCTION since 2024-03-11",
+  "from": "summary line 122",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11",
+  "from": "summary line 125",
+  "why": "ambiguous:22"
+ },
+ {
+  "tok": "Sheet2",
+  "from": "summary line 125",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 130",
+  "why": "ambiguous:22"
+ },
+ {
+  "tok": "Pos | Source Field | Cols | Picture | Notes from spec | PHI? | My comments",
+  "from": "summary line 131",
+  "why": "unresolved"
+ },
+ {
+  "tok": "# | Field Name | Position | Format | Req | Description",
+  "from": "summary line 132",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Req",
+  "from": "summary line 133",
+  "why": "unresolved"
+ },
+ {
+  "tok": "13",
+  "from": "summary line 134",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "14",
+  "from": "summary line 138",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "16",
+  "from": "summary line 138",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "=SUM({L}{start}:{L}{end})",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ }
+]

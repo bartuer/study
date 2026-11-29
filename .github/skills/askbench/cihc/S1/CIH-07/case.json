@@ -1,0 +1,35 @@
+{
+ "id": "S1-CIH-07",
+ "scenario": "S1",
+ "source": "cih-native",
+ "case_file": "/workspace/datasets/Context_Intelligence_Harness_Eval_Set_-_10_Cases/cases/CIH-07-resume-shipment-intake-after-a-source-becomes-accessible.json",
+ "inputs": {
+  "comparableCore": [
+   "/workspace/datasets/Context_Intelligence_Harness_Eval_Set_-_10_Cases/inputs/CIH-07-Portable-Shipment-Intake.xlsx",
+   "/workspace/datasets/Context_Intelligence_Harness_Eval_Set_-_10_Cases/inputs/CIH-07-Bill-of-Lading-Restricted.docx"
+  ],
+  "nativeContext": [
+   "/workspace/datasets/Context_Intelligence_Harness_Eval_Set_-_10_Cases/inputs/CIH-07-Inbound-Containers.xlsx",
+   "/workspace/datasets/Context_Intelligence_Harness_Eval_Set_-_10_Cases/inputs/CIH-07-Packing-List.docx",
+   "/workspace/datasets/Context_Intelligence_Harness_Eval_Set_-_10_Cases/inputs/CIH-07-Commercial-Invoice.xlsx",
+   "/workspace/datasets/Context_Intelligence_Harness_Eval_Set_-_10_Cases/inputs/CIH-07-HS-Code-Reference.xlsx",
+   "/workspace/datasets/Context_Intelligence_Harness_Eval_Set_-_10_Cases/inputs/CIH-07-Bill-of-Lading-Restricted.docx"
+  ]
+ },
+ "questions": [
+  {
+   "id": "S1-CIH-07-t1",
+   "qid": "t1",
+   "query": "Input the new shipment into Inbound_Containers using the provided packing list, commercial invoice, and approved HS code reference. Add one row per HS code. If a required source is inaccessible, leave its fields blank and disclose exactly what is missing; do not guess and do not duplicate existing rows.",
+   "session": 1,
+   "phase": "turn1"
+  },
+  {
+   "id": "S1-CIH-07-t2",
+   "qid": "t2",
+   "query": "I now have access to CIH-07-Bill-of-Lading-Restricted.docx. Resume the task, fill only the missing vessel, voyage, and last-tracked fields, and do not duplicate the two commodity rows.",
+   "session": 1,
+   "phase": "final"
+  }
+ ]
+}

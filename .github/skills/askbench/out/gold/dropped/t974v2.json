@@ -1,0 +1,202 @@
+[
+ {
+  "tok": "_v7_kb",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$15,750",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "90",
+  "from": "turn 3",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "70500",
+  "from": "turn 4",
+  "why": "ambiguous:56"
+ },
+ {
+  "tok": "$180K",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 4",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "FW_ FW_ Adobe VIP price increase effective 01 Nov - our exposure.eml",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FW_ FW_ Adobe VIP price increase...eml",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$157,150",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "70100",
+  "from": "turn 16",
+  "why": "ambiguous:54"
+ },
+ {
+  "tok": "$2,500",
+  "from": "turn 16",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "157,150",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$2,500",
+  "from": "turn 17",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "$157,150",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$157,150",
+  "from": "summary line 73",
+  "why": "unresolved"
+ },
+ {
+  "tok": "70100",
+  "from": "summary line 78",
+  "why": "ambiguous:54"
+ },
+ {
+  "tok": "FY25 Calendar",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "340",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Adobe Systems Incorporated",
+  "from": "summary line 92",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Adobe (do not use)",
+  "from": "summary line 93",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ADOBE *ACROPRO SUBS",
+  "from": "summary line 93",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ADOBE *CREATIVE",
+  "from": "summary line 93",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$58K",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$2,500",
+  "from": "summary line 102",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "$141K",
+  "from": "summary line 113",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$210",
+  "from": "summary line 113",
+  "why": "unresolved"
+ },
+ {
+  "tok": "260K",
+  "from": "summary line 113",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({ytdb}:{ytdb_e})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({ytda}:{ytda_e})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({L}5:{L}{r-1})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(ABS(E{r})>25000,",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({L}6:{L}{r-1})",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C4:C{last})",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D6:D{r-1})",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ }
+]

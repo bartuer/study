@@ -1,0 +1,471 @@
+[
+ {
+  "fid": "f1",
+  "claim": "$20 :: If it's a dispute over $20 or more Kathy handles it and I usually find out it got waived when I see the patron's account later, not from the log.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Damage Log 2024 - Copy.xlsx",
+    "sheet": "SRP prize tally",
+    "a": "C6",
+    "v": "20",
+    "line": 8862
+   },
+   {
+    "file": "Damage Log 2024.xlsx",
+    "sheet": "SRP prize tally",
+    "a": "C6",
+    "v": "20",
+    "line": 11263
+   },
+   {
+    "file": "SimplyReports_charges_MAR2025.xlsx",
+    "sheet": "Report",
+    "a": "I94",
+    "v": "20",
+    "line": 896
+   },
+   {
+    "file": "SimplyReports_charges_MAR2025.xlsx",
+    "sheet": "Report",
+    "a": "I192",
+    "v": "20",
+    "line": 1876
+   }
+  ],
+  "from": "turn 4",
+  "tok": "$20",
+  "also": [
+   "turn 7",
+   "turn 13"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "$50 :: There's also the collections list — anything over $50 and 60 days goes to Unique Management, the co-op office handles that and I only see it if a patron comes in angry about it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FW Charge on my account - Sandoval.txt",
+    "line": 3
+   },
+   {
+    "file": "Fee Sheet.docx",
+    "line": 30
+   }
+  ],
+  "from": "turn 4",
+  "tok": "$50"
+ },
+ {
+  "fid": "f3",
+  "claim": "60 :: There's also the collections list — anything over $50 and 60 days goes to Unique Management, the co-op office handles that and I only see it if a patron comes in angry about it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Damage Log 2024 - Copy.xlsx",
+    "sheet": "2024",
+    "a": "H103",
+    "v": "60",
+    "line": 914
+   },
+   {
+    "file": "Damage Log 2024 - Copy.xlsx",
+    "sheet": "2024",
+    "a": "H530",
+    "v": "60",
+    "line": 4686
+   },
+   {
+    "file": "Damage Log 2024.xlsx",
+    "sheet": "2025",
+    "a": "I14",
+    "v": "60",
+    "line": 141
+   },
+   {
+    "file": "Damage Log 2024.xlsx",
+    "sheet": "2024",
+    "a": "H103",
+    "v": "60",
+    "line": 2349
+   },
+   {
+    "file": "Damage Log 2024.xlsx",
+    "sheet": "2024",
+    "a": "H530",
+    "v": "60",
+    "line": 6121
+   },
+   {
+    "file": "Damage Log 2024.xlsx",
+    "sheet": "2024",
+    "a": "H716",
+    "v": "60",
+    "line": 7757
+   }
+  ],
+  "from": "turn 4",
+  "tok": "60",
+  "also": [
+   "turn 10",
+   "turn 18",
+   "summary line 69"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "Damage Log 2024.xlsx :: - `Damage Log 2024.xlsx` — real size now. 2025 tab is 134 rows through 3/18, 2024 finished at 721, the 2023 old-form tab is 340.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Damage Log 2024.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Damage Log 2024.xlsx",
+  "also": [
+   "summary line 83"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "Fee Sheet.docx :: - `Fee Sheet.docx` — how I'd justify the $5 processing if she asks why it's $31.99 and not $26.99.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Fee Sheet.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Fee Sheet.docx",
+  "also": [
+   "summary line 68"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "Damage Slip TEMPLATE.docx :: - `Damage Slip TEMPLATE.docx` — reference only, not used for a dispute.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Damage Slip TEMPLATE.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Damage Slip TEMPLATE.docx"
+ },
+ {
+  "fid": "f7",
+  "claim": "31234004556781 :: The version I'd actually get, I suppose, would be more like — I open the forward and something says \"this is item 31234004556781, here's your log row, here's the Polaris charge, they don't match by $5 because of processing, the item was wit",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Damage Log 2024 - Copy.xlsx",
+    "sheet": "2023 (old form)",
+    "a": "B215",
+    "v": "31234004527652",
+    "line": 7741
+   },
+   {
+    "file": "Damage Log 2024.xlsx",
+    "sheet": "2023 (old form)",
+    "a": "B215",
+    "v": "31234004527652",
+    "line": 9794
+   }
+  ],
+  "from": "turn 14",
+  "tok": "31234004556781",
+  "also": [
+   "summary line 59"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "Charged? :: - Blank `Charged?` doesn't mean no.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Damage Log 2024 - Copy.xlsx",
+    "sheet": "2024",
+    "a": "G1",
+    "v": "Charged?",
+    "line": 10
+   },
+   {
+    "file": "Damage Log 2024.xlsx",
+    "sheet": "2025",
+    "a": "H1",
+    "v": "Charged?",
+    "line": 11
+   },
+   {
+    "file": "Damage Log 2024.xlsx",
+    "sheet": "2024",
+    "a": "G1",
+    "v": "Charged?",
+    "line": 1445
+   }
+  ],
+  "from": "turn 16",
+  "tok": "Charged?",
+  "also": [
+   "turn 18",
+   "summary line 76"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "Amount :: - `Amount` stays put when a charge gets waived.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Damage Log 2024 - Copy.xlsx",
+    "sheet": "2024",
+    "a": "H1",
+    "v": "Amount",
+    "line": 11
+   },
+   {
+    "file": "Damage Log 2024.xlsx",
+    "sheet": "2025",
+    "a": "I1",
+    "v": "Amount",
+    "line": 12
+   },
+   {
+    "file": "Damage Log 2024.xlsx",
+    "sheet": "2024",
+    "a": "H1",
+    "v": "Amount",
+    "line": 1446
+   }
+  ],
+  "from": "turn 16",
+  "tok": "Amount",
+  "also": [
+   "turn 18",
+   "summary line 72"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "Repair or Withdraw :: - Blank `Repair or Withdraw` means undecided and waiting on Deb, not \"neither.\"",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Damage Log 2024 - Copy.xlsx",
+    "sheet": "2024",
+    "a": "E1",
+    "v": "Repair or Withdraw",
+    "line": 8
+   },
+   {
+    "file": "Damage Log 2024.xlsx",
+    "sheet": "2025",
+    "a": "F1",
+    "v": "Repair or Withdraw",
+    "line": 9
+   },
+   {
+    "file": "Damage Log 2024.xlsx",
+    "sheet": "2024",
+    "a": "E1",
+    "v": "Repair or Withdraw",
+    "line": 1443
+   }
+  ],
+  "from": "turn 16",
+  "tok": "Repair or Withdraw",
+  "also": [
+   "turn 18",
+   "summary line 78"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "Call # :: - `Call #` only exists on the 2025 tab.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Damage Log 2024.xlsx",
+    "sheet": "2025",
+    "a": "D1",
+    "v": "Call #",
+    "line": 7
+   }
+  ],
+  "from": "turn 16",
+  "tok": "Call #",
+  "also": [
+   "turn 18",
+   "summary line 85"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "IMG_4471 :: The email thread is clearly it — could you relabel the `IMG_4471` line as `reference` (it's the attachment you'd have open alongside) and leave everything else as is?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FW Charge on my account - Sandoval.txt",
+    "line": 3
+   },
+   {
+    "file": "IMG_4471 - what the photo shows.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 17",
+  "tok": "IMG_4471"
+ },
+ {
+  "fid": "f13",
+  "claim": "FINE AMT :: different pre-fine-free schema (`FINE AMT`, `PAID?`, `INITIALS`) where blank `PAID?` means nobody updated it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Damage Log 2024 - Copy.xlsx",
+    "sheet": "2023 (old form)",
+    "a": "E1",
+    "v": "FINE AMT",
+    "line": 6485
+   },
+   {
+    "file": "Damage Log 2024.xlsx",
+    "sheet": "2023 (old form)",
+    "a": "E1",
+    "v": "FINE AMT",
+    "line": 8538
+   }
+  ],
+  "from": "summary line 86",
+  "tok": "FINE AMT"
+ },
+ {
+  "fid": "f14",
+  "claim": "PAID? :: different pre-fine-free schema (`FINE AMT`, `PAID?`, `INITIALS`) where blank `PAID?` means nobody updated it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Damage Log 2024 - Copy.xlsx",
+    "sheet": "2023 (old form)",
+    "a": "F1",
+    "v": "PAID?",
+    "line": 6486
+   },
+   {
+    "file": "Damage Log 2024.xlsx",
+    "sheet": "2023 (old form)",
+    "a": "F1",
+    "v": "PAID?",
+    "line": 8539
+   }
+  ],
+  "from": "summary line 86",
+  "tok": "PAID?",
+  "also": [
+   "summary line 86"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "INITIALS :: different pre-fine-free schema (`FINE AMT`, `PAID?`, `INITIALS`) where blank `PAID?` means nobody updated it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Damage Log 2024 - Copy.xlsx",
+    "sheet": "2023 (old form)",
+    "a": "G1",
+    "v": "INITIALS",
+    "line": 6487
+   },
+   {
+    "file": "Damage Log 2024.xlsx",
+    "sheet": "2023 (old form)",
+    "a": "G1",
+    "v": "INITIALS",
+    "line": 8540
+   }
+  ],
+  "from": "summary line 86",
+  "tok": "INITIALS"
+ },
+ {
+  "fid": "f16",
+  "claim": "30 :: - **Some log rows aren't damage.** `Hotspot #6` is a Polaris auto-generated 30-day lost bill copied in so Deb",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Damage Log 2024 - Copy.xlsx",
+    "sheet": "2024",
+    "a": "H28",
+    "v": "30",
+    "line": 246
+   },
+   {
+    "file": "Damage Log 2024.xlsx",
+    "sheet": "2024",
+    "a": "H28",
+    "v": "30",
+    "line": 1681
+   },
+   {
+    "file": "Damage Log 2024.xlsx",
+    "sheet": "2024",
+    "a": "H722",
+    "v": "30",
+    "line": 7807
+   }
+  ],
+  "from": "summary line 95",
+  "tok": "30"
+ },
+ {
+  "fid": "f17",
+  "claim": "Damage Log 2024 - Copy.xlsx :: - **`Damage Log 2024 - Copy.xlsx` is a stale November desktop snapshot**, not a prior version to reconcile",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Damage Log 2024 - Copy.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 97",
+  "tok": "Damage Log 2024 - Copy.xlsx"
+ },
+ {
+  "fid": "f18",
+  "claim": "=A1+A2 :: where someone did `=A1+A2` once, plus one duplicated row and two blank rows mid-2025 tab.",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Damage Log 2024 - Copy.xlsx",
+    "sheet": "Sheet1",
+    "a": "A3",
+    "v": "=A1+A2",
+    "line": 8879,
+    "f": "A1+A2"
+   },
+   {
+    "file": "Damage Log 2024.xlsx",
+    "sheet": "Sheet1",
+    "a": "A3",
+    "v": "=A1+A2",
+    "line": 11280,
+    "f": "A1+A2"
+   }
+  ],
+  "from": "summary line 104",
+  "tok": "=A1+A2",
+  "also": [
+   "tool_call 1",
+   "tool_call 13",
+   "tool_call 14"
+  ]
+ }
+]

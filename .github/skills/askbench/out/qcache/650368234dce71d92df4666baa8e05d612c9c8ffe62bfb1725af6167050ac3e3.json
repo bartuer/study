@@ -1,0 +1,42 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f7",
+    "f10",
+    "f11",
+    "f13",
+    "f14",
+    "f15",
+    "f16",
+    "f17"
+   ],
+   "query": "which of these lines don't match the receipt report",
+   "why": "Core reconciliation question testing PO extraction from free text, date format mismatch, non-table rows, variance decoy, and the wrong 11-piece count."
+  },
+  {
+   "fids": [
+    "f3",
+    "f7",
+    "f8",
+    "f9",
+    "f10",
+    "f11",
+    "f12",
+    "f14",
+    "f15",
+    "f16"
+   ],
+   "query": "show me the discrepancies between the daily recap and the HighJump export for the week of 10/7",
+   "why": "Tests file identification, PO parsing, duplicate trailer trap, date format mismatch, end-of-report noise, and variance decoy."
+  },
+  {
+   "fids": [
+    "f17",
+    "f18"
+   ],
+   "query": "why is the piece count off by 11 on the recap sheet",
+   "why": "Tests the specific 11-piece error trap referencing wrong-week PO 88198 and ensuring old export file is not used."
+  }
+ ]
+}

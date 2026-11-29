@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc34_task-2689-q1",
+    "jclass": "J1",
+    "query": "For each distribution-center employee present in both the August tracker and the September 30 summary, show their August monthly and rolling points alongside the latest total points and any action taken.",
+    "sql": "SELECT aug.rowid AS _row_aug, aug.name, aug.shift, aug.pts_this_mo, aug.rolling_12, latest.rowid AS _row_latest, latest.pts, latest.last_occur, latest.action_taken FROM dc_attendance_tracker_9_30_rn_xlsx_aug aug JOIN dc_attendance_tracker_9_30_rn_xlsx_summary latest ON latest.name = aug.name ORDER BY aug.shift, aug.name"
+  }
+]

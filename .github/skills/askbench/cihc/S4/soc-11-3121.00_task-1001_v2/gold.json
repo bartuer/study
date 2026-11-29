@@ -1,0 +1,295 @@
+[
+ {
+  "qid": "s4-place",
+  "query": "Who was hired at the Ashland site between 2025-01-01 and 2025-12-31, per the ADP active roster, and are they carried in the FY26 budget headcount detail?",
+  "why": "S4 time-keyed place join, window 2025-01-01..2025-12-31",
+  "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.associate_id, a.last_name, a.location_description, a.hire_date, b.assoc_id, b.last, b.site FROM adp_wfn_export_active_roster_09222025_csv a JOIN fy26_personnel_budget_working_v7_kh_xlsx_headcount_detail b ON trim(a.associate_id)=trim(b.assoc_id) WHERE trim(a.location_description)='Ashland' AND a.hire_date BETWEEN '2025-01-01' AND '2025-12-31'",
+  "files": [
+   "ADP_WFN_export_active_roster_09222025.csv",
+   "FY26 Personnel Budget WORKING v7 kh.xlsx"
+  ],
+  "tables": [
+   "adp_wfn_export_active_roster_09222025_csv",
+   "fy26_personnel_budget_working_v7_kh_xlsx_headcount_detail"
+  ],
+  "rows": 6,
+  "addr": [
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 4,
+    "c": 1,
+    "v": "010503"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 4,
+    "c": 3,
+    "v": "Kowalczyk"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 4,
+    "c": 9,
+    "v": "Ashland"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 4,
+    "c": 15,
+    "v": "2025-10-13"
+   },
+   {
+    "file": "FY26 Personnel Budget WORKING v7 kh.xlsx",
+    "sheet": "Headcount Detail",
+    "a": "A4",
+    "v": "010503"
+   },
+   {
+    "file": "FY26 Personnel Budget WORKING v7 kh.xlsx",
+    "sheet": "Headcount Detail",
+    "a": "B4",
+    "v": "Kowalczyk"
+   },
+   {
+    "file": "FY26 Personnel Budget WORKING v7 kh.xlsx",
+    "sheet": "Headcount Detail",
+    "a": "G4",
+    "v": "Ashland"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 5,
+    "c": 1,
+    "v": "010518"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 5,
+    "c": 3,
+    "v": "Hulsey"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 5,
+    "c": 9,
+    "v": "Ashland"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 5,
+    "c": 15,
+    "v": "2025-05-18"
+   },
+   {
+    "file": "FY26 Personnel Budget WORKING v7 kh.xlsx",
+    "sheet": "Headcount Detail",
+    "a": "A5",
+    "v": "010518"
+   },
+   {
+    "file": "FY26 Personnel Budget WORKING v7 kh.xlsx",
+    "sheet": "Headcount Detail",
+    "a": "B5",
+    "v": "Hulsey"
+   },
+   {
+    "file": "FY26 Personnel Budget WORKING v7 kh.xlsx",
+    "sheet": "Headcount Detail",
+    "a": "G5",
+    "v": "Ashland"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 6,
+    "c": 1,
+    "v": "010525"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 6,
+    "c": 3,
+    "v": "Rankin"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 6,
+    "c": 9,
+    "v": "Ashland"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 6,
+    "c": 15,
+    "v": "2025-01-20"
+   },
+   {
+    "file": "FY26 Personnel Budget WORKING v7 kh.xlsx",
+    "sheet": "Headcount Detail",
+    "a": "A6",
+    "v": "010525"
+   },
+   {
+    "file": "FY26 Personnel Budget WORKING v7 kh.xlsx",
+    "sheet": "Headcount Detail",
+    "a": "B6",
+    "v": "Rankin"
+   },
+   {
+    "file": "FY26 Personnel Budget WORKING v7 kh.xlsx",
+    "sheet": "Headcount Detail",
+    "a": "G6",
+    "v": "Ashland"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 10,
+    "c": 1,
+    "v": "010610"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 10,
+    "c": 3,
+    "v": "Cardenas"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 10,
+    "c": 9,
+    "v": "Ashland"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 10,
+    "c": 15,
+    "v": "2025-08-03"
+   },
+   {
+    "file": "FY26 Personnel Budget WORKING v7 kh.xlsx",
+    "sheet": "Headcount Detail",
+    "a": "A10",
+    "v": "010610"
+   },
+   {
+    "file": "FY26 Personnel Budget WORKING v7 kh.xlsx",
+    "sheet": "Headcount Detail",
+    "a": "B10",
+    "v": "Cardenas"
+   },
+   {
+    "file": "FY26 Personnel Budget WORKING v7 kh.xlsx",
+    "sheet": "Headcount Detail",
+    "a": "G10",
+    "v": "Ashland"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 11,
+    "c": 1,
+    "v": "010628"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 11,
+    "c": 3,
+    "v": "Patel"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 11,
+    "c": 9,
+    "v": "Ashland"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 11,
+    "c": 15,
+    "v": "2025-11-27"
+   },
+   {
+    "file": "FY26 Personnel Budget WORKING v7 kh.xlsx",
+    "sheet": "Headcount Detail",
+    "a": "A11",
+    "v": "010628"
+   },
+   {
+    "file": "FY26 Personnel Budget WORKING v7 kh.xlsx",
+    "sheet": "Headcount Detail",
+    "a": "B11",
+    "v": "Patel"
+   },
+   {
+    "file": "FY26 Personnel Budget WORKING v7 kh.xlsx",
+    "sheet": "Headcount Detail",
+    "a": "G11",
+    "v": "Ashland"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 12,
+    "c": 1,
+    "v": "010647"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 12,
+    "c": 3,
+    "v": "Ortega"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 12,
+    "c": 9,
+    "v": "Ashland"
+   },
+   {
+    "file": "ADP_WFN_export_active_roster_09222025.csv",
+    "tbl": 1,
+    "r": 12,
+    "c": 15,
+    "v": "2025-02-16"
+   },
+   {
+    "file": "FY26 Personnel Budget WORKING v7 kh.xlsx",
+    "sheet": "Headcount Detail",
+    "a": "A12",
+    "v": "010647"
+   },
+   {
+    "file": "FY26 Personnel Budget WORKING v7 kh.xlsx",
+    "sheet": "Headcount Detail",
+    "a": "B12",
+    "v": "Ortega"
+   },
+   {
+    "file": "FY26 Personnel Budget WORKING v7 kh.xlsx",
+    "sheet": "Headcount Detail",
+    "a": "G12",
+    "v": "Ashland"
+   }
+  ]
+ }
+]

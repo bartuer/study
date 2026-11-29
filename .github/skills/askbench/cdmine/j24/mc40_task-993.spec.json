@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc40_task-993-q1",
+    "jclass": "J1",
+    "query": "For each March attendance occurrence, show the employee, occurrence date and type, plus the matching associate ID from the HR crosswalk.",
+    "sql": "SELECT a.rowid AS _row_a, x.rowid AS _row_x, a.badge, a.employee, a.occurrence_date, a.occurrence_type, x.assoc_id FROM attendanceoccurrences_mar2025_csv a JOIN hr_metrics_fy25_working_xlsx_crosswalk x ON x.badge=a.badge ORDER BY a.occurrence_date, a.employee LIMIT 200"
+  }
+]

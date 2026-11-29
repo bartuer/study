@@ -1,0 +1,171 @@
+{
+ "caseId": "S1-soc-19-1032.00_task-203_v1",
+ "kind": "derived",
+ "derivation": {
+  "db": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-19-1032.00_task-203_v1/files/case.prg.db",
+  "sql": "SELECT s.rowid AS _row, s.plot, s.stand, CAST(s.ba_ac AS INTEGER) AS ba, s.dominant_spp, d.description_as_written AS loc FROM kc_stand_data_master_xlsx_cfi_2014_summary s JOIN kc_plot_locations_typed_from_rays_notebook_docx_kettle_creek_cfi_plot_locations d ON CAST(d.plot AS TEXT)=CAST(s.plot AS TEXT) WHERE s.stand='KC-5' ORDER BY s.rowid"
+ },
+ "expected_table": {
+  "sheet": "KC5_Plots",
+  "fields": [
+   "Plot",
+   "Stand",
+   "BA/ac",
+   "Dominant spp",
+   "Location",
+   "Source row"
+  ],
+  "rows": [
+   {
+    "Stand": "KC-5",
+    "BA/ac": "230",
+    "Dominant spp": "RM",
+    "Location": "(illegible) ... 'from stone pile' ...",
+    "Plot": "7",
+    "Source row": "CFI 2014 summary!A10:F10"
+   },
+   {
+    "Stand": "KC-5",
+    "BA/ac": "230",
+    "Dominant spp": "SM",
+    "Location": "(entry says '12/12a' - two sets of numbers, unclear)",
+    "Plot": "12",
+    "Source row": "CFI 2014 summary!A15:F15"
+   },
+   {
+    "Stand": "KC-5",
+    "BA/ac": "270",
+    "Dominant spp": "RM",
+    "Location": "Same page as 12, azimuth N 20 E 150 ft from 12",
+    "Plot": "13",
+    "Source row": "CFI 2014 summary!A16:F16"
+   },
+   {
+    "Stand": "KC-5",
+    "BA/ac": "310",
+    "Dominant spp": "WO",
+    "Location": "Rocky knob, no monument found in 2014 either per note",
+    "Plot": "16",
+    "Source row": "CFI 2014 summary!A19:F19"
+   }
+  ]
+ },
+ "phases": {
+  "final": {
+   "artifacts": {
+    "primary": {
+     "checks": [
+      {
+       "type": "table_row_rules",
+       "sheet": "KC5_Plots",
+       "headerAliases": {
+        "Plot": [
+         "Plot"
+        ],
+        "Stand": [
+         "Stand"
+        ],
+        "BA/ac": [
+         "BA/ac"
+        ],
+        "Dominant spp": [
+         "Dominant spp"
+        ],
+        "Location": [
+         "Location"
+        ],
+        "Source row": [
+         "Source row"
+        ]
+       },
+       "keyField": "Plot",
+       "allowExtraRows": false,
+       "rows": {
+        "7": {
+         "Stand": {
+          "equals": "KC-5"
+         },
+         "BA/ac": {
+          "equals": "230"
+         },
+         "Dominant spp": {
+          "equals": "RM"
+         },
+         "Location": {
+          "equals": "(illegible) ... 'from stone pile' ..."
+         },
+         "Source row": {
+          "containsAny": [
+           "CFI 2014 summary!A10:F10",
+           "CFI 2014 summary row 10"
+          ]
+         }
+        },
+        "12": {
+         "Stand": {
+          "equals": "KC-5"
+         },
+         "BA/ac": {
+          "equals": "230"
+         },
+         "Dominant spp": {
+          "equals": "SM"
+         },
+         "Location": {
+          "equals": "(entry says '12/12a' - two sets of numbers, unclear)"
+         },
+         "Source row": {
+          "containsAny": [
+           "CFI 2014 summary!A15:F15",
+           "CFI 2014 summary row 15"
+          ]
+         }
+        },
+        "13": {
+         "Stand": {
+          "equals": "KC-5"
+         },
+         "BA/ac": {
+          "equals": "270"
+         },
+         "Dominant spp": {
+          "equals": "RM"
+         },
+         "Location": {
+          "equals": "Same page as 12, azimuth N 20 E 150 ft from 12"
+         },
+         "Source row": {
+          "containsAny": [
+           "CFI 2014 summary!A16:F16",
+           "CFI 2014 summary row 16"
+          ]
+         }
+        },
+        "16": {
+         "Stand": {
+          "equals": "KC-5"
+         },
+         "BA/ac": {
+          "equals": "310"
+         },
+         "Dominant spp": {
+          "equals": "WO"
+         },
+         "Location": {
+          "equals": "Rocky knob, no monument found in 2014 either per note"
+         },
+         "Source row": {
+          "containsAny": [
+           "CFI 2014 summary!A19:F19",
+           "CFI 2014 summary row 19"
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

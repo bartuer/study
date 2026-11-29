@@ -1,0 +1,227 @@
+[
+ {
+  "qid": "s4-person",
+  "query": "Which CARE2 participants consented between 2023-10-01 and 2023-11-30, and does the enrollment recon agree on their consent date?",
+  "why": "S4 time-keyed person join, window 2023-10-01..2023-11-30",
+  "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.study_id_local, a.consent_date, b.study_id_local_rc, b.consent_date_rc FROM care2_data_2025_01_28_0914_csv a JOIN enrollment_recon_jan25_xlsx_recon b ON trim(a.study_id_local)=trim(b.study_id_local_rc) WHERE a.consent_date BETWEEN '2023-10-01' AND '2023-11-30'",
+  "files": [
+   "CARE2_DATA_2025-01-28_0914.csv",
+   "enrollment recon JAN25.xlsx"
+  ],
+  "tables": [
+   "care2_data_2025_01_28_0914_csv",
+   "enrollment_recon_jan25_xlsx_recon"
+  ],
+  "rows": 8,
+  "addr": [
+   {
+    "file": "CARE2_DATA_2025-01-28_0914.csv",
+    "tbl": 1,
+    "r": 6,
+    "c": 7,
+    "v": "CG003"
+   },
+   {
+    "file": "CARE2_DATA_2025-01-28_0914.csv",
+    "tbl": 1,
+    "r": 6,
+    "c": 5,
+    "v": "2023-10-06"
+   },
+   {
+    "file": "enrollment recon JAN25.xlsx",
+    "sheet": "recon",
+    "a": "B6",
+    "v": "CG003"
+   },
+   {
+    "file": "enrollment recon JAN25.xlsx",
+    "sheet": "recon",
+    "a": "F6",
+    "v": "2023-10-06"
+   },
+   {
+    "file": "CARE2_DATA_2025-01-28_0914.csv",
+    "tbl": 1,
+    "r": 7,
+    "c": 7,
+    "v": "CG004"
+   },
+   {
+    "file": "CARE2_DATA_2025-01-28_0914.csv",
+    "tbl": 1,
+    "r": 7,
+    "c": 5,
+    "v": "2023-10-14"
+   },
+   {
+    "file": "enrollment recon JAN25.xlsx",
+    "sheet": "recon",
+    "a": "B7",
+    "v": "CG004"
+   },
+   {
+    "file": "enrollment recon JAN25.xlsx",
+    "sheet": "recon",
+    "a": "F7",
+    "v": "2023-10-14"
+   },
+   {
+    "file": "CARE2_DATA_2025-01-28_0914.csv",
+    "tbl": 1,
+    "r": 8,
+    "c": 7,
+    "v": "CG005"
+   },
+   {
+    "file": "CARE2_DATA_2025-01-28_0914.csv",
+    "tbl": 1,
+    "r": 8,
+    "c": 5,
+    "v": "2023-10-17"
+   },
+   {
+    "file": "enrollment recon JAN25.xlsx",
+    "sheet": "recon",
+    "a": "B8",
+    "v": "CG005"
+   },
+   {
+    "file": "enrollment recon JAN25.xlsx",
+    "sheet": "recon",
+    "a": "F8",
+    "v": "2023-10-17"
+   },
+   {
+    "file": "CARE2_DATA_2025-01-28_0914.csv",
+    "tbl": 1,
+    "r": 9,
+    "c": 7,
+    "v": "CG006"
+   },
+   {
+    "file": "CARE2_DATA_2025-01-28_0914.csv",
+    "tbl": 1,
+    "r": 9,
+    "c": 5,
+    "v": "2023-10-20"
+   },
+   {
+    "file": "enrollment recon JAN25.xlsx",
+    "sheet": "recon",
+    "a": "B9",
+    "v": "CG006"
+   },
+   {
+    "file": "enrollment recon JAN25.xlsx",
+    "sheet": "recon",
+    "a": "F9",
+    "v": "2023-10-20"
+   },
+   {
+    "file": "CARE2_DATA_2025-01-28_0914.csv",
+    "tbl": 1,
+    "r": 10,
+    "c": 7,
+    "v": "CG007"
+   },
+   {
+    "file": "CARE2_DATA_2025-01-28_0914.csv",
+    "tbl": 1,
+    "r": 10,
+    "c": 5,
+    "v": "2023-10-31"
+   },
+   {
+    "file": "enrollment recon JAN25.xlsx",
+    "sheet": "recon",
+    "a": "B10",
+    "v": "CG007"
+   },
+   {
+    "file": "enrollment recon JAN25.xlsx",
+    "sheet": "recon",
+    "a": "F10",
+    "v": "2023-10-31"
+   },
+   {
+    "file": "CARE2_DATA_2025-01-28_0914.csv",
+    "tbl": 1,
+    "r": 11,
+    "c": 7,
+    "v": "CG008"
+   },
+   {
+    "file": "CARE2_DATA_2025-01-28_0914.csv",
+    "tbl": 1,
+    "r": 11,
+    "c": 5,
+    "v": "2023-11-10"
+   },
+   {
+    "file": "enrollment recon JAN25.xlsx",
+    "sheet": "recon",
+    "a": "B11",
+    "v": "CG008"
+   },
+   {
+    "file": "enrollment recon JAN25.xlsx",
+    "sheet": "recon",
+    "a": "F11",
+    "v": "2023-11-10"
+   },
+   {
+    "file": "CARE2_DATA_2025-01-28_0914.csv",
+    "tbl": 1,
+    "r": 12,
+    "c": 7,
+    "v": "CG009"
+   },
+   {
+    "file": "CARE2_DATA_2025-01-28_0914.csv",
+    "tbl": 1,
+    "r": 12,
+    "c": 5,
+    "v": "2023-11-20"
+   },
+   {
+    "file": "enrollment recon JAN25.xlsx",
+    "sheet": "recon",
+    "a": "B12",
+    "v": "CG009"
+   },
+   {
+    "file": "enrollment recon JAN25.xlsx",
+    "sheet": "recon",
+    "a": "F12",
+    "v": "2023-11-20"
+   },
+   {
+    "file": "CARE2_DATA_2025-01-28_0914.csv",
+    "tbl": 1,
+    "r": 13,
+    "c": 7,
+    "v": "CG010"
+   },
+   {
+    "file": "CARE2_DATA_2025-01-28_0914.csv",
+    "tbl": 1,
+    "r": 13,
+    "c": 5,
+    "v": "2023-11-25"
+   },
+   {
+    "file": "enrollment recon JAN25.xlsx",
+    "sheet": "recon",
+    "a": "B13",
+    "v": "CG010"
+   },
+   {
+    "file": "enrollment recon JAN25.xlsx",
+    "sheet": "recon",
+    "a": "F13",
+    "v": "2023-11-25"
+   }
+  ]
+ }
+]

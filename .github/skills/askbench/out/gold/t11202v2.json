@@ -1,0 +1,501 @@
+[
+ {
+  "fid": "f1",
+  "claim": "14 :: There's no formula anywhere in there — the hours column is me guessing from memory, and nothing tells me Thursday's now 14 hours of work for an 8-hour crew except me looking at it and going \"that's not going to happen.\" What are you buildin",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Crew Schedule 2025 - MASTER.xlsx",
+    "sheet": "Mulch Yds 2025",
+    "a": "B11",
+    "v": "14",
+    "line": 469
+   },
+   {
+    "file": "WorkTicketReport_10032025 (1).xlsx",
+    "sheet": "Sheet1",
+    "a": "G24",
+    "v": "14",
+    "line": 245
+   }
+  ],
+  "from": "turn 1",
+  "tok": "14",
+  "also": [
+   "summary line 82",
+   "summary line 90"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "30 :: No \"Karen at Brookside will call the office if she hears a mower before 8:30.\" Every single reason I actually move a job lives outside that export.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Brookside HOA - 2025 Maintenance Agreement SIGNED (scan).pdf",
+    "line": 3
+   },
+   {
+    "file": "brookside vaughn - texts typed out.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 4",
+  "tok": "30",
+  "also": [
+   "turn 8",
+   "turn 16",
+   "summary line 72",
+   "summary line 75"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "Crew Schedule 2025.xlsx :: That's `Crew Schedule 2025.xlsx` — the old one.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Crew Schedule 2025.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 10",
+  "tok": "Crew Schedule 2025.xlsx",
+  "also": [
+   "summary line 95"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "brookside vaughn - texts typed out.txt :: - **`brookside vaughn - texts typed out.txt`** — starting material, and it's the only real one.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "brookside vaughn - texts typed out.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "brookside vaughn - texts typed out.txt"
+ },
+ {
+  "fid": "f5",
+  "claim": "2025 Contract Summary - dh.xlsx :: - **`2025 Contract Summary - dh.xlsx`** — reference, and the one I'd actually check if I checked anything, because it's one screen instead of a PDF.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "2025 Contract Summary - dh.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "2025 Contract Summary - dh.xlsx",
+  "also": [
+   "summary line 62"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "$2k :: will fuse the goodwill favour with the account that cost $2k.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Brookside HOA - 2025 Maintenance Agreement SIGNED (scan).pdf",
+    "line": 3
+   }
+  ],
+  "from": "summary line 54",
+  "tok": "$2k"
+ },
+ {
+  "fid": "f7",
+  "claim": "Patel, Anjali - 4412 Sterling :: Patel `Patel, Anjali - 4412 Sterling`; Sterling Court",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "WorkTicketReport_10032025 (1).xlsx",
+    "sheet": "Sheet1",
+    "a": "B11",
+    "v": "Patel, Anjali - 4412 Sterling",
+    "line": 71
+   }
+  ],
+  "from": "summary line 55",
+  "tok": "Patel, Anjali - 4412 Sterling"
+ },
+ {
+  "fid": "f8",
+  "claim": "#4412 :: Condominiums is a distinct new account (fall mulch, ticket 48288); `#4412` is Brookside's gate code.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Crew Schedule 2025 - MASTER.xlsx",
+    "sheet": "Wk 10-6",
+    "a": "G5",
+    "v": "#4412",
+    "line": 20
+   },
+   {
+    "file": "Crew Schedule 2025 - MASTER.xlsx",
+    "sheet": "Wk 10-6",
+    "a": "G15",
+    "v": "#4412",
+    "line": 87
+   },
+   {
+    "file": "Crew Schedule 2025 - MASTER.xlsx",
+    "sheet": "Wk 9-29",
+    "a": "G4",
+    "v": "#4412",
+    "line": 219
+   },
+   {
+    "file": "Crew Schedule 2025 - MASTER.xlsx",
+    "sheet": "Wk 9-29",
+    "a": "G8",
+    "v": "#4412",
+    "line": 249
+   }
+  ],
+  "from": "summary line 56",
+  "tok": "#4412"
+ },
+ {
+  "fid": "f9",
+  "claim": "48288 :: Condominiums is a distinct new account (fall mulch, ticket 48288); `#4412` is Brookside's gate code.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "WorkTicketReport_10032025 (1).xlsx",
+    "sheet": "Sheet1",
+    "a": "A24",
+    "v": "48288",
+    "line": 239
+   }
+  ],
+  "from": "summary line 56",
+  "tok": "48288",
+  "also": [
+   "summary line 90"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "48214 :: His phases 2+3 are **one row**; Aspire has them as **two tickets** (48214, 48215).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "WorkTicketReport_10032025 (1).xlsx",
+    "sheet": "Sheet1",
+    "a": "A8",
+    "v": "48214",
+    "line": 33
+   }
+  ],
+  "from": "summary line 59",
+  "tok": "48214"
+ },
+ {
+  "fid": "f11",
+  "claim": "48215 :: His phases 2+3 are **one row**; Aspire has them as **two tickets** (48214, 48215).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "WorkTicketReport_10032025 (1).xlsx",
+    "sheet": "Sheet1",
+    "a": "A9",
+    "v": "48215",
+    "line": 46
+   }
+  ],
+  "from": "summary line 59",
+  "tok": "48215"
+ },
+ {
+  "fid": "f12",
+  "claim": "Last Modified By :: The Aspire export's `Last Modified By`",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "WorkTicketReport_10032025 (1).xlsx",
+    "sheet": "Sheet1",
+    "a": "M6",
+    "v": "Last Modified By",
+    "line": 19
+   }
+  ],
+  "from": "summary line 60",
+  "tok": "Last Modified By"
+ },
+ {
+  "fid": "f13",
+  "claim": "TOTAL :: The `TOTAL` cell contains the text `=SUM ??`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2025 Contract Summary - dh.xlsx",
+    "sheet": "Sheet1",
+    "a": "B17",
+    "v": "TOTAL",
+    "line": 120
+   }
+  ],
+  "from": "summary line 65",
+  "tok": "TOTAL"
+ },
+ {
+  "fid": "f14",
+  "claim": "=SUM ?? :: The `TOTAL` cell contains the text `=SUM ??`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2025 Contract Summary - dh.xlsx",
+    "sheet": "Sheet1",
+    "a": "D17",
+    "v": "=SUM ??",
+    "line": 121
+   }
+  ],
+  "from": "summary line 65",
+  "tok": "=SUM ??"
+ },
+ {
+  "fid": "f15",
+  "claim": "48301 :: (48301, occurrence 0), and **every Leaf Removal ticket has a blank Sched Date and blank Crew** by design.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "WorkTicketReport_10032025 (1).xlsx",
+    "sheet": "Sheet1",
+    "a": "A28",
+    "v": "48301",
+    "line": 285
+   }
+  ],
+  "from": "summary line 68",
+  "tok": "48301"
+ },
+ {
+  "fid": "f16",
+  "claim": "Occurrence # :: knowable from Aspire's `Occurrence #` column, which he has never looked at.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "WorkTicketReport_10032025 (1).xlsx",
+    "sheet": "Sheet1",
+    "a": "J6",
+    "v": "Occurrence #",
+    "line": 16
+   }
+  ],
+  "from": "summary line 78",
+  "tok": "Occurrence #"
+ },
+ {
+  "fid": "f17",
+  "claim": "Est Hrs :: - **Two \"hours\" columns that look identical and mean opposite things.** His `Est Hrs` is a four-second guess;",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Crew Schedule 2025 - MASTER.xlsx",
+    "sheet": "Wk 10-6",
+    "a": "E4",
+    "v": "Est Hrs",
+    "line": 10
+   },
+   {
+    "file": "Crew Schedule 2025 - MASTER.xlsx",
+    "sheet": "Wk 9-29",
+    "a": "E3",
+    "v": "Est Hrs",
+    "line": 209
+   }
+  ],
+  "from": "summary line 80",
+  "tok": "Est Hrs",
+  "also": [
+   "summary line 86"
+  ]
+ },
+ {
+  "fid": "f18",
+  "claim": "Est Man Hrs (Budget) :: Aspire's `Est Man Hrs (Budget)` is a contract number.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "WorkTicketReport_10032025 (1).xlsx",
+    "sheet": "Sheet1",
+    "a": "G6",
+    "v": "Est Man Hrs (Budget)",
+    "line": 13
+   }
+  ],
+  "from": "summary line 81",
+  "tok": "Est Man Hrs (Budget)"
+ },
+ {
+  "fid": "f19",
+  "claim": "Job :: - **Header conventions drift mid-file.** Wk 9-22 uses `Job` / `Hrs` and has no gate-code column; Wk 9-29 and Wk 10-6",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Crew Schedule 2024 - MASTER.xlsx",
+    "sheet": "Wk 12-9-24",
+    "a": "C3",
+    "v": "Job",
+    "line": 122
+   },
+   {
+    "file": "Crew Schedule 2025 - MASTER.xlsx",
+    "sheet": "Wk 9-22",
+    "a": "C3",
+    "v": "Job",
+    "line": 324
+   },
+   {
+    "file": "Crew Schedule 2025.xlsx",
+    "sheet": "Wk 6-16",
+    "a": "C4",
+    "v": "Job",
+    "line": 8
+   },
+   {
+    "file": "Crew Schedule 2025.xlsx",
+    "sheet": "Wk 6-23",
+    "a": "C3",
+    "v": "Job",
+    "line": 124
+   }
+  ],
+  "from": "summary line 85",
+  "tok": "Job"
+ },
+ {
+  "fid": "f20",
+  "claim": "Hrs :: - **Header conventions drift mid-file.** Wk 9-22 uses `Job` / `Hrs` and has no gate-code column; Wk 9-29 and Wk 10-6",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Crew Schedule 2024 - MASTER.xlsx",
+    "sheet": "Wk 12-9-24",
+    "a": "E3",
+    "v": "Hrs",
+    "line": 124
+   },
+   {
+    "file": "Crew Schedule 2025 - MASTER.xlsx",
+    "sheet": "Wk 9-22",
+    "a": "E3",
+    "v": "Hrs",
+    "line": 326
+   },
+   {
+    "file": "Crew Schedule 2025.xlsx",
+    "sheet": "Wk 6-16",
+    "a": "E4",
+    "v": "Hrs",
+    "line": 10
+   },
+   {
+    "file": "Crew Schedule 2025.xlsx",
+    "sheet": "Wk 6-23",
+    "a": "E3",
+    "v": "Hrs",
+    "line": 126
+   }
+  ],
+  "from": "summary line 85",
+  "tok": "Hrs"
+ },
+ {
+  "fid": "f21",
+  "claim": "Site / Property :: use `Site / Property` / `Est Hrs` and add `Gate code`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Crew Schedule 2025 - MASTER.xlsx",
+    "sheet": "Wk 10-6",
+    "a": "C4",
+    "v": "Site / Property",
+    "line": 8
+   },
+   {
+    "file": "Crew Schedule 2025 - MASTER.xlsx",
+    "sheet": "Wk 9-29",
+    "a": "C3",
+    "v": "Site / Property",
+    "line": 207
+   }
+  ],
+  "from": "summary line 86",
+  "tok": "Site / Property"
+ },
+ {
+  "fid": "f22",
+  "claim": "Gate code :: use `Site / Property` / `Est Hrs` and add `Gate code`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Crew Schedule 2025 - MASTER.xlsx",
+    "sheet": "Wk 10-6",
+    "a": "G4",
+    "v": "Gate code",
+    "line": 12
+   },
+   {
+    "file": "Crew Schedule 2025 - MASTER.xlsx",
+    "sheet": "Wk 9-29",
+    "a": "G3",
+    "v": "Gate code",
+    "line": 211
+   }
+  ],
+  "from": "summary line 86",
+  "tok": "Gate code"
+ },
+ {
+  "fid": "f23",
+  "claim": "EQUIP DOWN: :: Two title/banner rows sit above the header row on every week tab, and an `EQUIP DOWN:` block",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Crew Schedule 2025 - MASTER.xlsx",
+    "sheet": "Wk 10-6",
+    "a": "B29",
+    "v": "EQUIP DOWN:",
+    "line": 162
+   }
+  ],
+  "from": "summary line 87",
+  "tok": "EQUIP DOWN:"
+ },
+ {
+  "fid": "f24",
+  "claim": "$742 :: 14-yard mulch install Monday, 8 hours (ticket 48288, $742 material).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "WorkTicketReport_10032025 (1).xlsx",
+    "sheet": "Sheet1",
+    "a": "H24",
+    "v": "742",
+    "line": 246
+   }
+  ],
+  "from": "summary line 90",
+  "tok": "$742"
+ },
+ {
+  "fid": "f25",
+  "claim": "Crew Schedule 2024 - MASTER.xlsx :: history only); `Crew Schedule 2024 - MASTER.xlsx` is relevant only in Oct/Nov for the leaf rotation;",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Crew Schedule 2024 - MASTER.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 96",
+  "tok": "Crew Schedule 2024 - MASTER.xlsx"
+ }
+]

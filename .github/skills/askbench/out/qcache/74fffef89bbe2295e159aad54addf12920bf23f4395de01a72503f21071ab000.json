@@ -1,0 +1,27 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f3",
+    "f5"
+   ],
+   "query": "Has Marcus Holloway come up before in any spelling?",
+   "why": "Tests if the system finds both Marcus T. Holloway (#1) and the duplicate entry Marcus Holloway flagged as 'dup? see #1' (#17), handling name variations"
+  },
+  {
+   "fids": [
+    "f3",
+    "f4"
+   ],
+   "query": "Pull every incident on Marcus Holloway from all our stores with dates and dollar amounts",
+   "why": "Tests retrieval of store numbers (0501, 0219) associated with Marcus T. Holloway and linking to case log dates/amounts"
+  },
+  {
+   "fids": [
+    "f4"
+   ],
+   "query": "Open a new row for Marcus Holloway tonight at store 0501",
+   "why": "Tests that store 0501 is confirmed as a known store for this subject before creating a new case entry"
+  }
+ ]
+}

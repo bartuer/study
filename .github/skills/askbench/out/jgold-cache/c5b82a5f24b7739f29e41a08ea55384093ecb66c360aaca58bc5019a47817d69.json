@@ -1,0 +1,19 @@
+{
+ "questions": [
+  {
+   "query": "For each 2024 wave, line up the analytic file's respondent count and the number of education categories actually used against the AAPOR complete-interview count from the RR calculator, so I can see which waves don't reconcile.",
+   "sql": "SELECT a.wave AS wave, COUNT(*) AS n_analytic, COUNT(DISTINCT a.educ4) AS education_cats, i.n AS aapor_completes, MIN(a.rid) AS _row_a, i.rowid AS _row_i FROM (SELECT rowid AS rid, wave, educ4 FROM chws24q1_analysis_file_csv UNION ALL SELECT rowid, wave, educ4 FROM chws24q2_analysis_file_csv UNION ALL SELECT rowid, wave, educ4 FROM chws24q3_analysis_file_csv UNION ALL SELECT rowid, wave, educ4 FROM chws24q4_analysis_file_csv) a JOIN aapor_rr_calculator_chws_xlsx_2024q1 i ON i.code = 'I' AND a.wave = '2024Q1' GROUP BY a.wave, i.n, i.rowid UNION ALL SELECT a.wave, COUNT(*), COUNT(DISTINCT a.educ4), i.n, MIN(a.rid), i.rowid FROM (SELECT rowid AS rid, wave, educ4 FROM chws24q2_analysis_file_csv) a JOIN aapor_rr_calculator_chws_xlsx_2024q2 i ON i.code = 'I' GROUP BY a.wave, i.n, i.rowid UNION ALL SELECT a.wave, COUNT(*), COUNT(DISTINCT a.educ4), i.n, MIN(a.rid), i.rowid FROM (SELECT rowid AS rid, wave, educ4 FROM chws24q3_analysis_file_csv) a JOIN aapor_rr_calculator_chws_xlsx_2024q3 i ON i.code = 'I' GROUP BY a.wave, i.n, i.rowid UNION ALL SELECT a.wave, COUNT(*), COUNT(DISTINCT a.educ4), i.n, MIN(a.rid), i.rowid FROM (SELECT rowid AS rid, wave, educ4 FROM chws24q4_analysis_file_csv) a JOIN aapor_rr_calculator_chws_xlsx_2024q4 i ON i.code = 'I' GROUP BY a.wave, i.n, i.rowid ORDER BY 1",
+   "why": "Analytic n and education-category count live in the per-wave CSVs; the complete-interview counts live only in the AAPOR RR calculator workbook."
+  },
+  {
+   "query": "Show me the 2023 memo's filled-in wave summary rows (field period, analytic n, ACS vintage, education cats, DEFF) next to each 2024 wave's actual analytic row count and distinct education categories, so I can see what the 2024 table should look like and where 2024 differs from last year.",
+   "sql": "SELECT m.wave AS memo2023_wave, m.field_period, m.n_analytic AS n_analytic_2023, m.acs_vintage, m.education_cats AS education_cats_2023, m.deff AS deff_2023, a.wave AS wave_2024, COUNT(*) AS n_analytic_2024, COUNT(DISTINCT a.educ4) AS education_cats_2024, m.rowid AS _row_m, MIN(a.rid) AS _row_a FROM chws_2023_annual_weighting_memo_final_v3_docx_2_wave_summary m JOIN (SELECT rowid AS rid, wave, educ4 FROM chws24q1_analysis_file_csv UNION ALL SELECT rowid, wave, educ4 FROM chws24q2_analysis_file_csv UNION ALL SELECT rowid, wave, educ4 FROM chws24q3_analysis_file_csv UNION ALL SELECT rowid, wave, educ4 FROM chws24q4_analysis_file_csv) a ON substr(replace(upper(a.wave),' ',''),5,2) = substr(replace(upper(m.wave),' ',''),5,2) GROUP BY m.rowid, m.wave, m.field_period, m.n_analytic, m.acs_vintage, m.education_cats, m.deff, a.wave ORDER BY a.wave",
+   "why": "The template columns (field period, ACS vintage, DEFF) exist only in the 2023 memo docx, while the 2024 per-wave n and education categories come only from the four analytic CSVs."
+  },
+  {
+   "query": "For each 2024 wave, put the AAPOR complete count and the cell-vs-landline RR3 split sheet side by side with the 2023 memo's DEFF reference row, so I can tell which waves are missing a split-sheet entry.",
+   "sql": "SELECT s.wave AS wave, s.ll_rr3, s.cell_rr3, s.panel_completion, m.wave AS memo2023_wave, m.deff AS deff_2023, m.acs_vintage, m.field_period, s.rowid AS _row_s, m.rowid AS _row_m FROM aapor_rr_calculator_chws_xlsx_cell_vs_ll_split s JOIN chws_2023_annual_weighting_memo_final_v3_docx_2_wave_summary m ON substr(replace(upper(s.wave),' ',''),5,2) = substr(replace(upper(m.wave),' ',''),5,2) ORDER BY s.wave",
+   "why": "RR3 split values are only in the AAPOR calculator workbook; the DEFF/ACS vintage reference values are only in the 2023 memo docx."
+  }
+ ]
+}

@@ -1,0 +1,533 @@
+[
+ {
+  "fid": "f1",
+  "claim": "9.8 :: What I do is put the cursor in the first empty column to the right of whatever line bothers me and type in caps — \"SOURCE?\" \"IS THIS THE 9.8 OR THE 14.5\" — sometimes red, sometimes not, depending on whether I bother.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "1x1 notes.docx",
+    "line": 7
+   },
+   {
+    "file": "Ops Review Oct v2.pptx",
+    "line": 22
+   },
+   {
+    "file": "Ops Review Oct v2.pptx",
+    "line": 83
+   }
+  ],
+  "from": "turn 2",
+  "tok": "9.8",
+  "also": [
+   "turn 16",
+   "turn 17",
+   "summary line 80"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "14.5 :: What I do is put the cursor in the first empty column to the right of whatever line bothers me and type in caps — \"SOURCE?\" \"IS THIS THE 9.8 OR THE 14.5\" — sometimes red, sometimes not, depending on whether I bother.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CapEx_Line4_Palletizer_MD_v3 (JM review).xlsx",
+    "sheet": "Assumptions",
+    "a": "B2",
+    "v": "14.5",
+    "line": 69
+   }
+  ],
+  "from": "turn 2",
+  "tok": "14.5",
+  "also": [
+   "turn 16",
+   "summary line 80"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "26 :: I filtered it to L4, summed the down hours for September, and got something like 26 hours across the month, but a chunk of that is a scheduled PM and a couple are the wrap head, not the palletizer.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CapEx_Line4_Palletizer_MD_v3 (JM review).xlsx",
+    "sheet": "Vendor Quotes",
+    "a": "E3",
+    "v": "26",
+    "line": 121
+   }
+  ],
+  "from": "turn 2",
+  "tok": "26"
+ },
+ {
+  "fid": "f4",
+  "claim": "$375K :: You'll see the ID convention changed midway (CAP-25-004 versus 26-006, we dropped the prefix and I don't know who decided that), the old S1–S4 stage codes still living on the June snapshot tab that we keep for audit, and the palletizer show",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "FY26 Capital Pipeline_AW_10-15.xlsx",
+    "sheet": "Pipeline (as of 6-30)",
+    "a": "C9",
+    "v": "375000",
+    "line": 268
+   },
+   {
+    "file": "FY26 Capital Pipeline_AW_10-29.xlsx",
+    "sheet": "Pipeline (as of 6-30)",
+    "a": "C9",
+    "v": "375000",
+    "line": 217
+   }
+  ],
+  "from": "turn 6",
+  "tok": "$375K"
+ },
+ {
+  "fid": "f5",
+  "claim": "$412.5K :: You'll see the ID convention changed midway (CAP-25-004 versus 26-006, we dropped the prefix and I don't know who decided that), the old S1–S4 stage codes still living on the June snapshot tab that we keep for audit, and the palletizer show",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "CapEx_Line4_Palletizer_MD_v3 (JM review).xlsx",
+    "sheet": "Summary",
+    "a": "B7",
+    "v": "412500",
+    "line": 14
+   },
+   {
+    "file": "FY26 Capital Pipeline_AW_10-15.xlsx",
+    "sheet": "Pipeline",
+    "a": "F19",
+    "v": "412500",
+    "line": 161
+   },
+   {
+    "file": "FY26 Capital Pipeline_AW_10-29.xlsx",
+    "sheet": "Pipeline",
+    "a": "F15",
+    "v": "412500",
+    "line": 121
+   }
+  ],
+  "from": "turn 6",
+  "tok": "$412.5K"
+ },
+ {
+  "fid": "f6",
+  "claim": "SUM(G12:G14) :: Both files are exactly as you described — including the `SUM(G12:G14)` and the `F20-G21` that points at empty cells.",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "FY26 Capital Pipeline_AW_10-29.xlsx",
+    "sheet": "Pipeline",
+    "a": "G22",
+    "v": "=SUM(G12:G14)",
+    "line": 163,
+    "f": "SUM(G12:G14)"
+   }
+  ],
+  "from": "turn 7",
+  "tok": "SUM(G12:G14)",
+  "also": [
+   "tool_call 5"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "F20-G21 :: Both files are exactly as you described — including the `SUM(G12:G14)` and the `F20-G21` that points at empty cells.",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "FY26 Capital Pipeline_AW_10-29.xlsx",
+    "sheet": "Pipeline",
+    "a": "F23",
+    "v": "=F20-G21",
+    "line": 166,
+    "f": "F20-G21"
+   }
+  ],
+  "from": "turn 7",
+  "tok": "F20-G21",
+  "also": [
+   "tool_call 5"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "2.0 :: What it did *not* do is get to Amara, so the tracker still shows 26-009 with a 2.0 payback in the payback column and a note saying it's Marco's number and not Finance's — which is Amara covering herself, correctly.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY26 Capital Pipeline_AW_10-29.xlsx",
+    "sheet": "Pipeline",
+    "a": "K18",
+    "v": "2",
+    "line": 150
+   }
+  ],
+  "from": "turn 8",
+  "tok": "2.0",
+  "also": [
+   "turn 16",
+   "turn 17",
+   "summary line 75"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "1x1 notes.docx :: If that hallway number could have landed somewhere the same afternoon instead of only in `1x1 notes.docx` — where should it have gone?",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "1x1 notes.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 9",
+  "tok": "1x1 notes.docx",
+  "also": [
+   "turn 12",
+   "turn 13",
+   "turn 16",
+   "turn 17",
+   "summary line 83"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "FY26 Capital Pipeline_AW_10-29.xlsx :: The thing I have is `FY26 Capital Pipeline_AW_10-29.xlsx`, an attachment, a snapshot of a Wednesday.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "FY26 Capital Pipeline_AW_10-29.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 10",
+  "tok": "FY26 Capital Pipeline_AW_10-29.xlsx"
+ },
+ {
+  "fid": "f11",
+  "claim": "FY26 Capital Pipeline_AW_10-15.xlsx :: - **Reference:** `FY26 Capital Pipeline_AW_10-15.xlsx` — note this, not the 10-29 one.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "FY26 Capital Pipeline_AW_10-15.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "FY26 Capital Pipeline_AW_10-15.xlsx",
+  "also": [
+   "summary line 61"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "$4,800 :: One thing I noticed only just now, putting the quote next to the model: the scan has $4,800 freight on it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HL-88214 signed quote (scan).pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 12",
+  "tok": "$4,800"
+ },
+ {
+  "fid": "f13",
+  "claim": "$240K :: What I'd want but wouldn't expect in four minutes: a flag that we're now buying $240K of inspection equipment for a reject problem on a program that's already the reason our margin is off by 120 basis points, and that nobody has asked wheth",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY26 Capital Pipeline_AW_10-15.xlsx",
+    "sheet": "Pipeline",
+    "a": "F22",
+    "v": "240000",
+    "line": 188
+   },
+   {
+    "file": "FY26 Capital Pipeline_AW_10-29.xlsx",
+    "sheet": "Pipeline",
+    "a": "F18",
+    "v": "240000",
+    "line": 148
+   }
+  ],
+  "from": "turn 15",
+  "tok": "$240K"
+ },
+ {
+  "fid": "f14",
+  "claim": "120 :: What I'd want but wouldn't expect in four minutes: a flag that we're now buying $240K of inspection equipment for a reject problem on a program that's already the reason our margin is off by 120 basis points, and that nobody has asked wheth",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Consolidated P&L Sept FY26.pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 15",
+  "tok": "120"
+ },
+ {
+  "fid": "f15",
+  "claim": "26-009 :: And the ID format changed midyear: it's `26-009` on the live tab but `CAP-26-006` on the June audit tab, so a literal match may find the wrong row or none.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "FY26 Capital Pipeline_AW_10-15.xlsx",
+    "sheet": "Pipeline",
+    "a": "A22",
+    "v": "26-009",
+    "line": 183
+   },
+   {
+    "file": "FY26 Capital Pipeline_AW_10-29.xlsx",
+    "sheet": "Pipeline",
+    "a": "A18",
+    "v": "26-009",
+    "line": 143
+   }
+  ],
+  "from": "turn 16",
+  "tok": "26-009",
+  "also": [
+   "turn 17",
+   "summary line 72"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "CAP-26-006 :: And the ID format changed midyear: it's `26-009` on the live tab but `CAP-26-006` on the June audit tab, so a literal match may find the wrong row or none.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "FY26 Capital Pipeline_AW_10-15.xlsx",
+    "sheet": "Pipeline (as of 6-30)",
+    "a": "A9",
+    "v": "CAP-26-006",
+    "line": 266
+   },
+   {
+    "file": "FY26 Capital Pipeline_AW_10-29.xlsx",
+    "sheet": "Pipeline (as of 6-30)",
+    "a": "A9",
+    "v": "CAP-26-006",
+    "line": 215
+   }
+  ],
+  "from": "turn 16",
+  "tok": "CAP-26-006",
+  "also": [
+   "turn 17",
+   "summary line 72"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "2.5 :: **26-006 (Line 4 palletizer)**: 2.5 in the payback column, a \"CEO hold\" note, and an entire marked-up",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY26 Capital Pipeline_AW_10-15.xlsx",
+    "sheet": "Pipeline",
+    "a": "K19",
+    "v": "2.5",
+    "line": 164
+   },
+   {
+    "file": "FY26 Capital Pipeline_AW_10-29.xlsx",
+    "sheet": "Pipeline",
+    "a": "K15",
+    "v": "2.5",
+    "line": 124
+   }
+  ],
+  "from": "summary line 67",
+  "tok": "2.5"
+ },
+ {
+  "fid": "f18",
+  "claim": "3.5 :: same plant, withdrawn, also a payback dispute (3.5 yrs).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CapEx_Line4_Palletizer_MD_v3 (JM review).xlsx",
+    "sheet": "Sheet1",
+    "a": "D13",
+    "v": "3.5",
+    "line": 214
+   },
+   {
+    "file": "FY26 Capital Pipeline_AW_10-15.xlsx",
+    "sheet": "Pipeline",
+    "a": "K8",
+    "v": "3.5",
+    "line": 59
+   },
+   {
+    "file": "FY26 Capital Pipeline_AW_10-29.xlsx",
+    "sheet": "Pipeline",
+    "a": "K8",
+    "v": "3.5",
+    "line": 59
+   }
+  ],
+  "from": "summary line 70",
+  "tok": "3.5"
+ },
+ {
+  "fid": "f19",
+  "claim": "Ops Review Oct v2.pptx :: - **The deck offers false corroboration.** `Ops Review Oct v2.pptx` has the reject-rate slide he was",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Ops Review Oct v2.pptx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 79",
+  "tok": "Ops Review Oct v2.pptx"
+ },
+ {
+  "fid": "f20",
+  "claim": "SUM(G14:G16) :: `Approved to date` = `SUM(G14:G16)` picks up only three rows; `Remaining` = `F25-G26` points at empty",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "FY26 Capital Pipeline_AW_10-15.xlsx",
+    "sheet": "Pipeline",
+    "a": "G27",
+    "v": "=SUM(G14:G16)",
+    "line": 209,
+    "f": "SUM(G14:G16)"
+   }
+  ],
+  "from": "summary line 92",
+  "tok": "SUM(G14:G16)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f21",
+  "claim": "F25-G26 :: `Approved to date` = `SUM(G14:G16)` picks up only three rows; `Remaining` = `F25-G26` points at empty",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "FY26 Capital Pipeline_AW_10-15.xlsx",
+    "sheet": "Pipeline",
+    "a": "F28",
+    "v": "=F25-G26",
+    "line": 212,
+    "f": "F25-G26"
+   }
+  ],
+  "from": "summary line 92",
+  "tok": "F25-G26",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f22",
+  "claim": "Approved to date :: `Approved to date` = `SUM(G14:G16)` picks up only three rows; `Remaining` = `F25-G26` points at empty",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY26 Capital Pipeline_AW_10-15.xlsx",
+    "sheet": "Pipeline",
+    "a": "A27",
+    "v": "Approved to date",
+    "line": 208
+   },
+   {
+    "file": "FY26 Capital Pipeline_AW_10-29.xlsx",
+    "sheet": "Pipeline",
+    "a": "A22",
+    "v": "Approved to date",
+    "line": 162
+   }
+  ],
+  "from": "summary line 92",
+  "tok": "Approved to date"
+ },
+ {
+  "fid": "f23",
+  "claim": "Remaining :: `Approved to date` = `SUM(G14:G16)` picks up only three rows; `Remaining` = `F25-G26` points at empty",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY26 Capital Pipeline_AW_10-15.xlsx",
+    "sheet": "Pipeline",
+    "a": "A28",
+    "v": "Remaining",
+    "line": 211
+   },
+   {
+    "file": "FY26 Capital Pipeline_AW_10-29.xlsx",
+    "sheet": "Pipeline",
+    "a": "A23",
+    "v": "Remaining",
+    "line": 165
+   }
+  ],
+  "from": "summary line 92",
+  "tok": "Remaining"
+ },
+ {
+  "fid": "f24",
+  "claim": "=B7/B13",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "CapEx_Line4_Palletizer_MD_v3 (JM review).xlsx",
+    "sheet": "Summary",
+    "a": "B14",
+    "v": "=B7/B13",
+    "line": 31,
+    "f": "B7/B13"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B7/B13"
+ },
+ {
+  "fid": "f25",
+  "claim": "=(B2-B3)*12*B4+B6+B7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "CapEx_Line4_Palletizer_MD_v3 (JM review).xlsx",
+    "sheet": "Assumptions",
+    "a": "B9",
+    "v": "=(B2-B3)*12*B4+B6+B7",
+    "line": 92,
+    "f": "(B2-B3)*12*B4+B6+B7"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=(B2-B3)*12*B4+B6+B7"
+ },
+ {
+  "fid": "f26",
+  "claim": "=(B3+B4)/B5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "CapEx_Line4_Palletizer_MD_v3 (JM review).xlsx",
+    "sheet": "Q2 Depal Payback (OLD)",
+    "a": "B6",
+    "v": "=(B3+B4)/B5",
+    "line": 145,
+    "f": "(B3+B4)/B5"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=(B3+B4)/B5"
+ }
+]

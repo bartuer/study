@@ -1,0 +1,32 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f9",
+    "f10",
+    "f11",
+    "f14"
+   ],
+   "query": "Show me everything that changed between rev3 and rev4 on the Risk Register and Permit Tracker, but don't touch rev2 and let me approve each change before you write anything",
+   "why": "Tests that the system will compare the two file versions, stay off the rev2 tab as instructed, and avoid overwriting user edits by showing line-by-line diffs"
+  },
+  {
+   "fids": [
+    "f9",
+    "f13",
+    "f14"
+   ],
+   "query": "What's different on the Permit Tracker between the rev3 file and my current rev4 workbook?",
+   "why": "Tests cross-file diff on the Permit Tracker sheet specifically, ensuring the system identifies the correct source (rev3) and target (rev4) tables"
+  },
+  {
+   "fids": [
+    "f9",
+    "f10",
+    "f15"
+   ],
+   "query": "Compare Risk Register sheets from rev3 to rev4 but skip the rev2 DO NOT USE tab and show me changes one at a time",
+   "why": "Tests that the system correctly excludes the forbidden rev2 tab while performing diff operations and respects the line-by-line approval workflow"
+  }
+ ]
+}

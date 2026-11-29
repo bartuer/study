@@ -1,0 +1,1183 @@
+[
+ {
+  "fid": "f1",
+  "claim": "45 :: Call it 45 minutes if everything ties, and it never all ties, so realistically an hour to an hour and a half.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Monthly Business Review - Nov FY25 v3.pdf",
+    "line": 91
+   }
+  ],
+  "from": "turn 9",
+  "tok": "45"
+ },
+ {
+  "fid": "f2",
+  "claim": "$925,000 :: **Four — Portland's plan number.** Their plan for Portland is $925,000; my Budget FY25 tab still has $885,000 because it never got updated after the October reforecast.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Monthly Business Review - Nov FY25 v3.pdf",
+    "line": 27
+   }
+  ],
+  "from": "turn 17",
+  "tok": "$925,000",
+  "also": [
+   "summary line 64",
+   "summary line 66"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "$885,000 :: **Four — Portland's plan number.** Their plan for Portland is $925,000; my Budget FY25 tab still has $885,000 because it never got updated after the October reforecast.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Budget FY25",
+    "a": "D8",
+    "v": "885000",
+    "line": 779
+   }
+  ],
+  "from": "turn 17",
+  "tok": "$885,000",
+  "also": [
+   "summary line 65"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "6200 :: So the line for the April one would read something like: *Distribution Cost = my 6200 + 6210 + 6220 + driver OT out of 6000; definition difference, not an error; first seen Apr-24; their footnote added May-24.* If I'd had that row, May woul",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "PL_NOV",
+    "a": "E16",
+    "v": "6200",
+    "line": 188
+   }
+  ],
+  "from": "turn 19",
+  "tok": "6200",
+  "also": [
+   "summary line 95"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "6210 :: So the line for the April one would read something like: *Distribution Cost = my 6200 + 6210 + 6220 + driver OT out of 6000; definition difference, not an error; first seen Apr-24; their footnote added May-24.* If I'd had that row, May woul",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "IS_by_Location_Nov24 (3).csv",
+    "line": 96
+   }
+  ],
+  "from": "turn 19",
+  "tok": "6210",
+  "also": [
+   "summary line 95"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "6220 :: So the line for the April one would read something like: *Distribution Cost = my 6200 + 6210 + 6220 + driver OT out of 6000; definition difference, not an error; first seen Apr-24; their footnote added May-24.* If I'd had that row, May woul",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "IS_by_Location_Nov24 (3).csv",
+    "line": 97
+   }
+  ],
+  "from": "turn 19",
+  "tok": "6220",
+  "also": [
+   "summary line 95"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "6000 :: So the line for the April one would read something like: *Distribution Cost = my 6200 + 6210 + 6220 + driver OT out of 6000; definition difference, not an error; first seen Apr-24; their footnote added May-24.* If I'd had that row, May woul",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "IS_by_Location_Nov24 (3).csv",
+    "line": 92
+   },
+   {
+    "file": "Monthly Business Review - Nov FY25 v3.pdf",
+    "line": 97
+   }
+  ],
+  "from": "turn 19",
+  "tok": "6000",
+  "also": [
+   "summary line 59",
+   "summary line 96"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "10 :: Tabs get added, the ADP tab gets overwritten, and if you point at \"row 10 of the Summary\" it'll be wrong by March.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "ADP Hours",
+    "a": "F7",
+    "v": "10",
+    "line": 732
+   }
+  ],
+  "from": "turn 20",
+  "tok": "10",
+  "also": [
+   "summary line 75"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "20 :: - **Her Northwest slides are pages 12–20 of a 53-page deck, and the page numbers move month to month**",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Monthly Business Review - Nov FY25 v3.pdf",
+    "line": 31
+   },
+   {
+    "file": "Monthly Business Review - Nov FY25 v3.pdf",
+    "line": 41
+   },
+   {
+    "file": "Monthly Business Review - Nov FY25 v3.pdf",
+    "line": 81
+   },
+   {
+    "file": "Monthly Business Review - Nov FY25 v3.pdf",
+    "line": 91
+   },
+   {
+    "file": "Monthly Business Review - Nov FY25 v3.pdf",
+    "line": 93
+   }
+  ],
+  "from": "summary line 48",
+  "tok": "20"
+ },
+ {
+  "fid": "f10",
+  "claim": "53 :: - **Her Northwest slides are pages 12–20 of a 53-page deck, and the page numbers move month to month**",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Monthly Business Review - Nov FY25 v3.pdf",
+    "line": 107
+   }
+  ],
+  "from": "summary line 48",
+  "tok": "53"
+ },
+ {
+  "fid": "f11",
+  "claim": "22 :: (she said \"14 through 22\" from memory and was wrong about her own deck).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "ADP Hours",
+    "a": "F6",
+    "v": "22",
+    "line": 726
+   }
+  ],
+  "from": "summary line 49",
+  "tok": "22"
+ },
+ {
+  "fid": "f12",
+  "claim": "$387,915 :: - **Boise revenue: deck p.13 says $387,915, her workbook says $402,115.** The $14,200 delta is three disputed",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Monthly Business Review - Nov FY25 v3.pdf",
+    "line": 27
+   },
+   {
+    "file": "Monthly Business Review - Nov FY25 v3.pdf",
+    "line": 93
+   }
+  ],
+  "from": "summary line 50",
+  "tok": "$387,915"
+ },
+ {
+  "fid": "f13",
+  "claim": "$402,115 :: - **Boise revenue: deck p.13 says $387,915, her workbook says $402,115.** The $14,200 delta is three disputed",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "PL_NOV",
+    "a": "E7",
+    "v": "402115",
+    "line": 151
+   },
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Sales_Nov",
+    "a": "G21",
+    "v": "402115",
+    "line": 603
+   }
+  ],
+  "from": "summary line 50",
+  "tok": "$402,115"
+ },
+ {
+  "fid": "f14",
+  "claim": "$34,200 :: - **Operating income disagrees on every branch because of the $34,200 corporate allocation** charged at 1.06%",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Monthly Business Review - Nov FY25 v3.pdf",
+    "line": 31
+   },
+   {
+    "file": "Monthly Business Review - Nov FY25 v3.pdf",
+    "line": 93
+   }
+  ],
+  "from": "summary line 54",
+  "tok": "$34,200",
+  "also": [
+   "summary line 59",
+   "summary line 95"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "1.06 :: - **Operating income disagrees on every branch because of the $34,200 corporate allocation** charged at 1.06%",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Monthly Business Review - Nov FY25 v3.pdf",
+    "line": 31
+   },
+   {
+    "file": "Monthly Business Review - Nov FY25 v3.pdf",
+    "line": 99
+   }
+  ],
+  "from": "summary line 54",
+  "tok": "1.06"
+ },
+ {
+  "fid": "f16",
+  "claim": "$178.8K :: slide vs $15K on hers; region total $130.4K theirs vs $178.8K hers.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY24.xlsx",
+    "sheet": "Summary",
+    "a": "C8",
+    "v": "178800",
+    "line": 27
+   }
+  ],
+  "from": "summary line 56",
+  "tok": "$178.8K"
+ },
+ {
+  "fid": "f17",
+  "claim": "$3,180,000 :: $3,180,000 region budget vs their $3,220,000.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "G6",
+    "v": "3180000",
+    "line": 22
+   }
+  ],
+  "from": "summary line 66",
+  "tok": "$3,180,000"
+ },
+ {
+  "fid": "f18",
+  "claim": "13 :: 13 / region 91 against her ADP headcount of 10 for Boise.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "boise spokane route idea.xlsx",
+    "sheet": "Sheet1",
+    "a": "D5",
+    "v": "13",
+    "line": 15
+   }
+  ],
+  "from": "summary line 75",
+  "tok": "13"
+ },
+ {
+  "fid": "f19",
+  "claim": "91 :: 13 / region 91 against her ADP headcount of 10 for Boise.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Sales_Nov",
+    "a": "D20",
+    "v": "91",
+    "line": 593
+   }
+  ],
+  "from": "summary line 75",
+  "tok": "91"
+ },
+ {
+  "fid": "f20",
+  "claim": "600 :: ADP cost-center mapping is written down (including a closed 2022 branch, loc 600, still accruing rent).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "loc map",
+    "a": "A7",
+    "v": "600",
+    "line": 1012
+   }
+  ],
+  "from": "summary line 89",
+  "tok": "600"
+ },
+ {
+  "fid": "f21",
+  "claim": "$8,900 :: $8,900 of driver OT out of 6000\" — plus the slide it came from and the workbook rows it came from.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY24.xlsx",
+    "sheet": "PL_NOV23",
+    "a": "D11",
+    "v": "8900",
+    "line": 106
+   },
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "PL_NOV",
+    "a": "B17",
+    "v": "8900",
+    "line": 191
+   }
+  ],
+  "from": "summary line 96",
+  "tok": "$8,900"
+ },
+ {
+  "fid": "f22",
+  "claim": "=B6-B7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "B8",
+    "v": "=B6-B7",
+    "line": 33,
+    "f": "B6-B7"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B6-B7",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f23",
+  "claim": "=C6-C7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "C8",
+    "v": "=C6-C7",
+    "line": 34,
+    "f": "C6-C7"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C6-C7",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f24",
+  "claim": "=D6-D7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "D8",
+    "v": "=D6-D7",
+    "line": 35,
+    "f": "D6-D7"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D6-D7",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f25",
+  "claim": "=E6-E7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "E8",
+    "v": "=E6-E7",
+    "line": 36,
+    "f": "E6-E7"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=E6-E7",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f26",
+  "claim": "=B8/B6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "B9",
+    "v": "=B8/B6",
+    "line": 43,
+    "f": "B8/B6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B8/B6",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f27",
+  "claim": "=C8/C6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "C9",
+    "v": "=C8/C6",
+    "line": 44,
+    "f": "C8/C6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C8/C6",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f28",
+  "claim": "=D8/D6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "D9",
+    "v": "=D8/D6",
+    "line": 45,
+    "f": "D8/D6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D8/D6",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f29",
+  "claim": "=E8/E6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "E9",
+    "v": "=E8/E6",
+    "line": 46,
+    "f": "E8/E6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=E8/E6",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f30",
+  "claim": "=B8-B10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "B11",
+    "v": "=B8-B10",
+    "line": 56,
+    "f": "B8-B10"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B8-B10",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f31",
+  "claim": "=C8-C10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "C11",
+    "v": "=C8-C10",
+    "line": 57,
+    "f": "C8-C10"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C8-C10",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f32",
+  "claim": "=D8-D10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "D11",
+    "v": "=D8-D10",
+    "line": 58,
+    "f": "D8-D10"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D8-D10",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f33",
+  "claim": "=E8-E10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "E11",
+    "v": "=E8-E10",
+    "line": 59,
+    "f": "E8-E10"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=E8-E10",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f34",
+  "claim": "=B11/B6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "B12",
+    "v": "=B11/B6",
+    "line": 66,
+    "f": "B11/B6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B11/B6",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f35",
+  "claim": "=C11/C6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "C12",
+    "v": "=C11/C6",
+    "line": 67,
+    "f": "C11/C6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C11/C6",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f36",
+  "claim": "=D11/D6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "D12",
+    "v": "=D11/D6",
+    "line": 68,
+    "f": "D11/D6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D11/D6",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f37",
+  "claim": "=E11/E6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "E12",
+    "v": "=E11/E6",
+    "line": 69,
+    "f": "E11/E6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=E11/E6",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f38",
+  "claim": "=B14/B6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "B15",
+    "v": "=B14/B6",
+    "line": 84,
+    "f": "B14/B6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B14/B6",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f39",
+  "claim": "=C14/C6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "C15",
+    "v": "=C14/C6",
+    "line": 85,
+    "f": "C14/C6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C14/C6",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f40",
+  "claim": "=D14/D6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "D15",
+    "v": "=D14/D6",
+    "line": 86,
+    "f": "D14/D6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D14/D6",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f41",
+  "claim": "=E14/E6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "E15",
+    "v": "=E14/E6",
+    "line": 87,
+    "f": "E14/E6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=E14/E6",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f42",
+  "claim": "=B6/B13",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "B16",
+    "v": "=B6/B13",
+    "line": 91,
+    "f": "B6/B13"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B6/B13",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f43",
+  "claim": "=C6/C13",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "C16",
+    "v": "=C6/C13",
+    "line": 92,
+    "f": "C6/C13"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C6/C13",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f44",
+  "claim": "=D6/D13",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "D16",
+    "v": "=D6/D13",
+    "line": 93,
+    "f": "D6/D13"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D6/D13",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f45",
+  "claim": "=E6/E13",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "E16",
+    "v": "=E6/E13",
+    "line": 94,
+    "f": "E6/E13"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=E6/E13",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f46",
+  "claim": "=F6-G6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "H6",
+    "v": "=F6-G6",
+    "line": 23,
+    "f": "F6-G6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=F6-G6",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f47",
+  "claim": "=H6/G6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "I6",
+    "v": "=H6/G6",
+    "line": 24,
+    "f": "H6/G6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=H6/G6",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f48",
+  "claim": "=F8-G8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "H8",
+    "v": "=F8-G8",
+    "line": 39,
+    "f": "F8-G8"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=F8-G8",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f49",
+  "claim": "=H8/G8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "I8",
+    "v": "=H8/G8",
+    "line": 40,
+    "f": "H8/G8"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=H8/G8",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f50",
+  "claim": "=F11-G11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "H11",
+    "v": "=F11-G11",
+    "line": 62,
+    "f": "F11-G11"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=F11-G11",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f51",
+  "claim": "=H11/G11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "I11",
+    "v": "=H11/G11",
+    "line": 63,
+    "f": "H11/G11"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=H11/G11",
+  "also": [
+   "tool_call 3",
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f52",
+  "claim": "=B6/B20",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "B21",
+    "v": "=B6/B20",
+    "line": 107,
+    "f": "B6/B20"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B6/B20"
+ },
+ {
+  "fid": "f53",
+  "claim": "=C6/C20",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "C21",
+    "v": "=C6/C20",
+    "line": 108,
+    "f": "C6/C20"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C6/C20"
+ },
+ {
+  "fid": "f54",
+  "claim": "=D6/D20",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "D21",
+    "v": "=D6/D20",
+    "line": 109,
+    "f": "D6/D20"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D6/D20"
+ },
+ {
+  "fid": "f55",
+  "claim": "=E6/E20",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "E21",
+    "v": "=E6/E20",
+    "line": 110,
+    "f": "E6/E20"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=E6/E20"
+ },
+ {
+  "fid": "f56",
+  "claim": "=SUM(B7:E7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY24.xlsx",
+    "sheet": "Summary",
+    "a": "F7",
+    "v": "=SUM(B7:E7)",
+    "line": 24,
+    "f": "SUM(B7:E7)"
+   },
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "F7",
+    "v": "=SUM(B7:E7)",
+    "line": 31,
+    "f": "SUM(B7:E7)"
+   },
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "PL_NOV",
+    "a": "F7",
+    "v": "=SUM(B7:E7)",
+    "line": 152,
+    "f": "SUM(B7:E7)"
+   },
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "PL_OCT",
+    "a": "F7",
+    "v": "=SUM(B7:E7)",
+    "line": 264,
+    "f": "SUM(B7:E7)"
+   },
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Budget FY25",
+    "a": "F7",
+    "v": "=SUM(B7:E7)",
+    "line": 775,
+    "f": "SUM(B7:E7)"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=SUM(B7:E7)",
+  "also": [
+   "tool_call 12"
+  ]
+ },
+ {
+  "fid": "f57",
+  "claim": "=SUM(B8:E8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ops Review Workbook FY24.xlsx",
+    "sheet": "Summary",
+    "a": "F8",
+    "v": "=SUM(B8:E8)",
+    "line": 30,
+    "f": "SUM(B8:E8)"
+   },
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Summary",
+    "a": "F8",
+    "v": "=SUM(B8:E8)",
+    "line": 37,
+    "f": "SUM(B8:E8)"
+   },
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "PL_NOV",
+    "a": "F8",
+    "v": "=SUM(B8:E8)",
+    "line": 158,
+    "f": "SUM(B8:E8)"
+   },
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "PL_OCT",
+    "a": "F8",
+    "v": "=SUM(B8:E8)",
+    "line": 270,
+    "f": "SUM(B8:E8)"
+   },
+   {
+    "file": "Ops Review Workbook FY25 v2 (KM).xlsx",
+    "sheet": "Budget FY25",
+    "a": "F8",
+    "v": "=SUM(B8:E8)",
+    "line": 781,
+    "f": "SUM(B8:E8)"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=SUM(B8:E8)",
+  "also": [
+   "tool_call 12"
+  ]
+ }
+]

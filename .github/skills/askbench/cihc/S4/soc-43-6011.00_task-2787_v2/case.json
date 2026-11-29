@@ -1,0 +1,25 @@
+{
+ "phase": "79/S4",
+ "case": "soc-43-6011.00_task-2787_v2",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-43-6011.00_task-2787_v2",
+ "class": "person",
+ "entity": "Kessler, Maureen",
+ "window": {
+  "t1": "2025-11-01",
+  "t2": "2025-12-31"
+ },
+ "qid": "s4-person",
+ "query": "On which days between 2025-11-01 and 2025-12-31 did Maureen Kessler both file a Concur expense and organize a room booking, and what were they?",
+ "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.employee, a.expense_type, a.vendor_description, a.approved_amount, b.organizer, b.subject, b.start FROM admin_ops_review_fy25_v4_mk_xlsx_concur_export_jul_dec a JOIN room_bookings_nov_dec_pull_csv b ON trim(a.employee)=trim(b.organizer) AND a.transaction_date=substr(b.start,1,10) WHERE trim(a.employee)='Kessler, Maureen' AND a.transaction_date BETWEEN '2025-11-01' AND '2025-12-31'",
+ "files": [
+  "Admin Ops Review FY25_v4 MK.xlsx",
+  "room bookings Nov-Dec pull.csv"
+ ],
+ "tables": [
+  "admin_ops_review_fy25_v4_mk_xlsx_concur_export_jul_dec",
+  "room_bookings_nov_dec_pull_csv"
+ ],
+ "gold": "gold.json",
+ "rows": 2,
+ "cells": 14
+}

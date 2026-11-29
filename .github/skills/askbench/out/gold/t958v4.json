@@ -1,0 +1,454 @@
+[
+ {
+  "fid": "f1",
+  "claim": "WF-PIT-10 : 10CUP PITCHER WHT :: First: on the 21st, when the NetSuite export landed with item names like `WF-PIT-10 : 10CUP PITCHER WHT` — what did you literally do to get those rows into the forecast tab?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY24_SalesForecast_v11_JT_working.xlsx",
+    "sheet": "FY23 Act",
+    "a": "A4",
+    "v": "WF-PIT-10 : 10CUP PITCHER WHT",
+    "line": 367
+   },
+   {
+    "file": "FY24_SalesForecast_v11_JT_working.xlsx",
+    "sheet": "FY23 Act",
+    "a": "A5",
+    "v": "WF-PIT-10 : 10CUP PITCHER WHT",
+    "line": 382
+   },
+   {
+    "file": "FY24_SalesForecast_v11_JT_working.xlsx",
+    "sheet": "FY23 Act",
+    "a": "A6",
+    "v": "WF-PIT-10 : 10CUP PITCHER WHT",
+    "line": 397
+   },
+   {
+    "file": "FY24_SalesForecast_v11_JT_working.xlsx",
+    "sheet": "SKU map",
+    "a": "A2",
+    "v": "WF-PIT-10 : 10CUP PITCHER WHT",
+    "line": 729
+   }
+  ],
+  "from": "turn 2",
+  "tok": "WF-PIT-10 : 10CUP PITCHER WHT"
+ },
+ {
+  "fid": "f2",
+  "claim": "JT override :: And second: the `JT override` column with the Prime Day note — is that you overriding a formula, or is the whole forecast hand-keyed anyway?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY24_SalesForecast_v11_JT_working.xlsx",
+    "sheet": "FY24 Fcst - WORKING",
+    "a": "R4",
+    "v": "JT override",
+    "line": 23
+   }
+  ],
+  "from": "turn 2",
+  "tok": "JT override"
+ },
+ {
+  "fid": "f3",
+  "claim": "300 :: It's not thinking, it's plumbing — chop the NetSuite string, SUMIFS it in, pull the discontinued Red out, collapse the two filter ASINs into one, check the totals against what NetSuite says at a company level and find the 300-unit differenc",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NS_units_by_item_channel_JAN-NOV24.csv",
+    "line": 1239
+   }
+  ],
+  "from": "turn 10",
+  "tok": "300"
+ },
+ {
+  "fid": "f4",
+  "claim": "45 :: Roughly 45 minutes and it's where I make mistakes — one year I got a column offset by a row and Ops built to a demand plan where every SKU's February was actually its January.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NS_units_by_item_channel_JAN-NOV24.csv",
+    "line": 1141
+   },
+   {
+    "file": "NS_units_by_item_channel_JAN-NOV24.csv",
+    "line": 1228
+   }
+  ],
+  "from": "turn 14",
+  "tok": "45"
+ },
+ {
+  "fid": "f5",
+  "claim": "Gross Revenue :: - **Gross vs net.** The plan's top line (`Gross Revenue`) is gross; his summary tab's `TOTAL NET REV` is net of promo and returns.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY25 OPERATING PLAN_BOARD APPROVED_FINAL_v11.xlsx",
+    "sheet": "P&L - Total Co",
+    "a": "A6",
+    "v": "Gross Revenue",
+    "line": 21
+   }
+  ],
+  "from": "summary line 40",
+  "tok": "Gross Revenue"
+ },
+ {
+  "fid": "f6",
+  "claim": "TOTAL NET REV :: - **Gross vs net.** The plan's top line (`Gross Revenue`) is gross; his summary tab's `TOTAL NET REV` is net of promo and returns.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY25 BOTTOM UP for budget_JT_11.19.24.xlsx",
+    "sheet": "SUMMARY for finance",
+    "a": "A9",
+    "v": "TOTAL NET REV",
+    "line": 76
+   }
+  ],
+  "from": "summary line 40",
+  "tok": "TOTAL NET REV"
+ },
+ {
+  "fid": "f7",
+  "claim": "NET REVENUE :: The comparable plan figure is `NET REVENUE` ($11,968K), against his $11,068K.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY25 OPERATING PLAN_BOARD APPROVED_FINAL_v11.xlsx",
+    "sheet": "P&L - Total Co",
+    "a": "A9",
+    "v": "NET REVENUE",
+    "line": 63
+   }
+  ],
+  "from": "summary line 40",
+  "tok": "NET REVENUE"
+ },
+ {
+  "fid": "f8",
+  "claim": "$11,968K :: The comparable plan figure is `NET REVENUE` ($11,968K), against his $11,068K.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RE FY25 Operating Plan - BOARD APPROVED - please distribute to your teams.eml",
+    "line": 3
+   }
+  ],
+  "from": "summary line 40",
+  "tok": "$11,968K",
+  "also": [
+   "summary line 50",
+   "summary line 52"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "stretch :: - **The `stretch` tab is a trap.** It totals 11,540 — not his submission (11,068), and *closer* to the plan number, which makes it exactly the wrong thing to grab.",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "FY25 BOTTOM UP for budget_JT_11.19.24.xlsx",
+    "sheet": "stretch",
+    "a": "C4",
+    "v": "stretch",
+    "line": 418
+   }
+  ],
+  "from": "summary line 45",
+  "tok": "stretch"
+ },
+ {
+  "fid": "f10",
+  "claim": "578 :: - **The real findings are in the assumption tabs, not the numbers.** His assumptions say the Coastal Home distributor is lost, assume zero, was 310K; the plan still carries \"Other retail / distributor\" at 578.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY25 OPERATING PLAN_BOARD APPROVED_FINAL_v11.xlsx",
+    "sheet": "By Channel",
+    "a": "C7",
+    "v": "578",
+    "line": 203
+   }
+  ],
+  "from": "summary line 51",
+  "tok": "578"
+ },
+ {
+  "fid": "f11",
+  "claim": "=E2/D2",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "comp price check.xlsx",
+    "sheet": "filters",
+    "a": "F2",
+    "v": "=E2/D2",
+    "line": 125,
+    "f": "E2/D2"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=E2/D2",
+  "also": [
+   "tool_call 19"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "=E3/D3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "comp price check.xlsx",
+    "sheet": "filters",
+    "a": "F3",
+    "v": "=E3/D3",
+    "line": 132,
+    "f": "E3/D3"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=E3/D3",
+  "also": [
+   "tool_call 19"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "=E4/D4",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "comp price check.xlsx",
+    "sheet": "filters",
+    "a": "F4",
+    "v": "=E4/D4",
+    "line": 138,
+    "f": "E4/D4"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=E4/D4",
+  "also": [
+   "tool_call 19"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "=E5/D5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "comp price check.xlsx",
+    "sheet": "filters",
+    "a": "F5",
+    "v": "=E5/D5",
+    "line": 144,
+    "f": "E5/D5"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=E5/D5",
+  "also": [
+   "tool_call 19"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "=E6/D6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "comp price check.xlsx",
+    "sheet": "filters",
+    "a": "F6",
+    "v": "=E6/D6",
+    "line": 150,
+    "f": "E6/D6"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=E6/D6",
+  "also": [
+   "tool_call 19"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "=E7/D7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "comp price check.xlsx",
+    "sheet": "filters",
+    "a": "F7",
+    "v": "=E7/D7",
+    "line": 156,
+    "f": "E7/D7"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=E7/D7",
+  "also": [
+   "tool_call 19"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "=SUM(B4:B7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FY25 OPERATING PLAN_BOARD APPROVED_FINAL_v11.xlsx",
+    "sheet": "By Channel",
+    "a": "B8",
+    "v": "=SUM(B4:B7)",
+    "line": 207,
+    "f": "SUM(B4:B7)"
+   }
+  ],
+  "from": "tool_call 17",
+  "tok": "=SUM(B4:B7)"
+ },
+ {
+  "fid": "f18",
+  "claim": "=SUM(C4:C7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FY25 OPERATING PLAN_BOARD APPROVED_FINAL_v11.xlsx",
+    "sheet": "By Channel",
+    "a": "C8",
+    "v": "=SUM(C4:C7)",
+    "line": 208,
+    "f": "SUM(C4:C7)"
+   }
+  ],
+  "from": "tool_call 17",
+  "tok": "=SUM(C4:C7)"
+ },
+ {
+  "fid": "f19",
+  "claim": "=SUM(B4:B8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FY25 OPERATING PLAN_BOARD APPROVED_FINAL_v11.xlsx",
+    "sheet": "By Category",
+    "a": "B9",
+    "v": "=SUM(B4:B8)",
+    "line": 248,
+    "f": "SUM(B4:B8)"
+   }
+  ],
+  "from": "tool_call 17",
+  "tok": "=SUM(B4:B8)"
+ },
+ {
+  "fid": "f20",
+  "claim": "=SUM(C4:C8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FY25 OPERATING PLAN_BOARD APPROVED_FINAL_v11.xlsx",
+    "sheet": "By Category",
+    "a": "C9",
+    "v": "=SUM(C4:C8)",
+    "line": 249,
+    "f": "SUM(C4:C8)"
+   }
+  ],
+  "from": "tool_call 17",
+  "tok": "=SUM(C4:C8)"
+ },
+ {
+  "fid": "f21",
+  "claim": "=C4-C5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FY24_SalesForecast_v11_JT_working.xlsx",
+    "sheet": "Sheet1",
+    "a": "C6",
+    "v": "=C4-C5",
+    "line": 21506,
+    "f": "C4-C5"
+   }
+  ],
+  "from": "tool_call 18",
+  "tok": "=C4-C5"
+ },
+ {
+  "fid": "f22",
+  "claim": "=SUM(N5:N8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FY25 BOTTOM UP for budget_JT_11.19.24.xlsx",
+    "sheet": "SUMMARY for finance",
+    "a": "N9",
+    "v": "=SUM(N5:N8)",
+    "line": 89,
+    "f": "SUM(N5:N8)"
+   }
+  ],
+  "from": "tool_call 19",
+  "tok": "=SUM(N5:N8)"
+ },
+ {
+  "fid": "f23",
+  "claim": "=SUM(B5:B8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FY25 BOTTOM UP for budget_JT_11.19.24.xlsx",
+    "sheet": "SUMMARY for finance",
+    "a": "B9",
+    "v": "=SUM(B5:B8)",
+    "line": 77,
+    "f": "SUM(B5:B8)"
+   },
+   {
+    "file": "FY25 BOTTOM UP for budget_JT_11.19.24.xlsx",
+    "sheet": "stretch",
+    "a": "B9",
+    "v": "=SUM(B5:B8)",
+    "line": 437,
+    "f": "SUM(B5:B8)"
+   }
+  ],
+  "from": "tool_call 19",
+  "tok": "=SUM(B5:B8)"
+ },
+ {
+  "fid": "f24",
+  "claim": "=SUM(C5:C8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FY25 BOTTOM UP for budget_JT_11.19.24.xlsx",
+    "sheet": "SUMMARY for finance",
+    "a": "C9",
+    "v": "=SUM(C5:C8)",
+    "line": 78,
+    "f": "SUM(C5:C8)"
+   },
+   {
+    "file": "FY25 BOTTOM UP for budget_JT_11.19.24.xlsx",
+    "sheet": "stretch",
+    "a": "C9",
+    "v": "=SUM(C5:C8)",
+    "line": 438,
+    "f": "SUM(C5:C8)"
+   }
+  ],
+  "from": "tool_call 19",
+  "tok": "=SUM(C5:C8)"
+ }
+]

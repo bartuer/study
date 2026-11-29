@@ -1,0 +1,267 @@
+[
+ {
+  "tok": "0700",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "45",
+  "from": "turn 2",
+  "why": "ambiguous:21"
+ },
+ {
+  "tok": "200",
+  "from": "turn 7",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "34",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6.1",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "17.8",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "34",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FW FW P-9 - capital reconciliation Q4.eml",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RE FW FW P-9 - capital reconciliation Q4.eml",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "AFE 2023-014 P-9 SIGNED.pdf",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FW FW P-9 - capital reconciliation Q4.eml",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RE FW FW P-9...eml",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FW FW P-9 - capital reconciliation Q4.eml",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RE FW FW P-9 - capital reconciliation Q4.eml",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "17.8",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "17.8",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6.1",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6.1",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "trace.jsonl",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "17.8",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 17",
+  "why": "ambiguous:23"
+ },
+ {
+  "tok": "15",
+  "from": "turn 17",
+  "why": "ambiguous:24"
+ },
+ {
+  "tok": "15",
+  "from": "turn 17",
+  "why": "ambiguous:24"
+ },
+ {
+  "tok": "40",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".eml",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".eml",
+  "from": "summary line 36",
+  "why": "unresolved"
+ },
+ {
+  "tok": "AFE 2023-014 P-9 SIGNED.pdf",
+  "from": "summary line 38",
+  "why": "unresolved"
+ },
+ {
+  "tok": "17.8",
+  "from": "summary line 39",
+  "why": "unresolved"
+ },
+ {
+  "tok": "17.8",
+  "from": "summary line 39",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6.1",
+  "from": "summary line 39",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "summary line 45",
+  "why": "ambiguous:23"
+ },
+ {
+  "tok": "29",
+  "from": "summary line 47",
+  "why": "ambiguous:25"
+ },
+ {
+  "tok": "0.1",
+  "from": "summary line 48",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6.1",
+  "from": "summary line 54",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=(B7-B11)/B12",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B6*B13",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B17-B18",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B22*B23",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=AVERAGE(C{r-14}:C{r-1})",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=AVERAGE(C35:C48)",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=A1*A2",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,252 @@
+[
+ {
+  "tok": "0625",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "310",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "310",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6MG27",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "turn 2",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "36",
+  "from": "turn 2",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "30",
+  "from": "turn 2",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "310",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0625",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0625",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "432",
+  "from": "turn 7",
+  "why": "ambiguous:23"
+ },
+ {
+  "tok": "$180k",
+  "from": "turn 8",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "3,200",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1,200",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MSC 0724",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "AB-",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "AB-",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 19",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "500",
+  "from": "turn 20",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "S:\\Purchasing\\",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 22",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1 (old) do not use",
+  "from": "turn 22",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MSC 0724",
+  "from": "turn 22",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MSC 0724",
+  "from": "summary line 44",
+  "why": "unresolved"
+ },
+ {
+  "tok": "840",
+  "from": "summary line 46",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 46",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "MSC 0724",
+  "from": "summary line 50",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1 (old) do not use",
+  "from": "summary line 67",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MSC 0724",
+  "from": "summary line 68",
+  "why": "unresolved"
+ },
+ {
+  "tok": "46",
+  "from": "summary line 70",
+  "why": "ambiguous:29"
+ },
+ {
+  "tok": "43",
+  "from": "summary line 70",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "43",
+  "from": "summary line 71",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "26",
+  "from": "summary line 71",
+  "why": "ambiguous:63"
+ },
+ {
+  "tok": "30",
+  "from": "summary line 71",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "$180k",
+  "from": "summary line 77",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "1.5",
+  "from": "summary line 77",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "$220k",
+  "from": "summary line 77",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "=SUM(G4:G13)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(H4:H13)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(I4:I13)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=AVERAGE(D{r}:G{r})/3",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,30 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f9",
+    "f12",
+    "f17"
+   ],
+   "query": "create an FY25 version of this workbook using the slide photo and YTD sales report",
+   "why": "Tests whether system recognizes the basis change trap (bookings vs shipments) buried in the slide OCR and the 24% like-for-like growth calculation."
+  },
+  {
+   "fids": [
+    "f3",
+    "f4",
+    "f6"
+   ],
+   "query": "pull the quota numbers from the slide for agencies 038, 041, and 044",
+   "why": "Tests whether system can extract specific agency rows from low-quality OCR photo despite glare and font issues."
+  },
+  {
+   "fids": [
+    "f8",
+    "f20"
+   ],
+   "query": "how much did we actually close on the craft brewing push?",
+   "why": "Tests finding narrative failure analysis embedded as notes rather than structured columns in the FY24 breakout tab."
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "questions": [
+  {
+   "query": "For the dept 44 report SKUs, show me FY24 vs FY25 side by side - received, sold, on hand, GM$, average retail, markdown - next to the RESET GRID's cost, retail and FY25 action.",
+   "sql": "SELECT r24.rowid AS _row_r24, r25.rowid AS _row_r25, g.rowid AS _row_g, r24.item AS sku, r24.description AS description, r24.qty_rcv AS fy24_rcv, r24.qty_sld AS fy24_sold, r24.on_hnd AS fy24_oh, r24.gm AS fy24_gm, r24.avg_rtl AS fy24_avg_rtl, r24.mkd AS fy24_mkd, r25.qty_rcv AS fy25_rcv, r25.qty_sld AS fy25_sold, r25.on_hnd AS fy25_oh, r25.gm AS fy25_gm, r25.avg_rtl AS fy25_avg_rtl, r25.mkd AS fy25_mkd, g.cost AS grid_cost, g.retail AS grid_retail, g.fy25_action AS grid_fy25_action FROM rim44_0106_csv r24 JOIN rim44_0106_csv r25 ON r25.item = r24.item AND r25.fy = 'FY25' JOIN _44_kitchen_tools_reset_fy26_xlsx_reset_grid g ON g.sku = CAST(r24.item AS TEXT) WHERE r24.fy = 'FY24' ORDER BY r24.item LIMIT 200",
+   "why": "Pairs the FY24/FY25 rows of the rim44_0106.csv report with the FY26 workbook's RESET GRID rows; neither file alone has both the two-year sell-thru and the grid's cost/retail/action."
+  },
+  {
+   "query": "For the report SKUs, how does FY25 sold and on hand in the rim44 report compare to the SELLTHRU25 tab the grid VLOOKUPs point at - show me any SKU where they disagree.",
+   "sql": "SELECT r.rowid AS _row_r, s.rowid AS _row_s, r.item AS sku, r.description AS description, r.qty_sld AS report_fy25_sold, s.sold AS sellthru_sold, r.on_hnd AS report_fy25_oh, s.oh AS sellthru_oh, r.gm AS report_fy25_gm, s.gm AS sellthru_gm, r.mkd AS report_fy25_mkd, s.mkd AS sellthru_mkd FROM rim44_0106_csv r JOIN _44_kitchen_tools_reset_fy26_xlsx_sellthru25 s ON s.sku = CAST(r.item AS TEXT) WHERE r.fy = 'FY25' AND (r.qty_sld <> s.sold OR r.on_hnd <> s.oh) ORDER BY r.item LIMIT 200",
+   "why": "Compares the incoming CSV report's FY25 numbers against the SELLTHRU25 tab inside the FY26 workbook, which only a cross-file join can do."
+  },
+  {
+   "query": "Which SKUs on the RESET GRID are not in the dept 44 report at all, so the repointed VLOOKUPs would come back blank? Show their class, action and POG slot.",
+   "sql": "SELECT g.rowid AS _row_g, r.rowid AS _row_r, g.sku AS grid_sku, g.description AS grid_description, g.vnd AS grid_vnd, g.class AS grid_class, g.fy25_action AS grid_fy25_action, g.pog_slot AS grid_pog_slot, r.item AS report_item, r.fy AS report_fy FROM _44_kitchen_tools_reset_fy26_xlsx_reset_grid g LEFT JOIN rim44_0106_csv r ON CAST(r.item AS TEXT) = g.sku AND r.fy = 'FY24' WHERE r.item IS NULL ORDER BY g.class, g.sku LIMIT 200",
+   "why": "Anti-join between the FY26 workbook's RESET GRID and the rim44_0106.csv report finds the no-match rows the user wants surfaced instead of blanks."
+  }
+ ]
+}

@@ -1,0 +1,643 @@
+[
+ {
+  "qid": "s4-project",
+  "query": "Which GL lines hit project CIP-2025-114 between 2025-06-01 and 2025-08-31, and are they in the budget tracker's 09/12 GL paste?",
+  "why": "S4 time-keyed project join, window 2025-06-01..2025-08-31",
+  "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.project, a.supplier, a.accounting_date, a.amount, b.project, b.supplier, b.accounting_date, b.amount FROM glproj_detail_09122025_0741_csv a JOIN mc_refresh_budget_tracker_v7_jtorres_xlsx_gl_paste_0912 b ON a.project=b.project AND a.supplier=b.supplier AND a.accounting_date=b.accounting_date AND a.amount=b.amount WHERE a.project='CIP-2025-114' AND a.accounting_date BETWEEN '2025-06-01' AND '2025-08-31'",
+  "files": [
+   "GLPROJ_DETAIL_09122025_0741.csv",
+   "MC Refresh Budget Tracker v7 jtorres.xlsx"
+  ],
+  "tables": [
+   "glproj_detail_09122025_0741_csv",
+   "mc_refresh_budget_tracker_v7_jtorres_xlsx_gl_paste_0912"
+  ],
+  "rows": 12,
+  "addr": [
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 4,
+    "c": 5,
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 4,
+    "c": 7,
+    "v": "PRESIDIO NETWORKED SOL"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 4,
+    "c": 9,
+    "v": "2025-06-27"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 4,
+    "c": 10,
+    "v": "64295.00"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "E4",
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "G4",
+    "v": "PRESIDIO NETWORKED SOL"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "I4",
+    "v": "2025-06-27"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "J4",
+    "v": "64295.00"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 5,
+    "c": 5,
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 5,
+    "c": 7,
+    "v": "PRESIDIO NETWORKED SOL"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 5,
+    "c": 9,
+    "v": "2025-08-15"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 5,
+    "c": 10,
+    "v": "231440.00"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "E5",
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "G5",
+    "v": "PRESIDIO NETWORKED SOL"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "I5",
+    "v": "2025-08-15"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "J5",
+    "v": "231440.00"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 6,
+    "c": 5,
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 6,
+    "c": 7,
+    "v": "PRESIDIO NETWORKED SOL"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 6,
+    "c": 9,
+    "v": "2025-07-18"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 6,
+    "c": 10,
+    "v": "41850.00"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "E6",
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "G6",
+    "v": "PRESIDIO NETWORKED SOL"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "I6",
+    "v": "2025-07-18"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "J6",
+    "v": "41850.00"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 7,
+    "c": 5,
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 7,
+    "c": 7,
+    "v": "PRESIDIO NETWORKED SOL"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 7,
+    "c": 9,
+    "v": "2025-08-22"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 7,
+    "c": 10,
+    "v": "46350.00"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "E7",
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "G7",
+    "v": "PRESIDIO NETWORKED SOL"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "I7",
+    "v": "2025-08-22"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "J7",
+    "v": "46350.00"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 8,
+    "c": 5,
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 8,
+    "c": 7,
+    "v": "NORDIC CABLING LLC"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 8,
+    "c": 9,
+    "v": "2025-07-31"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 8,
+    "c": 10,
+    "v": "58900.00"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "E8",
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "G8",
+    "v": "NORDIC CABLING LLC"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "I8",
+    "v": "2025-07-31"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "J8",
+    "v": "58900.00"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 9,
+    "c": 5,
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 9,
+    "c": 7,
+    "v": "NORDIC CABLING LLC"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 9,
+    "c": 9,
+    "v": "2025-08-29"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 9,
+    "c": 10,
+    "v": "42215.00"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "E9",
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "G9",
+    "v": "NORDIC CABLING LLC"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "I9",
+    "v": "2025-08-29"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "J9",
+    "v": "42215.00"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 10,
+    "c": 5,
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 10,
+    "c": 7,
+    "v": "NORDIC CABLING LLC"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 10,
+    "c": 9,
+    "v": "2025-08-29"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 10,
+    "c": 10,
+    "v": "9880.00"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "E10",
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "G10",
+    "v": "NORDIC CABLING LLC"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "I10",
+    "v": "2025-08-29"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "J10",
+    "v": "9880.00"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 11,
+    "c": 5,
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 11,
+    "c": 7,
+    "v": "BLUEBIRD TECH GROUP"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 11,
+    "c": 9,
+    "v": "2025-07-02"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 11,
+    "c": 10,
+    "v": "71333.33"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "E11",
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "G11",
+    "v": "BLUEBIRD TECH GROUP"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "I11",
+    "v": "2025-07-02"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "J11",
+    "v": "71333.33"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 12,
+    "c": 5,
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 12,
+    "c": 7,
+    "v": "LUMEN TECHNOLOGIES"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 12,
+    "c": 9,
+    "v": "2025-08-05"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 12,
+    "c": 10,
+    "v": "14200.00"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "E12",
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "G12",
+    "v": "LUMEN TECHNOLOGIES"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "I12",
+    "v": "2025-08-05"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "J12",
+    "v": "14200.00"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 13,
+    "c": 5,
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 13,
+    "c": 7,
+    "v": "LUMEN TECHNOLOGIES"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 13,
+    "c": 9,
+    "v": "2025-08-28"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 13,
+    "c": 10,
+    "v": "7900.00"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "E13",
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "G13",
+    "v": "LUMEN TECHNOLOGIES"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "I13",
+    "v": "2025-08-28"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "J13",
+    "v": "7900.00"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 16,
+    "c": 5,
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 16,
+    "c": 7,
+    "v": "INTERNAL LABOR ALLOC"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 16,
+    "c": 9,
+    "v": "2025-07-31"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 16,
+    "c": 10,
+    "v": "10716.00"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "E16",
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "G16",
+    "v": "INTERNAL LABOR ALLOC"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "I16",
+    "v": "2025-07-31"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "J16",
+    "v": "10716.00"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 17,
+    "c": 5,
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 17,
+    "c": 7,
+    "v": "INTERNAL LABOR ALLOC"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 17,
+    "c": 9,
+    "v": "2025-08-31"
+   },
+   {
+    "file": "GLPROJ_DETAIL_09122025_0741.csv",
+    "tbl": 1,
+    "r": 17,
+    "c": 10,
+    "v": "14548.80"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "E17",
+    "v": "CIP-2025-114"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "G17",
+    "v": "INTERNAL LABOR ALLOC"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "I17",
+    "v": "2025-08-31"
+   },
+   {
+    "file": "MC Refresh Budget Tracker v7 jtorres.xlsx",
+    "sheet": "gl paste 0912",
+    "a": "J17",
+    "v": "14548.80"
+   }
+  ]
+ }
+]

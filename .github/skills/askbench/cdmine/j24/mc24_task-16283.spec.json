@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc24_task-16283-q1",
+    "jclass": "J2",
+    "query": "For each PRX305 site with a flagged lab result, show the site name, open-query backlog and over-60-day count alongside the number of flagged lab records.",
+    "sql": "SELECT _row_age, site, site_name, total_open, _60, _row_lab, subject, test, flag, flagged_lab_count FROM (SELECT age.rowid AS _row_age, age.site, age.site_name, age.total_open, age._60, lab.rowid AS _row_lab, lab.subject, lab.test, lab.flag, COUNT(*) OVER (PARTITION BY age.site) AS flagged_lab_count, ROW_NUMBER() OVER (PARTITION BY age.site ORDER BY lab.subject, lab.test) AS rn FROM dm_metrics_prx305_13may25_v3_kp_xlsx_queryaging age JOIN prx305_lab_flags_for_mm_review_13may25_xlsx_13may25 lab ON lab.site = age.site) WHERE rn = 1 ORDER BY site"
+  }
+]

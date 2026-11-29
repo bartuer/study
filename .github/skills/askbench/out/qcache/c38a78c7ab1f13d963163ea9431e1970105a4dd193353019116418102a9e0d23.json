@@ -1,0 +1,43 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f6",
+    "f7",
+    "f15",
+    "f16",
+    "f19",
+    "f24",
+    "f26",
+    "f31"
+   ],
+   "query": "Go through this deck against the October ops package in this folder and give me a list of every figure on a slide that does not match, plus anything on a slide that I cannot source to any file here. Don't change a thing in the deck, I just want the list, and skip the appendix.",
+   "why": "Tests recognition that this is a deck validation task requiring matching figures between Q4 Board Deck and October ops files, identifying unsourced values (forward buy figures from phone call, DFW/Sherman margins, Aug/Sep margins from Sep file not in folder, availability mismatch)"
+  },
+  {
+   "fids": [
+    "f6",
+    "f7",
+    "f15",
+    "f19"
+   ],
+   "query": "What figures in the board deck can't I source back to the ops files in this folder?",
+   "why": "Tests identification of unsourced data: $1.6M forward buy and $340K earn-back from phone call with Ray (only in Word doc), Aug margin 23.1 requiring September file not in folder, and $14.2M vs $13.6M availability discrepancy"
+  },
+  {
+   "fids": [
+    "f1",
+    "f2",
+    "f8",
+    "f11",
+    "f14"
+   ],
+   "query": "Check the board deck numbers against the rev4 ops file and tell me what doesn't match",
+   "why": "Tests trap of using only rev4 when validation requires checking against starting material (rev3) and whether user recognizes rev4 is just for verification vs rev3 as Monday's actual source, plus catches the 18.4 vs 18.6 discrepancy"
+  }
+ ]
+}

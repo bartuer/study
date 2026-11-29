@@ -1,0 +1,112 @@
+[
+ {
+  "tok": "26",
+  "from": "turn 8",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "90",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "97",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "26",
+  "from": "turn 18",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "SEPT CAMP LIST",
+  "from": "summary line 52",
+  "why": "unresolved"
+ },
+ {
+  "tok": "26",
+  "from": "summary line 61",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "junior",
+  "from": "summary line 62",
+  "why": "unresolved"
+ },
+ {
+  "tok": "anywhere coach needs me",
+  "from": "summary line 64",
+  "why": "unresolved"
+ },
+ {
+  "tok": "EARLYBIRD50",
+  "from": "summary line 66",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "Last, First",
+  "from": "summary line 73",
+  "why": "unresolved"
+ },
+ {
+  "tok": "First Last",
+  "from": "summary line 73",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Nico Carrasco",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Nicholas Carrasco",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Copy of 2026 BOARD",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2025 BOARD (OLD)",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "97",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "94",
+  "from": "summary line 83",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,67 @@
+[
+ {
+  "tok": "48",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2025 Contract Summary",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4412",
+  "from": "summary line 55",
+  "why": "unresolved"
+ },
+ {
+  "tok": "dhoffman",
+  "from": "summary line 61",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "1122 (changed 8/25?)",
+  "from": "summary line 64",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CREW01/02/03/ENH01",
+  "from": "summary line 69",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Rte List OLD do not use",
+  "from": "summary line 97",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Snow callout 24-25",
+  "from": "summary line 97",
+  "why": "unresolved"
+ }
+]

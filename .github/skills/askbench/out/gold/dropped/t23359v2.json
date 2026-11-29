@@ -1,0 +1,97 @@
+[
+ {
+  "tok": "30",
+  "from": "turn 1",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "60",
+  "from": "turn 1",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "30",
+  "from": "turn 3",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "45",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "45",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "45",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "45",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,560",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "B12/B14",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "640",
+  "from": "summary line 77",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "1,560",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(CONTINUED)",
+  "from": "summary line 94",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "4,000",
+  "from": "summary line 110",
+  "why": "unresolved"
+ },
+ {
+  "tok": "50",
+  "from": "summary line 111",
+  "why": "ambiguous:15"
+ }
+]

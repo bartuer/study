@@ -1,0 +1,232 @@
+[
+ {
+  "tok": "014-0xx",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(C2=D2,\"\",\"CHECK\")",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IMV5 follow-up letter - Vasquez 8-12-25.eml",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "22",
+  "from": "turn 12",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "23",
+  "from": "turn 12",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "24",
+  "from": "turn 12",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "22",
+  "from": "turn 12",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "recon",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "recon2",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet3",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".eml",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".eml",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14-008 / dup??",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "23",
+  "from": "turn 14",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "=IF(C2=D2,\"CHECK\")",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "23",
+  "from": "turn 16",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "14-008 / dup??",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 17",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "14-008 / dup??",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "23",
+  "from": "turn 17",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "recon",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IMV5 follow-up letter - Vasquez 8-12-25.eml",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "recon",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "recon2",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "recon",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "recon",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14-008 | (blank) | dup?? see 9/12/24 row",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 78",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "23",
+  "from": "summary line 81",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "On tx",
+  "from": "summary line 89",
+  "why": "ambiguous:36"
+ },
+ {
+  "tok": "Off study - prog",
+  "from": "summary line 90",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "22",
+  "from": "summary line 99",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 100",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "23",
+  "from": "summary line 100",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": ".eml",
+  "from": "summary line 108",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=COUNTIF(...)",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "screening ratios FOR SPONSOR 2024",
+  "from": "summary line 110",
+  "why": "unresolved"
+ }
+]

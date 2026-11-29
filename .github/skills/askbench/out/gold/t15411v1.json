@@ -1,0 +1,504 @@
+[
+ {
+  "fid": "f1",
+  "claim": "IPC Log Tablet 2021-current.xlsx :: **`IPC Log Tablet 2021-current.xlsx`** — that's the workbook, though I only carved out a handful of tabs so you're not scrolling forever.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "IPC Log Tablet 2021-current.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 1",
+  "tok": "IPC Log Tablet 2021-current.xlsx"
+ },
+ {
+  "fid": "f2",
+  "claim": "082923-P3 :: You'll see the mess: tab names used to be MMDDYY-press (there's an `082923-P3` in there from last August) and we switched to the lot number sometime in early 2024, so anything I want to trend across that boundary I sort by hand.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "IPC Log Tablet 2021-current.xlsx",
+    "sheet": "082923-P3",
+    "a": "B2",
+    "v": "082923-P3",
+    "line": 1395
+   }
+  ],
+  "from": "turn 1",
+  "tok": "082923-P3"
+ },
+ {
+  "fid": "f3",
+  "claim": "30 :: Friability sits oddly in there because it's done once at the start of the run, not every 30 minutes, so it doesn't fit the sheet's structure at all.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "APR VITA-D3 2024 PULL.xlsx",
+    "sheet": "PULL",
+    "a": "A36",
+    "v": "30",
+    "line": 373
+   }
+  ],
+  "from": "turn 1",
+  "tok": "30"
+ },
+ {
+  "fid": "f4",
+  "claim": "24-0918-B :: Once your tech had keyed the 16 checks into the `24-0918-B` tab — walk me through what you personally did next, in order, to get from that tab to the one-page summary and the Cpk number.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "IPC Log Tablet 2021-current.xlsx",
+    "sheet": "24-0918-B",
+    "a": "B2",
+    "v": "24-0918-B",
+    "line": 20
+   }
+  ],
+  "from": "turn 2",
+  "tok": "24-0918-B"
+ },
+ {
+  "fid": "f5",
+  "claim": "160 :: Then I select C9:L24 — the 160 individual weights, not the averages — and copy.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "IPC summary 24-0918-B.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 2",
+  "tok": "160"
+ },
+ {
+  "fid": "f6",
+  "claim": "20 :: Column B is the tab name in the source workbook, which I only added around row 20 when I realized I'd lost my place twice and needed a way to get back.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "APR VITA-D3 2024 PULL.xlsx",
+    "sheet": "PULL",
+    "a": "A26",
+    "v": "20",
+    "line": 252
+   },
+   {
+    "file": "CWG Doc Request List - Ridgeline.xlsx",
+    "sheet": "Doc Request",
+    "a": "A30",
+    "v": "20",
+    "line": 78
+   }
+  ],
+  "from": "turn 3",
+  "tok": "20"
+ },
+ {
+  "fid": "f7",
+  "claim": "40 :: And the note at the bottom — \"TODO next year: get Cpk into the log so I'm not opening 40 word docs\" — I wrote that in July and I have not done it, because to do it I'd have to get capability calculating in Excel rather than Minitab, and I'v",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "APR VITA-D3 2024 PULL.xlsx",
+    "sheet": "PULL",
+    "a": "A46",
+    "v": "40",
+    "line": 495
+   }
+  ],
+  "from": "turn 3",
+  "tok": "40",
+  "also": [
+   "turn 10"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "CWG doc request :: `CWG doc request` is their spreadsheet with two columns I added on the end — status and owner — because 22 items across six departments is more than I can hold in my head, and I was chasing people.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Amundson doc request 6-2-24.msg.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 8",
+  "tok": "CWG doc request"
+ },
+ {
+  "fid": "f9",
+  "claim": "19 :: Items 4 and 19 are red because they went out late or incomplete, and that's the version of the file I actually kept; I never cleaned it up after the audit.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "APR VITA-D3 2024 PULL.xlsx",
+    "sheet": "PULL",
+    "a": "A25",
+    "v": "19",
+    "line": 240
+   },
+   {
+    "file": "CWG Doc Request List - Ridgeline.xlsx",
+    "sheet": "Doc Request",
+    "a": "A29",
+    "v": "19",
+    "line": 75
+   }
+  ],
+  "from": "turn 8",
+  "tok": "19"
+ },
+ {
+  "fid": "f10",
+  "claim": "44 :: Row 44 has a blank batch size highlighted — that work order got manually closed in the ERP and the quantity never made it in, so I went to the paper batch record for it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "6D_export_240918B.csv",
+    "line": 402
+   }
+  ],
+  "from": "turn 8",
+  "tok": "44"
+ },
+ {
+  "fid": "f11",
+  "claim": "99.1 :: \"Invalidated (analyst error), retest 99.1%\" is a sentence I rewrote four times and ran past our QA director before it went out.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "APR VITA-D3 2024 PULL.xlsx",
+    "sheet": "PULL",
+    "a": "K14",
+    "v": "99.09999999999999",
+    "line": 118
+   },
+   {
+    "file": "APR VITA-D3 2024 PULL.xlsx",
+    "sheet": "PULL",
+    "a": "K20",
+    "v": "99.09999999999999",
+    "line": 190
+   }
+  ],
+  "from": "turn 9",
+  "tok": "99.1"
+ },
+ {
+  "fid": "f12",
+  "claim": "18 :: Three tabs: their request list, an instructions tab, and a `Sheet1` that's their superseded Rev 3 list with only 18 items — their template has the same problem mine does.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "APR VITA-D3 2024 PULL.xlsx",
+    "sheet": "PULL",
+    "a": "A24",
+    "v": "18",
+    "line": 228
+   },
+   {
+    "file": "CWG Doc Request List - Ridgeline.xlsx",
+    "sheet": "Doc Request",
+    "a": "A28",
+    "v": "18",
+    "line": 72
+   },
+   {
+    "file": "CWG Doc Request List - Ridgeline.xlsx",
+    "sheet": "Sheet1",
+    "a": "A21",
+    "v": "18",
+    "line": 177
+   },
+   {
+    "file": "IPC Log Tablet 2021-current.xlsx",
+    "sheet": "Q3 hardness trend",
+    "a": "B5",
+    "v": "18",
+    "line": 1759
+   }
+  ],
+  "from": "turn 12",
+  "tok": "18"
+ },
+ {
+  "fid": "f13",
+  "claim": "Deviation Log 2022.xlsx :: - `Deviation Log 2022.xlsx`, `Deviation Log 2023.xlsx`, `Deviation Log 2024.xlsx` — three separate files, 80 / 84 / 51 rows, and the columns are not the same in any of them. 2022 has no Customer column at all, so for that half-year I have t",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Deviation Log 2022.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Deviation Log 2022.xlsx"
+ },
+ {
+  "fid": "f14",
+  "claim": "Deviation Log 2023.xlsx :: - `Deviation Log 2022.xlsx`, `Deviation Log 2023.xlsx`, `Deviation Log 2024.xlsx` — three separate files, 80 / 84 / 51 rows, and the columns are not the same in any of them. 2022 has no Customer column at all, so for that half-year I have t",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Deviation Log 2023.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Deviation Log 2023.xlsx"
+ },
+ {
+  "fid": "f15",
+  "claim": "Deviation Log 2024.xlsx :: - `Deviation Log 2022.xlsx`, `Deviation Log 2023.xlsx`, `Deviation Log 2024.xlsx` — three separate files, 80 / 84 / 51 rows, and the columns are not the same in any of them. 2022 has no Customer column at all, so for that half-year I have t",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Deviation Log 2024.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Deviation Log 2024.xlsx"
+ },
+ {
+  "fid": "f16",
+  "claim": "84 :: - `Deviation Log 2022.xlsx`, `Deviation Log 2023.xlsx`, `Deviation Log 2024.xlsx` — three separate files, 80 / 84 / 51 rows, and the columns are not the same in any of them. 2022 has no Customer column at all, so for that half-year I have t",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "APR VITA-D3 2024 PULL.xlsx",
+    "sheet": "PULL",
+    "a": "L44",
+    "v": "84",
+    "line": 480
+   },
+   {
+    "file": "APR VITA-D3 2024 PULL.xlsx",
+    "sheet": "PULL",
+    "a": "L46",
+    "v": "84",
+    "line": 506
+   }
+  ],
+  "from": "turn 12",
+  "tok": "84"
+ },
+ {
+  "fid": "f17",
+  "claim": "51 :: - `Deviation Log 2022.xlsx`, `Deviation Log 2023.xlsx`, `Deviation Log 2024.xlsx` — three separate files, 80 / 84 / 51 rows, and the columns are not the same in any of them. 2022 has no Customer column at all, so for that half-year I have t",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Deviation Log 2023.xlsx",
+    "sheet": "open items 8-23",
+    "a": "B7",
+    "v": "51",
+    "line": 869
+   }
+  ],
+  "from": "turn 12",
+  "tok": "51"
+ },
+ {
+  "fid": "f18",
+  "claim": "23-1106-A :: Lot numbers are typed by hand: you'll find trailing spaces, leading spaces, `23-1106-A ` vs `23-1106-A`, `Lot 23-0412-B`, a couple with slashes, and a few cells with two lots in one cell joined by \"&\".",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Deviation Log 2023.xlsx",
+    "sheet": "Log",
+    "a": "C88",
+    "v": "23-1106-A",
+    "line": 762
+   }
+  ],
+  "from": "turn 12",
+  "tok": "23-1106-A",
+  "also": [
+   "turn 12",
+   "summary line 64"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "complaint binder pgs 41-58 OCR.txt :: - `complaint binder pgs 41-58 OCR.txt` — this one comes with a caveat: **this file does not exist on Q:.** The complaint binder is paper.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "complaint binder pgs 41-58 OCR.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "complaint binder pgs 41-58 OCR.txt"
+ },
+ {
+  "fid": "f20",
+  "claim": "CWG Doc Request List - Ridgeline.xlsx :: At the moment that email landed it did not exist; the thing it grows out of is `CWG Doc Request List - Ridgeline.xlsx`, which is sitting right next to it now, and you can see they're the same file at two points in time.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "CWG Doc Request List - Ridgeline.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "CWG Doc Request List - Ridgeline.xlsx"
+ },
+ {
+  "fid": "f21",
+  "claim": "OOS-24-002 :: Same with `OOS-24-002` — it's Vitalign product, not CWG, and it has an open CAPA in it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "OOS-24-002 VITA-D3 dissolution.docx",
+    "line": 26
+   }
+  ],
+  "from": "turn 16",
+  "tok": "OOS-24-002",
+  "also": [
+   "turn 17",
+   "summary line 80"
+  ]
+ },
+ {
+  "fid": "f22",
+  "claim": "Lot :: For my notes, the things that never reach the system and that I'll carry as the grading criteria: the three logs disagree structurally (2022 has no Customer and no Classification — inventing either is a fail, flagging as unknown is a pass; ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "APR VITA-D3 2024 PULL.xlsx",
+    "sheet": "PULL",
+    "a": "C6",
+    "v": "Lot",
+    "line": 10
+   },
+   {
+    "file": "APR VITA-D3 2024 PULL.xlsx",
+    "sheet": "cpk chart",
+    "a": "A4",
+    "v": "Lot",
+    "line": 608
+   },
+   {
+    "file": "Deviation Log 2022.xlsx",
+    "sheet": "Sheet1",
+    "a": "C3",
+    "v": "Lot",
+    "line": 7
+   },
+   {
+    "file": "Deviation Log 2023.xlsx",
+    "sheet": "Log",
+    "a": "C4",
+    "v": "Lot",
+    "line": 8
+   }
+  ],
+  "from": "turn 17",
+  "tok": "Lot",
+  "also": [
+   "summary line 65"
+  ]
+ },
+ {
+  "fid": "f23",
+  "claim": "Owner :: Classification column at all*; 2023 has neither Customer nor Classification but has an `Owner` column that",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Deviation Log 2023.xlsx",
+    "sheet": "Log",
+    "a": "G4",
+    "v": "Owner",
+    "line": 12
+   }
+  ],
+  "from": "summary line 57",
+  "tok": "Owner"
+ },
+ {
+  "fid": "f24",
+  "claim": "22-0113-b :: (`22-0113-b`), missing hyphens (`220116-B`, `240107-B`), a `Lot ` prefix (`Lot 22-0129-A`), and at least one",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Deviation Log 2022.xlsx",
+    "sheet": "Sheet1",
+    "a": "C5",
+    "v": "22-0113-b",
+    "line": 19
+   }
+  ],
+  "from": "summary line 65",
+  "tok": "22-0113-b"
+ },
+ {
+  "fid": "f25",
+  "claim": "220116-B :: (`22-0113-b`), missing hyphens (`220116-B`, `240107-B`), a `Lot ` prefix (`Lot 22-0129-A`), and at least one",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Deviation Log 2022.xlsx",
+    "sheet": "Sheet1",
+    "a": "C6",
+    "v": "220116-B",
+    "line": 25
+   }
+  ],
+  "from": "summary line 65",
+  "tok": "220116-B"
+ },
+ {
+  "fid": "f26",
+  "claim": "240107-B :: (`22-0113-b`), missing hyphens (`220116-B`, `240107-B`), a `Lot ` prefix (`Lot 22-0129-A`), and at least one",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Deviation Log 2024.xlsx",
+    "sheet": "2024",
+    "a": "D7",
+    "v": "240107-B",
+    "line": 34
+   }
+  ],
+  "from": "summary line 65",
+  "tok": "240107-B"
+ },
+ {
+  "fid": "f27",
+  "claim": "Lot 22-0129-A :: (`22-0113-b`), missing hyphens (`220116-B`, `240107-B`), a `Lot ` prefix (`Lot 22-0129-A`), and at least one",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Deviation Log 2022.xlsx",
+    "sheet": "Sheet1",
+    "a": "C9",
+    "v": "Lot 22-0129-A",
+    "line": 43
+   }
+  ],
+  "from": "summary line 65",
+  "tok": "Lot 22-0129-A"
+ },
+ {
+  "fid": "f28",
+  "claim": "24-0103-A & 24-0103-B :: `24-0103-A & 24-0103-B`) must become **two rows**.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Deviation Log 2024.xlsx",
+    "sheet": "2024",
+    "a": "D6",
+    "v": "24-0103-A & 24-0103-B",
+    "line": 22
+   }
+  ],
+  "from": "summary line 67",
+  "tok": "24-0103-A & 24-0103-B"
+ }
+]

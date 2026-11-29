@@ -1,0 +1,2825 @@
+[
+ {
+  "fid": "f1",
+  "claim": "400 :: The live material — the Ilex, the Itea, the liriope — that's not really a SiteOne thing for us, I get that from Whitmore Nursery, and Diane there sends an availability list as an Excel attachment every Monday during season with about 400 ro",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "Estimate",
+    "a": "E36",
+    "v": "400",
+    "line": 98
+   },
+   {
+    "file": "JOB COSTING 2025.xlsx",
+    "sheet": "2024 (old)",
+    "a": "D8",
+    "v": "400",
+    "line": 248
+   },
+   {
+    "file": "JOB TRACKING 2024.xlsx",
+    "sheet": "2023 (dont delete)",
+    "a": "C6",
+    "v": "400",
+    "line": 138
+   },
+   {
+    "file": "Job Budget Tracker 2024 - Copy.xlsx",
+    "sheet": "Meadowlark p1",
+    "a": "E5",
+    "v": "400",
+    "line": 103
+   },
+   {
+    "file": "SNOW 23-24.xlsx",
+    "sheet": "routes",
+    "a": "C5",
+    "v": "400",
+    "line": 24
+   }
+  ],
+  "from": "turn 2",
+  "tok": "400"
+ },
+ {
+  "fid": "f2",
+  "claim": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx :: The Fifth Third island renovation in there is $18,400 — that one's a standalone workbook, `Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx`, because Mike built it, not me.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 6",
+  "tok": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx"
+ },
+ {
+  "fid": "f3",
+  "claim": "$18,400 :: The Fifth Third island renovation in there is $18,400 — that one's a standalone workbook, `Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx`, because Mike built it, not me.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2025 ENHANCEMENT LOG.xlsx",
+    "sheet": "2025",
+    "a": "E16",
+    "v": "18400",
+    "line": 116
+   },
+   {
+    "file": "2025 ENHANCEMENT LOG.xlsx",
+    "sheet": "2025",
+    "a": "E27",
+    "v": "18400",
+    "line": 202
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "Estimate",
+    "a": "E41",
+    "v": "18400",
+    "line": 106
+   }
+  ],
+  "from": "turn 6",
+  "tok": "$18,400"
+ },
+ {
+  "fid": "f4",
+  "claim": "62 :: Which is why the Takeoff tab has a line at the bottom saying \"these numbers are from the 2023 BACK entrance job, overwrote most of it — check before reuse.\" And if you look at that tab, row 4, the north half of the island — I typed 62 by 18",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2024 Estimates Master - Kathys copy.xlsx",
+    "sheet": "Sunridge HOA mulch+boxwood",
+    "a": "B6",
+    "v": "62",
+    "line": 14
+   },
+   {
+    "file": "2024 Estimates Master - Kathys copy.xlsx",
+    "sheet": "Sunridge HOA mulch+boxwood",
+    "a": "D9",
+    "v": "62",
+    "line": 31
+   },
+   {
+    "file": "2024 Estimates Master.xlsx",
+    "sheet": "Sunridge HOA mulch+boxwood",
+    "a": "B6",
+    "v": "62",
+    "line": 14
+   },
+   {
+    "file": "2024 Estimates Master.xlsx",
+    "sheet": "Sunridge HOA mulch+boxwood",
+    "a": "D9",
+    "v": "62",
+    "line": 31
+   },
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Takeoff",
+    "a": "B4",
+    "v": "62",
+    "line": 256
+   },
+   {
+    "file": "Aspen_IndepMedical_ExhibitB_PRICING_SUNRISE (1).xlsx",
+    "sheet": "BID FORM - EXHIBIT B",
+    "a": "G20",
+    "v": "62",
+    "line": 98
+   }
+  ],
+  "from": "turn 8",
+  "tok": "62"
+ },
+ {
+  "fid": "f5",
+  "claim": "23 :: I could tell you the '23 back entrance job cost us $14,000 in labor, I could not tell you what the planting portion of it was versus the grading.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "Labor Rates 2022",
+    "a": "B3",
+    "v": "23",
+    "line": 264
+   }
+  ],
+  "from": "turn 11",
+  "tok": "23"
+ },
+ {
+  "fid": "f6",
+  "claim": "Ridgeline AGREEMENT 2024-2026 EXECUTED.pdf :: - `Ridgeline AGREEMENT 2024-2026 EXECUTED.pdf` — reference, and only for one question.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Ridgeline AGREEMENT 2024-2026 EXECUTED.pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Ridgeline AGREEMENT 2024-2026 EXECUTED.pdf",
+  "also": [
+   "summary line 59"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "160 :: What Tim will actually ask is \"why is the pond bank forty grand,\" and the answer that works is a quantity and a unit price — \"160 linear feet of bank, riprap and blanket at the outlet, roughly $X a foot.\" Boards understand a per-foot number",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Job Budget Tracker 2024 - Copy.xlsx",
+    "sheet": "2023 JOBS (old)",
+    "a": "D3",
+    "v": "160",
+    "line": 176
+   }
+  ],
+  "from": "turn 14",
+  "tok": "160",
+  "also": [
+   "summary line 67",
+   "summary line 68",
+   "summary line 99"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "110 :: What replaces it is a mixed screen — three or four species at different sizes and spacings, which is five or six rows, and the counts come off spacing I have to work out from Tim's \"110 LF x 22 wide.\" So I'm inserting rows into a sheet wher",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Aspen_IndepMedical_ExhibitB_PRICING_SUNRISE (1).xlsx",
+    "sheet": "BID FORM - EXHIBIT B",
+    "a": "D13",
+    "v": "110",
+    "line": 48
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "EQ RATES",
+    "a": "C11",
+    "v": "110",
+    "line": 403
+   }
+  ],
+  "from": "turn 15",
+  "tok": "110",
+  "also": [
+   "turn 18",
+   "summary line 75"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "$54 :: Those are not the same kind of number — one's my internal cost, one's what I bill Tim for T&M work — and if somebody pulls the $54 into a cost build I get a price nobody would pay.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 24",
+    "a": "E11",
+    "v": "54",
+    "line": 273
+   }
+  ],
+  "from": "turn 17",
+  "tok": "$54"
+ },
+ {
+  "fid": "f10",
+  "claim": "Ridgeline pond bank EST 3-22 rev2.xlsx :: - **Labor rate is stale and there's a decoy.** `Ridgeline pond bank EST 3-22 rev2.xlsx` carries $29.50/man-hour on a tab labeled \"2022 wages\" — roughly a quarter light today.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 18",
+  "tok": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+  "also": [
+   "summary line 57"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "$29 :: - **Labor rate is stale and there's a decoy.** `Ridgeline pond bank EST 3-22 rev2.xlsx` carries $29.50/man-hour on a tab labeled \"2022 wages\" — roughly a quarter light today.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Materials (old)",
+    "a": "C4",
+    "v": "29",
+    "line": 347
+   },
+   {
+    "file": "BRENNER AVAIL 10-27-25.xlsx",
+    "sheet": "AVAIL",
+    "a": "F15",
+    "v": "29",
+    "line": 84
+   },
+   {
+    "file": "JOB COSTING 2025.xlsx",
+    "sheet": "WEEKLY HRS",
+    "a": "D12",
+    "v": "29",
+    "line": 140
+   },
+   {
+    "file": "JOB TRACKING 2024.xlsx",
+    "sheet": "2024",
+    "a": "G3",
+    "v": "29",
+    "line": 20
+   }
+  ],
+  "from": "turn 18",
+  "tok": "$29"
+ },
+ {
+  "fid": "f12",
+  "claim": "1.30 :: - **Markups don't agree anywhere on the drive.** 1.30 on plants in the '22 file, 1.45 in Riverbend, 1.35/1.20 in the maintenance master.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "F13",
+    "v": "1.3",
+    "line": 71
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "F8",
+    "v": "1.3",
+    "line": 41
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "F9",
+    "v": "1.3",
+    "line": 48
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "F10",
+    "v": "1.3",
+    "line": 55
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "F11",
+    "v": "1.3",
+    "line": 62
+   }
+  ],
+  "from": "turn 18",
+  "tok": "1.30",
+  "also": [
+   "summary line 72"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "1.45 :: - **Markups don't agree anywhere on the drive.** 1.30 on plants in the '22 file, 1.45 in Riverbend, 1.35/1.20 in the maintenance master.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "F10",
+    "v": "1.45",
+    "line": 50
+   },
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "F11",
+    "v": "1.45",
+    "line": 57
+   },
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "F12",
+    "v": "1.45",
+    "line": 64
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "Plants",
+    "a": "E9",
+    "v": "1.45",
+    "line": 284
+   }
+  ],
+  "from": "turn 18",
+  "tok": "1.45",
+  "also": [
+   "summary line 72"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "3.1 :: - **The contract question has a wrong-looking right answer.** Section 3.1 reads as though mulch on the berms is included (capped 110 CY, pond excluded) — literally applied, it zeroes the mulch line.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Materials (old)",
+    "a": "C8",
+    "v": "3.1",
+    "line": 366
+   },
+   {
+    "file": "ELLSWORTH SITE LIST acres.xlsx",
+    "sheet": "SITES",
+    "a": "B6",
+    "v": "3.1",
+    "line": 24
+   }
+  ],
+  "from": "turn 18",
+  "tok": "3.1",
+  "also": [
+   "summary line 74"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "25 :: \"2022 wages\" and is roughly 25% light today.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "RATES",
+    "a": "B20",
+    "v": "25",
+    "line": 346
+   },
+   {
+    "file": "Attachment C Bid Form 2021-PR-04 HERITAGE SUBMITTED.xlsx",
+    "sheet": "BID SCHEDULE",
+    "a": "E20",
+    "v": "25",
+    "line": 120
+   },
+   {
+    "file": "BRENNER AVAIL 10-27-25.xlsx",
+    "sheet": "AVAIL",
+    "a": "F264",
+    "v": "25",
+    "line": 2017
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "Labor Rates 2022",
+    "a": "B4",
+    "v": "25",
+    "line": 268
+   }
+  ],
+  "from": "summary line 58",
+  "tok": "25"
+ },
+ {
+  "fid": "f16",
+  "claim": "60 :: recorded the pond bank at 60 LF; the sketch now says ~160 LF.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2024 Estimates Master.xlsx",
+    "sheet": "Hawthorne color FALL 23",
+    "a": "B8",
+    "v": "60",
+    "line": 642
+   },
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "D36",
+    "v": "60",
+    "line": 183
+   },
+   {
+    "file": "Aspen_IndepMedical_ExhibitB_PRICING_SUNRISE (1).xlsx",
+    "sheet": "BID FORM - EXHIBIT B",
+    "a": "F20",
+    "v": "60",
+    "line": 97
+   },
+   {
+    "file": "Attachment C Bid Form 2021-PR-04 HERITAGE SUBMITTED.xlsx",
+    "sheet": "BID SCHEDULE",
+    "a": "E19",
+    "v": "60",
+    "line": 114
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "D30",
+    "v": "60",
+    "line": 156
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "takeoff",
+    "a": "B6",
+    "v": "60",
+    "line": 231
+   }
+  ],
+  "from": "summary line 68",
+  "tok": "60"
+ },
+ {
+  "fid": "f17",
+  "claim": "2024-0117_RiverbendHOA_EST.xlsx :: `2024-0117_RiverbendHOA_EST.xlsx`, 1.35 / 1.20 in the maintenance master.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 73",
+  "tok": "2024-0117_RiverbendHOA_EST.xlsx"
+ },
+ {
+  "fid": "f18",
+  "claim": "1.20 :: `2024-0117_RiverbendHOA_EST.xlsx`, 1.35 / 1.20 in the maintenance master.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "F16",
+    "v": "1.2",
+    "line": 92
+   },
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "E35",
+    "v": "1.2",
+    "line": 122
+   },
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "E40",
+    "v": "1.2",
+    "line": 152
+   },
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Willowbrook Ph2",
+    "a": "E7",
+    "v": "1.2",
+    "line": 409
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "F12",
+    "v": "1.2",
+    "line": 69
+   }
+  ],
+  "from": "summary line 73",
+  "tok": "1.20"
+ },
+ {
+  "fid": "f19",
+  "claim": "2025 ENHANCEMENT LOG.xlsx :: - The enhancement log contradicts the contract on work already invoiced: `2025 ENHANCEMENT LOG.xlsx` row 9,",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "2025 ENHANCEMENT LOG.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 77",
+  "tok": "2025 ENHANCEMENT LOG.xlsx"
+ },
+ {
+  "fid": "f20",
+  "claim": "108 :: 4/2/25, Ridgeline mulch 108 yd, **$9,072**, with his own note that Mike says mulch IS in the contract, check",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ellsworth job costing 2023.pdf",
+    "line": 3
+   }
+  ],
+  "from": "summary line 78",
+  "tok": "108"
+ },
+ {
+  "fid": "f21",
+  "claim": "$9,072 :: 4/2/25, Ridgeline mulch 108 yd, **$9,072**, with his own note that Mike says mulch IS in the contract, check",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2025 ENHANCEMENT LOG.xlsx",
+    "sheet": "2025",
+    "a": "E9",
+    "v": "9072",
+    "line": 52
+   }
+  ],
+  "from": "summary line 78",
+  "tok": "$9,072"
+ },
+ {
+  "fid": "f22",
+  "claim": "BRENNER AVAIL 10-27-25.xlsx :: - `BRENNER AVAIL 10-27-25.xlsx` is FOB nursery, **$185/load delivery**, \"subject to prior sale\", and dated",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "BRENNER AVAIL 10-27-25.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 81",
+  "tok": "BRENNER AVAIL 10-27-25.xlsx"
+ },
+ {
+  "fid": "f23",
+  "claim": "=B8*C8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Takeoff",
+    "a": "D8",
+    "v": "=B8*C8",
+    "line": 273,
+    "f": "B8*C8"
+   },
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "D8",
+    "v": "=B8*C8",
+    "line": 27,
+    "f": "B8*C8"
+   },
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 24",
+    "a": "D8",
+    "v": "=B8*C8",
+    "line": 254,
+    "f": "B8*C8"
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "LABOR",
+    "a": "D8",
+    "v": "=B8*C8",
+    "line": 180,
+    "f": "B8*C8"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B8*C8",
+  "also": [
+   "tool_call 1"
+  ]
+ },
+ {
+  "fid": "f24",
+  "claim": "=D8*E8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F8",
+    "v": "=D8*E8",
+    "line": 29,
+    "f": "D8*E8"
+   },
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 24",
+    "a": "F8",
+    "v": "=D8*E8",
+    "line": 256,
+    "f": "D8*E8"
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "LABOR",
+    "a": "F8",
+    "v": "=D8*E8",
+    "line": 182,
+    "f": "D8*E8"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D8*E8",
+  "also": [
+   "tool_call 1"
+  ]
+ },
+ {
+  "fid": "f25",
+  "claim": "=B9*C9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "D9",
+    "v": "=B9*C9",
+    "line": 33,
+    "f": "B9*C9"
+   },
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 24",
+    "a": "D9",
+    "v": "=B9*C9",
+    "line": 260,
+    "f": "B9*C9"
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "LABOR",
+    "a": "D9",
+    "v": "=B9*C9",
+    "line": 186,
+    "f": "B9*C9"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B9*C9",
+  "also": [
+   "tool_call 1"
+  ]
+ },
+ {
+  "fid": "f26",
+  "claim": "=D9*E9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F9",
+    "v": "=D9*E9",
+    "line": 35,
+    "f": "D9*E9"
+   },
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 24",
+    "a": "F9",
+    "v": "=D9*E9",
+    "line": 262,
+    "f": "D9*E9"
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "LABOR",
+    "a": "F9",
+    "v": "=D9*E9",
+    "line": 188,
+    "f": "D9*E9"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D9*E9",
+  "also": [
+   "tool_call 1"
+  ]
+ },
+ {
+  "fid": "f27",
+  "claim": "=B10*C10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "D10",
+    "v": "=B10*C10",
+    "line": 39,
+    "f": "B10*C10"
+   },
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 24",
+    "a": "D10",
+    "v": "=B10*C10",
+    "line": 266,
+    "f": "B10*C10"
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "LABOR",
+    "a": "D10",
+    "v": "=B10*C10",
+    "line": 193,
+    "f": "B10*C10"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B10*C10",
+  "also": [
+   "tool_call 1"
+  ]
+ },
+ {
+  "fid": "f28",
+  "claim": "=D10*E10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F10",
+    "v": "=D10*E10",
+    "line": 41,
+    "f": "D10*E10"
+   },
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 24",
+    "a": "F10",
+    "v": "=D10*E10",
+    "line": 268,
+    "f": "D10*E10"
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "LABOR",
+    "a": "F10",
+    "v": "=D10*E10",
+    "line": 195,
+    "f": "D10*E10"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D10*E10",
+  "also": [
+   "tool_call 1"
+  ]
+ },
+ {
+  "fid": "f29",
+  "claim": "=B11*C11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "D11",
+    "v": "=B11*C11",
+    "line": 45,
+    "f": "B11*C11"
+   },
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 24",
+    "a": "D11",
+    "v": "=B11*C11",
+    "line": 272,
+    "f": "B11*C11"
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "LABOR",
+    "a": "D11",
+    "v": "=B11*C11",
+    "line": 200,
+    "f": "B11*C11"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B11*C11",
+  "also": [
+   "tool_call 1"
+  ]
+ },
+ {
+  "fid": "f30",
+  "claim": "=D11*E11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F11",
+    "v": "=D11*E11",
+    "line": 47,
+    "f": "D11*E11"
+   },
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 24",
+    "a": "F11",
+    "v": "=D11*E11",
+    "line": 274,
+    "f": "D11*E11"
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "LABOR",
+    "a": "F11",
+    "v": "=D11*E11",
+    "line": 202,
+    "f": "D11*E11"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D11*E11",
+  "also": [
+   "tool_call 1"
+  ]
+ },
+ {
+  "fid": "f31",
+  "claim": "=B12*C12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "D12",
+    "v": "=B12*C12",
+    "line": 51,
+    "f": "B12*C12"
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "LABOR",
+    "a": "D12",
+    "v": "=B12*C12",
+    "line": 207,
+    "f": "B12*C12"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B12*C12"
+ },
+ {
+  "fid": "f32",
+  "claim": "=D12*E12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F12",
+    "v": "=D12*E12",
+    "line": 53,
+    "f": "D12*E12"
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "LABOR",
+    "a": "F12",
+    "v": "=D12*E12",
+    "line": 209,
+    "f": "D12*E12"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D12*E12"
+ },
+ {
+  "fid": "f33",
+  "claim": "=B13*C13",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "D13",
+    "v": "=B13*C13",
+    "line": 57,
+    "f": "B13*C13"
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "LABOR",
+    "a": "D13",
+    "v": "=B13*C13",
+    "line": 213,
+    "f": "B13*C13"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B13*C13"
+ },
+ {
+  "fid": "f34",
+  "claim": "=D13*E13",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F13",
+    "v": "=D13*E13",
+    "line": 59,
+    "f": "D13*E13"
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "LABOR",
+    "a": "F13",
+    "v": "=D13*E13",
+    "line": 215,
+    "f": "D13*E13"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D13*E13"
+ },
+ {
+  "fid": "f35",
+  "claim": "=SUM(D8:D13)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "D14",
+    "v": "=SUM(D8:D13)",
+    "line": 60,
+    "f": "SUM(D8:D13)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(D8:D13)"
+ },
+ {
+  "fid": "f36",
+  "claim": "=SUM(F8:F13)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F14",
+    "v": "=SUM(F8:F13)",
+    "line": 62,
+    "f": "SUM(F8:F13)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(F8:F13)"
+ },
+ {
+  "fid": "f37",
+  "claim": "=B17*D17*E17",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F17",
+    "v": "=B17*D17*E17",
+    "line": 74,
+    "f": "B17*D17*E17"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B17*D17*E17"
+ },
+ {
+  "fid": "f38",
+  "claim": "=B18*D18*E18",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F18",
+    "v": "=B18*D18*E18",
+    "line": 80,
+    "f": "B18*D18*E18"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B18*D18*E18"
+ },
+ {
+  "fid": "f39",
+  "claim": "=SUM(F17:F18)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F19",
+    "v": "=SUM(F17:F18)",
+    "line": 82,
+    "f": "SUM(F17:F18)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(F17:F18)"
+ },
+ {
+  "fid": "f40",
+  "claim": "=B22*D22",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F22",
+    "v": "=B22*D22",
+    "line": 90,
+    "f": "B22*D22"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B22*D22"
+ },
+ {
+  "fid": "f41",
+  "claim": "=B23*D23",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F23",
+    "v": "=B23*D23",
+    "line": 94,
+    "f": "B23*D23"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B23*D23"
+ },
+ {
+  "fid": "f42",
+  "claim": "=B24*D24",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F24",
+    "v": "=B24*D24",
+    "line": 98,
+    "f": "B24*D24"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B24*D24"
+ },
+ {
+  "fid": "f43",
+  "claim": "=SUM(F22:F24)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F25",
+    "v": "=SUM(F22:F24)",
+    "line": 100,
+    "f": "SUM(F22:F24)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(F22:F24)"
+ },
+ {
+  "fid": "f44",
+  "claim": "=F14+F19+F25",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F27",
+    "v": "=F14+F19+F25",
+    "line": 102,
+    "f": "F14+F19+F25"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=F14+F19+F25"
+ },
+ {
+  "fid": "f45",
+  "claim": "=(F27+F28)*0.12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F29",
+    "v": "=(F27+F28)*0.12",
+    "line": 106,
+    "f": "(F27+F28)*0.12"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=(F27+F28)*0.12"
+ },
+ {
+  "fid": "f46",
+  "claim": "=SUM(F27:F29)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F30",
+    "v": "=SUM(F27:F29)",
+    "line": 108,
+    "f": "SUM(F27:F29)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(F27:F29)"
+ },
+ {
+  "fid": "f47",
+  "claim": "=B35*D35*E35",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F35",
+    "v": "=B35*D35*E35",
+    "line": 123,
+    "f": "B35*D35*E35"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B35*D35*E35"
+ },
+ {
+  "fid": "f48",
+  "claim": "=B36*D36*E36",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F36",
+    "v": "=B36*D36*E36",
+    "line": 129,
+    "f": "B36*D36*E36"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B36*D36*E36"
+ },
+ {
+  "fid": "f49",
+  "claim": "=B37*D37*E37",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F37",
+    "v": "=B37*D37*E37",
+    "line": 135,
+    "f": "B37*D37*E37"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B37*D37*E37"
+ },
+ {
+  "fid": "f50",
+  "claim": "=B38*D38*E38",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F38",
+    "v": "=B38*D38*E38",
+    "line": 141,
+    "f": "B38*D38*E38"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B38*D38*E38"
+ },
+ {
+  "fid": "f51",
+  "claim": "=B39*D39*E39",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F39",
+    "v": "=B39*D39*E39",
+    "line": 147,
+    "f": "B39*D39*E39"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B39*D39*E39"
+ },
+ {
+  "fid": "f52",
+  "claim": "=B40*D40*E40",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F40",
+    "v": "=B40*D40*E40",
+    "line": 153,
+    "f": "B40*D40*E40"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B40*D40*E40"
+ },
+ {
+  "fid": "f53",
+  "claim": "=B41*D41*E41",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F41",
+    "v": "=B41*D41*E41",
+    "line": 159,
+    "f": "B41*D41*E41"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B41*D41*E41"
+ },
+ {
+  "fid": "f54",
+  "claim": "=B42*D42*E42",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F42",
+    "v": "=B42*D42*E42",
+    "line": 165,
+    "f": "B42*D42*E42"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B42*D42*E42"
+ },
+ {
+  "fid": "f55",
+  "claim": "=SUM(F35:F42)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F43",
+    "v": "=SUM(F35:F42)",
+    "line": 167,
+    "f": "SUM(F35:F42)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(F35:F42)"
+ },
+ {
+  "fid": "f56",
+  "claim": "=F43+F44",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 25",
+    "a": "F45",
+    "v": "=F43+F44",
+    "line": 171,
+    "f": "F43+F44"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=F43+F44"
+ },
+ {
+  "fid": "f57",
+  "claim": "=B6*C6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Takeoff",
+    "a": "D6",
+    "v": "=B6*C6",
+    "line": 266,
+    "f": "B6*C6"
+   },
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Labor Rates 2022",
+    "a": "D6",
+    "v": "=B6*C6",
+    "line": 316,
+    "f": "B6*C6"
+   },
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 24",
+    "a": "D6",
+    "v": "=B6*C6",
+    "line": 242,
+    "f": "B6*C6"
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "LABOR",
+    "a": "D6",
+    "v": "=B6*C6",
+    "line": 167,
+    "f": "B6*C6"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "takeoff",
+    "a": "D6",
+    "v": "=B6*C6",
+    "line": 233,
+    "f": "B6*C6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B6*C6",
+  "also": [
+   "tool_call 20"
+  ]
+ },
+ {
+  "fid": "f58",
+  "claim": "=D6*E6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 24",
+    "a": "F6",
+    "v": "=D6*E6",
+    "line": 244,
+    "f": "D6*E6"
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "LABOR",
+    "a": "F6",
+    "v": "=D6*E6",
+    "line": 169,
+    "f": "D6*E6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D6*E6"
+ },
+ {
+  "fid": "f59",
+  "claim": "=B7*C7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Takeoff",
+    "a": "D7",
+    "v": "=B7*C7",
+    "line": 271,
+    "f": "B7*C7"
+   },
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 24",
+    "a": "D7",
+    "v": "=B7*C7",
+    "line": 248,
+    "f": "B7*C7"
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "LABOR",
+    "a": "D7",
+    "v": "=B7*C7",
+    "line": 174,
+    "f": "B7*C7"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B7*C7"
+ },
+ {
+  "fid": "f60",
+  "claim": "=D7*E7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 24",
+    "a": "F7",
+    "v": "=D7*E7",
+    "line": 250,
+    "f": "D7*E7"
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "LABOR",
+    "a": "F7",
+    "v": "=D7*E7",
+    "line": 176,
+    "f": "D7*E7"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D7*E7"
+ },
+ {
+  "fid": "f61",
+  "claim": "=SUM(D6:D11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 24",
+    "a": "D12",
+    "v": "=SUM(D6:D11)",
+    "line": 275,
+    "f": "SUM(D6:D11)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(D6:D11)"
+ },
+ {
+  "fid": "f62",
+  "claim": "=SUM(F6:F11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 24",
+    "a": "F12",
+    "v": "=SUM(F6:F11)",
+    "line": 277,
+    "f": "SUM(F6:F11)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(F6:F11)"
+ },
+ {
+  "fid": "f63",
+  "claim": "=F12+F13",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 24",
+    "a": "F14",
+    "v": "=F12+F13",
+    "line": 281,
+    "f": "F12+F13"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=F12+F13"
+ },
+ {
+  "fid": "f64",
+  "claim": "=F14+F15",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Marlowe Ridge 24",
+    "a": "F16",
+    "v": "=F14+F15",
+    "line": 285,
+    "f": "F14+F15"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=F14+F15"
+ },
+ {
+  "fid": "f65",
+  "claim": "=B6*D6*E6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Willowbrook Ph2",
+    "a": "F6",
+    "v": "=B6*D6*E6",
+    "line": 404,
+    "f": "B6*D6*E6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B6*D6*E6"
+ },
+ {
+  "fid": "f66",
+  "claim": "=B7*D7*E7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Willowbrook Ph2",
+    "a": "F7",
+    "v": "=B7*D7*E7",
+    "line": 410,
+    "f": "B7*D7*E7"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B7*D7*E7"
+ },
+ {
+  "fid": "f67",
+  "claim": "=B8*D8*E8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Willowbrook Ph2",
+    "a": "F8",
+    "v": "=B8*D8*E8",
+    "line": 416,
+    "f": "B8*D8*E8"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B8*D8*E8"
+ },
+ {
+  "fid": "f68",
+  "claim": "=B9*D9*E9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Willowbrook Ph2",
+    "a": "F9",
+    "v": "=B9*D9*E9",
+    "line": 422,
+    "f": "B9*D9*E9"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B9*D9*E9"
+ },
+ {
+  "fid": "f69",
+  "claim": "=B10*D10*E10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Willowbrook Ph2",
+    "a": "F10",
+    "v": "=B10*D10*E10",
+    "line": 428,
+    "f": "B10*D10*E10"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B10*D10*E10"
+ },
+ {
+  "fid": "f70",
+  "claim": "=B11*D11*E11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Willowbrook Ph2",
+    "a": "F11",
+    "v": "=B11*D11*E11",
+    "line": 434,
+    "f": "B11*D11*E11"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B11*D11*E11"
+ },
+ {
+  "fid": "f71",
+  "claim": "=B12*D12*E12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Willowbrook Ph2",
+    "a": "F12",
+    "v": "=B12*D12*E12",
+    "line": 440,
+    "f": "B12*D12*E12"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B12*D12*E12"
+ },
+ {
+  "fid": "f72",
+  "claim": "=B13*D13*E13",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Willowbrook Ph2",
+    "a": "F13",
+    "v": "=B13*D13*E13",
+    "line": 446,
+    "f": "B13*D13*E13"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B13*D13*E13"
+ },
+ {
+  "fid": "f73",
+  "claim": "=B14*D14*E14",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Willowbrook Ph2",
+    "a": "F14",
+    "v": "=B14*D14*E14",
+    "line": 452,
+    "f": "B14*D14*E14"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B14*D14*E14"
+ },
+ {
+  "fid": "f74",
+  "claim": "=B15*D15*E15",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Willowbrook Ph2",
+    "a": "F15",
+    "v": "=B15*D15*E15",
+    "line": 458,
+    "f": "B15*D15*E15"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B15*D15*E15"
+ },
+ {
+  "fid": "f75",
+  "claim": "=SUM(F6:F15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Willowbrook Ph2",
+    "a": "F16",
+    "v": "=SUM(F6:F15)",
+    "line": 460,
+    "f": "SUM(F6:F15)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(F6:F15)"
+ },
+ {
+  "fid": "f76",
+  "claim": "=F16+F17",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2025 BID SHEET MASTER v3 - Copy.xlsx",
+    "sheet": "Willowbrook Ph2",
+    "a": "F18",
+    "v": "=F16+F17",
+    "line": 464,
+    "f": "F16+F17"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=F16+F17"
+ },
+ {
+  "fid": "f77",
+  "claim": "=D4-E4",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "JOB COSTING 2025.xlsx",
+    "sheet": "2024 (old)",
+    "a": "F4",
+    "v": "=D4-E4",
+    "line": 224,
+    "f": "D4-E4"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D4-E4"
+ },
+ {
+  "fid": "f78",
+  "claim": "=D5-E5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "JOB COSTING 2025.xlsx",
+    "sheet": "JOB COST",
+    "a": "F5",
+    "v": "=D5-E5",
+    "line": 19,
+    "f": "D5-E5"
+   },
+   {
+    "file": "JOB COSTING 2025.xlsx",
+    "sheet": "2024 (old)",
+    "a": "F5",
+    "v": "=D5-E5",
+    "line": 231,
+    "f": "D5-E5"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D5-E5"
+ },
+ {
+  "fid": "f79",
+  "claim": "=D6-E6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "JOB COSTING 2025.xlsx",
+    "sheet": "JOB COST",
+    "a": "F6",
+    "v": "=D6-E6",
+    "line": 28,
+    "f": "D6-E6"
+   },
+   {
+    "file": "JOB COSTING 2025.xlsx",
+    "sheet": "2024 (old)",
+    "a": "F6",
+    "v": "=D6-E6",
+    "line": 237,
+    "f": "D6-E6"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D6-E6"
+ },
+ {
+  "fid": "f80",
+  "claim": "=D7-E7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "JOB COSTING 2025.xlsx",
+    "sheet": "JOB COST",
+    "a": "F7",
+    "v": "=D7-E7",
+    "line": 36,
+    "f": "D7-E7"
+   },
+   {
+    "file": "JOB COSTING 2025.xlsx",
+    "sheet": "2024 (old)",
+    "a": "F7",
+    "v": "=D7-E7",
+    "line": 243,
+    "f": "D7-E7"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D7-E7"
+ },
+ {
+  "fid": "f81",
+  "claim": "=D8-E8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "JOB COSTING 2025.xlsx",
+    "sheet": "JOB COST",
+    "a": "F8",
+    "v": "=D8-E8",
+    "line": 45,
+    "f": "D8-E8"
+   },
+   {
+    "file": "JOB COSTING 2025.xlsx",
+    "sheet": "2024 (old)",
+    "a": "F8",
+    "v": "=D8-E8",
+    "line": 250,
+    "f": "D8-E8"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D8-E8"
+ },
+ {
+  "fid": "f82",
+  "claim": "=B5*D5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024 Estimates Master.xlsx",
+    "sheet": "hawthorne perennial",
+    "a": "E5",
+    "v": "=B5*D5",
+    "line": 750,
+    "f": "B5*D5"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "E5",
+    "v": "=B5*D5",
+    "line": 19,
+    "f": "B5*D5"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=B5*D5"
+ },
+ {
+  "fid": "f83",
+  "claim": "=E5*F5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "G5",
+    "v": "=E5*F5",
+    "line": 21,
+    "f": "E5*F5"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=E5*F5"
+ },
+ {
+  "fid": "f84",
+  "claim": "=E6*F6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "G6",
+    "v": "=E6*F6",
+    "line": 23,
+    "f": "E6*F6"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "G6",
+    "v": "=E6*F6",
+    "line": 28,
+    "f": "E6*F6"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=E6*F6"
+ },
+ {
+  "fid": "f85",
+  "claim": "=E7*F7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "G7",
+    "v": "=E7*F7",
+    "line": 30,
+    "f": "E7*F7"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "G7",
+    "v": "=E7*F7",
+    "line": 35,
+    "f": "E7*F7"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=E7*F7"
+ },
+ {
+  "fid": "f86",
+  "claim": "=E8*F8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "G8",
+    "v": "=E8*F8",
+    "line": 37,
+    "f": "E8*F8"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "G8",
+    "v": "=E8*F8",
+    "line": 42,
+    "f": "E8*F8"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=E8*F8"
+ },
+ {
+  "fid": "f87",
+  "claim": "=E9*F9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "G9",
+    "v": "=E9*F9",
+    "line": 44,
+    "f": "E9*F9"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "G9",
+    "v": "=E9*F9",
+    "line": 49,
+    "f": "E9*F9"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=E9*F9"
+ },
+ {
+  "fid": "f88",
+  "claim": "=E10*F10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "G10",
+    "v": "=E10*F10",
+    "line": 51,
+    "f": "E10*F10"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "G10",
+    "v": "=E10*F10",
+    "line": 56,
+    "f": "E10*F10"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=E10*F10"
+ },
+ {
+  "fid": "f89",
+  "claim": "=E11*F11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "G11",
+    "v": "=E11*F11",
+    "line": 58,
+    "f": "E11*F11"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "G11",
+    "v": "=E11*F11",
+    "line": 63,
+    "f": "E11*F11"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=E11*F11"
+ },
+ {
+  "fid": "f90",
+  "claim": "=E12*F12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "G12",
+    "v": "=E12*F12",
+    "line": 65,
+    "f": "E12*F12"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "G12",
+    "v": "=E12*F12",
+    "line": 70,
+    "f": "E12*F12"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=E12*F12"
+ },
+ {
+  "fid": "f91",
+  "claim": "=SUM(E5:E12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "E14",
+    "v": "=SUM(E5:E12)",
+    "line": 72,
+    "f": "SUM(E5:E12)"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=SUM(E5:E12)"
+ },
+ {
+  "fid": "f92",
+  "claim": "=SUM(G5:G12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "G14",
+    "v": "=SUM(G5:G12)",
+    "line": 73,
+    "f": "SUM(G5:G12)"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=SUM(G5:G12)"
+ },
+ {
+  "fid": "f93",
+  "claim": "=B18*C18",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "D17",
+    "v": "=B18*C18",
+    "line": 84,
+    "f": "B18*C18"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=B18*C18"
+ },
+ {
+  "fid": "f94",
+  "claim": "=D18*E18",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "F17",
+    "v": "=D18*E18",
+    "line": 86,
+    "f": "D18*E18"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=D18*E18"
+ },
+ {
+  "fid": "f95",
+  "claim": "=B19*C19",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "D18",
+    "v": "=B19*C19",
+    "line": 91,
+    "f": "B19*C19"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=B19*C19"
+ },
+ {
+  "fid": "f96",
+  "claim": "=D19*E19",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "F18",
+    "v": "=D19*E19",
+    "line": 93,
+    "f": "D19*E19"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=D19*E19"
+ },
+ {
+  "fid": "f97",
+  "claim": "=B20*C20",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "D19",
+    "v": "=B20*C20",
+    "line": 98,
+    "f": "B20*C20"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=B20*C20"
+ },
+ {
+  "fid": "f98",
+  "claim": "=D20*E20",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "F19",
+    "v": "=D20*E20",
+    "line": 100,
+    "f": "D20*E20"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=D20*E20"
+ },
+ {
+  "fid": "f99",
+  "claim": "=B21*C21",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "D20",
+    "v": "=B21*C21",
+    "line": 105,
+    "f": "B21*C21"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=B21*C21"
+ },
+ {
+  "fid": "f100",
+  "claim": "=D21*E21",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "F20",
+    "v": "=D21*E21",
+    "line": 107,
+    "f": "D21*E21"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=D21*E21"
+ },
+ {
+  "fid": "f101",
+  "claim": "=B22*C22",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "D22",
+    "v": "=B22*C22",
+    "line": 111,
+    "f": "B22*C22"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "D21",
+    "v": "=B22*C22",
+    "line": 112,
+    "f": "B22*C22"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=B22*C22"
+ },
+ {
+  "fid": "f102",
+  "claim": "=D22*E22",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "F22",
+    "v": "=D22*E22",
+    "line": 113,
+    "f": "D22*E22"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "F21",
+    "v": "=D22*E22",
+    "line": 114,
+    "f": "D22*E22"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=D22*E22"
+ },
+ {
+  "fid": "f103",
+  "claim": "=B23*C23",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "D23",
+    "v": "=B23*C23",
+    "line": 118,
+    "f": "B23*C23"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "D22",
+    "v": "=B23*C23",
+    "line": 119,
+    "f": "B23*C23"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=B23*C23"
+ },
+ {
+  "fid": "f104",
+  "claim": "=D23*E23",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "F23",
+    "v": "=D23*E23",
+    "line": 120,
+    "f": "D23*E23"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "F22",
+    "v": "=D23*E23",
+    "line": 121,
+    "f": "D23*E23"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=D23*E23"
+ },
+ {
+  "fid": "f105",
+  "claim": "=B24*C24",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "D24",
+    "v": "=B24*C24",
+    "line": 125,
+    "f": "B24*C24"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "D23",
+    "v": "=B24*C24",
+    "line": 126,
+    "f": "B24*C24"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=B24*C24"
+ },
+ {
+  "fid": "f106",
+  "claim": "=D24*E24",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "F24",
+    "v": "=D24*E24",
+    "line": 127,
+    "f": "D24*E24"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "F23",
+    "v": "=D24*E24",
+    "line": 128,
+    "f": "D24*E24"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=D24*E24"
+ },
+ {
+  "fid": "f107",
+  "claim": "=D25*E25",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Estimate",
+    "a": "F25",
+    "v": "=D25*E25",
+    "line": 134,
+    "f": "D25*E25"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "F24",
+    "v": "=D25*E25",
+    "line": 133,
+    "f": "D25*E25"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=D25*E25"
+ },
+ {
+  "fid": "f108",
+  "claim": "=SUM(D18:D25)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "D25",
+    "v": "=SUM(D18:D25)",
+    "line": 136,
+    "f": "SUM(D18:D25)"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=SUM(D18:D25)"
+ },
+ {
+  "fid": "f109",
+  "claim": "=SUM(F18:F25)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "F25",
+    "v": "=SUM(F18:F25)",
+    "line": 137,
+    "f": "SUM(F18:F25)"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=SUM(F18:F25)"
+ },
+ {
+  "fid": "f110",
+  "claim": "=SUM(G18:G25)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "G25",
+    "v": "=SUM(G18:G25)",
+    "line": 138,
+    "f": "SUM(G18:G25)"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=SUM(G18:G25)"
+ },
+ {
+  "fid": "f111",
+  "claim": "=B29*D29",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "Estimate",
+    "a": "E29",
+    "v": "=B29*D29",
+    "line": 89,
+    "f": "B29*D29"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "E28",
+    "v": "=B29*D29",
+    "line": 147,
+    "f": "B29*D29"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=B29*D29"
+ },
+ {
+  "fid": "f112",
+  "claim": "=B30*D30",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "E29",
+    "v": "=B30*D30",
+    "line": 152,
+    "f": "B30*D30"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=B30*D30"
+ },
+ {
+  "fid": "f113",
+  "claim": "=B31*D31",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "E30",
+    "v": "=B31*D31",
+    "line": 157,
+    "f": "B31*D31"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=B31*D31"
+ },
+ {
+  "fid": "f114",
+  "claim": "=B32*D32",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "E31",
+    "v": "=B32*D32",
+    "line": 162,
+    "f": "B32*D32"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=B32*D32"
+ },
+ {
+  "fid": "f115",
+  "claim": "=SUM(E29:E32)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "E32",
+    "v": "=SUM(E29:E32)",
+    "line": 165,
+    "f": "SUM(E29:E32)"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=SUM(E29:E32)"
+ },
+ {
+  "fid": "f116",
+  "claim": "=SUM(G29:G32)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "G32",
+    "v": "=SUM(G29:G32)",
+    "line": 166,
+    "f": "SUM(G29:G32)"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=SUM(G29:G32)"
+ },
+ {
+  "fid": "f117",
+  "claim": "=E15+F26+E33",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "E34",
+    "v": "=E15+F26+E33",
+    "line": 168,
+    "f": "E15+F26+E33"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=E15+F26+E33"
+ },
+ {
+  "fid": "f118",
+  "claim": "=G15+G26+G33",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "G35",
+    "v": "=G15+G26+G33",
+    "line": 170,
+    "f": "G15+G26+G33"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=G15+G26+G33"
+ },
+ {
+  "fid": "f119",
+  "claim": "=(G36-E35)/G36",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "EST",
+    "a": "G36",
+    "v": "=(G36-E35)/G36",
+    "line": 172,
+    "f": "(G36-E35)/G36"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=(G36-E35)/G36"
+ },
+ {
+  "fid": "f120",
+  "claim": "=B4*C4",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Labor Rates 2022",
+    "a": "D4",
+    "v": "=B4*C4",
+    "line": 308,
+    "f": "B4*C4"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "takeoff",
+    "a": "D4",
+    "v": "=B4*C4",
+    "line": 223,
+    "f": "B4*C4"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "Labor Rates 2022",
+    "a": "D4",
+    "v": "=B4*C4",
+    "line": 270,
+    "f": "B4*C4"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=B4*C4",
+  "also": [
+   "tool_call 20"
+  ]
+ },
+ {
+  "fid": "f121",
+  "claim": "=B5*C5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Takeoff",
+    "a": "D5",
+    "v": "=B5*C5",
+    "line": 262,
+    "f": "B5*C5"
+   },
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Labor Rates 2022",
+    "a": "D5",
+    "v": "=B5*C5",
+    "line": 312,
+    "f": "B5*C5"
+   },
+   {
+    "file": "Estimate_FifthThird Maple ISLANDS rebid 10-24 ML.xlsx",
+    "sheet": "LABOR",
+    "a": "D5",
+    "v": "=B5*C5",
+    "line": 160,
+    "f": "B5*C5"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "takeoff",
+    "a": "D5",
+    "v": "=B5*C5",
+    "line": 228,
+    "f": "B5*C5"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "Labor Rates 2022",
+    "a": "D5",
+    "v": "=B5*C5",
+    "line": 274,
+    "f": "B5*C5"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=B5*C5",
+  "also": [
+   "tool_call 20"
+  ]
+ },
+ {
+  "fid": "f122",
+  "claim": "=SUM(D4:D6)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "takeoff",
+    "a": "B8",
+    "v": "=SUM(D4:D6)",
+    "line": 236,
+    "f": "SUM(D4:D6)"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=SUM(D4:D6)"
+ },
+ {
+  "fid": "f123",
+  "claim": "=B2*C2",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Labor Rates 2022",
+    "a": "D2",
+    "v": "=B2*C2",
+    "line": 300,
+    "f": "B2*C2"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "Labor Rates 2022",
+    "a": "D2",
+    "v": "=B2*C2",
+    "line": 262,
+    "f": "B2*C2"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=B2*C2"
+ },
+ {
+  "fid": "f124",
+  "claim": "=B3*C3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-0117_RiverbendHOA_EST.xlsx",
+    "sheet": "Labor Rates 2022",
+    "a": "D3",
+    "v": "=B3*C3",
+    "line": 304,
+    "f": "B3*C3"
+   },
+   {
+    "file": "Ridgeline pond bank EST 3-22 rev2.xlsx",
+    "sheet": "Labor Rates 2022",
+    "a": "D3",
+    "v": "=B3*C3",
+    "line": 266,
+    "f": "B3*C3"
+   }
+  ],
+  "from": "tool_call 20",
+  "tok": "=B3*C3"
+ }
+]

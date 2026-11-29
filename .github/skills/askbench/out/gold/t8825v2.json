@@ -1,0 +1,485 @@
+[
+ {
+  "fid": "f1",
+  "claim": "40 :: The only thing that was drafted anywhere first is a paper notebook — I take a legal pad into plant reviews and one-on-ones and I'll write \"elkhorn 40% utilized??\" in the margin, and then it sits in the notebook for a week or three until I d",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2024-10 Flash Package.xlsx",
+    "sheet": "Ridgefield",
+    "a": "E20",
+    "v": "40",
+    "line": 223
+   },
+   {
+    "file": "Flash Package MARCH 2024 (rev).xlsx",
+    "sheet": "Millbrook",
+    "a": "C30",
+    "v": "40",
+    "line": 664
+   },
+   {
+    "file": "Flash Package MARCH 2024 (rev).xlsx",
+    "sheet": "Millbrook",
+    "a": "G33",
+    "v": "40",
+    "line": 689
+   }
+  ],
+  "from": "turn 3",
+  "tok": "40"
+ },
+ {
+  "fid": "f2",
+  "claim": "Ops Review OCT 2024 v2 (dw edits).pptx :: That's `Ops Review OCT 2024 v2 (dw edits).pptx` — the \"(dw edits)\" is because our controller Denise sends me v1 and I send back a marked-up copy, and we've never come up with a better naming convention than that.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Ops Review OCT 2024 v2 (dw edits).pptx",
+    "line": 2
+   }
+  ],
+  "from": "turn 8",
+  "tok": "Ops Review OCT 2024 v2 (dw edits).pptx"
+ },
+ {
+  "fid": "f3",
+  "claim": "90 :: The reason I check at all is that we've been burned: there was a month last year where Millbrook's mapping double-counted a freight accrual and we presented a gross margin that was 90 basis points wrong, and I found out from the plant GM, n",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review OCT 2024 v1.pptx",
+    "line": 322
+   },
+   {
+    "file": "Ops Review OCT 2024 v2 (dw edits).pptx",
+    "line": 14
+   }
+  ],
+  "from": "turn 9",
+  "tok": "90",
+  "also": [
+   "summary line 114"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "4.1 :: Skipped, October: the Millbrook scrap number. 4.1% versus 1.8% plan, third month running, and I never confirmed what's actually in the numerator — whether rework counts as scrap at Millbrook and whether it counts the same way at Aurora.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review OCT 2024 v1.pptx",
+    "line": 138
+   },
+   {
+    "file": "Ops Review OCT 2024 v1.pptx",
+    "line": 163
+   },
+   {
+    "file": "Ops Review OCT 2024 v2 (dw edits).pptx",
+    "line": 144
+   },
+   {
+    "file": "Ops Review OCT 2024 v2 (dw edits).pptx",
+    "line": 170
+   }
+  ],
+  "from": "turn 11",
+  "tok": "4.1",
+  "also": [
+   "turn 16",
+   "summary line 98"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "1.8 :: Skipped, October: the Millbrook scrap number. 4.1% versus 1.8% plan, third month running, and I never confirmed what's actually in the numerator — whether rework counts as scrap at Millbrook and whether it counts the same way at Aurora.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review OCT 2024 v1.pptx",
+    "line": 138
+   },
+   {
+    "file": "Ops Review OCT 2024 v2 (dw edits).pptx",
+    "line": 144
+   },
+   {
+    "file": "Ops Review SEPT 2024 v2 (dw edits).pptx",
+    "line": 109
+   }
+  ],
+  "from": "turn 11",
+  "tok": "1.8"
+ },
+ {
+  "fid": "f6",
+  "claim": "18 :: Also skipped: the 18% year-over-year on Elkhorn occupancy cost, which I took from Marcus's email without seeing the invoices; the on-time ship definition, because I know Millbrook measures against our promise date and Aurora measures agains",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2024-10 Flash Package.xlsx",
+    "sheet": "Millbrook",
+    "a": "D28",
+    "v": "18",
+    "line": 726
+   },
+   {
+    "file": "2024-10 Flash Package.xlsx",
+    "sheet": "MB Sage Map",
+    "a": "E18",
+    "v": "18",
+    "line": 893
+   },
+   {
+    "file": "Cust Margin SEPT24 v4 jr.xlsx",
+    "sheet": "By Cust Detail",
+    "a": "G51",
+    "v": "18",
+    "line": 512
+   },
+   {
+    "file": "Flash Package MARCH 2024 (rev).xlsx",
+    "sheet": "Aurora",
+    "a": "D20",
+    "v": "18",
+    "line": 376
+   },
+   {
+    "file": "Flash Package MARCH 2024 (rev).xlsx",
+    "sheet": "Aurora",
+    "a": "D31",
+    "v": "18",
+    "line": 443
+   }
+  ],
+  "from": "turn 11",
+  "tok": "18"
+ },
+ {
+  "fid": "f7",
+  "claim": "2.2 :: So Millbrook's 4.1% and Ridgefield's 2.2% are not comparable numbers, and nothing anywhere in the file says so.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review OCT 2024 v1.pptx",
+    "line": 138
+   },
+   {
+    "file": "Ops Review OCT 2024 v2 (dw edits).pptx",
+    "line": 144
+   }
+  ],
+  "from": "turn 16",
+  "tok": "2.2",
+  "also": [
+   "summary line 98"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "11.8 :: **Rows that look fine but aren't.** Cortiva on the commercial slide, 11.8% margin — that's a real problem, but the customer margin file is September and the deck is October, so those two don't tie and never will in the same pack.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review OCT 2024 v1.pptx",
+    "line": 201
+   },
+   {
+    "file": "Ops Review OCT 2024 v2 (dw edits).pptx",
+    "line": 214
+   }
+  ],
+  "from": "turn 16",
+  "tok": "11.8"
+ },
+ {
+  "fid": "f9",
+  "claim": "$31K :: The $31K 3PL true-up is the case where getting that wrong would have cost you the Millbrook conversation.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review OCT 2024 v1.pptx",
+    "line": 165
+   },
+   {
+    "file": "Ops Review OCT 2024 v2 (dw edits).pptx",
+    "line": 147
+   },
+   {
+    "file": "Ops Review SEPT 2024 v2 (dw edits).pptx",
+    "line": 235
+   },
+   {
+    "file": "TC_OTDEPT_100724.csv",
+    "line": 151
+   }
+  ],
+  "from": "turn 18",
+  "tok": "$31K",
+  "also": [
+   "summary line 85"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "Unalloc. :: - Traps recorded separately: the `Unalloc.` $57K, the September true-up, the superseded Q3 forecast tab, OT-percent-of-dollars vs hours, unmapped 50460 rework making Millbrook's 4.1% and Ridgefield's 2.2% non-comparable, on-time measured ag",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "2024-10 Flash Package.xlsx",
+    "sheet": "Consolidated",
+    "a": "E4",
+    "v": "Unalloc.",
+    "line": 10
+   }
+  ],
+  "from": "turn 18",
+  "tok": "Unalloc.",
+  "also": [
+   "summary line 82"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "18.4 :: sum to ~18.5% against the 18.4% on the slide, so the deck is internally consistent and still wrong.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review OCT 2024 v1.pptx",
+    "line": 139
+   },
+   {
+    "file": "Ops Review OCT 2024 v1.pptx",
+    "line": 147
+   },
+   {
+    "file": "Ops Review OCT 2024 v2 (dw edits).pptx",
+    "line": 145
+   },
+   {
+    "file": "Ops Review OCT 2024 v2 (dw edits).pptx",
+    "line": 153
+   }
+  ],
+  "from": "summary line 95",
+  "tok": "18.4"
+ },
+ {
+  "fid": "f12",
+  "claim": "TC_OTDEPT_100724.csv :: - **`TC_OTDEPT_100724.csv` does not cover October.** Its range is 08/25–10/06, it was run 10/7, it",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "TC_OTDEPT_100724.csv",
+    "line": 2
+   }
+  ],
+  "from": "summary line 105",
+  "tok": "TC_OTDEPT_100724.csv"
+ },
+ {
+  "fid": "f13",
+  "claim": "Cust Margin SEPT24 v4 jr.xlsx :: - **`Cust Margin SEPT24 v4 jr.xlsx` is September while the deck is October** — they will never tie",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Cust Margin SEPT24 v4 jr.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 109",
+  "tok": "Cust Margin SEPT24 v4 jr.xlsx"
+ },
+ {
+  "fid": "f14",
+  "claim": "10 :: Its tab names (\"Top 10 Summary\", \"By Cust Detail\", lowercase \"pivot\") drift every few",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Flash Package MARCH 2024 (rev).xlsx",
+    "sheet": "Ridgefield",
+    "a": "C33",
+    "v": "10",
+    "line": 227
+   },
+   {
+    "file": "Flash Package MARCH 2024 (rev).xlsx",
+    "sheet": "Ridgefield",
+    "a": "D33",
+    "v": "10",
+    "line": 228
+   }
+  ],
+  "from": "summary line 111",
+  "tok": "10",
+  "also": [
+   "summary line 123"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "cost takeout MAR24 v3.xlsx :: - **`cost takeout MAR24 v3.xlsx` \"Est.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "cost takeout MAR24 v3.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 113",
+  "tok": "cost takeout MAR24 v3.xlsx",
+  "also": [
+   "summary line 118"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "Flash Package MARCH 2024 (rev).xlsx :: `Flash Package MARCH 2024 (rev).xlsx` is the pre-April naming",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Flash Package MARCH 2024 (rev).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 119",
+  "tok": "Flash Package MARCH 2024 (rev).xlsx"
+ },
+ {
+  "fid": "f17",
+  "claim": "LATE :: - **Two things must be left to him, not generated.** (1) The `LATE` status on Ray's line-6 root",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review OCT 2024 v2 (dw edits).pptx",
+    "line": 172
+   },
+   {
+    "file": "Ops Review OCT 2024 v2 (dw edits).pptx",
+    "line": 323
+   }
+  ],
+  "from": "summary line 125",
+  "tok": "LATE"
+ },
+ {
+  "fid": "f18",
+  "claim": "=F10-F11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-10 Flash Package.xlsx",
+    "sheet": "Consolidated",
+    "a": "F12",
+    "v": "=F10-F11",
+    "line": 95,
+    "f": "F10-F11"
+   }
+  ],
+  "from": "tool_call 9",
+  "tok": "=F10-F11"
+ },
+ {
+  "fid": "f19",
+  "claim": "=F12-G12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-10 Flash Package.xlsx",
+    "sheet": "Consolidated",
+    "a": "H12",
+    "v": "=F12-G12",
+    "line": 97,
+    "f": "F12-G12"
+   }
+  ],
+  "from": "tool_call 9",
+  "tok": "=F12-G12"
+ },
+ {
+  "fid": "f20",
+  "claim": "=B10/B5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-10 Flash Package.xlsx",
+    "sheet": "Consolidated",
+    "a": "B14",
+    "v": "=B10/B5",
+    "line": 102,
+    "f": "B10/B5"
+   }
+  ],
+  "from": "tool_call 9",
+  "tok": "=B10/B5"
+ },
+ {
+  "fid": "f21",
+  "claim": "=C10/C5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-10 Flash Package.xlsx",
+    "sheet": "Consolidated",
+    "a": "C14",
+    "v": "=C10/C5",
+    "line": 103,
+    "f": "C10/C5"
+   }
+  ],
+  "from": "tool_call 9",
+  "tok": "=C10/C5"
+ },
+ {
+  "fid": "f22",
+  "claim": "=D10/D5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-10 Flash Package.xlsx",
+    "sheet": "Consolidated",
+    "a": "D14",
+    "v": "=D10/D5",
+    "line": 104,
+    "f": "D10/D5"
+   }
+  ],
+  "from": "tool_call 9",
+  "tok": "=D10/D5"
+ },
+ {
+  "fid": "f23",
+  "claim": "=F10/F5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-10 Flash Package.xlsx",
+    "sheet": "Consolidated",
+    "a": "F14",
+    "v": "=F10/F5",
+    "line": 105,
+    "f": "F10/F5"
+   }
+  ],
+  "from": "tool_call 9",
+  "tok": "=F10/F5"
+ },
+ {
+  "fid": "f24",
+  "claim": "=SUM(E5:E38)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "2024-10 Flash Package.xlsx",
+    "sheet": "MB Sage Map",
+    "a": "E40",
+    "v": "=SUM(E5:E38)",
+    "line": 997,
+    "f": "SUM(E5:E38)"
+   }
+  ],
+  "from": "tool_call 9",
+  "tok": "=SUM(E5:E38)"
+ }
+]

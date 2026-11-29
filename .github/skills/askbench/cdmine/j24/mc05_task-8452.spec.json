@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc05_task-8452-q1",
+    "jclass": "J1",
+    "query": "Which production runs back the completed Eaton F-2210 dispatch job, and what date, shift, machine, operator, good quantity, scrap, and downtime were recorded against its released and completed quantities?",
+    "sql": "SELECT d.rowid AS _row_d, t.rowid AS _row_t, d.jobnum, d.partnum, d.qtyrel, d.qtycomp, d.qtyscrap, d.status, t.date, t.shift, t.machine, t.op, t.qty_good, t.scrap, t.downtime_min, t.reason, t.comments FROM lfdispatch_export_3_csv AS d JOIN prod_tracking_2025_xlsx_week_38 AS t ON CAST(t.job AS INTEGER) = d.jobnum AND t.part = d.partnum WHERE d.status = 'C' AND d.custid = 'EATON' AND d.partnum = 'F-2210' ORDER BY t.date, t.shift"
+  }
+]

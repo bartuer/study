@@ -1,0 +1,137 @@
+[
+ {
+  "tok": "ABC123456",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "45",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CommStmt_DP41_202405.pdf",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FW BREAKPOINT...txt",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6,320.00",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,654.40",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 15",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "72-338110",
+  "from": "turn 17",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "=SUM",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q4 2022 (copy)",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1/Q2/Q3/Q4",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q4 2022 (copy)",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "72-338110",
+  "from": "summary line 75",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "44-xxxx",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "acct # crosswalk",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ABC-xxxxxx",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "50,000",
+  "from": "summary line 80",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "3.75",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(no ticket column); 2023:",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "; 2024:",
+  "from": "summary line 100",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(I2:I%d)",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(I2:I%d)",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ }
+]

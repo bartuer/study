@@ -1,0 +1,337 @@
+[
+ {
+  "tok": "svyglm",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "svyby",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OLD 2023Q4 DO NOT USE",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "for comms 10-14",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.051",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "prev_phone, se_phone, prev_web, se_web",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "svyby",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "table()",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "come from the",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "interaction models",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BH adj",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.041",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_v3_JM",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_v3",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "stopifnot",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "for comms 10-14",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "for comms 3-2",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".lst",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "na.rm",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sprintf",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "JKW_01",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "JKW_80",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "svrepdesign",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "edu3",
+  "from": "turn 7",
+  "why": "ambiguous:48"
+ },
+ {
+  "tok": "svyby",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BH adj",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.49",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BH adj",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BH adj",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "interaction models",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "151",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "suppress",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BH adj",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "svrepdesign",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "jkcoefs",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BH adj",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ECIG30 / AGE4 / 35-49",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "socisol / EDU3 / HS or less",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OLD 2023Q4 DO NOT USE",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "for comms 10-14",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BH adj",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "se_web / prev_web_pct",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "se_phone / prev_phone_pct",
+  "from": "summary line 73",
+  "why": "unresolved"
+ },
+ {
+  "tok": "with phone",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "n < 50",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RSE > 30%",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BH adj",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BH adj",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "and",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ECIG30 / AGE4 / 35-49",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "socisol / EDU3 / HS or less",
+  "from": "summary line 100",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ECIG30 / AGE4 / 65+",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.49",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OLD 2023Q4 DO NOT USE",
+  "from": "summary line 108",
+  "why": "unresolved"
+ },
+ {
+  "tok": "for comms 10-14",
+  "from": "summary line 111",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 114",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".sas",
+  "from": "summary line 122",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "summary line 123",
+  "why": "unresolved"
+ }
+]

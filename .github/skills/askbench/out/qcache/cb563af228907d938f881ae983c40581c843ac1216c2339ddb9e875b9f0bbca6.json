@@ -1,0 +1,33 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f2",
+    "f5",
+    "f6"
+   ],
+   "query": "Can you check the Brookside contract to see if the entrance beds and pool area work is already included or if we need to bill it separately?",
+   "why": "Tests whether the system retrieves contract terms from the PDF vs. the summary spreadsheet, and whether it recognizes that goodwill/scope details live outside structured data and affect the $2k account relationship."
+  },
+  {
+   "fids": [
+    "f3",
+    "f8",
+    "f19",
+    "f20",
+    "f21"
+   ],
+   "query": "Schedule Rick's crew for Monday morning at Brookside - two guys, two hours for entrance beds and pool area. Make sure it goes to Denise as a ticket.",
+   "why": "Tests whether the system writes to the correct 2025 MASTER file vs. the old 2025.xlsx, uses correct column headers (Site/Property vs Job, Est Hrs vs Hrs), and captures the gate code #4412."
+  },
+  {
+   "fids": [
+    "f8",
+    "f9",
+    "f7"
+   ],
+   "query": "What's the gate code for Brookside and do we have any other tickets for them this week?",
+   "why": "Tests whether the system confuses gate code #4412 with ticket number 4412, and distinguishes Brookside HOA work from Sterling Court Condominiums (a different account with similar naming)."
+  }
+ ]
+}

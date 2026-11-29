@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc30_task-11211-q1",
+    "jclass": "J1",
+    "query": "For each 2025 route, show the site, crew, visit count, current contract amount, and proposed renewal amount.",
+    "sql": "SELECT r.rowid AS _row_r, n.rowid AS _row_n, r.site, r.crew, r.visits, n._2024_contract, n._2025_proposed FROM _2025_routes_working_copy_xlsx_routes_2025 r JOIN _2025_renewal_tracker_v4_dw_xlsx_2025_renewals n ON n.acct=r.acct ORDER BY r.site"
+  }
+]

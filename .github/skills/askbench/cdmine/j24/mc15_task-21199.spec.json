@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc15_task-21199-q1",
+    "jclass": "J1",
+    "query": "Which RMS theft incidents are already in the ORC tracker when matched by incident date and store, and do the recorded case number and loss agree?",
+    "sql": "SELECT e.rowid AS _row_e, t.rowid AS _row_t, e.occurred_from, e.premise_name, e.case_number, e.property_loss_total, t.date, t.business, t.\"case\", t.loss FROM export_20241209_113402_csv AS e JOIN orc_pattern_tracker_2024_v3_kmca_xlsx_incidents_dec AS t ON date(substr(e.occurred_from, 1, 10)) = date(substr(t.date, 7, 4) || '-' || substr(t.date, 1, 2) || '-' || substr(t.date, 4, 2)) AND lower(e.premise_name) LIKE '%' || lower(t.business) || '%' ORDER BY e.occurred_from, e.premise_name"
+  }
+]

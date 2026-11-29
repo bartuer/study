@@ -1,0 +1,198 @@
+[
+ {
+  "fid": "f1",
+  "claim": "ReTx cumulative dose tracking.xlsx :: `ReTx cumulative dose tracking.xlsx` is the live one on the department drive; the other is a copy Michelle made in April '23 when she was worried I'd broken the filters, and nobody's deleted it.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "ReTx cumulative dose tracking.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 2",
+  "tok": "ReTx cumulative dose tracking.xlsx"
+ },
+ {
+  "fid": "f2",
+  "claim": "10 :: I'll say \"he had 30 in 10 to T7 through T10 in 2022, I think you've got room but let me look.\" Then whether I actually look depends on what I'm holding — if I'm walking back to the planning room I'll sit down at the desk PC and open the wor",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ReTx cumulative dose tracking.xlsx",
+    "sheet": "EQD2 scratch",
+    "a": "B5",
+    "v": "10",
+    "line": 572
+   },
+   {
+    "file": "ReTx cumulative dose tracking.xlsx",
+    "sheet": "EQD2 scratch",
+    "a": "B6",
+    "v": "10",
+    "line": 578
+   },
+   {
+    "file": "ReTx cumulative dose tracking.xlsx",
+    "sheet": "EQD2 scratch",
+    "a": "B7",
+    "v": "10",
+    "line": 584
+   },
+   {
+    "file": "ReTx cumulative dose tracking.xlsx",
+    "sheet": "EQD2 scratch",
+    "a": "B9",
+    "v": "10",
+    "line": 595
+   }
+  ],
+  "from": "turn 6",
+  "tok": "10",
+  "also": [
+   "turn 9"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "3980 :: I read dose numbers off paper, not off a screen — screen reading is how you turn 3980 into 3890.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ReTx cumulative dose tracking.xlsx",
+    "sheet": "EQD2 scratch",
+    "a": "A5",
+    "v": "3980",
+    "line": 571
+   }
+  ],
+  "from": "turn 6",
+  "tok": "3980",
+  "also": [
+   "turn 10",
+   "turn 17",
+   "summary line 71"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "est 4000 :: - **Text masquerading as numbers.** `est 4000` sits in a prior-dose column (from handwriting on a fax with no",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ReTx cumulative dose tracking.xlsx",
+    "sheet": "ReTx Log",
+    "a": "K17",
+    "v": "est 4000",
+    "line": 296
+   }
+  ],
+  "from": "summary line 66",
+  "tok": "est 4000"
+ },
+ {
+  "fid": "f5",
+  "claim": "0 (mets away from BS) :: `0 (mets away from BS)` is prose",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ReTx cumulative dose tracking.xlsx",
+    "sheet": "ReTx Log",
+    "a": "Q7",
+    "v": "0 (mets away from BS)",
+    "line": 87
+   }
+  ],
+  "from": "summary line 67",
+  "tok": "0 (mets away from BS)"
+ },
+ {
+  "fid": "f6",
+  "claim": "Dept constraints (2023 update).xlsx :: - **Wrong constraint book.** `Dept constraints (2023 update).xlsx` cord Dmax < 4500 cGy is a **single-course**",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Dept constraints (2023 update).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 73",
+  "tok": "Dept constraints (2023 update).xlsx"
+ },
+ {
+  "fid": "f7",
+  "claim": "Copy of ReTx cumulative dose tracking (MR 4-17-23).xlsx :: - **The stale copy is a live hazard.** `Copy of ReTx cumulative dose tracking (MR 4-17-23).xlsx` is the file people",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Copy of ReTx cumulative dose tracking (MR 4-17-23).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 76",
+  "tok": "Copy of ReTx cumulative dose tracking (MR 4-17-23).xlsx"
+ },
+ {
+  "fid": "f8",
+  "claim": "HDR log 2025.xlsx :: `HDR log 2025.xlsx` has rectum/bladder D2cc **nowhere** —",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "HDR log 2025.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 89",
+  "tok": "HDR log 2025.xlsx"
+ },
+ {
+  "fid": "f9",
+  "claim": "=SUM(D4:D7)/SUM(B4:B7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "ReTx cumulative dose tracking.xlsx",
+    "sheet": "Q3 pull for Marcus",
+    "a": "B9",
+    "v": "=SUM(D4:D7)/SUM(B4:B7)",
+    "line": 663,
+    "f": "SUM(D4:D7)/SUM(B4:B7)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(D4:D7)/SUM(B4:B7)"
+ },
+ {
+  "fid": "f10",
+  "claim": "=(K9-L9)/L9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "hand calc worksheet.xlsx",
+    "sheet": "hand calc",
+    "a": "M9",
+    "v": "=(K9-L9)/L9",
+    "line": 38,
+    "f": "(K9-L9)/L9"
+   }
+  ],
+  "from": "tool_call 8",
+  "tok": "=(K9-L9)/L9"
+ },
+ {
+  "fid": "f11",
+  "claim": "=(K10-L10)/L10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "hand calc worksheet.xlsx",
+    "sheet": "hand calc",
+    "a": "M10",
+    "v": "=(K10-L10)/L10",
+    "line": 51,
+    "f": "(K10-L10)/L10"
+   }
+  ],
+  "from": "tool_call 8",
+  "tok": "=(K10-L10)/L10"
+ }
+]

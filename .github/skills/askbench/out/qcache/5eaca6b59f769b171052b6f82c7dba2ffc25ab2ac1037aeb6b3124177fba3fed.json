@@ -1,0 +1,31 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f2",
+    "f4",
+    "f6"
+   ],
+   "query": "put it in the SEPT CAMP LIST tab",
+   "why": "Tests understanding that data goes to SEPT CAMP LIST sheet, overwrites not appends, handles ~180 kids not 90, and risk of dropping paid registrations"
+  },
+  {
+   "fids": [
+    "f7",
+    "f8",
+    "f9"
+   ],
+   "query": "add the registration to the september camp list",
+   "why": "Tests handling of dirty incoming data formats for grad year and position that must be preserved/cleaned appropriately"
+  },
+  {
+   "fids": [
+    "f11",
+    "f12",
+    "f10"
+   ],
+   "query": "load the camp registrations into the sept list and group them",
+   "why": "Tests grouping logic (20-24 per station by grad year and position) and handling of committed-elsewhere kids"
+  }
+ ]
+}

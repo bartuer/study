@@ -1,0 +1,36 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f9",
+    "f10",
+    "f11",
+    "f12",
+    "f20"
+   ],
+   "query": "Can you build me a workbook for this row, same shape as the FIN-22 one, limitations tab first?",
+   "why": "Tests understanding of the FIN-22 workbook structure (count recon, detail tab with SQL column names, limitations about 90-day Airflow prune)"
+  },
+  {
+   "fids": [
+    "f9",
+    "f10",
+    "f11",
+    "f12"
+   ],
+   "query": "I need a population workbook like you did for FIN-22, starting with the limitations tab",
+   "why": "Tests reference to the FIN-22 workbook structure with count recon showing 1,309 starting point and SQL column naming convention"
+  },
+  {
+   "fids": [
+    "f4",
+    "f5",
+    "f9",
+    "f10",
+    "f11"
+   ],
+   "query": "Build me the population workbook for this request, same format as the post-close revenue reconstruction",
+   "why": "Tests understanding that FIN-22 refers to the $412K gap reconstruction with specific query approach and column naming"
+  }
+ ]
+}

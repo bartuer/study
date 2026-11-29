@@ -1,0 +1,282 @@
+[
+ {
+  "tok": "'BOM RevC'!L27",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "'Rack + Chassis'!F14",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Rack + Chassis",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$54.95",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$369.41",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4470.02.00 TVIS-1",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4471*",
+  "from": "turn 6",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "$A$3:$A$28",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "turn 8",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "P:\\Programs\\4471_TVIS-2\\Cost",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PROJ_STATUS_..._2024-10",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 P##",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4470.02.00",
+  "from": "turn 12",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "FY24 P10",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$A$3:$A$26",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "28",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 P09",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P10",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 P##",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 P10",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 P10",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "EAC!C16",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$3.1M",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4470.02.00",
+  "from": "turn 16",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "FY24 P10",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "EAC!C16",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4470.02.00",
+  "from": "turn 17",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "28",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$3.1M",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 P10",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 P09",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 P10",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$A$3:$A$26",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "28",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "28",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "EAC!C16",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$3.1M",
+  "from": "summary line 104",
+  "why": "unresolved"
+ },
+ {
+  "tok": "EAC!C17",
+  "from": "summary line 104",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4470.02.00 TVIS-1",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PROJ=4471*",
+  "from": "summary line 109",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "8840",
+  "from": "summary line 110",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "$116k",
+  "from": "summary line 111",
+  "why": "ambiguous:42"
+ },
+ {
+  "tok": "41k",
+  "from": "summary line 122",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F2:F{n-2})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D{i}:H{i})",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D2:D7)",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D{i}:H{i})",
+  "from": "tool_call 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D{i}:H{i})",
+  "from": "tool_call 23",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D{i}:H{i})",
+  "from": "tool_call 24",
+  "why": "unresolved"
+ }
+]

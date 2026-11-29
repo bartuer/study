@@ -1,0 +1,207 @@
+[
+ {
+  "tok": "0421",
+  "from": "turn 1",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "0047",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$100",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.1",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "90",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "..._03102025.csv",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".msg",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0021",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0022",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1,240.00",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "90",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "90",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0022",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "must land as a plain number — no",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Last, First",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SHARP,REBECCA",
+  "from": "turn 17",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "store list",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "23",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0022",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0022",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0022",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0023",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LP-2025-XXXX",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "D4-25-XXXX",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "D4-25-",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "must land as a plain number** — no",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "\"$1,240.00\"",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Last, First",
+  "from": "summary line 97",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SHARP,REBECCA",
+  "from": "summary line 97",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "store list",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "427",
+  "from": "summary line 109",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "90",
+  "from": "summary line 118",
+  "why": "unresolved"
+ },
+ {
+  "tok": "~$District 4 Incident Log 2025_v2_KM.xlsx",
+  "from": "summary line 122",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2024 Q4 (old)",
+  "from": "summary line 126",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E2:E%d)-E7",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,7 @@
+[
+ {
+  "qid": "cd19_supply-chain-bench_128-q1",
+  "jclass": "J2",
+  "sql": "SELECT c.rowid AS _row_c, s.rowid AS _row_s, cl.rowid AS _row_cl, c.carrier_id, c.carrier_name, s.on_time_flag, s.damage_flag, s.billed_amount, s.accessorial_charges, cl.claim_amount, cl.amount_recovered FROM query4input_xlsx_carriers c JOIN query4input_xlsx_shipments s ON s.carrier_id=c.carrier_id JOIN query4input_xlsx_claims cl ON cl.shipment_id=s.shipment_id LIMIT 200"
+ }
+]

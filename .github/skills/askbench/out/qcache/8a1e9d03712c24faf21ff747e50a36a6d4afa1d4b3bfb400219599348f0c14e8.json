@@ -1,0 +1,27 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f3",
+    "f10"
+   ],
+   "query": "same part in 11ga, what changes?",
+   "why": "Tests understanding that changing from 14ga to 11ga changes weight per sheet (166.7 vs 125) and that no 11ga data exists in any file yet (f10)"
+  },
+  {
+   "fids": [
+    "f10",
+    "f12"
+   ],
+   "query": "is there a row for this in 11ga anywhere?",
+   "why": "Tests trap that no 11ga data exists (f10) despite MATL CALC 2024.xlsx being marked as target (f12)"
+  },
+  {
+   "fids": [
+    "f3"
+   ],
+   "query": "what's the weight per sheet for 11ga?",
+   "why": "Tests specific value change - weight goes from 125 to 166.7 when switching to 11ga"
+  }
+ ]
+}

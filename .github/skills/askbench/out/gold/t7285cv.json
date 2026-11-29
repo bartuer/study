@@ -1,0 +1,242 @@
+[
+ {
+  "fid": "f1",
+  "claim": "spd_tray_txn_extract_NORTH_20240614.csv :: **`spd_tray_txn_extract_NORTH_20240614.csv`** — what IT actually sent back.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "spd_tray_txn_extract_NORTH_20240614.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 1",
+  "tok": "spd_tray_txn_extract_NORTH_20240614.csv",
+  "also": [
+   "turn 6",
+   "summary line 90"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "EXCPT_TXT :: Column names are the vendor's, `EXCPT_TXT` is free text, and if you look at the CART_PICK events you'll see a lot of them are just missing — that's the broken scan gun at dock 2 that a materials tech mentioned offhand in an interview.",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "spd_txn_NORTH_TR working.xlsx",
+    "sheet": "EXCPT_TXT values",
+    "a": "A1",
+    "v": "EXCPT_TXT",
+    "line": 123
+   }
+  ],
+  "from": "turn 1",
+  "tok": "EXCPT_TXT"
+ },
+ {
+  "fid": "f3",
+  "claim": "INCOMPLETE SET :: \"EXCPT_TXT values\" is me finding out that the exception field is free text with no pick list, and that Riverside types `INC` where North types `INCOMPLETE SET` — so when that second extract finally lands I've got a mapping problem on top of",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "spd_txn_NORTH_TR working.xlsx",
+    "sheet": "EXCPT_TXT values",
+    "a": "A4",
+    "v": "INCOMPLETE SET",
+    "line": 131
+   }
+  ],
+  "from": "turn 2",
+  "tok": "INCOMPLETE SET"
+ },
+ {
+  "fid": "f4",
+  "claim": "LOC_CD :: Distinct values of `LOC_CD` — that's how I found out it was North only, not because IT told me.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "spd_tray_txn_extract_NORTH_20240614.csv",
+    "line": 5402
+   }
+  ],
+  "from": "turn 6",
+  "tok": "LOC_CD",
+  "also": [
+   "turn 7"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "EVENT_DTTM :: Min and max of `EVENT_DTTM` — I asked for 1/1 to 6/1, I got 1/2 to 5/31, close enough but not what I asked for.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "spd_txn_NORTH_TR working v2 SESSIONIZE ATTEMPT.xlsx",
+    "sheet": "attempt1 DECON flag",
+    "a": "D1",
+    "v": "EVENT_DTTM",
+    "line": 7
+   }
+  ],
+  "from": "turn 6",
+  "tok": "EVENT_DTTM"
+ },
+ {
+  "fid": "f6",
+  "claim": "EVENT_CD :: Distinct `EVENT_CD` — I expected six scan points from the 2019 Visio, there are seven, and more importantly **there is no cool-down or staging scan at all**.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "spd_txn_NORTH_TR working v2 SESSIONIZE ATTEMPT.xlsx",
+    "sheet": "attempt1 DECON flag",
+    "a": "C1",
+    "v": "EVENT_CD",
+    "line": 6
+   },
+   {
+    "file": "spd_txn_NORTH_TR working.xlsx",
+    "sheet": "pivot pasted values",
+    "a": "A2",
+    "v": "EVENT_CD",
+    "line": 5
+   }
+  ],
+  "from": "turn 6",
+  "tok": "EVENT_CD"
+ },
+ {
+  "fid": "f7",
+  "claim": "ITEM_ID :: And distinct `ITEM_ID` count against Dunn's tray master — the extract has more trays than her list does, so either her list is stale or there are retired trays still scanning.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "spd_txn_NORTH_TR working v2 SESSIONIZE ATTEMPT.xlsx",
+    "sheet": "attempt1 DECON flag",
+    "a": "A1",
+    "v": "ITEM_ID",
+    "line": 4
+   },
+   {
+    "file": "spd_txn_NORTH_TR working v2 SESSIONIZE ATTEMPT.xlsx",
+    "sheet": "cycle durations",
+    "a": "A1",
+    "v": "ITEM_ID",
+    "line": 6136
+   },
+   {
+    "file": "spd_txn_NORTH_TR working v2 SESSIONIZE ATTEMPT.xlsx",
+    "sheet": "attempt2 6hr gap",
+    "a": "A2",
+    "v": "ITEM_ID",
+    "line": 7562
+   },
+   {
+    "file": "spd_txn_NORTH_TR working.xlsx",
+    "sheet": "trays w missing steps",
+    "a": "A1",
+    "v": "ITEM_ID",
+    "line": 64
+   }
+  ],
+  "from": "turn 6",
+  "tok": "ITEM_ID"
+ },
+ {
+  "fid": "f8",
+  "claim": "E/OT :: And the 6/7 row with the `??` — that was a cell I simply couldn't parse, something like `E/OT` where I couldn't tell if it meant a holdover from day shift or overtime tacked onto the end of eve.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PayGroupScheduleRpt (3).pdf",
+    "line": 5
+   }
+  ],
+  "from": "turn 11",
+  "tok": "E/OT",
+  "also": [
+   "turn 12",
+   "turn 13",
+   "turn 14",
+   "turn 16",
+   "turn 17",
+   "summary line 66",
+   "summary line 79"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "SPD_TrayTurnaround_StudyPlan_v4_TR (1).xlsx :: **And the junk:** `SPD_TrayTurnaround_StudyPlan_v4_TR (1).xlsx` is a duplicate download of my own file that I've never deleted and am now slightly afraid of, and `PI Team FY25 Metrics DRAFT jm.xlsx` is my director's file that has nothing to",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "SPD_TrayTurnaround_StudyPlan_v4_TR (1).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "SPD_TrayTurnaround_StudyPlan_v4_TR (1).xlsx",
+  "also": [
+   "summary line 97"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "PI Team FY25 Metrics DRAFT jm.xlsx :: **And the junk:** `SPD_TrayTurnaround_StudyPlan_v4_TR (1).xlsx` is a duplicate download of my own file that I've never deleted and am now slightly afraid of, and `PI Team FY25 Metrics DRAFT jm.xlsx` is my director's file that has nothing to",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "PI Team FY25 Metrics DRAFT jm.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "PI Team FY25 Metrics DRAFT jm.xlsx",
+  "also": [
+   "summary line 99"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "SPD_shift_roster_RETYPED_partial.xlsx :: - **The target workbook contains the counterexample.** `SPD_shift_roster_RETYPED_partial.xlsx` has a",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "SPD_shift_roster_RETYPED_partial.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 47",
+  "tok": "SPD_shift_roster_RETYPED_partial.xlsx"
+ },
+ {
+  "fid": "f12",
+  "claim": "Actual (call-outs) :: column header `Actual (call-outs)` which the user states plainly is \"a lie I wrote myself\" —",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SPD_shift_roster_RETYPED_partial.xlsx",
+    "sheet": "retyped from PDF",
+    "a": "D2",
+    "v": "Actual (call-outs)",
+    "line": 8
+   }
+  ],
+  "from": "summary line 48",
+  "tok": "Actual (call-outs)"
+ },
+ {
+  "fid": "f13",
+  "claim": "24 :: - **Run date matters.** Report run 06/05/2024; \"Schedules are subject to change up to 24 hours prior",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PI Team FY25 Metrics DRAFT jm.xlsx",
+    "sheet": "FY25 metrics",
+    "a": "E10",
+    "v": "24",
+    "line": 63
+   }
+  ],
+  "from": "summary line 94",
+  "tok": "24"
+ }
+]

@@ -1,0 +1,67 @@
+[
+ {
+  "tok": "sampling.json",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "AW_10-15",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "AW_10-29",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$140K",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "..._AW_10-29.xlsx",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "and",
+  "from": "summary line 64",
+  "why": "unresolved"
+ }
+]

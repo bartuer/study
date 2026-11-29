@@ -1,0 +1,857 @@
+[
+ {
+  "fid": "f1",
+  "claim": "14 :: What came out the other end was: an updated drainage area feature class in SDE, an Excel workbook with the per-outfall impervious acreage and percent (which is the thing she actually cares about), and a 14-page PDF map series out of a layou",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MS4_AnnualRpt_Tbl3-2_2024_kd_v3.xlsx",
+    "sheet": "paste_from_pro",
+    "a": "A15",
+    "v": "14",
+    "line": 265
+   },
+   {
+    "file": "MS4_AnnualRpt_Tbl3-2_2024_kd_v3.xlsx",
+    "sheet": "paste_from_pro",
+    "a": "B15",
+    "v": "14",
+    "line": 266
+   },
+   {
+    "file": "RZ-2024-0117 notification list.xlsx",
+    "sheet": "paste",
+    "a": "A15",
+    "v": "14",
+    "line": 254
+   },
+   {
+    "file": "RZ2024_0117_owners_export.xlsx",
+    "sheet": "RZ2024_0117_owners_export",
+    "a": "A15",
+    "v": "14",
+    "line": 254
+   }
+  ],
+  "from": "turn 1",
+  "tok": "14"
+ },
+ {
+  "fid": "f2",
+  "claim": "OUTFALL_ID :: - **Field names.** Pro gives me `OUTFALL_ID`, `AREA`, `PERCENTAGE`, `SUM_IMPERV_AC`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MS4_AnnualRpt_Tbl3-2_2024_kd_v3.xlsx",
+    "sheet": "paste_from_pro",
+    "a": "C1",
+    "v": "OUTFALL_ID",
+    "line": 127
+   }
+  ],
+  "from": "turn 2",
+  "tok": "OUTFALL_ID"
+ },
+ {
+  "fid": "f3",
+  "claim": "AREA :: - **Field names.** Pro gives me `OUTFALL_ID`, `AREA`, `PERCENTAGE`, `SUM_IMPERV_AC`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MS4_AnnualRpt_Tbl3-2_2024_kd_v3.xlsx",
+    "sheet": "paste_from_pro",
+    "a": "D1",
+    "v": "AREA",
+    "line": 128
+   }
+  ],
+  "from": "turn 2",
+  "tok": "AREA",
+  "also": [
+   "turn 2"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "PERCENTAGE :: - **Field names.** Pro gives me `OUTFALL_ID`, `AREA`, `PERCENTAGE`, `SUM_IMPERV_AC`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MS4_AnnualRpt_Tbl3-2_2024_kd_v3.xlsx",
+    "sheet": "paste_from_pro",
+    "a": "E1",
+    "v": "PERCENTAGE",
+    "line": 129
+   }
+  ],
+  "from": "turn 2",
+  "tok": "PERCENTAGE",
+  "also": [
+   "turn 2"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "SUM_IMPERV_AC :: - **Field names.** Pro gives me `OUTFALL_ID`, `AREA`, `PERCENTAGE`, `SUM_IMPERV_AC`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MS4_AnnualRpt_Tbl3-2_2024_kd_v3.xlsx",
+    "sheet": "paste_from_pro",
+    "a": "H1",
+    "v": "SUM_IMPERV_AC",
+    "line": 132
+   }
+  ],
+  "from": "turn 2",
+  "tok": "SUM_IMPERV_AC"
+ },
+ {
+  "fid": "f6",
+  "claim": "=D2/4046.86 :: - **Units.** `AREA` comes out in square meters even though the data's in State Plane feet, because of how the tool handles the units parameter, so there's a `=D2/4046.86` column on the paste tab and a check column where I difference it agai",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MS4_AnnualRpt_Tbl3-2_2024_kd_v3.xlsx",
+    "sheet": "paste_from_pro",
+    "a": "J2",
+    "v": "=D2/4046.86",
+    "line": 143,
+    "f": "D2/4046.86"
+   }
+  ],
+  "from": "turn 2",
+  "tok": "=D2/4046.86"
+ },
+ {
+  "fid": "f7",
+  "claim": "OBJECTID :: - **Column order and extra columns.** `OBJECTID`, `DA_ID`, `Shape_Length`, `Shape_Area` all get dropped.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MS4_AnnualRpt_Tbl3-2_2024_kd_v3.xlsx",
+    "sheet": "paste_from_pro",
+    "a": "A1",
+    "v": "OBJECTID",
+    "line": 125
+   },
+   {
+    "file": "RZ-2024-0117 notification list.xlsx",
+    "sheet": "paste",
+    "a": "A1",
+    "v": "OBJECTID",
+    "line": 4
+   },
+   {
+    "file": "RZ2024_0117_owners_export.xlsx",
+    "sheet": "RZ2024_0117_owners_export",
+    "a": "A1",
+    "v": "OBJECTID",
+    "line": 4
+   }
+  ],
+  "from": "turn 2",
+  "tok": "OBJECTID"
+ },
+ {
+  "fid": "f8",
+  "claim": "DA_ID :: - **Column order and extra columns.** `OBJECTID`, `DA_ID`, `Shape_Length`, `Shape_Area` all get dropped.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MS4_AnnualRpt_Tbl3-2_2024_kd_v3.xlsx",
+    "sheet": "paste_from_pro",
+    "a": "B1",
+    "v": "DA_ID",
+    "line": 126
+   }
+  ],
+  "from": "turn 2",
+  "tok": "DA_ID"
+ },
+ {
+  "fid": "f9",
+  "claim": "Shape_Length :: - **Column order and extra columns.** `OBJECTID`, `DA_ID`, `Shape_Length`, `Shape_Area` all get dropped.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MS4_AnnualRpt_Tbl3-2_2024_kd_v3.xlsx",
+    "sheet": "paste_from_pro",
+    "a": "F1",
+    "v": "Shape_Length",
+    "line": 130
+   },
+   {
+    "file": "RZ-2024-0117 notification list.xlsx",
+    "sheet": "paste",
+    "a": "S1",
+    "v": "Shape_Length",
+    "line": 22
+   },
+   {
+    "file": "RZ2024_0117_owners_export.xlsx",
+    "sheet": "RZ2024_0117_owners_export",
+    "a": "S1",
+    "v": "Shape_Length",
+    "line": 22
+   }
+  ],
+  "from": "turn 2",
+  "tok": "Shape_Length"
+ },
+ {
+  "fid": "f10",
+  "claim": "Shape_Area :: - **Column order and extra columns.** `OBJECTID`, `DA_ID`, `Shape_Length`, `Shape_Area` all get dropped.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MS4_AnnualRpt_Tbl3-2_2024_kd_v3.xlsx",
+    "sheet": "paste_from_pro",
+    "a": "G1",
+    "v": "Shape_Area",
+    "line": 131
+   },
+   {
+    "file": "RZ-2024-0117 notification list.xlsx",
+    "sheet": "paste",
+    "a": "T1",
+    "v": "Shape_Area",
+    "line": 23
+   },
+   {
+    "file": "RZ2024_0117_owners_export.xlsx",
+    "sheet": "RZ2024_0117_owners_export",
+    "a": "T1",
+    "v": "Shape_Area",
+    "line": 23
+   }
+  ],
+  "from": "turn 2",
+  "tok": "Shape_Area"
+ },
+ {
+  "fid": "f11",
+  "claim": "219 :: That's why OF-001 comes out at 219 acres instead of 412; the 2019 polygon for that one is roughly half the current one, Public Works extended it up past the Route 9 interchange in 2022 and never told anybody.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ZONING_COMPLAINTS.csv",
+    "line": 2315
+   }
+  ],
+  "from": "turn 3",
+  "tok": "219"
+ },
+ {
+  "fid": "f12",
+  "claim": "12-34-567-890 :: Parcel IDs are the classic — assessor writes them `12-34-567-890`, our GIS layer stores them with no dashes, and the permit system pads them differently again.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CAMA_EXTRACT_20240901.TXT",
+    "line": 3
+   }
+  ],
+  "from": "turn 4",
+  "tok": "12-34-567-890"
+ },
+ {
+  "fid": "f13",
+  "claim": "ZC-2024-08 500ft owners.xlsx :: `ZC-2024-08 500ft owners.xlsx` is what actually went back to Planning last month — and you'll see the PINs in that one have the dashes stripped, because that's the form our GIS layer stores them in.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "ZC-2024-08 500ft owners.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 5",
+  "tok": "ZC-2024-08 500ft owners.xlsx"
+ },
+ {
+  "fid": "f14",
+  "claim": "diameter :: I built it off the culvert form and left the `diameter` question in, and it was marked required.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "survey",
+    "a": "B9",
+    "v": "diameter",
+    "line": 39
+   }
+  ],
+  "from": "turn 10",
+  "tok": "diameter",
+  "also": [
+   "turn 17",
+   "summary line 58",
+   "summary line 61"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "213 :: Right now the only record of my judgment on those 213 records is a column on a tab nobody opened.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ZONING_COMPLAINTS.csv",
+    "line": 2309
+   }
+  ],
+  "from": "turn 11",
+  "tok": "213",
+  "also": [
+   "turn 12",
+   "turn 16",
+   "turn 17",
+   "summary line 90",
+   "summary line 100"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "STATUS :: Note `STATUS` has about fifteen spellings of four states, `INSPECTOR` is DW/dw/D.W./blank, parcel numbers are blank a third of the time and occasionally typed without dashes, and there are two date columns as text.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ZONING_COMPLAINTS.csv",
+    "line": 2095
+   }
+  ],
+  "from": "turn 12",
+  "tok": "STATUS",
+  "also": [
+   "summary line 67",
+   "summary line 76",
+   "summary line 106"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "INSPECTOR :: Note `STATUS` has about fifteen spellings of four states, `INSPECTOR` is DW/dw/D.W./blank, parcel numbers are blank a third of the time and occasionally typed without dashes, and there are two date columns as text.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "survey",
+    "a": "B17",
+    "v": "inspector",
+    "line": 73
+   }
+  ],
+  "from": "turn 12",
+  "tok": "INSPECTOR",
+  "also": [
+   "summary line 107"
+  ]
+ },
+ {
+  "fid": "f18",
+  "claim": "241 :: First, the export is **241 records, not 213**.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ZONING_COMPLAINTS.csv",
+    "line": 2337
+   }
+  ],
+  "from": "turn 12",
+  "tok": "241",
+  "also": [
+   "turn 13",
+   "turn 16",
+   "turn 17",
+   "summary line 65",
+   "summary line 66",
+   "summary line 101"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "culvert_inspection_XLSForm_v4.xlsx :: - **`culvert_inspection_XLSForm_v4.xlsx`** — target, but only for *shape*.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "culvert_inspection_XLSForm_v4.xlsx",
+  "also": [
+   "turn 17",
+   "summary line 56"
+  ]
+ },
+ {
+  "fid": "f20",
+  "claim": "relevant :: Duplicate list_name, a field name with a space or over 31 characters, a `relevant` expression pointing at a question that isn't there — Connect will yell.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "survey",
+    "a": "G1",
+    "v": "relevant",
+    "line": 10
+   }
+  ],
+  "from": "turn 14",
+  "tok": "relevant",
+  "also": [
+   "summary line 93"
+  ]
+ },
+ {
+  "fid": "f21",
+  "claim": "44 :: At 8:31 I don't have the path yet — Dale doesn't give it to me until 8:44.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ZONING_COMPLAINTS.csv",
+    "line": 2140
+   },
+   {
+    "file": "teams_dale_20240819.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 15",
+  "tok": "44"
+ },
+ {
+  "fid": "f22",
+  "claim": "45 :: The thing that would stop me firing it from the thread at 8:45 isn't laziness, it's that I've never opened that accdb.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ZONING_COMPLAINTS.csv",
+    "line": 2141
+   },
+   {
+    "file": "tabulate_intersect_2024_export.csv",
+    "line": 125
+   },
+   {
+    "file": "teams_dale_20240819.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 15",
+  "tok": "45",
+  "also": [
+   "turn 15",
+   "turn 17"
+  ]
+ },
+ {
+  "fid": "f23",
+  "claim": "teams_dale_20240819.txt :: **Files, per his own labelling:** `teams_dale_20240819.txt` = reference (the ask, not material — the requirements live here: two photos, back to 2016); `ZONING_COMPLAINTS.csv` = starting material (the only thing that gets read and transform",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "teams_dale_20240819.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 17",
+  "tok": "teams_dale_20240819.txt"
+ },
+ {
+  "fid": "f24",
+  "claim": "ZONING_COMPLAINTS.csv :: **Files, per his own labelling:** `teams_dale_20240819.txt` = reference (the ask, not material — the requirements live here: two photos, back to 2016); `ZONING_COMPLAINTS.csv` = starting material (the only thing that gets read and transform",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "ZONING_COMPLAINTS.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 17",
+  "tok": "ZONING_COMPLAINTS.csv",
+  "also": [
+   "summary line 65"
+  ]
+ },
+ {
+  "fid": "f25",
+  "claim": "material :: Any culvert question (`material`, `diameter`, `length_ft`, `cond`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "survey",
+    "a": "B8",
+    "v": "material",
+    "line": 35
+   }
+  ],
+  "from": "summary line 58",
+  "tok": "material"
+ },
+ {
+  "fid": "f26",
+  "claim": "length_ft :: Any culvert question (`material`, `diameter`, `length_ft`, `cond`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "survey",
+    "a": "B10",
+    "v": "length_ft",
+    "line": 45
+   }
+  ],
+  "from": "summary line 58",
+  "tok": "length_ft"
+ },
+ {
+  "fid": "f27",
+  "claim": "cond :: Any culvert question (`material`, `diameter`, `length_ft`, `cond`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "survey",
+    "a": "B11",
+    "v": "cond",
+    "line": 48
+   }
+  ],
+  "from": "summary line 58",
+  "tok": "cond"
+ },
+ {
+  "fid": "f28",
+  "claim": "defects :: `defects`, `blocked`, `road_name`, `struct_id`, `milepost`) or any culvert choice list",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "survey",
+    "a": "B12",
+    "v": "defects",
+    "line": 52
+   }
+  ],
+  "from": "summary line 59",
+  "tok": "defects"
+ },
+ {
+  "fid": "f29",
+  "claim": "blocked :: `defects`, `blocked`, `road_name`, `struct_id`, `milepost`) or any culvert choice list",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "survey",
+    "a": "B13",
+    "v": "blocked",
+    "line": 57
+   }
+  ],
+  "from": "summary line 59",
+  "tok": "blocked"
+ },
+ {
+  "fid": "f30",
+  "claim": "road_name :: `defects`, `blocked`, `road_name`, `struct_id`, `milepost`) or any culvert choice list",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "survey",
+    "a": "B6",
+    "v": "road_name",
+    "line": 27
+   }
+  ],
+  "from": "summary line 59",
+  "tok": "road_name"
+ },
+ {
+  "fid": "f31",
+  "claim": "struct_id :: `defects`, `blocked`, `road_name`, `struct_id`, `milepost`) or any culvert choice list",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "survey",
+    "a": "B5",
+    "v": "struct_id",
+    "line": 23
+   }
+  ],
+  "from": "summary line 59",
+  "tok": "struct_id"
+ },
+ {
+  "fid": "f32",
+  "claim": "milepost :: `defects`, `blocked`, `road_name`, `struct_id`, `milepost`) or any culvert choice list",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "survey",
+    "a": "B7",
+    "v": "milepost",
+    "line": 32
+   }
+  ],
+  "from": "summary line 59",
+  "tok": "milepost"
+ },
+ {
+  "fid": "f33",
+  "claim": "cul_material :: (`cul_material`, `condition`, `defect`, `road`, `yn`) surviving into the output is a failure.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "choices",
+    "a": "A2",
+    "v": "cul_material",
+    "line": 98
+   },
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "choices",
+    "a": "A3",
+    "v": "cul_material",
+    "line": 101
+   },
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "choices",
+    "a": "A4",
+    "v": "cul_material",
+    "line": 104
+   },
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "choices",
+    "a": "A5",
+    "v": "cul_material",
+    "line": 107
+   },
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "choices",
+    "a": "A6",
+    "v": "cul_material",
+    "line": 110
+   }
+  ],
+  "from": "summary line 60",
+  "tok": "cul_material"
+ },
+ {
+  "fid": "f34",
+  "claim": "condition :: (`cul_material`, `condition`, `defect`, `road`, `yn`) surviving into the output is a failure.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "choices",
+    "a": "A7",
+    "v": "condition",
+    "line": 113
+   },
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "choices",
+    "a": "A8",
+    "v": "condition",
+    "line": 116
+   },
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "choices",
+    "a": "A9",
+    "v": "condition",
+    "line": 119
+   },
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "choices",
+    "a": "A10",
+    "v": "condition",
+    "line": 122
+   },
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "choices",
+    "a": "A11",
+    "v": "condition",
+    "line": 125
+   }
+  ],
+  "from": "summary line 60",
+  "tok": "condition"
+ },
+ {
+  "fid": "f35",
+  "claim": "defect :: (`cul_material`, `condition`, `defect`, `road`, `yn`) surviving into the output is a failure.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "choices",
+    "a": "A12",
+    "v": "defect",
+    "line": 128
+   },
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "choices",
+    "a": "A13",
+    "v": "defect",
+    "line": 131
+   },
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "choices",
+    "a": "A14",
+    "v": "defect",
+    "line": 134
+   },
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "choices",
+    "a": "A15",
+    "v": "defect",
+    "line": 137
+   },
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "choices",
+    "a": "A16",
+    "v": "defect",
+    "line": 140
+   },
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "choices",
+    "a": "A17",
+    "v": "defect",
+    "line": 143
+   }
+  ],
+  "from": "summary line 60",
+  "tok": "defect"
+ },
+ {
+  "fid": "f36",
+  "claim": ". > 0 and . < 200 :: `. > 0 and . < 200` constraint, ran fourteen months, and the hosted layer now holds ~1,400 records",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "survey",
+    "a": "H9",
+    "v": ". > 0 and . < 200",
+    "line": 43
+   }
+  ],
+  "from": "summary line 62",
+  "tok": ". > 0 and . < 200"
+ },
+ {
+  "fid": "f37",
+  "claim": "JUNK VEHICLES :: / `JUNK VEHICLES` / `junk car`; `grass` / `high grass` / `weeds` / `tall grass/weeds`) are ~60% of",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ZONING_COMPLAINTS.csv",
+    "line": 2127
+   },
+   {
+    "file": "ZONING_COMPLAINTS.csv",
+    "line": 2175
+   },
+   {
+    "file": "ZONING_COMPLAINTS.csv",
+    "line": 2209
+   },
+   {
+    "file": "ZONING_COMPLAINTS.csv",
+    "line": 2238
+   }
+  ],
+  "from": "summary line 75",
+  "tok": "JUNK VEHICLES"
+ },
+ {
+  "fid": "f38",
+  "claim": "60 :: / `JUNK VEHICLES` / `junk car`; `grass` / `high grass` / `weeds` / `tall grass/weeds`) are ~60% of",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ZONING_COMPLAINTS.csv",
+    "line": 2156
+   },
+   {
+    "file": "tabulate_intersect_2024_export.csv",
+    "line": 129
+   }
+  ],
+  "from": "summary line 75",
+  "tok": "60"
+ },
+ {
+  "fid": "f39",
+  "claim": "list_name :: `list_name` collisions, no field name with a space or over 31 characters, no `relevant` expression",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "culvert_inspection_XLSForm_v4.xlsx",
+    "sheet": "choices",
+    "a": "A1",
+    "v": "list_name",
+    "line": 95
+   }
+  ],
+  "from": "summary line 93",
+  "tok": "list_name"
+ },
+ {
+  "fid": "f40",
+  "claim": "15 :: - **The CSV's other columns are dirty too and are not the ask:** `STATUS` has ~15 spellings of four",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RZ-2024-0117 notification list.xlsx",
+    "sheet": "paste",
+    "a": "A16",
+    "v": "15",
+    "line": 273
+   },
+   {
+    "file": "RZ2024_0117_owners_export.xlsx",
+    "sheet": "RZ2024_0117_owners_export",
+    "a": "A16",
+    "v": "15",
+    "line": 273
+   }
+  ],
+  "from": "summary line 106",
+  "tok": "15"
+ },
+ {
+  "fid": "f41",
+  "claim": "PARCEL :: states, `INSPECTOR` is DW/dw/D.W./blank, `PARCEL` is blank about a third of the time and sometimes",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ZC-2024-08 500ft owners.xlsx",
+    "sheet": "500ft",
+    "a": "A4",
+    "v": "PARCEL",
+    "line": 6
+   }
+  ],
+  "from": "summary line 107",
+  "tok": "PARCEL"
+ }
+]

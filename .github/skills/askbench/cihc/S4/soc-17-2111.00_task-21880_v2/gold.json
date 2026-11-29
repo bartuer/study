@@ -1,0 +1,193 @@
+[
+ {
+  "qid": "s4-person",
+  "query": "Which incidents involved K. Ramsey between 2024-12-01 and 2025-07-31, per the FY25 incident log and the Origami export?",
+  "why": "S4 time-keyed person join, window 2024-12-01..2025-07-31",
+  "sql": "SELECT i.rowid AS _row_i, o.rowid AS _row_o, i.employee, i.injury_type, i.body_part, o.injuredpartyname, o.eventdate, o.eventid, o.natureofinjury FROM incident_log_fy25_working_copy_xlsx_incidents_fy25 i JOIN origami_export_incidents_20250908_csv o ON trim(i.employee)=trim(o.injuredpartyname) WHERE trim(i.employee)='K. Ramsey' AND i.date_of_incident BETWEEN '2024-12-01' AND '2025-07-31' AND o.eventdate BETWEEN '2024-12-01' AND '2025-07-31'",
+  "files": [
+   "Incident Log FY25 - working copy.xlsx",
+   "origami_export_incidents_20250908.csv"
+  ],
+  "tables": [
+   "incident_log_fy25_working_copy_xlsx_incidents_fy25",
+   "origami_export_incidents_20250908_csv"
+  ],
+  "rows": 15,
+  "addr": [
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "G18",
+    "v": "K. Ramsey"
+   },
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "I18",
+    "v": "Burn - thermal"
+   },
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "J18",
+    "v": "Hand - L"
+   },
+   {
+    "file": "origami_export_incidents_20250908.csv",
+    "tbl": 1,
+    "r": 14,
+    "c": 9,
+    "v": "K. Ramsey"
+   },
+   {
+    "file": "origami_export_incidents_20250908.csv",
+    "tbl": 1,
+    "r": 14,
+    "c": 2,
+    "v": "2025-05-04"
+   },
+   {
+    "file": "origami_export_incidents_20250908.csv",
+    "tbl": 1,
+    "r": 14,
+    "c": 1,
+    "v": "INC-104555"
+   },
+   {
+    "file": "origami_export_incidents_20250908.csv",
+    "tbl": 1,
+    "r": 14,
+    "c": 10,
+    "v": "BURN-CHEM"
+   },
+   {
+    "file": "origami_export_incidents_20250908.csv",
+    "tbl": 1,
+    "r": 18,
+    "c": 9,
+    "v": "K. Ramsey"
+   },
+   {
+    "file": "origami_export_incidents_20250908.csv",
+    "tbl": 1,
+    "r": 18,
+    "c": 2,
+    "v": "2025-06-06"
+   },
+   {
+    "file": "origami_export_incidents_20250908.csv",
+    "tbl": 1,
+    "r": 18,
+    "c": 1,
+    "v": "INC-104271"
+   },
+   {
+    "file": "origami_export_incidents_20250908.csv",
+    "tbl": 1,
+    "r": 18,
+    "c": 10,
+    "v": "STS"
+   },
+   {
+    "file": "origami_export_incidents_20250908.csv",
+    "tbl": 1,
+    "r": 23,
+    "c": 9,
+    "v": "K. Ramsey"
+   },
+   {
+    "file": "origami_export_incidents_20250908.csv",
+    "tbl": 1,
+    "r": 23,
+    "c": 2,
+    "v": "2025-07-01"
+   },
+   {
+    "file": "origami_export_incidents_20250908.csv",
+    "tbl": 1,
+    "r": 23,
+    "c": 1,
+    "v": "INC-104758"
+   },
+   {
+    "file": "origami_export_incidents_20250908.csv",
+    "tbl": 1,
+    "r": 23,
+    "c": 10,
+    "v": "STS"
+   },
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "G21",
+    "v": "K. Ramsey"
+   },
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "I21",
+    "v": "Foreign body in eye"
+   },
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "J21",
+    "v": "Finger - R index"
+   },
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "G24",
+    "v": "K. Ramsey"
+   },
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "I24",
+    "v": "Struck by"
+   },
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "J24",
+    "v": "Eye - R"
+   },
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "G30",
+    "v": "K. Ramsey"
+   },
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "I30",
+    "v": "Puncture"
+   },
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "J30",
+    "v": "Left hand"
+   },
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "G39",
+    "v": "K. Ramsey"
+   },
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "I39",
+    "v": "Laceration"
+   },
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "J39",
+    "v": "Back - lower"
+   }
+  ]
+ }
+]

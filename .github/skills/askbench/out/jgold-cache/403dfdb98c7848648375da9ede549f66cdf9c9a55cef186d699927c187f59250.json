@@ -1,0 +1,19 @@
+{
+ "questions": [
+  {
+   "query": "werner 4471902 - pull every tab that has this account.",
+   "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.acct AS csv_acct, a.name AS csv_name, a.dis_dt AS csv_disch, a.fc AS csv_fin_class, a.tot_chg AS csv_total_chg, a.bill_stat AS csv_bill_stat, b.acct AS tracker_acct, b.patient AS tracker_patient, b.disch_dt AS tracker_disch, b.fin_class AS tracker_fin_class, b.total_chg AS tracker_total_chg, b.reason AS tracker_reason, b.notes AS tracker_notes FROM unbilled_1_11_24_csv a JOIN unbilled_tracker_master_copy_xlsx_2024_01_04_unbilled b ON upper(replace(replace(a.name,' ',''),',','')) = upper(replace(replace(b.patient,' ',''),',','')) WHERE upper(a.name) LIKE '%WERNER%' OR upper(b.patient) LIKE '%WERNER%' OR a.acct = 4471902 OR b.acct = 4471902",
+   "why": "Matches the Werner/4471902 account across the UNBILLED 1-11-24 extract and the Unbilled Tracker MASTER tab; neither file alone shows both the billing status and the tracker reason/notes."
+  },
+  {
+   "query": "For the Werner account, does the total charge on the unbilled list match what's on the tracker tab?",
+   "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.name AS csv_name, a.acct AS csv_acct, a.tot_chg AS csv_total_chg, b.patient AS tracker_patient, b.acct AS tracker_acct, b.total_chg AS tracker_total_chg, a.fc AS csv_fin_class, b.fin_class AS tracker_fin_class FROM unbilled_1_11_24_csv a JOIN unbilled_tracker_master_copy_xlsx_2024_01_04_unbilled b ON upper(replace(replace(a.name,' ',''),',','')) = upper(replace(replace(b.patient,' ',''),',','')) WHERE a.tot_chg <> b.total_chg OR a.acct <> b.acct",
+   "why": "Compares total charges and account numbers for the same patient between the CSV extract and the tracker workbook, which requires both files."
+  },
+  {
+   "query": "Which patients appear on both the 1-11-24 unbilled list and the 2024-01-04 tracker tab, and what reason is logged for each?",
+   "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.name AS csv_name, a.acct AS csv_acct, a.bill_stat AS csv_bill_stat, a.last_note_dt AS csv_last_note, b.patient AS tracker_patient, b.reason AS tracker_reason, b.days AS tracker_days, b.notes AS tracker_notes FROM unbilled_1_11_24_csv a JOIN unbilled_tracker_master_copy_xlsx_2024_01_04_unbilled b ON upper(replace(replace(a.name,' ',''),',','')) = upper(replace(replace(b.patient,' ',''),',','')) ORDER BY a.name",
+   "why": "Links the daily unbilled CSV bill status to the tracker's hold reason/notes for the same patient; each file holds only half of that picture."
+  }
+ ]
+}

@@ -1,0 +1,734 @@
+[
+ {
+  "fid": "f1",
+  "claim": "plat_intake_tracking.xlsx :: Two things I'm curious about: what does a row in `plat_intake_tracking.xlsx` actually look like once you've marked it done, and is that the only spreadsheet in your week, or are there others?",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "plat_intake_tracking.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 2",
+  "tok": "plat_intake_tracking.xlsx",
+  "also": [
+   "turn 12",
+   "turn 13"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "done 4/11 :: The \"CL Done\" column has a `done 4/11` in it where somebody typed a date instead of a y.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "plat_intake_tracking - Copy.xlsx",
+    "sheet": "2024 Plats",
+    "a": "G13",
+    "v": "done 4/11",
+    "line": 137
+   },
+   {
+    "file": "plat_intake_tracking.xlsx",
+    "sheet": "2024 Plats",
+    "a": "G13",
+    "v": "done 4/11",
+    "line": 137
+   }
+  ],
+  "from": "turn 2",
+  "tok": "done 4/11",
+  "also": [
+   "turn 5"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "RoadName_Discrepancies_fromDispatch_JUNE.xlsx :: `RoadName_Discrepancies_fromDispatch_JUNE.xlsx` comes from the 911 coordinator — she runs some export out of their CAD system and mails me a sheet of names where their table and my table disagree, and I work down it deciding who's right.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "RoadName_Discrepancies_fromDispatch_JUNE.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 2",
+  "tok": "RoadName_Discrepancies_fromDispatch_JUNE.xlsx",
+  "also": [
+   "turn 13",
+   "summary line 117"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "911 :: `RoadName_Discrepancies_fromDispatch_JUNE.xlsx` comes from the 911 coordinator — she runs some export out of their CAD system and mails me a sheet of names where their table and my table disagree, and I work down it deciding who's right.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "addr_qc_v3.py",
+    "line": 3
+   }
+  ],
+  "from": "turn 2",
+  "tok": "911",
+  "also": [
+   "turn 3",
+   "turn 12",
+   "turn 13",
+   "summary line 97",
+   "summary line 100",
+   "summary line 123"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "addr_qc_errors_20240611.csv :: And `addr_qc_errors_20240611.csv` is the output of the QC script — that's not really a spreadsheet I maintain, it's a throwaway, but I open it in Excel and work off it, and there are probably forty of them sitting in my working folder becau",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "addr_qc_errors_20240611.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 2",
+  "tok": "addr_qc_errors_20240611.csv"
+ },
+ {
+  "fid": "f6",
+  "claim": "plat_intake_tracking - Copy.xlsx :: That's happened enough that there's a `plat_intake_tracking - Copy.xlsx` floating around from a Monday last fall that I've never dared delete because I'm not sure whether anything in it was ever merged back.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "plat_intake_tracking - Copy.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 4",
+  "tok": "plat_intake_tracking - Copy.xlsx"
+ },
+ {
+  "fid": "f7",
+  "claim": "12 :: Every county road flags a name mismatch because the state wants \"COUNTY ROAD 12\" and dispatch wants \"CO RD 12.\" That's hundreds of rows of the same decision, made again, by hand, by me, in June, every year.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NG911_2024Q1_WORKING.xlsx",
+    "sheet": "FATAL ONLY",
+    "a": "A6",
+    "v": "12",
+    "line": 71
+   },
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2023Q2_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "A13",
+    "v": "12",
+    "line": 228
+   },
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2024Q1_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "A13",
+    "v": "12",
+    "line": 222
+   },
+   {
+    "file": "plat_intake_tracking - Copy.xlsx",
+    "sheet": "2024 Plats",
+    "a": "F8",
+    "v": "12",
+    "line": 83
+   },
+   {
+    "file": "plat_intake_tracking.xlsx",
+    "sheet": "2024 Plats",
+    "a": "F8",
+    "v": "12",
+    "line": 83
+   }
+  ],
+  "from": "turn 9",
+  "tok": "12",
+  "also": [
+   "turn 9",
+   "summary line 118"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "612 :: The SUMMARY tab is untouched and that's the part that tells the story: 612 address points \"not within a parcel,\" 501 postal-community-differs-from-MSAG, 344 community name mismatches.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2023Q2_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "SUMMARY",
+    "a": "D13",
+    "v": "612",
+    "line": 26
+   }
+  ],
+  "from": "turn 10",
+  "tok": "612"
+ },
+ {
+  "fid": "f9",
+  "claim": "501 :: The SUMMARY tab is untouched and that's the part that tells the story: 612 address points \"not within a parcel,\" 501 postal-community-differs-from-MSAG, 344 community name mismatches.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2023Q2_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "SUMMARY",
+    "a": "D23",
+    "v": "501",
+    "line": 66
+   }
+  ],
+  "from": "turn 10",
+  "tok": "501",
+  "also": [
+   "summary line 89"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "344 :: The SUMMARY tab is untouched and that's the part that tells the story: 612 address points \"not within a parcel,\" 501 postal-community-differs-from-MSAG, 344 community name mismatches.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2023Q2_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "SUMMARY",
+    "a": "D14",
+    "v": "344",
+    "line": 30
+   }
+  ],
+  "from": "turn 10",
+  "tok": "344"
+ },
+ {
+  "fid": "f11",
+  "claim": "CO RD 12 :: You can see `CO RD 12` and `TIMBER RDG` right there, which is the fight that generates the E122s every quarter.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2023Q2_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "H82",
+    "v": "CO RD 12",
+    "line": 944
+   },
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2023Q2_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "H122",
+    "v": "CO RD 12",
+    "line": 1357
+   },
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2024Q1_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "H104",
+    "v": "CO RD 12",
+    "line": 1164
+   },
+   {
+    "file": "RoadName_Discrepancies_fromDispatch_JUNE.xlsx",
+    "sheet": "Discrepancies",
+    "a": "A2",
+    "v": "CO RD 12",
+    "line": 13
+   },
+   {
+    "file": "road name discrepancies feb.xlsx",
+    "sheet": "Sheet1",
+    "a": "A2",
+    "v": "CO RD 12",
+    "line": 13
+   }
+  ],
+  "from": "turn 12",
+  "tok": "CO RD 12"
+ },
+ {
+  "fid": "f12",
+  "claim": "TIMBER RDG :: You can see `CO RD 12` and `TIMBER RDG` right there, which is the fight that generates the E122s every quarter.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MSAG_ELLSWORTH_20240401.txt",
+    "line": 180
+   }
+  ],
+  "from": "turn 12",
+  "tok": "TIMBER RDG",
+  "also": [
+   "summary line 129"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "road name discrepancies feb.xlsx :: - `plat_intake_tracking.xlsx`, the stray `- Copy` from that Monday, `road name discrepancies feb.xlsx` next to the JUNE one so you can see I renamed the convention mid-year, `gravel addresses cedar twp for chief holub.xlsx` with the GlobalI",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "road name discrepancies feb.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "road name discrepancies feb.xlsx",
+  "also": [
+   "turn 13"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "gravel addresses cedar twp for chief holub.xlsx :: - `plat_intake_tracking.xlsx`, the stray `- Copy` from that Monday, `road name discrepancies feb.xlsx` next to the JUNE one so you can see I renamed the convention mid-year, `gravel addresses cedar twp for chief holub.xlsx` with the GlobalI",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "gravel addresses cedar twp for chief holub.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "gravel addresses cedar twp for chief holub.xlsx",
+  "also": [
+   "turn 13"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "NG911_2024Q1_WORKING.xlsx :: **Reference, genuinely open alongside** — `NG911_ERROR_REPORT_..._2024Q1_...xlsx` and `NG911_2024Q1_WORKING.xlsx` (last quarter's report and my triage of it, so I can remember which categories I decided were noise); `MSAG_ELLSWORTH_20240401",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "NG911_2024Q1_WORKING.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "NG911_2024Q1_WORKING.xlsx",
+  "also": [
+   "summary line 91"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "MSAG_ELLSWORTH_20240401.txt :: **Reference, genuinely open alongside** — `NG911_ERROR_REPORT_..._2024Q1_...xlsx` and `NG911_2024Q1_WORKING.xlsx` (last quarter's report and my triage of it, so I can remember which categories I decided were noise); `MSAG_ELLSWORTH_20240401",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "MSAG_ELLSWORTH_20240401.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "MSAG_ELLSWORTH_20240401.txt",
+  "also": [
+   "summary line 128"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "fix type :: The `fix type` column was really me asking one question: is the error a property of the *data* or a property of the *place*.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NG911_2024Q1_WORKING.xlsx",
+    "sheet": "FATAL ONLY",
+    "a": "L1",
+    "v": "fix type",
+    "line": 15
+   }
+  ],
+  "from": "turn 14",
+  "tok": "fix type"
+ },
+ {
+  "fid": "f18",
+  "claim": "90 :: Not \"here are 3,160 rows,\" but \"here are the 90 that are new since the last run, here are the 40 you fixed, here's what's unchanged.\" I've tried to build that with VLOOKUP twice and given up both times because of the OID renumbering.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2023Q2_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "A91",
+    "v": "90",
+    "line": 1029
+   },
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2024Q1_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "A91",
+    "v": "90",
+    "line": 1024
+   }
+  ],
+  "from": "turn 15",
+  "tok": "90"
+ },
+ {
+  "fid": "f19",
+  "claim": "40 :: Not \"here are 3,160 rows,\" but \"here are the 90 that are new since the last run, here are the 40 you fixed, here's what's unchanged.\" I've tried to build that with VLOOKUP twice and given up both times because of the OID renumbering.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NG911_2024Q1_WORKING.xlsx",
+    "sheet": "FATAL ONLY",
+    "a": "A17",
+    "v": "40",
+    "line": 216
+   },
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2023Q2_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "A41",
+    "v": "40",
+    "line": 518
+   },
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2024Q1_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "A41",
+    "v": "40",
+    "line": 506
+   }
+  ],
+  "from": "turn 15",
+  "tok": "40"
+ },
+ {
+  "fid": "f20",
+  "claim": "done :: And the `done` column means \"I fixed this,\" not \"I decided this was fine.\" The dismissals are only in the free-text notes and in the two lines I typed at the bottom of the sheet, and the actual authority for the biggest one — the state coor",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NG911_2024Q1_WORKING.xlsx",
+    "sheet": "FATAL ONLY",
+    "a": "M1",
+    "v": "done",
+    "line": 16
+   }
+  ],
+  "from": "turn 16",
+  "tok": "done",
+  "also": [
+   "summary line 94"
+  ]
+ },
+ {
+  "fid": "f21",
+  "claim": "NGUID :: rows by `OID`; the state report and the Q1 working file use `NGUID`",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NG911_2024Q1_WORKING.xlsx",
+    "sheet": "FATAL ONLY",
+    "a": "C1",
+    "v": "NGUID",
+    "line": 6
+   },
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2023Q2_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "C1",
+    "v": "NGUID",
+    "line": 109
+   },
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2023Q2_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "F77",
+    "v": "NGUID",
+    "line": 895
+   },
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2023Q2_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "F118",
+    "v": "NGUID",
+    "line": 1313
+   },
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2024Q1_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "C1",
+    "v": "NGUID",
+    "line": 99
+   }
+  ],
+  "from": "summary line 74",
+  "tok": "NGUID"
+ },
+ {
+  "fid": "f22",
+  "claim": "ADD003679@ellsworthcounty.gov.us :: (`ADD003679@ellsworthcounty.gov.us`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NG911_2024Q1_WORKING.xlsx",
+    "sheet": "FATAL ONLY",
+    "a": "C2",
+    "v": "ADD003679@ellsworthcounty.gov.us",
+    "line": 20
+   },
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2024Q1_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "C3",
+    "v": "ADD003679@ellsworthcounty.gov.us",
+    "line": 121
+   }
+  ],
+  "from": "summary line 75",
+  "tok": "ADD003679@ellsworthcounty.gov.us"
+ },
+ {
+  "fid": "f23",
+  "claim": "42.0 :: decimal degrees (~-93.7 / ~42.0).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NG911_2024Q1_WORKING.xlsx",
+    "sheet": "FATAL ONLY",
+    "a": "A19",
+    "v": "42",
+    "line": 243
+   },
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2023Q2_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "A43",
+    "v": "42",
+    "line": 540
+   },
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2024Q1_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "A43",
+    "v": "42",
+    "line": 528
+   }
+  ],
+  "from": "summary line 82",
+  "tok": "42.0"
+ },
+ {
+  "fid": "f24",
+  "claim": "note :: live only in the free-text `note` column and in two lines typed at the bottom of the sheet.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NG911_2024Q1_WORKING.xlsx",
+    "sheet": "FATAL ONLY",
+    "a": "N1",
+    "v": "note",
+    "line": 17
+   }
+  ],
+  "from": "summary line 95",
+  "tok": "note"
+ },
+ {
+  "fid": "f25",
+  "claim": "addr_qc_errors_20240603_rerun.csv :: - **`addr_qc_errors_20240603_rerun.csv` shares a date with the 3,160-row file but has 31 rows**,",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "addr_qc_errors_20240603_rerun.csv",
+    "line": 2
+   }
+  ],
+  "from": "summary line 103",
+  "tok": "addr_qc_errors_20240603_rerun.csv"
+ },
+ {
+  "fid": "f26",
+  "claim": "31 :: - **`addr_qc_errors_20240603_rerun.csv` shares a date with the 3,160-row file but has 31 rows**,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2023Q2_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "A32",
+    "v": "31",
+    "line": 424
+   },
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2024Q1_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "A32",
+    "v": "31",
+    "line": 416
+   },
+   {
+    "file": "plat_intake_tracking - Copy.xlsx",
+    "sheet": "2023 Plats",
+    "a": "E2",
+    "v": "31",
+    "line": 240
+   },
+   {
+    "file": "plat_intake_tracking.xlsx",
+    "sheet": "2023 Plats",
+    "a": "E2",
+    "v": "31",
+    "line": 280
+   }
+  ],
+  "from": "summary line 103",
+  "tok": "31"
+ },
+ {
+  "fid": "f27",
+  "claim": "SURFACE :: `SURFACE` is two rows with the same OID (see OID 118460 in the June 11 file).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "gravel addresses cedar twp for chief holub.xlsx",
+    "sheet": "Sheet1",
+    "a": "J1",
+    "v": "SURFACE",
+    "line": 13
+   }
+  ],
+  "from": "summary line 107",
+  "tok": "SURFACE"
+ },
+ {
+  "fid": "f28",
+  "claim": "118460 :: `SURFACE` is two rows with the same OID (see OID 118460 in the June 11 file).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "addr_qc_errors_20240611.csv",
+    "line": 105
+   },
+   {
+    "file": "addr_qc_errors_20240611.csv",
+    "line": 106
+   }
+  ],
+  "from": "summary line 107",
+  "tok": "118460"
+ },
+ {
+  "fid": "f29",
+  "claim": "11 :: `SURFACE` is two rows with the same OID (see OID 118460 in the June 11 file).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2023Q2_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "A12",
+    "v": "11",
+    "line": 219
+   },
+   {
+    "file": "NG911_ERROR_REPORT_ELLSWORTHCO_2024Q1_ACCEPTEDWITHERRORS.xlsx",
+    "sheet": "ERROR_DETAIL",
+    "a": "A12",
+    "v": "11",
+    "line": 211
+   }
+  ],
+  "from": "summary line 107",
+  "tok": "11"
+ },
+ {
+  "fid": "f30",
+  "claim": "430 :: matching strategy drops 430 rows on the countywide file.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "addr_qc_errors_20240603.csv",
+    "line": 21290
+   }
+  ],
+  "from": "summary line 110",
+  "tok": "430"
+ },
+ {
+  "fid": "f31",
+  "claim": "CAD :: and it is binding.** Where it says `CAD` (CO RD 12 / COUNTY ROAD 12) the GIS must **not** be",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RoadName_Discrepancies_fromDispatch_JUNE.xlsx",
+    "sheet": "Discrepancies",
+    "a": "G2",
+    "v": "CAD",
+    "line": 19
+   },
+   {
+    "file": "road name discrepancies feb.xlsx",
+    "sheet": "Sheet1",
+    "a": "G2",
+    "v": "CAD",
+    "line": 19
+   }
+  ],
+  "from": "summary line 118",
+  "tok": "CAD"
+ },
+ {
+  "fid": "f32",
+  "claim": "STONEGATE PKWY :: - **`STONEGATE PKWY` is not an error.** It appears as `NAME_NOT_IN_ALIAS` only because Sherry at",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "plat_intake_tracking.xlsx",
+    "sheet": "Road Names - send to CAD",
+    "a": "A6",
+    "v": "STONEGATE PKWY",
+    "line": 363
+   }
+  ],
+  "from": "summary line 122",
+  "tok": "STONEGATE PKWY"
+ },
+ {
+  "fid": "f33",
+  "claim": "DIRECTIONAL | STREETNAME | SUFFIX :: `DIRECTIONAL | STREETNAME | SUFFIX`** and uses dispatch's abbreviations (`CO RD`, `TIMBER RDG`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MSAG_ELLSWORTH_20240401.txt",
+    "line": 175
+   }
+  ],
+  "from": "summary line 129",
+  "tok": "DIRECTIONAL | STREETNAME | SUFFIX"
+ },
+ {
+  "fid": "f34",
+  "claim": "CO RD :: `DIRECTIONAL | STREETNAME | SUFFIX`** and uses dispatch's abbreviations (`CO RD`, `TIMBER RDG`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MSAG_ELLSWORTH_20240401.txt",
+    "line": 186
+   },
+   {
+    "file": "MSAG_ELLSWORTH_20240401.txt",
+    "line": 187
+   }
+  ],
+  "from": "summary line 129",
+  "tok": "CO RD"
+ },
+ {
+  "fid": "f35",
+  "claim": "HERITAGE PT :: `HERITAGE PT`), which are deliberately different from the GIS spellings.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MSAG_ELLSWORTH_20240401.txt",
+    "line": 182
+   }
+  ],
+  "from": "summary line 130",
+  "tok": "HERITAGE PT"
+ }
+]

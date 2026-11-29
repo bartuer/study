@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Facts",
+  "description": "plan 157 A.1: numeric facts mined from prose sidecars (prg-mine.sh) -> DIR/facts/facts.csv, one row per fact.  Columns follow the garage facts.csv header with source_id replaced by source (corpus-relative path), so no sources.csv is needed.  This object is the --tool-schema of the mining model call; prg-mine.sh fills source and fact_id itself and drops any row whose quote is not a verbatim substring of the chunk (no invented numbers).",
+  "type": "object",
+  "required": [
+    "rows"
+  ],
+  "properties": {
+    "rows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fact"
+      }
+    }
+  },
+  "$defs": {
+    "fact": {
+      "title": "Fact",
+      "type": "object",
+      "required": [
+        "topic",
+        "subject",
+        "metric",
+        "value",
+        "quote"
+      ],
+      "properties": {
+        "fact_id": {
+          "type": "string",
+          "description": "filled by prg-mine.sh (stable hash of source+metric+value+quote); the model may omit it"
+        },
+        "source": {
+          "type": "string",
+          "description": "corpus-relative path of the source file; filled by prg-mine.sh"
+        },
+        "topic": {
+          "type": "string",
+          "description": "broad theme, e.g. parking ratio, price, population"
+        },
+        "subject": {
+          "type": "string",
+          "description": "what the number is about, e.g. a city, district, project, unit type"
+        },
+        "metric": {
+          "type": "string",
+          "description": "the measured quantity, e.g. spaces per household"
+        },
+        "value": {
+          "type": "number",
+          "description": "the number as written (low end when the text gives a range)"
+        },
+        "value_hi": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "high end of a range; null when a single value"
+        },
+        "unit": {
+          "type": "string",
+          "description": "unit as written, e.g. %, m2, spaces/household; empty when none"
+        },
+        "period": {
+          "type": "string",
+          "description": "year / date / period the number applies to; empty when not stated"
+        },
+        "quote": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "VERBATIM span of the text (copied exactly, <= 200 chars) that contains the number"
+        }
+      }
+    }
+  }
+}

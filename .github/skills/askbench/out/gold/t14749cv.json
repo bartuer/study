@@ -1,0 +1,683 @@
+[
+ {
+  "fid": "f1",
+  "claim": "12 :: There's an FY23 tab from Universal Analytics I keep only because the Provost's office asks year-over-year questions and I have to keep explaining that UA sessions ran 8–12% higher than GA4 for the same months.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Pages and screens_ Page path and screen class.csv",
+    "line": 201
+   },
+   {
+    "file": "Queries-2024-11-05.csv",
+    "line": 69
+   }
+  ],
+  "from": "turn 1",
+  "tok": "12",
+  "also": [
+   "summary line 51"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "38.41 :: First, on **Top pages Oct**: the raw export has engagement time as `38.41` (seconds, decimal), but your tab shows `0:00:38`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Pages and screens_ Page path and screen class.csv",
+    "line": 183
+   }
+  ],
+  "from": "turn 2",
+  "tok": "38.41"
+ },
+ {
+  "fid": "f3",
+  "claim": "0:00:38 :: First, on **Top pages Oct**: the raw export has engagement time as `38.41` (seconds, decimal), but your tab shows `0:00:38`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "sheet": "Top pages Oct",
+    "a": "E4",
+    "v": "0:00:38",
+    "line": 316
+   }
+  ],
+  "from": "turn 2",
+  "tok": "0:00:38"
+ },
+ {
+  "fid": "f4",
+  "claim": "/admissions/apply :: And every month I hand-add `/admissions/apply` and `/admissions/apply/` together on a calculator to get the number I say out loud in the meeting, because the redirect was never fixed — but I leave both rows in the tab, because if I merge th",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd - Copy.xlsx",
+    "sheet": "Top pages Sep",
+    "a": "A8",
+    "v": "/admissions/apply",
+    "line": 90
+   },
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "sheet": "Top pages Oct",
+    "a": "A8",
+    "v": "/admissions/apply",
+    "line": 335
+   }
+  ],
+  "from": "turn 2",
+  "tok": "/admissions/apply",
+  "also": [
+   "turn 10",
+   "turn 13",
+   "summary line 45"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "/admissions/apply/ :: And every month I hand-add `/admissions/apply` and `/admissions/apply/` together on a calculator to get the number I say out loud in the meeting, because the redirect was never fixed — but I leave both rows in the tab, because if I merge th",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd - Copy.xlsx",
+    "sheet": "Top pages Sep",
+    "a": "A13",
+    "v": "/admissions/apply/",
+    "line": 115
+   },
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "sheet": "Top pages Oct",
+    "a": "A13",
+    "v": "/admissions/apply/",
+    "line": 360
+   }
+  ],
+  "from": "turn 2",
+  "tok": "/admissions/apply/",
+  "also": [
+   "summary line 45"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "28 :: In September I noticed July looked slightly low and worked out that he'd used GA4's default \"Last 28 days\" instead of setting the calendar month.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Pages and screens_ Page path and screen class (1).csv",
+    "line": 236
+   }
+  ],
+  "from": "turn 4",
+  "tok": "28",
+  "also": [
+   "turn 18",
+   "summary line 52"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "0:01:31 :: Average engagement time GA4 displays as \"1m 31s,\" so I retype it as `0:01:31` by hand to match the format the rest of the workbook uses.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "sheet": "Monthly Rollup FY25",
+    "a": "G8",
+    "v": "0:01:31",
+    "line": 42
+   },
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "sheet": "Top pages Oct",
+    "a": "E11",
+    "v": "0:01:31",
+    "line": 354
+   }
+  ],
+  "from": "turn 7",
+  "tok": "0:01:31",
+  "also": [
+   "turn 17"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "371,240 :: Once put 371,420 instead of 371,240 and the year-over-year on the slide was off by a few tenths of a point — nobody caught it, I caught it the next month when the running total didn't reconcile.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "sheet": "Monthly Rollup FY25",
+    "a": "B8",
+    "v": "371240",
+    "line": 37
+   },
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "sheet": "Sheet1",
+    "a": "B3",
+    "v": "371240",
+    "line": 509
+   }
+  ],
+  "from": "turn 7",
+  "tok": "371,240"
+ },
+ {
+  "fid": "f9",
+  "claim": "11 :: The `/admissions/apply` note is about rows 11 and 13, not row 4.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Pages and screens_ Page path and screen class (1).csv",
+    "line": 244
+   },
+   {
+    "file": "Pages and screens_ Page path and screen class (1).csv",
+    "line": 247
+   },
+   {
+    "file": "Queries-2024-11-05.csv",
+    "line": 65
+   },
+   {
+    "file": "Queries-2024-11-05.csv",
+    "line": 68
+   },
+   {
+    "file": "siteimprove-issues-oct.csv",
+    "line": 62
+   }
+  ],
+  "from": "turn 10",
+  "tok": "11",
+  "also": [
+   "turn 11",
+   "summary line 43"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "10 :: The dangerous case is the short export: if only 10 rows come across and I paste them over a 20-row tab, rows 11 through 21 are still last month's data and nothing about them looks wrong.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "siteimprove-issues-oct.csv",
+    "line": 61
+   },
+   {
+    "file": "siteimprove-issues-oct.csv",
+    "line": 63
+   },
+   {
+    "file": "siteimprove-issues-oct.csv",
+    "line": 65
+   },
+   {
+    "file": "siteimprove-issues-oct.csv",
+    "line": 67
+   },
+   {
+    "file": "siteimprove-issues-oct.csv",
+    "line": 68
+   },
+   {
+    "file": "siteimprove-issues-oct.csv",
+    "line": 69
+   }
+  ],
+  "from": "turn 11",
+  "tok": "10",
+  "also": [
+   "summary line 43"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "21 :: The dangerous case is the short export: if only 10 rows come across and I paste them over a 20-row tab, rows 11 through 21 are still last month's data and nothing about them looks wrong.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "siteimprove-issues-oct.csv",
+    "line": 67
+   }
+  ],
+  "from": "turn 11",
+  "tok": "21",
+  "also": [
+   "summary line 43"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "Web Traffic Monthly_FY25_v4_kd.xlsx :: `Web Traffic Monthly_FY25_v4_kd.xlsx` is the master, sitting exactly where I left it on Nov 5 — October filled in, November row says \"not run yet,\" tab still named \"Top pages Oct\" with October's twenty rows in it.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Web Traffic Monthly_FY25_v4_kd.xlsx"
+ },
+ {
+  "fid": "f13",
+  "claim": "/registrar/spring-registration :: There's also a new duplicate pair in there, `/registrar/spring-registration` and the same path with a trailing slash, and another on the nursing page — so that's three hand-additions this month instead of one, and I only find those by readi",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Pages and screens_ Page path and screen class (1).csv",
+    "line": 224
+   },
+   {
+    "file": "Pages and screens_ Page path and screen class (1).csv",
+    "line": 238
+   }
+  ],
+  "from": "turn 12",
+  "tok": "/registrar/spring-registration",
+  "also": [
+   "turn 13",
+   "summary line 45"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "siteimprove-issues-oct.csv :: `siteimprove-issues-oct.csv` I downloaded for slide 4 in October and never cleared.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "siteimprove-issues-oct.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "siteimprove-issues-oct.csv"
+ },
+ {
+  "fid": "f15",
+  "claim": "/academics/nursing/bsn :: The November export is 25 rows with three trailing-slash pairs (`/registrar/spring-registration`, `/academics/nursing/bsn`, `/admissions/apply`), the master still says \"not run yet\" for Nov, and the Copy is September-state with its own \"Top",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd - Copy.xlsx",
+    "sheet": "Top pages Sep",
+    "a": "A12",
+    "v": "/academics/nursing/bsn",
+    "line": 110
+   },
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "sheet": "Top pages Oct",
+    "a": "A12",
+    "v": "/academics/nursing/bsn",
+    "line": 355
+   }
+  ],
+  "from": "turn 13",
+  "tok": "/academics/nursing/bsn",
+  "also": [
+   "summary line 45"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "25 :: The November export is 25 rows with three trailing-slash pairs (`/registrar/spring-registration`, `/academics/nursing/bsn`, `/admissions/apply`), the master still says \"not run yet\" for Nov, and the Copy is September-state with its own \"Top",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "siteimprove-issues-oct.csv",
+    "line": 68
+   }
+  ],
+  "from": "turn 13",
+  "tok": "25",
+  "also": [
+   "turn 17",
+   "turn 18",
+   "summary line 43"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "/(not set) :: `/(not set)`, `/index.php` and the `fbclid` row are junk that stays.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd - Copy.xlsx",
+    "sheet": "Top pages Sep",
+    "a": "A22",
+    "v": "/(not set)",
+    "line": 160
+   },
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "sheet": "Top pages Oct",
+    "a": "A22",
+    "v": "/(not set)",
+    "line": 405
+   }
+  ],
+  "from": "turn 17",
+  "tok": "/(not set)",
+  "also": [
+   "summary line 46"
+  ]
+ },
+ {
+  "fid": "f18",
+  "claim": "/index.php :: `/(not set)`, `/index.php` and the `fbclid` row are junk that stays.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd - Copy.xlsx",
+    "sheet": "Top pages Sep",
+    "a": "A14",
+    "v": "/index.php",
+    "line": 120
+   },
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "sheet": "Top pages Oct",
+    "a": "A14",
+    "v": "/index.php",
+    "line": 365
+   }
+  ],
+  "from": "turn 17",
+  "tok": "/index.php",
+  "also": [
+   "summary line 46"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "Event count :: `Event count`, `Key events`, `Total revenue` are dropped from **this** tab.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Pages and screens_ Page path and screen class (1).csv",
+    "line": 222
+   },
+   {
+    "file": "Pages and screens_ Page path and screen class.csv",
+    "line": 182
+   }
+  ],
+  "from": "summary line 39",
+  "tok": "Event count",
+  "also": [
+   "summary line 39"
+  ]
+ },
+ {
+  "fid": "f20",
+  "claim": "36.88 :: `36.88`) and must land as `0:00:36`-style text**, matching two years of prior rows.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Pages and screens_ Page path and screen class (1).csv",
+    "line": 223
+   }
+  ],
+  "from": "summary line 41",
+  "tok": "36.88"
+ },
+ {
+  "fid": "f21",
+  "claim": "/registrar/spring-registration/ :: - **Trailing-slash duplicate pairs must stay SEPARATE in the tab.** November has three: `/registrar/spring-registration` + `/registrar/spring-registration/`, `/admissions/apply` + `/admissions/apply/`, `/academics/nursing/bsn` + `/academics",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Pages and screens_ Page path and screen class (1).csv",
+    "line": 238
+   }
+  ],
+  "from": "summary line 45",
+  "tok": "/registrar/spring-registration/"
+ },
+ {
+  "fid": "f22",
+  "claim": "/directory/ :: They are combined **only** for the slide — and combining changes ranking (combined spring-registration ≈ 82,320, ahead of `/directory/`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd - Copy.xlsx",
+    "sheet": "Top pages Sep",
+    "a": "A5",
+    "v": "/directory/",
+    "line": 74
+   },
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "sheet": "Top pages Oct",
+    "a": "A5",
+    "v": "/directory/",
+    "line": 318
+   }
+  ],
+  "from": "summary line 45",
+  "tok": "/directory/"
+ },
+ {
+  "fid": "f23",
+  "claim": "/?fbclid=IwAR2 :: - **Junk-looking rows stay.** `/(not set)`, `/index.php`, `/?fbclid=IwAR2`, `/calendar?view=month` are real export rows and are kept in the tab even though nobody can explain `/(not set)`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd - Copy.xlsx",
+    "sheet": "Top pages Sep",
+    "a": "A19",
+    "v": "/?fbclid=IwAR2",
+    "line": 145
+   },
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "sheet": "Top pages Oct",
+    "a": "A19",
+    "v": "/?fbclid=IwAR2",
+    "line": 390
+   }
+  ],
+  "from": "summary line 46",
+  "tok": "/?fbclid=IwAR2"
+ },
+ {
+  "fid": "f24",
+  "claim": "Pages and screens_ Page path and screen class.csv :: The only surviving October copy is `Pages and screens_ Page path and screen class.csv` in the same folder.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Pages and screens_ Page path and screen class.csv",
+    "line": 2
+   }
+  ],
+  "from": "summary line 48",
+  "tok": "Pages and screens_ Page path and screen class.csv"
+ },
+ {
+  "fid": "f25",
+  "claim": "Web Traffic Monthly_FY25_v4_kd - Copy.xlsx :: - **Two nearly identical workbooks in the folder.** `Web Traffic Monthly_FY25_v4_kd - Copy.xlsx` is September-state with a `Top pages Sep` tab, unmarked as stale, created when the master was locked.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd - Copy.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 50",
+  "tok": "Web Traffic Monthly_FY25_v4_kd - Copy.xlsx"
+ },
+ {
+  "fid": "f26",
+  "claim": "Jul-24 :: - **Rows that look complete but are not:** `Jul-24` in the rollup is a 28-day figure (colleague used GA4's default range), unmarked.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd - Copy.xlsx",
+    "sheet": "Monthly Rollup FY25",
+    "a": "A5",
+    "v": "Jul-24",
+    "line": 14
+   },
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "sheet": "Monthly Rollup FY25",
+    "a": "A5",
+    "v": "Jul-24",
+    "line": 14
+   },
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "sheet": "nursing ask 9-12",
+    "a": "A11",
+    "v": "Jul-24",
+    "line": 463
+   }
+  ],
+  "from": "summary line 52",
+  "tok": "Jul-24"
+ },
+ {
+  "fid": "f27",
+  "claim": "YTD :: - **`YTD` row sums users across months** — the user knows this is double-counting people and has told a colleague twice; it is still there.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd - Copy.xlsx",
+    "sheet": "Monthly Rollup FY25",
+    "a": "A10",
+    "v": "YTD",
+    "line": 38
+   },
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "sheet": "Monthly Rollup FY25",
+    "a": "A11",
+    "v": "YTD",
+    "line": 46
+   }
+  ],
+  "from": "summary line 53",
+  "tok": "YTD"
+ },
+ {
+  "fid": "f28",
+  "claim": "=SUM(B5:B8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "sheet": "Monthly Rollup FY25",
+    "a": "B11",
+    "v": "=SUM(B5:B8)",
+    "line": 47,
+    "f": "SUM(B5:B8)"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=SUM(B5:B8)"
+ },
+ {
+  "fid": "f29",
+  "claim": "=SUM(C5:C8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "sheet": "Monthly Rollup FY25",
+    "a": "C11",
+    "v": "=SUM(C5:C8)",
+    "line": 48,
+    "f": "SUM(C5:C8)"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=SUM(C5:C8)"
+ },
+ {
+  "fid": "f30",
+  "claim": "=B3/B4-1",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd - Copy.xlsx",
+    "sheet": "Sheet1",
+    "a": "B5",
+    "v": "=B3/B4-1",
+    "line": 196,
+    "f": "B3/B4-1"
+   },
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "sheet": "Sheet1",
+    "a": "B5",
+    "v": "=B3/B4-1",
+    "line": 511,
+    "f": "B3/B4-1"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B3/B4-1",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f31",
+  "claim": "=B8/B9-1",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd.xlsx",
+    "sheet": "Sheet1",
+    "a": "B10",
+    "v": "=B8/B9-1",
+    "line": 515,
+    "f": "B8/B9-1"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B8/B9-1"
+ },
+ {
+  "fid": "f32",
+  "claim": "=SUM(B5:B7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd - Copy.xlsx",
+    "sheet": "Monthly Rollup FY25",
+    "a": "B10",
+    "v": "=SUM(B5:B7)",
+    "line": 39,
+    "f": "SUM(B5:B7)"
+   }
+  ],
+  "from": "tool_call 9",
+  "tok": "=SUM(B5:B7)"
+ },
+ {
+  "fid": "f33",
+  "claim": "=SUM(C5:C7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Web Traffic Monthly_FY25_v4_kd - Copy.xlsx",
+    "sheet": "Monthly Rollup FY25",
+    "a": "C10",
+    "v": "=SUM(C5:C7)",
+    "line": 40,
+    "f": "SUM(C5:C7)"
+   }
+  ],
+  "from": "tool_call 9",
+  "tok": "=SUM(C5:C7)"
+ }
+]

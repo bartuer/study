@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc25_task-1752-q1",
+    "jclass": "J1",
+    "query": "Which camp registrants are already on the recruiting contact list, and what graduation year, position, payment status, player phone, and parent contact are recorded for each?",
+    "sql": "SELECT b.rowid AS _row_b, c.rowid AS _row_c, b.name, b.grad, b.pos, b.paid, b.email, c.first_name, c.last_name, c.grad_year, c.primary_position, c.player_cell, c.parent_guardian_name, c.parent_email, c.parent_cell FROM recruiting_board_24_25_xlsx_sheet1 AS b JOIN camp_registrations_export_060824_csv AS c ON lower(b.email) = lower(c.player_email) ORDER BY b.name"
+  }
+]

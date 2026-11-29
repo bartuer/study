@@ -1,0 +1,19 @@
+{
+ "questions": [
+  {
+   "query": "Which wells sit within a mile of 36.7538, -120.4702? List each one with its 2020 March depth-to-water from the archive.",
+   "sql": "SELECT wi.rowid AS _row_wi, a20.rowid AS _row_a20, wi.local_id, wi.latitude, wi.longitude, a20.date, a20.depth_to_water FROM gw_levels_master_v3_xlsx_well_info wi JOIN gw_levels_2015_2020_archive_xls_2020 a20 ON a20.local_name = wi.local_id WHERE (69.0 * (wi.latitude - 36.7538)) * (69.0 * (wi.latitude - 36.7538)) + (55.2 * (wi.longitude - (-120.4702))) * (55.2 * (wi.longitude - (-120.4702))) <= 1.0 ORDER BY wi.local_id, a20.date",
+   "why": "Coordinates live only in GW_Levels_MASTER_v3.xlsx Well Info while the DTW readings live only in the 2020 sheet of the archive workbook."
+  },
+  {
+   "query": "For the wells within a mile of 36.7538, -120.4702, give me their 2015 through 2020 DTW history all in one list.",
+   "sql": "SELECT wi.rowid AS _row_wi, a.rowid AS _row_a, wi.local_id, wi.latitude, wi.longitude, a.meas_date, a.dtw_ft FROM gw_levels_master_v3_xlsx_well_info wi JOIN gw_levels_2015_2020_archive_xls_2015 a ON a.site = wi.local_id WHERE (69.0 * (wi.latitude - 36.7538)) * (69.0 * (wi.latitude - 36.7538)) + (55.2 * (wi.longitude + 120.4702)) * (55.2 * (wi.longitude + 120.4702)) <= 1.0 ORDER BY wi.local_id, a.meas_date",
+   "why": "Needs the master well-info coordinates (one file) joined to the archive workbook's yearly DTW records (another file); neither file has both location and historical DTW."
+  },
+  {
+   "query": "Of the wells inside a one-mile radius of 36.7538, -120.4702, which ones also show up in the Fall 2025 field maps export, and how does the latest DTW compare to the 2019 archive reading?",
+   "sql": "SELECT wi.rowid AS _row_wi, a19.rowid AS _row_a19, fm.rowid AS _row_fm, wi.local_id, wi.latitude, wi.longitude, a19.depth_to_water, fm.dtw_ft FROM gw_levels_master_v3_xlsx_well_info wi JOIN gw_levels_2015_2020_archive_xls_2019 a19 ON a19.local_name = wi.local_id JOIN gw_fall2025_fieldmaps_export_10oct_csv fm ON fm.local_id = wi.local_id WHERE (69.0 * (wi.latitude - 36.7538)) * (69.0 * (wi.latitude - 36.7538)) + (55.2 * (wi.longitude + 120.4702)) * (55.2 * (wi.longitude + 120.4702)) <= 1.0 ORDER BY wi.local_id",
+   "why": "Combines coordinates from the master workbook, historical DTW from the archive .xls, and the current reading from the FieldMaps CSV - three separate files."
+  }
+ ]
+}

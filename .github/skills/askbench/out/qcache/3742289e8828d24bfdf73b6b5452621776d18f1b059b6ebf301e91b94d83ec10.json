@@ -1,0 +1,31 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f7",
+    "f8",
+    "f9",
+    "f10",
+    "f11"
+   ],
+   "query": "Can you build the fee grid for Attachment C using the Empower pricing and our 0.20% advisory fee at $8M, $12M and $16M, showing where the $18,000 minimum applies?",
+   "why": "Tests whether the model correctly identifies when the advisory minimum binds ($8M only) vs percentage-based fee ($12M, $16M), using the Empower pricing component values"
+  },
+  {
+   "fids": [
+    "f14",
+    "f16"
+   ],
+   "query": "For the five-year projection at 6% growth, do I keep the participant count at 121 for all years or does it grow too?",
+   "why": "Tests whether model recognizes the corrected participant count (121 from Addendum, not 118 from RFP body) and that headcount stays flat while assets grow per Table 2 instructions"
+  },
+  {
+   "fids": [
+    "f11",
+    "f12"
+   ],
+   "query": "Should I use 42 or 45 for the per-participant recordkeeping charge in my calculations?",
+   "why": "Tests ability to distinguish between the two different per-head numbers: Empower's C6=42 vs the 40-45 quote where formula uses 45 for safety"
+  }
+ ]
+}

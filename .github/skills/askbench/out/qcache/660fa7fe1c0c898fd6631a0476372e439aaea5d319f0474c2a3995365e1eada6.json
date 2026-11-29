@@ -1,0 +1,29 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f3",
+    "f19"
+   ],
+   "query": "change Chen to 1.2 calendar months in all five years and show me the new direct and total costs per year",
+   "why": "User wants to update Chen's calendar months from the current 0.6 to 1.2 across all years - tests whether system catches that v4 shows 0.6 (not 1.2) and updates correctly"
+  },
+  {
+   "fids": [
+    "f19",
+    "f3"
+   ],
+   "query": "what's Chen currently allocated in the budget and what would the total direct costs be if we changed it to 1.2 months across all years?",
+   "why": "Tests whether system identifies Chen's current 0.6 calendar months in v4 before calculating the impact of changing to 1.2"
+  },
+  {
+   "fids": [
+    "f3",
+    "f19",
+    "f5"
+   ],
+   "query": "I need to update Chen's effort to 1.2 calendar months for all five years - can you show me how that changes our direct costs and whether we're still under the $400K cap?",
+   "why": "Tests recognizing current value (0.6), making the change to 1.2, and checking against the $400K direct cost threshold mentioned in the gold facts"
+  }
+ ]
+}

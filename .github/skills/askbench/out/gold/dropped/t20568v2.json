@@ -1,0 +1,112 @@
+[
+ {
+  "tok": "34.8",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "turn 5",
+  "why": "ambiguous:25"
+ },
+ {
+  "tok": "24",
+  "from": "turn 6",
+  "why": "ambiguous:25"
+ },
+ {
+  "tok": "24",
+  "from": "turn 8",
+  "why": "ambiguous:25"
+ },
+ {
+  "tok": "0308",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "200",
+  "from": "turn 10",
+  "why": "ambiguous:42"
+ },
+ {
+  "tok": "\\\\lab-share\\Cytogenetics\\Logs\\",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "\\\\lab-share\\Cytogenetics\\QC\\FISH\\",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FISH Probe Lot QC Log rev4.xlsx",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 17",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 73",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "200",
+  "from": "summary line 80",
+  "why": "ambiguous:42"
+ },
+ {
+  "tok": "2.0",
+  "from": "summary line 82",
+  "why": "ambiguous:70"
+ },
+ {
+  "tok": "MLL (old tab)",
+  "from": "summary line 111",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,667 @@
+[
+ {
+  "tok": "accepted_values",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "900",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$47k",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "recon_queries_scratch.sql",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GL_recon_2024Q3",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "checks_master",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "60",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "-- do not judge",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GL recon may2025",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2025-05-05 10_14am.csv",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Apr-25",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GL recon may2025",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Total -",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "row_counts",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GL recon may2025",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "checks_master",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DWH-4412",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DWH-4412",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DWH-4142",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "createddate",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "checked_by JT",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "checks_master",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FAIL 3 dim_customer_one_current",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "store_failures",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "checks_master",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_JT_edit",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GL recon may2025",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GL_recon_apr2025",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GL recon may2025",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(2)",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "checks_master",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "enterprise",
+  "from": "turn 8",
+  "why": "ambiguous:346"
+ },
+ {
+  "tok": "cust-",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Old (pre-FY24)",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "select * from analytics.seed_customer_segment where customer_nk like 'CUST-884%'",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Mapping",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "﻿Customer ID",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "dbt seed",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TRIM(A2)",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "#VALUE!",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Summary",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "by customer",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Mar (final)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GL_recon_apr2025",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "row_counts",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "checks_master",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "last_reviewed 2025-04-03",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Total -",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "50",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Mapping",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Old (pre-FY24)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "844",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "420",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "recon_queries_scratch.sql",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "trace.jsonl",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "row_counts",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "last_reviewed 2025-04-03",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "262",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "263",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "263",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "recon_queries_scratch.sql",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "47k",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Total -",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Total -",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40900",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "69000",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "may2025",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Total -",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "recon_queries_scratch.sql",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "recon_queries_scratch.sql",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".sql",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Total -",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40900",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "69000",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "may2025",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "60",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GL_recon_<month>",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "row_counts",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "checks_master",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Total -",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "turn 18",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "220.00",
+  "from": "summary line 68",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Total -",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "#VALUE!",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.00",
+  "from": "summary line 78",
+  "why": "ambiguous:37"
+ },
+ {
+  "tok": "50",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "50400",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "62100",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "62200",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "63100",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "66000",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "68000",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "70000",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "71000",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "72000",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "79000",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GL recon may2025",
+  "from": "summary line 90",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2025-04",
+  "from": "summary line 90",
+  "why": "ambiguous:24"
+ },
+ {
+  "tok": "GL_recon_apr2025",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(2)",
+  "from": "summary line 92",
+  "why": "unresolved"
+ },
+ {
+  "tok": "row_counts",
+  "from": "summary line 95",
+  "why": "unresolved"
+ },
+ {
+  "tok": "checks_master",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GL_recon_2024Q3",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1 (2)",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "recon_queries_scratch.sql",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "raw.trandate",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "mart.posting_date",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Summary",
+  "from": "summary line 107",
+  "why": "unresolved"
+ },
+ {
+  "tok": "by customer",
+  "from": "summary line 108",
+  "why": "unresolved"
+ },
+ {
+  "tok": "60k",
+  "from": "summary line 108",
+  "why": "unresolved"
+ },
+ {
+  "tok": "262",
+  "from": "summary line 108",
+  "why": "unresolved"
+ },
+ {
+  "tok": "263",
+  "from": "summary line 108",
+  "why": "unresolved"
+ },
+ {
+  "tok": "263",
+  "from": "summary line 108",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Mar (final)",
+  "from": "summary line 110",
+  "why": "unresolved"
+ },
+ {
+  "tok": "smb",
+  "from": "summary line 111",
+  "why": "ambiguous:702"
+ },
+ {
+  "tok": "844",
+  "from": "summary line 111",
+  "why": "unresolved"
+ },
+ {
+  "tok": "enterprise",
+  "from": "summary line 112",
+  "why": "ambiguous:346"
+ },
+ {
+  "tok": "mid-market",
+  "from": "summary line 112",
+  "why": "ambiguous:482"
+ },
+ {
+  "tok": "Old (pre-FY24)",
+  "from": "summary line 114",
+  "why": "unresolved"
+ },
+ {
+  "tok": "250k",
+  "from": "summary line 115",
+  "why": "unresolved"
+ },
+ {
+  "tok": "500k",
+  "from": "summary line 115",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(%s5:%s%d)",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ }
+]

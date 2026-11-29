@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc11_task-672-q1",
+    "jclass": "J2",
+    "query": "For each Q4 softlines roster associate who has November timecard entries, list their employee ID, roster name and status alongside each entry's department, work date and recorded hours.",
+    "sql": "SELECT r.rowid AS _row_r, t.rowid AS _row_t, r.empl_id, r.first, r.last, r.status, t.wrk_date AS department, t.\"in\" AS work_date, t.pay_code AS recorded_hours FROM softlines_schedule_q4_xlsx_sheet1 AS r JOIN timecarddetail_7_csv AS t ON t.emplid = r.empl_id ORDER BY r.empl_id, t.rowid"
+  }
+]

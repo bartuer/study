@@ -1,0 +1,599 @@
+[
+ {
+  "qid": "s4-person",
+  "query": "Which employees (external data reference) have a verbatim recorded between 2024-10-01 and 2024-10-11 and a response-level record on the same day, and do the leader and location agree?",
+  "why": "S4 time-keyed person join, window 2024-10-01..2024-10-11",
+  "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.externaldatareference, a.leader_vlookup, a.location, b.externaldatareference, b.recordeddate, b.emp_leader, b.emp_location FROM ex24_verbatims_master_workingcopy_xlsx_raw_verbatims_10_14 a JOIN ex2024_responselevel_restricted_10_14_24_csv b ON a.externaldatareference=b.externaldatareference AND a.recordeddate=substr(b.recordeddate,1,10) WHERE b.recordeddate BETWEEN '2024-10-01' AND '2024-10-11 23:59:59'",
+  "files": [
+   "EX24_verbatims_MASTER_workingcopy.xlsx",
+   "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv"
+  ],
+  "tables": [
+   "ex24_verbatims_master_workingcopy_xlsx_raw_verbatims_10_14",
+   "ex2024_responselevel_restricted_10_14_24_csv"
+  ],
+  "rows": 13,
+  "addr": [
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "C1784",
+    "v": "186909"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "E1784",
+    "v": "Priya Rangan"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "F1784",
+    "v": "Plant 9 - Sparta"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 179,
+    "c": 11,
+    "v": "186909"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 179,
+    "c": 8,
+    "v": "2024-10-09 05:27:58"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 179,
+    "c": 14,
+    "v": "Wendy Vandergriff"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 179,
+    "c": 17,
+    "v": "Plant 7 - Delaware OH"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "C2436",
+    "v": "165067"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "E2436",
+    "v": "Blake Iverson"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "F2436",
+    "v": "Distribution - Joliet"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 324,
+    "c": 11,
+    "v": "165067"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 324,
+    "c": 8,
+    "v": "2024-10-08 07:26:14"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 324,
+    "c": 14,
+    "v": "Hector Rutkowski"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 324,
+    "c": 17,
+    "v": "Plant 4 - Grantsville"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "C1127",
+    "v": "193159"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "E1127",
+    "v": "Rita Nunes"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "F1127",
+    "v": "Corporate - Cincinnati"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 476,
+    "c": 11,
+    "v": "193159"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 476,
+    "c": 8,
+    "v": "2024-10-05 17:21:08"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 476,
+    "c": 14,
+    "v": "Renee Alcaraz"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 476,
+    "c": 17,
+    "v": "Plant 4 - Grantsville"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "C1403",
+    "v": "161964"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "E1403",
+    "v": "Frank Boyd"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "F1403",
+    "v": "Plant 2 - Mesquite"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 930,
+    "c": 11,
+    "v": "161964"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 930,
+    "c": 8,
+    "v": "2024-10-01 14:37:46"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 930,
+    "c": 14,
+    "v": "Owen Ashby"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 930,
+    "c": 17,
+    "v": "Distribution - Joliet"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "C628",
+    "v": "122548"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "E628",
+    "v": "Renee Alcaraz"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "F628",
+    "v": "Plant 9 - Sparta"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1178,
+    "c": 11,
+    "v": "122548"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1178,
+    "c": 8,
+    "v": "2024-10-06 08:10:27"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1178,
+    "c": 14,
+    "v": "Frank Boyd"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1178,
+    "c": 17,
+    "v": "Plant 2 - Mesquite"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "C519",
+    "v": "161477"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "E519",
+    "v": "Sanjay Sokolov"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "F519",
+    "v": "Plant 4 - Grantsville"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1197,
+    "c": 11,
+    "v": "161477"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1197,
+    "c": 8,
+    "v": "2024-10-11 12:30:13"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1197,
+    "c": 14,
+    "v": "Lucia Sandoval"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1197,
+    "c": 17,
+    "v": "Distribution - Joliet"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1297,
+    "c": 11,
+    "v": "161477"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1297,
+    "c": 8,
+    "v": "2024-10-11 14:01:47"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1297,
+    "c": 14,
+    "v": "Doug Mattingly"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1297,
+    "c": 17,
+    "v": "Corporate - Cincinnati"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "C961",
+    "v": "134225"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "E961",
+    "v": "Dmitri Shaw"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "F961",
+    "v": "Plant 9 - Sparta"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1841,
+    "c": 11,
+    "v": "134225"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1841,
+    "c": 8,
+    "v": "2024-10-11 06:06:31"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1841,
+    "c": 14,
+    "v": "Sanjay Sokolov"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1841,
+    "c": 17,
+    "v": "Plant 7 - Delaware OH"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "C152",
+    "v": "180697"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "E152",
+    "v": "Steve Castellano"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "F152",
+    "v": "Plant 7 - Delaware OH"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1889,
+    "c": 11,
+    "v": "180697"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1889,
+    "c": 8,
+    "v": "2024-10-06 23:07:17"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1889,
+    "c": 14,
+    "v": "Sanjay Sokolov"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1889,
+    "c": 17,
+    "v": "Plant 7 - Delaware OH"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "C15",
+    "v": "123903"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "E15",
+    "v": "Doug Mattingly"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "F15",
+    "v": "Plant 2 - Mesquite"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1937,
+    "c": 11,
+    "v": "123903"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1937,
+    "c": 8,
+    "v": "2024-10-07 19:01:39"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1937,
+    "c": 14,
+    "v": "Trent Alcaraz"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1937,
+    "c": 17,
+    "v": "Plant 9 - Sparta"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "C669",
+    "v": "194333"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "E669",
+    "v": "Renee Alcaraz"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "F669",
+    "v": "Plant 9 - Sparta"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1939,
+    "c": 11,
+    "v": "194333"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1939,
+    "c": 8,
+    "v": "2024-10-11 06:38:29"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1939,
+    "c": 14,
+    "v": "Trent Alcaraz"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1939,
+    "c": 17,
+    "v": "Plant 9 - Sparta"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "C1085",
+    "v": "183716"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "E1085",
+    "v": "Owen Ashby"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "F1085",
+    "v": "Corporate - Cincinnati"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1969,
+    "c": 11,
+    "v": "183716"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1969,
+    "c": 8,
+    "v": "2024-10-08 09:26:26"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1969,
+    "c": 14,
+    "v": "Yolanda Ruiz"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 1969,
+    "c": 17,
+    "v": "Plant 2 - Mesquite"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "C1863",
+    "v": "191541"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "E1863",
+    "v": "Hector Rutkowski"
+   },
+   {
+    "file": "EX24_verbatims_MASTER_workingcopy.xlsx",
+    "sheet": "raw verbatims 10-14",
+    "a": "F1863",
+    "v": "Distribution - Joliet"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 2291,
+    "c": 11,
+    "v": "191541"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 2291,
+    "c": 8,
+    "v": "2024-10-03 08:57:26"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 2291,
+    "c": 14,
+    "v": "Phil Marchetti"
+   },
+   {
+    "file": "EX2024_ResponseLevel_RESTRICTED_10.14.24.csv",
+    "tbl": 1,
+    "r": 2291,
+    "c": 17,
+    "v": "Distribution - Joliet"
+   }
+  ]
+ }
+]

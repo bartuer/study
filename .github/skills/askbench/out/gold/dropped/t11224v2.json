@@ -1,0 +1,317 @@
+[
+ {
+  "tok": "35",
+  "from": "turn 2",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "42",
+  "from": "turn 2",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "30",
+  "from": "turn 2",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "95",
+  "from": "turn 2",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "FINAL(2)",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL(2)",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "turn 5",
+  "why": "ambiguous:24"
+ },
+ {
+  "tok": "18",
+  "from": "turn 8",
+  "why": "ambiguous:44"
+ },
+ {
+  "tok": "22",
+  "from": "turn 8",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "IMG_4471.jpg",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2024-0117_",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "turn 9",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "$14,000",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IMG_4712.jpg",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "22",
+  "from": "turn 12",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "$14,900",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$14,900",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".jpg",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IMG_4712",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IMG_4712.jpg",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "22",
+  "from": "turn 15",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "$29.50",
+  "from": "turn 15",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "14,900",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$29.50",
+  "from": "turn 16",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "22",
+  "from": "turn 16",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "14,900",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet3",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "22",
+  "from": "turn 18",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "14,900",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IMG_4712.jpg",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".txt",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "bizchat",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "create",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "light",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IMG_4712.jpg",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "18",
+  "from": "turn 18",
+  "why": "ambiguous:44"
+ },
+ {
+  "tok": "$29.50/man-hour",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "22",
+  "from": "summary line 62",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "takeoff",
+  "from": "summary line 64",
+  "why": "unresolved"
+ },
+ {
+  "tok": "22",
+  "from": "summary line 67",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "Sheet3",
+  "from": "summary line 69",
+  "why": "unresolved"
+ },
+ {
+  "tok": "56",
+  "from": "summary line 69",
+  "why": "unresolved"
+ },
+ {
+  "tok": "18",
+  "from": "summary line 69",
+  "why": "ambiguous:44"
+ },
+ {
+  "tok": "22",
+  "from": "summary line 72",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "1.35",
+  "from": "summary line 73",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "26",
+  "from": "summary line 82",
+  "why": "ambiguous:46"
+ },
+ {
+  "tok": "Copy of EST (2)",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14,900",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "22",
+  "from": "summary line 89",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "42",
+  "from": "summary line 91",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "14,900",
+  "from": "summary line 95",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B6*D6",
+  "from": "tool_call 20",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "=B7*D7",
+  "from": "tool_call 20",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "=B8*D8",
+  "from": "tool_call 20",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "=B9*D9",
+  "from": "tool_call 20",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "=B10*D10",
+  "from": "tool_call 20",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "=B11*D11",
+  "from": "tool_call 20",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "=B12*D12",
+  "from": "tool_call 20",
+  "why": "ambiguous:8"
+ }
+]

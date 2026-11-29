@@ -1,0 +1,227 @@
+[
+ {
+  "tok": "1042-001",
+  "from": "turn 1",
+  "why": "ambiguous:65"
+ },
+ {
+  "tok": "1042.001",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "310",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1187-002",
+  "from": "turn 8",
+  "why": "ambiguous:83"
+ },
+ {
+  "tok": "$637.95",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$692.85",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "S:\\Administration\\Billing\\Costs\\",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "- OLD",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RE Alvarez - mediation 10-24.eml",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RE Alvarez - mediation 10-24.eml",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet3",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1 recap",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "172",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "In Tabs3?",
+  "from": "turn 16",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "In Tabs3?",
+  "from": "turn 16",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "$900",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1187-002",
+  "from": "turn 16",
+  "why": "ambiguous:83"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "In Tabs3?",
+  "from": "turn 18",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "$900",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1187-002",
+  "from": "turn 18",
+  "why": "ambiguous:83"
+ },
+ {
+  "tok": "In Tabs3?",
+  "from": "summary line 91",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "$900",
+  "from": "summary line 93",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sheet-only",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ledger-only",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$9.74",
+  "from": "summary line 103",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "172",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "summary line 106",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "summary line 113",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1187-002",
+  "from": "summary line 118",
+  "why": "ambiguous:83"
+ },
+ {
+  "tok": "Cost Type",
+  "from": "summary line 121",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "310",
+  "from": "summary line 131",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Subtotal 2022 / 2023 / 2024",
+  "from": "summary line 134",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TOTAL / LESS BILLED / UNBILLED COST BALANCE",
+  "from": "summary line 135",
+  "why": "unresolved"
+ },
+ {
+  "tok": "*** Contingency matter ***",
+  "from": "summary line 136",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".eml",
+  "from": "summary line 143",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F6:F%d)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E7:E%d)",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(%s5:%s%d)",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B%d:D%d)",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ }
+]

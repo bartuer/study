@@ -1,0 +1,19 @@
+{
+ "questions": [
+  {
+   "query": "The press brake comparison doc still has the 2022 parts washer vendor columns in it - show me every row where the AFE 24-06 doc and the old parts washer doc still say exactly the same thing, so I know which lines are leftovers I have to replace with press brake rows.",
+   "sql": "SELECT pb.rowid AS _row_pb, pw.rowid AS _row_pw, pb.quote_date AS row_label, pb.j_22_6640_8_19_22 AS pb_vendor1, pw.j_22_6640_8_19_22 AS pw_vendor1, pb.be_40218_8_22_22 AS pb_vendor2, pw.be_40218_8_22_22 AS pw_vendor2, pb.ctg_88711_8_30_22 AS pb_vendor3, pw.ctg_88711_8_30_22 AS pw_vendor3 FROM press_brake_comparison_afe_24_06_docx pb JOIN parts_washer_comparison_final_v3_docx pw ON pw.quote_date = pb.quote_date AND IFNULL(pw.j_22_6640_8_19_22,'') = IFNULL(pb.j_22_6640_8_19_22,'') AND IFNULL(pw.be_40218_8_22_22,'') = IFNULL(pb.be_40218_8_22_22,'') AND IFNULL(pw.ctg_88711_8_30_22,'') = IFNULL(pb.ctg_88711_8_30_22,'') LIMIT 200",
+   "why": "Needs the 2022 parts washer doc and the AFE 24-06 doc together to prove which rows were copied over unchanged; neither file alone shows the duplication."
+  },
+  {
+   "query": "For the cost-on-the-floor rows at the bottom (freight, rigging, install, options), line up the AFE 24-06 doc against the parts washer original and flag which cells were actually updated for the press brake and which are still 2022 numbers.",
+   "sql": "SELECT pb.rowid AS _row_pb, pw.rowid AS _row_pw, pb.quote_date AS row_label, pb.j_22_6640_8_19_22 AS pb_vendor1, pw.j_22_6640_8_19_22 AS pw_vendor1, pb.be_40218_8_22_22 AS pb_vendor2, pw.be_40218_8_22_22 AS pw_vendor2, pb.ctg_88711_8_30_22 AS pb_vendor3, pw.ctg_88711_8_30_22 AS pw_vendor3 FROM press_brake_comparison_afe_24_06_docx_r0 pb JOIN parts_washer_comparison_final_v3_docx_r0 pw ON pw.quote_date = pb.quote_date LIMIT 200",
+   "why": "The delivered/installed adder rows exist in both the 2022 source doc and the AFE 24-06 copy, so only a cross-file comparison shows which adders are stale."
+  },
+  {
+   "query": "The Mattison quote MS-9912 has a 5th axis backgauge option on it - tie that quote number to whichever column in the press brake comparison doc it belongs to, and show me what that column currently says for the option/adder rows.",
+   "sql": "SELECT ms.rowid AS _row_ms, pb.rowid AS _row_pb, ms.quote_no AS ms_field, ms.ms_9912 AS ms_value, pb.quote_date AS row_label, pb.be_40218_8_22_22 AS doc_column_value FROM ms_9912_pdf ms JOIN press_brake_comparison_afe_24_06_docx_r0 pb ON upper(replace(replace(ms.ms_9912,' ',''),',','')) = upper(replace(replace(pb.be_40218_8_22_22,' ',''),',','')) LIMIT 200",
+   "why": "Links the standalone MS-9912 vendor quote PDF to the matching vendor column in the AFE 24-06 comparison doc; neither file carries both the quote detail and the comparison row."
+  }
+ ]
+}

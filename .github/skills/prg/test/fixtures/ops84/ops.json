@@ -1,0 +1,391 @@
+{
+ "version": 1,
+ "sheets": {
+  "sales": "sales.csv -> sheet sales A1:E41",
+  "regions": "regions.csv -> sheet regions A1:B5"
+ },
+ "ops": [
+  {
+   "name": "filter",
+   "op": {
+    "kind": "filter",
+    "table": "sales",
+    "where": "region = 'North' AND amount > 500"
+   },
+   "sql": "SELECT id, region, product, qty, amount FROM sales WHERE region = 'North' AND amount > 500 ORDER BY id",
+   "excel": "=FILTER(sales!A2:E41,(sales!B2:B41=\"North\")*(sales!E2:E41>500))",
+   "js": "i=>{const[h,...r]=i.sales;return[h,...r.filter(x=>x[1]==\"North\"&&x[4]>500)]}",
+   "cols": [
+    "id",
+    "region",
+    "product",
+    "qty",
+    "amount"
+   ],
+   "expected": [
+    [
+     8,
+     "North",
+     "P2",
+     1,
+     575
+    ],
+    [
+     17,
+     "North",
+     "P1",
+     3,
+     875
+    ],
+    [
+     36,
+     "North",
+     "P0",
+     1,
+     835
+    ]
+   ]
+  },
+  {
+   "name": "lookup",
+   "op": {
+    "kind": "lookup",
+    "table": "sales",
+    "join": {
+     "table": "regions",
+     "on": "region"
+    },
+    "where": "id <= 5"
+   },
+   "sql": "SELECT s.id, s.region, r.manager FROM sales s JOIN regions r ON r.region = s.region WHERE s.id <= 5 ORDER BY s.id",
+   "excel": "=HSTACK(sales!A2:B6,XLOOKUP(sales!B2:B6,regions!A2:A5,regions!B2:B5))",
+   "js": "i=>{const m=new Map(i.regions.slice(1));return[[\"id\",\"region\",\"manager\"],...i.sales.slice(1).filter(x=>x[0]<=5&&m.has(x[1])).map(x=>[x[0],x[1],m.get(x[1])])]}",
+   "cols": [
+    "id",
+    "region",
+    "manager"
+   ],
+   "expected": [
+    [
+     1,
+     "North",
+     "M_North"
+    ],
+    [
+     2,
+     "North",
+     "M_North"
+    ],
+    [
+     3,
+     "East",
+     "M_East"
+    ],
+    [
+     4,
+     "East",
+     "M_East"
+    ],
+    [
+     5,
+     "North",
+     "M_North"
+    ]
+   ]
+  },
+  {
+   "name": "group",
+   "op": {
+    "kind": "group",
+    "table": "sales",
+    "keys": [
+     "region"
+    ],
+    "aggs": [
+     {
+      "fn": "count",
+      "col": "*"
+     },
+     {
+      "fn": "sum",
+      "col": "amount"
+     }
+    ],
+    "order": [
+     {
+      "col": "region",
+      "dir": "asc"
+     }
+    ]
+   },
+   "sql": "SELECT region, COUNT(*) AS n, SUM(amount) AS amount FROM sales GROUP BY region ORDER BY region",
+   "excel": "=DROP(GROUPBY(sales!B2:B41,HSTACK(sales!E2:E41,sales!E2:E41),HSTACK(COUNT,SUM),0,0),1)",
+   "js": "i=>{const g={};for(const x of i.sales.slice(1)){const a=g[x[1]]??=[0,0];a[0]++;a[1]+=x[4]}return[[\"region\",\"n\",\"amount\"],...Object.keys(g).sort().map(k=>[k,...g[k]])]}",
+   "cols": [
+    "region",
+    "n",
+    "amount"
+   ],
+   "expected": [
+    [
+     "East",
+     10,
+     5280
+    ],
+    [
+     "North",
+     7,
+     3305
+    ],
+    [
+     "South",
+     12,
+     4520
+    ],
+    [
+     "West",
+     11,
+     7035
+    ]
+   ]
+  },
+  {
+   "name": "pivot",
+   "op": {
+    "kind": "pivot",
+    "table": "sales",
+    "keys": [
+     "product"
+    ],
+    "cols": [
+     "region"
+    ],
+    "aggs": [
+     {
+      "fn": "sum",
+      "col": "qty"
+     }
+    ]
+   },
+   "sql": "SELECT product, SUM(CASE WHEN region = 'East' THEN qty ELSE 0 END) AS \"East\", SUM(CASE WHEN region = 'North' THEN qty ELSE 0 END) AS \"North\", SUM(CASE WHEN region = 'South' THEN qty ELSE 0 END) AS \"South\", SUM(CASE WHEN region = 'West' THEN qty ELSE 0 END) AS \"West\" FROM sales GROUP BY product ORDER BY product",
+   "excel": "=LET(p,DROP(PIVOTBY(sales!C2:C41,sales!B2:B41,sales!D2:D41,SUM,0,0,,0),1),IF(p=\"\",0,p))",
+   "js": "i=>{const r=i.sales.slice(1),c=[...new Set(r.map(x=>x[1]))].sort(),p=[...new Set(r.map(x=>x[2]))].sort();return[[\"product\",...c],...p.map(q=>[q,...c.map(k=>r.reduce((s,x)=>s+(x[2]==q&&x[1]==k?x[3]:0),0))])]}",
+   "cols": [
+    "product",
+    "East",
+    "North",
+    "South",
+    "West"
+   ],
+   "expected": [
+    [
+     "P0",
+     0,
+     7,
+     15,
+     7
+    ],
+    [
+     "P1",
+     7,
+     5,
+     11,
+     7
+    ],
+    [
+     "P2",
+     14,
+     1,
+     2,
+     14
+    ],
+    [
+     "P3",
+     11,
+     0,
+     16,
+     5
+    ],
+    [
+     "P4",
+     5,
+     5,
+     13,
+     10
+    ]
+   ]
+  },
+  {
+   "name": "distinct",
+   "op": {
+    "kind": "distinct",
+    "table": "sales",
+    "keys": [
+     "product"
+    ],
+    "order": [
+     {
+      "col": "product",
+      "dir": "asc"
+     }
+    ]
+   },
+   "sql": "SELECT DISTINCT product FROM sales ORDER BY product",
+   "excel": "=SORT(UNIQUE(sales!C2:C41))",
+   "js": "i=>[[\"product\"],...[...new Set(i.sales.slice(1).map(x=>x[2]))].sort().map(p=>[p])]",
+   "cols": [
+    "product"
+   ],
+   "expected": [
+    [
+     "P0"
+    ],
+    [
+     "P1"
+    ],
+    [
+     "P2"
+    ],
+    [
+     "P3"
+    ],
+    [
+     "P4"
+    ]
+   ]
+  },
+  {
+   "name": "sort",
+   "op": {
+    "kind": "sort",
+    "table": "sales",
+    "order": [
+     {
+      "col": "amount",
+      "dir": "desc"
+     },
+     {
+      "col": "id",
+      "dir": "asc"
+     }
+    ],
+    "limit": 5
+   },
+   "sql": "SELECT id, amount FROM sales ORDER BY amount DESC, id ASC LIMIT 5",
+   "excel": "=TAKE(SORTBY(HSTACK(sales!A2:A41,sales!E2:E41),sales!E2:E41,-1,sales!A2:A41,1),5)",
+   "js": "i=>[[\"id\",\"amount\"],...i.sales.slice(1).sort((a,b)=>b[4]-a[4]||a[0]-b[0]).slice(0,5).map(x=>[x[0],x[4]])]",
+   "cols": [
+    "id",
+    "amount"
+   ],
+   "expected": [
+    [
+     31,
+     1005
+    ],
+    [
+     20,
+     975
+    ],
+    [
+     9,
+     945
+    ],
+    [
+     39,
+     935
+    ],
+    [
+     28,
+     905
+    ]
+   ]
+  },
+  {
+   "name": "rows",
+   "op": {
+    "kind": "rows",
+    "table": "sales",
+    "where": "id BETWEEN 11 AND 14"
+   },
+   "sql": "SELECT id, region, product, qty, amount FROM sales WHERE id BETWEEN 11 AND 14 ORDER BY id",
+   "excel": "=FILTER(sales!A2:E41,(sales!A2:A41>=11)*(sales!A2:A41<=14))",
+   "js": "i=>{const[h,...r]=i.sales;return[h,...r.filter(x=>x[0]>=11&&x[0]<=14)]}",
+   "cols": [
+    "id",
+    "region",
+    "product",
+    "qty",
+    "amount"
+   ],
+   "expected": [
+    [
+     11,
+     "West",
+     "P0",
+     4,
+     675
+    ],
+    [
+     12,
+     "South",
+     "P1",
+     5,
+     35
+    ],
+    [
+     13,
+     "East",
+     "P2",
+     6,
+     405
+    ],
+    [
+     14,
+     "South",
+     "P3",
+     7,
+     775
+    ]
+   ]
+  },
+  {
+   "name": "agg",
+   "op": {
+    "kind": "group",
+    "table": "sales",
+    "where": "region = 'South'",
+    "keys": [],
+    "aggs": [
+     {
+      "fn": "count",
+      "col": "*"
+     },
+     {
+      "fn": "sum",
+      "col": "amount"
+     },
+     {
+      "fn": "max",
+      "col": "amount"
+     }
+    ]
+   },
+   "sql": "SELECT COUNT(*), SUM(amount), MAX(amount) FROM sales WHERE region = 'South'",
+   "excel": "=HSTACK(COUNTIFS(sales!B2:B41,\"South\"),SUMIFS(sales!E2:E41,sales!B2:B41,\"South\"),MAXIFS(sales!E2:E41,sales!B2:B41,\"South\"))",
+   "js": "i=>{const v=i.sales.slice(1).filter(x=>x[1]==\"South\").map(x=>x[4]);return[[\"n\",\"sum\",\"max\"],[v.length,v.reduce((a,b)=>a+b,0),Math.max(...v)]]}",
+   "cols": [
+    "n",
+    "sum",
+    "max"
+   ],
+   "expected": [
+    [
+     12,
+     4520,
+     845
+    ]
+   ]
+  }
+ ]
+}

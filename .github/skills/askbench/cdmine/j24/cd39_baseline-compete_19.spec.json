@@ -1,0 +1,7 @@
+[
+ {
+  "qid": "cd39_baseline-compete_19-q1",
+  "jclass": "J2",
+  "sql": "SELECT c.rowid AS _row_c, o.rowid AS _row_o, c.customerid, c.companyname, c.country, o.orderid FROM nw_trader_data_multiple_worksheets_xlsx_customers c JOIN nw_trader_data_multiple_worksheets_xlsx_orders o ON o.customerid=c.customerid WHERE c.country='Germany' ORDER BY c.companyname, o.orderid LIMIT 200"
+ }
+]

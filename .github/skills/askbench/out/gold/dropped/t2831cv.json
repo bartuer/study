@@ -1,0 +1,237 @@
+[
+ {
+  "tok": "150",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": ", 8/8",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$12,125",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$12,300",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1150",
+  "from": "turn 12",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "1150",
+  "from": "turn 12",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "1150",
+  "from": "turn 12",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "1150",
+  "from": "turn 12",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "40",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "90",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "365",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "~$g ad traffic 2024.xlsx",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1/4",
+  "from": "summary line 61",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "$525",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "NEW",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$11,775",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "contract",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "NEW",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Full page",
+  "from": "summary line 87",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "1/4",
+  "from": "summary line 89",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "'$2,400'",
+  "from": "summary line 92",
+  "why": "unresolved"
+ },
+ {
+  "tok": "'$1,150'",
+  "from": "summary line 92",
+  "why": "unresolved"
+ },
+ {
+  "tok": "'-'",
+  "from": "summary line 92",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Spring 24",
+  "from": "summary line 93",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Spring 24",
+  "from": "summary line 102",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ART IN? x",
+  "from": "summary line 102",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Winter 23-24 (Kayla's)",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RATES",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "~$g ad traffic 2024.xlsx",
+  "from": "summary line 107",
+  "why": "unresolved"
+ },
+ {
+  "tok": "7/2",
+  "from": "summary line 114",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$12,125",
+  "from": "summary line 116",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$12,300",
+  "from": "summary line 117",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$175",
+  "from": "summary line 117",
+  "why": "unresolved"
+ }
+]

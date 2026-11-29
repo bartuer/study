@@ -1,0 +1,257 @@
+[
+ {
+  "tok": "037833100",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "34",
+  "from": "turn 2",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "$500K",
+  "from": "turn 4",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "Advisory Fee Detail 4Q2024 - Branch 118 (1).xlsx",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4471",
+  "from": "turn 8",
+  "why": "ambiguous:603"
+ },
+ {
+  "tok": "$312",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$480",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "S:\\Advisory\\Quarterly Reviews\\2024\\",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "S:\\KM\\Reviews\\",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$2,200",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2024Q1 Quarterly Review Master.xlsx",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "85",
+  "from": "turn 12",
+  "why": "ambiguous:251"
+ },
+ {
+  "tok": "70",
+  "from": "turn 12",
+  "why": "ambiguous:54"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "8KL-402118",
+  "from": "turn 17",
+  "why": "ambiguous:33"
+ },
+ {
+  "tok": "ADJ_DETAIL",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3Q24 exceptions (DH)",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "8KL-402118",
+  "from": "summary line 70",
+  "why": "ambiguous:33"
+ },
+ {
+  "tok": "$227K",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4471",
+  "from": "summary line 79",
+  "why": "ambiguous:603"
+ },
+ {
+  "tok": "8KL-504334",
+  "from": "summary line 80",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "8KL-419887",
+  "from": "summary line 84",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "85",
+  "from": "summary line 85",
+  "why": "ambiguous:251"
+ },
+ {
+  "tok": "8KL-330045",
+  "from": "summary line 87",
+  "why": "ambiguous:33"
+ },
+ {
+  "tok": "ADJ_DETAIL",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3Q24 exceptions (DH)",
+  "from": "summary line 95",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G4:G{last})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=ROUND(H{rr}*0.0085/4,2)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B4:B9)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E4:E9)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(H4:H9)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(I4:I9)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=ROUND(C{rr}*D{rr}/4,2)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C4:C12)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E4:E12)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G4:G12)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G4:G{last})",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=ROUND(H{rr}*0.0085/4,2)",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B4:B{rr-1})",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E4:E{rr-1})",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(H4:H{rr-1})",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(I4:I{rr-1})",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=ROUND(C{r}*D{r}/4,2)",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C4:C{r-1})",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E4:E{r-1})",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G4:G{r-1})",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ }
+]

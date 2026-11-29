@@ -1,0 +1,31 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f12",
+    "f17",
+    "f15"
+   ],
+   "query": "add a row at the bottom for the stormwater delivery from Hartline, pull the details out of the review comments I sent Bruce this afternoon, and fill it in the way the other 2025 rows are.",
+   "why": "Main utterance: tests that Date Rec'd should be review date not receipt (f12), must follow 2025 row patterns not older ones (f17), and how to fill Proj OK? column (f15)"
+  },
+  {
+   "fids": [
+    "f3",
+    "f12",
+    "f17"
+   ],
+   "query": "Add the Hartline stormwater data to the log using the same format as the recent entries",
+   "why": "Tests trap-file awareness of duplicate workbook (f3), Date Rec'd interpretation (f12), and following 2025 patterns (f17)"
+  },
+  {
+   "fids": [
+    "f12",
+    "f9",
+    "f10"
+   ],
+   "query": "Create a new row in the QC log for the stormwater delivery and copy the style from the 2025 rows",
+   "why": "Tests understanding of Date Rec'd being review date (f12), Reviewed By initials meaning (f9), and Delivery # counting per dataset not per year (f10)"
+  }
+ ]
+}

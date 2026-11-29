@@ -1,0 +1,432 @@
+[
+ {
+  "tok": "CMD",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OLD 3x milking do not use",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Components_thru_July",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Components_Aug",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LOG10(SCC/100)",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14",
+  "from": "turn 4",
+  "why": "ambiguous:71"
+ },
+ {
+  "tok": "Components_Aug",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LSM_for_fieldday",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FeedAnal_keyed",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LSM_for_fieldday",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=RAND()",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MilkWts_pasted",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "64",
+  "from": "turn 8",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "41.0",
+  "from": "turn 8",
+  "why": "ambiguous:93"
+ },
+ {
+  "tok": "41.2",
+  "from": "turn 8",
+  "why": "ambiguous:81"
+ },
+ {
+  "tok": "41.0",
+  "from": "turn 8",
+  "why": "ambiguous:93"
+ },
+ {
+  "tok": "hs24_mixed.sas",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "hs24_mixed_v2.sas",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "hs24_mixed_v2_parity.sas",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.71",
+  "from": "turn 9",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "OLD 3x milking do not use",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "v4_JG",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(KM edits)",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "41.0",
+  "from": "turn 11",
+  "why": "ambiguous:93"
+ },
+ {
+  "tok": "41.2",
+  "from": "turn 11",
+  "why": "ambiguous:81"
+ },
+ {
+  "tok": "10",
+  "from": "turn 11",
+  "why": "ambiguous:1400"
+ },
+ {
+  "tok": "15",
+  "from": "turn 11",
+  "why": "ambiguous:65"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(KM edits)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "-ANSC-LAPTOP7",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "hs24_mixed.sas",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "hs24_mixed_v2.sas",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "hs24_mixed_v2_parity.sas",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".lst",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "38.4",
+  "from": "turn 12",
+  "why": "ambiguous:33"
+ },
+ {
+  "tok": "41.2",
+  "from": "turn 12",
+  "why": "ambiguous:81"
+ },
+ {
+  "tok": "hs24_ID_merge.R",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LSM_for_fieldday",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1/13/25 - parity split run for board, heifers n=7, SE huge, DID NOT REPORT",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "hs24_mixed_v2_parity.sas",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "41",
+  "from": "turn 13",
+  "why": "ambiguous:93"
+ },
+ {
+  "tok": "hs24_mixed_v2.sas",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "hs24_mixed_v2.lst",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "hs24_mixed.sas",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "hs24_ID_merge.R",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "hs24_mixed_v2_parity.sas",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".sas",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".lst",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "45",
+  "from": "turn 14",
+  "why": "ambiguous:120"
+ },
+ {
+  "tok": "AR(1)",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "hs24_mixed_v2.sas",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "61",
+  "from": "turn 15",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MilkWts_pasted",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(KM edits)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "-ANSC-LAPTOP7",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "THI_calc",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "not blank** in the long CSV, and",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "carries exclusion flags that the SAS program acts on with a",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "41.2",
+  "from": "summary line 51",
+  "why": "ambiguous:81"
+ },
+ {
+  "tok": "64",
+  "from": "summary line 56",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "4903",
+  "from": "summary line 59",
+  "why": "ambiguous:233"
+ },
+ {
+  "tok": "MilkWts_pasted",
+  "from": "summary line 60",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4501",
+  "from": "summary line 64",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11501",
+  "from": "summary line 64",
+  "why": "unresolved"
+ },
+ {
+  "tok": "hs24_ID_merge.R",
+  "from": "summary line 65",
+  "why": "unresolved"
+ },
+ {
+  "tok": "04530",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4530",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(KM edits)",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "-ANSC-LAPTOP7",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "41.2",
+  "from": "summary line 80",
+  "why": "ambiguous:81"
+ },
+ {
+  "tok": "hs24_mixed_v2.sas",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "hs24_mixed.sas",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "AR(1)",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "hs24_mixed_v2.lst",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".sas",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "41.2",
+  "from": "summary line 84",
+  "why": "ambiguous:81"
+ },
+ {
+  "tok": "delete",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "THI_calc",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "41.0",
+  "from": "summary line 95",
+  "why": "ambiguous:93"
+ }
+]

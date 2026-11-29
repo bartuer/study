@@ -1,0 +1,1626 @@
+[
+ {
+  "fid": "f1",
+  "claim": "ITM_DSC :: That comes down as a CSV with the column headers the vendor gave us in 2016, so `ITM_DSC` and `SOH_QTY_ADJ` and so on.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CCVAR_D4_20250414.csv",
+    "line": 537
+   }
+  ],
+  "from": "turn 1",
+  "tok": "ITM_DSC",
+  "also": [
+   "turn 1",
+   "turn 2",
+   "turn 9"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "0142 :: Two things you'll notice in the raw CSV that matter to me: store numbers come out as `0142` with the leading zero, but in the workbook I type them as `142` because that's how the DM's district report shows them — so nothing joins cleanly an",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Wk of 4-14",
+    "a": "A5",
+    "v": "142",
+    "line": 21
+   },
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Wk of 4-14",
+    "a": "A6",
+    "v": "142",
+    "line": 36
+   },
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Wk of 4-14",
+    "a": "A7",
+    "v": "142",
+    "line": 49
+   },
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Wk of 4-7",
+    "a": "A5",
+    "v": "142",
+    "line": 382
+   },
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Wk of 3-31",
+    "a": "A5",
+    "v": "142",
+    "line": 545
+   }
+  ],
+  "from": "turn 2",
+  "tok": "0142",
+  "also": [
+   "turn 2"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "KTI count sheet BLANK rev3.pdf :: Three things in there now: `KTI count sheet BLANK rev3.pdf` is the form I email out, `IMG_4471.jpg` is what actually comes back to me — that one's South County, texted at 8:40 on a Friday night — and `CLAIM_88213_STR0157.pdf` is the DC clai",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "KTI count sheet BLANK rev3.pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 5",
+  "tok": "KTI count sheet BLANK rev3.pdf"
+ },
+ {
+  "fid": "f4",
+  "claim": "CLAIM_88213_STR0157.pdf :: Three things in there now: `KTI count sheet BLANK rev3.pdf` is the form I email out, `IMG_4471.jpg` is what actually comes back to me — that one's South County, texted at 8:40 on a Friday night — and `CLAIM_88213_STR0157.pdf` is the DC clai",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "CLAIM_88213_STR0157.pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 5",
+  "tok": "CLAIM_88213_STR0157.pdf"
+ },
+ {
+  "fid": "f5",
+  "claim": "40 :: Three things in there now: `KTI count sheet BLANK rev3.pdf` is the form I email out, `IMG_4471.jpg` is what actually comes back to me — that one's South County, texted at 8:40 on a Friday night — and `CLAIM_88213_STR0157.pdf` is the DC clai",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Wk of 4-7",
+    "a": "F8",
+    "v": "40",
+    "line": 423
+   },
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Wk of 3-31",
+    "a": "G7",
+    "v": "40",
+    "line": 573
+   },
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "KTI Weekly",
+    "a": "H4",
+    "v": "40",
+    "line": 654
+   },
+   {
+    "file": "LP Shrink Workbook 1187_1204.xlsx",
+    "sheet": "1187 Feb",
+    "a": "D8",
+    "v": "40",
+    "line": 224
+   }
+  ],
+  "from": "turn 5",
+  "tok": "40"
+ },
+ {
+  "fid": "f6",
+  "claim": "0190 :: Third, I checked transfers, because 0190 had asked for Olay in March and stores move product between themselves and sometimes don't paperwork it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Wk of 4-14",
+    "a": "A18",
+    "v": "190",
+    "line": 192
+   },
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Wk of 4-14",
+    "a": "A19",
+    "v": "190",
+    "line": 203
+   },
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Wk of 4-7",
+    "a": "A11",
+    "v": "190",
+    "line": 455
+   }
+  ],
+  "from": "turn 8",
+  "tok": "0190"
+ },
+ {
+  "fid": "f7",
+  "claim": "IMG_2288.jpg :: - `IMG_2288.jpg` — the dock photo.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FW 0171 inventory results - this is wrong.eml",
+    "line": 3
+   }
+  ],
+  "from": "turn 12",
+  "tok": "IMG_2288.jpg",
+  "also": [
+   "turn 13",
+   "turn 17",
+   "summary line 73"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "PI JAN25 D4 recap.xlsx :: The thread with the AccuCount notice buried third-message-down is exactly the shape you described, and the blank Seasonal row in `PI JAN25 D4 recap.xlsx` is empty where it should be.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "PI JAN25 D4 recap.xlsx"
+ },
+ {
+  "fid": "f9",
+  "claim": "Eastlake INV numbers.xlsx :: - `Eastlake INV numbers.xlsx` — starting material, but somebody else's assertion, not a source.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Eastlake INV numbers.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Eastlake INV numbers.xlsx"
+ },
+ {
+  "fid": "f10",
+  "claim": "INVRECAP_0171_012525.pdf :: - `INVRECAP_0171_012525.pdf` — starting material, and the only authoritative one.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "INVRECAP_0171_012525.pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "INVRECAP_0171_012525.pdf"
+ },
+ {
+  "fid": "f11",
+  "claim": "70 :: **Rows that look complete but aren't.** Dept 70 Seasonal shows a clean −135 on page 2, so it reads as done — but the class detail on page 3 stops mid-line in dept 61 and Sections E and F never printed.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "LP-EXC-114_01187_04092025.xlsx",
+    "sheet": "Report",
+    "a": "K9",
+    "v": "70",
+    "line": 33
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0142",
+    "a": "A10",
+    "v": "70",
+    "line": 49
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0157",
+    "a": "A10",
+    "v": "70",
+    "line": 116
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0163",
+    "a": "A10",
+    "v": "70",
+    "line": 182
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0171",
+    "a": "A10",
+    "v": "70",
+    "line": 250
+   }
+  ],
+  "from": "turn 17",
+  "tok": "70",
+  "also": [
+   "summary line 77"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "135 :: **Rows that look complete but aren't.** Dept 70 Seasonal shows a clean −135 on page 2, so it reads as done — but the class detail on page 3 stops mid-line in dept 61 and Sections E and F never printed.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "INVRECAP_0171_012525.pdf",
+    "line": 5
+   }
+  ],
+  "from": "turn 17",
+  "tok": "135",
+  "also": [
+   "summary line 75",
+   "summary line 77"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "$400 :: This was one of the more useful conversations I've had: the ten-day clock buried three messages down, cost-versus-retail as the trap that gets to DMs, the $400 charge on your cost center against a $36k variance, and the hard wall around nam",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MVMT_ADJ_RPT_1187_wk23 (2).xlsx",
+    "sheet": "MVMT_ADJ",
+    "a": "F12",
+    "v": "400",
+    "line": 72
+   }
+  ],
+  "from": "turn 21",
+  "tok": "$400"
+ },
+ {
+  "fid": "f14",
+  "claim": "$36k :: This was one of the more useful conversations I've had: the ten-day clock buried three messages down, cost-versus-retail as the trap that gets to DMs, the $400 charge on your cost center against a $36k variance, and the hard wall around nam",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CLAIM_88213_STR0157.pdf",
+    "line": 3
+   },
+   {
+    "file": "INVRECAP_0171_012525.pdf",
+    "line": 3
+   },
+   {
+    "file": "INVRECAP_0171_012525.pdf",
+    "line": 5
+   },
+   {
+    "file": "INV_ONHAND_BYLOC_0447_101425.csv",
+    "line": 252
+   }
+  ],
+  "from": "turn 21",
+  "tok": "$36k"
+ },
+ {
+  "fid": "f15",
+  "claim": "$36,666 :: - **The vendor recap does not foot to itself.** Section B (p.1) states variance $36,666; the seven",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "INVRECAP_0171_012525.pdf",
+    "line": 3
+   },
+   {
+    "file": "INVRECAP_0171_012525.pdf",
+    "line": 5
+   }
+  ],
+  "from": "summary line 67",
+  "tok": "$36,666"
+ },
+ {
+  "fid": "f16",
+  "claim": "6140 :: truncates mid-line in dept 61 class 6140 and Sections E and F never printed.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "INVRECAP_0171_012525.pdf",
+    "line": 7
+   }
+  ],
+  "from": "summary line 78",
+  "tok": "6140",
+  "also": [
+   "summary line 81"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "2.42 :: - **Shrink percentages will not reconcile.** The vendor's 2.42% is against their sales period;",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "INVRECAP_0171_012525.pdf",
+    "line": 3
+   }
+  ],
+  "from": "summary line 89",
+  "tok": "2.42"
+ },
+ {
+  "fid": "f18",
+  "claim": "=D3/C3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "E3",
+    "v": "=D3/C3",
+    "line": 748,
+    "f": "D3/C3"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D3/C3"
+ },
+ {
+  "fid": "f19",
+  "claim": "=E3-F3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "G3",
+    "v": "=E3-F3",
+    "line": 750,
+    "f": "E3-F3"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=E3-F3"
+ },
+ {
+  "fid": "f20",
+  "claim": "=D4/C4",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "E4",
+    "v": "=D4/C4",
+    "line": 756,
+    "f": "D4/C4"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D4/C4"
+ },
+ {
+  "fid": "f21",
+  "claim": "=E4-F4",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "G4",
+    "v": "=E4-F4",
+    "line": 758,
+    "f": "E4-F4"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=E4-F4"
+ },
+ {
+  "fid": "f22",
+  "claim": "=D5/C5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "E5",
+    "v": "=D5/C5",
+    "line": 764,
+    "f": "D5/C5"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D5/C5"
+ },
+ {
+  "fid": "f23",
+  "claim": "=E5-F5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "G5",
+    "v": "=E5-F5",
+    "line": 766,
+    "f": "E5-F5"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=E5-F5"
+ },
+ {
+  "fid": "f24",
+  "claim": "=D6/C6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "E6",
+    "v": "=D6/C6",
+    "line": 772,
+    "f": "D6/C6"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D6/C6"
+ },
+ {
+  "fid": "f25",
+  "claim": "=E6-F6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "G6",
+    "v": "=E6-F6",
+    "line": 774,
+    "f": "E6-F6"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=E6-F6"
+ },
+ {
+  "fid": "f26",
+  "claim": "=D7/C7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "E7",
+    "v": "=D7/C7",
+    "line": 780,
+    "f": "D7/C7"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D7/C7"
+ },
+ {
+  "fid": "f27",
+  "claim": "=E7-F7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "G7",
+    "v": "=E7-F7",
+    "line": 782,
+    "f": "E7-F7"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=E7-F7"
+ },
+ {
+  "fid": "f28",
+  "claim": "=D8/C8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "E8",
+    "v": "=D8/C8",
+    "line": 788,
+    "f": "D8/C8"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D8/C8"
+ },
+ {
+  "fid": "f29",
+  "claim": "=E8-F8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "G8",
+    "v": "=E8-F8",
+    "line": 790,
+    "f": "E8-F8"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=E8-F8"
+ },
+ {
+  "fid": "f30",
+  "claim": "=D9/C9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "E9",
+    "v": "=D9/C9",
+    "line": 796,
+    "f": "D9/C9"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D9/C9"
+ },
+ {
+  "fid": "f31",
+  "claim": "=E9-F9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "G9",
+    "v": "=E9-F9",
+    "line": 798,
+    "f": "E9-F9"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=E9-F9"
+ },
+ {
+  "fid": "f32",
+  "claim": "=D10/C10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "E10",
+    "v": "=D10/C10",
+    "line": 804,
+    "f": "D10/C10"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D10/C10"
+ },
+ {
+  "fid": "f33",
+  "claim": "=E10-F10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "G10",
+    "v": "=E10-F10",
+    "line": 806,
+    "f": "E10-F10"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=E10-F10"
+ },
+ {
+  "fid": "f34",
+  "claim": "=D11/C11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "E11",
+    "v": "=D11/C11",
+    "line": 812,
+    "f": "D11/C11"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D11/C11"
+ },
+ {
+  "fid": "f35",
+  "claim": "=E11-F11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "G11",
+    "v": "=E11-F11",
+    "line": 814,
+    "f": "E11-F11"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=E11-F11"
+ },
+ {
+  "fid": "f36",
+  "claim": "=D12/C12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "E12",
+    "v": "=D12/C12",
+    "line": 820,
+    "f": "D12/C12"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D12/C12"
+ },
+ {
+  "fid": "f37",
+  "claim": "=E12-F12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "G12",
+    "v": "=E12-F12",
+    "line": 822,
+    "f": "E12-F12"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=E12-F12"
+ },
+ {
+  "fid": "f38",
+  "claim": "=D13/C13",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "E13",
+    "v": "=D13/C13",
+    "line": 828,
+    "f": "D13/C13"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D13/C13"
+ },
+ {
+  "fid": "f39",
+  "claim": "=E13-F13",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Q1 ROLLUP (old)",
+    "a": "G13",
+    "v": "=E13-F13",
+    "line": 830,
+    "f": "E13-F13"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=E13-F13"
+ },
+ {
+  "fid": "f40",
+  "claim": "=B3*C3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Sheet1",
+    "a": "D3",
+    "v": "=B3*C3",
+    "line": 906,
+    "f": "B3*C3"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B3*C3"
+ },
+ {
+  "fid": "f41",
+  "claim": "=B4*C4",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Sheet1",
+    "a": "D4",
+    "v": "=B4*C4",
+    "line": 911,
+    "f": "B4*C4"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B4*C4"
+ },
+ {
+  "fid": "f42",
+  "claim": "=B5*C5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Sheet1",
+    "a": "D5",
+    "v": "=B5*C5",
+    "line": 915,
+    "f": "B5*C5"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B5*C5"
+ },
+ {
+  "fid": "f43",
+  "claim": "=SUM(D3:D5)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "D4 Shrink Recap FY25 Q2.xlsx",
+    "sheet": "Sheet1",
+    "a": "A7",
+    "v": "=SUM(D3:D5)",
+    "line": 916,
+    "f": "SUM(D3:D5)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(D3:D5)"
+ },
+ {
+  "fid": "f44",
+  "claim": "=D5-C5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "HT count 0688 0733 0701.xlsx",
+    "sheet": "0688",
+    "a": "E5",
+    "v": "=D5-C5",
+    "line": 18,
+    "f": "D5-C5"
+   },
+   {
+    "file": "HT count 0688 0733 0701.xlsx",
+    "sheet": "0733",
+    "a": "E5",
+    "v": "=D5-C5",
+    "line": 75,
+    "f": "D5-C5"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0142",
+    "a": "E5",
+    "v": "=D5-C5",
+    "line": 22,
+    "f": "D5-C5"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0157",
+    "a": "E5",
+    "v": "=D5-C5",
+    "line": 89,
+    "f": "D5-C5"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0163",
+    "a": "E5",
+    "v": "=D5-C5",
+    "line": 156,
+    "f": "D5-C5"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0171",
+    "a": "E5",
+    "v": "=D5-C5",
+    "line": 222,
+    "f": "D5-C5"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=D5-C5",
+  "also": [
+   "tool_call 15"
+  ]
+ },
+ {
+  "fid": "f45",
+  "claim": "=E5/C5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0142",
+    "a": "F5",
+    "v": "=E5/C5",
+    "line": 23,
+    "f": "E5/C5"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0157",
+    "a": "F5",
+    "v": "=E5/C5",
+    "line": 90,
+    "f": "E5/C5"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0163",
+    "a": "F5",
+    "v": "=E5/C5",
+    "line": 157,
+    "f": "E5/C5"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0171",
+    "a": "F5",
+    "v": "=E5/C5",
+    "line": 223,
+    "f": "E5/C5"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=E5/C5",
+  "also": [
+   "tool_call 15"
+  ]
+ },
+ {
+  "fid": "f46",
+  "claim": "=D6-C6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "HT count 0688 0733 0701.xlsx",
+    "sheet": "0688",
+    "a": "E6",
+    "v": "=D6-C6",
+    "line": 25,
+    "f": "D6-C6"
+   },
+   {
+    "file": "HT count 0688 0733 0701.xlsx",
+    "sheet": "0733",
+    "a": "E6",
+    "v": "=D6-C6",
+    "line": 82,
+    "f": "D6-C6"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0142",
+    "a": "E6",
+    "v": "=D6-C6",
+    "line": 28,
+    "f": "D6-C6"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0157",
+    "a": "E6",
+    "v": "=D6-C6",
+    "line": 96,
+    "f": "D6-C6"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0163",
+    "a": "E6",
+    "v": "=D6-C6",
+    "line": 162,
+    "f": "D6-C6"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0171",
+    "a": "E6",
+    "v": "=D6-C6",
+    "line": 229,
+    "f": "D6-C6"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=D6-C6",
+  "also": [
+   "tool_call 15"
+  ]
+ },
+ {
+  "fid": "f47",
+  "claim": "=E6/C6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0142",
+    "a": "F6",
+    "v": "=E6/C6",
+    "line": 29,
+    "f": "E6/C6"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0157",
+    "a": "F6",
+    "v": "=E6/C6",
+    "line": 97,
+    "f": "E6/C6"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0163",
+    "a": "F6",
+    "v": "=E6/C6",
+    "line": 163,
+    "f": "E6/C6"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0171",
+    "a": "F6",
+    "v": "=E6/C6",
+    "line": 230,
+    "f": "E6/C6"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=E6/C6",
+  "also": [
+   "tool_call 15"
+  ]
+ },
+ {
+  "fid": "f48",
+  "claim": "=D7-C7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "HT count 0688 0733 0701.xlsx",
+    "sheet": "0688",
+    "a": "E7",
+    "v": "=D7-C7",
+    "line": 32,
+    "f": "D7-C7"
+   },
+   {
+    "file": "HT count 0688 0733 0701.xlsx",
+    "sheet": "0733",
+    "a": "E7",
+    "v": "=D7-C7",
+    "line": 89,
+    "f": "D7-C7"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0142",
+    "a": "E7",
+    "v": "=D7-C7",
+    "line": 34,
+    "f": "D7-C7"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0157",
+    "a": "E7",
+    "v": "=D7-C7",
+    "line": 102,
+    "f": "D7-C7"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0163",
+    "a": "E7",
+    "v": "=D7-C7",
+    "line": 168,
+    "f": "D7-C7"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0171",
+    "a": "E7",
+    "v": "=D7-C7",
+    "line": 235,
+    "f": "D7-C7"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=D7-C7",
+  "also": [
+   "tool_call 15"
+  ]
+ },
+ {
+  "fid": "f49",
+  "claim": "=E7/C7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0142",
+    "a": "F7",
+    "v": "=E7/C7",
+    "line": 35,
+    "f": "E7/C7"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0157",
+    "a": "F7",
+    "v": "=E7/C7",
+    "line": 103,
+    "f": "E7/C7"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0163",
+    "a": "F7",
+    "v": "=E7/C7",
+    "line": 169,
+    "f": "E7/C7"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0171",
+    "a": "F7",
+    "v": "=E7/C7",
+    "line": 236,
+    "f": "E7/C7"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=E7/C7",
+  "also": [
+   "tool_call 15"
+  ]
+ },
+ {
+  "fid": "f50",
+  "claim": "=D8-C8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "HT count 0688 0733 0701.xlsx",
+    "sheet": "0688",
+    "a": "E8",
+    "v": "=D8-C8",
+    "line": 39,
+    "f": "D8-C8"
+   },
+   {
+    "file": "HT count 0688 0733 0701.xlsx",
+    "sheet": "0733",
+    "a": "E8",
+    "v": "=D8-C8",
+    "line": 96,
+    "f": "D8-C8"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0142",
+    "a": "E8",
+    "v": "=D8-C8",
+    "line": 40,
+    "f": "D8-C8"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0157",
+    "a": "E8",
+    "v": "=D8-C8",
+    "line": 108,
+    "f": "D8-C8"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0163",
+    "a": "E8",
+    "v": "=D8-C8",
+    "line": 174,
+    "f": "D8-C8"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0171",
+    "a": "E8",
+    "v": "=D8-C8",
+    "line": 241,
+    "f": "D8-C8"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=D8-C8",
+  "also": [
+   "tool_call 15"
+  ]
+ },
+ {
+  "fid": "f51",
+  "claim": "=E8/C8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0142",
+    "a": "F8",
+    "v": "=E8/C8",
+    "line": 41,
+    "f": "E8/C8"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0157",
+    "a": "F8",
+    "v": "=E8/C8",
+    "line": 109,
+    "f": "E8/C8"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0163",
+    "a": "F8",
+    "v": "=E8/C8",
+    "line": 175,
+    "f": "E8/C8"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0171",
+    "a": "F8",
+    "v": "=E8/C8",
+    "line": 242,
+    "f": "E8/C8"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=E8/C8",
+  "also": [
+   "tool_call 15"
+  ]
+ },
+ {
+  "fid": "f52",
+  "claim": "=D9-C9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "HT count 0688 0733 0701.xlsx",
+    "sheet": "0688",
+    "a": "E9",
+    "v": "=D9-C9",
+    "line": 46,
+    "f": "D9-C9"
+   },
+   {
+    "file": "HT count 0688 0733 0701.xlsx",
+    "sheet": "0733",
+    "a": "E9",
+    "v": "=D9-C9",
+    "line": 103,
+    "f": "D9-C9"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0142",
+    "a": "E9",
+    "v": "=D9-C9",
+    "line": 46,
+    "f": "D9-C9"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0157",
+    "a": "E9",
+    "v": "=D9-C9",
+    "line": 114,
+    "f": "D9-C9"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0163",
+    "a": "E9",
+    "v": "=D9-C9",
+    "line": 180,
+    "f": "D9-C9"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0171",
+    "a": "E9",
+    "v": "=D9-C9",
+    "line": 247,
+    "f": "D9-C9"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=D9-C9",
+  "also": [
+   "tool_call 15"
+  ]
+ },
+ {
+  "fid": "f53",
+  "claim": "=E9/C9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0142",
+    "a": "F9",
+    "v": "=E9/C9",
+    "line": 47,
+    "f": "E9/C9"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0157",
+    "a": "F9",
+    "v": "=E9/C9",
+    "line": 115,
+    "f": "E9/C9"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0163",
+    "a": "F9",
+    "v": "=E9/C9",
+    "line": 181,
+    "f": "E9/C9"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0171",
+    "a": "F9",
+    "v": "=E9/C9",
+    "line": 248,
+    "f": "E9/C9"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=E9/C9",
+  "also": [
+   "tool_call 15"
+  ]
+ },
+ {
+  "fid": "f54",
+  "claim": "=D10-C10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0142",
+    "a": "E10",
+    "v": "=D10-C10",
+    "line": 53,
+    "f": "D10-C10"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0157",
+    "a": "E10",
+    "v": "=D10-C10",
+    "line": 120,
+    "f": "D10-C10"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0163",
+    "a": "E10",
+    "v": "=D10-C10",
+    "line": 186,
+    "f": "D10-C10"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=D10-C10",
+  "also": [
+   "tool_call 15"
+  ]
+ },
+ {
+  "fid": "f55",
+  "claim": "=E10/C10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0142",
+    "a": "F10",
+    "v": "=E10/C10",
+    "line": 54,
+    "f": "E10/C10"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0157",
+    "a": "F10",
+    "v": "=E10/C10",
+    "line": 121,
+    "f": "E10/C10"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0163",
+    "a": "F10",
+    "v": "=E10/C10",
+    "line": 187,
+    "f": "E10/C10"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=E10/C10",
+  "also": [
+   "tool_call 15"
+  ]
+ },
+ {
+  "fid": "f56",
+  "claim": "=F6*G6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "HT Counts 0512 (new format).xlsx",
+    "sheet": "WK3",
+    "a": "H6",
+    "v": "=F6*G6",
+    "line": 25,
+    "f": "F6*G6"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=F6*G6"
+ },
+ {
+  "fid": "f57",
+  "claim": "=F7*G7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "HT Counts 0512 (new format).xlsx",
+    "sheet": "WK3",
+    "a": "H7",
+    "v": "=F7*G7",
+    "line": 33,
+    "f": "F7*G7"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=F7*G7"
+ },
+ {
+  "fid": "f58",
+  "claim": "=F8*G8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "HT Counts 0512 (new format).xlsx",
+    "sheet": "WK3",
+    "a": "H8",
+    "v": "=F8*G8",
+    "line": 41,
+    "f": "F8*G8"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=F8*G8"
+ },
+ {
+  "fid": "f59",
+  "claim": "=F9*G9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "HT Counts 0512 (new format).xlsx",
+    "sheet": "WK3",
+    "a": "H9",
+    "v": "=F9*G9",
+    "line": 49,
+    "f": "F9*G9"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=F9*G9"
+ },
+ {
+  "fid": "f60",
+  "claim": "=F10*G10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "HT Counts 0512 (new format).xlsx",
+    "sheet": "WK3",
+    "a": "H10",
+    "v": "=F10*G10",
+    "line": 59,
+    "f": "F10*G10"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=F10*G10"
+ },
+ {
+  "fid": "f61",
+  "claim": "=SUM(C6:C12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Eastlake INV numbers.xlsx",
+    "sheet": "Sheet1",
+    "a": "C14",
+    "v": "=SUM(C6:C12)",
+    "line": 44,
+    "f": "SUM(C6:C12)"
+   }
+  ],
+  "from": "tool_call 15",
+  "tok": "=SUM(C6:C12)"
+ },
+ {
+  "fid": "f62",
+  "claim": "=SUM(D6:D12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Eastlake INV numbers.xlsx",
+    "sheet": "Sheet1",
+    "a": "D14",
+    "v": "=SUM(D6:D12)",
+    "line": 45,
+    "f": "SUM(D6:D12)"
+   }
+  ],
+  "from": "tool_call 15",
+  "tok": "=SUM(D6:D12)"
+ },
+ {
+  "fid": "f63",
+  "claim": "=SUM(E6:E12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Eastlake INV numbers.xlsx",
+    "sheet": "Sheet1",
+    "a": "E14",
+    "v": "=SUM(E6:E12)",
+    "line": 46,
+    "f": "SUM(E6:E12)"
+   }
+  ],
+  "from": "tool_call 15",
+  "tok": "=SUM(E6:E12)"
+ },
+ {
+  "fid": "f64",
+  "claim": "=D4-C4",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0142",
+    "a": "E4",
+    "v": "=D4-C4",
+    "line": 16,
+    "f": "D4-C4"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0157",
+    "a": "E4",
+    "v": "=D4-C4",
+    "line": 83,
+    "f": "D4-C4"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0163",
+    "a": "E4",
+    "v": "=D4-C4",
+    "line": 150,
+    "f": "D4-C4"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0171",
+    "a": "E4",
+    "v": "=D4-C4",
+    "line": 216,
+    "f": "D4-C4"
+   }
+  ],
+  "from": "tool_call 15",
+  "tok": "=D4-C4",
+  "also": [
+   "tool_call 15"
+  ]
+ },
+ {
+  "fid": "f65",
+  "claim": "=E4/C4",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0142",
+    "a": "F4",
+    "v": "=E4/C4",
+    "line": 17,
+    "f": "E4/C4"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0157",
+    "a": "F4",
+    "v": "=E4/C4",
+    "line": 84,
+    "f": "E4/C4"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0163",
+    "a": "F4",
+    "v": "=E4/C4",
+    "line": 151,
+    "f": "E4/C4"
+   },
+   {
+    "file": "PI JAN25 D4 recap.xlsx",
+    "sheet": "0171",
+    "a": "F4",
+    "v": "=E4/C4",
+    "line": 217,
+    "f": "E4/C4"
+   }
+  ],
+  "from": "tool_call 15",
+  "tok": "=E4/C4",
+  "also": [
+   "tool_call 15"
+  ]
+ }
+]

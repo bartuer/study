@@ -1,0 +1,107 @@
+[
+ {
+  "tok": "43",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "19",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "50",
+  "from": "turn 3",
+  "why": "ambiguous:58"
+ },
+ {
+  "tok": "26",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "None",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sched NOV",
+  "from": "summary line 69",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Container Log",
+  "from": "summary line 70",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RATES",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OLD rates DO NOT USE",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sched NOV",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RESET-3 ** small store, cut 2 heads",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PTO + callouts",
+  "from": "summary line 83",
+  "why": "unresolved"
+ }
+]

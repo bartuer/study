@@ -1,0 +1,1293 @@
+[
+ {
+  "fid": "f1",
+  "claim": "1203400610 00 :: Where it bites me is stuff like row 3 on the 3-14 tab, `1203400610 00` — I pasted that one out of a different report that strips the dashes, and now it won't match anything if I try to VLOOKUP against the export.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "E3",
+    "v": "1203400610 00",
+    "line": 39
+   }
+  ],
+  "from": "turn 2",
+  "tok": "1203400610 00",
+  "also": [
+   "summary line 53"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "800 :: That's the part that makes me nervous, because if I got hit by a bus, the next person would have no idea which of last year's 800 permits were actually worked and which just fell off the list.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Weekly Permits 3-21-25.pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 3",
+  "tok": "800",
+  "also": [
+   "turn 13",
+   "turn 18",
+   "summary line 40",
+   "summary line 42",
+   "summary line 47",
+   "summary line 48",
+   "summary line 49",
+   "summary line 51",
+   "summary line 52"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "search_results (3).csv :: I put a real one up there — it's called `search_results (3).csv` because that's literally what the browser names it and I never rename them, so my downloads folder has search_results (1) through about (40).",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "search_results (3).csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 5",
+  "tok": "search_results (3).csv",
+  "also": [
+   "turn 12"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "1.00 :: The ones with \"1.00\" consideration are usually somebody deeding into their own trust, which changes nothing about value but absolutely changes whether their 41C exemption still holds, and that's the kind of thing that only gets caught if I'",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "search_results (3).csv",
+    "line": 174
+   },
+   {
+    "file": "search_results (3).csv",
+    "line": 180
+   },
+   {
+    "file": "search_results (3).csv",
+    "line": 186
+   },
+   {
+    "file": "search_results (3).csv",
+    "line": 187
+   }
+  ],
+  "from": "turn 5",
+  "tok": "1.00"
+ },
+ {
+  "fid": "f5",
+  "claim": "4412 :: On the 3 Quarry Rd row you'd typed \"new sale 2/14/25 bk 4412 pg 88 — owner not updated in AP yet.\" Walk me through how you got that into the row — did you go to the registry CSV, the deed image, or AssessPro first?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AP_EXPORT_031425.csv",
+    "line": 913
+   }
+  ],
+  "from": "turn 7",
+  "tok": "4412",
+  "also": [
+   "turn 7",
+   "summary line 47"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "88 :: On the 3 Quarry Rd row you'd typed \"new sale 2/14/25 bk 4412 pg 88 — owner not updated in AP yet.\" Walk me through how you got that into the row — did you go to the registry CSV, the deed image, or AssessPro first?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AP_EXPORT_031425.csv",
+    "line": 912
+   },
+   {
+    "file": "AP_EXPORT_031425.csv",
+    "line": 913
+   },
+   {
+    "file": "Weekly Permits 3-21-25.pdf",
+    "line": 5
+   },
+   {
+    "file": "search_results (3).csv",
+    "line": 187
+   }
+  ],
+  "from": "turn 7",
+  "tok": "88",
+  "also": [
+   "summary line 47"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "47 :: Nominally I have three of the five old townships and Ray has two, and that's by map number — maps 11 through 47 are mine, 48 up is his.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Weekly Permits 3-21-25.pdf",
+    "line": 3
+   },
+   {
+    "file": "search_results (3).csv",
+    "line": 180
+   }
+  ],
+  "from": "turn 9",
+  "tok": "47",
+  "also": [
+   "summary line 51"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "48 :: Nominally I have three of the five old townships and Ray has two, and that's by map number — maps 11 through 47 are mine, 48 up is his.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Assessors mtg minutes 2-11-25.docx",
+    "line": 10
+   }
+  ],
+  "from": "turn 9",
+  "tok": "48",
+  "also": [
+   "summary line 51"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "Weekly Permits 3-21-25.pdf :: `Weekly Permits 3-21-25.pdf` lands in `S:\\Building\\Reports\\` which I have read access to; the workbook and the old weekly files are in `S:\\Assessing\\Permits\\2025\\`; the registry CSV is in my downloads on the C: drive, which is not backed up",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Weekly Permits 3-21-25.pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Weekly Permits 3-21-25.pdf",
+  "also": [
+   "summary line 38"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "43 :: You'll see the electrical and gas permits are in there with their own numbering series, most of which I don't care about but have to read anyway; the descriptions cut off at 40 characters mid-sentence; `1487 NORTH WESTFIELD RD REAR UNIT B` ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Weekly Permits 3-21-25.pdf",
+    "line": 5
+   }
+  ],
+  "from": "turn 12",
+  "tok": "43",
+  "also": [
+   "turn 16",
+   "turn 18",
+   "summary line 40",
+   "summary line 48",
+   "summary line 50"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "AP_EXPORT_031425.csv :: - **`AP_EXPORT_031425.csv`** and **`search_results (3).csv`** — the two reference files, and I want to be straight with you: I don't actually open either one on a Friday.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "AP_EXPORT_031425.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "AP_EXPORT_031425.csv",
+  "also": [
+   "turn 17"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "permit list 1-10-25.xlsx :: - **`permit list 1-10-25.xlsx`** — one of about forty from the old naming convention.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "permit list 1-10-25.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "permit list 1-10-25.xlsx"
+ },
+ {
+  "fid": "f13",
+  "claim": "31 :: The tally line — \"31 pulled / 21 in my twns\" — I delete and retype at the end of the day with the new numbers, but not always.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AP_EXPORT_031425.csv",
+    "line": 920
+   },
+   {
+    "file": "AP_EXPORT_031425.csv",
+    "line": 922
+   },
+   {
+    "file": "Weekly Permits 3-21-25.pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 14",
+  "tok": "31",
+  "also": [
+   "summary line 57"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "21 :: The tally line — \"31 pulled / 21 in my twns\" — I delete and retype at the end of the day with the new numbers, but not always.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AP_EXPORT_031425.csv",
+    "line": 916
+   },
+   {
+    "file": "AP_EXPORT_031425.csv",
+    "line": 924
+   },
+   {
+    "file": "Weekly Permits 3-21-25.pdf",
+    "line": 3
+   },
+   {
+    "file": "Weekly Permits 3-21-25.pdf",
+    "line": 5
+   },
+   {
+    "file": "search_results (3).csv",
+    "line": 178
+   }
+  ],
+  "from": "turn 14",
+  "tok": "21",
+  "also": [
+   "summary line 57"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "78 :: **The permit report disagrees with my system, in both directions.** 3 Quarry Rd shows THIBODEAU on the permit report — he sold in February, so the permit is stale. 78 Elm St shows BRENNAN, THOMAS P TRUSTEE and 117 Central St shows 117 CENTR",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "AP_EXPORT_031425.csv",
+    "line": 925
+   },
+   {
+    "file": "Weekly Permits 3-21-25.pdf",
+    "line": 3
+   },
+   {
+    "file": "Weekly Permits 3-21-25.pdf",
+    "line": 5
+   }
+  ],
+  "from": "turn 16",
+  "tok": "78",
+  "also": [
+   "turn 18"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "117 :: **The permit report disagrees with my system, in both directions.** 3 Quarry Rd shows THIBODEAU on the permit report — he sold in February, so the permit is stale. 78 Elm St shows BRENNAN, THOMAS P TRUSTEE and 117 Central St shows 117 CENTR",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "AP_EXPORT_031425.csv",
+    "line": 929
+   },
+   {
+    "file": "Weekly Permits 3-21-25.pdf",
+    "line": 3
+   },
+   {
+    "file": "search_results (3).csv",
+    "line": 182
+   },
+   {
+    "file": "search_results (3).csv",
+    "line": 183
+   }
+  ],
+  "from": "turn 16",
+  "tok": "117",
+  "also": [
+   "turn 16",
+   "turn 18"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "Permits_2025-03_KM.xlsx :: Each of these is checkable against `Weekly Permits 3-21-25.pdf` and `Permits_2025-03_KM.xlsx`.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 38",
+  "tok": "Permits_2025-03_KM.xlsx"
+ },
+ {
+  "fid": "f18",
+  "claim": "Printed 03/21/2025 06:02:11 :: - **Skip the repeated page furniture.** The five-line masthead (`TOWN OF WESTFIELD...`, `PERMITS ISSUED REPORT PERIOD...`, `Printed 03/21/2025 06:02:11`, `Page n`, `OpenGov PLC  rpt_permits_issued_v2`) and the nine column headers repeat on ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Weekly Permits 3-21-25.pdf",
+    "line": 3
+   },
+   {
+    "file": "Weekly Permits 3-21-25.pdf",
+    "line": 5
+   }
+  ],
+  "from": "summary line 41",
+  "tok": "Printed 03/21/2025 06:02:11",
+  "also": [
+   "summary line 46",
+   "summary line 48",
+   "summary line 50"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "Type :: - **Map the PDF's grouping into the `Type` column, not into rows.** The 3-14 tab uses short codes — `RES ADD`, `DECK`, `ROOF`, `POOL`, `COMM ALT`, `SOLAR`, `DEMO`, `GAR`, `WOODSTOVE`, `ELEC`, `SIGN`, `SHED`, `RES NEW`, `RES ALT`, `CHIMNEY`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "C1",
+    "v": "Type",
+    "line": 6
+   },
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-7",
+    "a": "C1",
+    "v": "Type",
+    "line": 327
+   },
+   {
+    "file": "permit list 1-10-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "C1",
+    "v": "Type",
+    "line": 6
+   }
+  ],
+  "from": "summary line 43",
+  "tok": "Type"
+ },
+ {
+  "fid": "f20",
+  "claim": "DECK :: - **Map the PDF's grouping into the `Type` column, not into rows.** The 3-14 tab uses short codes — `RES ADD`, `DECK`, `ROOF`, `POOL`, `COMM ALT`, `SOLAR`, `DEMO`, `GAR`, `WOODSTOVE`, `ELEC`, `SIGN`, `SHED`, `RES NEW`, `RES ALT`, `CHIMNEY`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "C3",
+    "v": "DECK",
+    "line": 37
+   }
+  ],
+  "from": "summary line 43",
+  "tok": "DECK"
+ },
+ {
+  "fid": "f21",
+  "claim": "ROOF :: - **Map the PDF's grouping into the `Type` column, not into rows.** The 3-14 tab uses short codes — `RES ADD`, `DECK`, `ROOF`, `POOL`, `COMM ALT`, `SOLAR`, `DEMO`, `GAR`, `WOODSTOVE`, `ELEC`, `SIGN`, `SHED`, `RES NEW`, `RES ALT`, `CHIMNEY`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "C4",
+    "v": "ROOF",
+    "line": 51
+   },
+   {
+    "file": "permit list 1-10-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "C2",
+    "v": "ROOF",
+    "line": 22
+   }
+  ],
+  "from": "summary line 43",
+  "tok": "ROOF"
+ },
+ {
+  "fid": "f22",
+  "claim": "POOL :: - **Map the PDF's grouping into the `Type` column, not into rows.** The 3-14 tab uses short codes — `RES ADD`, `DECK`, `ROOF`, `POOL`, `COMM ALT`, `SOLAR`, `DEMO`, `GAR`, `WOODSTOVE`, `ELEC`, `SIGN`, `SHED`, `RES NEW`, `RES ALT`, `CHIMNEY`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "C5",
+    "v": "POOL",
+    "line": 66
+   },
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-7",
+    "a": "C3",
+    "v": "POOL",
+    "line": 357
+   }
+  ],
+  "from": "summary line 43",
+  "tok": "POOL"
+ },
+ {
+  "fid": "f23",
+  "claim": "COMM ALT :: - **Map the PDF's grouping into the `Type` column, not into rows.** The 3-14 tab uses short codes — `RES ADD`, `DECK`, `ROOF`, `POOL`, `COMM ALT`, `SOLAR`, `DEMO`, `GAR`, `WOODSTOVE`, `ELEC`, `SIGN`, `SHED`, `RES NEW`, `RES ALT`, `CHIMNEY`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "C7",
+    "v": "COMM ALT",
+    "line": 95
+   },
+   {
+    "file": "permit list 1-10-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "C8",
+    "v": "COMM ALT",
+    "line": 108
+   }
+  ],
+  "from": "summary line 43",
+  "tok": "COMM ALT"
+ },
+ {
+  "fid": "f24",
+  "claim": "SOLAR :: - **Map the PDF's grouping into the `Type` column, not into rows.** The 3-14 tab uses short codes — `RES ADD`, `DECK`, `ROOF`, `POOL`, `COMM ALT`, `SOLAR`, `DEMO`, `GAR`, `WOODSTOVE`, `ELEC`, `SIGN`, `SHED`, `RES NEW`, `RES ALT`, `CHIMNEY`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "C8",
+    "v": "SOLAR",
+    "line": 109
+   }
+  ],
+  "from": "summary line 43",
+  "tok": "SOLAR"
+ },
+ {
+  "fid": "f25",
+  "claim": "DEMO :: - **Map the PDF's grouping into the `Type` column, not into rows.** The 3-14 tab uses short codes — `RES ADD`, `DECK`, `ROOF`, `POOL`, `COMM ALT`, `SOLAR`, `DEMO`, `GAR`, `WOODSTOVE`, `ELEC`, `SIGN`, `SHED`, `RES NEW`, `RES ALT`, `CHIMNEY`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "C9",
+    "v": "DEMO",
+    "line": 124
+   },
+   {
+    "file": "permit list 1-10-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "C11",
+    "v": "DEMO",
+    "line": 150
+   }
+  ],
+  "from": "summary line 43",
+  "tok": "DEMO"
+ },
+ {
+  "fid": "f26",
+  "claim": "GAR :: - **Map the PDF's grouping into the `Type` column, not into rows.** The 3-14 tab uses short codes — `RES ADD`, `DECK`, `ROOF`, `POOL`, `COMM ALT`, `SOLAR`, `DEMO`, `GAR`, `WOODSTOVE`, `ELEC`, `SIGN`, `SHED`, `RES NEW`, `RES ALT`, `CHIMNEY`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "C11",
+    "v": "GAR",
+    "line": 152
+   },
+   {
+    "file": "permit list 1-10-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "C5",
+    "v": "GAR",
+    "line": 64
+   }
+  ],
+  "from": "summary line 43",
+  "tok": "GAR"
+ },
+ {
+  "fid": "f27",
+  "claim": "WOODSTOVE :: - **Map the PDF's grouping into the `Type` column, not into rows.** The 3-14 tab uses short codes — `RES ADD`, `DECK`, `ROOF`, `POOL`, `COMM ALT`, `SOLAR`, `DEMO`, `GAR`, `WOODSTOVE`, `ELEC`, `SIGN`, `SHED`, `RES NEW`, `RES ALT`, `CHIMNEY`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "C12",
+    "v": "WOODSTOVE",
+    "line": 164
+   },
+   {
+    "file": "permit list 1-10-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "C3",
+    "v": "WOODSTOVE",
+    "line": 36
+   }
+  ],
+  "from": "summary line 43",
+  "tok": "WOODSTOVE"
+ },
+ {
+  "fid": "f28",
+  "claim": "ELEC :: - **Map the PDF's grouping into the `Type` column, not into rows.** The 3-14 tab uses short codes — `RES ADD`, `DECK`, `ROOF`, `POOL`, `COMM ALT`, `SOLAR`, `DEMO`, `GAR`, `WOODSTOVE`, `ELEC`, `SIGN`, `SHED`, `RES NEW`, `RES ALT`, `CHIMNEY`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "C14",
+    "v": "ELEC",
+    "line": 193
+   },
+   {
+    "file": "permit list 1-10-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "C6",
+    "v": "ELEC",
+    "line": 79
+   }
+  ],
+  "from": "summary line 43",
+  "tok": "ELEC"
+ },
+ {
+  "fid": "f29",
+  "claim": "SIGN :: - **Map the PDF's grouping into the `Type` column, not into rows.** The 3-14 tab uses short codes — `RES ADD`, `DECK`, `ROOF`, `POOL`, `COMM ALT`, `SOLAR`, `DEMO`, `GAR`, `WOODSTOVE`, `ELEC`, `SIGN`, `SHED`, `RES NEW`, `RES ALT`, `CHIMNEY`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "C17",
+    "v": "SIGN",
+    "line": 234
+   }
+  ],
+  "from": "summary line 43",
+  "tok": "SIGN"
+ },
+ {
+  "fid": "f30",
+  "claim": "SHED :: - **Map the PDF's grouping into the `Type` column, not into rows.** The 3-14 tab uses short codes — `RES ADD`, `DECK`, `ROOF`, `POOL`, `COMM ALT`, `SOLAR`, `DEMO`, `GAR`, `WOODSTOVE`, `ELEC`, `SIGN`, `SHED`, `RES NEW`, `RES ALT`, `CHIMNEY`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-7",
+    "a": "C5",
+    "v": "SHED",
+    "line": 385
+   },
+   {
+    "file": "permit list 1-10-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "C9",
+    "v": "SHED",
+    "line": 122
+   }
+  ],
+  "from": "summary line 43",
+  "tok": "SHED"
+ },
+ {
+  "fid": "f31",
+  "claim": "RES NEW :: - **Map the PDF's grouping into the `Type` column, not into rows.** The 3-14 tab uses short codes — `RES ADD`, `DECK`, `ROOF`, `POOL`, `COMM ALT`, `SOLAR`, `DEMO`, `GAR`, `WOODSTOVE`, `ELEC`, `SIGN`, `SHED`, `RES NEW`, `RES ALT`, `CHIMNEY`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "C15",
+    "v": "RES NEW",
+    "line": 206
+   },
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "C16",
+    "v": "RES NEW",
+    "line": 220
+   }
+  ],
+  "from": "summary line 43",
+  "tok": "RES NEW"
+ },
+ {
+  "fid": "f32",
+  "claim": "RES ALT :: - **Map the PDF's grouping into the `Type` column, not into rows.** The 3-14 tab uses short codes — `RES ADD`, `DECK`, `ROOF`, `POOL`, `COMM ALT`, `SOLAR`, `DEMO`, `GAR`, `WOODSTOVE`, `ELEC`, `SIGN`, `SHED`, `RES NEW`, `RES ALT`, `CHIMNEY`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "C18",
+    "v": "RES ALT",
+    "line": 248
+   },
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-7",
+    "a": "C4",
+    "v": "RES ALT",
+    "line": 371
+   },
+   {
+    "file": "permit list 1-10-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "C4",
+    "v": "RES ALT",
+    "line": 49
+   },
+   {
+    "file": "permit list 1-10-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "C10",
+    "v": "RES ALT",
+    "line": 136
+   }
+  ],
+  "from": "summary line 43",
+  "tok": "RES ALT"
+ },
+ {
+  "fid": "f33",
+  "claim": "CHIMNEY :: - **Map the PDF's grouping into the `Type` column, not into rows.** The 3-14 tab uses short codes — `RES ADD`, `DECK`, `ROOF`, `POOL`, `COMM ALT`, `SOLAR`, `DEMO`, `GAR`, `WOODSTOVE`, `ELEC`, `SIGN`, `SHED`, `RES NEW`, `RES ALT`, `CHIMNEY`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-7",
+    "a": "C7",
+    "v": "CHIMNEY",
+    "line": 414
+   }
+  ],
+  "from": "summary line 43",
+  "tok": "CHIMNEY"
+ },
+ {
+  "fid": "f34",
+  "claim": "BARN :: - **Map the PDF's grouping into the `Type` column, not into rows.** The 3-14 tab uses short codes — `RES ADD`, `DECK`, `ROOF`, `POOL`, `COMM ALT`, `SOLAR`, `DEMO`, `GAR`, `WOODSTOVE`, `ELEC`, `SIGN`, `SHED`, `RES NEW`, `RES ALT`, `CHIMNEY`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "C19",
+    "v": "BARN",
+    "line": 261
+   }
+  ],
+  "from": "summary line 43",
+  "tok": "BARN"
+ },
+ {
+  "fid": "f35",
+  "claim": "2024 AV :: - **`2024 AV` is a wrong header the user keeps filling with FY25 values.** It has been wrong since July.",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "K1",
+    "v": "2024 AV",
+    "line": 14
+   },
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-7",
+    "a": "K1",
+    "v": "2024 AV",
+    "line": 335
+   },
+   {
+    "file": "permit list 1-10-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "K1",
+    "v": "2024 AV",
+    "line": 14
+   }
+  ],
+  "from": "summary line 45",
+  "tok": "2024 AV",
+  "also": [
+   "summary line 46",
+   "summary line 54"
+  ]
+ },
+ {
+  "fid": "f36",
+  "claim": "Parcel ID :: - **Leave the AssessPro-sourced columns empty.** `Parcel ID`, `Owner (AP)`, `Yr Blt`, `SFLA`, `2024 AV` cannot be derived from the PDF.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "E1",
+    "v": "Parcel ID",
+    "line": 8
+   },
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-7",
+    "a": "E1",
+    "v": "Parcel ID",
+    "line": 329
+   },
+   {
+    "file": "permit list 1-10-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "E1",
+    "v": "Parcel ID",
+    "line": 8
+   }
+  ],
+  "from": "summary line 46",
+  "tok": "Parcel ID"
+ },
+ {
+  "fid": "f37",
+  "claim": "Owner (AP) :: - **Leave the AssessPro-sourced columns empty.** `Parcel ID`, `Owner (AP)`, `Yr Blt`, `SFLA`, `2024 AV` cannot be derived from the PDF.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "F1",
+    "v": "Owner (AP)",
+    "line": 9
+   },
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-7",
+    "a": "F1",
+    "v": "Owner (AP)",
+    "line": 330
+   }
+  ],
+  "from": "summary line 46",
+  "tok": "Owner (AP)",
+  "also": [
+   "summary line 46"
+  ]
+ },
+ {
+  "fid": "f38",
+  "claim": "Yr Blt :: - **Leave the AssessPro-sourced columns empty.** `Parcel ID`, `Owner (AP)`, `Yr Blt`, `SFLA`, `2024 AV` cannot be derived from the PDF.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "I1",
+    "v": "Yr Blt",
+    "line": 12
+   },
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-7",
+    "a": "I1",
+    "v": "Yr Blt",
+    "line": 333
+   },
+   {
+    "file": "permit list 1-10-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "I1",
+    "v": "Yr Blt",
+    "line": 12
+   }
+  ],
+  "from": "summary line 46",
+  "tok": "Yr Blt"
+ },
+ {
+  "fid": "f39",
+  "claim": "SFLA :: - **Leave the AssessPro-sourced columns empty.** `Parcel ID`, `Owner (AP)`, `Yr Blt`, `SFLA`, `2024 AV` cannot be derived from the PDF.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "J1",
+    "v": "SFLA",
+    "line": 13
+   },
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-7",
+    "a": "J1",
+    "v": "SFLA",
+    "line": 334
+   },
+   {
+    "file": "permit list 1-10-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "J1",
+    "v": "SFLA",
+    "line": 13
+   }
+  ],
+  "from": "summary line 46",
+  "tok": "SFLA"
+ },
+ {
+  "fid": "f40",
+  "claim": "3 QUARRY RD :: - **The PDF's owner disagrees with the system of record in both directions, with nothing on the row to tell you which.** `3 QUARRY RD` shows `THIBODEAU, MARC R` on the permit but he **sold 2/14/25** (bk 4412 pg 88) — the permit is *stale*.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "D10",
+    "v": "3 QUARRY RD",
+    "line": 141
+   },
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "D11",
+    "v": "3 QUARRY RD",
+    "line": 153
+   }
+  ],
+  "from": "summary line 47",
+  "tok": "3 QUARRY RD"
+ },
+ {
+  "fid": "f41",
+  "claim": "THIBODEAU, MARC R :: - **The PDF's owner disagrees with the system of record in both directions, with nothing on the row to tell you which.** `3 QUARRY RD` shows `THIBODEAU, MARC R` on the permit but he **sold 2/14/25** (bk 4412 pg 88) — the permit is *stale*.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "AP_EXPORT_031425.csv",
+    "line": 913
+   },
+   {
+    "file": "Weekly Permits 3-21-25.pdf",
+    "line": 5
+   },
+   {
+    "file": "search_results (3).csv",
+    "line": 173
+   }
+  ],
+  "from": "summary line 47",
+  "tok": "THIBODEAU, MARC R"
+ },
+ {
+  "fid": "f42",
+  "claim": "78 ELM ST :: `78 ELM ST` shows `BRENNAN, THOMAS P TRUSTEE` and `117 CENTRAL ST` shows `117 CENTRAL REALTY TRUST` — those are *newer* than AssessPro, because the deeds recorded 3/3 and 3/7 and the clerk is ~6 weeks behind on deed entry.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "Q4 carryover DO NOT DELETE",
+    "a": "B2",
+    "v": "78 ELM ST",
+    "line": 441
+   }
+  ],
+  "from": "summary line 47",
+  "tok": "78 ELM ST",
+  "also": [
+   "summary line 50"
+  ]
+ },
+ {
+  "fid": "f43",
+  "claim": "117 CENTRAL ST :: `78 ELM ST` shows `BRENNAN, THOMAS P TRUSTEE` and `117 CENTRAL ST` shows `117 CENTRAL REALTY TRUST` — those are *newer* than AssessPro, because the deeds recorded 3/3 and 3/7 and the clerk is ~6 weeks behind on deed entry.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-7",
+    "a": "D4",
+    "v": "117 CENTRAL ST",
+    "line": 372
+   }
+  ],
+  "from": "summary line 47",
+  "tok": "117 CENTRAL ST"
+ },
+ {
+  "fid": "f44",
+  "claim": "117 CENTRAL REALTY TRUST :: `78 ELM ST` shows `BRENNAN, THOMAS P TRUSTEE` and `117 CENTRAL ST` shows `117 CENTRAL REALTY TRUST` — those are *newer* than AssessPro, because the deeds recorded 3/3 and 3/7 and the clerk is ~6 weeks behind on deed entry.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Weekly Permits 3-21-25.pdf",
+    "line": 3
+   },
+   {
+    "file": "search_results (3).csv",
+    "line": 182
+   },
+   {
+    "file": "search_results (3).csv",
+    "line": 183
+   }
+  ],
+  "from": "summary line 47",
+  "tok": "117 CENTRAL REALTY TRUST"
+ },
+ {
+  "fid": "f45",
+  "claim": "B25-0424 :: - **Six of the 43 are amendments/revisions/reinstatements, not new work.** `B25-0479` revises `B25-0424` (on the 3-14 tab), `B25-0473` amends `B25-0421` (3-14 tab), `B25-0490` reinstates `B24-1210` (on the Q4 carryover tab), `B25-0463` cont",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "A6",
+    "v": "B25-0424",
+    "line": 79
+   }
+  ],
+  "from": "summary line 48",
+  "tok": "B25-0424",
+  "also": [
+   "summary line 49"
+  ]
+ },
+ {
+  "fid": "f46",
+  "claim": "B25-0421 :: - **Six of the 43 are amendments/revisions/reinstatements, not new work.** `B25-0479` revises `B25-0424` (on the 3-14 tab), `B25-0473` amends `B25-0421` (3-14 tab), `B25-0490` reinstates `B24-1210` (on the Q4 carryover tab), `B25-0463` cont",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "A5",
+    "v": "B25-0421",
+    "line": 64
+   }
+  ],
+  "from": "summary line 48",
+  "tok": "B25-0421"
+ },
+ {
+  "fid": "f47",
+  "claim": "B24-1210 :: - **Six of the 43 are amendments/revisions/reinstatements, not new work.** `B25-0479` revises `B25-0424` (on the 3-14 tab), `B25-0473` amends `B25-0421` (3-14 tab), `B25-0490` reinstates `B24-1210` (on the Q4 carryover tab), `B25-0463` cont",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "Q4 carryover DO NOT DELETE",
+    "a": "C4",
+    "v": "B24-1210",
+    "line": 454
+   }
+  ],
+  "from": "summary line 48",
+  "tok": "B24-1210"
+ },
+ {
+  "fid": "f48",
+  "claim": "B25-0394 :: - **Six of the 43 are amendments/revisions/reinstatements, not new work.** `B25-0479` revises `B25-0424` (on the 3-14 tab), `B25-0473` amends `B25-0421` (3-14 tab), `B25-0490` reinstates `B24-1210` (on the Q4 carryover tab), `B25-0463` cont",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-7",
+    "a": "A4",
+    "v": "B25-0394",
+    "line": 369
+   }
+  ],
+  "from": "summary line 48",
+  "tok": "B25-0394"
+ },
+ {
+  "fid": "f49",
+  "claim": "B25-0426 :: - **Six of the 43 are amendments/revisions/reinstatements, not new work.** `B25-0479` revises `B25-0424` (on the 3-14 tab), `B25-0473` amends `B25-0421` (3-14 tab), `B25-0490` reinstates `B24-1210` (on the Q4 carryover tab), `B25-0463` cont",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "A7",
+    "v": "B25-0426",
+    "line": 93
+   }
+  ],
+  "from": "summary line 48",
+  "tok": "B25-0426"
+ },
+ {
+  "fid": "f50",
+  "claim": "1140 :: - **`EST COST` is the applicant's own number and is close to inversely correlated with assessment impact.** The `$78,000` ground-mount PV at 1140 River Rd is fully exempt (M.G.L. c.59 s.5 cl.45).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AP_EXPORT_031425.csv",
+    "line": 909
+   },
+   {
+    "file": "Weekly Permits 3-21-25.pdf",
+    "line": 3
+   },
+   {
+    "file": "Weekly Permits 3-21-25.pdf",
+    "line": 5
+   }
+  ],
+  "from": "summary line 50",
+  "tok": "1140"
+ },
+ {
+  "fid": "f51",
+  "claim": "$68,000 :: The `$68,000` EPDM roof at 220 Main St is maintenance, zero change.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "G2",
+    "v": "68000",
+    "line": 26
+   }
+  ],
+  "from": "summary line 50",
+  "tok": "$68,000"
+ },
+ {
+  "fid": "f52",
+  "claim": "410 MAIN ST :: Meanwhile the **`$0` demolition permits** (`78 ELM ST`, `410 MAIN ST`) are among the few rows that definitely move an assessment, because a structure comes off the sketch.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "D18",
+    "v": "410 MAIN ST",
+    "line": 249
+   }
+  ],
+  "from": "summary line 50",
+  "tok": "410 MAIN ST"
+ },
+ {
+  "fid": "f53",
+  "claim": "300 INDUSTRIAL WAY :: - **Roughly a third of the report is not this user's work, and nothing in the PDF says so.** Ray takes all commercial and industrial regardless of map number: `300 INDUSTRIAL WAY`, `55 DEPOT ST` (both the alteration and the sign), `12 COMME",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "Q4 carryover DO NOT DELETE",
+    "a": "B3",
+    "v": "300 INDUSTRIAL WAY",
+    "line": 447
+   },
+   {
+    "file": "permit list 1-10-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "D8",
+    "v": "300 INDUSTRIAL WAY",
+    "line": 109
+   }
+  ],
+  "from": "summary line 51",
+  "tok": "300 INDUSTRIAL WAY"
+ },
+ {
+  "fid": "f54",
+  "claim": "55 DEPOT ST :: - **Roughly a third of the report is not this user's work, and nothing in the PDF says so.** Ray takes all commercial and industrial regardless of map number: `300 INDUSTRIAL WAY`, `55 DEPOT ST` (both the alteration and the sign), `12 COMME",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "D7",
+    "v": "55 DEPOT ST",
+    "line": 96
+   },
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "D17",
+    "v": "55 DEPOT ST",
+    "line": 235
+   }
+  ],
+  "from": "summary line 51",
+  "tok": "55 DEPOT ST"
+ },
+ {
+  "fid": "f55",
+  "claim": "220 MAIN ST :: - **Roughly a third of the report is not this user's work, and nothing in the PDF says so.** Ray takes all commercial and industrial regardless of map number: `300 INDUSTRIAL WAY`, `55 DEPOT ST` (both the alteration and the sign), `12 COMME",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "permit list 1-10-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "D4",
+    "v": "220 MAIN ST",
+    "line": 50
+   }
+  ],
+  "from": "summary line 51",
+  "tok": "220 MAIN ST"
+ },
+ {
+  "fid": "f56",
+  "claim": "same - no PIN yet?? :: - **Two rows have no correct answer available.** `LOT 6 STONEBRIDGE RD` has no parcel identifier because the county GIS person has not cut the split (the 3-14 tab already carries Lots 4 and 5 with `NEW LOT - GIS hasn't cut it` and `same - n",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "P16",
+    "v": "same - no PIN yet??",
+    "line": 231
+   }
+  ],
+  "from": "summary line 52",
+  "tok": "same - no PIN yet??"
+ },
+ {
+  "fid": "f57",
+  "claim": "221 SOUTH ST :: - **Parcel ID format is not stable in the user's own data.** The 3-14 tab row for `221 SOUTH ST` holds `1203400610 00` — pasted from a report that strips dashes — against the canonical `12-034-0056-000` form used everywhere else, and it wil",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "D3",
+    "v": "221 SOUTH ST",
+    "line": 38
+   }
+  ],
+  "from": "summary line 53",
+  "tok": "221 SOUTH ST"
+ },
+ {
+  "fid": "f58",
+  "claim": "12-034-0056-000 :: - **Parcel ID format is not stable in the user's own data.** The 3-14 tab row for `221 SOUTH ST` holds `1203400610 00` — pasted from a report that strips dashes — against the canonical `12-034-0056-000` form used everywhere else, and it wil",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "E2",
+    "v": "12-034-0056-000",
+    "line": 24
+   },
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "E8",
+    "v": "12-034-0056-000",
+    "line": 111
+   }
+  ],
+  "from": "summary line 53",
+  "tok": "12-034-0056-000"
+ },
+ {
+  "fid": "f59",
+  "claim": "Date vis :: Empty `Date vis`/`Result` on a `Visit? = Y` row may mean the visit happened and was never transcribed — five such rows sit on the 3-14 tab.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "M1",
+    "v": "Date vis",
+    "line": 16
+   },
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-7",
+    "a": "M1",
+    "v": "Date vis",
+    "line": 337
+   },
+   {
+    "file": "permit list 1-10-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "M1",
+    "v": "Date vis",
+    "line": 16
+   }
+  ],
+  "from": "summary line 54",
+  "tok": "Date vis"
+ },
+ {
+  "fid": "f60",
+  "claim": "Result :: Empty `Date vis`/`Result` on a `Visit? = Y` row may mean the visit happened and was never transcribed — five such rows sit on the 3-14 tab.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-14",
+    "a": "N1",
+    "v": "Result",
+    "line": 17
+   },
+   {
+    "file": "Permits_2025-03_KM.xlsx",
+    "sheet": "3-7",
+    "a": "N1",
+    "v": "Result",
+    "line": 338
+   },
+   {
+    "file": "permit list 1-10-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "N1",
+    "v": "Result",
+    "line": 17
+   }
+  ],
+  "from": "summary line 54",
+  "tok": "Result"
+ }
+]

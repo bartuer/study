@@ -1,0 +1,7 @@
+[
+ {
+  "qid": "cd18_supply-chain-bench_127-q1",
+  "jclass": "J5",
+  "sql": "SELECT c.rowid AS _row_c, s.rowid AS _row_s, cl.rowid AS _row_cl, c.carrier_id, c.carrier_name, s.shipment_id, s.damage_flag, cl.claim_id, cl.claim_amount, cl.amount_recovered FROM query3input_xlsx_carriers c JOIN query3input_xlsx_shipments s ON c.carrier_id=s.carrier_id LEFT JOIN query3input_xlsx_claims cl ON s.shipment_id=cl.shipment_id WHERE s.damage_flag='Yes'"
+ }
+]

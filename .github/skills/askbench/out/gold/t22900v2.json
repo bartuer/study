@@ -1,0 +1,772 @@
+[
+ {
+  "fid": "f1",
+  "claim": "DI_Registry_10-3-25.xlsx :: HIM stopped doing standing monthly reports in early 2024 and made us go through their data request form, so now it comes when it comes — this one landed Friday afternoon as `DI_Registry_10-3-25.xlsx`, 466 rows, straight out of Clarity with ",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "DI_Registry_10-3-25.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 2",
+  "tok": "DI_Registry_10-3-25.xlsx"
+ },
+ {
+  "fid": "f2",
+  "claim": "PAT_MRN_ID :: `PAT_MRN_ID`, `ENC_CSN`, `DEPARTMENT_NAME`, financial class, which I don't need and didn't ask for.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DI_Registry_10-3-25 KJ copy.xlsx",
+    "sheet": "Sheet1",
+    "a": "A1",
+    "v": "PAT_MRN_ID",
+    "line": 4
+   },
+   {
+    "file": "DI_Registry_10-3-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "A1",
+    "v": "PAT_MRN_ID",
+    "line": 4
+   },
+   {
+    "file": "DI_Registry_9-12-25 KJ copy.xlsx",
+    "sheet": "Sheet1",
+    "a": "A1",
+    "v": "PAT_MRN_ID",
+    "line": 4
+   }
+  ],
+  "from": "turn 2",
+  "tok": "PAT_MRN_ID"
+ },
+ {
+  "fid": "f3",
+  "claim": "ENC_CSN :: `PAT_MRN_ID`, `ENC_CSN`, `DEPARTMENT_NAME`, financial class, which I don't need and didn't ask for.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DI_Registry_10-3-25 KJ copy.xlsx",
+    "sheet": "Sheet1",
+    "a": "E1",
+    "v": "ENC_CSN",
+    "line": 8
+   },
+   {
+    "file": "DI_Registry_10-3-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "E1",
+    "v": "ENC_CSN",
+    "line": 8
+   },
+   {
+    "file": "DI_Registry_9-12-25 KJ copy.xlsx",
+    "sheet": "Sheet1",
+    "a": "E1",
+    "v": "ENC_CSN",
+    "line": 8
+   }
+  ],
+  "from": "turn 2",
+  "tok": "ENC_CSN"
+ },
+ {
+  "fid": "f4",
+  "claim": "DEPARTMENT_NAME :: `PAT_MRN_ID`, `ENC_CSN`, `DEPARTMENT_NAME`, financial class, which I don't need and didn't ask for.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DI_Registry_10-3-25 KJ copy.xlsx",
+    "sheet": "Sheet1",
+    "a": "M1",
+    "v": "DEPARTMENT_NAME",
+    "line": 16
+   },
+   {
+    "file": "DI_Registry_10-3-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "M1",
+    "v": "DEPARTMENT_NAME",
+    "line": 16
+   },
+   {
+    "file": "DI_Registry_9-12-25 KJ copy.xlsx",
+    "sheet": "Sheet1",
+    "a": "M1",
+    "v": "DEPARTMENT_NAME",
+    "line": 16
+   }
+  ],
+  "from": "turn 2",
+  "tok": "DEPARTMENT_NAME"
+ },
+ {
+  "fid": "f5",
+  "claim": "Casefinding 2024.xlsx :: There's also a `Casefinding 2024.xlsx` that's an older abandoned version with a \"2023 casefinding DO NOT USE\" tab, and a \"- Copy\" of the working file from when the network drive hiccuped.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Casefinding 2024.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 2",
+  "tok": "Casefinding 2024.xlsx"
+ },
+ {
+  "fid": "f6",
+  "claim": "S25-04441 :: Take row 7, `S25-04441` — LI, WEI, MRN 0133776.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2025 Casefinding_working.xlsx",
+    "sheet": "Sept path",
+    "a": "A7",
+    "v": "S25-04441",
+    "line": 62
+   }
+  ],
+  "from": "turn 3",
+  "tok": "S25-04441"
+ },
+ {
+  "fid": "f7",
+  "claim": "Fin Class :: I do the same thing now, just in the standalone file, add a column past `Fin Class` and work down.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DI_Registry_10-3-25 KJ copy.xlsx",
+    "sheet": "Sheet1",
+    "a": "N1",
+    "v": "Fin Class",
+    "line": 17
+   },
+   {
+    "file": "DI_Registry_10-3-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "N1",
+    "v": "Fin Class",
+    "line": 17
+   },
+   {
+    "file": "DI_Registry_9-12-25 KJ copy.xlsx",
+    "sheet": "Sheet1",
+    "a": "N1",
+    "v": "Fin Class",
+    "line": 17
+   }
+  ],
+  "from": "turn 6",
+  "tok": "Fin Class"
+ },
+ {
+  "fid": "f8",
+  "claim": "214 :: Same with the 2024 analytic total — the annual report says 219, but that was printed before we deleted duplicates in November, so the real number is 214, and if I use the wrong one the ten-percent conference rule comes out wrong.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CC numbers Aug 2025.xlsx",
+    "sheet": "conf numbers",
+    "a": "B8",
+    "v": "214",
+    "line": 475
+   }
+  ],
+  "from": "turn 8",
+  "tok": "214",
+  "also": [
+   "turn 16",
+   "turn 18",
+   "summary line 125"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "CC numbers Aug 2025.xlsx :: If somebody in December asks where the 93% came from, I have to find `CC numbers Aug 2025.xlsx` on the shared drive, and the only reason I can find it is that I happened to name it with a month.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "CC numbers Aug 2025.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 9",
+  "tok": "CC numbers Aug 2025.xlsx",
+  "also": [
+   "turn 12"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "93 :: If somebody in December asks where the 93% came from, I have to find `CC numbers Aug 2025.xlsx` on the shared drive, and the only reason I can find it is that I happened to name it with a month.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cancer Committee packet 8-21-25.pdf",
+    "line": 7
+   },
+   {
+    "file": "Cancer Committee packet 8-21-25.pdf",
+    "line": 11
+   }
+  ],
+  "from": "turn 9",
+  "tok": "93"
+ },
+ {
+  "fid": "f11",
+  "claim": "88 :: If something's wrong I reply \"slide 3, FU should be 88 not 98\" and she fixes it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "2025 cases",
+    "a": "E12",
+    "v": "88",
+    "line": 150
+   },
+   {
+    "file": "suspense list 120924.xlsx",
+    "sheet": "Sheet1",
+    "a": "J13",
+    "v": "88",
+    "line": 106
+   }
+  ],
+  "from": "turn 11",
+  "tok": "88"
+ },
+ {
+  "fid": "f12",
+  "claim": "50 :: \"2025 cases\" is 50 rows Jan through September; the PROSPECTIVE? column has real blanks in it, mostly July onward, and the IN REGISTRY? column is empty for almost everything since August because I haven't done that pass.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "2025 cases",
+    "a": "B51",
+    "v": "50",
+    "line": 614
+   }
+  ],
+  "from": "turn 12",
+  "tok": "50",
+  "also": [
+   "turn 16",
+   "summary line 89"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "43 :: And \"Q2 count 8-14\" is my scratch from August, which shows the 43-then-41 recount and the moment I realized Renata wants YTD, not quarter.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "2025 cases",
+    "a": "B44",
+    "v": "43",
+    "line": 546
+   }
+  ],
+  "from": "turn 12",
+  "tok": "43",
+  "also": [
+   "turn 16",
+   "summary line 88",
+   "summary line 95"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "DT_ABSTRACTED :: The `.msg` chain with Sandberg's annual-attendance ask buried in it, the 5/15 and 5/29 notes on the attendance grid, the \"first count I got 43 — was counting Jan-Jun by mistake\" on the Q2 scratch tab, and the raw Metriq header junk with fif",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ACCESSION REGISTER (3).csv",
+    "line": 971
+   }
+  ],
+  "from": "turn 13",
+  "tok": "DT_ABSTRACTED",
+  "also": [
+   "summary line 107",
+   "summary line 110"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "41 :: If somebody asks me in November where the 41 came from, the only evidence is the scratch tab.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CC numbers Aug 2025.xlsx",
+    "sheet": "conf numbers",
+    "a": "B4",
+    "v": "41",
+    "line": 467
+   },
+   {
+    "file": "CC numbers Aug 2025.xlsx",
+    "sheet": "slide numbers",
+    "a": "B13",
+    "v": "41",
+    "line": 577
+   },
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "2025 cases",
+    "a": "E37",
+    "v": "41",
+    "line": 466
+   },
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "2025 cases",
+    "a": "B42",
+    "v": "41",
+    "line": 522
+   }
+  ],
+  "from": "turn 13",
+  "tok": "41",
+  "also": [
+   "summary line 95"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "14 :: But the real detail is that I don't start a blank email — I go into my Sent folder, find the one I sent Renata on August 14, and hit forward-slash-edit on it so I've got last quarter's list of labels in the right order, then I overwrite the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "2025 cases",
+    "a": "B15",
+    "v": "14",
+    "line": 186
+   },
+   {
+    "file": "CancerConf_log_2024.xlsx",
+    "sheet": "2024 log",
+    "a": "B18",
+    "v": "14",
+    "line": 167
+   }
+  ],
+  "from": "turn 15",
+  "tok": "14"
+ },
+ {
+  "fid": "f17",
+  "claim": "25 :: The re-presentations — Whitfield at #25, Schmidt at #38, Foster #39, Reyes #43, Burns #50 — are the same patient presented twice, and the only evidence is a parenthetical I typed into the free-text treatment column, \"(same pt as #9)\".",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "2025 cases",
+    "a": "B26",
+    "v": "25",
+    "line": 328
+   }
+  ],
+  "from": "turn 16",
+  "tok": "25",
+  "also": [
+   "summary line 88"
+  ]
+ },
+ {
+  "fid": "f18",
+  "claim": "38 :: The re-presentations — Whitfield at #25, Schmidt at #38, Foster #39, Reyes #43, Burns #50 — are the same patient presented twice, and the only evidence is a parenthetical I typed into the free-text treatment column, \"(same pt as #9)\".",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "2025 cases",
+    "a": "B39",
+    "v": "38",
+    "line": 489
+   }
+  ],
+  "from": "turn 16",
+  "tok": "38",
+  "also": [
+   "turn 18",
+   "summary line 88",
+   "summary line 117"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "39 :: The re-presentations — Whitfield at #25, Schmidt at #38, Foster #39, Reyes #43, Burns #50 — are the same patient presented twice, and the only evidence is a parenthetical I typed into the free-text treatment column, \"(same pt as #9)\".",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "2025 cases",
+    "a": "B40",
+    "v": "39",
+    "line": 499
+   }
+  ],
+  "from": "turn 16",
+  "tok": "39",
+  "also": [
+   "summary line 88"
+  ]
+ },
+ {
+  "fid": "f20",
+  "claim": "10 :: **In the accession register.** Class 10 is analytic, class 20 is not, and the analytic count is the one the committee reacts to.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "2025 cases",
+    "a": "B11",
+    "v": "10",
+    "line": 134
+   },
+   {
+    "file": "CancerConf_log_2024.xlsx",
+    "sheet": "2024 log",
+    "a": "B14",
+    "v": "10",
+    "line": 123
+   }
+  ],
+  "from": "turn 16",
+  "tok": "10",
+  "also": [
+   "turn 18",
+   "summary line 108",
+   "summary line 125"
+  ]
+ },
+ {
+  "fid": "f21",
+  "claim": "20 :: **In the accession register.** Class 10 is analytic, class 20 is not, and the analytic count is the one the committee reacts to.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "2025 cases",
+    "a": "B21",
+    "v": "20",
+    "line": 264
+   }
+  ],
+  "from": "turn 16",
+  "tok": "20",
+  "also": [
+   "turn 18",
+   "summary line 108"
+  ]
+ },
+ {
+  "fid": "f22",
+  "claim": "00412 :: Accession numbers are not a case count; Metriq assigns one when the suspense record is created, including ones we later delete, so you cannot count from 00412 to 00639 and get anything meaningful.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ACCESSION REGISTER (3).csv",
+    "line": 972
+   }
+  ],
+  "from": "turn 16",
+  "tok": "00412"
+ },
+ {
+  "fid": "f23",
+  "claim": "00639 :: Accession numbers are not a case count; Metriq assigns one when the suspense record is created, including ones we later delete, so you cannot count from 00412 to 00639 and get anything meaningful.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ACCESSION REGISTER (3).csv",
+    "line": 1027
+   }
+  ],
+  "from": "turn 16",
+  "tok": "00639"
+ },
+ {
+  "fid": "f24",
+  "claim": "36 :: In the register: class 10 vs 20 drives the analytic count; timeliness is computed only over cases with an abstract date, so the fifteen blanks are excluded and that flaw is itself a reported figure; accession numbers are not a case count; t",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CC numbers Aug 2025.xlsx",
+    "sheet": "slide numbers",
+    "a": "B4",
+    "v": "36",
+    "line": 541
+   },
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "2025 cases",
+    "a": "E13",
+    "v": "36",
+    "line": 163
+   },
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "2025 cases",
+    "a": "B37",
+    "v": "36",
+    "line": 463
+   },
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "2025 cases",
+    "a": "E50",
+    "v": "36",
+    "line": 608
+   }
+  ],
+  "from": "turn 18",
+  "tok": "36",
+  "also": [
+   "summary line 117"
+  ]
+ },
+ {
+  "fid": "f25",
+  "claim": "Cancer Conference Log 2025.xlsx :: Conference log (`Cancer Conference Log 2025.xlsx`):",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 82",
+  "tok": "Cancer Conference Log 2025.xlsx"
+ },
+ {
+  "fid": "f26",
+  "claim": "5/29 CX :: - The `5/29 CX` column is a **cancelled meeting** (no quorum).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "attendance",
+    "a": "M1",
+    "v": "5/29 CX",
+    "line": 689
+   }
+  ],
+  "from": "summary line 83",
+  "tok": "5/29 CX"
+ },
+ {
+  "fid": "f27",
+  "claim": "5/15 :: - The `5/15` column is **missing data, not absences** — the sign-in sheet was never found.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cancer Conference Log 2024.xlsx",
+    "sheet": "attendance",
+    "a": "L1",
+    "v": "5/15",
+    "line": 156
+   },
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "attendance",
+    "a": "L1",
+    "v": "5/15",
+    "line": 688
+   },
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "Q2 count 8-14",
+    "a": "E3",
+    "v": "5/15",
+    "line": 916
+   }
+  ],
+  "from": "summary line 85",
+  "tok": "5/15"
+ },
+ {
+  "fid": "f28",
+  "claim": "13 :: \"cases presented\": #25 (same pt as #9), #38 (same as #3), #39 (same as #13), #43 (same as #2),",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "2025 cases",
+    "a": "B14",
+    "v": "13",
+    "line": 173
+   },
+   {
+    "file": "CancerConf_log_2024.xlsx",
+    "sheet": "2024 log",
+    "a": "B17",
+    "v": "13",
+    "line": 156
+   }
+  ],
+  "from": "summary line 88",
+  "tok": "13"
+ },
+ {
+  "fid": "f29",
+  "claim": "42 :: #50 (same as #42).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "2025 cases",
+    "a": "B43",
+    "v": "42",
+    "line": 534
+   }
+  ],
+  "from": "summary line 89",
+  "tok": "42"
+ },
+ {
+  "fid": "f30",
+  "claim": "PROSPECTIVE? :: - Blanks in `PROSPECTIVE?` mean **she did not fill it in during the meeting**, not that the case",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cancer Conference Log 2024.xlsx",
+    "sheet": "2024 cases",
+    "a": "I1",
+    "v": "PROSPECTIVE?",
+    "line": 12
+   },
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "2025 cases",
+    "a": "I1",
+    "v": "PROSPECTIVE?",
+    "line": 12
+   }
+  ],
+  "from": "summary line 91",
+  "tok": "PROSPECTIVE?"
+ },
+ {
+  "fid": "f31",
+  "claim": "75 :: - `REQ` in the SPECIALTY column marks the specialties CoC holds to a 75% attendance threshold;",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cancer Committee packet 8-21-25.pdf",
+    "line": 9
+   }
+  ],
+  "from": "summary line 100",
+  "tok": "75"
+ },
+ {
+  "fid": "f32",
+  "claim": "47 :: - Row 47 contains an open clinical question (\"contralateral DCIS?? check w/ Denise - new",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "2025 cases",
+    "a": "B48",
+    "v": "47",
+    "line": 586
+   }
+  ],
+  "from": "summary line 102",
+  "tok": "47"
+ },
+ {
+  "fid": "f33",
+  "claim": "ACCESSION REGISTER (3).csv :: Accession register (`ACCESSION REGISTER (3).csv`):",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "ACCESSION REGISTER (3).csv",
+    "line": 2
+   }
+  ],
+  "from": "summary line 105",
+  "tok": "ACCESSION REGISTER (3).csv"
+ },
+ {
+  "fid": "f34",
+  "claim": "15 :: The ~15",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Cancer Conference Log 2025.xlsx",
+    "sheet": "2025 cases",
+    "a": "B16",
+    "v": "15",
+    "line": 199
+   },
+   {
+    "file": "CancerConf_log_2024.xlsx",
+    "sheet": "2024 log",
+    "a": "B19",
+    "v": "15",
+    "line": 179
+   },
+   {
+    "file": "Nov upload edits.xlsx",
+    "sheet": "Nov edits",
+    "a": "A10",
+    "v": "15",
+    "line": 73
+   }
+  ],
+  "from": "summary line 110",
+  "tok": "15"
+ },
+ {
+  "fid": "f35",
+  "claim": "D.M. :: - Abstractor initials are inconsistent for three people: `km`, `KM`, `KJ`, `D.M.` Any per-person",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2025 Casefinding_working.xlsx",
+    "sheet": "Aug DONE",
+    "a": "I4",
+    "v": "D.M.",
+    "line": 187
+   },
+   {
+    "file": "CC numbers Aug 2025.xlsx",
+    "sheet": "acc export 1-1 to 6-30",
+    "a": "I11",
+    "v": "D.M.",
+    "line": 92
+   },
+   {
+    "file": "CC numbers Aug 2025.xlsx",
+    "sheet": "acc export 1-1 to 6-30",
+    "a": "I20",
+    "v": "D.M.",
+    "line": 191
+   },
+   {
+    "file": "CC numbers Aug 2025.xlsx",
+    "sheet": "acc export 1-1 to 6-30",
+    "a": "I28",
+    "v": "D.M.",
+    "line": 279
+   },
+   {
+    "file": "CC numbers Aug 2025.xlsx",
+    "sheet": "acc export 1-1 to 6-30",
+    "a": "I38",
+    "v": "D.M.",
+    "line": 389
+   }
+  ],
+  "from": "summary line 118",
+  "tok": "D.M."
+ }
+]

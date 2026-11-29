@@ -1,0 +1,202 @@
+[
+ {
+  "tok": "loc map",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "turn 4",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "_b1.png",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_bridge.png",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_headcount.png",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_b1/_b2/_h1/_h2",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_bridge",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_headcount",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "loc map",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 48",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "14",
+  "from": "summary line 49",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "$14,200",
+  "from": "summary line 50",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$24K",
+  "from": "summary line 55",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "$15K",
+  "from": "summary line 56",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "$130.4K",
+  "from": "summary line 56",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4,188",
+  "from": "summary line 68",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Summary (2)",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P&L Sept (old fmt)",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2 board numbers",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM()",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "F9/F12/F15/F16",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "loc map",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:E{r})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:E{r})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({L}12:{L}21)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:E{r})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:E{r})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({L}12:{L}21)",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:E{r})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:E{r})",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:E{r})",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({L}12:{L}21)",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:E{r})",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{i}:E{i})",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ }
+]

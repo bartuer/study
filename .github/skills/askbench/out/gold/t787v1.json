@@ -1,0 +1,486 @@
+[
+ {
+  "fid": "f1",
+  "claim": "60 :: What I actually did: worked the 60-plus insurance balances one at a time — that means the payer portal for BCBS and UHC, the phone for Cigna because their portal won't show me denial detail, and writing the reference number and date in the ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AR Followup 2025 (2).xlsx",
+    "sheet": "Deposit Log",
+    "a": "D15",
+    "v": "60",
+    "line": 326
+   }
+  ],
+  "from": "turn 1",
+  "tok": "60"
+ },
+ {
+  "fid": "f2",
+  "claim": "24 :: Then I built the statement batch for 10/5, which is a separate tab, because I have to pull anybody who's on a payment plan or deceased or in an appeal *out* before I upload the file to Health Pay 24, our statement vendor. eCW will happily b",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "STMT_10022025.txt",
+    "line": 81
+   }
+  ],
+  "from": "turn 1",
+  "tok": "24"
+ },
+ {
+  "fid": "f3",
+  "claim": "120 :: The patient aging CSV is really a cross-check, not the source; I sort it by 120+ and eyeball whether anybody big is in the batch that shouldn't be, or missing who should be.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "patient_aging_090425_0912.csv",
+    "line": 110
+   },
+   {
+    "file": "patient_aging_100225_1447.csv",
+    "line": 152
+   }
+  ],
+  "from": "turn 2",
+  "tok": "120"
+ },
+ {
+  "fid": "f4",
+  "claim": "$310 :: That $310 check — I'd rather it come to me blank and unresolved than get matched to the wrong patient, because if I post $310 to the wrong account, that patient gets a credit balance and the right one gets a collection letter.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AR Followup 2025 (2).xlsx",
+    "sheet": "AR 60+ 10-2",
+    "a": "F7",
+    "v": "310",
+    "line": 39
+   },
+   {
+    "file": "AR Followup 2025 (2).xlsx",
+    "sheet": "Deposit Log",
+    "a": "D24",
+    "v": "310",
+    "line": 377
+   },
+   {
+    "file": "AR Followup 2025 (2).xlsx",
+    "sheet": "Deposit Log",
+    "a": "F24",
+    "v": "310",
+    "line": 379
+   }
+  ],
+  "from": "turn 11",
+  "tok": "$310",
+  "also": [
+   "turn 11",
+   "summary line 89",
+   "summary line 90"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "patient_aging_100225_1447.csv :: **On my desktop:** the two aging exports — Thursday's `patient_aging_100225_1447.csv` and `patient_aging_090425_0912.csv` from a month ago that I never deleted, `8-2025 deposit log.xlsx`, which is what I sent Kevin in September and just lef",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "patient_aging_100225_1447.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "patient_aging_100225_1447.csv"
+ },
+ {
+  "fid": "f6",
+  "claim": "patient_aging_090425_0912.csv :: **On my desktop:** the two aging exports — Thursday's `patient_aging_100225_1447.csv` and `patient_aging_090425_0912.csv` from a month ago that I never deleted, `8-2025 deposit log.xlsx`, which is what I sent Kevin in September and just lef",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "patient_aging_090425_0912.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "patient_aging_090425_0912.csv"
+ },
+ {
+  "fid": "f7",
+  "claim": "8-2025 deposit log.xlsx :: **On my desktop:** the two aging exports — Thursday's `patient_aging_100225_1447.csv` and `patient_aging_090425_0912.csv` from a month ago that I never deleted, `8-2025 deposit log.xlsx`, which is what I sent Kevin in September and just lef",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "8-2025 deposit log.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "8-2025 deposit log.xlsx",
+  "also": [
+   "summary line 114",
+   "summary line 123"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "SKM_C554e25090409330.txt :: **On my desktop:** the two aging exports — Thursday's `patient_aging_100225_1447.csv` and `patient_aging_090425_0912.csv` from a month ago that I never deleted, `8-2025 deposit log.xlsx`, which is what I sent Kevin in September and just lef",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "SKM_C554e25090409330.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "SKM_C554e25090409330.txt"
+ },
+ {
+  "fid": "f9",
+  "claim": "STMT_10022025.txt :: `STMT_10022025.txt` is the eCW statement file from Thursday; that actually lives in a separate export folder our IT vendor set up, not with my stuff, and I only ever touch it to upload it.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "STMT_10022025.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "STMT_10022025.txt",
+  "also": [
+   "summary line 132"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "karen email 10-3.txt :: `karen email 10-3.txt` is her email typed out — I don't save emails to disk, it just sits in Outlook.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "karen email 10-3.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "karen email 10-3.txt"
+ },
+ {
+  "fid": "f11",
+  "claim": "^^ 9/29-9/30 went to bank 10/1 :: The before-state reads right — the 9/17 row still says \"??? no name on check\", two rows still \"not yet\", and your `^^ 9/29-9/30 went to bank 10/1` note is sitting there.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AR Followup 2025 (2).xlsx",
+    "sheet": "Deposit Log",
+    "a": "C45",
+    "v": "^^ 9/29-9/30 went to bank 10/1",
+    "line": 485
+   }
+  ],
+  "from": "turn 13",
+  "tok": "^^ 9/29-9/30 went to bank 10/1"
+ },
+ {
+  "fid": "f12",
+  "claim": "9/29 :: The six `9/29`–`9/30` rows are September receipts that hit the bank on 10/1 — they must be **copied, not moved**, appearing in Kevin's file *and* remaining on her tab.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "patient_aging_100225_1447.csv",
+    "line": 165
+   }
+  ],
+  "from": "turn 17",
+  "tok": "9/29",
+  "also": [
+   "summary line 75"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "9/30 :: The six `9/29`–`9/30` rows are September receipts that hit the bank on 10/1 — they must be **copied, not moved**, appearing in Kevin's file *and* remaining on her tab.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "patient_aging_100225_1447.csv",
+    "line": 159
+   },
+   {
+    "file": "patient_aging_100225_1447.csv",
+    "line": 160
+   }
+  ],
+  "from": "turn 17",
+  "tok": "9/30",
+  "also": [
+   "summary line 75"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "Deposit slip total :: - `Deposit slip total` is populated only on the **last row of each day's group**.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "8-2025 deposit log.xlsx",
+    "sheet": "Sheet",
+    "a": "F1",
+    "v": "Deposit slip total",
+    "line": 9
+   },
+   {
+    "file": "AR Followup 2025 (2).xlsx",
+    "sheet": "Deposit Log",
+    "a": "F3",
+    "v": "Deposit slip total",
+    "line": 262
+   }
+  ],
+  "from": "turn 17",
+  "tok": "Deposit slip total",
+  "also": [
+   "summary line 85"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "??? no name on check - DOS 6/12 memo :: - Row 9/17 is `??? no name on check - DOS 6/12 memo`, $310 — an unidentified payment.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AR Followup 2025 (2).xlsx",
+    "sheet": "Deposit Log",
+    "a": "C24",
+    "v": "??? no name on check - DOS 6/12 memo",
+    "line": 376
+   }
+  ],
+  "from": "turn 17",
+  "tok": "??? no name on check - DOS 6/12 memo",
+  "also": [
+   "summary line 89"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "-45.00 :: - Row 9/18 is `-45.00` stored as **text** (leading minus, NSF returned check).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AR Followup 2025 (2).xlsx",
+    "sheet": "Deposit Log",
+    "a": "D26",
+    "v": "-45.00",
+    "line": 388
+   }
+  ],
+  "from": "turn 17",
+  "tok": "-45.00",
+  "also": [
+   "summary line 93"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "$45 :: It's real money moving the other way and must stay its own visible line; her SUM already misses it and the total is $45 off.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "8-2025 deposit log.xlsx",
+    "sheet": "Sheet",
+    "a": "D9",
+    "v": "45",
+    "line": 52
+   },
+   {
+    "file": "Meridian placement report SEPT.xlsx",
+    "sheet": "Placement Status",
+    "a": "F10",
+    "v": "45",
+    "line": 64
+   }
+  ],
+  "from": "turn 17",
+  "tok": "$45",
+  "also": [
+   "summary line 96"
+  ]
+ },
+ {
+  "fid": "f18",
+  "claim": "not yet :: - Two rows still read `not yet` in `Posted in eCW?`; she won't send until that column is clean.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AR Followup 2025 (2).xlsx",
+    "sheet": "Deposit Log",
+    "a": "E39",
+    "v": "not yet",
+    "line": 462
+   },
+   {
+    "file": "AR Followup 2025 (2).xlsx",
+    "sheet": "Deposit Log",
+    "a": "E42",
+    "v": "not yet",
+    "line": 478
+   }
+  ],
+  "from": "turn 17",
+  "tok": "not yet",
+  "also": [
+   "summary line 104"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "Posted in eCW? :: - Two rows still read `not yet` in `Posted in eCW?`; she won't send until that column is clean.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "8-2025 deposit log.xlsx",
+    "sheet": "Sheet",
+    "a": "E1",
+    "v": "Posted in eCW?",
+    "line": 8
+   },
+   {
+    "file": "AR Followup 2025 (2).xlsx",
+    "sheet": "Deposit Log",
+    "a": "E3",
+    "v": "Posted in eCW?",
+    "line": 261
+   }
+  ],
+  "from": "turn 17",
+  "tok": "Posted in eCW?",
+  "also": [
+   "turn 17",
+   "summary line 104",
+   "summary line 107",
+   "summary line 124"
+  ]
+ },
+ {
+  "fid": "f20",
+  "claim": "10/1/2025 :: - **The two `10/1/2025` rows are October and must not go in the September file.**",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AR Followup 2025 (2).xlsx",
+    "sheet": "Deposit Log",
+    "a": "A42",
+    "v": "10/1/2025",
+    "line": 474
+   },
+   {
+    "file": "AR Followup 2025 (2).xlsx",
+    "sheet": "Deposit Log",
+    "a": "A43",
+    "v": "10/1/2025",
+    "line": 479
+   }
+  ],
+  "from": "summary line 74",
+  "tok": "10/1/2025"
+ },
+ {
+  "fid": "f21",
+  "claim": "$1,442.18 :: - **Row 9/10, the Meridian agency check for $1,442.18, is NET of the agency's commission** (gross",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AR Followup 2025 (2).xlsx",
+    "sheet": "Deposit Log",
+    "a": "D16",
+    "v": "1442.18",
+    "line": 332
+   },
+   {
+    "file": "AR Followup 2025 (2).xlsx",
+    "sheet": "Deposit Log",
+    "a": "F16",
+    "v": "1442.18",
+    "line": 334
+   }
+  ],
+  "from": "summary line 98",
+  "tok": "$1,442.18"
+ },
+ {
+  "fid": "f22",
+  "claim": "$2,100 :: was ~$2,100).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AR Followup 2025 (2).xlsx",
+    "sheet": "Payment Plans",
+    "a": "H7",
+    "v": "2100",
+    "line": 245
+   }
+  ],
+  "from": "summary line 99",
+  "tok": "$2,100"
+ },
+ {
+  "fid": "f23",
+  "claim": "AR Followup 2025.xlsx :: - Distractors in the folder that must not be pulled in: the orphaned `AR Followup 2025.xlsx` (stops",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "AR Followup 2025.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 129",
+  "tok": "AR Followup 2025.xlsx"
+ },
+ {
+  "fid": "f24",
+  "claim": "Deposit Log :: in March, has its own `Deposit Log` tab — a genuine trap, since it is the same filename minus the",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "karen email 10-3.txt",
+    "line": 3
+   }
+  ],
+  "from": "summary line 130",
+  "tok": "Deposit Log"
+ },
+ {
+  "fid": "f25",
+  "claim": "Meridian placement report SEPT.xlsx :: \"(2)\"), `Meridian placement report SEPT.xlsx` (covers August activity), two aging CSVs, the eCW",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Meridian placement report SEPT.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 131",
+  "tok": "Meridian placement report SEPT.xlsx"
+ },
+ {
+  "fid": "f26",
+  "claim": "=SUM(F5:F15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "AR Followup 2025 (2).xlsx",
+    "sheet": "AR 60+ 10-2",
+    "a": "F17",
+    "v": "=SUM(F5:F15)",
+    "line": 118,
+    "f": "SUM(F5:F15)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(F5:F15)",
+  "also": [
+   "tool_call 10"
+  ]
+ }
+]

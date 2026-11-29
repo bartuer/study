@@ -1,0 +1,1 @@
+{"terms":["operating leverage","ebitda","sales"],"tables":[{"table":"query1_input_xlsx_source_1_data_sheet_abc_r1","where":"","cols":["report_date","sales","operating_profit","depreciation","ebitda"]},{"table":"query1_input_xlsx_source_2_data_sheet_efg_r1","where":"","cols":["report_date","sales","operating_profit","depreciation","ebitda"]}]}

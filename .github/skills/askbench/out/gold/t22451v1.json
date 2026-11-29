@@ -1,0 +1,567 @@
+[
+ {
+  "fid": "f1",
+  "claim": "#N/A :: Two things jump out: the `#N/A` rows you kept on purpose, and the fact that the argument lives on the teacher tab while Marcus wanted schools.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "JOIN by teacher",
+    "a": "A14",
+    "v": "#N/A",
+    "line": 3216
+   },
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "JOIN by teacher",
+    "a": "F14",
+    "v": "#N/A",
+    "line": 3218
+   },
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "JOIN by teacher",
+    "a": "A15",
+    "v": "#N/A",
+    "line": 3219
+   },
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "JOIN by teacher",
+    "a": "F15",
+    "v": "#N/A",
+    "line": 3221
+   }
+  ],
+  "from": "turn 3",
+  "tok": "#N/A",
+  "also": [
+   "turn 3"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "452 :: The memo says 452 seats at $15,594 — the seat counts in the workbook are what we *bought* in year one, 850 total, but enrollment is 812 now, so the real renewal number is lower and the memo and the spreadsheet don't agree with what Purchasi",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Alg1 license memo DRAFT3.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 3",
+  "tok": "452",
+  "also": [
+   "turn 3"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "850 :: The memo says 452 seats at $15,594 — the seat counts in the workbook are what we *bought* in year one, 850 total, but enrollment is 812 now, so the real renewal number is lower and the memo and the spreadsheet don't agree with what Purchasi",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "BY SCHOOL v3",
+    "a": "C7",
+    "v": "850",
+    "line": 3280
+   },
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "cost quote pasted",
+    "a": "C3",
+    "v": "850",
+    "line": 3342
+   },
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "cost quote pasted",
+    "a": "C4",
+    "v": "850",
+    "line": 3347
+   }
+  ],
+  "from": "turn 3",
+  "tok": "850"
+ },
+ {
+  "fid": "f4",
+  "claim": "812 :: The memo says 452 seats at $15,594 — the seat counts in the workbook are what we *bought* in year one, 850 total, but enrollment is 812 now, so the real renewal number is lower and the memo and the spreadsheet don't agree with what Purchasi",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Alg1 license memo DRAFT3.txt",
+    "line": 3
+   },
+   {
+    "file": "CandI running notes.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 3",
+  "tok": "812"
+ },
+ {
+  "fid": "f5",
+  "claim": "80 :: Then I zoomed in and there was a footnote in about 8-point type — \"excludes students with fewer than 80% attendance.\" Which for a middle school pilot potentially removes the exact kids the intervention is supposed to help, and it changed my",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "BM2 raw paste",
+    "a": "G23",
+    "v": "80",
+    "line": 224
+   },
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "BM2 raw paste",
+    "a": "G76",
+    "v": "80",
+    "line": 701
+   },
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "usage_from_Danielle",
+    "a": "C7",
+    "v": "80",
+    "line": 3037
+   },
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "JOIN by teacher",
+    "a": "G7",
+    "v": "80",
+    "line": 3168
+   }
+  ],
+  "from": "turn 8",
+  "tok": "80",
+  "also": [
+   "summary line 72"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "24 :: Fair warning on the name — the \"25-26\" is the budget year, not the year I built it, and I did it in spring '24 for the '24-25 budget... except I named it for the year the money gets spent, and I don't do that consistently across files, so I",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Continuation Review TEMPLATE 25-26.pptx",
+    "line": 21
+   },
+   {
+    "file": "Truman MS Continuation Request 25-26_FINAL(2).pptx",
+    "line": 33
+   },
+   {
+    "file": "walkthrough log Alg1 (pasted from gdoc).txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 11",
+  "tok": "24"
+ },
+ {
+  "fid": "f7",
+  "claim": "supplemental program inventory_MASTER.xlsx :: What's actually open alongside it at that instant: the deck in one browser tab, Whelan's email in another, `supplemental program inventory_MASTER.xlsx` to check what Truman already has and what StudySync costs, and `25-26 continuation revie",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "supplemental program inventory_MASTER.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "supplemental program inventory_MASTER.xlsx"
+ },
+ {
+  "fid": "f8",
+  "claim": "25-26 continuation review MATRIX_v6_working.xlsx :: What's actually open alongside it at that instant: the deck in one browser tab, Whelan's email in another, `supplemental program inventory_MASTER.xlsx` to check what Truman already has and what StudySync costs, and `25-26 continuation revie",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "25-26 continuation review MATRIX_v6_working.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "25-26 continuation review MATRIX_v6_working.xlsx"
+ },
+ {
+  "fid": "f9",
+  "claim": "180 :: What's actually open alongside it at that instant: the deck in one browser tab, Whelan's email in another, `supplemental program inventory_MASTER.xlsx` to check what Truman already has and what StudySync costs, and `25-26 continuation revie",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "25-26 continuation review MATRIX_v6_working.xlsx",
+    "sheet": "MATRIX",
+    "a": "K17",
+    "v": "180",
+    "line": 263
+   }
+  ],
+  "from": "turn 12",
+  "tok": "180",
+  "also": [
+   "summary line 80",
+   "summary line 81",
+   "summary line 84",
+   "summary line 92",
+   "summary line 105"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "15 :: Jenna and I would love 15 minutes before\nthis goes to cabinet - our ELA team is really unified on this and I don't\nwant it to get lost in the pile.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Alg1 license memo DRAFT3.txt",
+    "line": 3
+   },
+   {
+    "file": "FW Continuation - Truman (early!).txt",
+    "line": 3
+   },
+   {
+    "file": "Truman MS Continuation Request 25-26_FINAL(2).pptx",
+    "line": 63
+   }
+  ],
+  "from": "turn 13",
+  "tok": "15",
+  "also": [
+   "summary line 84",
+   "summary line 85"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "commonlit scratch.xlsx :: **Reference I'd genuinely have open**: the inventory master, last year's matrix, and the template — the template mostly so I can point at slide 3 and say \"you didn't answer any of the three questions.\" `commonlit scratch.xlsx` is reference ",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "commonlit scratch.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "commonlit scratch.xlsx"
+ },
+ {
+  "fid": "f12",
+  "claim": "$13,200 :: - **\"$13,200 cost figure provided by district office\"** still has to be checked against Finance, and last year's whole matrix was built on Melinda's April 3 *preliminary* list, not the April 22 revision.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "25-26 continuation review MATRIX_v6_working.xlsx",
+    "sheet": "finance list PASTE 4-3",
+    "a": "F6",
+    "v": "13200",
+    "line": 437
+   },
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "BY SCHOOL v3",
+    "a": "G10",
+    "v": "13200",
+    "line": 3287
+   }
+  ],
+  "from": "turn 18",
+  "tok": "$13,200"
+ },
+ {
+  "fid": "f13",
+  "claim": "104 :: - **The comparison group is undefined.** \"District average\" is not a matched comparison; the pilot n is 104",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "usage_from_Danielle",
+    "a": "C5",
+    "v": "104",
+    "line": 3021
+   },
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "JOIN by teacher",
+    "a": "G5",
+    "v": "104",
+    "line": 3147
+   }
+  ],
+  "from": "summary line 70",
+  "tok": "104"
+ },
+ {
+  "fid": "f14",
+  "claim": "21 :: - **February is early on purpose.** Deadline is March 21 (see template slide 1).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "BM2 raw paste",
+    "a": "G219",
+    "v": "21",
+    "line": 1988
+   }
+  ],
+  "from": "summary line 78",
+  "tok": "21"
+ },
+ {
+  "fid": "f15",
+  "claim": "87 :: - **Read 180's own numbers are self-undermining:** \"+87 Lexile (n=19; 15 students have both scores)\" — the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "BM2 raw paste",
+    "a": "G91",
+    "v": "87",
+    "line": 836
+   }
+  ],
+  "from": "summary line 84",
+  "tok": "87"
+ },
+ {
+  "fid": "f16",
+  "claim": "19 :: - **Read 180's own numbers are self-undermining:** \"+87 Lexile (n=19; 15 students have both scores)\" — the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "25-26 continuation review MATRIX_v6_working.xlsx",
+    "sheet": "MATRIX",
+    "a": "K6",
+    "v": "19",
+    "line": 92
+   },
+   {
+    "file": "25-26 continuation review MATRIX_v6_working.xlsx",
+    "sheet": "MATRIX",
+    "a": "L6",
+    "v": "19",
+    "line": 93
+   },
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "BM2 raw paste",
+    "a": "G188",
+    "v": "19",
+    "line": 1709
+   }
+  ],
+  "from": "summary line 84",
+  "tok": "19",
+  "also": [
+   "summary line 85"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "$6,100 :: ($6,200 vs $6,100 at Hillside; ALEKS Northview billed $6,375 with zero use).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "25-26 continuation review MATRIX_v6_working.xlsx",
+    "sheet": "finance list PASTE 4-3",
+    "a": "F7",
+    "v": "6100",
+    "line": 444
+   },
+   {
+    "file": "25-26 continuation review MATRIX_v6_working.xlsx",
+    "sheet": "finance list PASTE 4-3",
+    "a": "F8",
+    "v": "6100",
+    "line": 451
+   },
+   {
+    "file": "25-26 continuation review MATRIX_v6_working.xlsx",
+    "sheet": "finance list PASTE 4-3",
+    "a": "F9",
+    "v": "6100",
+    "line": 458
+   }
+  ],
+  "from": "summary line 88",
+  "tok": "$6,100"
+ },
+ {
+  "fid": "f18",
+  "claim": "$6,375 :: ($6,200 vs $6,100 at Hillside; ALEKS Northview billed $6,375 with zero use).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "25-26 continuation review MATRIX_v6_working.xlsx",
+    "sheet": "finance list PASTE 4-3",
+    "a": "F10",
+    "v": "6375",
+    "line": 465
+   },
+   {
+    "file": "25-26 continuation review MATRIX_v6_working.xlsx",
+    "sheet": "finance list PASTE 4-3",
+    "a": "F11",
+    "v": "6375",
+    "line": 472
+   }
+  ],
+  "from": "summary line 88",
+  "tok": "$6,375"
+ },
+ {
+  "fid": "f19",
+  "claim": "IMAGINE LEARNING SUPPL AS-3 :: Two Finance lines (`IMAGINE LEARNING SUPPL AS-3` $3,900, `CURRICULUM ASSOC LIC` $2,750)",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "25-26 continuation review MATRIX_v6_working.xlsx",
+    "sheet": "finance list PASTE 4-3",
+    "a": "A18",
+    "v": "IMAGINE LEARNING SUPPL AS-3",
+    "line": 516
+   }
+  ],
+  "from": "summary line 93",
+  "tok": "IMAGINE LEARNING SUPPL AS-3"
+ },
+ {
+  "fid": "f20",
+  "claim": "$3,900 :: Two Finance lines (`IMAGINE LEARNING SUPPL AS-3` $3,900, `CURRICULUM ASSOC LIC` $2,750)",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "25-26 continuation review MATRIX_v6_working.xlsx",
+    "sheet": "finance list PASTE 4-3",
+    "a": "F18",
+    "v": "3900",
+    "line": 521
+   }
+  ],
+  "from": "summary line 93",
+  "tok": "$3,900"
+ },
+ {
+  "fid": "f21",
+  "claim": "$2,750 :: Two Finance lines (`IMAGINE LEARNING SUPPL AS-3` $3,900, `CURRICULUM ASSOC LIC` $2,750)",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "25-26 continuation review MATRIX_v6_working.xlsx",
+    "sheet": "finance list PASTE 4-3",
+    "a": "F19",
+    "v": "2750",
+    "line": 528
+   }
+  ],
+  "from": "summary line 93",
+  "tok": "$2,750"
+ },
+ {
+  "fid": "f22",
+  "claim": "=\"1000001\" :: - **Format traps in the workbooks:** the MAP tab pads IDs as text formulas (`=\"1000001\"`) and won't join to",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "MAP winter (paste 1-14)",
+    "a": "B2",
+    "v": "=\"1000001\"",
+    "line": 2361,
+    "f": "\"1000001\""
+   }
+  ],
+  "from": "summary line 107",
+  "tok": "=\"1000001\""
+ },
+ {
+  "fid": "f23",
+  "claim": "=SUM(G2:G5)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "BY SCHOOL v3",
+    "a": "G7",
+    "v": "=SUM(G2:G5)",
+    "line": 3282,
+    "f": "SUM(G2:G5)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(G2:G5)"
+ },
+ {
+  "fid": "f24",
+  "claim": "=C3*D3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "cost quote pasted",
+    "a": "E3",
+    "v": "=C3*D3",
+    "line": 3344,
+    "f": "C3*D3"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C3*D3"
+ },
+ {
+  "fid": "f25",
+  "claim": "=C4*D4",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Copy of Alg1 midyear license review_v3_MARCUS edits.xlsx",
+    "sheet": "cost quote pasted",
+    "a": "E4",
+    "v": "=C4*D4",
+    "line": 3349,
+    "f": "C4*D4"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C4*D4"
+ },
+ {
+  "fid": "f26",
+  "claim": "=SUMPRODUCT(--ISNUMBER(G2:G25),G2:G25)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "supplemental program inventory_MASTER.xlsx",
+    "sheet": "inventory",
+    "a": "G27",
+    "v": "=SUMPRODUCT(--ISNUMBER(G2:G25),G2:G25)",
+    "line": 271,
+    "f": "SUMPRODUCT(--ISNUMBER(G2:G25),G2:G25)"
+   }
+  ],
+  "from": "tool_call 5",
+  "tok": "=SUMPRODUCT(--ISNUMBER(G2:G25),G2:G25)"
+ },
+ {
+  "fid": "f27",
+  "claim": "=SUM(H2:H23)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "25-26 continuation review MATRIX_v6_working.xlsx",
+    "sheet": "MATRIX",
+    "a": "H25",
+    "v": "=SUM(H2:H23)",
+    "line": 364,
+    "f": "SUM(H2:H23)"
+   }
+  ],
+  "from": "tool_call 9",
+  "tok": "=SUM(H2:H23)"
+ }
+]

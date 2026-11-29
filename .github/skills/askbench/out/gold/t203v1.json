@@ -1,0 +1,254 @@
+[
+ {
+  "fid": "f1",
+  "claim": "=68/71 :: And `Sheet1` with `=68/71` in it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "BearHollow_growthplots_master.xlsx",
+    "sheet": "Sheet1",
+    "a": "B3",
+    "v": "=68/71",
+    "line": 7551,
+    "f": "68/71"
+   }
+  ],
+  "from": "turn 4",
+  "tok": "=68/71"
+ },
+ {
+  "fid": "f2",
+  "claim": "BearHollow_growthplots_master.xlsx :: Nobody hands me a folder that says \"here's everything you need.\" I usually spend the first hour just figuring out which of my own files is the current one, because there's a `BearHollow_growthplots_master.xlsx` on the network drive and a co",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "BearHollow_growthplots_master.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 4",
+  "tok": "BearHollow_growthplots_master.xlsx"
+ },
+ {
+  "fid": "f3",
+  "claim": "13.4 :: So a 13.4-inch tree is written down as \"14.\" You cannot compute a five-year increment off that — the measurement error is bigger than the growth.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "BearHollow_growthplots_master.xlsx",
+    "sheet": "Overstory 2024",
+    "a": "D23",
+    "v": "13.4",
+    "line": 158
+   },
+   {
+    "file": "BearHollow_growthplots_master.xlsx",
+    "sheet": "growth calc",
+    "a": "E26",
+    "v": "13.4",
+    "line": 2060
+   },
+   {
+    "file": "EXPORT_20220923_1611.xlsx",
+    "sheet": "EXPORT_20220923_1611",
+    "a": "E114",
+    "v": "13.4",
+    "line": 993
+   }
+  ],
+  "from": "turn 8",
+  "tok": "13.4"
+ },
+ {
+  "fid": "f4",
+  "claim": "Plot 10 :: Sixteen tabs, `PLT1`…`PLT9`, then `Plot 10`, `Plot 11`, `Plot 12a`, `PLT13`, `Plot14`, `PLT15`, `P16`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "KettleCrk CFI 2014.xls",
+    "sheet": "Plot 10",
+    "a": "A2",
+    "v": "Plot 10",
+    "line": 1376
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Plot 10",
+  "also": [
+   "summary line 76"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "Plot 11 :: Sixteen tabs, `PLT1`…`PLT9`, then `Plot 10`, `Plot 11`, `Plot 12a`, `PLT13`, `Plot14`, `PLT15`, `P16`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "KettleCrk CFI 2014.xls",
+    "sheet": "Plot 11",
+    "a": "A2",
+    "v": "Plot 11",
+    "line": 1543
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Plot 11",
+  "also": [
+   "summary line 77"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "BA/ac = 270 :: What do you want the columns to be, and what happens to Ray's `BA/ac = 270` rows — dropped silently, or parked somewhere?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "KettleCrk CFI 2014.xls",
+    "sheet": "PLT1",
+    "a": "A34",
+    "v": "BA/ac = 270",
+    "line": 126
+   }
+  ],
+  "from": "turn 15",
+  "tok": "BA/ac = 270",
+  "also": [
+   "turn 15",
+   "turn 18",
+   "summary line 70"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "KettleCrk CFI 2014_JM working.xls :: I marked `KettleCrk CFI 2014_JM working.xls` as **unrelated** even though it's the same data, because it's my abandoned copy and I don't want it in the picture at all — the risk of the wrong one getting picked is exactly why I named the fil",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "KettleCrk CFI 2014_JM working.xls",
+    "line": 2
+   }
+  ],
+  "from": "turn 16",
+  "tok": "KettleCrk CFI 2014_JM working.xls",
+  "also": [
+   "summary line 90"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "KC22 regen milacre.xlsx :: And I marked `KC22 regen milacre.xlsx` unrelated because the regen counts don't join to the tree data on anything; that's a separate analysis I do later in the memo.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "KC22 regen milacre.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 16",
+  "tok": "KC22 regen milacre.xlsx"
+ },
+ {
+  "fid": "f9",
+  "claim": "3.2 :: You only know from section 3.2 of the 2013 plan, and I only fully believed it after calling Dave.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Kettle Creek MP 2013 (scan).pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 18",
+  "tok": "3.2",
+  "also": [
+   "turn 18",
+   "summary line 68",
+   "summary line 102"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "KC_stand data_master.xlsx :: - **Nothing may be written into `KC_stand data_master.xlsx`.** It is the file of record with",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "KC_stand data_master.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 94",
+  "tok": "KC_stand data_master.xlsx"
+ },
+ {
+  "fid": "f11",
+  "claim": "EXPORT_20220923_1611.xlsx :: - **Do not touch the existing raw export tab** in `EXPORT_20220923_1611.xlsx`; the new tab goes",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "EXPORT_20220923_1611.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 97",
+  "tok": "EXPORT_20220923_1611.xlsx"
+ },
+ {
+  "fid": "f12",
+  "claim": "Kettle Creek MP 2013 (scan).pdf :: `Kettle Creek MP 2013 (scan).pdf` and he only believed it after phoning a colleague.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Kettle Creek MP 2013 (scan).pdf",
+    "line": 2
+   }
+  ],
+  "from": "summary line 103",
+  "tok": "Kettle Creek MP 2013 (scan).pdf"
+ },
+ {
+  "fid": "f13",
+  "claim": "SKM_C654e22092610470.txt :: **only** on the back-of-sheet loose notes in `SKM_C654e22092610470.txt`, in no spreadsheet.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "SKM_C654e22092610470.txt",
+    "line": 2
+   }
+  ],
+  "from": "summary line 110",
+  "tok": "SKM_C654e22092610470.txt"
+ },
+ {
+  "fid": "f14",
+  "claim": "=SUM(B4:B13)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "KC_stand data_master.xlsx",
+    "sheet": "Stand table",
+    "a": "B15",
+    "v": "=SUM(B4:B13)",
+    "line": 83,
+    "f": "SUM(B4:B13)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(B4:B13)"
+ },
+ {
+  "fid": "f15",
+  "claim": "=C7+C8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "KC_stand data_master.xlsx",
+    "sheet": "Sheet2",
+    "a": "C9",
+    "v": "=C7+C8",
+    "line": 287,
+    "f": "C7+C8"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=C7+C8"
+ }
+]

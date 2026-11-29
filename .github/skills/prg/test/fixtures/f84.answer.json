@@ -1,0 +1,263 @@
+{
+  "file": "f84.xlsx",
+  "plan": {
+    "terms": [],
+    "tables": [
+      {
+        "table": "f84_xlsx_t",
+        "where": ""
+      },
+      {
+        "table": "f84_xlsx_s",
+        "where": ""
+      }
+    ]
+  },
+  "cells": [
+    {
+      "q": 0,
+      "sheet": "S",
+      "a": null,
+      "src": "f84_xlsx_s",
+      "col": "rowid",
+      "v": "1"
+    },
+    {
+      "q": 0,
+      "sheet": "S",
+      "a": "A2",
+      "src": "f84_xlsx_s",
+      "col": "item",
+      "v": "kiwi"
+    },
+    {
+      "q": 0,
+      "sheet": "S",
+      "a": "B2",
+      "src": "f84_xlsx_s",
+      "col": "qty",
+      "v": "1"
+    },
+    {
+      "q": 0,
+      "sheet": "S",
+      "a": "C2",
+      "src": "f84_xlsx_s",
+      "col": "px",
+      "v": "10"
+    },
+    {
+      "q": 0,
+      "sheet": "S",
+      "a": "D2",
+      "src": "f84_xlsx_s",
+      "col": "amt",
+      "v": "10",
+      "f": "Sales[[#This Row],[qty]]*Sales[[#This Row],[px]]"
+    },
+    {
+      "q": 0,
+      "sheet": "S",
+      "a": null,
+      "src": "f84_xlsx_s",
+      "col": "rowid",
+      "v": "2"
+    },
+    {
+      "q": 0,
+      "sheet": "S",
+      "a": "A3",
+      "src": "f84_xlsx_s",
+      "col": "item",
+      "v": "plum"
+    },
+    {
+      "q": 0,
+      "sheet": "S",
+      "a": "B3",
+      "src": "f84_xlsx_s",
+      "col": "qty",
+      "v": "2"
+    },
+    {
+      "q": 0,
+      "sheet": "S",
+      "a": "C3",
+      "src": "f84_xlsx_s",
+      "col": "px",
+      "v": "20"
+    },
+    {
+      "q": 0,
+      "sheet": "S",
+      "a": "D3",
+      "src": "f84_xlsx_s",
+      "col": "amt",
+      "v": "40",
+      "f": "Sales[[#This Row],[qty]]*Sales[[#This Row],[px]]"
+    },
+    {
+      "q": 1,
+      "sheet": "T",
+      "a": null,
+      "src": "f84_xlsx_t",
+      "col": "rowid",
+      "v": "1"
+    },
+    {
+      "q": 1,
+      "sheet": "T",
+      "a": "A2",
+      "src": "f84_xlsx_t",
+      "col": "item",
+      "v": "apple"
+    },
+    {
+      "q": 1,
+      "sheet": "T",
+      "a": "B2",
+      "src": "f84_xlsx_t",
+      "col": "qty",
+      "v": "2"
+    },
+    {
+      "q": 1,
+      "sheet": "T",
+      "a": "C2",
+      "src": "f84_xlsx_t",
+      "col": "px",
+      "v": "3"
+    },
+    {
+      "q": 1,
+      "sheet": "T",
+      "a": "D2",
+      "src": "f84_xlsx_t",
+      "col": "amt",
+      "v": "6",
+      "f": "B2*C2"
+    },
+    {
+      "q": 1,
+      "sheet": "T",
+      "a": "F2",
+      "src": "f84_xlsx_t",
+      "col": "ref",
+      "v": "50",
+      "f": "S!D5",
+      "fo": 1
+    },
+    {
+      "q": 1,
+      "sheet": "T",
+      "a": null,
+      "src": "f84_xlsx_t",
+      "col": "rowid",
+      "v": "2"
+    },
+    {
+      "q": 1,
+      "sheet": "T",
+      "a": "A3",
+      "src": "f84_xlsx_t",
+      "col": "item",
+      "v": "pear"
+    },
+    {
+      "q": 1,
+      "sheet": "T",
+      "a": "B3",
+      "src": "f84_xlsx_t",
+      "col": "qty",
+      "v": "4"
+    },
+    {
+      "q": 1,
+      "sheet": "T",
+      "a": "C3",
+      "src": "f84_xlsx_t",
+      "col": "px",
+      "v": "5"
+    },
+    {
+      "q": 1,
+      "sheet": "T",
+      "a": "D3",
+      "src": "f84_xlsx_t",
+      "col": "amt",
+      "v": "20",
+      "f": "B3*C3"
+    },
+    {
+      "q": 1,
+      "sheet": "T",
+      "a": "F3",
+      "src": "f84_xlsx_t",
+      "col": "ref",
+      "v": "25",
+      "f": "SUM(Sales[amt])*Rate",
+      "fo": 1
+    },
+    {
+      "q": 1,
+      "sheet": "T",
+      "a": null,
+      "src": "f84_xlsx_t",
+      "col": "rowid",
+      "v": "3"
+    },
+    {
+      "q": 1,
+      "sheet": "T",
+      "a": "A4",
+      "src": "f84_xlsx_t",
+      "col": "item",
+      "v": "=fig"
+    },
+    {
+      "q": 1,
+      "sheet": "T",
+      "a": "B4",
+      "src": "f84_xlsx_t",
+      "col": "qty",
+      "v": "6"
+    },
+    {
+      "q": 1,
+      "sheet": "T",
+      "a": "C4",
+      "src": "f84_xlsx_t",
+      "col": "px",
+      "v": "7"
+    },
+    {
+      "q": 1,
+      "sheet": "T",
+      "a": "D4",
+      "src": "f84_xlsx_t",
+      "col": "amt",
+      "v": "42",
+      "f": "B4*C4"
+    }
+  ],
+  "refs": {
+    "names": [
+      {
+        "name": "Rate",
+        "ref": "S!$G$1"
+      }
+    ],
+    "tables": [
+      {
+        "name": "Sales",
+        "ref": "A1:D3",
+        "cols": [
+          "item",
+          "qty",
+          "px",
+          "amt"
+        ]
+      }
+    ]
+  }
+}

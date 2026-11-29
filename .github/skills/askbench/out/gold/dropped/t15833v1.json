@@ -1,0 +1,177 @@
+[
+ {
+  "tok": "207",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "208",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "219",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "233",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "234",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "241",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "255",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.6",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PH_R4_openwind_export",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PH-101",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "T-2xx",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,320",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,400",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,500",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,000",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,640",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,500",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.5",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Prospect Tracker",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,500",
+  "from": "summary line 111",
+  "why": "unresolved"
+ },
+ {
+  "tok": "405",
+  "from": "summary line 118",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=COUNTA(A6:A{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,651 @@
+[
+ {
+  "fid": "f1",
+  "claim": "$1.5M :: My Summary tab has a Variance column against it and I'm off about $1.5M in total, and about $2M just in Corporate — I don't actually know why, because I can't see inside their model.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "North Campus Sat Expansion_BOARD DRAFT_v6.pptx",
+    "line": 31
+   }
+  ],
+  "from": "turn 1",
+  "tok": "$1.5M"
+ },
+ {
+  "fid": "f2",
+  "claim": "$2M :: My Summary tab has a Variance column against it and I'm off about $1.5M in total, and about $2M just in Corporate — I don't actually know why, because I can't see inside their model.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "North Campus Sat Expansion_BOARD DRAFT_v6.pptx",
+    "line": 28
+   },
+   {
+    "file": "North Campus Sat Expansion_BOARD DRAFT_v6.pptx",
+    "line": 30
+   },
+   {
+    "file": "North Campus Sat Expansion_BOARD DRAFT_v6.pptx",
+    "line": 31
+   },
+   {
+    "file": "North Campus Sat Expansion_BOARD DRAFT_v6.pptx",
+    "line": 35
+   }
+  ],
+  "from": "turn 1",
+  "tok": "$2M",
+  "also": [
+   "turn 3",
+   "turn 17",
+   "summary line 82"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "0.6 :: But now I've got \"1 (maybe 2 if North opens Sat)\" in a quantity field, a 0.6 FTE scheduler, and a row that's explicitly not approved by the physician lead.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY26 Position Request Form_IMAGING_returned 3-4.xlsx",
+    "sheet": "Sheet1",
+    "a": "B6",
+    "v": "0.6",
+    "line": 45
+   }
+  ],
+  "from": "turn 5",
+  "tok": "0.6"
+ },
+ {
+  "fid": "f4",
+  "claim": "90 :: Revenue Cycle wanted a Denials Analyst — not in the FY26 file, not in anybody's plan, but denials aged over 90 days had blown up and the director made the case it pays for itself.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx",
+    "sheet": "By Dept",
+    "a": "M2",
+    "v": "90",
+    "line": 87
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx",
+    "sheet": "By Dept",
+    "a": "Q2",
+    "v": "90",
+    "line": 91
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits.xlsx",
+    "sheet": "By Dept",
+    "a": "M2",
+    "v": "90",
+    "line": 86
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits.xlsx",
+    "sheet": "By Dept",
+    "a": "Q2",
+    "v": "90",
+    "line": 90
+   }
+  ],
+  "from": "turn 7",
+  "tok": "90"
+ },
+ {
+  "fid": "f5",
+  "claim": "24 :: And Tonya wrote \"Rad Tech - weekend\" on her form, which makes me think she's assuming a weekend-option program — work 24 get paid for 36 — that we don't have anywhere in the organization.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx",
+    "sheet": "Summary",
+    "a": "D4",
+    "v": "24",
+    "line": 28
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx",
+    "sheet": "By Dept",
+    "a": "D5",
+    "v": "24",
+    "line": 136
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx",
+    "sheet": "By Dept",
+    "a": "J15",
+    "v": "24",
+    "line": 335
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits.xlsx",
+    "sheet": "Summary",
+    "a": "D4",
+    "v": "24",
+    "line": 28
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits.xlsx",
+    "sheet": "By Dept",
+    "a": "D5",
+    "v": "24",
+    "line": 135
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits.xlsx",
+    "sheet": "By Dept",
+    "a": "J15",
+    "v": "24",
+    "line": 332
+   }
+  ],
+  "from": "turn 10",
+  "tok": "24"
+ },
+ {
+  "fid": "f6",
+  "claim": "$84,200 :: Then **Mkt Midpoint** and **Mkt Source** — the source column exists purely because I get challenged in meetings and \"SullivanCotter, southern region, 300-499 beds, aged to 4/1\" ends an argument that \"$84,200\" does not.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "cath lab staffing build.xlsx",
+    "sheet": "from deck v6",
+    "a": "F4",
+    "v": "84200",
+    "line": 43
+   },
+   {
+    "file": "cath lab staffing build.xlsx",
+    "sheet": "from deck v6",
+    "a": "F5",
+    "v": "84200",
+    "line": 54
+   }
+  ],
+  "from": "turn 11",
+  "tok": "$84,200"
+ },
+ {
+  "fid": "f7",
+  "claim": "cath lab staffing build.xlsx :: And `cath lab staffing build.xlsx` shouldn't be here at all — it lives in the Cardiovascular Expansion folder, I copied it in when Sherry asked a question in January and never took it out.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "cath lab staffing build.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "cath lab staffing build.xlsx",
+  "also": [
+   "turn 13",
+   "summary line 83"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "FY26 Headcount Forecast_v4_KM edits.xlsx :: - `FY26 Headcount Forecast_v4_KM edits.xlsx` — and it'll become v5 the moment I touch it, because I never edit in place once it's been sent.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "FY26 Headcount Forecast_v4_KM edits.xlsx"
+ },
+ {
+  "fid": "f9",
+  "claim": "FY26 Position Request Form.xlsx :: - `FY26 Position Request Form.xlsx` — the blank template, only to check what I asked for versus what came back.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "FY26 Position Request Form.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "FY26 Position Request Form.xlsx"
+ },
+ {
+  "fid": "f10",
+  "claim": "$392K :: And to be clear: all the traps you've told me about — the FTE-versus-bodies problem, the possible double-count of the $392K, 2015 not existing on By Dept, the hardcoded quarterly ratios — do *not* go in the prompt.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "North Campus Sat Expansion_BOARD DRAFT_v6.pptx",
+    "line": 34
+   }
+  ],
+  "from": "turn 16",
+  "tok": "$392K",
+  "also": [
+   "summary line 57"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "2.5 :: FTE is not bodies, and the deck and Tonya may be counting the same people twice.** The slide says 2.5 Imaging FTE.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "North Campus Sat Expansion_BOARD DRAFT_v6.pptx",
+    "line": 30
+   }
+  ],
+  "from": "turn 17",
+  "tok": "2.5",
+  "also": [
+   "summary line 62",
+   "summary line 64",
+   "summary line 68",
+   "summary line 69"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "$48K :: And the cath lab taught me there's a whole category — call pay, $48K — that decks never contain.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "cath lab staffing build.xlsx",
+    "sheet": "from deck v6",
+    "a": "K12",
+    "v": "48000",
+    "line": 122
+   }
+  ],
+  "from": "turn 17",
+  "tok": "$48K",
+  "also": [
+   "summary line 89"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "0.5 :: **FTE ≠ bodies.** The slide gives \"Imaging FTE 2.5\", \"Front desk / registration 1.0\", \"EVS 0.5\",",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "cath lab staffing build.xlsx",
+    "sheet": "from deck v6",
+    "a": "B11",
+    "v": "0.5",
+    "line": 106
+   }
+  ],
+  "from": "summary line 62",
+  "tok": "0.5",
+  "also": [
+   "summary line 104"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "Avg Base :: **Do not cost new positions at the department's `Avg Base`.** That column is an unweighted average",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY25 Headcount Forecast_FINAL_sent to DR 4-2-24.xlsx",
+    "sheet": "By Dept",
+    "a": "H1",
+    "v": "Avg Base",
+    "line": 11
+   },
+   {
+    "file": "FY25 Headcount Forecast_FINAL_sent to DR 4-2-24.xlsx",
+    "sheet": "Q3 FY25 fcst",
+    "a": "D1",
+    "v": "Avg Base",
+    "line": 232
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx",
+    "sheet": "By Dept",
+    "a": "I1",
+    "v": "Avg Base",
+    "line": 62
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx",
+    "sheet": "Q3 FY25 fcst OLD",
+    "a": "D1",
+    "v": "Avg Base",
+    "line": 896
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits.xlsx",
+    "sheet": "By Dept",
+    "a": "I1",
+    "v": "Avg Base",
+    "line": 62
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits.xlsx",
+    "sheet": "Q3 FY25 fcst OLD",
+    "a": "D1",
+    "v": "Avg Base",
+    "line": 903
+   }
+  ],
+  "from": "summary line 79",
+  "tok": "Avg Base"
+ },
+ {
+  "fid": "f15",
+  "claim": "1.05 :: `cath lab staffing build.xlsx` as a \"Hire at % of mid\" column (1.05 for hot-market RNs, 0.95 for",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "cath lab staffing build.xlsx",
+    "sheet": "from deck v6",
+    "a": "H2",
+    "v": "1.05",
+    "line": 24
+   },
+   {
+    "file": "cath lab staffing build.xlsx",
+    "sheet": "from deck v6",
+    "a": "H3",
+    "v": "1.05",
+    "line": 34
+   }
+  ],
+  "from": "summary line 83",
+  "tok": "1.05"
+ },
+ {
+  "fid": "f16",
+  "claim": "0.95 :: `cath lab staffing build.xlsx` as a \"Hire at % of mid\" column (1.05 for hot-market RNs, 0.95 for",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "cath lab staffing build.xlsx",
+    "sheet": "from deck v6",
+    "a": "H10",
+    "v": "0.95",
+    "line": 101
+   },
+   {
+    "file": "cath lab staffing build.xlsx",
+    "sheet": "from deck v6",
+    "a": "H11",
+    "v": "0.95",
+    "line": 112
+   }
+  ],
+  "from": "summary line 83",
+  "tok": "0.95"
+ },
+ {
+  "fid": "f17",
+  "claim": "Shift Diff Review 2025 - draft dont send.xlsx :: CT techs is real and is documented only in `Shift Diff Review 2025 - draft dont send.xlsx`",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Shift Diff Review 2025 - draft dont send.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 86",
+  "tok": "Shift Diff Review 2025 - draft dont send.xlsx",
+  "also": [
+   "summary line 116"
+  ]
+ },
+ {
+  "fid": "f18",
+  "claim": "40 :: **The Q1–Q4 columns are hardcoded, not derived.** They are a made-up spread (40% of open reqs in",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CB_Terms_Rolling12_FY25.xlsx",
+    "sheet": "raw UKG paste",
+    "a": "H50",
+    "v": "40",
+    "line": 599
+   }
+  ],
+  "from": "summary line 90",
+  "tok": "40"
+ },
+ {
+  "fid": "f19",
+  "claim": "52 :: Q1; new positions split 50/30 across Q2/Q3) and are unrelated to the 52-day backfill lag sitting",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx",
+    "sheet": "Reqs Open 3.14",
+    "a": "F11",
+    "v": "52",
+    "line": 541
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits.xlsx",
+    "sheet": "Reqs Open 3.14",
+    "a": "F11",
+    "v": "52",
+    "line": 541
+   }
+  ],
+  "from": "summary line 91",
+  "tok": "52"
+ },
+ {
+  "fid": "f20",
+  "claim": "1040 :: 1040 currently reads **3** — she already excluded the two contingent rows and shipped the file.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx",
+    "sheet": "By Dept",
+    "a": "A5",
+    "v": "1040",
+    "line": 133
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx",
+    "sheet": "DEPT MAP - do not delete",
+    "a": "B5",
+    "v": "1040",
+    "line": 808
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx",
+    "sheet": "Q3 FY25 fcst OLD",
+    "a": "A5",
+    "v": "1040",
+    "line": 917
+   }
+  ],
+  "from": "summary line 102",
+  "tok": "1040"
+ },
+ {
+  "fid": "f21",
+  "claim": "13 :: 13.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CB_Terms_Rolling12_FY25.xlsx",
+    "sheet": "attrition calc",
+    "a": "C11",
+    "v": "13",
+    "line": 2876
+   },
+   {
+    "file": "CB_Terms_Rolling12_FY25.xlsx",
+    "sheet": "attrition calc",
+    "a": "C15",
+    "v": "13",
+    "line": 2904
+   },
+   {
+    "file": "CB_Terms_Rolling12_FY25.xlsx",
+    "sheet": "attrition calc",
+    "a": "F15",
+    "v": "13",
+    "line": 2907
+   },
+   {
+    "file": "FY25 Headcount Forecast_FINAL_sent to DR 4-2-24.xlsx",
+    "sheet": "By Dept",
+    "a": "I12",
+    "v": "13",
+    "line": 146
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx",
+    "sheet": "By Dept",
+    "a": "J2",
+    "v": "13",
+    "line": 84
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits.xlsx",
+    "sheet": "By Dept",
+    "a": "J2",
+    "v": "13",
+    "line": 83
+   }
+  ],
+  "from": "summary line 108",
+  "tok": "13"
+ },
+ {
+  "fid": "f22",
+  "claim": "14 :: 14.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CB_Terms_Rolling12_FY25.xlsx",
+    "sheet": "attrition calc",
+    "a": "C7",
+    "v": "14",
+    "line": 2848
+   },
+   {
+    "file": "CB_Terms_Rolling12_FY25.xlsx",
+    "sheet": "attrition calc",
+    "a": "C14",
+    "v": "14",
+    "line": 2897
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx",
+    "sheet": "By Dept",
+    "a": "L12",
+    "v": "14",
+    "line": 279
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits.xlsx",
+    "sheet": "By Dept",
+    "a": "L12",
+    "v": "14",
+    "line": 277
+   }
+  ],
+  "from": "summary line 112",
+  "tok": "14"
+ },
+ {
+  "fid": "f23",
+  "claim": "FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx :: **`FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx` is dangerous debris** — Sherry's returned",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 120",
+  "tok": "FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx"
+ },
+ {
+  "fid": "f24",
+  "claim": "18 :: 18.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY25 Headcount Forecast_FINAL_sent to DR 4-2-24.xlsx",
+    "sheet": "By Dept",
+    "a": "I8",
+    "v": "18",
+    "line": 98
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx",
+    "sheet": "Reqs Open 3.14",
+    "a": "F34",
+    "v": "18",
+    "line": 741
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits.xlsx",
+    "sheet": "Reqs Open 3.14",
+    "a": "F34",
+    "v": "18",
+    "line": 748
+   }
+  ],
+  "from": "summary line 124",
+  "tok": "18"
+ },
+ {
+  "fid": "f25",
+  "claim": "CB_Terms_Rolling12_FY25.xlsx :: **Reference data has its own known defects.** In `CB_Terms_Rolling12_FY25.xlsx` the attrition",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "CB_Terms_Rolling12_FY25.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 124",
+  "tok": "CB_Terms_Rolling12_FY25.xlsx"
+ },
+ {
+  "fid": "f26",
+  "claim": "20 :: 20.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx",
+    "sheet": "By Dept",
+    "a": "D7",
+    "v": "20",
+    "line": 174
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits - Copy (SO).xlsx",
+    "sheet": "By Dept",
+    "a": "L16",
+    "v": "20",
+    "line": 357
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits.xlsx",
+    "sheet": "By Dept",
+    "a": "D7",
+    "v": "20",
+    "line": 173
+   },
+   {
+    "file": "FY26 Headcount Forecast_v4_KM edits.xlsx",
+    "sheet": "By Dept",
+    "a": "L16",
+    "v": "20",
+    "line": 354
+   }
+  ],
+  "from": "summary line 131",
+  "tok": "20"
+ }
+]

@@ -1,0 +1,592 @@
+[
+ {
+  "tok": "S12-04-B",
+  "from": "turn 1",
+  "why": "ambiguous:44"
+ },
+ {
+  "tok": "12-4B",
+  "from": "turn 1",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "PlotXwalk",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 2",
+  "why": "ambiguous:201"
+ },
+ {
+  "tok": "14",
+  "from": "turn 2",
+  "why": "ambiguous:135"
+ },
+ {
+  "tok": "helper",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Cpt 7 salvage 2022",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "helper",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "growth calc",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Cpt 7 salvage 2022",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Overstory 2024",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2019 tally",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PlotXwalk",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 8",
+  "why": "ambiguous:201"
+ },
+ {
+  "tok": "14",
+  "from": "turn 8",
+  "why": "ambiguous:135"
+ },
+ {
+  "tok": "14",
+  "from": "turn 8",
+  "why": "ambiguous:135"
+ },
+ {
+  "tok": "PLT1",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PLT2",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Plot 12a",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.18",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PLT1",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PLT9",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Plot 12a",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PLT13",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Plot14",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PLT15",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P16",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "stack",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 12",
+  "why": "ambiguous:176"
+ },
+ {
+  "tok": "13",
+  "from": "turn 12",
+  "why": "ambiguous:58"
+ },
+ {
+  "tok": "15",
+  "from": "turn 12",
+  "why": "ambiguous:50"
+ },
+ {
+  "tok": "12",
+  "from": "turn 12",
+  "why": "ambiguous:201"
+ },
+ {
+  "tok": "Sheet2",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CFI 2014 summary",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Plot 12a",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "and",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": ", the same tag number twice on one sheet (73, 78), and Ray's",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "103",
+  "from": "turn 13",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "111",
+  "from": "turn 13",
+  "why": "ambiguous:41"
+ },
+ {
+  "tok": "999",
+  "from": "turn 13",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "spp codes",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "999",
+  "from": "turn 13",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "Plot 12a",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P16",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PLT15",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Plot14",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 14",
+  "why": "ambiguous:201"
+ },
+ {
+  "tok": "2014 stack",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Plot",
+  "from": "turn 15",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "PLT1",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Plot 12a",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P16",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Tree",
+  "from": "turn 15",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "Spp",
+  "from": "turn 15",
+  "why": "ambiguous:41"
+ },
+ {
+  "tok": "DBH",
+  "from": "turn 15",
+  "why": "ambiguous:36"
+ },
+ {
+  "tok": "Notes",
+  "from": "turn 15",
+  "why": "ambiguous:39"
+ },
+ {
+  "tok": "Plot 12a",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 15",
+  "why": "ambiguous:201"
+ },
+ {
+  "tok": "TOTAL",
+  "from": "turn 15",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "999",
+  "from": "turn 16",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DBH",
+  "from": "turn 18",
+  "why": "ambiguous:36"
+ },
+ {
+  "tok": "Plot 12a",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PLT13",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Plot 12a",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CFI 2014 summary",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Tree",
+  "from": "turn 18",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "TOTAL",
+  "from": "turn 18",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "PLT10",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PLT2",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": ") and a",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 66",
+  "why": "ambiguous:176"
+ },
+ {
+  "tok": "TOTAL",
+  "from": "summary line 67",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "Spp",
+  "from": "summary line 67",
+  "why": "ambiguous:41"
+ },
+ {
+  "tok": "DBH",
+  "from": "summary line 68",
+  "why": "ambiguous:36"
+ },
+ {
+  "tok": "Plot",
+  "from": "summary line 71",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "Plot",
+  "from": "summary line 76",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "PLT1",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PLT9",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Plot 12a",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PLT13",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Plot14",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PLT15",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P16",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1..16",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Plot 12a",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 80",
+  "why": "ambiguous:201"
+ },
+ {
+  "tok": "CFI 2014 summary",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Tree",
+  "from": "summary line 85",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "Tree",
+  "from": "summary line 85",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "Plot",
+  "from": "summary line 86",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "Plot",
+  "from": "summary line 87",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "Tree",
+  "from": "summary line 87",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "Spp",
+  "from": "summary line 88",
+  "why": "ambiguous:41"
+ },
+ {
+  "tok": "DBH",
+  "from": "summary line 88",
+  "why": "ambiguous:36"
+ },
+ {
+  "tok": "Notes",
+  "from": "summary line 88",
+  "why": "ambiguous:39"
+ },
+ {
+  "tok": "stack",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2014 stack",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PLT10",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PLT2",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DBH",
+  "from": "summary line 101",
+  "why": "ambiguous:36"
+ },
+ {
+  "tok": "0.2",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.3",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 108",
+  "why": "ambiguous:176"
+ },
+ {
+  "tok": "13",
+  "from": "summary line 108",
+  "why": "ambiguous:58"
+ },
+ {
+  "tok": "15",
+  "from": "summary line 109",
+  "why": "ambiguous:50"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 109",
+  "why": "ambiguous:201"
+ },
+ {
+  "tok": "0.18",
+  "from": "summary line 114",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=AVERAGE(G5:G{row-1})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:E{r})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ }
+]

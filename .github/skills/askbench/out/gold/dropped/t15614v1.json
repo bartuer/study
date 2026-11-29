@@ -1,0 +1,147 @@
+[
+ {
+  "tok": "23",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "60",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "min/MAJ",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12NOV2024_REVISED",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12NOV2024_REVISED",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PD Log signed 14NOV2024.pdf",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "..._10DEC2024.xlsx",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "..._Site01_09JAN2025.xlsx",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Corrective/Preventive Action",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Lists",
+  "from": "summary line 95",
+  "why": "unresolved"
+ },
+ {
+  "tok": "v1 log entries (paste)",
+  "from": "summary line 97",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Reported to IRB/EC",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Impact on Data Integrity",
+  "from": "summary line 104",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Principal Investigator Signature:",
+  "from": "summary line 108",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DD-MMM-YYYY",
+  "from": "summary line 112",
+  "why": "unresolved"
+ },
+ {
+  "tok": "01-0NN",
+  "from": "summary line 113",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0NN",
+  "from": "summary line 113",
+  "why": "unresolved"
+ },
+ {
+  "tok": "~$deviation tracker KM.xlsx",
+  "from": "summary line 114",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12NOV2024_REVISED",
+  "from": "summary line 115",
+  "why": "unresolved"
+ }
+]

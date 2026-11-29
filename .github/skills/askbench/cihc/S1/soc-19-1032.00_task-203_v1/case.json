@@ -1,0 +1,26 @@
+{
+ "id": "S1-soc-19-1032.00_task-203_v1",
+ "scenario": "S1",
+ "source": "microcosmo",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-19-1032.00_task-203_v1",
+ "requirement": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-19-1032.00_task-203_v1/requirement.md",
+ "inputs": [
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-19-1032.00_task-203_v1/files/KC plot locations - typed from Rays notebook.docx",
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-19-1032.00_task-203_v1/files/KC_stand data_master.xlsx"
+ ],
+ "join": "plot locations.plot (docx) = CFI 2014 summary.plot (xlsx)",
+ "questions": [
+  {
+   "id": "S1-soc-19-1032.00_task-203_v1-q1",
+   "qid": "q1",
+   "workbook": "KC_stand data_master.xlsx",
+   "fids": [
+    "KC plot locations - typed from Rays notebook.docx",
+    "KC_stand data_master.xlsx"
+   ],
+   "phase": "final",
+   "query": "For every plot in Ray's typed plot-location notes that sits in stand KC-5 per the CFI 2014 summary, list on a 'KC5_Plots' sheet: Plot, Stand, BA/ac, Dominant spp, the location description from the notes, and the Source row (CFI 2014 summary!A<r>:F<r>).",
+   "why": "cross-file: stand/BA live only in the xlsx; how to find the plot lives only in the docx"
+  }
+ ]
+}

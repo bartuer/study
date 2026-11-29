@@ -1,0 +1,295 @@
+[
+ {
+  "qid": "s4-project",
+  "query": "Which REPO-01 book positions as of 2025-06-10 appear in both the risk pack's engine paste and the VaR engine position-risk export, and what market value does each side carry?",
+  "why": "S4 time-keyed project join, window 2025-06-10..2025-06-10",
+  "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.book_id, a.position_id, a.mv_usd, b.book_id, b.position_id, b.asof_dt, b.mv_usd FROM daily_market_risk_pack_2025_06_11_xlsx_engine_paste_do_not_edit a JOIN vareng_posrisk_20250610_0215_csv b ON a.position_id=b.position_id AND a.book_id=b.book_id AND a.as_of=b.asof_dt WHERE a.book_id='REPO-01' AND b.asof_dt BETWEEN '2025-06-10' AND '2025-06-10'",
+  "files": [
+   "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+   "VARENG_POSRISK_20250610_0215.csv"
+  ],
+  "tables": [
+   "daily_market_risk_pack_2025_06_11_xlsx_engine_paste_do_not_edit",
+   "vareng_posrisk_20250610_0215_csv"
+  ],
+  "rows": 6,
+  "addr": [
+   {
+    "file": "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+    "sheet": "ENGINE PASTE - do not edit",
+    "a": "B63",
+    "v": "REPO-01"
+   },
+   {
+    "file": "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+    "sheet": "ENGINE PASTE - do not edit",
+    "a": "F63",
+    "v": "POS100061"
+   },
+   {
+    "file": "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+    "sheet": "ENGINE PASTE - do not edit",
+    "a": "G63",
+    "v": "-2622493.77"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 63,
+    "c": 3,
+    "v": "REPO-01"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 63,
+    "c": 6,
+    "v": "POS100061"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 63,
+    "c": 1,
+    "v": "2025-06-10"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 63,
+    "c": 9,
+    "v": "-7971695.64"
+   },
+   {
+    "file": "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+    "sheet": "ENGINE PASTE - do not edit",
+    "a": "B64",
+    "v": "REPO-01"
+   },
+   {
+    "file": "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+    "sheet": "ENGINE PASTE - do not edit",
+    "a": "F64",
+    "v": "POS100062"
+   },
+   {
+    "file": "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+    "sheet": "ENGINE PASTE - do not edit",
+    "a": "G64",
+    "v": "3012964.49"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 64,
+    "c": 3,
+    "v": "REPO-01"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 64,
+    "c": 6,
+    "v": "POS100062"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 64,
+    "c": 1,
+    "v": "2025-06-10"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 64,
+    "c": 9,
+    "v": "-1736315.41"
+   },
+   {
+    "file": "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+    "sheet": "ENGINE PASTE - do not edit",
+    "a": "B65",
+    "v": "REPO-01"
+   },
+   {
+    "file": "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+    "sheet": "ENGINE PASTE - do not edit",
+    "a": "F65",
+    "v": "POS100063"
+   },
+   {
+    "file": "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+    "sheet": "ENGINE PASTE - do not edit",
+    "a": "G65",
+    "v": "247908.11"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 65,
+    "c": 3,
+    "v": "REPO-01"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 65,
+    "c": 6,
+    "v": "POS100063"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 65,
+    "c": 1,
+    "v": "2025-06-10"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 65,
+    "c": 9,
+    "v": "-650423.97"
+   },
+   {
+    "file": "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+    "sheet": "ENGINE PASTE - do not edit",
+    "a": "B89",
+    "v": "REPO-01"
+   },
+   {
+    "file": "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+    "sheet": "ENGINE PASTE - do not edit",
+    "a": "F89",
+    "v": "POS100087"
+   },
+   {
+    "file": "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+    "sheet": "ENGINE PASTE - do not edit",
+    "a": "G89",
+    "v": "-1539278.16"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 89,
+    "c": 3,
+    "v": "REPO-01"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 89,
+    "c": 6,
+    "v": "POS100087"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 89,
+    "c": 1,
+    "v": "2025-06-10"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 89,
+    "c": 9,
+    "v": "78329.15"
+   },
+   {
+    "file": "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+    "sheet": "ENGINE PASTE - do not edit",
+    "a": "B131",
+    "v": "REPO-01"
+   },
+   {
+    "file": "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+    "sheet": "ENGINE PASTE - do not edit",
+    "a": "F131",
+    "v": "POS100129"
+   },
+   {
+    "file": "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+    "sheet": "ENGINE PASTE - do not edit",
+    "a": "G131",
+    "v": "1887290.11"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 131,
+    "c": 3,
+    "v": "REPO-01"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 131,
+    "c": 6,
+    "v": "POS100129"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 131,
+    "c": 1,
+    "v": "2025-06-10"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 131,
+    "c": 9,
+    "v": "1690837.26"
+   },
+   {
+    "file": "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+    "sheet": "ENGINE PASTE - do not edit",
+    "a": "B141",
+    "v": "REPO-01"
+   },
+   {
+    "file": "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+    "sheet": "ENGINE PASTE - do not edit",
+    "a": "F141",
+    "v": "POS100139"
+   },
+   {
+    "file": "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+    "sheet": "ENGINE PASTE - do not edit",
+    "a": "G141",
+    "v": "798079.51"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 141,
+    "c": 3,
+    "v": "REPO-01"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 141,
+    "c": 6,
+    "v": "POS100139"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 141,
+    "c": 1,
+    "v": "2025-06-10"
+   },
+   {
+    "file": "VARENG_POSRISK_20250610_0215.csv",
+    "tbl": 1,
+    "r": 141,
+    "c": 9,
+    "v": "3883439.06"
+   }
+  ]
+ }
+]

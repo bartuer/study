@@ -1,0 +1,227 @@
+[
+ {
+  "tok": "10,400",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$2,703,880",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "22",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.7",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "misc",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "26",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": ") with",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CA-",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TIV",
+  "from": "turn 16",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "26",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RNW120 RENEWAL REGISTER...",
+  "from": "summary line 46",
+  "why": "unresolved"
+ },
+ {
+  "tok": "COMPANY 01 - ...",
+  "from": "summary line 46",
+  "why": "unresolved"
+ },
+ {
+  "tok": "*** END OF REPORT ***   RECORDS SELECTED:      35",
+  "from": "summary line 48",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TIV",
+  "from": "summary line 50",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "25",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CA-",
+  "from": "summary line 62",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25",
+  "from": "summary line 68",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25",
+  "from": "summary line 70",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TIV",
+  "from": "summary line 77",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "0.00",
+  "from": "summary line 79",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "JAN 26",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Status",
+  "from": "summary line 88",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "Bound",
+  "from": "summary line 88",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "25",
+  "from": "summary line 94",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25",
+  "from": "summary line 96",
+  "why": "unresolved"
+ }
+]

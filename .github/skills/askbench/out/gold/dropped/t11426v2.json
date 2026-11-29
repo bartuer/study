@@ -1,0 +1,102 @@
+[
+ {
+  "tok": "3200",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3200",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 3",
+  "why": "ambiguous:89"
+ },
+ {
+  "tok": "811",
+  "from": "turn 8",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "811",
+  "from": "turn 10",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "365",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "WILLOW CRK 3WK LOOKAHEAD SUB FORM",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RE Eastside Elem - private locate quote",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FW damage claim 24-118 Spectrum",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "365",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "811",
+  "from": "summary line 95",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "365",
+  "from": "summary line 100",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D{r}:I{r})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D{r}:I{r})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ }
+]

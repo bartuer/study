@@ -1,0 +1,82 @@
+[
+ {
+  "tok": "2,500",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "365",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$250",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "skohl@bergprintgrp.com",
+  "from": "summary line 55",
+  "why": "unresolved"
+ },
+ {
+  "tok": "your invoice",
+  "from": "summary line 62",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PO-10xx",
+  "from": "summary line 100",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25-1xx",
+  "from": "summary line 100",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Vendors - OLD",
+  "from": "summary line 104",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 105",
+  "why": "unresolved"
+ }
+]

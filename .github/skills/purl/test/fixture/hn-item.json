@@ -1,0 +1,42 @@
+{
+  "id": 49717558,
+  "created_at": "2026-09-15T19:25:03.000Z",
+  "type": "story",
+  "author": "albelfio",
+  "title": "Introducing System One Models and Jev",
+  "url": "https://typesafe.ai/blog/introducing-system-one-models-and-jev",
+  "points": 1989,
+  "text": null,
+  "children": [
+    {
+      "id": 49717590,
+      "type": "comment",
+      "author": "albelfio",
+      "text": "<a href=\"https:&#x2F;&#x2F;x.com&#x2F;completeskeptic&#x2F;status&#x2F;2099925682726002904?s=46\" rel=\"nofollow\">https:&#x2F;&#x2F;x.com&#x2F;completeskeptic&#x2F;status&#x2F;2099925682726002904?s=4...</a><p>The doom demo is quite cool &amp; <i>it&#x27;s</i> fine",
+      "children": [
+        {
+          "id": 49717900,
+          "type": "comment",
+          "author": "ErneX",
+          "text": "Direct link to the Doom video tweet:<p><a href=\"https:&#x2F;&#x2F;x.com&#x2F;completeskeptic&#x2F;status&#x2F;2099925687465570372\" rel=\"nofollow\">https:&#x2F;&#x2F;x.com&#x2F;completeskeptic&#x2F;status&#x2F;2099925687465570372</a>",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": 49717848,
+      "type": "comment",
+      "author": "dgellow",
+      "text": "Side note: it took me more time than I would like to admit to realize that Diogo Almeida isn’t a satirical version of the name Dario Amodei",
+      "children": [
+        {
+          "id": 49717875,
+          "type": "comment",
+          "author": "jakintosh",
+          "text": "It wasn&#x27;t until the demo videos that I realized the post wasn&#x27;t satirical.",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

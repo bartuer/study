@@ -1,0 +1,65 @@
+{
+ "caseId": "S3-19573-fl-hotel",
+ "derivedFrom": "soc-13-2099.01_task-19573_cv-b211f656",
+ "goldMethod": "sql:case.prg.db",
+ "sql": {
+  "facility_count": "SELECT count(*) FROM ma_427_facility_scores_us_2024q3_delivery_csv WHERE state='FL' AND facility_type='Hotel'",
+  "score_composite_total": "SELECT sum(score_composite) FROM ma_427_facility_scores_us_2024q3_delivery_csv WHERE state='FL' AND facility_type='Hotel'",
+  "max_composite_facility": "SELECT rowid,facility_id FROM ma_427_facility_scores_us_2024q3_delivery_csv WHERE state='FL' AND facility_type='Hotel' ORDER BY CAST(score_composite AS REAL) DESC, rowid LIMIT 1"
+ },
+ "phases": {
+  "final": {
+   "artifacts": {
+    "primary": {
+     "checks": [
+      {
+       "type": "table_row_rules",
+       "sheet": "Answer",
+       "headerAliases": {
+        "Metric": [
+         "Metric"
+        ],
+        "Value": [
+         "Value"
+        ],
+        "Source cells": [
+         "Source cells",
+         "Source",
+         "Source row"
+        ]
+       },
+       "keyField": "Metric",
+       "allowExtraRows": true,
+       "rows": {
+        "facility_count": {
+         "Value": 251,
+         "Source cells": {
+          "containsAll": [
+           "MA_427_facility_scores_US_2024Q3_delivery.csv"
+          ]
+         }
+        },
+        "score_composite_total": {
+         "Value": 12559,
+         "Source cells": {
+          "containsAll": [
+           "MA_427_facility_scores_US_2024Q3_delivery.csv"
+          ]
+         }
+        },
+        "max_composite_facility": {
+         "Value": {
+          "equals": "F4175378"
+         },
+         "Source cells": {
+          "regex": "MA_427_facility_scores_US_2024Q3_delivery\\.csv.*\\brow\\s*75379(?!\\d)"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

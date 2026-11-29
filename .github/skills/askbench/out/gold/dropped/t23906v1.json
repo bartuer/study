@@ -1,0 +1,227 @@
+[
+ {
+  "tok": "Aims_v3_JLcomments_FINAL_v2.docx",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 2",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "_PIedits",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P01 Core B personnel",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RE: RE: FW: Whitaker R01 resub - budget",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.4",
+  "from": "turn 4",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "$180K",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "55",
+  "from": "turn 12",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": ".txt",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Grants/R01 resub 2025/",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "aims_v6",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$175K",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "55",
+  "from": "turn 15",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "59",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P01 Core B personnel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "55",
+  "from": "turn 16",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "55",
+  "from": "turn 16",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 18",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "15",
+  "from": "turn 18",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "Research Strategy A1 v13...docx",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P01 Core B personnel",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "55",
+  "from": "turn 18",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "55",
+  "from": "summary line 58",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 58",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "55",
+  "from": "summary line 59",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "P01 Core B personnel",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "59.0",
+  "from": "summary line 68",
+  "why": "unresolved"
+ },
+ {
+  "tok": "221,900",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.4",
+  "from": "summary line 73",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "55",
+  "from": "summary line 74",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "$2,750",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "v4b",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({L}6:{L}14)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E4:E{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G4:G{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(H4:H{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ }
+]

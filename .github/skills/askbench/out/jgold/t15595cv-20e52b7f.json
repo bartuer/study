@@ -1,0 +1,879 @@
+[
+ {
+  "qid": "j1",
+  "query": "For each subject in the August monitoring letter, show my Current status next to the monitor's Status so I can fill in the column where they disagree.",
+  "why": "Status column lives only in the monitoring letter PDF; Current status only in the enrollment log workbook.",
+  "model": "claude-opus-5",
+  "cached": 1,
+  "sql": "SELECT e.rowid AS _row_e, l.rowid AS _row_l, e.subject, e.initials, e.current_status, l.status, l.off_study_date_reason FROM onc_2214_screening_and_enrollment_log_xlsx_enrollment e JOIN onc_2214_site014_imv5_followupletter_12aug2025_pdf_r1 l ON TRIM(e.subject) = TRIM(l.subject) ORDER BY e.subject",
+  "files": [
+   "ONC-2214 Screening and Enrollment Log.xlsx",
+   "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf"
+  ],
+  "tables": [
+   "onc_2214_screening_and_enrollment_log_xlsx_enrollment",
+   "onc_2214_site014_imv5_followupletter_12aug2025_pdf_r1"
+  ],
+  "rows": 12,
+  "addr": [
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A2",
+    "v": "014-001"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "B2",
+    "v": "LK"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "H2",
+    "v": "Off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 2,
+    "c": 5,
+    "v": "Enrolled - off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 2,
+    "c": 7,
+    "v": "02-NOV-2023 / PD"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A3",
+    "v": "014-002"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "B3",
+    "v": "JM"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "H3",
+    "v": "Off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 3,
+    "c": 5,
+    "v": "Enrolled - off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 3,
+    "c": 7,
+    "v": "14-JUN-2024 / PD"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A4",
+    "v": "014-003"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "B4",
+    "v": "RT"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "H4",
+    "v": "Off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 4,
+    "c": 5,
+    "v": "Enrolled - off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 4,
+    "c": 7,
+    "v": "09-SEP-2024 / PD"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A5",
+    "v": "014-004"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "B5",
+    "v": "GF"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "H5",
+    "v": "Off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 5,
+    "c": 5,
+    "v": "Enrolled - off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 5,
+    "c": 7,
+    "v": "01-FEB-2024 / AE"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A6",
+    "v": "014-005"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "B6",
+    "v": "BW"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "H6",
+    "v": "Off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 6,
+    "c": 5,
+    "v": "Enrolled - off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 6,
+    "c": 7,
+    "v": "30-AUG-2024 / PD"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A7",
+    "v": "014-006"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "B7",
+    "v": "EO"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "H7",
+    "v": "Off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 7,
+    "c": 5,
+    "v": "Enrolled - off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 7,
+    "c": 7,
+    "v": "19-JAN-2024 / W/D consent"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A8",
+    "v": "014-007"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "B8",
+    "v": "AL"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "H8",
+    "v": "Off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 8,
+    "c": 5,
+    "v": "Enrolled - off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 8,
+    "c": 7,
+    "v": "05-APR-2025 / PD"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A9",
+    "v": "014-008"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "B9",
+    "v": "DP"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "H9",
+    "v": "Off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 9,
+    "c": 5,
+    "v": "Enrolled - off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 9,
+    "c": 7,
+    "v": "14-MAR-2025 / PD"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A10",
+    "v": "014-008"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "B10",
+    "v": "DP"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A11",
+    "v": "014-009"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "B11",
+    "v": "MC"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "H11",
+    "v": "Off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 10,
+    "c": 5,
+    "v": "Enrolled - off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 10,
+    "c": 7,
+    "v": "08-JAN-2025 / PD"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A12",
+    "v": "014-010"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "B12",
+    "v": "FT"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "H12",
+    "v": "Off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 11,
+    "c": 5,
+    "v": "Enrolled - off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 11,
+    "c": 7,
+    "v": "22-MAY-2025 / Death"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A13",
+    "v": "014-011"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "B13",
+    "v": "SG"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "H13",
+    "v": "Off tx - survival f/u"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 12,
+    "c": 5,
+    "v": "Enrolled - survival f/u"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 12,
+    "c": 7,
+    "v": "28-MAR-2025 / PD"
+   }
+  ],
+  "edge": {
+   "a": {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": "onc_2214_site014_imv5_followupletter_12aug2025_pdf_r1",
+    "col": "subject",
+    "name": "Subject",
+    "type": "s"
+   },
+   "b": {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "tbl": "onc_2214_screening_and_enrollment_log_xlsx_enrollment",
+    "col": "subject",
+    "name": "Subject #",
+    "type": "s"
+   },
+   "shared": null,
+   "jaccard": null,
+   "xtype": true,
+   "xname": true,
+   "exact_n": 12,
+   "norm_n": 12,
+   "norm": null,
+   "score": 5
+  }
+ },
+ {
+  "qid": "j2",
+  "query": "Which subjects does the monitor's follow-up letter list as off study with a date/reason, but my enrollment log has a blank off study date?",
+  "why": "Requires the PDF's off-study date/reason compared against the log's empty off-study date column.",
+  "model": "claude-opus-5",
+  "cached": 1,
+  "sql": "SELECT e.rowid AS _row_e, l.rowid AS _row_l, e.subject, e.current_status, e.off_study_date, e.off_study_reason, l.status, l.off_study_date_reason FROM onc_2214_screening_and_enrollment_log_xlsx_enrollment e JOIN onc_2214_site014_imv5_followupletter_12aug2025_pdf_r1 l ON TRIM(e.subject) = TRIM(l.subject) WHERE TRIM(COALESCE(l.off_study_date_reason,'')) <> '' AND TRIM(COALESCE(e.off_study_date,'')) = '' ORDER BY e.subject",
+  "files": [
+   "ONC-2214 Screening and Enrollment Log.xlsx",
+   "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf"
+  ],
+  "tables": [
+   "onc_2214_screening_and_enrollment_log_xlsx_enrollment",
+   "onc_2214_site014_imv5_followupletter_12aug2025_pdf_r1"
+  ],
+  "rows": 1,
+  "addr": [
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A10",
+    "v": "014-008"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 9,
+    "c": 5,
+    "v": "Enrolled - off study"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 9,
+    "c": 7,
+    "v": "14-MAR-2025 / PD"
+   }
+  ],
+  "edge": {
+   "a": {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": "onc_2214_site014_imv5_followupletter_12aug2025_pdf_r1",
+    "col": "subject",
+    "name": "Subject",
+    "type": "s"
+   },
+   "b": {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "tbl": "onc_2214_screening_and_enrollment_log_xlsx_enrollment",
+    "col": "subject",
+    "name": "Subject #",
+    "type": "s"
+   },
+   "shared": null,
+   "jaccard": null,
+   "xtype": true,
+   "xname": true,
+   "exact_n": 12,
+   "norm_n": 12,
+   "norm": null,
+   "score": 5
+  }
+ },
+ {
+  "qid": "j3",
+  "query": "Do the ICF date and first dose in Danielle's letter match the consent date and C1D1 in my enrollment log for every subject listed?",
+  "why": "Pairs PDF-only ICF date/first dose against workbook-only consent date/C1D1.",
+  "model": "claude-opus-5",
+  "cached": 1,
+  "sql": "SELECT e.rowid AS _row_e, l.rowid AS _row_l, e.subject, e.consent_date, l.icf_date, e.c1d1, l.first_dose FROM onc_2214_screening_and_enrollment_log_xlsx_enrollment e JOIN onc_2214_site014_imv5_followupletter_12aug2025_pdf_r1 l ON TRIM(e.subject) = TRIM(l.subject) ORDER BY e.subject",
+  "files": [
+   "ONC-2214 Screening and Enrollment Log.xlsx",
+   "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf"
+  ],
+  "tables": [
+   "onc_2214_screening_and_enrollment_log_xlsx_enrollment",
+   "onc_2214_site014_imv5_followupletter_12aug2025_pdf_r1"
+  ],
+  "rows": 12,
+  "addr": [
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A2",
+    "v": "014-001"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "D2",
+    "v": "1/9/2023"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "F2",
+    "v": "1/25/2023"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 2,
+    "c": 3,
+    "v": "09-JAN-2023"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 2,
+    "c": 4,
+    "v": "25-JAN-2023"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A3",
+    "v": "014-002"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "D3",
+    "v": "2/13/2023"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "F3",
+    "v": "2/28/2023"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 3,
+    "c": 3,
+    "v": "13-FEB-2023"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 3,
+    "c": 4,
+    "v": "28-FEB-2023"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A4",
+    "v": "014-003"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "D4",
+    "v": "3/27/2023"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "F4",
+    "v": "4/11/2023"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 4,
+    "c": 3,
+    "v": "27-MAR-2023"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 4,
+    "c": 4,
+    "v": "11-APR-2023"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A5",
+    "v": "014-004"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "D5",
+    "v": "5/8/2023"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "F5",
+    "v": "5/23/2023"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 5,
+    "c": 3,
+    "v": "08-MAY-2023"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 5,
+    "c": 4,
+    "v": "23-MAY-2023"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A6",
+    "v": "014-005"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "D6",
+    "v": "6/12/2023"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "F6",
+    "v": "6/27/2023"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 6,
+    "c": 3,
+    "v": "12-JUN-2023"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 6,
+    "c": 4,
+    "v": "27-JUN-2023"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A7",
+    "v": "014-006"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "D7",
+    "v": "7/24/2023"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "F7",
+    "v": "8/8/2023"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 7,
+    "c": 3,
+    "v": "24-JUL-2023"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 7,
+    "c": 4,
+    "v": "08-AUG-2023"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A8",
+    "v": "014-007"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "D8",
+    "v": "9/11/2023"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "F8",
+    "v": "9/26/2023"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 8,
+    "c": 3,
+    "v": "11-SEP-2023"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 8,
+    "c": 4,
+    "v": "26-SEP-2023"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A9",
+    "v": "014-008"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "D9",
+    "v": "10/16/2023"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "F9",
+    "v": "10/30/2023"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 9,
+    "c": 3,
+    "v": "16-OCT-2023"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 9,
+    "c": 4,
+    "v": "30-OCT-2023"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A10",
+    "v": "014-008"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "D10",
+    "v": "9/12/2024"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A11",
+    "v": "014-009"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "D11",
+    "v": "11/20/2023"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "F11",
+    "v": "12/5/2023"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 10,
+    "c": 3,
+    "v": "20-NOV-2023"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 10,
+    "c": 4,
+    "v": "05-DEC-2023"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A12",
+    "v": "014-010"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "D12",
+    "v": "12/18/2023"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "F12",
+    "v": "1/3/2024"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 11,
+    "c": 3,
+    "v": "18-DEC-2023"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 11,
+    "c": 4,
+    "v": "03-JAN-2024"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "A13",
+    "v": "014-011"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "D13",
+    "v": "1/22/2024"
+   },
+   {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "sheet": "Enrollment",
+    "a": "F13",
+    "v": "2/6/2024"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 12,
+    "c": 3,
+    "v": "22-JAN-2024"
+   },
+   {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": 2,
+    "r": 12,
+    "c": 4,
+    "v": "06-FEB-2024"
+   }
+  ],
+  "edge": {
+   "a": {
+    "file": "ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf",
+    "tbl": "onc_2214_site014_imv5_followupletter_12aug2025_pdf_r1",
+    "col": "subject",
+    "name": "Subject",
+    "type": "s"
+   },
+   "b": {
+    "file": "ONC-2214 Screening and Enrollment Log.xlsx",
+    "tbl": "onc_2214_screening_and_enrollment_log_xlsx_enrollment",
+    "col": "subject",
+    "name": "Subject #",
+    "type": "s"
+   },
+   "shared": null,
+   "jaccard": null,
+   "xtype": true,
+   "xname": true,
+   "exact_n": 12,
+   "norm_n": 12,
+   "norm": null,
+   "score": 5
+  }
+ }
+]

@@ -1,0 +1,183 @@
+{
+ "caseId": "S1-soc-43-6014.00_task-20280_v1",
+ "kind": "derived",
+ "derivation": {
+  "db": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-43-6014.00_task-20280_v1/files/case.prg.db",
+  "sql": "SELECT rowid AS _row, vendor, substr(contact,1,instr(contact||' ',' ')-1) AS fn, CASE WHEN instr(contact,' ')>0 THEN substr(contact,instr(contact,' ')+1) ELSE last_name END AS ln, email, coi_exp FROM vendor_coi_tracking_2023_2024_working_xlsx_vendors WHERE coi_exp__dt < '2023-11-28' ORDER BY rowid"
+ },
+ "expected_table": {
+  "sheet": "Merge_Output",
+  "fields": [
+   "Vendor",
+   "First Name",
+   "Last Name",
+   "Email",
+   "COI Exp",
+   "Source row"
+  ],
+  "rows": [
+   {
+    "Vendor": "Buckeye Fire & Safety",
+    "First Name": "Dana",
+    "Last Name": "Whitcomb",
+    "Email": "dwhitcomb@buckeyefire.net",
+    "COI Exp": "11/15/2023",
+    "Source row": "Vendors!A3:J3"
+   },
+   {
+    "Vendor": "Hartman Plumbing",
+    "First Name": "Rick",
+    "Last Name": "Hartman",
+    "Email": "rick@hartmanplumb.com",
+    "COI Exp": "9/1/2023",
+    "Source row": "Vendors!A6:J6"
+   },
+   {
+    "Vendor": "Quality Pest Control",
+    "First Name": "Sam",
+    "Last Name": "Ortiz",
+    "Email": "sortiz@qualitypest.biz",
+    "COI Exp": "10/31/2023",
+    "Source row": "Vendors!A10:J10"
+   },
+   {
+    "Vendor": "Vertex Electric",
+    "First Name": "Luis",
+    "Last Name": "Ramos",
+    "Email": "lramos@vertexelec.com",
+    "COI Exp": "8/15/2023",
+    "Source row": "Vendors!A14:J14"
+   }
+  ]
+ },
+ "phases": {
+  "final": {
+   "artifacts": {
+    "primary": {
+     "checks": [
+      {
+       "type": "table_row_rules",
+       "sheet": "Merge_Output",
+       "headerAliases": {
+        "Vendor": [
+         "Vendor"
+        ],
+        "First Name": [
+         "First Name"
+        ],
+        "Last Name": [
+         "Last Name"
+        ],
+        "Email": [
+         "Email"
+        ],
+        "COI Exp": [
+         "COI Exp"
+        ],
+        "Source row": [
+         "Source row"
+        ]
+       },
+       "keyField": "Vendor",
+       "allowExtraRows": false,
+       "rows": {
+        "Buckeye Fire & Safety": {
+         "Vendor": {
+          "equals": "Buckeye Fire & Safety"
+         },
+         "First Name": {
+          "equals": "Dana"
+         },
+         "Last Name": {
+          "equals": "Whitcomb"
+         },
+         "Email": {
+          "equals": "dwhitcomb@buckeyefire.net"
+         },
+         "COI Exp": {
+          "equals": "11/15/2023"
+         },
+         "Source row": {
+          "containsAny": [
+           "Vendors!A3:J3",
+           "Vendors row 3"
+          ]
+         }
+        },
+        "Hartman Plumbing": {
+         "Vendor": {
+          "equals": "Hartman Plumbing"
+         },
+         "First Name": {
+          "equals": "Rick"
+         },
+         "Last Name": {
+          "equals": "Hartman"
+         },
+         "Email": {
+          "equals": "rick@hartmanplumb.com"
+         },
+         "COI Exp": {
+          "equals": "9/1/2023"
+         },
+         "Source row": {
+          "containsAny": [
+           "Vendors!A6:J6",
+           "Vendors row 6"
+          ]
+         }
+        },
+        "Quality Pest Control": {
+         "Vendor": {
+          "equals": "Quality Pest Control"
+         },
+         "First Name": {
+          "equals": "Sam"
+         },
+         "Last Name": {
+          "equals": "Ortiz"
+         },
+         "Email": {
+          "equals": "sortiz@qualitypest.biz"
+         },
+         "COI Exp": {
+          "equals": "10/31/2023"
+         },
+         "Source row": {
+          "containsAny": [
+           "Vendors!A10:J10",
+           "Vendors row 10"
+          ]
+         }
+        },
+        "Vertex Electric": {
+         "Vendor": {
+          "equals": "Vertex Electric"
+         },
+         "First Name": {
+          "equals": "Luis"
+         },
+         "Last Name": {
+          "equals": "Ramos"
+         },
+         "Email": {
+          "equals": "lramos@vertexelec.com"
+         },
+         "COI Exp": {
+          "equals": "8/15/2023"
+         },
+         "Source row": {
+          "containsAny": [
+           "Vendors!A14:J14",
+           "Vendors row 14"
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

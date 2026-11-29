@@ -1,0 +1,442 @@
+[
+ {
+  "tok": "BH 39-22 2H 12-4",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MUD PROPS",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "conn gas",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 2",
+  "why": "ambiguous:140"
+ },
+ {
+  "tok": "MUD PROPS",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12198",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "90.9",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "178.2",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL(2)",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "C1/C2",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "conn gas",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "turn 6",
+  "why": "ambiguous:232"
+ },
+ {
+  "tok": "10",
+  "from": "turn 6",
+  "why": "ambiguous:382"
+ },
+ {
+  "tok": "FINAL(2)",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "turn 8",
+  "why": "ambiguous:479"
+ },
+ {
+  "tok": "=MAX",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "turn 10",
+  "why": "ambiguous:479"
+ },
+ {
+  "tok": "6,000",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0100",
+  "from": "turn 12",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "11-26 (2)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SH 5-19 8-29",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0100",
+  "from": "turn 12",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "16",
+  "from": "turn 12",
+  "why": "ambiguous:252"
+ },
+ {
+  "tok": "BH39-22 DDR 12-03-24",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11-26 (2)",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL(2)",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL(2)",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "daily geo 12-6",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BH 39-22 2H daily geo 11-22.xlsx",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "23",
+  "from": "turn 13",
+  "why": "ambiguous:32"
+ },
+ {
+  "tok": "8410",
+  "from": "turn 13",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "8880",
+  "from": "turn 13",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "8,044",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BH39-22 DDR 12-03-24",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0100",
+  "from": "turn 15",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "31",
+  "from": "turn 15",
+  "why": "ambiguous:23"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=MAX",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "turn 16",
+  "why": "ambiguous:232"
+ },
+ {
+  "tok": "SH 5-19 8-29",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11-26 (2)",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "8,240",
+  "from": "turn 17",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "24",
+  "from": "turn 17",
+  "why": "ambiguous:232"
+ },
+ {
+  "tok": "conn gas",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "conn gas",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "8,240",
+  "from": "turn 18",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "conn gas",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SAMPLE SHIP",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 19",
+  "why": "ambiguous:382"
+ },
+ {
+  "tok": "30",
+  "from": "turn 19",
+  "why": "ambiguous:140"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15,280",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SH 5-19 8-29",
+  "from": "summary line 60",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14",
+  "from": "summary line 61",
+  "why": "ambiguous:45"
+ },
+ {
+  "tok": "16",
+  "from": "summary line 61",
+  "why": "ambiguous:252"
+ },
+ {
+  "tok": "11-26 (2)",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11-18",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 66",
+  "why": "ambiguous:232"
+ },
+ {
+  "tok": "12-3",
+  "from": "summary line 69",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11.5",
+  "from": "summary line 69",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 70",
+  "why": "ambiguous:232"
+ },
+ {
+  "tok": "8,240",
+  "from": "summary line 76",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 79",
+  "why": "ambiguous:232"
+ },
+ {
+  "tok": "MAX TOTAL GAS",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "conn gas",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=MAX",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "conn gas",
+  "from": "summary line 90",
+  "why": "unresolved"
+ },
+ {
+  "tok": "GAS (ppm)",
+  "from": "summary line 93",
+  "why": "ambiguous:33"
+ },
+ {
+  "tok": "8,410",
+  "from": "summary line 98",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "8,880",
+  "from": "summary line 98",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "8,240",
+  "from": "summary line 102",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "8,240",
+  "from": "summary line 103",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 107",
+  "why": "ambiguous:232"
+ },
+ {
+  "tok": "19",
+  "from": "summary line 108",
+  "why": "ambiguous:40"
+ },
+ {
+  "tok": "21",
+  "from": "summary line 109",
+  "why": "ambiguous:39"
+ },
+ {
+  "tok": "conn gas",
+  "from": "summary line 115",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SAMPLE SHIP",
+  "from": "summary line 124",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 125",
+  "why": "ambiguous:382"
+ },
+ {
+  "tok": "30",
+  "from": "summary line 125",
+  "why": "ambiguous:140"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 127",
+  "why": "unresolved"
+ },
+ {
+  "tok": "C1/C2/C3",
+  "from": "summary line 131",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,580,000",
+  "from": "summary line 132",
+  "why": "unresolved"
+ }
+]

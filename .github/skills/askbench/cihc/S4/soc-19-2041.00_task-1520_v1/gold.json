@@ -1,0 +1,331 @@
+[
+ {
+  "qid": "s4-place",
+  "query": "Which samples were taken at station BC-3 between 2024-08-01 and 2024-09-30, matched by sample day between the AWQMS upload and the nutrients working EDD?",
+  "why": "S4 time-keyed place join, window 2024-08-01..2024-09-30",
+  "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.monitoringlocationidentifier, a.activitystartdate, b.locid, b.sampledate FROM bearcr_q3_2024_awqms_upload_v3_csv a JOIN bearcr_nutrients_q3_2024_working_v4_jt_xlsx_edd_paste b ON trim(a.monitoringlocationidentifier)=trim(b.locid) AND a.activitystartdate=substr(b.sampledate,1,10) WHERE trim(a.monitoringlocationidentifier)='BC-3' AND a.activitystartdate BETWEEN '2024-08-01' AND '2024-09-30'",
+  "files": [
+   "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+   "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx"
+  ],
+  "tables": [
+   "bearcr_q3_2024_awqms_upload_v3_csv",
+   "bearcr_nutrients_q3_2024_working_v4_jt_xlsx_edd_paste"
+  ],
+  "rows": 72,
+  "addr": [
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 38,
+    "c": 2,
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 38,
+    "c": 3,
+    "v": "2024-08-13"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "C55",
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "E55",
+    "v": "2024-08-13 09:46"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 39,
+    "c": 2,
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 39,
+    "c": 3,
+    "v": "2024-08-13"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 40,
+    "c": 2,
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 40,
+    "c": 3,
+    "v": "2024-08-13"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 41,
+    "c": 2,
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 41,
+    "c": 3,
+    "v": "2024-08-13"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 42,
+    "c": 2,
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 42,
+    "c": 3,
+    "v": "2024-08-13"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 43,
+    "c": 2,
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 43,
+    "c": 3,
+    "v": "2024-08-13"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "C56",
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "E56",
+    "v": "2024-08-13 09:54"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "C57",
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "E57",
+    "v": "2024-08-13 09:39"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "C58",
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "E58",
+    "v": "2024-08-13 09:35"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "C59",
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "E59",
+    "v": "2024-08-13 09:16"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "C60",
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "E60",
+    "v": "2024-08-13 09:13"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 62,
+    "c": 2,
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 62,
+    "c": 3,
+    "v": "2024-09-17"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "C90",
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "E90",
+    "v": "2024-09-17 09:31"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 63,
+    "c": 2,
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 63,
+    "c": 3,
+    "v": "2024-09-17"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 64,
+    "c": 2,
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 64,
+    "c": 3,
+    "v": "2024-09-17"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 65,
+    "c": 2,
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 65,
+    "c": 3,
+    "v": "2024-09-17"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 66,
+    "c": 2,
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 66,
+    "c": 3,
+    "v": "2024-09-17"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 67,
+    "c": 2,
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_Q3_2024_AWQMS_upload_v3.csv",
+    "tbl": 1,
+    "r": 67,
+    "c": 3,
+    "v": "2024-09-17"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "C91",
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "E91",
+    "v": "2024-09-17 09:49"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "C92",
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "E92",
+    "v": "2024-09-17 09:40"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "C93",
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "E93",
+    "v": "2024-09-17 09:52"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "C94",
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "E94",
+    "v": "2024-09-17 09:55"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "C95",
+    "v": "BC-3"
+   },
+   {
+    "file": "BearCr_nutrients_Q3_2024_working_v4_JT.xlsx",
+    "sheet": "EDD_paste",
+    "a": "E95",
+    "v": "2024-09-17 09:21"
+   }
+  ]
+ }
+]

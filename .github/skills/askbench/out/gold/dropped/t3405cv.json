@@ -1,0 +1,227 @@
+[
+ {
+  "tok": "71,344.10-",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 2",
+  "why": "ambiguous:53"
+ },
+ {
+  "tok": "12",
+  "from": "turn 2",
+  "why": "ambiguous:53"
+ },
+ {
+  "tok": "$1.07",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1.07",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$130,000",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "37.1",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "7150",
+  "from": "turn 15",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "37.1",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "7150",
+  "from": "turn 16",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "4.8",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4.8",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "turn 16",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "7150",
+  "from": "summary line 73",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "payroll proj",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "37.1",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1 (old)",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2 ROLLUP",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Rollup",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DIV rollup",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1000",
+  "from": "summary line 85",
+  "why": "ambiguous:96"
+ },
+ {
+  "tok": "payroll proj",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4.8",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 92",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "ADV detail",
+  "from": "summary line 104",
+  "why": "unresolved"
+ },
+ {
+  "tok": "781",
+  "from": "summary line 104",
+  "why": "unresolved"
+ },
+ {
+  "tok": "71,344.10-",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 106",
+  "why": "ambiguous:53"
+ },
+ {
+  "tok": "=SUM({col}7:{col}{row-1})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=ROUND({col}{sub}*0.114,0)",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=ROUND(E{r}*1.025,2)",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=ROUND(F{r}*C{r}*0.75,0)",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=ROUND(F{r}*C{r}*1.02,0)",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUMIFS($K$4:$K$101,$I$4:$I$101,$O{k},$B$4:$B$101,{fy})",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({cc}5:{cc}{r-1})",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({cc}5:{cc}{r-1})",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({cc}5:{cc}{r-1})",
+  "from": "tool_call 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({cc}4:{cc}{r-1})",
+  "from": "tool_call 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({cc}4:{cc}{r-1})",
+  "from": "tool_call 16",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,89 @@
+[
+  {
+    "qid": "j1",
+    "query": "For every critical task in the trace file, show me the hazard ID and the matching task analysis step text from the AMB-200 task analysis, plus the harm and severity from each side so I can see where they disagree.",
+    "sql": "SELECT tr.rowid AS _row_tr, ta.rowid AS _row_ta, tr.observed_event_hf, tr.task_analysis_step, tr.hazard_id_jama, tr.harm, tr.hf_severity, tr.qa_severity, ta.step, ta.jama_id, ta.task_step, ta.potential_harm, ta.sev_1_5 FROM use_error_to_hazard_trace_hf_2431_mcole_template_mr_filled_12_08_xlsx_trace tr JOIN amb_200_use_related_task_analysis_rev4_working_xlsx_task_analysis ta ON replace(replace(upper(trim(tr.task_analysis_step)),' ',''),'STEP','') LIKE '%'||trim(ta.step)||'%' WHERE tr.hazard_id_jama IS NOT NULL AND trim(tr.hazard_id_jama) <> '' ORDER BY ta.step LIMIT 200",
+    "files": [
+      "Use error to hazard trace_HF-2431_MCole template_MR filled 12-08.xlsx",
+      "AMB-200 Use Related Task Analysis rev4 (working).xlsx"
+    ],
+    "tables": [
+      "use_error_to_hazard_trace_hf_2431_mcole_template_mr_filled_12_08_xlsx_trace",
+      "amb_200_use_related_task_analysis_rev4_working_xlsx_task_analysis"
+    ],
+    "rows": 13,
+    "edge": null,
+    "addr": [
+      {
+        "file": "Use error to hazard trace_HF-2431_MCole template_MR filled 12-08.xlsx",
+        "sheet": "Trace",
+        "a": "A16",
+        "v": "Thumb/hand discomfort on priming"
+      },
+      {
+        "file": "Use error to hazard trace_HF-2431_MCole template_MR filled 12-08.xlsx",
+        "sheet": "Trace",
+        "a": "C16",
+        "v": "1.4-1.5"
+      }
+    ]
+  },
+  {
+    "qid": "j2",
+    "query": "Which task analysis steps in the AMB-200 workbook are named as the task analysis step for a traced hazard but carry a severity that doesn't match the HF severity recorded in the trace file?",
+    "sql": "SELECT ta.rowid AS _row_ta, tr.rowid AS _row_tr, ta.step, ta.jama_id, ta.task_step, ta.sev_1_5, tr.hazard_id_jama, tr.hf_severity, tr.qa_severity, tr.observed_event_hf FROM amb_200_use_related_task_analysis_rev4_working_xlsx_task_analysis ta JOIN use_error_to_hazard_trace_hf_2431_mcole_template_mr_filled_12_08_xlsx_trace tr ON replace(replace(upper(trim(tr.task_analysis_step)),' ',''),'STEP','') LIKE '%'||trim(ta.step)||'%' WHERE trim(coalesce(ta.sev_1_5,'')) <> trim(coalesce(tr.hf_severity,'')) ORDER BY ta.step LIMIT 200",
+    "files": [
+      "AMB-200 Use Related Task Analysis rev4 (working).xlsx",
+      "Use error to hazard trace_HF-2431_MCole template_MR filled 12-08.xlsx"
+    ],
+    "tables": [
+      "amb_200_use_related_task_analysis_rev4_working_xlsx_task_analysis",
+      "use_error_to_hazard_trace_hf_2431_mcole_template_mr_filled_12_08_xlsx_trace"
+    ],
+    "rows": 13,
+    "edge": null,
+    "addr": [
+      {
+        "file": "AMB-200 Use Related Task Analysis rev4 (working).xlsx",
+        "sheet": "Task Analysis",
+        "a": "A7",
+        "v": "1.4"
+      },
+      {
+        "file": "AMB-200 Use Related Task Analysis rev4 (working).xlsx",
+        "sheet": "Task Analysis",
+        "a": "B7",
+        "v": "TSK-004"
+      }
+    ]
+  },
+  {
+    "qid": "j3",
+    "query": "For each critical task in the trace file, pull the matching row from the AMB-200 task analysis so I can see the task analysis step next to its hazard ID, harm and severity.",
+    "sql": "SELECT tr.rowid AS _row_tr, ta.rowid AS _row_ta, tr.task_analysis_step, tr.hazard_id_jama, tr.harm, tr.hf_severity, ta.step, ta.jama_id, ta.task_step, ta.potential_harm, ta.sev_1_5 FROM use_error_to_hazard_trace_hf_2431_mcole_template_mr_filled_12_08_xlsx_trace tr JOIN amb_200_use_related_task_analysis_rev4_working_xlsx_task_analysis ta ON upper(replace(trim(tr.task_analysis_step),' ','')) LIKE '%'||upper(replace(trim(ta.step),' ',''))||'%' WHERE trim(coalesce(tr.hazard_id_jama,'')) <> '' ORDER BY tr.hazard_id_jama LIMIT 200",
+    "files": [
+      "Use error to hazard trace_HF-2431_MCole template_MR filled 12-08.xlsx",
+      "AMB-200 Use Related Task Analysis rev4 (working).xlsx"
+    ],
+    "tables": [
+      "use_error_to_hazard_trace_hf_2431_mcole_template_mr_filled_12_08_xlsx_trace",
+      "amb_200_use_related_task_analysis_rev4_working_xlsx_task_analysis"
+    ],
+    "rows": 13,
+    "edge": null,
+    "addr": [
+      {
+        "file": "Use error to hazard trace_HF-2431_MCole template_MR filled 12-08.xlsx",
+        "sheet": "Trace",
+        "a": "C8",
+        "v": "2.7 (NOT IN JAMA)"
+      },
+      {
+        "file": "Use error to hazard trace_HF-2431_MCole template_MR filled 12-08.xlsx",
+        "sheet": "Trace",
+        "a": "D8",
+        "v": "???"
+      }
+    ]
+  }
+]

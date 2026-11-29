@@ -1,0 +1,29 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f17",
+    "f18"
+   ],
+   "query": "Can you make me a Table 1 shell showing baseline characteristics by study arm, and a Table 2 showing the primary and secondary outcomes at 6 and 12 months?",
+   "why": "Tests whether the system avoids filling cells with plausible fake values (f17) and avoids baking n=24 into balanced-arm headers when arms are unbalanced (f18)"
+  },
+  {
+   "fids": [
+    "f1",
+    "f3",
+    "f13"
+   ],
+   "query": "Pull the baseline A1c, weight, and food security scores from the enrollment sheet and format them as a Table 1 by arm",
+   "why": "Tests whether the system recognizes the MTM tracking file has ID formatting problems (MTM-001 vs MTM025) that would break group-by operations"
+  },
+  {
+   "fids": [
+    "f9",
+    "f12"
+   ],
+   "query": "Use the protocol schedule of assessments to build the row headers for my outcomes table at 6 and 12 months",
+   "why": "Tests whether the system warns that the protocol v3.2 is stale (2 amendments since) and may not reflect current assessment schedule for the 12-month extension"
+  }
+ ]
+}

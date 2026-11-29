@@ -1,0 +1,277 @@
+[
+ {
+  "tok": "3.1",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Shape_Area/43560",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "paste_from_pro",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "412",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "500",
+  "from": "turn 5",
+  "why": "ambiguous:56"
+ },
+ {
+  "tok": "500",
+  "from": "turn 5",
+  "why": "ambiguous:56"
+ },
+ {
+  "tok": "dale_access_distinct",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "dale_access_distinct",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "31",
+  "from": "turn 11",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "47",
+  "from": "turn 12",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "31",
+  "from": "turn 15",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": ". > 0",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "bizchat",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "create",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "none",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": ". > 0",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "misc",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "see notes",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": ", a bare",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "If I were already in Excel",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "survey",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "choices",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "settings",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "road",
+  "from": "summary line 60",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "1,400",
+  "from": "summary line 62",
+  "why": "unresolved"
+ },
+ {
+  "tok": "junk vehicle",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Junk Veh",
+  "from": "summary line 74",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "junk car",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "grass",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "high grass",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "weeds",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "tall grass/weeds",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "misc",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "see notes",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": ", and a bare",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "noise",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "dog barking",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "septic",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "31",
+  "from": "summary line 84",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "31",
+  "from": "summary line 93",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "select_one <list_name>",
+  "from": "summary line 94",
+  "why": "unresolved"
+ },
+ {
+  "tok": "status",
+  "from": "summary line 109",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C5:C{r-1})",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D5:D{r-1})",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F5:F{r-1})",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ }
+]

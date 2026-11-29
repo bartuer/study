@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "ssg-sim": {
+      "type": "local",
+      "command": "/workspace/OfficeAgent/agents/ssg-agent/.venv/bin/python",
+      "args": ["/workspace/OfficeAgent/agents/ssg-agent/.github/skills/ssg-sim/server.py"],
+      "tools": ["answer", "bench"]
+    }
+  }
+}

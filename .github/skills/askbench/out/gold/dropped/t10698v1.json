@@ -1,0 +1,212 @@
+[
+ {
+  "tok": "10-20-25",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "turn 2",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "4471",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "turn 4",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "20",
+  "from": "turn 4",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "20",
+  "from": "turn 4",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "291",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2200",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "291",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2200",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "291",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4471",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "S:\\DUNBAR\\YARDMASTER",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "execute_python",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10-27-25",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14",
+  "from": "turn 12",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "14",
+  "from": "turn 12",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "14",
+  "from": "turn 13",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "10-27-25",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10-27-25",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14",
+  "from": "turn 17",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "14",
+  "from": "turn 17",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "12",
+  "from": "turn 17",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "200,000",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14",
+  "from": "turn 17",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "14",
+  "from": "turn 18",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "14",
+  "from": "summary line 121",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "14",
+  "from": "summary line 121",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "14",
+  "from": "summary line 125",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 131",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 132",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "14",
+  "from": "summary line 132",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "EMPTIES",
+  "from": "summary line 135",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "PULL 11 / EMPTIES 11",
+  "from": "summary line 137",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10-27-25",
+  "from": "summary line 140",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BN?",
+  "from": "summary line 143",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "200,000",
+  "from": "summary line 165",
+  "why": "unresolved"
+ }
+]

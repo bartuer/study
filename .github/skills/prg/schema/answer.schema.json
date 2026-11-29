@@ -1,0 +1,753 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Answer",
+  "description": "prg-ask.sh output (plan 70 G1): ONE object per question. Consumer-neutral: names no downstream writer. An xlsx cell carries its READ address .a (bin2md --query), never a computed one. 84 K (Contract v2): an over-budget answer also emits commits (meta.commits); each commit answer is this schema + {id, sql_id, step, seq, parent}.",
+  "type": "object",
+  "required": [
+    "intent",
+    "artifacts_dir",
+    "ask_dir",
+    "schema",
+    "sql",
+    "token_stream",
+    "uncovered",
+    "timing_ms"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "cells"
+      ]
+    },
+    {
+      "required": [
+        "groups"
+      ]
+    }
+  ],
+  "properties": {
+    "intent": {
+      "$ref": "parse.schema.min.json",
+      "description": "Utterance: text + slots {source (abs DIR), term, task}."
+    },
+    "session_dir": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "53/S.1: ~/.copilot/session-state/<COPILOT_AGENT_SESSION_ID>; null = unset, artifacts_dir fell back to /tmp/prg (prg-silo warns on stderr)."
+    },
+    "artifacts_dir": {
+      "type": "string",
+      "description": "OUT of prg-silo.sh corpus DIR: every bin2md artifact; DIR itself is never written."
+    },
+    "schema": {
+      "type": "object",
+      "required": [
+        "tables"
+      ],
+      "properties": {
+        "tables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "sqlname",
+              "file",
+              "sheet",
+              "hdr_row",
+              "rows"
+            ],
+            "properties": {
+              "sqlname": {
+                "type": "string"
+              },
+              "file": {
+                "type": "string"
+              },
+              "sheet": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "hdr_row": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "rows": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "join": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": "bin2md .fk[].join hints from this table's columns (exact-key; widen ON with trim/lower before trusting a COUNT)."
+              }
+            }
+          }
+        }
+      }
+    },
+    "sql": {
+      "type": "array",
+      "description": "Every statement run, exactly as run (also on disk: ask_dir/<sql_file>). No LIMIT: rows_total (COUNT(*) of the table) == rows_returned unless truncated. An xlsx table answered from carries <t>.rowid AS _row.",
+      "items": {
+        "type": "object",
+        "required": [
+          "q",
+          "sql",
+          "table",
+          "file",
+          "sheet",
+          "sql_file",
+          "rows_total",
+          "rows_returned",
+          "truncated"
+        ],
+        "properties": {
+          "q": {
+            "type": "integer",
+            "description": "index; cells[].q points here"
+          },
+          "sql": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "sheet": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sql_file": {
+            "type": "string",
+            "pattern": "^[0-9]{2,}\\.sql$"
+          },
+          "rows_total": {
+            "type": "integer"
+          },
+          "rows_returned": {
+            "type": "integer"
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "join_tbl": {
+            "type": "string",
+            "description": "70/T3: JOIN SQL partner table (in another file); .table is the pick it joins"
+          },
+          "on": {
+            "type": "object",
+            "description": "70/T3: key columns {a: column of .table, b: column of .join_tbl}"
+          },
+          "srcs": {
+            "type": "object",
+            "description": "70/T3: per header src sqlname -> {file, sheet, at}; ask-cells.jq takes each JOIN cell's file/sheet/at from it"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "agg",
+              "cite",
+              "cols"
+            ],
+            "description": "81/B.1: agg = the plan's aggregate select-list (one row, MIN(t.rowid) AS _row); cite = the capped rowid SELECT beside it (truncated + rows_total = rows the WHERE keeps); cols = a projected SELECT. Absent = t.* (old plan)."
+          },
+          "op": {
+            "type": "object",
+            "description": "84 L.7 op descriptor (optional, D5 back-compat): what this SQL computes, so the writer emits the Excel twin -- filter->FILTER, lookup(JOIN)->XLOOKUP, group->GROUPBY/SUMIFS, pivot->PIVOTBY, distinct->UNIQUE, sort->SORTBY, rows->a range ref; CTE->LET.",
+            "required": [
+              "kind",
+              "table"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "filter",
+                  "lookup",
+                  "group",
+                  "pivot",
+                  "distinct",
+                  "sort",
+                  "rows"
+                ]
+              },
+              "table": {
+                "type": "string"
+              },
+              "where": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "keys": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "join": {
+                "type": "string"
+              },
+              "aggs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "fn",
+                    "col"
+                  ],
+                  "properties": {
+                    "fn": {
+                      "enum": [
+                        "count",
+                        "sum",
+                        "avg",
+                        "max",
+                        "min"
+                      ]
+                    },
+                    "col": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "order": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "col",
+                    "dir"
+                  ],
+                  "properties": {
+                    "col": {
+                      "type": "string"
+                    },
+                    "dir": {
+                      "enum": [
+                        "asc",
+                        "desc"
+                      ]
+                    }
+                  }
+                }
+              },
+              "limit": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "token_stream": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "arm",
+          "file",
+          "line",
+          "text"
+        ],
+        "properties": {
+          "arm": {
+            "enum": [
+              "OUT",
+              "DIR"
+            ]
+          },
+          "file": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "prg-raw.sh rows (70/Y1): arm OUT = bin2md artifacts (*.prg.md token lines, *.prg.jsonl cell text), arm DIR = original files with no artifact. file = artifact name (OUT) or path relative to DIR (DIR)."
+    },
+    "uncovered": {
+      "description": "coverage ledger null rows (70/E3, Y1): DIR files neither arm can read; never dropped silently",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "why"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "description": "plan 53 M.2 (PRG_ASK_CELLS=groups): cells[] grouped per (q,src,file,sheet) + source-row dedup, in place of cells; shape + contract = ask-groups.js compactCells/expandGroups (--expand -> cells[]).",
+      "items": {
+        "type": "object",
+        "required": [
+          "q",
+          "src",
+          "c",
+          "cols",
+          "L",
+          "rows"
+        ]
+      }
+    },
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "r",
+          "c",
+          "v",
+          "src",
+          "col"
+        ],
+        "properties": {
+          "q": {
+            "type": "integer",
+            "description": "index into .sql"
+          },
+          "r": {
+            "type": "integer"
+          },
+          "c": {
+            "type": "integer"
+          },
+          "v": {},
+          "src": {
+            "type": "string"
+          },
+          "col": {
+            "type": "string"
+          },
+          "a": {
+            "type": "string",
+            "pattern": "^[A-Z]{1,3}[0-9]+$"
+          },
+          "f": {
+            "type": "string",
+            "description": "OA 54 B.1/B.2: source formula body (no leading =) when the source cell is a formula; v then holds the formula text. Rides beside a (bin2md --query sidecar); groups[] slots keep it as {v,f}."
+          },
+          "fo": {
+            "const": 1,
+            "description": "plan 84 C.2: formula reaches outside the answer -- some ref in f (A1/range, sheet!A1, Table[..], a name's ref) is not covered by the carried cells, or is unresolvable. A writer keeps v (+ f as text) instead of a live formula. Absent = every ref is carried."
+          },
+          "file": {
+            "type": "string"
+          },
+          "sheet": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "refs": {
+      "type": "object",
+      "description": "plan 84 C.1: what the carried formulas name -- ONLY the tables / defined names whose token appears in some cells[].f (jq/ask-refs.jq, from the sidecar k=table / k=name rows). Absent when no cell has f.",
+      "required": [
+        "names",
+        "tables"
+      ],
+      "properties": {
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "ref"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "ref": {
+                "type": "string"
+              },
+              "file": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "ref",
+              "cols"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "ref": {
+                "type": "string"
+              },
+              "cols": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "file": {
+                "type": "string"
+              },
+              "sheet": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "timing_ms": {
+      "type": "object",
+      "required": [
+        "corpus",
+        "sql",
+        "total"
+      ],
+      "properties": {
+        "corpus": {
+          "type": "integer"
+        },
+        "sql": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        }
+      }
+    },
+    "ask_dir": {
+      "type": "string",
+      "description": "artifacts_dir/ask/<cksum of question>: NN.sql, intent.json, answer.json (= stdout); overwritten per run. bench/assert-ask-replay.sh re-runs it."
+    },
+    "meta": {
+      "type": "object",
+      "description": "plan path (81 C.1): rounds, bytes, est, budget, rows_total, truncated, over_budget, dropped, fixes.  84 K.2 adds commits.",
+      "properties": {
+        "over_budget": {
+          "type": "boolean"
+        },
+        "spec_rejected": {
+          "type": "object",
+          "description": "115 R.1: the last clean-spec.sh run for this corpus was a REJECT (exit 6, DIR/.clean-spec.meta.jsonl rejected:true) -- the spec was not written; the deterministic build stands.",
+          "properties": {
+            "why": {"type": "string"},
+            "prompt_sha": {"type": ["string", "null"]},
+            "h": {"type": ["string", "null"]}
+          }
+        },
+        "raw_projection": {
+          "type": "object",
+          "description": "125 A.1: model-plan answer is one raw-row projection of the source (no WHERE/GROUP BY/agg, all rows) while the ask names a built artifact (dashboard/KPI/key statistics, compute..and compare) -> ctxcore --apply reports incomplete, next = build it.",
+          "properties": {
+            "why": {"type": "string"},
+            "verb": {"type": "string"},
+            "rows": {"type": "integer"},
+            "table": {"type": ["string", "null"]}
+          }
+        },
+        "rows_total": {
+          "type": "integer"
+        },
+        "commits": {
+          "type": "string",
+          "description": "84 K.2 Contract v2: path of commits.json (schema/commits.schema.json) when this one-sql answer is over 100k chars / 20 MB; the per-step answer.<uuid>.<seq2>_<step>.json files are lossless (union of base steps == these cells).  Absent = v1 only."
+        },
+        "schema_err": {
+          "type": "array",
+          "description": "plan 90 B.2: step-boundary schema violations (PRG_ASK_SCHEMA=warn|strict); the answer is never dropped.",
+          "items": {
+            "type": "object",
+            "required": [
+              "step",
+              "path",
+              "msg"
+            ],
+            "properties": {
+              "step": {
+                "enum": [
+                  "intent",
+                  "ingest",
+                  "query",
+                  "answer",
+                  "commits"
+                ]
+              },
+              "path": {
+                "type": "string"
+              },
+              "msg": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f-]{36}\\.[0-9]{2,}$",
+      "description": "84 K.3 commit answer only: <uuid>.<seq2>.  Absent on a v1 answer; old consumers ignore it (D5)."
+    },
+    "sql_id": {
+      "type": "string",
+      "pattern": "^sql\\.[0-9a-f-]{36}\\.[0-9]{2,}_[a-z]+[0-9]*$",
+      "description": "84 K.3: basename (no .txt) of the step SQL file next to this answer; replay with bin2md --query <artifacts_dir>/case.prg.db."
+    },
+    "step": {
+      "type": "string",
+      "pattern": "^[a-z]+[0-9]*$",
+      "description": "84 K.3: one lowercase word from the plan: filter, rows, join, group, total, pageN."
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "84 K.3: apply order (1-based); the highest seq is the answer."
+    },
+    "parent": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "description": "84 K.3: seqs this step reads from ([] = a base step read from the db; a join has 2)."
+    },
+    "shape": {
+      "type": "object",
+      "description": "81 L.2: intent.slots.shape materialised by ask-shape.js --build (present iff the question states a layout; a miss -> meta.shape_miss).",
+      "required": [
+        "sheet",
+        "layout",
+        "headers",
+        "rows"
+      ],
+      "properties": {
+        "sheet": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "at": {
+          "type": "string"
+        },
+        "layout": {
+          "enum": [
+            "table",
+            "metric_value"
+          ]
+        },
+        "headers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array"
+          }
+        },
+        "src": {
+          "type": "array"
+        }
+      }
+    },
+    "labels": {
+      "description": "plan 118 A.2: rows picked by first-column row label (model/transposed/FORM blocks): top PRG_ASK_LABEL_K rows whose label hits >= 2 distinct intent terms, with the cells right of the label",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "sheet",
+          "a",
+          "label",
+          "hits",
+          "cells"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "sheet": {
+            "type": "string"
+          },
+          "a": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "hits": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "a"
+              ],
+              "properties": {
+                "a": {
+                  "type": "string"
+                },
+                "v": {},
+                "f": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "below": {
+            "description": "section header (no cells right of the label): the next <= 12 rows, each {a,label,cells}",
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "parse.schema.min.json": {
+      "$defs": {
+        "Flow": {
+          "description": "Upstream/downstream direction \u2014 the trajectory spine for a workflow.\n\nFor a single utterance both lists may be empty.  For a multi-turn\nworkflow, upstream names what feeds this intent and downstream names what\nthis intent feeds \u2014 the same connection prg-trace.sh connect derives\ndeterministically between turns.",
+          "properties": {
+            "upstream": {
+              "description": "Intents/refs that feed THIS one (what came before).",
+              "items": {
+                "type": "string"
+              },
+              "title": "Upstream",
+              "type": "array"
+            },
+            "downstream": {
+              "description": "Intents/refs THIS one feeds (what it enables next).",
+              "items": {
+                "type": "string"
+              },
+              "title": "Downstream",
+              "type": "array"
+            }
+          },
+          "title": "Flow",
+          "type": "object"
+        },
+        "Slots": {
+          "description": "The three-slot decomposition of one utterance (the parse recipe).",
+          "properties": {
+            "source": {
+              "description": "WHICH corpus -> which prg verb + corpus env.  Parsed from the source words, not assumed: 'who calls X / follow X' -> repo graph; 'when did X change / last hour' -> trace/log; 'in the L-server logs ... by model' -> log; 'in this case folder / the delivery / these files' -> case folder (prg-case.sh ls/stat, inventory FIRST); a lone symbol -> repo search.  A FOLDER is a legitimate source: the SOURCE picks the folder, TERM is the file/sheet/column seed, and TASK routes downstream unchanged.",
+              "title": "Source",
+              "type": "string"
+            },
+            "term": {
+              "description": "The seed(s) fed to the verb (token / symbol / regex / span).  Obeys the fuzz-vs-anchor split: FUZZ the separator for a REPO seed; ANCHOR the identifier when COUNTING over a corpus.",
+              "items": {
+                "type": "string"
+              },
+              "title": "Term",
+              "type": "array"
+            },
+            "task": {
+              "description": "The downstream OPERATION on the tool's JSON, routed by the downstream-op table (find / count / summarize->doc / callers / when).  A long instruction fuses a SEARCH clause (source+term) with an OPERATION clause (task); the task must not be dropped.",
+              "items": {
+                "type": "string"
+              },
+              "title": "Task",
+              "type": "array"
+            }
+          },
+          "required": [
+            "source"
+          ],
+          "title": "Slots",
+          "type": "object"
+        }
+      },
+      "description": "One parsed user utterance: its text, its slots, and its flow direction.",
+      "properties": {
+        "text": {
+          "description": "The raw user utterance being parsed.",
+          "title": "Text",
+          "type": "string"
+        },
+        "slots": {
+          "$ref": "#/$defs/Slots",
+          "description": "SOURCE / TERM / TASK decomposition."
+        },
+        "flow": {
+          "$ref": "#/$defs/Flow",
+          "description": "Upstream/downstream direction (empty for a lone utterance)."
+        }
+      },
+      "required": [
+        "text",
+        "slots"
+      ],
+      "title": "Utterance",
+      "type": "object",
+      "$id": "parse.schema.min.json"
+    }
+  }
+}

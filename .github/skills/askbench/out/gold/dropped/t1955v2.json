@@ -1,0 +1,237 @@
+[
+ {
+  "tok": "JUNE",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet3",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "02/28/2025",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MAR data (old)",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet3",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IVLOG_06232025.pdf",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1,900",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$0.00",
+  "from": "turn 10",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "40",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "36",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "S:\\Pharmacy\\",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P:\\Pharmacy\\",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P:\\Pharmacy\\IV Room\\Scanned Logs\\",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P:\\Pharmacy\\Dana\\charge issues.xlsx",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P:\\Pharmacy\\Purchasing\\",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P:\\Pharmacy\\Purchasing",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P:\\Pharmacy\\Purchasing",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10-2024",
+  "from": "summary line 62",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11-2024",
+  "from": "summary line 62",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12-2024",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1 2025",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Jul",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Aug",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sept",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$0.00",
+  "from": "summary line 77",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "30",
+  "from": "summary line 94",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$0.00",
+  "from": "summary line 96",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "'10/18/24'",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "J4:J8",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "J4:J7",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "J4:J9",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0043128",
+  "from": "summary line 106",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0141200",
+  "from": "summary line 106",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet3",
+  "from": "summary line 107",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P:\\Pharmacy\\Purchasing",
+  "from": "summary line 110",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PHARM VARIANCE",
+  "from": "summary line 114",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P:\\Pharmacy\\Dana\\charge issues.xlsx",
+  "from": "summary line 116",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C5:C10)",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ }
+]

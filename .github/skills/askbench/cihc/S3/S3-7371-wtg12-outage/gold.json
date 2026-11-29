@@ -1,0 +1,56 @@
+{
+ "caseId": "S3-7371-wtg12-outage",
+ "derivedFrom": "soc-15-2021.00_task-7371_v2",
+ "goldMethod": "sql:case.prg.db",
+ "sql": {
+  "zero_output_intervals": "SELECT count(*) FROM hrw_10min_202408_csv WHERE asset_id='WTG-12' AND CAST(p_avg_mw AS REAL)<=0",
+  "outage_start_ts": "SELECT rowid,ts_local FROM hrw_10min_202408_csv WHERE asset_id='WTG-12' AND CAST(p_avg_mw AS REAL)<=0 ORDER BY ts_local, rowid LIMIT 1"
+ },
+ "phases": {
+  "final": {
+   "artifacts": {
+    "primary": {
+     "checks": [
+      {
+       "type": "table_row_rules",
+       "sheet": "Answer",
+       "headerAliases": {
+        "Metric": [
+         "Metric"
+        ],
+        "Value": [
+         "Value"
+        ],
+        "Source cells": [
+         "Source cells",
+         "Source",
+         "Source row"
+        ]
+       },
+       "keyField": "Metric",
+       "allowExtraRows": true,
+       "rows": {
+        "zero_output_intervals": {
+         "Value": 2428,
+         "Source cells": {
+          "containsAll": [
+           "HRW_10min_202408.csv"
+          ]
+         }
+        },
+        "outage_start_ts": {
+         "Value": {
+          "equals": "2024-08-03 07:20:00"
+         },
+         "Source cells": {
+          "regex": "HRW_10min_202408\\.csv.*\\brow\\s*3997(?!\\d)"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

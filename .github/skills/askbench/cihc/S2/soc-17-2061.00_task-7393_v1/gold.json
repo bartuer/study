@@ -1,0 +1,132 @@
+[
+ {
+  "qid": "s2",
+  "query": "Build one sheet comparing the VDD_CORE recommended operating range (min, typ, max) across the XM8000 datasheet revisions across all documents",
+  "sql": "SELECT 'ds_xm8000_v1p2.pdf' AS document, 'ds_xm8000_v1p2_pdf_r0' AS tbl, rowid AS _row, \"c1\" AS label, \"c3\" AS \"Min\", \"c4\" AS \"Typ\", \"c5\" AS \"Max\" FROM \"ds_xm8000_v1p2_pdf_r0\" WHERE rowid = 1\nUNION ALL\nSELECT 'XM8000_datasheet_XM-DS-8000_v1p4.pdf' AS document, 'xm8000_datasheet_xm_ds_8000_v1p4_pdf_r0' AS tbl, rowid AS _row, \"c1\" AS label, \"c3\" AS \"Min\", \"c4\" AS \"Typ\", \"c5\" AS \"Max\" FROM \"xm8000_datasheet_xm_ds_8000_v1p4_pdf_r0\" WHERE rowid = 1\nUNION ALL\nSELECT 'XM8000_datasheet_XM-DS-8000_v1p4 (2).pdf' AS document, 'xm8000_datasheet_xm_ds_8000_v1p4_2_pdf_r0' AS tbl, rowid AS _row, \"c1\" AS label, \"c3\" AS \"Min\", \"c4\" AS \"Typ\", \"c5\" AS \"Max\" FROM \"xm8000_datasheet_xm_ds_8000_v1p4_2_pdf_r0\" WHERE rowid = 1\nORDER BY document",
+  "files": [
+   "XM8000_datasheet_XM-DS-8000_v1p4 (2).pdf",
+   "XM8000_datasheet_XM-DS-8000_v1p4.pdf",
+   "ds_xm8000_v1p2.pdf"
+  ],
+  "tables": [
+   "ds_xm8000_v1p2_pdf_r0",
+   "xm8000_datasheet_xm_ds_8000_v1p4_2_pdf_r0",
+   "xm8000_datasheet_xm_ds_8000_v1p4_pdf_r0"
+  ],
+  "rows": [
+   {
+    "document": "XM8000_datasheet_XM-DS-8000_v1p4 (2).pdf",
+    "tbl": "xm8000_datasheet_xm_ds_8000_v1p4_2_pdf_r0",
+    "_row": 1,
+    "label": "VDD_CORE",
+    "Min": 0.776,
+    "Typ": 0.8,
+    "Max": 0.824
+   },
+   {
+    "document": "XM8000_datasheet_XM-DS-8000_v1p4.pdf",
+    "tbl": "xm8000_datasheet_xm_ds_8000_v1p4_pdf_r0",
+    "_row": 1,
+    "label": "VDD_CORE",
+    "Min": 0.776,
+    "Typ": 0.8,
+    "Max": 0.824
+   },
+   {
+    "document": "ds_xm8000_v1p2.pdf",
+    "tbl": "ds_xm8000_v1p2_pdf_r0",
+    "_row": 1,
+    "label": "VDD_CORE",
+    "Min": 0.76,
+    "Typ": 0.8,
+    "Max": 0.84
+   }
+  ],
+  "addr": [
+   {
+    "file": "XM8000_datasheet_XM-DS-8000_v1p4 (2).pdf",
+    "tbl": 2,
+    "r": 1,
+    "c": 1,
+    "v": "VDD_CORE"
+   },
+   {
+    "file": "XM8000_datasheet_XM-DS-8000_v1p4 (2).pdf",
+    "tbl": 2,
+    "r": 1,
+    "c": 3,
+    "v": "0.776"
+   },
+   {
+    "file": "XM8000_datasheet_XM-DS-8000_v1p4 (2).pdf",
+    "tbl": 2,
+    "r": 1,
+    "c": 4,
+    "v": "0.800"
+   },
+   {
+    "file": "XM8000_datasheet_XM-DS-8000_v1p4 (2).pdf",
+    "tbl": 2,
+    "r": 1,
+    "c": 5,
+    "v": "0.824"
+   },
+   {
+    "file": "XM8000_datasheet_XM-DS-8000_v1p4.pdf",
+    "tbl": 2,
+    "r": 1,
+    "c": 1,
+    "v": "VDD_CORE"
+   },
+   {
+    "file": "XM8000_datasheet_XM-DS-8000_v1p4.pdf",
+    "tbl": 2,
+    "r": 1,
+    "c": 3,
+    "v": "0.776"
+   },
+   {
+    "file": "XM8000_datasheet_XM-DS-8000_v1p4.pdf",
+    "tbl": 2,
+    "r": 1,
+    "c": 4,
+    "v": "0.800"
+   },
+   {
+    "file": "XM8000_datasheet_XM-DS-8000_v1p4.pdf",
+    "tbl": 2,
+    "r": 1,
+    "c": 5,
+    "v": "0.824"
+   },
+   {
+    "file": "ds_xm8000_v1p2.pdf",
+    "tbl": 2,
+    "r": 1,
+    "c": 1,
+    "v": "VDD_CORE"
+   },
+   {
+    "file": "ds_xm8000_v1p2.pdf",
+    "tbl": 2,
+    "r": 1,
+    "c": 3,
+    "v": "0.760"
+   },
+   {
+    "file": "ds_xm8000_v1p2.pdf",
+    "tbl": 2,
+    "r": 1,
+    "c": 4,
+    "v": "0.800"
+   },
+   {
+    "file": "ds_xm8000_v1p2.pdf",
+    "tbl": 2,
+    "r": 1,
+    "c": 5,
+    "v": "0.840"
+   }
+  ]
+ }
+]

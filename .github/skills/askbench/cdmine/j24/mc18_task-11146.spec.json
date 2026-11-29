@@ -1,0 +1,8 @@
+[
+ {
+  "qid": "mc18_task-11146-q1",
+  "jclass": "J1",
+  "query": "For each inventory item, how do the price and extended value in Dave\u2019s copy compare with the current Riverside workbook?",
+  "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.item, a.price, a.ext, b.price, b.ext FROM food_cost_2024_riverside_dave_s_conflicted_copy_2024_09_16_xlsx_inventory a JOIN food_cost_2024_riverside_xlsx_inventory b ON a.item=b.item"
+ }
+]

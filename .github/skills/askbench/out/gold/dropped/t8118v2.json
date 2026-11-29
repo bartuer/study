@@ -1,0 +1,152 @@
+[
+ {
+  "tok": "1000",
+  "from": "turn 1",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "costing",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "freight",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "62.50",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1000",
+  "from": "turn 3",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "200",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL(2)",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1.19",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1,400",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FW_ est 48012...",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1.15",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1.15",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$110",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "275# SW C = $41.00/MSF",
+  "from": "summary line 50",
+  "why": "unresolved"
+ },
+ {
+  "tok": "200",
+  "from": "summary line 64",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(2L + 2W + 1.5 joint) × (W + D) / 144 = sq ft each",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "18.375",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "18.4",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$110",
+  "from": "summary line 103",
+  "why": "unresolved"
+ }
+]

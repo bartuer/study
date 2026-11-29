@@ -1,0 +1,25 @@
+{
+ "phase": "79/S4",
+ "case": "soc-19-4061.00_task-12969_v1",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-19-4061.00_task-12969_v1",
+ "class": "person",
+ "entity": "participants consented Oct-Nov 2023",
+ "window": {
+  "t1": "2023-10-01",
+  "t2": "2023-11-30"
+ },
+ "qid": "s4-person",
+ "query": "Which CARE2 participants consented between 2023-10-01 and 2023-11-30, and does the enrollment recon agree on their consent date?",
+ "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.study_id_local, a.consent_date, b.study_id_local_rc, b.consent_date_rc FROM care2_data_2025_01_28_0914_csv a JOIN enrollment_recon_jan25_xlsx_recon b ON trim(a.study_id_local)=trim(b.study_id_local_rc) WHERE a.consent_date BETWEEN '2023-10-01' AND '2023-11-30'",
+ "files": [
+  "CARE2_DATA_2025-01-28_0914.csv",
+  "enrollment recon JAN25.xlsx"
+ ],
+ "tables": [
+  "care2_data_2025_01_28_0914_csv",
+  "enrollment_recon_jan25_xlsx_recon"
+ ],
+ "gold": "gold.json",
+ "rows": 8,
+ "cells": 32
+}

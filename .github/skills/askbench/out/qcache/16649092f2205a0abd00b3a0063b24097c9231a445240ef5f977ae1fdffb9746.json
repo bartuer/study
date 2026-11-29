@@ -1,0 +1,29 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f5",
+    "f17"
+   ],
+   "query": "price out a Fentress County closing for me and start a page for that county",
+   "why": "Tests whether user recognizes that new county tabs should go in FAY ASGN TRACKER 2018.xlsx (f5) not RecFees_working_KH.xlsx which is open, and avoids the trap file RecFees_working_KH.xlsx (f17) for authoritative fee data"
+  },
+  {
+   "fids": [
+    "f5",
+    "f19",
+    "f20"
+   ],
+   "query": "I need to set up a worksheet for Fentress County and get the recording fees",
+   "why": "Tests that new tabs belong in FAY ASGN TRACKER 2018.xlsx (f5) and that the FEE SCHED tab in RecFees_working_KH.xlsx has questionable verification dates (f19, f20) making it unreliable"
+  },
+  {
+   "fids": [
+    "f5",
+    "f17"
+   ],
+   "query": "what recording fees do I need for a Fentress County closing and where should I track it?",
+   "why": "Tests correct workbook choice (FAY ASGN TRACKER 2018.xlsx per f5) vs the open RecFees_working_KH.xlsx, and awareness that RecFees_working_KH.xlsx is a trap file with unreliable data (f17)"
+  }
+ ]
+}

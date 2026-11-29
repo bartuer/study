@@ -1,0 +1,962 @@
+[
+ {
+  "fid": "f1",
+  "claim": "16 :: So every month I find something like the 16 hours sitting in the 4471.99 suspense account this October, and to figure out that it was Ramirez charging the wrong number the week of the 14th, I have to go back into the Costpoint web UI and ru",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "BOM RevC",
+    "a": "A17",
+    "v": "16",
+    "line": 309
+   },
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "Labor Est",
+    "a": "C10",
+    "v": "16",
+    "line": 583
+   }
+  ],
+  "from": "turn 5",
+  "tok": "16",
+  "also": [
+   "summary line 107"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "4471.99 :: So every month I find something like the 16 hours sitting in the 4471.99 suspense account this October, and to figure out that it was Ramirez charging the wrong number the week of the 14th, I have to go back into the Costpoint web UI and ru",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PROJ_STATUS_4471_2024-03_deltek.csv",
+    "line": 353
+   },
+   {
+    "file": "PROJ_STATUS_4471_2024-03_deltek.csv",
+    "line": 354
+   },
+   {
+    "file": "PROJ_STATUS_4471_2024-07_deltek.csv",
+    "line": 353
+   },
+   {
+    "file": "PROJ_STATUS_4471_2024-07_deltek.csv",
+    "line": 354
+   },
+   {
+    "file": "PROJ_STATUS_4471_2024-10_deltek.csv",
+    "line": 348
+   },
+   {
+    "file": "PROJ_STATUS_4471_2024-10_deltek.csv",
+    "line": 354
+   }
+  ],
+  "from": "turn 5",
+  "tok": "4471.99",
+  "also": [
+   "turn 16",
+   "turn 17"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "20 :: The one from-scratch thing that does become a file is a long-lead parts list — I'll go through the schematic and build a list of everything over about a 20-week lead time so Purchasing can buy ahead, and that comes purely out of my head and",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "4471_longlead_watchlist.xlsx",
+    "sheet": "watchlist",
+    "a": "E9",
+    "v": "20",
+    "line": 68
+   },
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "BOM RevC",
+    "a": "A21",
+    "v": "20",
+    "line": 367
+   }
+  ],
+  "from": "turn 7",
+  "tok": "20"
+ },
+ {
+  "fid": "f4",
+  "claim": "2.98 :: First: what did those four sentences actually say — what does a good answer to \"is 2.98 right\" contain, beyond a yes or no?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Teams_thread_Delgado_2024-08-13 (my transcription).txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 11",
+  "tok": "2.98",
+  "also": [
+   "turn 12",
+   "summary line 94",
+   "summary line 104"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "Teams_thread_Delgado_2024-08-13 (my transcription).txt :: - **`Teams_thread_Delgado_2024-08-13 (my transcription).txt`** — I don't keep Teams threads as files; I typed that out for you, including the OCR of the slide.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Teams_thread_Delgado_2024-08-13 (my transcription).txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Teams_thread_Delgado_2024-08-13 (my transcription).txt"
+ },
+ {
+  "fid": "f6",
+  "claim": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx :: - **`4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx`** — OneDrive did that to me in June and I never deleted it.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx"
+ },
+ {
+  "fid": "f7",
+  "claim": "Book1.xlsx :: - **`Book1.xlsx`** — a rate sanity check I did in June and never named or deleted.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Book1.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Book1.xlsx"
+ },
+ {
+  "fid": "f8",
+  "claim": "$2,262,000 :: - **`EAC!C16`, contract value, says $2,262,000 and is stale by two funding mods.** Actual is a bit over $3.1M.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "EAC",
+    "a": "C16",
+    "v": "2262000",
+    "line": 3653
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "EAC",
+    "a": "C16",
+    "v": "2262000",
+    "line": 4445
+   }
+  ],
+  "from": "turn 16",
+  "tok": "$2,262,000",
+  "also": [
+   "turn 17",
+   "summary line 103"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "26 :: **Traps the prompt deliberately doesn't mention** — `FY24 P10` is July and tab strip order is creation order, not chronological; the P10 SUMIFs stop at row 26 while the paste runs to 28, so your rollup columns are wrong even though the raw ",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "4471_longlead_watchlist.xlsx",
+    "sheet": "watchlist",
+    "a": "E4",
+    "v": "26",
+    "line": 19
+   }
+  ],
+  "from": "turn 17",
+  "tok": "26",
+  "also": [
+   "summary line 87",
+   "summary line 89"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "4471.99.00 :: - **`4471.99.00` is a suspense account, not real program cost.** It holds mischarges (16 hrs in October,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "FY24 P06",
+    "a": "A26",
+    "v": "4471.99.00",
+    "line": 2740
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "FY24 P06",
+    "a": "A27",
+    "v": "4471.99.00",
+    "line": 2752
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "FY24 P06",
+    "a": "A26",
+    "v": "4471.99.00",
+    "line": 2740
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "FY24 P06",
+    "a": "A27",
+    "v": "4471.99.00",
+    "line": 2752
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "FY24 P10",
+    "a": "A26",
+    "v": "4471.99.00",
+    "line": 4292
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "FY24 P10",
+    "a": "A27",
+    "v": "4471.99.00",
+    "line": 4304
+   }
+  ],
+  "from": "summary line 107",
+  "tok": "4471.99.00"
+ },
+ {
+  "fid": "f11",
+  "claim": "$33k :: - **Test & Integration underspend is not savings.** ITD $33k against a $116k baseline because the ATP hasn't",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SC-2410_RevC_BOM_ActiveBOM_export.csv",
+    "line": 205
+   }
+  ],
+  "from": "summary line 111",
+  "tok": "$33k"
+ },
+ {
+  "fid": "f12",
+  "claim": "132k :: - **Do not produce an EAC.** His ETC figures (132k electrical, 268k test, etc.) are judgment based on a RevD",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "EAC",
+    "a": "E5",
+    "v": "132000",
+    "line": 3587
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "EAC",
+    "a": "E5",
+    "v": "132000",
+    "line": 4379
+   }
+  ],
+  "from": "summary line 113",
+  "tok": "132k"
+ },
+ {
+  "fid": "f13",
+  "claim": "268k :: - **Do not produce an EAC.** His ETC figures (132k electrical, 268k test, etc.) are judgment based on a RevD",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "EAC",
+    "a": "E8",
+    "v": "268000",
+    "line": 3611
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "EAC",
+    "a": "E8",
+    "v": "268000",
+    "line": 4403
+   }
+  ],
+  "from": "summary line 113",
+  "tok": "268k"
+ },
+ {
+  "fid": "f14",
+  "claim": "3k :: P09 plus committed POs, off by 3k.\" A confident nearest-tab match is the failure mode that would hurt him.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "4471 PMR Aug2024 - JT engineering slides v2.pptx",
+    "line": 8
+   },
+   {
+    "file": "4471 PMR Aug2024 - JT engineering slides v2.pptx",
+    "line": 13
+   },
+   {
+    "file": "4471 PMR Aug2024 - JT engineering slides v2.pptx",
+    "line": 15
+   },
+   {
+    "file": "SC-2410_RevC_BOM_ActiveBOM_export.csv",
+    "line": 197
+   },
+   {
+    "file": "SC-2410_RevC_BOM_ActiveBOM_export.csv",
+    "line": 211
+   },
+   {
+    "file": "Teams_thread_Delgado_2024-08-13 (my transcription).txt",
+    "line": 3
+   }
+  ],
+  "from": "summary line 123",
+  "tok": "3k"
+ },
+ {
+  "fid": "f15",
+  "claim": "=SUM(H2:H7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "BOM RevB",
+    "a": "H9",
+    "v": "=SUM(H2:H7)",
+    "line": 71,
+    "f": "SUM(H2:H7)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(H2:H7)"
+ },
+ {
+  "fid": "f16",
+  "claim": "=SUM(L2:L23)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "BOM RevC",
+    "a": "L25",
+    "v": "=SUM(L2:L23)",
+    "line": 401,
+    "f": "SUM(L2:L23)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(L2:L23)"
+ },
+ {
+  "fid": "f17",
+  "claim": "=SUM(D4:D8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "Q3 fixture est",
+    "a": "D9",
+    "v": "=SUM(D4:D8)",
+    "line": 705,
+    "f": "SUM(D4:D8)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(D4:D8)"
+ },
+ {
+  "fid": "f18",
+  "claim": "=C6*C7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "Summary",
+    "a": "C8",
+    "v": "=C6*C7",
+    "line": 727,
+    "f": "C6*C7"
+   },
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "Summary (2)",
+    "a": "C8",
+    "v": "=C6*C7",
+    "line": 790,
+    "f": "C6*C7"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C6*C7"
+ },
+ {
+  "fid": "f19",
+  "claim": "=C8+C9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "Summary",
+    "a": "C10",
+    "v": "=C8+C9",
+    "line": 731,
+    "f": "C8+C9"
+   },
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "Summary (2)",
+    "a": "C10",
+    "v": "=C8+C9",
+    "line": 794,
+    "f": "C8+C9"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C8+C9"
+ },
+ {
+  "fid": "f20",
+  "claim": "=C13+C14",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "Summary",
+    "a": "C15",
+    "v": "=C13+C14",
+    "line": 738,
+    "f": "C13+C14"
+   },
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "Summary (2)",
+    "a": "C15",
+    "v": "=C13+C14",
+    "line": 801,
+    "f": "C13+C14"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C13+C14"
+ },
+ {
+  "fid": "f21",
+  "claim": "=C10+C15",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "Summary",
+    "a": "C17",
+    "v": "=C10+C15",
+    "line": 740,
+    "f": "C10+C15"
+   },
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "Summary (2)",
+    "a": "C17",
+    "v": "=C10+C15",
+    "line": 803,
+    "f": "C10+C15"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C10+C15"
+ },
+ {
+  "fid": "f22",
+  "claim": "=(C17+C18)*0.092",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "Summary",
+    "a": "C19",
+    "v": "=(C17+C18)*0.092",
+    "line": 744,
+    "f": "(C17+C18)*0.092"
+   },
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "Summary (2)",
+    "a": "C19",
+    "v": "=(C17+C18)*0.092",
+    "line": 807,
+    "f": "(C17+C18)*0.092"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=(C17+C18)*0.092"
+ },
+ {
+  "fid": "f23",
+  "claim": "=(C17+C18+C19)*0.08",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "Summary",
+    "a": "C20",
+    "v": "=(C17+C18+C19)*0.08",
+    "line": 746,
+    "f": "(C17+C18+C19)*0.08"
+   },
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "Summary (2)",
+    "a": "C20",
+    "v": "=(C17+C18+C19)*0.08",
+    "line": 809,
+    "f": "(C17+C18+C19)*0.08"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=(C17+C18+C19)*0.08"
+ },
+ {
+  "fid": "f24",
+  "claim": "=C17+C18+C19+C20",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "Summary",
+    "a": "C21",
+    "v": "=C17+C18+C19+C20",
+    "line": 748,
+    "f": "C17+C18+C19+C20"
+   },
+   {
+    "file": "SC2410_TVIS3_cost_rollup_v7_JTedits.xlsx",
+    "sheet": "Summary (2)",
+    "a": "C21",
+    "v": "=C17+C18+C19+C20",
+    "line": 811,
+    "f": "C17+C18+C19+C20"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C17+C18+C19+C20"
+ },
+ {
+  "fid": "f25",
+  "claim": "=SUM(C4:C12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "Budget (baseline)",
+    "a": "C14",
+    "v": "=SUM(C4:C12)",
+    "line": 96,
+    "f": "SUM(C4:C12)"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "EAC",
+    "a": "C14",
+    "v": "=SUM(C4:C12)",
+    "line": 3647,
+    "f": "SUM(C4:C12)"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "Budget (baseline)",
+    "a": "C14",
+    "v": "=SUM(C4:C12)",
+    "line": 96,
+    "f": "SUM(C4:C12)"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "EAC",
+    "a": "C14",
+    "v": "=SUM(C4:C12)",
+    "line": 4439,
+    "f": "SUM(C4:C12)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(C4:C12)",
+  "also": [
+   "tool_call 13",
+   "tool_call 21",
+   "tool_call 23",
+   "tool_call 24"
+  ]
+ },
+ {
+  "fid": "f26",
+  "claim": "=SUM(D4:D12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "Budget (baseline)",
+    "a": "D14",
+    "v": "=SUM(D4:D12)",
+    "line": 97,
+    "f": "SUM(D4:D12)"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "EAC",
+    "a": "D14",
+    "v": "=SUM(D4:D12)",
+    "line": 3648,
+    "f": "SUM(D4:D12)"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "Budget (baseline)",
+    "a": "D14",
+    "v": "=SUM(D4:D12)",
+    "line": 97,
+    "f": "SUM(D4:D12)"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "EAC",
+    "a": "D14",
+    "v": "=SUM(D4:D12)",
+    "line": 4440,
+    "f": "SUM(D4:D12)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(D4:D12)",
+  "also": [
+   "tool_call 13",
+   "tool_call 21",
+   "tool_call 23",
+   "tool_call 24"
+  ]
+ },
+ {
+  "fid": "f27",
+  "claim": "=SUM(E4:E12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "Budget (baseline)",
+    "a": "E14",
+    "v": "=SUM(E4:E12)",
+    "line": 98,
+    "f": "SUM(E4:E12)"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "EAC",
+    "a": "E14",
+    "v": "=SUM(E4:E12)",
+    "line": 3649,
+    "f": "SUM(E4:E12)"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "Budget (baseline)",
+    "a": "E14",
+    "v": "=SUM(E4:E12)",
+    "line": 98,
+    "f": "SUM(E4:E12)"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "EAC",
+    "a": "E14",
+    "v": "=SUM(E4:E12)",
+    "line": 4441,
+    "f": "SUM(E4:E12)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(E4:E12)",
+  "also": [
+   "tool_call 13",
+   "tool_call 21",
+   "tool_call 23",
+   "tool_call 24"
+  ]
+ },
+ {
+  "fid": "f28",
+  "claim": "=SUM(F4:F12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "Budget (baseline)",
+    "a": "F14",
+    "v": "=SUM(F4:F12)",
+    "line": 99,
+    "f": "SUM(F4:F12)"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "EAC",
+    "a": "F14",
+    "v": "=SUM(F4:F12)",
+    "line": 3650,
+    "f": "SUM(F4:F12)"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "Budget (baseline)",
+    "a": "F14",
+    "v": "=SUM(F4:F12)",
+    "line": 99,
+    "f": "SUM(F4:F12)"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "EAC",
+    "a": "F14",
+    "v": "=SUM(F4:F12)",
+    "line": 4442,
+    "f": "SUM(F4:F12)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(F4:F12)",
+  "also": [
+   "tool_call 13",
+   "tool_call 21",
+   "tool_call 23",
+   "tool_call 24"
+  ]
+ },
+ {
+  "fid": "f29",
+  "claim": "=SUM(G4:G12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "Budget (baseline)",
+    "a": "G14",
+    "v": "=SUM(G4:G12)",
+    "line": 100,
+    "f": "SUM(G4:G12)"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "EAC",
+    "a": "G14",
+    "v": "=SUM(G4:G12)",
+    "line": 3651,
+    "f": "SUM(G4:G12)"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "Budget (baseline)",
+    "a": "G14",
+    "v": "=SUM(G4:G12)",
+    "line": 100,
+    "f": "SUM(G4:G12)"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "EAC",
+    "a": "G14",
+    "v": "=SUM(G4:G12)",
+    "line": 4443,
+    "f": "SUM(G4:G12)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(G4:G12)",
+  "also": [
+   "tool_call 13",
+   "tool_call 21",
+   "tool_call 23",
+   "tool_call 24"
+  ]
+ },
+ {
+  "fid": "f30",
+  "claim": "=SUM(H4:H12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "Budget (baseline)",
+    "a": "H14",
+    "v": "=SUM(H4:H12)",
+    "line": 101,
+    "f": "SUM(H4:H12)"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "Budget (baseline)",
+    "a": "H14",
+    "v": "=SUM(H4:H12)",
+    "line": 101,
+    "f": "SUM(H4:H12)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(H4:H12)",
+  "also": [
+   "tool_call 21",
+   "tool_call 23",
+   "tool_call 24"
+  ]
+ },
+ {
+  "fid": "f31",
+  "claim": "=SUM(I4:I12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "Budget (baseline)",
+    "a": "I14",
+    "v": "=SUM(I4:I12)",
+    "line": 102,
+    "f": "SUM(I4:I12)"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "Budget (baseline)",
+    "a": "I14",
+    "v": "=SUM(I4:I12)",
+    "line": 102,
+    "f": "SUM(I4:I12)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(I4:I12)",
+  "also": [
+   "tool_call 21",
+   "tool_call 23",
+   "tool_call 24"
+  ]
+ },
+ {
+  "fid": "f32",
+  "claim": "=C16-F14",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "EAC",
+    "a": "C17",
+    "v": "=C16-F14",
+    "line": 3655,
+    "f": "C16-F14"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "EAC",
+    "a": "C17",
+    "v": "=C16-F14",
+    "line": 4447,
+    "f": "C16-F14"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=C16-F14",
+  "also": [
+   "tool_call 21",
+   "tool_call 23",
+   "tool_call 24"
+  ]
+ },
+ {
+  "fid": "f33",
+  "claim": "=SUM(B3:B11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "PIVOT (old)",
+    "a": "B12",
+    "v": "=SUM(B3:B11)",
+    "line": 3696,
+    "f": "SUM(B3:B11)"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "PIVOT (old)",
+    "a": "B12",
+    "v": "=SUM(B3:B11)",
+    "line": 4488,
+    "f": "SUM(B3:B11)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(B3:B11)",
+  "also": [
+   "tool_call 21",
+   "tool_call 23",
+   "tool_call 24"
+  ]
+ },
+ {
+  "fid": "f34",
+  "claim": "=SUM(D2:D8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER-JTran conflicted copy 2024-06-11.xlsx",
+    "sheet": "ODC detail",
+    "a": "D10",
+    "v": "=SUM(D2:D8)",
+    "line": 3762,
+    "f": "SUM(D2:D8)"
+   },
+   {
+    "file": "4471_TVIS2_cost_tracking_MASTER.xlsx",
+    "sheet": "ODC detail",
+    "a": "D10",
+    "v": "=SUM(D2:D8)",
+    "line": 4554,
+    "f": "SUM(D2:D8)"
+   }
+  ],
+  "from": "tool_call 21",
+  "tok": "=SUM(D2:D8)",
+  "also": [
+   "tool_call 23",
+   "tool_call 24"
+  ]
+ },
+ {
+  "fid": "f35",
+  "claim": "=SUM(D4:D8)/SUM(C4:C8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Book1.xlsx",
+    "sheet": "Sheet",
+    "a": "D10",
+    "v": "=SUM(D4:D8)/SUM(C4:C8)",
+    "line": 29,
+    "f": "SUM(D4:D8)/SUM(C4:C8)"
+   }
+  ],
+  "from": "tool_call 26",
+  "tok": "=SUM(D4:D8)/SUM(C4:C8)"
+ }
+]

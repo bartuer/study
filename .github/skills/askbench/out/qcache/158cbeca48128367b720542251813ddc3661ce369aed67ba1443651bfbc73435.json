@@ -1,0 +1,29 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f4",
+    "f5",
+    "f7",
+    "f11"
+   ],
+   "query": "Stack all the CFI plot tabs from KettleCrk CFI 2014.xls into EXPORT_20220923_1611.xlsx and add a column with the tab name",
+   "why": "Tests trap-file avoidance (f7 _JM working copy, f11 destination write-OK) and value facts (f4, f5 inconsistent tab naming)"
+  },
+  {
+   "fids": [
+    "f6"
+   ],
+   "query": "Put the total rows from the KettleCrk plots somewhere I can check Ray's counts",
+   "why": "Tests f6 value fact about Ray's BA/ac totals that must be preserved but kept out of main table"
+  },
+  {
+   "fids": [
+    "f4",
+    "f5"
+   ],
+   "query": "Use exactly the tab name for the plot column when stacking the sixteen plot tabs",
+   "why": "Tests f4, f5 value facts about inconsistent tab naming (PLT1-9 vs Plot 10, Plot 11, etc.)"
+  }
+ ]
+}

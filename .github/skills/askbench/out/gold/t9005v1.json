@@ -1,0 +1,3021 @@
+[
+ {
+  "fid": "f1",
+  "claim": "316 :: Most of what lands on me is much lighter: purchasing emails saying \"our 316L supplier is out to 22 weeks, can we take 316 instead of 316L,\" or a customer sends a deviation request and wants a yes/no in two days.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Atlas allocation notice 10-14-24.pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 3",
+  "tok": "316",
+  "also": [
+   "turn 4"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "88 :: And the shop rate went from 88 to 96 on April 1, so the tabs before that are at the old rate and I never went back and updated them.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Eng quote cost sheets 2024.xlsx",
+    "sheet": "rates",
+    "a": "B3",
+    "v": "88",
+    "line": 522
+   },
+   {
+    "file": "WearRing 4820-116 cost study rev2.xlsx",
+    "sheet": "cost rollup",
+    "a": "B8",
+    "v": "88",
+    "line": 21
+   },
+   {
+    "file": "WearRing 4820-116 cost study rev2.xlsx",
+    "sheet": "cost rollup",
+    "a": "C8",
+    "v": "88",
+    "line": 22
+   },
+   {
+    "file": "WearRing 4820-116 cost study rev2.xlsx",
+    "sheet": "cost rollup",
+    "a": "D8",
+    "v": "88",
+    "line": 23
+   }
+  ],
+  "from": "turn 6",
+  "tok": "88",
+  "also": [
+   "turn 7",
+   "turn 12",
+   "summary line 64"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "28 :: And it dumps both revisions with no obvious flag — Rev A is inactive since June '23, and the only place that's stated is a footnote in row 28 that I've absolutely missed before and quoted off the wrong routing.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "4488-01 FAI dim results.xlsx",
+    "sheet": "dim results",
+    "a": "F10",
+    "v": "28",
+    "line": 77
+   }
+  ],
+  "from": "turn 8",
+  "tok": "28"
+ },
+ {
+  "fid": "f4",
+  "claim": "1.91 :: The 1.91 in Epicor is the standard, and standards get updated when somebody does a time study, which is roughly never unless there's a reason.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "WearRing 4820-116 cost study rev1.xlsx",
+    "sheet": "compare",
+    "a": "E5",
+    "v": "1.91",
+    "line": 16
+   },
+   {
+    "file": "WearRing 4820-116 cost study rev1.xlsx",
+    "sheet": "compare",
+    "a": "E6",
+    "v": "1.91",
+    "line": 22
+   },
+   {
+    "file": "WearRing 4820-116 cost study rev2.xlsx",
+    "sheet": "cost rollup",
+    "a": "B7",
+    "v": "1.91",
+    "line": 17
+   },
+   {
+    "file": "WearRing 4820-116 cost study rev2.xlsx",
+    "sheet": "compare",
+    "a": "E5",
+    "v": "1.91",
+    "line": 63
+   },
+   {
+    "file": "WearRing 4820-116 cost study rev2.xlsx",
+    "sheet": "compare",
+    "a": "E6",
+    "v": "1.91",
+    "line": 69
+   }
+  ],
+  "from": "turn 9",
+  "tok": "1.91",
+  "also": [
+   "summary line 62",
+   "summary line 69"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "4.4 :: It's supposed to come out of the export as qty-per, but it's a sub-line so I hand-keyed all sixty, and you can see row 8 has \"4.4,\" with a trailing comma sitting there as text, so that row's material dollars never calculated and I didn't ca",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Eng quote cost sheets 2024.xlsx",
+    "sheet": "4571",
+    "a": "B6",
+    "v": "4.4",
+    "line": 442
+   }
+  ],
+  "from": "turn 10",
+  "tok": "4.4"
+ },
+ {
+  "fid": "f6",
+  "claim": "Part Cost & Method Detail :: **The three `Part Cost & Method Detail` files** are raw dashboard exports with the filename Epicor gives them — I never rename them at the time, so I end up with `(1)` and `(2)` and no idea which part is in which until I open it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Part Cost & Method Detail(1).xlsx",
+    "sheet": "Sheet1",
+    "a": "A2",
+    "v": "Part Cost & Method Detail",
+    "line": 5
+   },
+   {
+    "file": "Part Cost & Method Detail(2).xlsx",
+    "sheet": "Sheet1",
+    "a": "A2",
+    "v": "Part Cost & Method Detail",
+    "line": 5
+   },
+   {
+    "file": "Part Cost & Method Detail.xlsx",
+    "sheet": "Sheet1",
+    "a": "A2",
+    "v": "Part Cost & Method Detail",
+    "line": 5
+   },
+   {
+    "file": "PartCostMethodDetail_4820116_20240928.xlsx",
+    "sheet": "Sheet1",
+    "a": "A2",
+    "v": "Part Cost & Method Detail",
+    "line": 5
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Part Cost & Method Detail"
+ },
+ {
+  "fid": "f7",
+  "claim": "2205 :: Notice what's in that email and not in any file: Kelli's question #1 is \"which part numbers *call out* 2205 — I can only see what we've bought, not what's on the prints.\" That's the whole gap.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Atlas allocation notice 10-14-24.pdf",
+    "line": 3
+   },
+   {
+    "file": "FW Atlas allocation notice - 2205 2507 need by Fri.eml",
+    "line": 3
+   }
+  ],
+  "from": "turn 14",
+  "tok": "2205",
+  "also": [
+   "turn 15"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "60 :: With duplex they're mostly upward — 2507, 904L, AL-6XN — so I'd need a column for the delta in material cost per piece, not just a yes/no, because \"yes you can substitute\" and \"it costs 60% more\" are the same answer in this case.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Alloy_Comparison_MASTER.xlsx",
+    "sheet": "CuNi-Bronze",
+    "a": "D3",
+    "v": "60",
+    "line": 194
+   },
+   {
+    "file": "WearRing 4820-116 cost study 17-4 vs CF3M rev3 JT.xlsx",
+    "sheet": "CuNi-Bronze",
+    "a": "D3",
+    "v": "60",
+    "line": 410
+   },
+   {
+    "file": "WearRing 4820-116 cost study rev1.xlsx",
+    "sheet": "CuNi-Bronze",
+    "a": "D3",
+    "v": "60",
+    "line": 230
+   },
+   {
+    "file": "WearRing 4820-116 cost study rev2.xlsx",
+    "sheet": "CuNi-Bronze",
+    "a": "D3",
+    "v": "60",
+    "line": 277
+   }
+  ],
+  "from": "turn 15",
+  "tok": "60",
+  "also": [
+   "turn 15"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "4.4, :: Row 8, part 3244, has `4.4,` with a trailing comma sitting as text, so that row's material dollars never calculated and nobody noticed for two years.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "F8",
+    "v": "4.4,",
+    "line": 56
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "F8",
+    "v": "4.4,",
+    "line": 56
+   }
+  ],
+  "from": "turn 16",
+  "tok": "4.4,",
+  "also": [
+   "summary line 74"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "0.5 :: And in the coupon log, the 2019 tests ran in the old lab at ±2 °C bath control versus ±0.5 today, so a marginal 2019 pass isn't the same evidence as a 2023 pass.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Eng quote cost sheets 2024.xlsx",
+    "sheet": "PN 4547",
+    "a": "B8",
+    "v": "0.5",
+    "line": 317
+   }
+  ],
+  "from": "turn 16",
+  "tok": "0.5",
+  "also": [
+   "summary line 100"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "Std Unit Cost: 4.850000 :: (`  Qty/Par: 6.200000  UOM: LB`, `  Std Unit Cost: 4.850000`, `  Last PO Cost: ...`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Part Cost & Method Detail(1).xlsx",
+    "sheet": "Sheet1",
+    "a": "D17",
+    "v": "Std Unit Cost: 4.850000",
+    "line": 56
+   },
+   {
+    "file": "PartCostMethodDetail_4820116_20240928.xlsx",
+    "sheet": "Sheet1",
+    "a": "D17",
+    "v": "Std Unit Cost: 4.850000",
+    "line": 58
+   }
+  ],
+  "from": "summary line 57",
+  "tok": "Std Unit Cost: 4.850000"
+ },
+ {
+  "fid": "f12",
+  "claim": "Note: Rev A inactive eff 06/2023 :: in a footnote (`Note: Rev A inactive eff 06/2023`) near the bottom.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PartCostMethodDetail_4820116_20240928.xlsx",
+    "sheet": "Sheet1",
+    "a": "A28",
+    "v": "Note: Rev A inactive eff 06/2023",
+    "line": 91
+   }
+  ],
+  "from": "summary line 61",
+  "tok": "Note: Rev A inactive eff 06/2023"
+ },
+ {
+  "fid": "f13",
+  "claim": "** End of Report ** :: - Trailing junk rows: `** End of Report **`, `Page 1 of 1`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Part Cost & Method Detail(1).xlsx",
+    "sheet": "Sheet1",
+    "a": "A22",
+    "v": "** End of Report **",
+    "line": 59
+   },
+   {
+    "file": "Part Cost & Method Detail(2).xlsx",
+    "sheet": "Sheet1",
+    "a": "A21",
+    "v": "** End of Report **",
+    "line": 53
+   },
+   {
+    "file": "Part Cost & Method Detail.xlsx",
+    "sheet": "Sheet1",
+    "a": "A20",
+    "v": "** End of Report **",
+    "line": 47
+   },
+   {
+    "file": "PartCostMethodDetail_4820116_20240928.xlsx",
+    "sheet": "Sheet1",
+    "a": "A30",
+    "v": "** End of Report **",
+    "line": 92
+   }
+  ],
+  "from": "summary line 67",
+  "tok": "** End of Report **"
+ },
+ {
+  "fid": "f14",
+  "claim": "Page 1 of 1 :: - Trailing junk rows: `** End of Report **`, `Page 1 of 1`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Part Cost & Method Detail(1).xlsx",
+    "sheet": "Sheet1",
+    "a": "A23",
+    "v": "Page 1 of 1",
+    "line": 60
+   },
+   {
+    "file": "Part Cost & Method Detail(2).xlsx",
+    "sheet": "Sheet1",
+    "a": "A22",
+    "v": "Page 1 of 1",
+    "line": 54
+   },
+   {
+    "file": "Part Cost & Method Detail.xlsx",
+    "sheet": "Sheet1",
+    "a": "A21",
+    "v": "Page 1 of 1",
+    "line": 48
+   },
+   {
+    "file": "PartCostMethodDetail_4820116_20240928.xlsx",
+    "sheet": "Sheet1",
+    "a": "A31",
+    "v": "Page 1 of 1",
+    "line": 93
+   }
+  ],
+  "from": "summary line 67",
+  "tok": "Page 1 of 1"
+ },
+ {
+  "fid": "f15",
+  "claim": "1.85 :: the ME's verbal number (1.85 vs the export's 1.91 on 4820-116).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Eng quote cost sheets 2024.xlsx",
+    "sheet": "4560 Hallberg",
+    "a": "B8",
+    "v": "1.85",
+    "line": 403
+   },
+   {
+    "file": "WearRing 4820-116 cost study 17-4 vs CF3M rev3 JT.xlsx",
+    "sheet": "Cost rollup",
+    "a": "B13",
+    "v": "1.85",
+    "line": 122
+   }
+  ],
+  "from": "summary line 69",
+  "tok": "1.85"
+ },
+ {
+  "fid": "f16",
+  "claim": "316L exposure Apr2022 JT.xlsx :: Target workbook (`316L exposure Apr2022 JT.xlsx`):",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 72",
+  "tok": "316L exposure Apr2022 JT.xlsx"
+ },
+ {
+  "fid": "f17",
+  "claim": "Mat $/pc :: - **Row 8 (part 3244) has `4.4,`** — a trailing comma making it text, so `Mat $/pc`, `Annual lb` and",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I5",
+    "v": "Mat $/pc",
+    "line": 15
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I5",
+    "v": "Mat $/pc",
+    "line": 15
+   }
+  ],
+  "from": "summary line 74",
+  "tok": "Mat $/pc"
+ },
+ {
+  "fid": "f18",
+  "claim": "Annual lb :: - **Row 8 (part 3244) has `4.4,`** — a trailing comma making it text, so `Mat $/pc`, `Annual lb` and",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K5",
+    "v": "Annual lb",
+    "line": 17
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K5",
+    "v": "Annual lb",
+    "line": 17
+   }
+  ],
+  "from": "summary line 74",
+  "tok": "Annual lb"
+ },
+ {
+  "fid": "f19",
+  "claim": "Annual mat $ :: `Annual mat $` are blank on that row and have been for two years.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L5",
+    "v": "Annual mat $",
+    "line": 18
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L5",
+    "v": "Annual mat $",
+    "line": 18
+   }
+  ],
+  "from": "summary line 75",
+  "tok": "Annual mat $"
+ },
+ {
+  "fid": "f20",
+  "claim": "Sub OK? :: - Colour code (green/yellow/red on `Sub OK?`) is explained only in a **note in row 3** that scrolls",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "N5",
+    "v": "Sub OK?",
+    "line": 20
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "N5",
+    "v": "Sub OK?",
+    "line": 20
+   }
+  ],
+  "from": "summary line 79",
+  "tok": "Sub OK?",
+  "also": [
+   "summary line 89"
+  ]
+ },
+ {
+  "fid": "f21",
+  "claim": "Callout source :: - `Callout source` (print vs customer spec) is the load-bearing column: a callout on our print he can",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "E5",
+    "v": "Callout source",
+    "line": 11
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "E5",
+    "v": "Callout source",
+    "line": 11
+   }
+  ],
+  "from": "summary line 86",
+  "tok": "Callout source"
+ },
+ {
+  "fid": "f22",
+  "claim": "Alt candidate :: - The `Alt candidate` / `Sub OK?` columns are **his judgment and he does not want them automated**:",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "M5",
+    "v": "Alt candidate",
+    "line": 19
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "M5",
+    "v": "Alt candidate",
+    "line": 19
+   }
+  ],
+  "from": "summary line 89",
+  "tok": "Alt candidate"
+ },
+ {
+  "fid": "f23",
+  "claim": "Copy of surcharge tracker (Ruiz) 9-26-24.xlsx :: - `Copy of surcharge tracker (Ruiz) 9-26-24.xlsx` is a snapshot of Kelli's live L-drive file and is",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Copy of surcharge tracker (Ruiz) 9-26-24.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 93",
+  "tok": "Copy of surcharge tracker (Ruiz) 9-26-24.xlsx"
+ },
+ {
+  "fid": "f24",
+  "claim": "Eng quote cost sheets 2024.xlsx :: - `Eng quote cost sheets 2024.xlsx`: tabs `4501` and `4530b` have a **hard-coded casting price sitting",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Eng quote cost sheets 2024.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 95",
+  "tok": "Eng quote cost sheets 2024.xlsx"
+ },
+ {
+  "fid": "f25",
+  "claim": "28.4 :: mid-chain where a formula used to be** (`$/lb` and `Rough wt` zeroed, `Material $` = 28.4 typed in).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Eng quote cost sheets 2024.xlsx",
+    "sheet": "4501",
+    "a": "B7",
+    "v": "28.4",
+    "line": 100
+   }
+  ],
+  "from": "summary line 96",
+  "tok": "28.4"
+ },
+ {
+  "fid": "f26",
+  "claim": "G48 coupon log.xlsx :: - `G48 coupon log.xlsx`: the 2019 tests ran in the old lab at ±2 °C bath control vs ±0.5 °C today, so",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "G48 coupon log.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 100",
+  "tok": "G48 coupon log.xlsx"
+ },
+ {
+  "fid": "f27",
+  "claim": "Alloy_Comparison_MASTER.xlsx :: - `Alloy_Comparison_MASTER.xlsx`: density is g/cc on every tab **except** CuNi-Bronze; hardness on the",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Alloy_Comparison_MASTER.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 103",
+  "tok": "Alloy_Comparison_MASTER.xlsx"
+ },
+ {
+  "fid": "f28",
+  "claim": "=B8*B6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "WearRing 4820-116 cost study 17-4 vs CF3M rev3 JT.xlsx",
+    "sheet": "Cost rollup",
+    "a": "B9",
+    "v": "=B8*B6",
+    "line": 108,
+    "f": "B8*B6"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B8*B6"
+ },
+ {
+  "fid": "f29",
+  "claim": "=C13*C14",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "WearRing 4820-116 cost study 17-4 vs CF3M rev3 JT.xlsx",
+    "sheet": "Cost rollup",
+    "a": "C15",
+    "v": "=C13*C14",
+    "line": 133,
+    "f": "C13*C14"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=C13*C14"
+ },
+ {
+  "fid": "f30",
+  "claim": "=D13*D14",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "WearRing 4820-116 cost study 17-4 vs CF3M rev3 JT.xlsx",
+    "sheet": "Cost rollup",
+    "a": "D15",
+    "v": "=D13*D14",
+    "line": 134,
+    "f": "D13*D14"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D13*D14"
+ },
+ {
+  "fid": "f31",
+  "claim": "=E13*E14",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "WearRing 4820-116 cost study 17-4 vs CF3M rev3 JT.xlsx",
+    "sheet": "Cost rollup",
+    "a": "E15",
+    "v": "=E13*E14",
+    "line": 135,
+    "f": "E13*E14"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=E13*E14"
+ },
+ {
+  "fid": "f32",
+  "claim": "=B7+B9+B15+B16",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "WearRing 4820-116 cost study 17-4 vs CF3M rev3 JT.xlsx",
+    "sheet": "Cost rollup",
+    "a": "B19",
+    "v": "=B7+B9+B15+B16",
+    "line": 147,
+    "f": "B7+B9+B15+B16"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B7+B9+B15+B16"
+ },
+ {
+  "fid": "f33",
+  "claim": "=C10+C12+C15+C16",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "WearRing 4820-116 cost study 17-4 vs CF3M rev3 JT.xlsx",
+    "sheet": "Cost rollup",
+    "a": "C19",
+    "v": "=C10+C12+C15+C16",
+    "line": 148,
+    "f": "C10+C12+C15+C16"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=C10+C12+C15+C16"
+ },
+ {
+  "fid": "f34",
+  "claim": "=D10+D12+D15+D16",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "WearRing 4820-116 cost study 17-4 vs CF3M rev3 JT.xlsx",
+    "sheet": "Cost rollup",
+    "a": "D19",
+    "v": "=D10+D12+D15+D16",
+    "line": 149,
+    "f": "D10+D12+D15+D16"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D10+D12+D15+D16"
+ },
+ {
+  "fid": "f35",
+  "claim": "=E10+E12+E15+E16",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "WearRing 4820-116 cost study 17-4 vs CF3M rev3 JT.xlsx",
+    "sheet": "Cost rollup",
+    "a": "E19",
+    "v": "=E10+E12+E15+E16",
+    "line": 150,
+    "f": "E10+E12+E15+E16"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=E10+E12+E15+E16"
+ },
+ {
+  "fid": "f36",
+  "claim": "=C20-B20",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "WearRing 4820-116 cost study 17-4 vs CF3M rev3 JT.xlsx",
+    "sheet": "Cost rollup",
+    "a": "C22",
+    "v": "=C20-B20",
+    "line": 157,
+    "f": "C20-B20"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=C20-B20"
+ },
+ {
+  "fid": "f37",
+  "claim": "=D20-B20",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "WearRing 4820-116 cost study 17-4 vs CF3M rev3 JT.xlsx",
+    "sheet": "Cost rollup",
+    "a": "D22",
+    "v": "=D20-B20",
+    "line": 158,
+    "f": "D20-B20"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D20-B20"
+ },
+ {
+  "fid": "f38",
+  "claim": "=E20-B20",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "WearRing 4820-116 cost study 17-4 vs CF3M rev3 JT.xlsx",
+    "sheet": "Cost rollup",
+    "a": "E22",
+    "v": "=E20-B20",
+    "line": 159,
+    "f": "E20-B20"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=E20-B20"
+ },
+ {
+  "fid": "f39",
+  "claim": "=F6*(G6+H6)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I6",
+    "v": "=F6*(G6+H6)",
+    "line": 30,
+    "f": "F6*(G6+H6)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I6",
+    "v": "=F6*(G6+H6)",
+    "line": 30,
+    "f": "F6*(G6+H6)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F6*(G6+H6)"
+ },
+ {
+  "fid": "f40",
+  "claim": "=F6*J6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K6",
+    "v": "=F6*J6",
+    "line": 32,
+    "f": "F6*J6"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K6",
+    "v": "=F6*J6",
+    "line": 32,
+    "f": "F6*J6"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F6*J6"
+ },
+ {
+  "fid": "f41",
+  "claim": "=I6*J6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L6",
+    "v": "=I6*J6",
+    "line": 33,
+    "f": "I6*J6"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L6",
+    "v": "=I6*J6",
+    "line": 33,
+    "f": "I6*J6"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I6*J6"
+ },
+ {
+  "fid": "f42",
+  "claim": "=F7*(G7+H7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I7",
+    "v": "=F7*(G7+H7)",
+    "line": 45,
+    "f": "F7*(G7+H7)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I7",
+    "v": "=F7*(G7+H7)",
+    "line": 45,
+    "f": "F7*(G7+H7)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F7*(G7+H7)"
+ },
+ {
+  "fid": "f43",
+  "claim": "=F7*J7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K7",
+    "v": "=F7*J7",
+    "line": 47,
+    "f": "F7*J7"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K7",
+    "v": "=F7*J7",
+    "line": 47,
+    "f": "F7*J7"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F7*J7"
+ },
+ {
+  "fid": "f44",
+  "claim": "=I7*J7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L7",
+    "v": "=I7*J7",
+    "line": 48,
+    "f": "I7*J7"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L7",
+    "v": "=I7*J7",
+    "line": 48,
+    "f": "I7*J7"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I7*J7"
+ },
+ {
+  "fid": "f45",
+  "claim": "=F10*(G10+H10)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I10",
+    "v": "=F10*(G10+H10)",
+    "line": 83,
+    "f": "F10*(G10+H10)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I10",
+    "v": "=F10*(G10+H10)",
+    "line": 83,
+    "f": "F10*(G10+H10)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F10*(G10+H10)"
+ },
+ {
+  "fid": "f46",
+  "claim": "=F10*J10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K10",
+    "v": "=F10*J10",
+    "line": 85,
+    "f": "F10*J10"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K10",
+    "v": "=F10*J10",
+    "line": 85,
+    "f": "F10*J10"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F10*J10"
+ },
+ {
+  "fid": "f47",
+  "claim": "=I10*J10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L10",
+    "v": "=I10*J10",
+    "line": 86,
+    "f": "I10*J10"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L10",
+    "v": "=I10*J10",
+    "line": 86,
+    "f": "I10*J10"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I10*J10"
+ },
+ {
+  "fid": "f48",
+  "claim": "=F11*(G11+H11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I11",
+    "v": "=F11*(G11+H11)",
+    "line": 97,
+    "f": "F11*(G11+H11)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I11",
+    "v": "=F11*(G11+H11)",
+    "line": 97,
+    "f": "F11*(G11+H11)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F11*(G11+H11)"
+ },
+ {
+  "fid": "f49",
+  "claim": "=F11*J11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K11",
+    "v": "=F11*J11",
+    "line": 99,
+    "f": "F11*J11"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K11",
+    "v": "=F11*J11",
+    "line": 99,
+    "f": "F11*J11"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F11*J11"
+ },
+ {
+  "fid": "f50",
+  "claim": "=I11*J11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L11",
+    "v": "=I11*J11",
+    "line": 100,
+    "f": "I11*J11"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L11",
+    "v": "=I11*J11",
+    "line": 100,
+    "f": "I11*J11"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I11*J11"
+ },
+ {
+  "fid": "f51",
+  "claim": "=F12*(G12+H12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I12",
+    "v": "=F12*(G12+H12)",
+    "line": 111,
+    "f": "F12*(G12+H12)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I12",
+    "v": "=F12*(G12+H12)",
+    "line": 111,
+    "f": "F12*(G12+H12)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F12*(G12+H12)"
+ },
+ {
+  "fid": "f52",
+  "claim": "=F12*J12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K12",
+    "v": "=F12*J12",
+    "line": 113,
+    "f": "F12*J12"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K12",
+    "v": "=F12*J12",
+    "line": 113,
+    "f": "F12*J12"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F12*J12"
+ },
+ {
+  "fid": "f53",
+  "claim": "=I12*J12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L12",
+    "v": "=I12*J12",
+    "line": 114,
+    "f": "I12*J12"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L12",
+    "v": "=I12*J12",
+    "line": 114,
+    "f": "I12*J12"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I12*J12"
+ },
+ {
+  "fid": "f54",
+  "claim": "=F13*(G13+H13)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I13",
+    "v": "=F13*(G13+H13)",
+    "line": 124,
+    "f": "F13*(G13+H13)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I13",
+    "v": "=F13*(G13+H13)",
+    "line": 124,
+    "f": "F13*(G13+H13)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F13*(G13+H13)"
+ },
+ {
+  "fid": "f55",
+  "claim": "=F13*J13",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K13",
+    "v": "=F13*J13",
+    "line": 126,
+    "f": "F13*J13"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K13",
+    "v": "=F13*J13",
+    "line": 126,
+    "f": "F13*J13"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F13*J13"
+ },
+ {
+  "fid": "f56",
+  "claim": "=I13*J13",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L13",
+    "v": "=I13*J13",
+    "line": 127,
+    "f": "I13*J13"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L13",
+    "v": "=I13*J13",
+    "line": 127,
+    "f": "I13*J13"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I13*J13"
+ },
+ {
+  "fid": "f57",
+  "claim": "=F14*(G14+H14)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I14",
+    "v": "=F14*(G14+H14)",
+    "line": 139,
+    "f": "F14*(G14+H14)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I14",
+    "v": "=F14*(G14+H14)",
+    "line": 139,
+    "f": "F14*(G14+H14)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F14*(G14+H14)"
+ },
+ {
+  "fid": "f58",
+  "claim": "=F14*J14",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K14",
+    "v": "=F14*J14",
+    "line": 141,
+    "f": "F14*J14"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K14",
+    "v": "=F14*J14",
+    "line": 141,
+    "f": "F14*J14"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F14*J14"
+ },
+ {
+  "fid": "f59",
+  "claim": "=I14*J14",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L14",
+    "v": "=I14*J14",
+    "line": 142,
+    "f": "I14*J14"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L14",
+    "v": "=I14*J14",
+    "line": 142,
+    "f": "I14*J14"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I14*J14"
+ },
+ {
+  "fid": "f60",
+  "claim": "=F15*(G15+H15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I15",
+    "v": "=F15*(G15+H15)",
+    "line": 154,
+    "f": "F15*(G15+H15)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I15",
+    "v": "=F15*(G15+H15)",
+    "line": 154,
+    "f": "F15*(G15+H15)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F15*(G15+H15)"
+ },
+ {
+  "fid": "f61",
+  "claim": "=F15*J15",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K15",
+    "v": "=F15*J15",
+    "line": 156,
+    "f": "F15*J15"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K15",
+    "v": "=F15*J15",
+    "line": 156,
+    "f": "F15*J15"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F15*J15"
+ },
+ {
+  "fid": "f62",
+  "claim": "=I15*J15",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L15",
+    "v": "=I15*J15",
+    "line": 157,
+    "f": "I15*J15"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L15",
+    "v": "=I15*J15",
+    "line": 157,
+    "f": "I15*J15"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I15*J15"
+ },
+ {
+  "fid": "f63",
+  "claim": "=F16*(G16+H16)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I16",
+    "v": "=F16*(G16+H16)",
+    "line": 168,
+    "f": "F16*(G16+H16)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I16",
+    "v": "=F16*(G16+H16)",
+    "line": 168,
+    "f": "F16*(G16+H16)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F16*(G16+H16)"
+ },
+ {
+  "fid": "f64",
+  "claim": "=F16*J16",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K16",
+    "v": "=F16*J16",
+    "line": 170,
+    "f": "F16*J16"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K16",
+    "v": "=F16*J16",
+    "line": 170,
+    "f": "F16*J16"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F16*J16"
+ },
+ {
+  "fid": "f65",
+  "claim": "=I16*J16",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L16",
+    "v": "=I16*J16",
+    "line": 171,
+    "f": "I16*J16"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L16",
+    "v": "=I16*J16",
+    "line": 171,
+    "f": "I16*J16"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I16*J16"
+ },
+ {
+  "fid": "f66",
+  "claim": "=F17*(G17+H17)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I17",
+    "v": "=F17*(G17+H17)",
+    "line": 182,
+    "f": "F17*(G17+H17)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I17",
+    "v": "=F17*(G17+H17)",
+    "line": 182,
+    "f": "F17*(G17+H17)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F17*(G17+H17)"
+ },
+ {
+  "fid": "f67",
+  "claim": "=F17*J17",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K17",
+    "v": "=F17*J17",
+    "line": 184,
+    "f": "F17*J17"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K17",
+    "v": "=F17*J17",
+    "line": 184,
+    "f": "F17*J17"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F17*J17"
+ },
+ {
+  "fid": "f68",
+  "claim": "=I17*J17",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L17",
+    "v": "=I17*J17",
+    "line": 185,
+    "f": "I17*J17"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L17",
+    "v": "=I17*J17",
+    "line": 185,
+    "f": "I17*J17"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I17*J17"
+ },
+ {
+  "fid": "f69",
+  "claim": "=F18*(G18+H18)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I18",
+    "v": "=F18*(G18+H18)",
+    "line": 196,
+    "f": "F18*(G18+H18)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I18",
+    "v": "=F18*(G18+H18)",
+    "line": 196,
+    "f": "F18*(G18+H18)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F18*(G18+H18)"
+ },
+ {
+  "fid": "f70",
+  "claim": "=F18*J18",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K18",
+    "v": "=F18*J18",
+    "line": 198,
+    "f": "F18*J18"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K18",
+    "v": "=F18*J18",
+    "line": 198,
+    "f": "F18*J18"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F18*J18"
+ },
+ {
+  "fid": "f71",
+  "claim": "=I18*J18",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L18",
+    "v": "=I18*J18",
+    "line": 199,
+    "f": "I18*J18"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L18",
+    "v": "=I18*J18",
+    "line": 199,
+    "f": "I18*J18"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I18*J18"
+ },
+ {
+  "fid": "f72",
+  "claim": "=F19*(G19+H19)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I19",
+    "v": "=F19*(G19+H19)",
+    "line": 211,
+    "f": "F19*(G19+H19)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I19",
+    "v": "=F19*(G19+H19)",
+    "line": 211,
+    "f": "F19*(G19+H19)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F19*(G19+H19)"
+ },
+ {
+  "fid": "f73",
+  "claim": "=F19*J19",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K19",
+    "v": "=F19*J19",
+    "line": 213,
+    "f": "F19*J19"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K19",
+    "v": "=F19*J19",
+    "line": 213,
+    "f": "F19*J19"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F19*J19"
+ },
+ {
+  "fid": "f74",
+  "claim": "=I19*J19",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L19",
+    "v": "=I19*J19",
+    "line": 214,
+    "f": "I19*J19"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L19",
+    "v": "=I19*J19",
+    "line": 214,
+    "f": "I19*J19"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I19*J19"
+ },
+ {
+  "fid": "f75",
+  "claim": "=F20*(G20+H20)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I20",
+    "v": "=F20*(G20+H20)",
+    "line": 226,
+    "f": "F20*(G20+H20)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I20",
+    "v": "=F20*(G20+H20)",
+    "line": 226,
+    "f": "F20*(G20+H20)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F20*(G20+H20)"
+ },
+ {
+  "fid": "f76",
+  "claim": "=F20*J20",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K20",
+    "v": "=F20*J20",
+    "line": 228,
+    "f": "F20*J20"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K20",
+    "v": "=F20*J20",
+    "line": 228,
+    "f": "F20*J20"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F20*J20"
+ },
+ {
+  "fid": "f77",
+  "claim": "=I20*J20",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L20",
+    "v": "=I20*J20",
+    "line": 229,
+    "f": "I20*J20"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L20",
+    "v": "=I20*J20",
+    "line": 229,
+    "f": "I20*J20"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I20*J20"
+ },
+ {
+  "fid": "f78",
+  "claim": "=F21*(G21+H21)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I21",
+    "v": "=F21*(G21+H21)",
+    "line": 240,
+    "f": "F21*(G21+H21)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I21",
+    "v": "=F21*(G21+H21)",
+    "line": 240,
+    "f": "F21*(G21+H21)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F21*(G21+H21)"
+ },
+ {
+  "fid": "f79",
+  "claim": "=F21*J21",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K21",
+    "v": "=F21*J21",
+    "line": 242,
+    "f": "F21*J21"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K21",
+    "v": "=F21*J21",
+    "line": 242,
+    "f": "F21*J21"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F21*J21"
+ },
+ {
+  "fid": "f80",
+  "claim": "=I21*J21",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L21",
+    "v": "=I21*J21",
+    "line": 243,
+    "f": "I21*J21"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L21",
+    "v": "=I21*J21",
+    "line": 243,
+    "f": "I21*J21"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I21*J21"
+ },
+ {
+  "fid": "f81",
+  "claim": "=F22*(G22+H22)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I22",
+    "v": "=F22*(G22+H22)",
+    "line": 254,
+    "f": "F22*(G22+H22)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I22",
+    "v": "=F22*(G22+H22)",
+    "line": 254,
+    "f": "F22*(G22+H22)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F22*(G22+H22)"
+ },
+ {
+  "fid": "f82",
+  "claim": "=F22*J22",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K22",
+    "v": "=F22*J22",
+    "line": 256,
+    "f": "F22*J22"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K22",
+    "v": "=F22*J22",
+    "line": 256,
+    "f": "F22*J22"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F22*J22"
+ },
+ {
+  "fid": "f83",
+  "claim": "=I22*J22",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L22",
+    "v": "=I22*J22",
+    "line": 257,
+    "f": "I22*J22"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L22",
+    "v": "=I22*J22",
+    "line": 257,
+    "f": "I22*J22"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I22*J22"
+ },
+ {
+  "fid": "f84",
+  "claim": "=F23*(G23+H23)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I23",
+    "v": "=F23*(G23+H23)",
+    "line": 268,
+    "f": "F23*(G23+H23)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I23",
+    "v": "=F23*(G23+H23)",
+    "line": 268,
+    "f": "F23*(G23+H23)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F23*(G23+H23)"
+ },
+ {
+  "fid": "f85",
+  "claim": "=F23*J23",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K23",
+    "v": "=F23*J23",
+    "line": 270,
+    "f": "F23*J23"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K23",
+    "v": "=F23*J23",
+    "line": 270,
+    "f": "F23*J23"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F23*J23"
+ },
+ {
+  "fid": "f86",
+  "claim": "=I23*J23",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L23",
+    "v": "=I23*J23",
+    "line": 271,
+    "f": "I23*J23"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L23",
+    "v": "=I23*J23",
+    "line": 271,
+    "f": "I23*J23"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I23*J23"
+ },
+ {
+  "fid": "f87",
+  "claim": "=F24*(G24+H24)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I24",
+    "v": "=F24*(G24+H24)",
+    "line": 282,
+    "f": "F24*(G24+H24)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I24",
+    "v": "=F24*(G24+H24)",
+    "line": 282,
+    "f": "F24*(G24+H24)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F24*(G24+H24)"
+ },
+ {
+  "fid": "f88",
+  "claim": "=F24*J24",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K24",
+    "v": "=F24*J24",
+    "line": 284,
+    "f": "F24*J24"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K24",
+    "v": "=F24*J24",
+    "line": 284,
+    "f": "F24*J24"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F24*J24"
+ },
+ {
+  "fid": "f89",
+  "claim": "=I24*J24",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L24",
+    "v": "=I24*J24",
+    "line": 285,
+    "f": "I24*J24"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L24",
+    "v": "=I24*J24",
+    "line": 285,
+    "f": "I24*J24"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I24*J24"
+ },
+ {
+  "fid": "f90",
+  "claim": "=F25*(G25+H25)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I25",
+    "v": "=F25*(G25+H25)",
+    "line": 296,
+    "f": "F25*(G25+H25)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I25",
+    "v": "=F25*(G25+H25)",
+    "line": 296,
+    "f": "F25*(G25+H25)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F25*(G25+H25)"
+ },
+ {
+  "fid": "f91",
+  "claim": "=F26*(G26+H26)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I26",
+    "v": "=F26*(G26+H26)",
+    "line": 308,
+    "f": "F26*(G26+H26)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I26",
+    "v": "=F26*(G26+H26)",
+    "line": 308,
+    "f": "F26*(G26+H26)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F26*(G26+H26)"
+ },
+ {
+  "fid": "f92",
+  "claim": "=F26*J26",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K26",
+    "v": "=F26*J26",
+    "line": 310,
+    "f": "F26*J26"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K26",
+    "v": "=F26*J26",
+    "line": 310,
+    "f": "F26*J26"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F26*J26"
+ },
+ {
+  "fid": "f93",
+  "claim": "=I26*J26",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L26",
+    "v": "=I26*J26",
+    "line": 311,
+    "f": "I26*J26"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L26",
+    "v": "=I26*J26",
+    "line": 311,
+    "f": "I26*J26"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I26*J26"
+ },
+ {
+  "fid": "f94",
+  "claim": "=F27*(G27+H27)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I27",
+    "v": "=F27*(G27+H27)",
+    "line": 322,
+    "f": "F27*(G27+H27)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I27",
+    "v": "=F27*(G27+H27)",
+    "line": 322,
+    "f": "F27*(G27+H27)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F27*(G27+H27)"
+ },
+ {
+  "fid": "f95",
+  "claim": "=F27*J27",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K27",
+    "v": "=F27*J27",
+    "line": 324,
+    "f": "F27*J27"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K27",
+    "v": "=F27*J27",
+    "line": 324,
+    "f": "F27*J27"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F27*J27"
+ },
+ {
+  "fid": "f96",
+  "claim": "=I27*J27",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L27",
+    "v": "=I27*J27",
+    "line": 325,
+    "f": "I27*J27"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L27",
+    "v": "=I27*J27",
+    "line": 325,
+    "f": "I27*J27"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I27*J27"
+ },
+ {
+  "fid": "f97",
+  "claim": "=F28*(G28+H28)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I28",
+    "v": "=F28*(G28+H28)",
+    "line": 337,
+    "f": "F28*(G28+H28)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I28",
+    "v": "=F28*(G28+H28)",
+    "line": 337,
+    "f": "F28*(G28+H28)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F28*(G28+H28)"
+ },
+ {
+  "fid": "f98",
+  "claim": "=F28*J28",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K28",
+    "v": "=F28*J28",
+    "line": 339,
+    "f": "F28*J28"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K28",
+    "v": "=F28*J28",
+    "line": 339,
+    "f": "F28*J28"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F28*J28"
+ },
+ {
+  "fid": "f99",
+  "claim": "=I28*J28",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L28",
+    "v": "=I28*J28",
+    "line": 340,
+    "f": "I28*J28"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L28",
+    "v": "=I28*J28",
+    "line": 340,
+    "f": "I28*J28"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I28*J28"
+ },
+ {
+  "fid": "f100",
+  "claim": "=F29*(G29+H29)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I29",
+    "v": "=F29*(G29+H29)",
+    "line": 351,
+    "f": "F29*(G29+H29)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I29",
+    "v": "=F29*(G29+H29)",
+    "line": 351,
+    "f": "F29*(G29+H29)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F29*(G29+H29)"
+ },
+ {
+  "fid": "f101",
+  "claim": "=F29*J29",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K29",
+    "v": "=F29*J29",
+    "line": 353,
+    "f": "F29*J29"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K29",
+    "v": "=F29*J29",
+    "line": 353,
+    "f": "F29*J29"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F29*J29"
+ },
+ {
+  "fid": "f102",
+  "claim": "=I29*J29",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L29",
+    "v": "=I29*J29",
+    "line": 354,
+    "f": "I29*J29"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L29",
+    "v": "=I29*J29",
+    "line": 354,
+    "f": "I29*J29"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I29*J29"
+ },
+ {
+  "fid": "f103",
+  "claim": "=F30*(G30+H30)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I30",
+    "v": "=F30*(G30+H30)",
+    "line": 365,
+    "f": "F30*(G30+H30)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I30",
+    "v": "=F30*(G30+H30)",
+    "line": 365,
+    "f": "F30*(G30+H30)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F30*(G30+H30)"
+ },
+ {
+  "fid": "f104",
+  "claim": "=F30*J30",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K30",
+    "v": "=F30*J30",
+    "line": 367,
+    "f": "F30*J30"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K30",
+    "v": "=F30*J30",
+    "line": 367,
+    "f": "F30*J30"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F30*J30"
+ },
+ {
+  "fid": "f105",
+  "claim": "=I30*J30",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L30",
+    "v": "=I30*J30",
+    "line": 368,
+    "f": "I30*J30"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L30",
+    "v": "=I30*J30",
+    "line": 368,
+    "f": "I30*J30"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I30*J30"
+ },
+ {
+  "fid": "f106",
+  "claim": "=F31*(G31+H31)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I31",
+    "v": "=F31*(G31+H31)",
+    "line": 379,
+    "f": "F31*(G31+H31)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I31",
+    "v": "=F31*(G31+H31)",
+    "line": 379,
+    "f": "F31*(G31+H31)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F31*(G31+H31)"
+ },
+ {
+  "fid": "f107",
+  "claim": "=F31*J31",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K31",
+    "v": "=F31*J31",
+    "line": 381,
+    "f": "F31*J31"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K31",
+    "v": "=F31*J31",
+    "line": 381,
+    "f": "F31*J31"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F31*J31"
+ },
+ {
+  "fid": "f108",
+  "claim": "=I31*J31",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L31",
+    "v": "=I31*J31",
+    "line": 382,
+    "f": "I31*J31"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L31",
+    "v": "=I31*J31",
+    "line": 382,
+    "f": "I31*J31"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I31*J31"
+ },
+ {
+  "fid": "f109",
+  "claim": "=F32*(G32+H32)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I32",
+    "v": "=F32*(G32+H32)",
+    "line": 393,
+    "f": "F32*(G32+H32)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I32",
+    "v": "=F32*(G32+H32)",
+    "line": 393,
+    "f": "F32*(G32+H32)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F32*(G32+H32)"
+ },
+ {
+  "fid": "f110",
+  "claim": "=F32*J32",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K32",
+    "v": "=F32*J32",
+    "line": 395,
+    "f": "F32*J32"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K32",
+    "v": "=F32*J32",
+    "line": 395,
+    "f": "F32*J32"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F32*J32"
+ },
+ {
+  "fid": "f111",
+  "claim": "=I32*J32",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L32",
+    "v": "=I32*J32",
+    "line": 396,
+    "f": "I32*J32"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L32",
+    "v": "=I32*J32",
+    "line": 396,
+    "f": "I32*J32"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I32*J32"
+ },
+ {
+  "fid": "f112",
+  "claim": "=F33*(G33+H33)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I33",
+    "v": "=F33*(G33+H33)",
+    "line": 407,
+    "f": "F33*(G33+H33)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I33",
+    "v": "=F33*(G33+H33)",
+    "line": 407,
+    "f": "F33*(G33+H33)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F33*(G33+H33)"
+ },
+ {
+  "fid": "f113",
+  "claim": "=F33*J33",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K33",
+    "v": "=F33*J33",
+    "line": 409,
+    "f": "F33*J33"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K33",
+    "v": "=F33*J33",
+    "line": 409,
+    "f": "F33*J33"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F33*J33"
+ },
+ {
+  "fid": "f114",
+  "claim": "=I33*J33",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L33",
+    "v": "=I33*J33",
+    "line": 410,
+    "f": "I33*J33"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L33",
+    "v": "=I33*J33",
+    "line": 410,
+    "f": "I33*J33"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I33*J33"
+ },
+ {
+  "fid": "f115",
+  "claim": "=F34*(G34+H34)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I34",
+    "v": "=F34*(G34+H34)",
+    "line": 421,
+    "f": "F34*(G34+H34)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I34",
+    "v": "=F34*(G34+H34)",
+    "line": 421,
+    "f": "F34*(G34+H34)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F34*(G34+H34)"
+ },
+ {
+  "fid": "f116",
+  "claim": "=F34*J34",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K34",
+    "v": "=F34*J34",
+    "line": 423,
+    "f": "F34*J34"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K34",
+    "v": "=F34*J34",
+    "line": 423,
+    "f": "F34*J34"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F34*J34"
+ },
+ {
+  "fid": "f117",
+  "claim": "=I34*J34",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L34",
+    "v": "=I34*J34",
+    "line": 424,
+    "f": "I34*J34"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L34",
+    "v": "=I34*J34",
+    "line": 424,
+    "f": "I34*J34"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I34*J34"
+ },
+ {
+  "fid": "f118",
+  "claim": "=F35*(G35+H35)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I35",
+    "v": "=F35*(G35+H35)",
+    "line": 434,
+    "f": "F35*(G35+H35)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "I35",
+    "v": "=F35*(G35+H35)",
+    "line": 434,
+    "f": "F35*(G35+H35)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F35*(G35+H35)"
+ },
+ {
+  "fid": "f119",
+  "claim": "=F35*J35",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K35",
+    "v": "=F35*J35",
+    "line": 436,
+    "f": "F35*J35"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "K35",
+    "v": "=F35*J35",
+    "line": 436,
+    "f": "F35*J35"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=F35*J35"
+ },
+ {
+  "fid": "f120",
+  "claim": "=I35*J35",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L35",
+    "v": "=I35*J35",
+    "line": 437,
+    "f": "I35*J35"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L35",
+    "v": "=I35*J35",
+    "line": 437,
+    "f": "I35*J35"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=I35*J35"
+ },
+ {
+  "fid": "f121",
+  "claim": "=SUM(L6:L35)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "316L exposure Apr2022 JT.xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L38",
+    "v": "=SUM(L6:L35)",
+    "line": 441,
+    "f": "SUM(L6:L35)"
+   },
+   {
+    "file": "Copy of 316L exposure Apr2022 JT (RCastro).xlsx",
+    "sheet": "all austenitic pns",
+    "a": "L38",
+    "v": "=SUM(L6:L35)",
+    "line": 441,
+    "f": "SUM(L6:L35)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=SUM(L6:L35)"
+ },
+ {
+  "fid": "f122",
+  "claim": "=B7*B8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "WearRing 4820-116 cost study rev2.xlsx",
+    "sheet": "cost rollup",
+    "a": "B9",
+    "v": "=B7*B8",
+    "line": 25,
+    "f": "B7*B8"
+   }
+  ],
+  "from": "tool_call 15",
+  "tok": "=B7*B8"
+ },
+ {
+  "fid": "f123",
+  "claim": "=C7*C8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "WearRing 4820-116 cost study rev2.xlsx",
+    "sheet": "cost rollup",
+    "a": "C9",
+    "v": "=C7*C8",
+    "line": 26,
+    "f": "C7*C8"
+   }
+  ],
+  "from": "tool_call 15",
+  "tok": "=C7*C8"
+ },
+ {
+  "fid": "f124",
+  "claim": "=D7*D8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "WearRing 4820-116 cost study rev2.xlsx",
+    "sheet": "cost rollup",
+    "a": "D9",
+    "v": "=D7*D8",
+    "line": 27,
+    "f": "D7*D8"
+   }
+  ],
+  "from": "tool_call 15",
+  "tok": "=D7*D8"
+ },
+ {
+  "fid": "f125",
+  "claim": "=B4+B5+B9+B10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "WearRing 4820-116 cost study rev2.xlsx",
+    "sheet": "cost rollup",
+    "a": "B11",
+    "v": "=B4+B5+B9+B10",
+    "line": 33,
+    "f": "B4+B5+B9+B10"
+   }
+  ],
+  "from": "tool_call 15",
+  "tok": "=B4+B5+B9+B10"
+ },
+ {
+  "fid": "f126",
+  "claim": "=C6+C9+C10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "WearRing 4820-116 cost study rev2.xlsx",
+    "sheet": "cost rollup",
+    "a": "C11",
+    "v": "=C6+C9+C10",
+    "line": 34,
+    "f": "C6+C9+C10"
+   }
+  ],
+  "from": "tool_call 15",
+  "tok": "=C6+C9+C10"
+ },
+ {
+  "fid": "f127",
+  "claim": "=D6+D9+D10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "WearRing 4820-116 cost study rev2.xlsx",
+    "sheet": "cost rollup",
+    "a": "D11",
+    "v": "=D6+D9+D10",
+    "line": 35,
+    "f": "D6+D9+D10"
+   }
+  ],
+  "from": "tool_call 15",
+  "tok": "=D6+D9+D10"
+ },
+ {
+  "fid": "f128",
+  "claim": "=PI()/4*2.25^2*1.6*0.281",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Book1.xlsx",
+    "sheet": "Sheet",
+    "a": "A6",
+    "v": "=PI()/4*2.25^2*1.6*0.281",
+    "line": 10,
+    "f": "PI()/4*2.25^2*1.6*0.281"
+   }
+  ],
+  "from": "tool_call 15",
+  "tok": "=PI()/4*2.25^2*1.6*0.281"
+ }
+]

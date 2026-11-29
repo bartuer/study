@@ -1,0 +1,1 @@
+{"terms":[],"tables":[{"table":"sales_csv","where":"t.\"region\" = 'North' AND t.\"id\" <= 200"}]}

@@ -1,0 +1,162 @@
+[
+ {
+  "tok": "S:\\EHS\\Metrics\\",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25",
+  "from": "turn 17",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "Plant 1 - Maumee",
+  "from": "summary line 69",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "Plant 2 - Bowling Green",
+  "from": "summary line 70",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "Plant 2",
+  "from": "summary line 70",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "Plant 3 - Napoleon",
+  "from": "summary line 70",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "FY25-0xx",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "INC-104xxx",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Recordable = Y",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "9 rest.",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6 away",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Laceration R index",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Rate Calc",
+  "from": "summary line 107",
+  "why": "unresolved"
+ },
+ {
+  "tok": "300A worksheet",
+  "from": "summary line 107",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Rate Calc",
+  "from": "summary line 112",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25",
+  "from": "summary line 115",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "Pending Verification",
+  "from": "summary line 117",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "JULY25 v3 FINAL",
+  "from": "summary line 124",
+  "why": "unresolved"
+ },
+ {
+  "tok": "AUG25 v2 JM",
+  "from": "summary line 125",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 127",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SURNAME, F.",
+  "from": "summary line 129",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:D{r})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:D{r})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{r}:E{r})",
+  "from": "tool_call 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{r}:E{r})",
+  "from": "tool_call 17",
+  "why": "unresolved"
+ }
+]

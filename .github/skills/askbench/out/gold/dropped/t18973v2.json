@@ -1,0 +1,107 @@
+[
+ {
+  "tok": "MPLS-PRI",
+  "from": "turn 2",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "DIA-BACKUP",
+  "from": "turn 2",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "hostname_xref",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "n/a",
+  "from": "turn 3",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "n/a",
+  "from": "turn 3",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "Network_Capacity_Report_2025-05",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Screenshot 2025-10-14 093311.png",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "called exactly",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Network_Capacity_Report_*",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "WAN Capacity Report MonYY",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Feb25 v2",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "n/a",
+  "from": "turn 16",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "Network_Capacity_Report_*",
+  "from": "summary line 38",
+  "why": "unresolved"
+ },
+ {
+  "tok": "WAN Capacity Report <Mon><YY>.xlsx",
+  "from": "summary line 38",
+  "why": "unresolved"
+ },
+ {
+  "tok": "n/a",
+  "from": "summary line 43",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "=SLOPE(H{r}:M{r},$H$2:$M$2)",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ }
+]

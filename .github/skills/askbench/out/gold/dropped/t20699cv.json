@@ -1,0 +1,167 @@
+[
+ {
+  "tok": "18.9",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "21.3",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "340",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DEC24 v2",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "76.5K",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5020",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.8",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5020",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5020",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DEC24 v2",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5020",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DEC24 v4 KJ",
+  "from": "summary line 54",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "76.5K",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.8",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PL by Loc",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6900",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "38,380",
+  "from": "summary line 90",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PL by Loc",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PL by Loc (Kim 12-6)",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PL by Loc (Kim 1-21)",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6900",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2K",
+  "from": "summary line 106",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "=SUM({col}5:{col}{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:F{r})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}5:{col}{r-1})",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:F{r})",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({L}8:{L}{r-1})",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,41 @@
+rank	cid	suite	id	xlsx	score	named_sheets
+1	cd01_finbench-ext_643	finbench-ext	643	finbench-ext/after-query20260424-batch1/unit-7/Query7Input.xlsx	606.12	DealProfile|CutoverPlan|TSARegister|SynergyLedger|IssueEscalationLog
+2	cd02_spreadsheet-bench_1112	spreadsheet-bench	1112	spreadsheet-bench-2/2_11842_input.xlsx	480.817	Jan|Mar|Dec|Total
+3	cd03_biz-ops-bench_38	biz-ops-bench	38	biz-ops-bench/task-1523002/Query3_Input.xlsx	466.204	Site Directory|Expense Actuals|Contact Volume|Operational Metrics
+4	cd04_biz-ops-bench_37	biz-ops-bench	37	biz-ops-bench/task-1523002/Query2_Input.xlsx	466.174	Site Directory|Expense Actuals|Expense Budget|Contact Volume
+5	cd05_office-retail-bench_78	office-retail-bench	78	office-retail-bench/unit-14/Query6Input.xlsx	464.735	Store_Master|Mystery_Shop|Customer_Survey|Complaint_Log|Assumptions
+6	cd06_finbench-ext_649	finbench-ext	649	finbench-ext/after-query20260424-batch1/unit-6/Query5Input.xlsx	464.699	CapitalPolicy|QuarterlyOperatingModel|MarketExecutionData|EquityDilutionSchedule|DebtServiceSchedule
+7	cd07_healthcare-bench_146	healthcare-bench	146	healthcare-bench/unit-12/Query5Input.xlsx	454.643	OR Cases|Block schedule|Doctor directory|Procedures
+8	cd08_itbench_119	itbench	119	itbench/unit-7/Query7Input.xlsx	454.625	Teams|Sprints|Sprint_Team_Metrics|Releases
+9	cd09_supply-chain-bench_132	supply-chain-bench	132	supply-chain-bench/unit-12/Query8Input.xlsx	445.985	Carriers|Lane_Master|Carrier_Rate_Card|Claims
+10	cd10_itbench_133	itbench	133	itbench/unit-5/Query5Input.xlsx	444.506	Applications|Application_Departments|Monthly_usage|Departments|Assumptions
+11	cd11_repbench-rule_163	repbench-rule	163	repbench-rule/fam-rep-2/e3/initial_state_rule.xlsx	425.687	0301100-MS|0301200-AS|0301400-AC|0301500-DL|0301700-CO
+12	cd12_consulting-bench_153	consulting-bench	153	consulting-bench/unit-17/Query4Input.xlsx	337.354	KPI Master|Monthly KPI Actuals|Dashboard Performance Summary
+13	cd13_consulting-bench_157	consulting-bench	157	consulting-bench/unit-17/Query8Input.xlsx	337.324	Dashboard Performance Summary|Strategic KPI Drilldown|Action Roadmap
+14	cd14_healthcare-bench_195	healthcare-bench	195	healthcare-bench/unit-20/Query6Input.xlsx	337.011	SurgeonRoster|CPTCatalog|CaseLog
+15	cd15_consulting-bench_128	consulting-bench	128	consulting-bench/unit-13/Query3Input.xlsx	336.827	CustomerMaster|RepMaster|Transactions
+16	cd16_manufacturing-bench_144	manufacturing-bench	144	manufacturing-bench/unit-16/Query4Input.xlsx	336.152	Suppliers|Materials|Inspections
+17	cd17_spreadsheet-bench_378	spreadsheet-bench	378	spreadsheet-bench-2/2_302-1_input.xlsx	336.009	ITEMS|SHEET1|SHEET2
+18	cd18_supply-chain-bench_127	supply-chain-bench	127	supply-chain-bench/unit-12/Query3Input.xlsx	335.985	Carriers|Shipments|Claims|Assumptions
+19	cd19_supply-chain-bench_128	supply-chain-bench	128	supply-chain-bench/unit-12/Query4Input.xlsx	335.985	Carriers|Shipments|Claims|Assumptions
+20	cd20_itbench_236	itbench	236	itbench/unit-11/Query4Input.xlsx	335.906	PlanningInputs|CircuitInventory|BandwidthPricing|CircuitMonthly
+21	cd21_office-retail-bench_76	office-retail-bench	76	office-retail-bench/unit-14/Query4Input.xlsx	334.765	Mystery_Shop|Customer_Survey|Complaint_Log
+22	cd22_finbench-ext_266	finbench-ext	266	finbench-ext/task-2576001/Query4_Input.xlsx	334.726	Project Universe|Capital Allocation Parameters|Filter Application|Project Scoring
+23	cd23_biz-ops-bench_110	biz-ops-bench	110	biz-ops-bench/unit-1/Query4Input.xlsx	334.644	ProjectMaster|ResourceDemand|ResourceCapacity
+24	cd24_manufacturing-bench_174	manufacturing-bench	174	manufacturing-bench/unit-3/Query2Input.xlsx	334.525	SKU_Master|Location_Master|Count_Records
+25	cd25_healthcare-bench_229	healthcare-bench	229	healthcare-bench/unit-6/Query8Input.xlsx	333.533	Units|Assumptions|Unit_Month_FTE|Staffing_Log
+26	cd26_manufacturing-bench_111	manufacturing-bench	111	manufacturing-bench/unit-12/Query3Input.xlsx	333.443	PO_Lines|Goods_Receipts|Supplier_Invoices|Assumptions
+27	cd27_finance_103	finance	103	finch/103/103_src_0.xlsx	333.389	PERC|Peoples Baseload Sale|Transport
+28	cd28_finance_26	finance	26	finch/26/26_src_0.xlsx	333.378	Scenario1|Scenario2|Scenario3
+29	cd29_conda-bench_83	conda-bench	83	conda-bench/kaggle-source/starter-world-happiness-report-3e383691-d.xlsx	333.342	2015|2016|2017
+30	cd30_spreadsheet-bench_228	spreadsheet-bench	228	spreadsheet-bench-2/2_147-7_input.xlsx	333.337	Original Data|Step1|Expected
+31	cd31_office-retail-bench_136	office-retail-bench	136	office-retail-bench/unit-4/Query8Input.xlsx	325.842	Hourly_Forecast|Associates|Schedule|Assumptions
+32	cd32_repbench-rule_158	repbench-rule	158	repbench-rule/fam-rep-2/c1/initial_state_rule.xlsx	323.297	0301100-MS|0301200-AS|0301500-DL
+33	cd33_repbench-rule_148	repbench-rule	148	repbench-rule/fam-rep-2/a1/initial_state_rule.xlsx	323.287	0301100-MS|0301200-AS|0301400-AC|0301500-DL|0301700-CO
+34	cd34_conda-bench_102	conda-bench	102	conda-bench/kaggle-source/world-happiness-report-eda-clustering.xlsx	216.052	2015|2018
+35	cd35_conda-bench_186	conda-bench	186	conda-bench/kaggle-source/lab-exam.xlsx	216.042	2015|2019
+36	cd36_finance_74	finance	74	finch/74/74_src_0.xlsx	215.563	Detail by Turbine|Summary by Status
+37	cd37_uxbench_265	uxbench	265	commanding-vnext/collection-coverage/initial/WorksheetsEdit.xlsx	214.631	Marketing|Sales
+38	cd38_instruct-excel_107	instruct-excel	107	instruct-excel/59ea3168593ca5ef241d2b7806d760188118bb01.xlsx	214.611	North|West
+39	cd39_baseline-compete_19	baseline-compete	19	aaa-compete/NW_trader_data_multiple_worksheets.xlsx	214.473	customers|orders
+40	cd40_else_83	else	83	common/ElseTables.xlsx	213.449	Sheet1|Sheet2|Sheet3|Sheet4|Sheet5

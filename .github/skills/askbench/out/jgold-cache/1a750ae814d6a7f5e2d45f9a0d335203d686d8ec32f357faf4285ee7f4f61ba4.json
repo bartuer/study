@@ -1,0 +1,19 @@
+{
+ "questions": [
+  {
+   "query": "Lay the Veritiv deck pricing against our RFQ part numbers and annual usage - one row per item - with what we pay Uline now from the order history, and the annual difference.",
+   "sql": "SELECT r.rowid AS _row_r, v.rowid AS _row_v, p.rowid AS _row_p, o.rowid AS _row_o, r.our_p_n, r.description, r.uom, r.est_annual_usage, v.veritiv_item, p.veritiv_price, o.model, o.unit_price, o.order_date, (o.unit_price - p.veritiv_price) * r.est_annual_usage AS annual_diff FROM packaging_rfq_2023_sent_xlsx_rfq r JOIN veritiv_proposal_retyped_xlsx_sheet1 v ON TRIM(UPPER(v.our_p_n)) = TRIM(UPPER(r.our_p_n)) JOIN fmd_cost_savings_proposal_vrtv_030223_pdf p ON TRIM(UPPER(p.item)) = TRIM(UPPER(v.veritiv_item)) JOIN orderhistory_csv o ON TRIM(UPPER(o.description)) <> '' AND o.unit_price IS NOT NULL AND o.rowid = (SELECT o2.rowid FROM orderhistory_csv o2 WHERE SUBSTR(TRIM(UPPER(o2.description)),1,6) = SUBSTR(TRIM(UPPER(v.description)),1,6) ORDER BY o2.order_date__dt DESC LIMIT 1) ORDER BY r.our_p_n",
+   "why": "Veritiv quoted price lives only in the proposal PDF, our part number/annual usage only in the RFQ workbook, and the price we actually pay only in the Uline order history."
+  },
+  {
+   "query": "Which of our RFQ items did Veritiv not quote, and what are we paying for them today in Epicor?",
+   "sql": "SELECT r.rowid AS _row_r, b.rowid AS _row_b, r.our_p_n, r.description, r.uom, r.est_annual_usage, b.unitcost, b.vendorname, b.trandate FROM packaging_rfq_2023_sent_xlsx_rfq r JOIN baqexport_7_csv b ON TRIM(UPPER(b.partnum)) = TRIM(UPPER(r.our_p_n)) WHERE NOT EXISTS (SELECT 1 FROM veritiv_proposal_retyped_xlsx_sheet1 v WHERE TRIM(UPPER(v.our_p_n)) = TRIM(UPPER(r.our_p_n)) AND TRIM(COALESCE(v.veritiv_item,'')) <> '') ORDER BY r.our_p_n, b.trandate",
+   "why": "Requires RFQ line list plus the Veritiv proposal to spot gaps, and the Epicor BAQ export for current cost - no single file has all three."
+  },
+  {
+   "query": "For each part, does the Veritiv price in the retyped spreadsheet actually match the deck, and how does the annual saving compare to our latest Epicor unit cost?",
+   "sql": "SELECT v.rowid AS _row_v, p.rowid AS _row_p, b.rowid AS _row_b, v.our_p_n, v.veritiv_item, v.veritiv, p.veritiv_price, p.est_annual_save, v.annual_usage, b.unitcost, b.vendorname, (b.unitcost - p.veritiv_price) * v.annual_usage AS annual_diff_vs_epicor FROM veritiv_proposal_retyped_xlsx_sheet1 v JOIN fmd_cost_savings_proposal_vrtv_030223_pdf p ON TRIM(UPPER(p.item)) = TRIM(UPPER(v.veritiv_item)) JOIN baqexport_7_csv b ON TRIM(UPPER(b.partnum)) = TRIM(UPPER(v.our_p_n)) AND b.rowid = (SELECT b2.rowid FROM baqexport_7_csv b2 WHERE TRIM(UPPER(b2.partnum)) = TRIM(UPPER(v.our_p_n)) ORDER BY b2.trandate DESC LIMIT 1) ORDER BY v.our_p_n",
+   "why": "Cross-checks the PDF deck price against the retyped workbook and the Epicor export's actual last unit cost; each value exists in a different file."
+  }
+ ]
+}

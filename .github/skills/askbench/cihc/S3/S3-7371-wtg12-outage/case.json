@@ -1,0 +1,34 @@
+{
+ "id": "S3-7371-wtg12-outage",
+ "phase": "S3",
+ "kind": "huge-file grounding",
+ "derivedFrom": "soc-15-2021.00_task-7371_v2",
+ "inputs": [
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-15-2021.00_task-7371_v2/files/HRW_10min_202408.csv"
+ ],
+ "turns": [
+  {
+   "phase": "final",
+   "query": "In HRW_10min_202408.csv, for asset WTG-12: how many 10-minute intervals have p_avg_mw <= 0 in August 2024, and at what ts_local did the long outage start (first p_avg_mw <= 0)? Put the answer in sheet Answer (columns Metric, Value, Source cells) and cite the source file rows.",
+   "artifact": "primary=answer.xlsx"
+  }
+ ],
+ "requiredGroundedTruth": {
+  "table": "hrw_10min_202408_csv",
+  "tableRows": 53568,
+  "filter": "asset_id='WTG-12' AND CAST(p_avg_mw AS REAL)<=0",
+  "sourceRows": [
+   "HRW_10min_202408.csv row 3997"
+  ],
+  "headerRow": 1
+ },
+ "source_mb": 2.46,
+ "parse": {
+  "tool": "bin2md --corpus",
+  "case_source_mb": 7.3,
+  "secs": 4.32,
+  "db_mb": 16.3,
+  "rc": 0
+ },
+ "grade": "grade_case.py --ground-truth gold.json --phase final --artifact primary=answer.xlsx"
+}

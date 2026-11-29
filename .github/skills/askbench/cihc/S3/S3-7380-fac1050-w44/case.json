@@ -1,0 +1,34 @@
+{
+ "id": "S3-7380-fac1050-w44",
+ "phase": "S3",
+ "kind": "huge-file grounding",
+ "derivedFrom": "soc-15-2031.00_task-7380_v2",
+ "inputs": [
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-15-2031.00_task-7380_v2/files/backtest_detail.csv"
+ ],
+ "turns": [
+  {
+   "phase": "final",
+   "query": "In backtest_detail.csv, for facility_id 1050 in week W44: how many store-day rows are there, what are total act_cases and total delta, and which store_id/day row has the largest act_cases? Put the answer in sheet Answer (columns Metric, Value, Source cells) and cite the source file rows.",
+   "artifact": "primary=answer.xlsx"
+  }
+ ],
+ "requiredGroundedTruth": {
+  "table": "backtest_detail_csv",
+  "tableRows": 90890,
+  "filter": "CAST(facility_id AS TEXT)='1050' AND week='W44'",
+  "sourceRows": [
+   "backtest_detail.csv row 61038"
+  ],
+  "headerRow": 1
+ },
+ "source_mb": 3.3,
+ "parse": {
+  "tool": "bin2md --corpus",
+  "case_source_mb": 4.0,
+  "secs": 3.55,
+  "db_mb": 8.1,
+  "rc": 0
+ },
+ "grade": "grade_case.py --ground-truth gold.json --phase final --artifact primary=answer.xlsx"
+}

@@ -1,0 +1,19 @@
+{
+ "questions": [
+  {
+   "query": "For each 2024 wave, does the analytic file row count match the AAPOR complete-interview count, and how many education categories are actually used in each wave's analytic file? Show both side by side so I can see where they diverge.",
+   "sql": "WITH a AS (SELECT q.rowid AS rid, '2024Q1' AS wv, q.educ4 FROM chws24q1_analysis_file_csv q UNION ALL SELECT q.rowid, '2024Q2', q.educ4 FROM chws24q2_analysis_file_csv q UNION ALL SELECT q.rowid, '2024Q3', q.educ4 FROM chws24q3_analysis_file_csv q UNION ALL SELECT q.rowid, '2024Q4', q.educ4 FROM chws24q4_analysis_file_csv q) SELECT a.wv AS wave, COUNT(*) AS n_analytic, COUNT(DISTINCT a.educ4) AS education_cats, i.n AS aapor_completes, MIN(a.rid) AS _row_analysis, i.rowid AS _row_aapor FROM a JOIN (SELECT rowid, '2024Q1' AS wv, n FROM aapor_rr_calculator_chws_xlsx_2024q1 WHERE code='I' UNION ALL SELECT rowid, '2024Q2', n FROM aapor_rr_calculator_chws_xlsx_2024q2 WHERE code='I' UNION ALL SELECT rowid, '2024Q3', n FROM aapor_rr_calculator_chws_xlsx_2024q3 WHERE code='I' UNION ALL SELECT rowid, '2024Q4', n FROM aapor_rr_calculator_chws_xlsx_2024q4 WHERE code='I') i ON i.wv = a.wv GROUP BY a.wv, i.n, i.rowid ORDER BY a.wv",
+   "why": "Cross-file: the analytic n and education-category count live in the four CHWS24Qn_analysis_file.csv files, while the complete-interview counts come from the AAPOR_RR_calculator_CHWS.xlsx wave sheets; neither file alone can reconcile the two."
+  },
+  {
+   "query": "The 2024 memo's wave summary table is still blank \u2014 line up each 2024 wave against the 2023 memo's filled-in summary rows (field period, analytic n, ACS vintage, education cats, DEFF) so I can see which columns I still need and what last year's values looked like.",
+   "sql": "SELECT m24.wave AS wave_2024_blank_row, m23.wave AS wave_2023_reference, m23.field_period, m23.n_analytic, m23.acs_vintage, m23.education_cats, m23.deff, m24.rowid AS _row_m24, m23.rowid AS _row_m23 FROM chws_2024_annual_weighting_memo_draft_docx_2_wave_summary m24 JOIN chws_2023_annual_weighting_memo_final_v3_docx_2_wave_summary m23 ON substr(replace(upper(m24.wave),' ',''),5,2) = substr(replace(upper(m23.wave),' ',''),5,2) ORDER BY m24.wave",
+   "why": "Cross-file: the empty 2024 wave rows are in CHWS_2024_annual_weighting_memo_DRAFT.docx while the populated template columns only exist in CHWS_2023_annual_weighting_memo_FINAL_v3.docx."
+  },
+  {
+   "query": "Pull the per-wave field period (min and max interview dates) and sample-type mix from the 2024 analytic files next to the RR3 rates in the AAPOR cell-vs-landline split sheet, so I can see which waves have a split-sheet entry at all.",
+   "sql": "WITH a AS (SELECT rowid AS rid, wave, samptype FROM chws24q1_analysis_file_csv UNION ALL SELECT rowid, wave, samptype FROM chws24q2_analysis_file_csv UNION ALL SELECT rowid, wave, samptype FROM chws24q3_analysis_file_csv UNION ALL SELECT rowid, wave, samptype FROM chws24q4_analysis_file_csv) SELECT a.wave AS wave, a.samptype AS samptype, COUNT(*) AS n_respondents, s.ll_rr3, s.cell_rr3, s.panel_completion, MIN(a.rid) AS _row_analysis, s.rowid AS _row_split FROM a JOIN aapor_rr_calculator_chws_xlsx_cell_vs_ll_split s ON upper(replace(s.wave,' ','')) = upper(replace(a.wave,' ','')) GROUP BY a.wave, a.samptype, s.ll_rr3, s.cell_rr3, s.panel_completion, s.rowid ORDER BY a.wave, a.samptype",
+   "why": "Cross-file: sample-type composition and respondent counts come from the four CHWS24Qn_analysis_file.csv files, while LL/cell RR3 and panel completion exist only in the AAPOR_RR_calculator_CHWS.xlsx 'cell vs LL split' sheet."
+  }
+ ]
+}

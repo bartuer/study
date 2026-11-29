@@ -1,0 +1,334 @@
+[
+ {
+  "fid": "f1",
+  "claim": "notes :: I opened the four files; the `DO NOT UPDATE` banner and the `notes` tab are doing a lot of work in there.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NB_SS25_LINELIST_v4_merch.xlsx",
+    "sheet": "SS25 LINE LIST",
+    "a": "I3",
+    "v": "Notes",
+    "line": 13
+   }
+  ],
+  "from": "turn 2",
+  "tok": "notes"
+ },
+ {
+  "fid": "f2",
+  "claim": "Keyword Stats 2025-01-15 at 14_22_08.csv :: The file exists but it's not in the Drive folder — it's in my Downloads as `Keyword Stats 2025-01-15 at 14_22_08.csv` and I never moved it.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Keyword Stats 2025-01-15 at 14_22_08.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 3",
+  "tok": "Keyword Stats 2025-01-15 at 14_22_08.csv",
+  "also": [
+   "turn 13"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "Search terms report_NBApparel_Dec2024.csv :: The first is `Search terms report_NBApparel_Dec2024.csv` — our paid lead drops that in Slack every month and it's genuinely the best source I have for real query language, because it's actual typed searches with conversion data attached, no",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Search terms report_NBApparel_Dec2024.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 4",
+  "tok": "Search terms report_NBApparel_Dec2024.csv"
+ },
+ {
+  "fid": "f4",
+  "claim": "2.5 :: There's also a brand guidelines PDF that constrains what I can even target — their legal won't let us use the word \"waterproof\" on the 2.5-layer shells, only \"waterproof-rated,\" which kills a keyword I'd otherwise chase.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NB QBR Q4FY24_BOARD_vF2 (1).pdf",
+    "line": 21
+   }
+  ],
+  "from": "turn 7",
+  "tok": "2.5"
+ },
+ {
+  "fid": "f5",
+  "claim": "0.2 :: Unassigned I just dropped. $9,440, about 0.2%, and it would've made my column not add to 100%.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NB QBR Q4FY24_BOARD_vF2 (1).pdf",
+    "line": 11
+   }
+  ],
+  "from": "turn 9",
+  "tok": "0.2",
+  "also": [
+   "summary line 102"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "100 :: Unassigned I just dropped. $9,440, about 0.2%, and it would've made my column not add to 100%.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "multiTimeline (3).csv",
+    "line": 117
+   },
+   {
+    "file": "shopify report screenshot OCR.txt",
+    "line": 3
+   },
+   {
+    "file": "slack DM dana 2025-01-27 (transcribed).txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 9",
+  "tok": "100",
+  "also": [
+   "summary line 95",
+   "summary line 103"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "shopify report screenshot OCR.txt :: - **`shopify report screenshot OCR.txt`** — starting material that arrived 50 minutes late, also not really a file, also typed out for you.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "shopify report screenshot OCR.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "shopify report screenshot OCR.txt"
+ },
+ {
+  "fid": "f8",
+  "claim": "northbound_organic_positions_us_20250114.csv :: - **`northbound_organic_positions_us_20250114.csv`**, **`Queries_northbound_last90d_20250113.csv`**, **`multiTimeline (3).csv`**, **`Keyword Stats 2025-01-15 at 14_22_08.csv`** — reference, and only incidentally.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "northbound_organic_positions_us_20250114.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "northbound_organic_positions_us_20250114.csv"
+ },
+ {
+  "fid": "f9",
+  "claim": "Queries_northbound_last90d_20250113.csv :: - **`northbound_organic_positions_us_20250114.csv`**, **`Queries_northbound_last90d_20250113.csv`**, **`multiTimeline (3).csv`**, **`Keyword Stats 2025-01-15 at 14_22_08.csv`** — reference, and only incidentally.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Queries_northbound_last90d_20250113.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Queries_northbound_last90d_20250113.csv"
+ },
+ {
+  "fid": "f10",
+  "claim": "multiTimeline (3).csv :: - **`northbound_organic_positions_us_20250114.csv`**, **`Queries_northbound_last90d_20250113.csv`**, **`multiTimeline (3).csv`**, **`Keyword Stats 2025-01-15 at 14_22_08.csv`** — reference, and only incidentally.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "multiTimeline (3).csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "multiTimeline (3).csv"
+ },
+ {
+  "fid": "f11",
+  "claim": "NB_SS25_LINELIST_v4_merch.xlsx :: - **`NB_SS25_LINELIST_v4_merch.xlsx`** — reference, and stale.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "NB_SS25_LINELIST_v4_merch.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "NB_SS25_LINELIST_v4_merch.xlsx"
+ },
+ {
+  "fid": "f12",
+  "claim": "43 :: If I'd had those three at 9:43, \"done\" at, say, 10:30 looks like a Slack reply: \"their number is right on their calendar, our GA4 number is different for these two reasons, neither indicates a tracking break, here's the one line to say on t",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "slack DM dana 2025-01-27 (transcribed).txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 14",
+  "tok": "43",
+  "also": [
+   "turn 16"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "30 :: If I'd had those three at 9:43, \"done\" at, say, 10:30 looks like a Slack reply: \"their number is right on their calendar, our GA4 number is different for these two reasons, neither indicates a tracking break, here's the one line to say on t",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "multiTimeline (3).csv",
+    "line": 110
+   }
+  ],
+  "from": "turn 14",
+  "tok": "30"
+ },
+ {
+  "fid": "f14",
+  "claim": "13 :: (13 weeks), stated only in the slide-12 appendix.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NB QBR Q4FY24_BOARD_vF2 (1).pdf",
+    "line": 25
+   },
+   {
+    "file": "multiTimeline (3).csv",
+    "line": 111
+   },
+   {
+    "file": "multiTimeline (3).csv",
+    "line": 118
+   }
+  ],
+  "from": "summary line 74",
+  "tok": "13"
+ },
+ {
+  "fid": "f15",
+  "claim": "29 :: Prior-year comparative = Oct 29 2023 –",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NB QBR Q4FY24_BOARD_vF2 (1).pdf",
+    "line": 25
+   },
+   {
+    "file": "multiTimeline (3).csv",
+    "line": 108
+   },
+   {
+    "file": "multiTimeline (3).csv",
+    "line": 116
+   },
+   {
+    "file": "multiTimeline (3).csv",
+    "line": 124
+   },
+   {
+    "file": "multiTimeline (3).csv",
+    "line": 129
+   },
+   {
+    "file": "northbound_organic_positions_us_20250114.csv",
+    "line": 233
+   }
+  ],
+  "from": "summary line 74",
+  "tok": "29"
+ },
+ {
+  "fid": "f16",
+  "claim": "27 :: Jan 27 2024.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NB QBR Q4FY24_BOARD_vF2 (1).pdf",
+    "line": 25
+   },
+   {
+    "file": "multiTimeline (3).csv",
+    "line": 120
+   },
+   {
+    "file": "shopify report screenshot OCR.txt",
+    "line": 3
+   },
+   {
+    "file": "slack DM dana 2025-01-27 (transcribed).txt",
+    "line": 3
+   }
+  ],
+  "from": "summary line 75",
+  "tok": "27"
+ },
+ {
+  "fid": "f17",
+  "claim": "3.1 :: Pulling GA4 on Oct–Dec instead gives organic revenue **+3.1%** and produces a",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NB QBR Q4FY24_BOARD_vF2 (1).pdf",
+    "line": 7
+   },
+   {
+    "file": "NB QBR Q4FY24_BOARD_vF2 (1).pdf",
+    "line": 15
+   }
+  ],
+  "from": "summary line 75",
+  "tok": "3.1"
+ },
+ {
+  "fid": "f18",
+  "claim": "Affiliate :: - **Referral ≠ Affiliate.** GA4 exposes a `Referral` channel; the deck says `Affiliate`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NB QBR Q4FY24_BOARD_vF2 (1).pdf",
+    "line": 13
+   }
+  ],
+  "from": "summary line 85",
+  "tok": "Affiliate"
+ },
+ {
+  "fid": "f19",
+  "claim": "$4.0M :: - **Totals do not tie even before analysis:** deck total is a rounded $4.0M; GA4 purchase",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NB QBR Q4FY24_BOARD_vF2 (1).pdf",
+    "line": 7
+   },
+   {
+    "file": "shopify report screenshot OCR.txt",
+    "line": 3
+   }
+  ],
+  "from": "summary line 105",
+  "tok": "$4.0M"
+ },
+ {
+  "fid": "f20",
+  "claim": "$46K :: revenue is $3,954,000 — ~$46K apart at the starting line.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Search terms report_NBApparel_Dec2024.csv",
+    "line": 132
+   }
+  ],
+  "from": "summary line 106",
+  "tok": "$46K"
+ }
+]

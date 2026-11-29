@@ -1,0 +1,733 @@
+[
+ {
+  "fid": "f1",
+  "claim": "18.4 :: That's not a rounding thing, it's about a point of the miss, and if I walk into the board with 18.4 and a director has 18.6 open on his phone from the dashboard, I look like I don't know my own numbers.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 25
+   }
+  ],
+  "from": "turn 2",
+  "tok": "18.4",
+  "also": [
+   "summary line 119"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "18.6 :: That's not a rounding thing, it's about a point of the miss, and if I walk into the board with 18.4 and a director has 18.6 open on his phone from the dashboard, I look like I don't know my own numbers.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 31
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 177
+   }
+  ],
+  "from": "turn 2",
+  "tok": "18.6",
+  "also": [
+   "summary line 119"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "21.8 :: You landed on DFW South at 21.8% and Sherman at 34.9% — how did you actually find those?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Board commentary Q4 - DM draft 11-13.docx",
+    "line": 7
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 101
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 109
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 208
+   },
+   {
+    "file": "RE Oct Ops Review rev3 - reply to Mireles.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 3",
+  "tok": "21.8",
+  "also": [
+   "summary line 83"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "34.9 :: You landed on DFW South at 21.8% and Sherman at 34.9% — how did you actually find those?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 102
+   },
+   {
+    "file": "RE Oct Ops Review rev3 - reply to Mireles.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 3",
+  "tok": "34.9",
+  "also": [
+   "summary line 77"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "$74K :: I denied the $74K racking request without opening the payback math, on timing grounds — I'm not putting racking into a building whose pick process changes in Q1.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MSP Capex Log 2024 (copy 11-11).xlsx",
+    "sheet": "2024 Log",
+    "a": "E15",
+    "v": "74000",
+    "line": 129
+   }
+  ],
+  "from": "turn 6",
+  "tok": "$74K"
+ },
+ {
+  "fid": "f6",
+  "claim": "$1.6M :: And the $1.6M forward buy and the $340K expected earn-back came from a phone call with Ray on Tuesday and exist in no file anywhere — they're in my Word doc and nowhere else, which I'm only noticing now that you're asking.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Board commentary Q4 - DM draft 11-13.docx",
+    "line": 9
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 30
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 161
+   }
+  ],
+  "from": "turn 11",
+  "tok": "$1.6M",
+  "also": [
+   "summary line 61",
+   "summary line 128"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "$340K :: And the $1.6M forward buy and the $340K expected earn-back came from a phone call with Ray on Tuesday and exist in no file anywhere — they're in my Word doc and nowhere else, which I'm only noticing now that you're asking.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Board commentary Q4 - DM draft 11-13.docx",
+    "line": 9
+   }
+  ],
+  "from": "turn 11",
+  "tok": "$340K",
+  "also": [
+   "summary line 128"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "Ops Review OCT FINAL v3_JM.xlsx :: **Where the job actually starts.** `Ops Review OCT FINAL v3_JM.xlsx` and `Oct Ops Review memo - Mireles - rev3.docx` — that pair is Monday.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Ops Review OCT FINAL v3_JM.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Ops Review OCT FINAL v3_JM.xlsx",
+  "also": [
+   "summary line 56"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "Oct Ops Review memo - Mireles - rev3.docx :: **Where the job actually starts.** `Ops Review OCT FINAL v3_JM.xlsx` and `Oct Ops Review memo - Mireles - rev3.docx` — that pair is Monday.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Oct Ops Review memo - Mireles - rev3.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Oct Ops Review memo - Mireles - rev3.docx"
+ },
+ {
+  "fid": "f10",
+  "claim": "Board commentary Q4 - DM draft 11-13.docx :: `Board commentary Q4 - DM draft 11-13.docx` is Wednesday's, and it's the only thing in the whole cycle I author from scratch.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Board commentary Q4 - DM draft 11-13.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Board commentary Q4 - DM draft 11-13.docx"
+ },
+ {
+  "fid": "f11",
+  "claim": "Ops Review OCT FINAL v3_JM (rev4).xlsx :: **Consulting.** `Ops Review OCT FINAL v3_JM (rev4).xlsx` — I open it Wednesday only to verify my three changes landed.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Ops Review OCT FINAL v3_JM (rev4).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Ops Review OCT FINAL v3_JM (rev4).xlsx",
+  "also": [
+   "summary line 56"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "MSP Capex Log 2024 (copy 11-11).xlsx :: `MSP Capex Log 2024 (copy 11-11).xlsx` — consulted rarely, and not this cycle.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "MSP Capex Log 2024 (copy 11-11).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "MSP Capex Log 2024 (copy 11-11).xlsx"
+ },
+ {
+  "fid": "f13",
+  "claim": "FY25 budget assumptions v2 (Ray).xlsx :: `FY25 budget assumptions v2 (Ray).xlsx` — that one's genuinely in between; I don't need it to review Joe's report, but I had it open Wednesday because the full-year range in my commentary has to not contradict what Ray's telling the board a",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "FY25 budget assumptions v2 (Ray).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "FY25 budget assumptions v2 (Ray).xlsx"
+ },
+ {
+  "fid": "f14",
+  "claim": "Q4 Board Deck v7_RT.pptx :: Wednesday: when you're in `Q4 Board Deck v7_RT.pptx` and you need a number or a caption you don't trust — is it rev4 you're going to every time, or do you sometimes end up in rev3 or September's file from inside that same loop?",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 2
+   }
+  ],
+  "from": "turn 14",
+  "tok": "Q4 Board Deck v7_RT.pptx"
+ },
+ {
+  "fid": "f15",
+  "claim": "23.1 :: The DFW South margin line in my commentary — 23.1 in August, 22.5 in September — those can only come from September's file, and August's isn't even in that folder, it's in my archive.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 109
+   }
+  ],
+  "from": "turn 14",
+  "tok": "23.1",
+  "also": [
+   "summary line 83"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "22.5 :: The DFW South margin line in my commentary — 23.1 in August, 22.5 in September — those can only come from September's file, and August's isn't even in that folder, it's in my archive.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 95
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 109
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 153
+   }
+  ],
+  "from": "turn 14",
+  "tok": "22.5",
+  "also": [
+   "summary line 83"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "target :: Under `## Files`, one line per file in that folder, each line ending in exactly one of: `starting material`, `target`, `reference`, `unrelated`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review OCT FINAL v3_JM (rev4).xlsx",
+    "sheet": "Q2 KPI (old)",
+    "a": "F3",
+    "v": "Target",
+    "line": 551
+   },
+   {
+    "file": "Ops Review OCT FINAL v3_JM.xlsx",
+    "sheet": "Q2 KPI (old)",
+    "a": "F3",
+    "v": "Target",
+    "line": 549
+   },
+   {
+    "file": "Ops Review SEP v2_JM.xlsx",
+    "sheet": "Q2 KPI (old)",
+    "a": "F3",
+    "v": "Target",
+    "line": 350
+   }
+  ],
+  "from": "turn 16",
+  "tok": "target",
+  "also": [
+   "turn 17"
+  ]
+ },
+ {
+  "fid": "f18",
+  "claim": "6.7 :: **Noise.** 6.7 versus 6.74 is not a finding.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 51
+   }
+  ],
+  "from": "turn 16",
+  "tok": "6.7",
+  "also": [
+   "turn 18",
+   "summary line 104"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "$14.2M :: - **The catch that matters**: $14.2M vs $13.6M availability, caught on memory of an October phone call, from a source not in the folder.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 31
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 178
+   }
+  ],
+  "from": "turn 18",
+  "tok": "$14.2M",
+  "also": [
+   "turn 18",
+   "summary line 72"
+  ]
+ },
+ {
+  "fid": "f20",
+  "claim": "$19.4M :: note splitting out $1.6M forward buy, and a new note 7 revising the November forecast to $19.4M;",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Oct Ops Review memo - Mireles - rev3.docx",
+    "line": 21
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 215
+   }
+  ],
+  "from": "summary line 61",
+  "tok": "$19.4M"
+ },
+ {
+  "fid": "f21",
+  "claim": "Forward Buy :: rev4 also adds a `Forward Buy` tab).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Board commentary Q4 - DM draft 11-13.docx",
+    "line": 9
+   },
+   {
+    "file": "Oct Ops Review memo - Mireles - rev3.docx",
+    "line": 15
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 30
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 117
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 161
+   },
+   {
+    "file": "RE Oct Ops Review rev3 - reply to Mireles.txt",
+    "line": 3
+   }
+  ],
+  "from": "summary line 62",
+  "tok": "Forward Buy"
+ },
+ {
+  "fid": "f22",
+  "claim": "21 :: file in the folder*: revolver commitment/outstanding/availability and cash (slide 21), fixed charge",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review OCT FINAL v3_JM (rev4).xlsx",
+    "sheet": "Branch Detail",
+    "a": "L7",
+    "v": "21",
+    "line": 386
+   },
+   {
+    "file": "Ops Review OCT FINAL v3_JM.xlsx",
+    "sheet": "Branch Detail",
+    "a": "L7",
+    "v": "21",
+    "line": 384
+   },
+   {
+    "file": "Ops Review SEP v2_JM.xlsx",
+    "sheet": "Branch Detail",
+    "a": "L7",
+    "v": "21",
+    "line": 207
+   }
+  ],
+  "from": "summary line 67",
+  "tok": "21",
+  "also": [
+   "summary line 72"
+  ]
+ },
+ {
+  "fid": "f23",
+  "claim": "22 :: coverage and total leverage (slide 22), backlog $31.2M, AR total/past-due/named accounts/bad debt",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review OCT FINAL v3_JM (rev4).xlsx",
+    "sheet": "Branch Detail",
+    "a": "L3",
+    "v": "22",
+    "line": 338
+   },
+   {
+    "file": "Ops Review OCT FINAL v3_JM.xlsx",
+    "sheet": "Branch Detail",
+    "a": "L3",
+    "v": "22",
+    "line": 336
+   },
+   {
+    "file": "Ops Review SEP v2_JM.xlsx",
+    "sheet": "Branch Detail",
+    "a": "L3",
+    "v": "22",
+    "line": 159
+   }
+  ],
+  "from": "summary line 68",
+  "tok": "22",
+  "also": [
+   "summary line 124"
+  ]
+ },
+ {
+  "fid": "f24",
+  "claim": "$31.2M :: coverage and total leverage (slide 22), backlog $31.2M, AR total/past-due/named accounts/bad debt",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Board commentary Q4 - DM draft 11-13.docx",
+    "line": 6
+   },
+   {
+    "file": "Oct Ops Review memo - Mireles - rev3.docx",
+    "line": 9
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 29
+   }
+  ],
+  "from": "summary line 68",
+  "tok": "$31.2M"
+ },
+ {
+  "fid": "f25",
+  "claim": "20 :: (slide 20), DPO and cash conversion cycle, E&O reserve $612K, warehouse starting wage $18.25/hr,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 102
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 108
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 134
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 166
+   }
+  ],
+  "from": "summary line 69",
+  "tok": "20"
+ },
+ {
+  "fid": "f26",
+  "claim": "$612K :: (slide 20), DPO and cash conversion cycle, E&O reserve $612K, warehouse starting wage $18.25/hr,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 163
+   }
+  ],
+  "from": "summary line 69",
+  "tok": "$612K"
+ },
+ {
+  "fid": "f27",
+  "claim": "$18 :: (slide 20), DPO and cash conversion cycle, E&O reserve $612K, warehouse starting wage $18.25/hr,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review OCT FINAL v3_JM (rev4).xlsx",
+    "sheet": "Branch Detail",
+    "a": "L11",
+    "v": "18",
+    "line": 434
+   },
+   {
+    "file": "Ops Review OCT FINAL v3_JM.xlsx",
+    "sheet": "Branch Detail",
+    "a": "L11",
+    "v": "18",
+    "line": 432
+   }
+  ],
+  "from": "summary line 69",
+  "tok": "$18"
+ },
+ {
+  "fid": "f28",
+  "claim": "$200 :: mentally discounts $200–300K.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review OCT FINAL v3_JM (rev4).xlsx",
+    "sheet": "Branch Detail",
+    "a": "K11",
+    "v": "200",
+    "line": 433
+   },
+   {
+    "file": "Ops Review OCT FINAL v3_JM.xlsx",
+    "sheet": "Branch Detail",
+    "a": "K11",
+    "v": "200",
+    "line": 431
+   }
+  ],
+  "from": "summary line 88",
+  "tok": "$200"
+ },
+ {
+  "fid": "f29",
+  "claim": "300K :: mentally discounts $200–300K.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 48
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 59
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 70
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 96
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 126
+   }
+  ],
+  "from": "summary line 88",
+  "tok": "300K"
+ },
+ {
+  "fid": "f30",
+  "claim": "2023-14 :: an open FY23 carryover row (`2023-14`) with the analyst's own \"still open?? -AD\" in the notes, and a",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MSP Capex Log 2024 (copy 11-11).xlsx",
+    "sheet": "2024 Log",
+    "a": "A8",
+    "v": "2023-14",
+    "line": 50
+   }
+  ],
+  "from": "summary line 90",
+  "tok": "2023-14"
+ },
+ {
+  "fid": "f31",
+  "claim": "$34K :: bottom row with no ID at all (Tulsa yard lighting, $34K, verbal request, no form submitted).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MSP Capex Log 2024 (copy 11-11).xlsx",
+    "sheet": "2024 Log",
+    "a": "E18",
+    "v": "34000",
+    "line": 156
+   }
+  ],
+  "from": "summary line 91",
+  "tok": "$34K"
+ },
+ {
+  "fid": "f32",
+  "claim": "17 :: Service Levels slide (17) which he has already told the VP is being pulled from this package pending",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review SEP v2_JM.xlsx",
+    "sheet": "Branch Detail",
+    "a": "L11",
+    "v": "17",
+    "line": 255
+   }
+  ],
+  "from": "summary line 98",
+  "tok": "17"
+ },
+ {
+  "fid": "f33",
+  "claim": "[Ray - insert certificate page] :: (slide 4), `[Ray - insert certificate page]` (slide 22), and a labor-market placeholder (slide 16);",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 186
+   }
+  ],
+  "from": "summary line 124",
+  "tok": "[Ray - insert certificate page]"
+ },
+ {
+  "fid": "f34",
+  "claim": "16 :: (slide 4), `[Ray - insert certificate page]` (slide 22), and a labor-market placeholder (slide 16);",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Ops Review OCT FINAL v3_JM (rev4).xlsx",
+    "sheet": "Branch Detail",
+    "a": "L9",
+    "v": "16",
+    "line": 410
+   },
+   {
+    "file": "Ops Review OCT FINAL v3_JM.xlsx",
+    "sheet": "Branch Detail",
+    "a": "L9",
+    "v": "16",
+    "line": 408
+   },
+   {
+    "file": "Ops Review SEP v2_JM.xlsx",
+    "sheet": "Branch Detail",
+    "a": "L9",
+    "v": "16",
+    "line": 231
+   }
+  ],
+  "from": "summary line 124",
+  "tok": "16"
+ },
+ {
+  "fid": "f35",
+  "claim": "[RAY - CONFIRM IN WRITING BEFORE THIS GOES OUT] :: his own commentary draft carries `[RAY - CONFIRM IN WRITING BEFORE THIS GOES OUT]` and a trailing",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Board commentary Q4 - DM draft 11-13.docx",
+    "line": 7
+   }
+  ],
+  "from": "summary line 125",
+  "tok": "[RAY - CONFIRM IN WRITING BEFORE THIS GOES OUT]"
+ },
+ {
+  "fid": "f36",
+  "claim": "$14.6M :: expected margin earn-back, and the $14.6M–$15.0M full-year EBITDA range are his own judgement or came",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Board commentary Q4 - DM draft 11-13.docx",
+    "line": 11
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 60
+   },
+   {
+    "file": "Q4 Board Deck v7_RT.pptx",
+    "line": 218
+   }
+  ],
+  "from": "summary line 129",
+  "tok": "$14.6M",
+  "also": [
+   "summary line 129"
+  ]
+ }
+]

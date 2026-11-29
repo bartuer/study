@@ -1,0 +1,7 @@
+[
+ {
+  "qid": "cd08_itbench_119-q1",
+  "jclass": "J5",
+  "sql": "SELECT r.rowid AS _row_r, t.rowid AS _row_t, m.rowid AS _row_m, s.rowid AS _row_s, r.release_id, t.product_module, m.completed_story_points, s.quarter FROM query7input_xlsx_releases r LEFT JOIN query7input_xlsx_teams t ON r.team_id=t.team_id LEFT JOIN query7input_xlsx_sprint_team_metrics m ON r.team_id=m.team_id AND r.sprint_id=m.sprint_id LEFT JOIN query7input_xlsx_sprints s ON r.sprint_id=s.sprint_id"
+ }
+]

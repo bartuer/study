@@ -1,0 +1,10 @@
+[{"qid":"j1","query":"For subject 014-011, the sponsor's IMV5 letter (Appendix A) and our Enrollment log disagree on status -- what does each say, and which cells should be reconciled?",
+"sql":"SELECT p.rowid AS _row_p, e.rowid AS _row_e, p.subject, p.status, e.current_status FROM onc_2214_site014_imv5_followupletter_12aug2025_pdf_r1 p JOIN onc_2214_screening_and_enrollment_log_xlsx_enrollment e ON e.subject=p.subject WHERE e.subject IN ('014-011','014-012')",
+"files":["ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf","ONC-2214 Screening and Enrollment Log.xlsx"],
+"tables":["onc_2214_site014_imv5_followupletter_12aug2025_pdf_r1","onc_2214_screening_and_enrollment_log_xlsx_enrollment"],
+"rows":1,"model":"hand-fixture (measured c12 2026-10-03)","cached":0,
+"addr":[{"file":"ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf","tbl":2,"r":12,"c":1,"v":"014-011"},
+{"file":"ONC-2214_Site014_IMV5_FollowUpLetter_12AUG2025.pdf","tbl":2,"r":12,"c":5,"v":"Enrolled - survival f/u"},
+{"file":"ONC-2214 Screening and Enrollment Log.xlsx","sheet":"Enrollment","a":"A13","v":"014-011"},
+{"file":"ONC-2214 Screening and Enrollment Log.xlsx","sheet":"Enrollment","a":"H13","v":"Off tx - survival f/u"}],
+"edge":{"a":"..._pdf_r1.subject","b":"..._enrollment.subject","xtype":true,"xname":true}}]

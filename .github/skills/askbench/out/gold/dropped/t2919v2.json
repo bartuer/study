@@ -1,0 +1,247 @@
+[
+ {
+  "tok": "$325",
+  "from": "turn 1",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "84",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$145",
+  "from": "turn 5",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "$1,085",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$215",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.8",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$445",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".txt",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "8863",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "8863",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".txt",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".pdf",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SKM_C36825081907280.pdf",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SKM_C36825081907280 text.txt",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$145",
+  "from": "turn 12",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": ".txt",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$145",
+  "from": "turn 13",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "30",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "8863",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".txt",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1,940",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$215",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SUB-####",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$45",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$45",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$90",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$215",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$130",
+  "from": "summary line 94",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6.35",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "NEW-RAD-4471",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "F55",
+  "from": "summary line 107",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SUB-####",
+  "from": "summary line 114",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Rates",
+  "from": "summary line 124",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$152",
+  "from": "summary line 124",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "$145",
+  "from": "summary line 125",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "$145",
+  "from": "summary line 126",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "Rates!$B$4",
+  "from": "summary line 127",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}5:{col}11)",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ }
+]

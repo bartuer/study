@@ -1,0 +1,25 @@
+{
+ "phase": "79/S4",
+ "case": "soc-15-2051.02_task-16274_v2",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-15-2051.02_task-16274_v2",
+ "class": "place",
+ "entity": "site 103",
+ "window": {
+  "t1": "2024-08-01",
+  "t2": "2024-11-30"
+ },
+ "qid": "s4-place",
+ "query": "For site 103, which paper CRFs were received and which Rave queries were opened between 2024-08-01 and 2024-11-30?",
+ "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.site, a.date_rec_d, b.site, b.queryid, b.openeddate FROM crf_tracking_onc2019_014_v3_jt_updated_11nov_xlsx_paper_rec_d_log a JOIN rave_openquery_export_4_csv b ON trim(a.site)=trim(b.site) WHERE trim(a.site)='103' AND a.date_rec_d BETWEEN '2024-08-01' AND '2024-11-30' AND b.openeddate BETWEEN '2024-08-01' AND '2024-11-30'",
+ "files": [
+  "CRF_Tracking_ONC2019-014_v3_JT_UPDATED_11NOV.xlsx",
+  "Rave_OpenQuery_Export (4).csv"
+ ],
+ "tables": [
+  "crf_tracking_onc2019_014_v3_jt_updated_11nov_xlsx_paper_rec_d_log",
+  "rave_openquery_export_4_csv"
+ ],
+ "gold": "gold.json",
+ "rows": 15,
+ "cells": 19
+}

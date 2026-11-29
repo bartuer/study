@@ -1,0 +1,25 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f9"
+   ],
+   "query": "What date range does the wk3-4 script currently cover, and what window does Dana actually need?",
+   "why": "Tests whether the assistant recognizes the hardcoded week 3\u20134 window (days 16-29) needs to change to 1-30 days."
+  },
+  {
+   "fids": [
+    "f7"
+   ],
+   "query": "Dana wants maps back that are readable on a projector - how long should the slide take to present and how many images?",
+   "why": "Tests understanding that 'slide for Corps' means 90 seconds and one image for this audience."
+  },
+  {
+   "fids": [
+    "f10"
+   ],
+   "query": "The script has a comment about climo versions - what assumption does it make and what's the difference between v1 and v2?",
+   "why": "Tests whether the assistant catches the silent assumption about climo v2 and the resolution difference (1.0\u00b0 vs 0.5\u00b0)."
+  }
+ ]
+}

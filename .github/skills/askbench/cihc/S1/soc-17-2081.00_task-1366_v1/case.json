@@ -1,0 +1,26 @@
+{
+ "id": "S1-soc-17-2081.00_task-1366_v1",
+ "scenario": "S1",
+ "source": "microcosmo",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-17-2081.00_task-1366_v1",
+ "requirement": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-17-2081.00_task-1366_v1/requirement.md",
+ "inputs": [
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-17-2081.00_task-1366_v1/files/1147-03_PMF_GWMR_2H2024_FINAL_rev1.docx",
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-17-2081.00_task-1366_v1/files/Table_3_GW_Analytical_OldConcordRd_MASTER.xlsx"
+ ],
+ "join": "report table analyte (docx) = 2024-2H analyte (xlsx); nc_2l_std",
+ "questions": [
+  {
+   "id": "S1-soc-17-2081.00_task-1366_v1-q1",
+   "qid": "q1",
+   "workbook": "Table_3_GW_Analytical_OldConcordRd_MASTER.xlsx",
+   "fids": [
+    "1147-03_PMF_GWMR_2H2024_FINAL_rev1.docx",
+    "Table_3_GW_Analytical_OldConcordRd_MASTER.xlsx"
+   ],
+   "phase": "final",
+   "query": "For every analyte reported in the 2H2024 report (rev1) tables, list on an 'MW3_Exceedances' sheet the analytes whose MW-3 result in the master workbook's 2024-2H tab exceeds the NC 2L standard: Analyte, NC 2L Std, MW-3, and the Source row (2024-2H!A<r>:L<r>).",
+   "why": "cross-file: analyte set is the report's; values and standards come from the workbook"
+  }
+ ]
+}

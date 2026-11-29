@@ -1,0 +1,111 @@
+[
+ {
+  "fid": "f1",
+  "claim": "23 :: If it's a contingency file like Alvarez I still track it because we recover costs at settlement, but a flat-fee matter like Novak I mostly don't bother, which is why Whitmore has that \"is this flat fee?? ask TO\" note sitting there unresolve",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Alvarez cost detail 10-17.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 2",
+  "tok": "23",
+  "also": [
+   "turn 8",
+   "turn 10",
+   "turn 16",
+   "turn 18",
+   "summary line 118",
+   "summary line 124",
+   "summary line 125",
+   "summary line 131",
+   "summary line 146"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "Costs Advanced 2023 SD - OLD.xlsx :: Path is something like `S:\\Administration\\Billing\\Costs\\`. 2022 and 2023 are in there, plus a `Costs Advanced 2023 SD - OLD.xlsx` that's a copy somebody made and I'm afraid to delete because I don't know which one Denise looks at.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Costs Advanced 2023 SD - OLD.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 9",
+  "tok": "Costs Advanced 2023 SD - OLD.xlsx",
+  "also": [
+   "turn 12",
+   "turn 16",
+   "turn 18",
+   "summary line 114"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "$750 :: Note it's a reply on top of a thread I started about the mediation date, and the $750 second-half mediation fee is mentioned in *my* message underneath his, not in his ask.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Alvarez cost detail 10-17.txt",
+    "line": 3
+   },
+   {
+    "file": "RE Alvarez - mediation 10-24.eml",
+    "line": 3
+   }
+  ],
+  "from": "turn 12",
+  "tok": "$750",
+  "also": [
+   "turn 16",
+   "turn 18",
+   "summary line 141",
+   "summary line 142"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "billing checklist NEW.xlsx :: - `billing checklist NEW.xlsx` — **neither.** That's actually one folder up, in the Billing root, and has nothing to do with costs.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "billing checklist NEW.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "billing checklist NEW.xlsx"
+ },
+ {
+  "fid": "f5",
+  "claim": "postage log.xlsx :: - **`postage log.xlsx` is the mechanism behind that duplicate but is not a source.** The",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "postage log.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 109",
+  "tok": "postage log.xlsx"
+ },
+ {
+  "fid": "f6",
+  "claim": "=SUM(D5:D14)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "billing checklist NEW.xlsx",
+    "sheet": "OCT (billing 11-4)",
+    "a": "D16",
+    "v": "=SUM(D5:D14)",
+    "line": 105,
+    "f": "SUM(D5:D14)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(D5:D14)"
+ }
+]

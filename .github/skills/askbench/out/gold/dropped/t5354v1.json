@@ -1,0 +1,242 @@
+[
+ {
+  "tok": "KEEP - Suzuki quote",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LTB calc",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2023 sched (old)",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0233",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0233 RETEST",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0227 (lot 03)",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TSU400_ATP_template.xlsx",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 9",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "0227",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "raw",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DATA0037.CSV",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0233",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.34",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.34",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Limits",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Limits (rev C)",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.34",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0212 (lot 2024-04)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 16",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 16",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "_hot_2",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 17",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "20",
+  "from": "turn 17",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "30",
+  "from": "summary line 60",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "20",
+  "from": "summary line 61",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "30",
+  "from": "summary line 64",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "20",
+  "from": "summary line 65",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "17",
+  "from": "summary line 70",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "*** buffer read interrupted",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Date,Time,CH01...",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4,294",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CH03/CH04/CH05",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0212 (lot 2024-04)",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0227 (lot 03)",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "...-conflicted-copy-2025-02-19.xlsx",
+  "from": "summary line 102",
+  "why": "unresolved"
+ },
+ {
+  "tok": "COUNT(...)",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "COUNTIF(...,\"FAIL\")",
+  "from": "summary line 106",
+  "why": "unresolved"
+ },
+ {
+  "tok": "UNIT RESULT",
+  "from": "summary line 106",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "=IF(COUNT(F{r}:H{r})=0,",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(COUNT(F{r}:H{r})=0,",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(COUNT(F{r}:H{r})=0,",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(COUNT(F{r}:H{r})=0,",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ }
+]

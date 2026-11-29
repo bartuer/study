@@ -1,0 +1,143 @@
+[
+  {
+    "qid": "j1",
+    "query": "werner 4471902 - pull every tab that has this account.",
+    "sql": "SELECT 'UNBILLED_DISCH_RPT_100824.csv' AS source_a, a.acct AS acct_csv, a.name AS name_csv, a.bill_stat AS bill_stat_csv, b.acct AS acct_tracker, b.patient AS patient_tracker, b.reason AS reason_tracker, b.days AS days_tracker, a.rowid AS _row_a, b.rowid AS _row_b FROM unbilled_disch_rpt_100824_csv a JOIN unbilled_tracker_master_xlsx_dnfb_10_08 b ON b.acct = a.acct WHERE a.acct = 4471902 OR upper(a.name) LIKE 'WERNER%' OR upper(b.patient) LIKE 'WERNER%'",
+    "files": [
+      "UNBILLED_DISCH_RPT_100824.csv",
+      "Unbilled Tracker MASTER.xlsx"
+    ],
+    "tables": [
+      "unbilled_disch_rpt_100824_csv",
+      "unbilled_tracker_master_xlsx_dnfb_10_08"
+    ],
+    "rows": 2,
+    "edge": {
+      "a": {
+        "file": "UNBILLED_DISCH_RPT_100824.csv",
+        "tbl": "unbilled_disch_rpt_100824_csv",
+        "col": "name",
+        "name": "NAME",
+        "type": "s"
+      },
+      "b": {
+        "file": "Unbilled Tracker MASTER.xlsx",
+        "tbl": "unbilled_tracker_master_xlsx_dnfb_10_08",
+        "col": "patient",
+        "name": "Patient",
+        "type": "s"
+      },
+      "shared": null,
+      "jaccard": null,
+      "xtype": true,
+      "xname": true,
+      "exact_n": 0,
+      "norm_n": 32,
+      "norm": "upper(replace(replace(X,' ',''),',',''))",
+      "score": 7,
+      "src": "type"
+    },
+    "addr": [
+      {
+        "file": "UNBILLED_DISCH_RPT_100824.csv",
+        "tbl": 2,
+        "r": 9,
+        "c": 1,
+        "v": "4469887"
+      },
+      {
+        "file": "UNBILLED_DISCH_RPT_100824.csv",
+        "tbl": 2,
+        "r": 9,
+        "c": 3,
+        "v": "WERNER,JAMES A"
+      }
+    ]
+  },
+  {
+    "qid": "j2",
+    "query": "werner 4471902 - pull every tab that has this account.",
+    "sql": "SELECT c.acct AS acct_csv, c.name AS name_csv, c.dis_dt AS dis_dt_csv, c.tot_chg AS tot_chg_csv, d.acct AS acct_tracker, d.patient AS patient_tracker, d.reason AS reason_tracker, d.prior_reason AS prior_reason_tracker, c.rowid AS _row_c, d.rowid AS _row_d FROM unbilled_disch_rpt_100324_csv c JOIN unbilled_tracker_master_xlsx_dnfb_10_03 d ON d.acct = c.acct WHERE c.acct = 4471902 OR upper(c.name) LIKE 'WERNER%' OR upper(d.patient) LIKE 'WERNER%'",
+    "files": [
+      "UNBILLED_DISCH_RPT_100324.csv",
+      "Unbilled Tracker MASTER.xlsx"
+    ],
+    "tables": [
+      "unbilled_disch_rpt_100324_csv",
+      "unbilled_tracker_master_xlsx_dnfb_10_03"
+    ],
+    "rows": 2,
+    "edge": {
+      "a": {
+        "file": "UNBILLED_DISCH_RPT_100324.csv",
+        "tbl": "unbilled_disch_rpt_100324_csv",
+        "col": "name",
+        "name": "NAME",
+        "type": "s"
+      },
+      "b": {
+        "file": "Unbilled Tracker MASTER.xlsx",
+        "tbl": "unbilled_tracker_master_xlsx_dnfb_10_03",
+        "col": "patient",
+        "name": "Patient",
+        "type": "s"
+      },
+      "shared": null,
+      "jaccard": null,
+      "xtype": true,
+      "xname": true,
+      "exact_n": 0,
+      "norm_n": 29,
+      "norm": "upper(replace(replace(X,' ',''),',',''))",
+      "score": 7,
+      "src": "type"
+    },
+    "addr": [
+      {
+        "file": "UNBILLED_DISCH_RPT_100324.csv",
+        "tbl": 2,
+        "r": 10,
+        "c": 1,
+        "v": "4469887"
+      },
+      {
+        "file": "UNBILLED_DISCH_RPT_100324.csv",
+        "tbl": 2,
+        "r": 10,
+        "c": 3,
+        "v": "WERNER,JAMES A"
+      }
+    ]
+  },
+  {
+    "qid": "j3",
+    "query": "werner 4471902 - pull every tab that has this account.",
+    "sql": "SELECT e.acct AS acct_sep_csv, e.name AS name_sep_csv, e.bill_stat AS bill_stat_sep_csv, f.acct AS acct_oct_tracker, f.patient AS patient_oct_tracker, f.reason AS reason_oct_tracker, f.owner AS owner_oct_tracker, e.rowid AS _row_e, f.rowid AS _row_f FROM unbilled_disch_rpt_092424_csv e JOIN unbilled_tracker_master_xlsx_dnfb_10_08 f ON f.acct = e.acct WHERE e.acct = 4471902 OR upper(e.name) LIKE 'WERNER%' OR upper(f.patient) LIKE 'WERNER%'",
+    "files": [
+      "UNBILLED_DISCH_RPT_092424.csv",
+      "Unbilled Tracker MASTER.xlsx"
+    ],
+    "tables": [
+      "unbilled_disch_rpt_092424_csv",
+      "unbilled_tracker_master_xlsx_dnfb_10_08"
+    ],
+    "rows": 1,
+    "edge": null,
+    "addr": [
+      {
+        "file": "UNBILLED_DISCH_RPT_092424.csv",
+        "tbl": 2,
+        "r": 11,
+        "c": 1,
+        "v": "4469887"
+      },
+      {
+        "file": "UNBILLED_DISCH_RPT_092424.csv",
+        "tbl": 2,
+        "r": 11,
+        "c": 3,
+        "v": "WERNER,JAMES A"
+      }
+    ]
+  }
+]

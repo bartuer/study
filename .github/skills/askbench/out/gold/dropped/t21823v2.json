@@ -1,0 +1,447 @@
+[
+ {
+  "tok": "pull_events_churn.sql",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "41M",
+  "from": "turn 1",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "12",
+  "from": "turn 1",
+  "why": "ambiguous:124"
+ },
+ {
+  "tok": "30k",
+  "from": "turn 1",
+  "why": "ambiguous:55"
+ },
+ {
+  "tok": "pull_events_churn.sql",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cells",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ANALYTICS.SANDBOX.…",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_v2",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "turn 4",
+  "why": "ambiguous:112"
+ },
+ {
+  "tok": "22",
+  "from": "turn 4",
+  "why": "ambiguous:90"
+ },
+ {
+  "tok": "19.4k",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "9.2",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10.4",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starter",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PRO",
+  "from": "turn 5",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "_v2",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_v2",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "case when",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "plan_tier.value_counts()",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "YYYYQn_vN",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40k",
+  "from": "turn 7",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "pivot_scratch",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "#growth-analytics",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_v2",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.0",
+  "from": "turn 8",
+  "why": "ambiguous:42"
+ },
+ {
+  "tok": "cohort_month / accounts / mrr",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "coh",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "df.groupby(['plan_tier','billing_period']).agg(...)",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_v2",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "~/work/churn_q3",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "to_clipboard()",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "df.to_clipboard()",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cohort_month / accounts / mrr",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "39",
+  "from": "turn 12",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "accounts",
+  "from": "turn 12",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "_raw",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1 (old)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "pivot_scratch",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "tier / is_churned",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "churn_q3_scratch.ipynb",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "segment_summary_clipboard.tsv",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "df.to_clipboard()",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "segment_summary_clipboard.tsv",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "churn_q3_scratch.ipynb",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "pull_events_churn.sql",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "pivot_scratch",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "pivot_scratch",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1 (old)",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "churn_drivers_Q3_2024_JW_FINAL.xlsx",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1 (old)",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "pivot_scratch",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1 (old)",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2 (old)",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2 (old)",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "120k",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starter",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "basic",
+  "from": "turn 17",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "Q2 (old)",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1 (old)",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "pivot_scratch",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cohort_month / accounts / mrr",
+  "from": "summary line 67",
+  "why": "unresolved"
+ },
+ {
+  "tok": "39",
+  "from": "summary line 67",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "40k",
+  "from": "summary line 79",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "Q1 (old)",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "pivot_scratch",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "pivot_scratch",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1 (old)",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2 (old)",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2 (old)",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "120k",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_v2",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starter",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "basic",
+  "from": "summary line 101",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "churn_drivers_Q2_2024_JW_FINAL",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "YYYYQn_vN",
+  "from": "summary line 104",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C5:C{r-1})",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,449 @@
+[
+ {
+  "fid": "f1",
+  "claim": "15 :: One is that if an auditor says \"I asked for that yesterday morning and never got it,\" I want to be able to say no, you got it at 10:15.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Complaint & CAPA Trending 2024 (working).xlsx",
+    "sheet": "2024-05",
+    "a": "H20",
+    "v": "15",
+    "line": 863
+   },
+   {
+    "file": "Complaint & CAPA Trending 2024 (working).xlsx",
+    "sheet": "2024-07",
+    "a": "H22",
+    "v": "15",
+    "line": 1255
+   },
+   {
+    "file": "Complaint & CAPA Trending 2024 (working).xlsx",
+    "sheet": "Sep 24",
+    "a": "H5",
+    "v": "15",
+    "line": 1526
+   },
+   {
+    "file": "Complaint & CAPA Trending 2024 (working).xlsx",
+    "sheet": "Rate calc",
+    "a": "B12",
+    "v": "15",
+    "line": 2196
+   },
+   {
+    "file": "Complaint & CAPA Trending 2024 (working).xlsx",
+    "sheet": "2023 (old)",
+    "a": "B13",
+    "v": "15",
+    "line": 2249
+   },
+   {
+    "file": "REC-2024-003 Recall Tracker_v7_KM working copy.xlsx",
+    "sheet": "Consignee List",
+    "a": "H9",
+    "v": "15",
+    "line": 79
+   }
+  ],
+  "from": "turn 2",
+  "tok": "15"
+ },
+ {
+  "fid": "f2",
+  "claim": "2024-02 :: The tab names went `2024-01`, `2024-02`... and then somewhere around September someone started doing `Sep 24`, `Oct 24`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRM Q3 2024 deck v2 (JS edits).pptx",
+    "line": 32
+   },
+   {
+    "file": "MRM Q4 2024 deck.pptx",
+    "line": 31
+   },
+   {
+    "file": "Mgmt Review Q1 2024.pptx",
+    "line": 181
+   },
+   {
+    "file": "Mgmt Review Q2 2024.pptx",
+    "line": 32
+   }
+  ],
+  "from": "turn 4",
+  "tok": "2024-02"
+ },
+ {
+  "fid": "f3",
+  "claim": "13485 :: The rest is fixed, and not by us — ISO 13485 clause 5.6.2 lists the required inputs to management review and the auditor sits there with the standard and checks that each one was covered.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRM Q3 2024 deck v2 (JS edits).pptx",
+    "line": 8
+   },
+   {
+    "file": "MRM Q4 2024 deck.pptx",
+    "line": 8
+   },
+   {
+    "file": "MRM-2023 Annual Mgmt Review FINAL.pptx",
+    "line": 8
+   },
+   {
+    "file": "MRM-2023 Annual Mgmt Review FINAL.pptx",
+    "line": 194
+   },
+   {
+    "file": "Mgmt Review Q1 2024.pptx",
+    "line": 8
+   },
+   {
+    "file": "Mgmt Review Q2 2024.pptx",
+    "line": 8
+   }
+  ],
+  "from": "turn 9",
+  "tok": "13485",
+  "also": [
+   "turn 9",
+   "summary line 135"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "Complaint & CAPA Trending 2024 (working).xlsx :: **Reference held open alongside** — the four quarterlies (`Mgmt Review Q1 2024`, `Q2 2024`, `MRM Q3 2024 deck v2 (JS edits)`, `MRM Q4 2024 deck`), `Complaint & CAPA Trending 2024 (working).xlsx`, `CAPA_AGING_QUERY_20241219.xlsx` (that's a f",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Complaint & CAPA Trending 2024 (working).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Complaint & CAPA Trending 2024 (working).xlsx",
+  "also": [
+   "summary line 87"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "CAPA_AGING_QUERY_20241219.xlsx :: **Reference held open alongside** — the four quarterlies (`Mgmt Review Q1 2024`, `Q2 2024`, `MRM Q3 2024 deck v2 (JS edits)`, `MRM Q4 2024 deck`), `Complaint & CAPA Trending 2024 (working).xlsx`, `CAPA_AGING_QUERY_20241219.xlsx` (that's a f",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "CAPA_AGING_QUERY_20241219.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "CAPA_AGING_QUERY_20241219.xlsx",
+  "also": [
+   "summary line 104"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "BSI Surveillance Audit 2025 - Master Tracker_v3_JS.xlsx :: `BSI Surveillance Audit 2025 - Master Tracker_v3_JS.xlsx` and `REC-2024-003 Recall Tracker_v7_KM working copy.xlsx` aren't debris exactly, they're live files — but they don't belong in this folder, they live under `P:\\Quality\\Audits\\` and `",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "BSI Surveillance Audit 2025 - Master Tracker_v3_JS.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "BSI Surveillance Audit 2025 - Master Tracker_v3_JS.xlsx"
+ },
+ {
+  "fid": "f7",
+  "claim": "REC-2024-003 Recall Tracker_v7_KM working copy.xlsx :: `BSI Surveillance Audit 2025 - Master Tracker_v3_JS.xlsx` and `REC-2024-003 Recall Tracker_v7_KM working copy.xlsx` aren't debris exactly, they're live files — but they don't belong in this folder, they live under `P:\\Quality\\Audits\\` and `",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "REC-2024-003 Recall Tracker_v7_KM working copy.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "REC-2024-003 Recall Tracker_v7_KM working copy.xlsx"
+ },
+ {
+  "fid": "f8",
+  "claim": "1,000 :: Q3 says neither — just \"per 1,000 units\" — and I genuinely don't remember which I used.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRM Q3 2024 deck v2 (JS edits).pptx",
+    "line": 47
+   },
+   {
+    "file": "MRM Q4 2024 deck.pptx",
+    "line": 47
+   },
+   {
+    "file": "MRM-2023 Annual Mgmt Review FINAL.pptx",
+    "line": 48
+   },
+   {
+    "file": "Mgmt Review Q1 2024.pptx",
+    "line": 48
+   },
+   {
+    "file": "Mgmt Review Q2 2024.pptx",
+    "line": 46
+   }
+  ],
+  "from": "turn 16",
+  "tok": "1,000",
+  "also": [
+   "summary line 93"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "19 :: **The CAPA export is truncated.** The query hit a row cap — 19 records returned, 10 in the file, and there's a line at the bottom saying so that I have never once read before pasting.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Complaint & CAPA Trending 2024 (working).xlsx",
+    "sheet": "2024-07",
+    "a": "H6",
+    "v": "19",
+    "line": 1111
+   },
+   {
+    "file": "Complaint & CAPA Trending 2024 (working).xlsx",
+    "sheet": "2024-07",
+    "a": "H7",
+    "v": "19",
+    "line": 1120
+   },
+   {
+    "file": "Complaint & CAPA Trending 2024 (working).xlsx",
+    "sheet": "Rate calc",
+    "a": "B6",
+    "v": "19",
+    "line": 2166
+   },
+   {
+    "file": "Supplier Scorecard Q3-Q4 KEV.xlsx",
+    "sheet": "Scorecard",
+    "a": "C8",
+    "v": "19",
+    "line": 52
+   }
+  ],
+  "from": "turn 16",
+  "tok": "19",
+  "also": [
+   "summary line 105",
+   "summary line 111"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "91.4 :: **Sources that only exist in email.** Every training compliance percentage on those decks — 91.4, 92.8, 93.1, 94.2 — came from Nina typing a number in an email.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Mgmt Review Q1 2024.pptx",
+    "line": 119
+   }
+  ],
+  "from": "turn 16",
+  "tok": "91.4",
+  "also": [
+   "summary line 112"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "92.8 :: **Sources that only exist in email.** Every training compliance percentage on those decks — 91.4, 92.8, 93.1, 94.2 — came from Nina typing a number in an email.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Mgmt Review Q2 2024.pptx",
+    "line": 115
+   }
+  ],
+  "from": "turn 16",
+  "tok": "92.8",
+  "also": [
+   "summary line 112"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "93.1 :: **Sources that only exist in email.** Every training compliance percentage on those decks — 91.4, 92.8, 93.1, 94.2 — came from Nina typing a number in an email.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRM Q3 2024 deck v2 (JS edits).pptx",
+    "line": 116
+   }
+  ],
+  "from": "turn 16",
+  "tok": "93.1",
+  "also": [
+   "summary line 112"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "94.2 :: **Sources that only exist in email.** Every training compliance percentage on those decks — 91.4, 92.8, 93.1, 94.2 — came from Nina typing a number in an email.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRM Q4 2024 deck.pptx",
+    "line": 111
+   },
+   {
+    "file": "MRM-2023 Annual Mgmt Review FINAL.pptx",
+    "line": 125
+   }
+  ],
+  "from": "turn 16",
+  "tok": "94.2",
+  "also": [
+   "summary line 112"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "11 :: silently produces 11 months of data under a CY2024 label and nothing in the arithmetic looks wrong.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "BSI Surveillance Audit 2025 - Master Tracker_v3_JS.xlsx",
+    "sheet": "FDA Feb - dont delete",
+    "a": "A14",
+    "v": "11",
+    "line": 511
+   },
+   {
+    "file": "Complaint & CAPA Trending 2024 (working).xlsx",
+    "sheet": "Rate calc",
+    "a": "B3",
+    "v": "11",
+    "line": 2151
+   }
+  ],
+  "from": "summary line 90",
+  "tok": "11"
+ },
+ {
+  "fid": "f15",
+  "claim": "RK-2013 :: - **The catalog-number lookup has three unmapped entries.** `RK-2013` (\"NOT MAPPED, showed up Nov. ask Dennis",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Complaint & CAPA Trending 2024 (working).xlsx",
+    "sheet": "Lookup - cat# to family",
+    "a": "A21",
+    "v": "RK-2013",
+    "line": 56
+   },
+   {
+    "file": "Complaint & CAPA Trending 2024 (working).xlsx",
+    "sheet": "Oct 24",
+    "a": "C14",
+    "v": "RK-2013",
+    "line": 1874
+   },
+   {
+    "file": "Complaint & CAPA Trending 2024 (working).xlsx",
+    "sheet": "Oct 24",
+    "a": "C21",
+    "v": "RK-2013",
+    "line": 1937
+   },
+   {
+    "file": "Complaint & CAPA Trending 2024 (working).xlsx",
+    "sheet": "Nov 24",
+    "a": "C8",
+    "v": "RK-2013",
+    "line": 2042
+   }
+  ],
+  "from": "summary line 101",
+  "tok": "RK-2013"
+ },
+ {
+  "fid": "f16",
+  "claim": "SV-7F-118 :: what this is\"), `SV-7F-118`, `IS-6-225`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Complaint & CAPA Trending 2024 (working).xlsx",
+    "sheet": "Lookup - cat# to family",
+    "a": "A22",
+    "v": "SV-7F-118",
+    "line": 58
+   }
+  ],
+  "from": "summary line 102",
+  "tok": "SV-7F-118"
+ },
+ {
+  "fid": "f17",
+  "claim": "IS-6-225 :: what this is\"), `SV-7F-118`, `IS-6-225`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Complaint & CAPA Trending 2024 (working).xlsx",
+    "sheet": "Lookup - cat# to family",
+    "a": "A23",
+    "v": "IS-6-225",
+    "line": 60
+   }
+  ],
+  "from": "summary line 102",
+  "tok": "IS-6-225"
+ },
+ {
+  "fid": "f18",
+  "claim": "MRM-2023 Annual Mgmt Review FINAL.pptx :: - **A number in a signed document is probably wrong.** Slide 12 of `MRM-2023 Annual Mgmt Review FINAL.pptx`",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "MRM-2023 Annual Mgmt Review FINAL.pptx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 115",
+  "tok": "MRM-2023 Annual Mgmt Review FINAL.pptx"
+ },
+ {
+  "fid": "f19",
+  "claim": "1,318 :: carries a field-action unit count with a literal question mark (\"1,318 units?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MRM Q3 2024 deck v2 (JS edits).pptx",
+    "line": 77
+   },
+   {
+    "file": "MRM-2023 Annual Mgmt Review FINAL.pptx",
+    "line": 79
+   }
+  ],
+  "from": "summary line 116",
+  "tok": "1,318"
+ },
+ {
+  "fid": "f20",
+  "claim": "MRM Q3 2024 deck v2 (JS edits).pptx :: also non-conforming (`MRM Q3 2024 deck v2 (JS edits).pptx`).",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "MRM Q3 2024 deck v2 (JS edits).pptx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 124",
+  "tok": "MRM Q3 2024 deck v2 (JS edits).pptx"
+ }
+]

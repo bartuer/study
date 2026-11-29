@@ -1,0 +1,332 @@
+[
+ {
+  "tok": "Sheet1",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".xls",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "NAME_NOT_IN_ALIAS",
+  "from": "turn 3",
+  "why": "ambiguous:273"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RANGE_OVERLAP",
+  "from": "turn 8",
+  "why": "ambiguous:240"
+ },
+ {
+  "tok": "NO_PARITY_MATCH",
+  "from": "turn 8",
+  "why": "ambiguous:193"
+ },
+ {
+  "tok": "NAME_NOT_IN_ALIAS: STONEGATE PKWY",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OUTSIDE_PARCEL",
+  "from": "turn 8",
+  "why": "ambiguous:807"
+ },
+ {
+  "tok": "CHECKED",
+  "from": "turn 8",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "OUTSIDE_PARCEL",
+  "from": "turn 9",
+  "why": "ambiguous:807"
+ },
+ {
+  "tok": "2,300",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "@ellsworthcounty.gov.us",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "\\\\ecfs02\\gisdata\\Addressing\\",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OUTSIDE_PARCEL",
+  "from": "turn 12",
+  "why": "ambiguous:807"
+ },
+ {
+  "tok": "DANGLE",
+  "from": "turn 12",
+  "why": "ambiguous:464"
+ },
+ {
+  "tok": "NAME_NOT_IN_ALIAS",
+  "from": "turn 12",
+  "why": "ambiguous:273"
+ },
+ {
+  "tok": "RANGE_GAP",
+  "from": "turn 12",
+  "why": "ambiguous:170"
+ },
+ {
+  "tok": "170",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "- Copy",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "NG911_ERROR_REPORT_..._2024Q1_...xlsx",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "- Copy",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "fix type / done / note",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "300",
+  "from": "turn 14",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "bulk?",
+  "from": "turn 14",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "3,160",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "300",
+  "from": "turn 15",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.8",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OUTSIDE_PARCEL",
+  "from": "turn 16",
+  "why": "ambiguous:807"
+ },
+ {
+  "tok": "NAME_NOT_IN_ALIAS",
+  "from": "turn 16",
+  "why": "ambiguous:273"
+ },
+ {
+  "tok": "NULL_ATTRIBUTE",
+  "from": "turn 16",
+  "why": "ambiguous:654"
+ },
+ {
+  "tok": "RANGE_GAP",
+  "from": "turn 16",
+  "why": "ambiguous:170"
+ },
+ {
+  "tok": "170",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CHECKED",
+  "from": "turn 16",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "DANGLE",
+  "from": "turn 16",
+  "why": "ambiguous:464"
+ },
+ {
+  "tok": "NULL_ATTRIBUTE",
+  "from": "turn 17",
+  "why": "ambiguous:654"
+ },
+ {
+  "tok": "- Copy",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "addr_qc_errors_*.csv",
+  "from": "summary line 73",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OID",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LOCATION_X/Y",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LONGITUDE/LATITUDE",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.8",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "700",
+  "from": "summary line 81",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "OUTSIDE_PARCEL",
+  "from": "summary line 84",
+  "why": "ambiguous:807"
+ },
+ {
+  "tok": "NAME_NOT_IN_ALIAS",
+  "from": "summary line 85",
+  "why": "ambiguous:273"
+ },
+ {
+  "tok": "NULL_ATTRIBUTE",
+  "from": "summary line 86",
+  "why": "ambiguous:654"
+ },
+ {
+  "tok": "VALUE",
+  "from": "summary line 86",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "FATAL ONLY",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RANGE_GAP",
+  "from": "summary line 99",
+  "why": "ambiguous:170"
+ },
+ {
+  "tok": "170",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CHECKED",
+  "from": "summary line 101",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "3,160",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3,100",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RDCLASS",
+  "from": "summary line 106",
+  "why": "ambiguous:100"
+ },
+ {
+  "tok": "DANGLE",
+  "from": "summary line 109",
+  "why": "ambiguous:464"
+ },
+ {
+  "tok": "VALUE",
+  "from": "summary line 109",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "NAME_NOT_IN_ALIAS",
+  "from": "summary line 122",
+  "why": "ambiguous:273"
+ },
+ {
+  "tok": "RANGE_OVERLAP",
+  "from": "summary line 127",
+  "why": "ambiguous:240"
+ },
+ {
+  "tok": "NO_PARITY_MATCH",
+  "from": "summary line 127",
+  "why": "ambiguous:193"
+ },
+ {
+  "tok": "VALUE",
+  "from": "summary line 131",
+  "why": "ambiguous:9"
+ }
+]

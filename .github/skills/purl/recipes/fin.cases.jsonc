@@ -1,0 +1,244 @@
+{
+ "fin_svb": {
+  "files": {
+   "fed_svb_review_20230428.pdf": "https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf",
+   "gao_23_106736.pdf": "https://www.gao.gov/assets/gao-23-106736.pdf",
+   "sivb_10k_fy2022.htm": "https://www.sec.gov/Archives/edgar/data/719739/000071973923000021/sivb-20221231.htm",
+   "sivb_8k_20230308_ex991_strategic_actions.htm": "https://www.sec.gov/Archives/edgar/data/719739/000119312523064680/d430920dex991.htm",
+   "sivb_8k_20230308_ex992_mid_quarter.htm": "https://www.sec.gov/Archives/edgar/data/719739/000119312523064680/d430920dex992.htm"
+  },
+  "xbrl": {
+   "cik": "0000719739",
+   "tag": "sivb",
+   "concepts": [
+    "Assets",
+    "CashAndCashEquivalentsAtCarryingValue",
+    "AvailableForSaleSecuritiesDebtSecurities",
+    "HeldToMaturitySecurities",
+    "HeldToMaturitySecuritiesFairValue",
+    "HeldToMaturitySecuritiesAccumulatedUnrecognizedHoldingLoss",
+    "Deposits",
+    "NoninterestBearingDepositLiabilities",
+    "InterestBearingDepositLiabilities",
+    "ShortTermBorrowings",
+    "LongTermDebt",
+    "StockholdersEquity"
+   ],
+   "unit": "USD",
+   "form": "10-K",
+   "years": [
+    2017,
+    2022
+   ],
+   "round": 0,
+   "fy_start": false
+  }
+ },
+ "fin_luckin": {
+  "files": {
+   "sec_complaint_luckin_2020_319.pdf": "https://www.sec.gov/files/litigation/complaints/2020/comp-pr2020-319.pdf",
+   "sec_press_2020_319.htm": "https://www.sec.gov/news/press-release/2020-319",
+   "lk_6k_2019q2_results_ex991.htm": "https://www.sec.gov/Archives/edgar/data/1767582/000110465919045718/a19-17116_1ex99d1.htm",
+   "lk_6k_2019q3_results_ex991.htm": "https://www.sec.gov/Archives/edgar/data/1767582/000110465919065621/a19-23472_1ex99d1.htm",
+   "lk_6k_20200402_internal_investigation_ex991.htm": "https://www.sec.gov/Archives/edgar/data/1767582/000110465920042189/a20-14831_1ex99d1.htm",
+   "lk_6k_20200701_ex991.htm": "https://www.sec.gov/Archives/edgar/data/1767582/000110465920079446/a20-23914_1ex99d1.htm",
+   "lk_6ka_20210630_restated_ex991.htm": "https://www.sec.gov/Archives/edgar/data/1767582/000110465921087175/a20-39345_1ex99d1.htm",
+   "lk_20f_fy2019_restated.htm": "https://www.sec.gov/Archives/edgar/data/1767582/000110465921087180/a20-36633_120f.htm",
+   "lk_424b4_202001_ads_notes.htm": "https://www.sec.gov/Archives/edgar/data/1767582/000104746920000183/a2240425z424b4.htm"
+  },
+  "xbrl": {
+   "cik": "0001767582",
+   "tag": "luckin",
+   "concepts": [
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "OperatingIncomeLoss",
+    "NetIncomeLossAvailableToCommonStockholdersBasic",
+    "StockholdersEquity",
+    "CashAndCashEquivalentsAtCarryingValue",
+    "ProceedsFromConvertibleDebt"
+   ],
+   "unit": "CNY",
+   "form": "20-F",
+   "years": [
+    2018,
+    2022
+   ],
+   "round": 1,
+   "fy_start": true
+  },
+  "ocr": [
+   "sec_complaint_luckin_2020_319.pdf"
+  ]
+ },
+ "fin_thurrock": {
+  "files": {
+   "bvi_report_20230519.pdf": "https://assets.publishing.service.gov.uk/media/6489dc31b32b9e0012a967e7/Thurrock_Best_Value_Inspection_report_19_May_2023.pdf",
+   "bvi_update_letter_202301.pdf": "https://assets.publishing.service.gov.uk/media/63cec1728fa8f53fe0ffe9fc/BVI_Thurrock_SoS_update_letter.pdf",
+   "explanatory_memo_20220902.pdf": "https://assets.publishing.service.gov.uk/media/6312008b8fa8f5578e5dc782/Thurrock_-_Explanatory_Memorandum.pdf",
+   "commissioners_r1_202301.pdf": "https://assets.publishing.service.gov.uk/media/63cebf0ae90e071ba7b41d41/Thurrock_Commissioner_First_Report.pdf",
+   "commissioners_r2_202310.pdf": "https://assets.publishing.service.gov.uk/media/651d843cbef218000e6ded94/Thurrock_Commissioners_Second_Report.pdf",
+   "commissioners_r3_202401.pdf": "https://assets.publishing.service.gov.uk/media/65e882823649a20011ed635f/Thurrock_Commissioners_Third_Report_January_2024.pdf",
+   "commissioners_r4_202503.pdf": "https://assets.publishing.service.gov.uk/media/67c96378d0fba2f1334cf2df/Thurrock_CounciL_Commissioners__fourth_report.pdf",
+   "commissioners_r5_202505.pdf": "https://assets.publishing.service.gov.uk/media/6853ed0b1203c00468ba2afd/Thurrock_Council_-_Commissioners__5th_Report_-_May_2025.pdf",
+   "commissioners_r6_202511.pdf": "https://assets.publishing.service.gov.uk/media/697106732b64f0e8c32e3479/Thurrock_Council_-_Commissioners__6th_report_-_November_2025.pdf",
+   "efs_request_2023_24.pdf": "https://assets.publishing.service.gov.uk/media/6400a075d3bf7f564ee6bae6/Thurrock_Council_-_EFS_request_23-24.pdf",
+   "soa_2016_17.pdf": "https://www.thurrock.gov.uk/sites/default/files/assets/documents/acco_2017_annual_accounts_v02.pdf",
+   "soa_2017_18.pdf": "https://www.thurrock.gov.uk/sites/default/files/assets/documents/acco_2018_annual_accounts_v02.pdf",
+   "soa_2018_19.pdf": "https://www.thurrock.gov.uk/sites/default/files/assets/documents/acco_2019_annual_accounts_v04.pdf",
+   "soa_2019_20.pdf": "https://www.thurrock.gov.uk/sites/default/files/assets/documents/acco_2020_annual_accounts_v02.pdf",
+   "soa_2020_21_draft.pdf": "https://www.thurrock.gov.uk/sites/default/files/assets/documents/draft_acco_2021_annual_accounts_v02.pdf",
+   "soa_2021_22_draft.pdf": "https://www.thurrock.gov.uk/sites/default/files/assets/documents/thurrock_council_draft_accounts_2021-22.pdf",
+   "soa_2022_23_draft.pdf": "https://www.thurrock.gov.uk/sites/default/files/assets/documents/thurrock_council_draft_accounts_2022-23_final.pdf",
+   "soa_2023_24.pdf": "https://www.thurrock.gov.uk/sites/default/files/assets/documents/thurrock_council_statement_of_accounts_2023-24.pdf"
+  },
+  "mhclg_ods": "https://assets.publishing.service.gov.uk/media/6a85a7a61b45e4e555421ec6/Q1_2026_27_Borrowing_and_Investment_Live_Table.ods"
+ },
+ "fin_wirecard": {
+  "files": {
+   "wdi_annual_report_2016.pdf": "https://wirecard.com/wp-content/uploads/2020/12/Annual-Report-2016.pdf",
+   "wdi_annual_report_2017.pdf": "https://wirecard.com/wp-content/uploads/2020/12/Annual-Report-2017.pdf",
+   "wdi_annual_report_2018.pdf": "https://wirecard.com/wp-content/uploads/2020/12/Annual-Report-2018.pdf",
+   "wdi_half_year_2018.pdf": "https://wirecard.com/wp-content/uploads/2020/12/Half-yearly-financial-report-2018.pdf",
+   "wdi_half_year_2019.pdf": "https://wirecard.com/wp-content/uploads/2020/12/Half-yearly-financial-report-2019.pdf",
+   "wdi_q3_2019_release_de.pdf": "https://wirecard.com/wp-content/uploads/2020/11/Q3_2019_Release_D_Master_websecured.pdf",
+   "kpmg_special_audit_20200427_en.pdf": "http://web.archive.org/web/20200505103925id_/https://www.wirecard.com/uploads/Bericht_Sonderpruefung_KPMG_EN_200501_Disclaimer.pdf",
+   "kpmg_special_audit_20200427_de.pdf": "http://web.archive.org/web/20200428084857id_/https://www.wirecard.com/uploads/Bericht_Sonderpruefung_KPMG.pdf",
+   "wdi_kpmg_key_aspects_20200503_en.pdf": "http://web.archive.org/web/20200618100855id_/https://www.wirecard.com/uploads/statement_2020_05_03_EN_KPMG_Key_aspects.pdf",
+   "bundestag_19_30900_inquiry_report.pdf": "https://dserver.bundestag.de/btd/19/309/1930900.pdf"
+  },
+  "pdf_eof_retry": true
+ },
+ "fin_nikola": {
+  "files": {
+   "sec_v_milton_complaint_20210729.pdf": "https://www.sec.gov/files/litigation/complaints/2021/comp-pr2021-141.pdf",
+   "sec_nikola_order_33-11018_20211221.pdf": "https://www.sec.gov/files/litigation/admin/2021/33-11018.pdf",
+   "us_v_milton_doc001_indictment_20210728.pdf": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.564175/gov.uscourts.nysd.564175.1.0_1.pdf",
+   "us_v_milton_doc123_superseding_s1_20220622.pdf": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.564175/gov.uscourts.nysd.564175.123.0.pdf",
+   "us_v_milton_doc213_verdict_20221017.pdf": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.564175/gov.uscourts.nysd.564175.213.0.pdf",
+   "us_v_milton_doc286_newtrial_opinion_20230830.pdf": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.564175/gov.uscourts.nysd.564175.286.0.pdf",
+   "us_v_milton_doc327_judgment_20240117.pdf": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.564175/gov.uscourts.nysd.564175.327.0.pdf",
+   "us_v_milton_doc361_restitution_letter_20250314.pdf": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.564175/gov.uscourts.nysd.564175.361.0.pdf",
+   "nkla_10q_q3_2020.htm": "https://www.sec.gov/Archives/edgar/data/1731289/000173128920000069/nkla-20200930.htm",
+   "nkla_10k_fy2020.htm": "https://www.sec.gov/Archives/edgar/data/1731289/000173128921000006/nkla-20201231.htm",
+   "nkla_10k_fy2021.htm": "https://www.sec.gov/Archives/edgar/data/1731289/000173128922000016/nkla-20211231.htm"
+  },
+  "xbrl": {
+   "cik": "0001731289",
+   "tag": "nkla",
+   "concepts": [
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "CostOfRevenue",
+    "ResearchAndDevelopmentExpense",
+    "SellingGeneralAndAdministrativeExpense",
+    "ShareBasedCompensation",
+    "OperatingIncomeLoss",
+    "NetIncomeLoss",
+    "PaymentsToAcquireOtherPropertyPlantAndEquipment",
+    "PaymentsToAcquirePropertyPlantAndEquipment",
+    "CashAndCashEquivalentsAtCarryingValue",
+    "Assets",
+    "StockholdersEquity",
+    "InventoryNet"
+   ],
+   "unit": "USD",
+   "form": "10-K",
+   "years": [
+    2018,
+    2022
+   ],
+   "round": 1,
+   "fy_start": true
+  }
+ },
+ "fin_ftx": {
+  "files": {
+   "sec_complaint_sbf.pdf": "https://www.sec.gov/files/litigation/complaints/2022/comp-pr2022-219.pdf",
+   "sec_complaint_ellison_wang.pdf": "https://www.sec.gov/files/litigation/complaints/2022/comp-pr2022-234.pdf",
+   "cftc_complaint_ftx.pdf": "https://www.cftc.gov/media/7986/enfftxtradingcomplaint121322/download",
+   "sdny_indictment_sbf.pdf": "https://www.justice.gov/usao-sdny/press-release/file/1557571/download"
+  },
+  "wayback": true
+ },
+ "fin_carillion": {
+  "files": {
+   "parl_joint_report_769.pdf": "https://publications.parliament.uk/pa/cm201719/cmselect/cmworpen/769/769.pdf",
+   "nao_carillion_2018.pdf": "https://www.nao.org.uk/wp-content/uploads/2018/06/Investigation-into-the-governments-handling-of-the-collapse-of-Carillion.pdf",
+   "fca_final_notice.pdf": "https://www.fca.org.uk/publication/final-notices/carillion-plc-in-liquidation-2026.pdf"
+  },
+  "wayback": true
+ },
+ "fin_theranos": {
+  "files": {
+   "sec_complaint_holmes.pdf": "https://www.sec.gov/litigation/complaints/2018/comp-pr2018-41-theranos-holmes.pdf",
+   "sec_complaint_balwani.pdf": "https://www.sec.gov/litigation/complaints/2018/comp-pr2018-41-balwani.pdf",
+   "sec_lr24069.htm": "https://www.sec.gov/litigation/litreleases/2018/lr24069.htm"
+  },
+  "wayback": true
+ },
+ "fin_archegos": {
+  "files": {
+   "sec_complaint_hwang.pdf": "https://www.sec.gov/litigation/complaints/2022/comp-pr2022-70.pdf",
+   "fed_cs_order_2023.pdf": "https://www.federalreserve.gov/newsevents/pressreleases/files/enf20230724a1.pdf",
+   "cs_special_committee_report.pdf": "https://web.archive.org/web/20210729063955id_/https://www.credit-suisse.com/media/assets/corporate/docs/about-us/investor-relations/financial-disclosures/results/csg-special-committee-bod-report-archegos.pdf",
+   "cs_20f_fy2022.htm": "https://www.sec.gov/Archives/edgar/data/1053092/000137036823000026/cs-20221231.htm"
+  },
+  "wayback": true
+ },
+ "fin_boeing": {
+  "files": {
+   "doj_dpa_2021.pdf": "https://www.justice.gov/opa/press-release/file/1351336/download",
+   "sec_order_2022.pdf": "https://www.sec.gov/litigation/admin/2022/33-11105.pdf",
+   "ba_10k_fy2019.htm": "https://www.sec.gov/Archives/edgar/data/12927/000001292720000014/a201912dec3110k.htm",
+   "ba_10k_fy2020.htm": "https://www.sec.gov/Archives/edgar/data/12927/000001292721000011/ba-20201231.htm"
+  },
+  "xbrl": {
+   "cik": "0000012927",
+   "tag": "ba",
+   "concepts": [
+    "Revenues",
+    "OperatingIncomeLoss",
+    "NetIncomeLoss",
+    "CashAndCashEquivalentsAtCarryingValue",
+    "StockholdersEquity",
+    "ResearchAndDevelopmentExpense"
+   ],
+   "unit": "USD",
+   "form": "10-K",
+   "years": [
+    2017,
+    2022
+   ],
+   "round": 1,
+   "fy_start": true
+  },
+  "wayback": true
+ },
+ "fin_greensill": {
+  "files": {
+   "finma_greensill_pr_20230228.pdf": "https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/8news/medienmitteilungen/2023/02/20230228-mm-greensill.pdf?sc_lang=en&hash=4B2C2D09A4369C7957F1999F61CE23F1",
+   "finma_cs_crisis_report_2023.pdf": "https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/myfinma/finma-publikationen/cs-bericht/20231219-finma-bericht-cs.pdf?sc_lang=en&hash=3F13A6D9398F2F55B90347A64E269F44"
+  },
+  "wayback": true
+ },
+ "fin_evergrande": {
+  "files": {
+   "evergrande_ar2021.pdf": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0830/2023083002315.pdf",
+   "hk_winding_up_2024.docx": "https://legalref.judiciary.hk/doc/judg/word/vetted/other/en/2022/HCCW000220_2022.docx"
+  },
+  "wayback": true
+ },
+ "fin_woking": {
+  "files": {
+   "woking_s114_2023.pdf": "https://www.woking.gov.uk/sites/default/files/2025-04/S114%20Notice%20Final%20070623%20.pdf",
+   "woking_vfm_gt_2023.pdf": "https://www.woking.gov.uk/sites/default/files/documents/Council/Woking%20BC%20VFM%20work%20following%20the%20S114%20Notice%20FINAL%20050723.pdf"
+  },
+  "wayback": true
+ },
+ "fin_croydon": {
+  "files": {
+   "croydon_ripi_2020.pdf": "https://democracy.croydon.gov.uk/documents/s45002/Appendix%203%20OPEN%20Report%20in%20the%20Public%20Interest%20-%20Oct%202020.pdf",
+   "croydon_ripi_council_report.pdf": "https://democracy.croydon.gov.uk/documents/s25934/4.%20RIPI%20report%20to%20Council%20v2.7.pdf"
+  },
+  "wayback": true
+ }
+}

@@ -1,0 +1,150 @@
+[
+ {
+  "fid": "f1",
+  "claim": "22 :: It only has the first 22 rows because I got interrupted.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "INV 41883.pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 2",
+  "tok": "22",
+  "also": [
+   "turn 9",
+   "turn 11",
+   "turn 13",
+   "turn 14",
+   "turn 16",
+   "turn 21",
+   "summary line 59",
+   "summary line 60",
+   "summary line 69",
+   "summary line 70",
+   "summary line 71",
+   "summary line 74",
+   "summary line 75",
+   "summary line 80",
+   "summary line 81"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "52 :: For `## Prompt`: what you would *actually type* at 9:52 on a Thursday with Angie's email in front of you.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "folders.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 16",
+  "tok": "52"
+ },
+ {
+  "fid": "f3",
+  "claim": "Supply Order Tracking 2024.xlsx :: **Who/what:** Office administrator at a small CPA firm, running biweekly supply ordering out of `Supply Order Tracking 2024.xlsx` on a mapped S: drive (not cloud).",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Supply Order Tracking 2024.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 21",
+  "tok": "Supply Order Tracking 2024.xlsx"
+ },
+ {
+  "fid": "f4",
+  "claim": "INV 41883.pdf :: string \"Vantage\" misses `INV 41883.pdf` entirely — this is precisely why her own search failed.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "INV 41883.pdf",
+    "line": 2
+   }
+  ],
+  "from": "summary line 57",
+  "tok": "INV 41883.pdf"
+ },
+ {
+  "fid": "f5",
+  "claim": "Supply Order Tracking 2024 - Copy.xlsx :: - **There is a near-identical decoy workbook.** `Supply Order Tracking 2024 - Copy.xlsx` (desktop",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Supply Order Tracking 2024 - Copy.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 64",
+  "tok": "Supply Order Tracking 2024 - Copy.xlsx"
+ },
+ {
+  "fid": "f6",
+  "claim": "Last count 11/12 :: Inventory Count tabs; a header still reading `Last count 11/12` that is actually the 3/4 figures;",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Supply Order Tracking 2024.xlsx",
+    "sheet": "Inventory Count",
+    "a": "F4",
+    "v": "Last count 11/12",
+    "line": 11
+   },
+   {
+    "file": "Supply Order Tracking 2024.xlsx",
+    "sheet": "Inventory Count (2)",
+    "a": "F4",
+    "v": "Last count 11/12",
+    "line": 437
+   }
+  ],
+  "from": "summary line 99",
+  "tok": "Last count 11/12"
+ },
+ {
+  "fid": "f7",
+  "claim": "=SUM(E13:E19) :: dates stored as text like `3/4/25`; a hard-coded `=SUM(E13:E19)` \"YTD 2025\" that does not cover the",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "Supply Order Tracking 2024.xlsx",
+    "sheet": "Order Log",
+    "a": "E22",
+    "v": "=SUM(E13:E19)",
+    "line": 770,
+    "f": "SUM(E13:E19)"
+   }
+  ],
+  "from": "summary line 101",
+  "tok": "=SUM(E13:E19)",
+  "also": [
+   "tool_call 1"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "3/4/25 :: dates stored as text like `3/4/25`; a hard-coded `=SUM(E13:E19)` \"YTD 2025\" that does not cover the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Supply Order Tracking 2024.xlsx",
+    "sheet": "Order Log",
+    "a": "A18",
+    "v": "3/4/25",
+    "line": 758
+   },
+   {
+    "file": "Supply Order Tracking 2024.xlsx",
+    "sheet": "Order Log",
+    "a": "A19",
+    "v": "3/4/25",
+    "line": 765
+   }
+  ],
+  "from": "summary line 101",
+  "tok": "3/4/25"
+ }
+]

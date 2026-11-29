@@ -1,0 +1,5 @@
+{"terms":["BC-3"],"tables":[
+ {"table":"bearcr_q3_2024_awqms_upload_v3_csv","where":"TRIM(t.monitoringlocationidentifier) IN ('BC3','BC-3') AND t.activitystartdate BETWEEN '2024-08-01' AND '2024-09-30'","cols":["monitoringlocationidentifier","activitystartdate","characteristicname","resultmeasurevalue"]},
+ {"table":"bearcr_nutrients_q3_2024_working_v4_jt_xlsx_edd_paste","where":"TRIM(t.locid) IN ('BC3','BC-3') AND substr(t.sampledate,1,10) BETWEEN '2024-08-01' AND '2024-09-30'","cols":["lab_sample_id","locid","sampledate","paramcode","result"]}],
+ "on":[{"a":"bearcr_q3_2024_awqms_upload_v3_csv.monitoringlocationidentifier","b":"bearcr_nutrients_q3_2024_working_v4_jt_xlsx_edd_paste.locid"},
+       {"a":"bearcr_q3_2024_awqms_upload_v3_csv.activitystartdate","b":"bearcr_nutrients_q3_2024_working_v4_jt_xlsx_edd_paste.sampledate"}]}

@@ -1,0 +1,397 @@
+[
+ {
+  "tok": "DOCK SCHEDULE WK 10-13.xlsx",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "turn 5",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "24",
+  "from": "turn 10",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "22",
+  "from": "turn 10",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "17",
+  "from": "turn 10",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "24",
+  "from": "turn 11",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "20",
+  "from": "turn 11",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "19",
+  "from": "turn 11",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "20",
+  "from": "turn 11",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "24",
+  "from": "turn 15",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "22",
+  "from": "turn 16",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "17",
+  "from": "turn 16",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "22",
+  "from": "turn 16",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "20",
+  "from": "turn 16",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "19",
+  "from": "turn 16",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "turn 18",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "19",
+  "from": "turn 18",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "18",
+  "from": "turn 18",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "paste",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "QTY REC'D",
+  "from": "turn 18",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "22",
+  "from": "turn 18",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "20",
+  "from": "turn 18",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "19",
+  "from": "turn 18",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "22",
+  "from": "summary line 60",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "17",
+  "from": "summary line 71",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "22",
+  "from": "summary line 71",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "S88…",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 83",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 83",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 83",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 83",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": ". 2025:",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 84",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 84",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 84",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 84",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 84",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 84",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 84",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 84",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OSD",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "VENDOR CONTACTS",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TOTALS",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TATE & LYLE",
+  "from": "summary line 88",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "tate lyle",
+  "from": "summary line 88",
+  "why": "ambiguous:23"
+ },
+ {
+  "tok": "ARDENT MILLS",
+  "from": "summary line 89",
+  "why": "ambiguous:25"
+ },
+ {
+  "tok": "Ardent",
+  "from": "summary line 89",
+  "why": "ambiguous:25"
+ },
+ {
+  "tok": "ardent mills inc",
+  "from": "summary line 89",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "Midwest Pkg",
+  "from": "summary line 90",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "MIDWEST PACKAGING",
+  "from": "summary line 90",
+  "why": "ambiguous:27"
+ },
+ {
+  "tok": "QTY REC'D",
+  "from": "summary line 91",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "44124990",
+  "from": "summary line 93",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "summary line 94",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "19",
+  "from": "summary line 94",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 104",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "TOTES",
+  "from": "summary line 104",
+  "why": "ambiguous:90"
+ },
+ {
+  "tok": "QTY REC'D",
+  "from": "summary line 105",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "11",
+  "from": "summary line 107",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 109",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "=SUM(E5:E11)",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=E6*F6",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=E7*F7",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=E8*F8",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=E9*F9",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=E10*F10",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=E11*F11",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G6:G12)",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ }
+]

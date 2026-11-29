@@ -1,0 +1,437 @@
+[
+ {
+  "tok": "A743/A747",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "quotes paste",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "22",
+  "from": "turn 3",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "4530 DO NOT USE",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4530b",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4501",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "96",
+  "from": "turn 6",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "4471",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4471",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "96",
+  "from": "turn 7",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "23",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "27",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "96",
+  "from": "turn 8",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "3460",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3244",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3210",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "L:\\Engineering\\Materials\\JT working",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(2)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PartCostMethodDetail_4820116_20240928",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Copy of 316L exposure Apr2022 JT (RCastro)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3460",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Copy of surcharge tracker (Ruiz)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HB QF-118",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "G48 coupon log",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4488-01 FAI dim results",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "L:\\...\\JT working",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Alloy_Comparison_MASTER",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Copy of surcharge tracker",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "G48 coupon log",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Eng quote cost sheets 2024",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".msg",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".eml",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FW Atlas allocation notice - 2205 2507 need by Fri.eml",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "96",
+  "from": "turn 16",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "4.85",
+  "from": "turn 16",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "5.11",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "fcst paste",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3244",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3460",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4471",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3460",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Part Cost & Method Detail*.xlsx",
+  "from": "summary line 51",
+  "why": "unresolved"
+ },
+ {
+  "tok": "'0.1500'",
+  "from": "summary line 54",
+  "why": "unresolved"
+ },
+ {
+  "tok": "'4.20'",
+  "from": "summary line 54",
+  "why": "unresolved"
+ },
+ {
+  "tok": "'30.07'",
+  "from": "summary line 54",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Qty/Par: 6.200000  UOM: LB",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Last PO Cost: ...",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.50",
+  "from": "summary line 62",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "summary line 62",
+  "why": "ambiguous:23"
+ },
+ {
+  "tok": "last recost 04/01/2023",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "96",
+  "from": "summary line 64",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "96",
+  "from": "summary line 64",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "Std Unit Cost",
+  "from": "summary line 65",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Last PO Cost",
+  "from": "summary line 65",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4.85",
+  "from": "summary line 65",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "5.11",
+  "from": "summary line 65",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.95",
+  "from": "summary line 65",
+  "why": "ambiguous:59"
+ },
+ {
+  "tok": "4.22",
+  "from": "summary line 65",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3244",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "fcst paste",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3244",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3355",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4501",
+  "from": "summary line 95",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4530b",
+  "from": "summary line 95",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$/lb",
+  "from": "summary line 96",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "Rough wt",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Material $",
+  "from": "summary line 96",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "4471",
+  "from": "summary line 97",
+  "why": "unresolved"
+ },
+ {
+  "tok": "96",
+  "from": "summary line 97",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "4530 DO NOT USE",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2023 leftovers",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet3",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "old ceramic screen 2019",
+  "from": "summary line 106",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Part Cost & Method Detail(n).xlsx",
+  "from": "summary line 107",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B5*B6",
+  "from": "tool_call 2",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "=B13*B14",
+  "from": "tool_call 2",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "=B5*B6",
+  "from": "tool_call 5",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "=B8*B9",
+  "from": "tool_call 5",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "=B7+B10+B11",
+  "from": "tool_call 5",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "=B13*B14",
+  "from": "tool_call 5",
+  "why": "ambiguous:13"
+ }
+]

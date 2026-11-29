@@ -1,0 +1,387 @@
+[
+ {
+  "tok": "1.5",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D13-O72-O97",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$122K",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_LY_",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LD24 email copy deck FINAL v4",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY22-FY23",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24!C5",
+  "from": "summary line 65",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY23 (old)",
+  "from": "summary line 70",
+  "why": "unresolved"
+ },
+ {
+  "tok": "M19",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "I27",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "50",
+  "from": "summary line 99",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "50",
+  "from": "summary line 99",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "50",
+  "from": "summary line 100",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "50",
+  "from": "summary line 100",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "50",
+  "from": "summary line 101",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "50",
+  "from": "summary line 101",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "FY24!A30",
+  "from": "summary line 117",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 Mem Day",
+  "from": "summary line 119",
+  "why": "unresolved"
+ },
+ {
+  "tok": "D24",
+  "from": "summary line 120",
+  "why": "unresolved"
+ },
+ {
+  "tok": "D23",
+  "from": "summary line 121",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D13-O72-O97",
+  "from": "summary line 125",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Store List",
+  "from": "summary line 134",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(O4:O50)",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D8/D6",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D14/D8",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(O56:O102)",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(P56:P102)",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D13-D14",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D15/D14",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D13-O69-O93",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D14-P69-P93",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D19-D20",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D21/D20",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(P4:P50)",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D25:D29)",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D30/D21",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D21/(D25+D26+D27)",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=(D25+D26+D27)/D8",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D41-D29",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(O4:O50)",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D8/D6",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D13/D8",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(O56:O102)",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(P56:P102)",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D13-D14",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D15/D14",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D13-O69-O93",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D14-P69-P93",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D19-D20",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D21/D20",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(P4:P50)",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D25:D29)",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D30/D21",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D21/(D25+D26+D27)",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=(D25+D26+D27)/D8",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D41-D29",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D13-O72-O97",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D14-P72-P97",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D11-D12",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D13/D12",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D17:D20)",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D21/D13",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D13/(D17+D18+D19)",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D13-O72-O97",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D14-P72-P97",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ }
+]

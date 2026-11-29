@@ -1,0 +1,25 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f4"
+   ],
+   "query": "Should I include the billing checklist NEW.xlsx file when pulling costs for the Alvarez settlement?",
+   "why": "Tests whether user knows to exclude billing checklist NEW.xlsx - it's in the Billing root and has nothing to do with costs."
+  },
+  {
+   "fids": [
+    "f2"
+   ],
+   "query": "I see Costs Advanced 2023 SD.xlsx and Costs Advanced 2023 SD - OLD.xlsx - do I need both files for the 2023 cost sheets?",
+   "why": "Tests whether user correctly identifies the OLD file as a trap - it's a copy someone made that should be avoided."
+  },
+  {
+   "fids": [
+    "f3"
+   ],
+   "query": "There's a $750 charge mentioned in the RE Alvarez mediation email from 10-24 - should I include that in the cost detail?",
+   "why": "Tests whether user recognizes the $750 is in the user's own message underneath, not in the request itself - requires careful reading of email threads."
+  }
+ ]
+}

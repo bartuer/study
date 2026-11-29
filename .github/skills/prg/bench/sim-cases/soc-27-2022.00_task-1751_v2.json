@@ -1,0 +1,68 @@
+{
+  "id": "soc-27-2022.00_task-1751_v2",
+  "corpus_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-27-2022.00_task-1751_v2",
+  "query": "Tuesday 12/10, snow makeup game against Balfour at 7:00 that night, practice at 3:30. We played\nNorthview the Friday before, I have no film on Balfour, and there is no Balfour tab in this\nseason's workbook. I'm sitting in Word with last February's Balfour one-pager open, about to\nSave-As and type over it, which is what I did and it's how a graduated player ended up on a\nhandout in front of my team.\n\nFor each c in \"SCOUTING 24-25-DESKTOP-4K9J2L1.xlsx\" [vs Northview 12-6], total the ppg values from \"SCOUTING 24-25.xlsx\" [vs Northview 12-6] for that c, and put the total next to it.",
+  "expected": {
+    "chain": "bin2md --corpus -> schema.prg.json .fk[].join -> bin2md --query (rowid, JOIN + CAST aggregate) -> addressed cells",
+    "join": {
+      "L": "scouting_24_25_desktop_4k9j2l1_xlsx_vs_northview_12_6",
+      "file": "SCOUTING 24-25-DESKTOP-4K9J2L1.xlsx",
+      "sheet": "vs Northview 12-6",
+      "key": "c",
+      "R": "scouting_24_25_xlsx_vs_northview_12_6",
+      "rfile": "SCOUTING 24-25.xlsx",
+      "rsheet": "vs Northview 12-6",
+      "rkey": "c",
+      "num": "ppg",
+      "jaccard": 0.895,
+      "shared": 17
+    },
+    "sql": "SELECT l.rowid AS _row, l.\"c\" AS \"c\", SUM(CAST(r.\"ppg\" AS REAL)) AS agg, COUNT(r.rowid) AS n FROM \"scouting_24_25_desktop_4k9j2l1_xlsx_vs_northview_12_6\" l JOIN \"scouting_24_25_xlsx_vs_northview_12_6\" r ON TRIM(l.\"c\") = TRIM(r.\"c\") WHERE r.\"ppg\" IS NOT NULL GROUP BY l.rowid ORDER BY l.rowid",
+    "sheet": "vs Northview 12-6",
+    "file": "SCOUTING 24-25-DESKTOP-4K9J2L1.xlsx",
+    "gold": [
+      {
+        "row": 1,
+        "a": "A4",
+        "key": "12",
+        "agg": 16.8,
+        "n": 1
+      },
+      {
+        "row": 2,
+        "a": "A5",
+        "key": "21",
+        "agg": 12.1,
+        "n": 1
+      },
+      {
+        "row": 3,
+        "a": "A6",
+        "key": "40",
+        "agg": 9.4,
+        "n": 1
+      },
+      {
+        "row": 4,
+        "a": "A7",
+        "key": "4",
+        "agg": 4.2,
+        "n": 1
+      },
+      {
+        "row": 5,
+        "a": "A8",
+        "key": "23",
+        "agg": 5.5,
+        "n": 1
+      },
+      {
+        "row": 6,
+        "a": "A9",
+        "key": "33",
+        "agg": 1.0,
+        "n": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,212 @@
+[
+ {
+  "tok": "15",
+  "from": "turn 1",
+  "why": "ambiguous:49"
+ },
+ {
+  "tok": "121",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TRIM(D2)",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TRIM(B2)",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TRIM(A2)",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "fix_name",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$214",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4200",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4410",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$350",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$350",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$2,550",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15",
+  "from": "turn 10",
+  "why": "ambiguous:49"
+ },
+ {
+  "tok": ".pptx",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "121",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_v2_FINAL",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_FINAL_FINAL",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$2,550",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "{\"ImportId\":...}",
+  "from": "summary line 107",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Finished=False",
+  "from": "summary line 108",
+  "why": "unresolved"
+ },
+ {
+  "tok": "@stanhopemed.com",
+  "from": "summary line 118",
+  "why": "unresolved"
+ },
+ {
+  "tok": "@sthmedical.com",
+  "from": "summary line 119",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LDRSHP ESS 03/2023 FTW",
+  "from": "summary line 120",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "LE 2025-1 Fort Wayne",
+  "from": "summary line 120",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "Evaluation Submitted = No",
+  "from": "summary line 121",
+  "why": "unresolved"
+ },
+ {
+  "tok": "121",
+  "from": "summary line 123",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Cost Compare (Q2 sales onb)",
+  "from": "summary line 129",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Hybrid",
+  "from": "summary line 131",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$2,550",
+  "from": "summary line 135",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Travel pull (Concur)",
+  "from": "summary line 139",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15",
+  "from": "summary line 143",
+  "why": "ambiguous:49"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 146",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D{i}:G{i})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D%d:G%d)",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ }
+]

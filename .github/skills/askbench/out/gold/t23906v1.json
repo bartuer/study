@@ -1,0 +1,476 @@
+[
+ {
+  "fid": "f1",
+  "claim": "FSR_Okonkwo_May_FY24.pdf :: I don't recognize `FSR_Okonkwo_May_FY24.pdf` or the PROTEUS planning deck, and `R01 aims_v6_AO.docx` has someone else's initials on it.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "FSR_Okonkwo_May_FY24.pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 3",
+  "tok": "FSR_Okonkwo_May_FY24.pdf",
+  "also": [
+   "turn 13"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "R01 aims_v6_AO.docx :: I don't recognize `FSR_Okonkwo_May_FY24.pdf` or the PROTEUS planning deck, and `R01 aims_v6_AO.docx` has someone else's initials on it.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "R01 aims_v6_AO.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 3",
+  "tok": "R01 aims_v6_AO.docx",
+  "also": [
+   "turn 13"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "1.2 :: I typed `1.2` into the Cal Months cell on the Yr1 tab and watched the row total move, because the fringe and total columns are live formulas — that gave me the ~$9,100 for Year 1 in about four seconds.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SSc_R01_A1_budget_v4_DA_PIedits.xlsx",
+    "sheet": "Yr1",
+    "a": "D5",
+    "v": "1.2",
+    "line": 131
+   },
+   {
+    "file": "SSc_R01_A1_budget_v4_DA_PIedits.xlsx",
+    "sheet": "Yr2",
+    "a": "D5",
+    "v": "1.2",
+    "line": 240
+   },
+   {
+    "file": "SSc_R01_A1_budget_v4_DA_PIedits.xlsx",
+    "sheet": "Yr3",
+    "a": "D5",
+    "v": "1.2",
+    "line": 347
+   },
+   {
+    "file": "SSc_R01_A1_budget_v4_DA_PIedits.xlsx",
+    "sheet": "Yr4",
+    "a": "D5",
+    "v": "1.2",
+    "line": 454
+   },
+   {
+    "file": "SSc_R01_A1_budget_v4_DA_PIedits.xlsx",
+    "sheet": "Yr5",
+    "a": "D5",
+    "v": "1.2",
+    "line": 561
+   },
+   {
+    "file": "SSc_R01_A1_budget_v4_DA_PIedits.xlsx",
+    "sheet": "P01 Core B personnel",
+    "a": "D5",
+    "v": "1.2",
+    "line": 658
+   }
+  ],
+  "from": "turn 9",
+  "tok": "1.2",
+  "also": [
+   "turn 9",
+   "turn 11",
+   "turn 15",
+   "turn 18",
+   "summary line 72"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "30 :: What I actually needed at 4:30 was the blast radius: here's the new five-year total, here's whether you're still under $400K direct, and here are the cheapest ways to get back under, ranked by how many other people you'd have to email tonig",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FSR_Okonkwo_May_FY24.pdf",
+    "line": 3
+   },
+   {
+    "file": "PROTEUS_P01_planning_June14_vDelgado.pptx",
+    "line": 155
+   },
+   {
+    "file": "Research Strategy A1 v13 (Kaur edits accepted) 3-4.docx",
+    "line": 52
+   },
+   {
+    "file": "Research Strategy A1 v13 (Kaur edits accepted) 3-4.docx",
+    "line": 60
+   },
+   {
+    "file": "SSc R01 A1 SPECIFIC AIMS v9 3-3 JW.docx",
+    "line": 10
+   }
+  ],
+  "from": "turn 11",
+  "tok": "30",
+  "also": [
+   "turn 12",
+   "turn 15",
+   "turn 16"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "$400K :: What I actually needed at 4:30 was the blast radius: here's the new five-year total, here's whether you're still under $400K direct, and here are the cheapest ways to get back under, ranked by how many other people you'd have to email tonig",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FSR_Okonkwo_May_FY24.pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 11",
+  "tok": "$400K",
+  "also": [
+   "summary line 73",
+   "summary line 77"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "22 :: It's got my all-caps note about the figure legend that says n=55 when the pilot was 22 — that's the one I found a week after submission, so at 4:30 it was already sitting in there and I'd already flagged it and not fixed it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FSR_Okonkwo_May_FY24.pdf",
+    "line": 3
+   },
+   {
+    "file": "Research Strategy A1 v13 (Kaur edits accepted) 3-4.docx",
+    "line": 8
+   },
+   {
+    "file": "Research Strategy A1 v13 (Kaur edits accepted) 3-4.docx",
+    "line": 9
+   },
+   {
+    "file": "SSc R01 A1 SPECIFIC AIMS v9 3-3 JW.docx",
+    "line": 5
+   }
+  ],
+  "from": "turn 12",
+  "tok": "22",
+  "also": [
+   "turn 16",
+   "turn 18",
+   "summary line 59"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "26 :: Sorry to do this today.\n>\n> **Wei Chen** — 4:26 PM\n> Also do you want me on the Pitt data or is Bhatt's group doing their own analysis?\n>\n> **Wei Chen** — 4:31 PM\n> (and my biosketch you have is the one from October, I don't think anything ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FSR_Okonkwo_May_FY24.pdf",
+    "line": 3
+   },
+   {
+    "file": "PROTEUS_P01_planning_June14_vDelgado.pptx",
+    "line": 12
+   },
+   {
+    "file": "Research Strategy A1 v13 (Kaur edits accepted) 3-4.docx",
+    "line": 45
+   }
+  ],
+  "from": "turn 12",
+  "tok": "26"
+ },
+ {
+  "fid": "f8",
+  "claim": "31 :: Sorry to do this today.\n>\n> **Wei Chen** — 4:26 PM\n> Also do you want me on the Pitt data or is Bhatt's group doing their own analysis?\n>\n> **Wei Chen** — 4:31 PM\n> (and my biosketch you have is the one from October, I don't think anything ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FSR_Okonkwo_May_FY24.pdf",
+    "line": 3
+   },
+   {
+    "file": "PROTEUS_P01_planning_June14_vDelgado.pptx",
+    "line": 132
+   }
+  ],
+  "from": "turn 12",
+  "tok": "31"
+ },
+ {
+  "fid": "f9",
+  "claim": "PROTEUS_P01_planning_June14_vDelgado.pptx :: `FSR_Okonkwo_May_FY24.pdf`, `PROTEUS_P01_planning_June14_vDelgado.pptx`, `R01 aims_v6_AO.docx`, plus `cross_app_requirement.md` and `sampling.json` — and those last two don't look like they came from a lab at all, they look like yours.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "PROTEUS_P01_planning_June14_vDelgado.pptx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "PROTEUS_P01_planning_June14_vDelgado.pptx"
+ },
+ {
+  "fid": "f10",
+  "claim": "$27K :: **The one who asks for a person instead of a percentage.** \"I can do the imaging analysis but I need half a tech.\" Half a tech is $27K salary plus fringe, call it $35K a year, $175K over the project.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PROTEUS_P01_planning_June14_vDelgado.pptx",
+    "line": 12
+   },
+   {
+    "file": "Research Strategy A1 v13 (Kaur edits accepted) 3-4.docx",
+    "line": 60
+   }
+  ],
+  "from": "turn 14",
+  "tok": "$27K"
+ },
+ {
+  "fid": "f11",
+  "claim": "$35K :: **The one who asks for a person instead of a percentage.** \"I can do the imaging analysis but I need half a tech.\" Half a tech is $27K salary plus fringe, call it $35K a year, $175K over the project.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Research Strategy A1 v13 (Kaur edits accepted) 3-4.docx",
+    "line": 12
+   }
+  ],
+  "from": "turn 14",
+  "tok": "$35K"
+ },
+ {
+  "fid": "f12",
+  "claim": "n=55 :: - **In the Research Strategy, `n=55` is right in two places and wrong in one.** The figure legend says n=55 but that's the pilot, which was 22 — so a naive \"update all instances of 55\" makes it worse, not better.",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "Research Strategy A1 v13 (Kaur edits accepted) 3-4.docx",
+    "line": 8
+   },
+   {
+    "file": "Research Strategy A1 v13 (Kaur edits accepted) 3-4.docx",
+    "line": 9
+   },
+   {
+    "file": "Research Strategy A1 v13 (Kaur edits accepted) 3-4.docx",
+    "line": 12
+   }
+  ],
+  "from": "turn 16",
+  "tok": "n=55",
+  "also": [
+   "turn 18",
+   "summary line 57"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "aim2 mouse costs APR.xlsx :: One small thing — `aim2 mouse costs APR.xlsx` is in the folder but not in your `## Files` list.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "aim2 mouse costs APR.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 17",
+  "tok": "aim2 mouse costs APR.xlsx"
+ },
+ {
+  "fid": "f14",
+  "claim": "SSc_R01_A1_budget_v4_DA_PIedits.xlsx :: **Files:** `Research Strategy A1 v13...docx` (starting material, later also a target), `SSc_R01_A1_budget_v4_DA_PIedits.xlsx` (target — owned by the grants admin, not the PI), `SSc R01 A1 SPECIFIC AIMS v9 3-3 JW.docx` (target, hard one-page",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "SSc_R01_A1_budget_v4_DA_PIedits.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 18",
+  "tok": "SSc_R01_A1_budget_v4_DA_PIedits.xlsx"
+ },
+ {
+  "fid": "f15",
+  "claim": "SSc R01 A1 SPECIFIC AIMS v9 3-3 JW.docx :: **Files:** `Research Strategy A1 v13...docx` (starting material, later also a target), `SSc_R01_A1_budget_v4_DA_PIedits.xlsx` (target — owned by the grants admin, not the PI), `SSc R01 A1 SPECIFIC AIMS v9 3-3 JW.docx` (target, hard one-page",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "SSc R01 A1 SPECIFIC AIMS v9 3-3 JW.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 18",
+  "tok": "SSc R01 A1 SPECIFIC AIMS v9 3-3 JW.docx"
+ },
+ {
+  "fid": "f16",
+  "claim": "24 :: **What the prompt deliberately leaves out (traps):** Summary tab is hand-typed and not linked to the year tabs, so the two disagree; the F&A formula's exclusions are unverified and cell A19 flags a mid-project rate change not built in; the ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "aim2 mouse costs APR.xlsx",
+    "sheet": "Sheet1",
+    "a": "B6",
+    "v": "24",
+    "line": 13
+   },
+   {
+    "file": "aim2 mouse costs APR.xlsx",
+    "sheet": "Sheet1",
+    "a": "B7",
+    "v": "24",
+    "line": 17
+   },
+   {
+    "file": "aim2 mouse costs APR.xlsx",
+    "sheet": "Sheet1",
+    "a": "B8",
+    "v": "24",
+    "line": 21
+   },
+   {
+    "file": "aim2 mouse costs APR.xlsx",
+    "sheet": "Sheet1",
+    "a": "B9",
+    "v": "24",
+    "line": 25
+   }
+  ],
+  "from": "turn 18",
+  "tok": "24",
+  "also": [
+   "summary line 75"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "60 :: **What the prompt deliberately leaves out (traps):** Summary tab is hand-typed and not linked to the year tabs, so the two disagree; the F&A formula's exclusions are unverified and cell A19 flags a mid-project rate change not built in; the ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Research Strategy A1 v13 (Kaur edits accepted) 3-4.docx",
+    "line": 55
+   }
+  ],
+  "from": "turn 18",
+  "tok": "60",
+  "also": [
+   "summary line 76"
+  ]
+ },
+ {
+  "fid": "f18",
+  "claim": "B15-B14-B13-B8 :: - **The F&A formula on Summary (`=(B15-B14-B13-B8)*0.585`) excludes patient care, consortium F&A and",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "SSc_R01_A1_budget_v4_DA_PIedits.xlsx",
+    "sheet": "Summary",
+    "a": "B16",
+    "v": "=(B15-B14-B13-B8)*0.585",
+    "line": 75,
+    "f": "(B15-B14-B13-B8)*0.585"
+   }
+  ],
+  "from": "summary line 66",
+  "tok": "B15-B14-B13-B8"
+ },
+ {
+  "fid": "f19",
+  "claim": "0.6 :: - **The authoritative budget (v5) is not in the folder.** v4 still shows Chen at 0.6.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SSc_R01_A1_budget_v4_DA_PIedits.xlsx",
+    "sheet": "Yr1",
+    "a": "D10",
+    "v": "0.6",
+    "line": 171
+   },
+   {
+    "file": "SSc_R01_A1_budget_v4_DA_PIedits.xlsx",
+    "sheet": "Yr2",
+    "a": "D10",
+    "v": "0.6",
+    "line": 280
+   },
+   {
+    "file": "SSc_R01_A1_budget_v4_DA_PIedits.xlsx",
+    "sheet": "Yr3",
+    "a": "D10",
+    "v": "0.6",
+    "line": 387
+   },
+   {
+    "file": "SSc_R01_A1_budget_v4_DA_PIedits.xlsx",
+    "sheet": "Yr4",
+    "a": "D10",
+    "v": "0.6",
+    "line": 494
+   },
+   {
+    "file": "SSc_R01_A1_budget_v4_DA_PIedits.xlsx",
+    "sheet": "Yr5",
+    "a": "D10",
+    "v": "0.6",
+    "line": 601
+   },
+   {
+    "file": "SSc_R01_A1_budget_v4_DA_PIedits.xlsx",
+    "sheet": "P01 Core B personnel",
+    "a": "D6",
+    "v": "0.6",
+    "line": 663
+   }
+  ],
+  "from": "summary line 79",
+  "tok": "0.6"
+ },
+ {
+  "fid": "f20",
+  "claim": "=SUM(B15:F15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "SSc_R01_A1_budget_v4_DA_PIedits.xlsx",
+    "sheet": "Summary",
+    "a": "G15",
+    "v": "=SUM(B15:F15)",
+    "line": 73,
+    "f": "SUM(B15:F15)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(B15:F15)"
+ },
+ {
+  "fid": "f21",
+  "claim": "=SUM(B17:F17)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "SSc_R01_A1_budget_v4_DA_PIedits.xlsx",
+    "sheet": "Summary",
+    "a": "G17",
+    "v": "=SUM(B17:F17)",
+    "line": 86,
+    "f": "SUM(B17:F17)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(B17:F17)"
+ }
+]

@@ -1,0 +1,127 @@
+{
+ "plan": "79",
+ "phase": "S2",
+ "case": "soc-25-4031.00_task-1702_v1",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-25-4031.00_task-1702_v1",
+ "metric": "Reference transactions (PLS item 3.07) across the annual reports",
+ "prompt": "Build one sheet comparing Reference transactions (PLS item 3.07) across the annual reports across all documents. Sheet name \"Comparison\": one row per document, column \"Document\" = the PDF file name, then columns \"Reference transactions\".",
+ "inputs": [
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-25-4031.00_task-1702_v1/files/2022 PLS submitted.pdf",
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-25-4031.00_task-1702_v1/files/annual report FY23.pdf",
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-25-4031.00_task-1702_v1/files/annual report FY24.pdf",
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-25-4031.00_task-1702_v1/files/annualreport_fy21_v2.pdf"
+ ],
+ "note": "value column is named after the header-row value (library visits), so it differs per PDF",
+ "sql": "SELECT '2022 PLS submitted.pdf' AS document, '_2022_pls_submitted_pdf_r4' AS tbl, rowid AS _row, \"library_visits_physical_entries_to_all_outlets\" AS label, \"_104_660\" AS \"Reference transactions\" FROM \"_2022_pls_submitted_pdf_r4\" WHERE rowid = 2\nUNION ALL\nSELECT 'annual report FY23.pdf' AS document, 'annual_report_fy23_pdf_r4' AS tbl, rowid AS _row, \"library_visits_physical_entries_to_all_outlets\" AS label, \"_128_540\" AS \"Reference transactions\" FROM \"annual_report_fy23_pdf_r4\" WHERE rowid = 2\nUNION ALL\nSELECT 'annual report FY24.pdf' AS document, 'annual_report_fy24_pdf_r4' AS tbl, rowid AS _row, \"library_visits_physical_entries_to_all_outlets\" AS label, \"_131_092\" AS \"Reference transactions\" FROM \"annual_report_fy24_pdf_r4\" WHERE rowid = 2\nUNION ALL\nSELECT 'annualreport_fy21_v2.pdf' AS document, 'annualreport_fy21_v2_pdf_r4' AS tbl, rowid AS _row, \"library_visits_physical_entries_to_all_outlets\" AS label, \"_61_208\" AS \"Reference transactions\" FROM \"annualreport_fy21_v2_pdf_r4\" WHERE rowid = 2\nORDER BY document",
+ "fields": [
+  "Reference transactions"
+ ],
+ "questions_row": {
+  "id": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-25-4031.00_task-1702_v1",
+  "qid": "s2",
+  "challenge": true,
+  "fids": [
+   "s2"
+  ],
+  "join": {
+   "files": [
+    "2022 PLS submitted.pdf",
+    "annual report FY23.pdf",
+    "annual report FY24.pdf",
+    "annualreport_fy21_v2.pdf"
+   ],
+   "jgold": "/workspace/cluster/.github/skills/askbench/cihc/S2/soc-25-4031.00_task-1702_v1/gold.json"
+  }
+ },
+ "evidence": [
+  {
+   "file": "2022 PLS submitted.pdf",
+   "tbl": 2,
+   "label": "Reference transactions",
+   "values": {
+    "Reference transactions": "12,880"
+   },
+   "bin2md_line": "3.07 Reference transactions 12,880"
+  },
+  {
+   "file": "annual report FY23.pdf",
+   "tbl": 2,
+   "label": "Reference transactions",
+   "values": {
+    "Reference transactions": "14,206"
+   },
+   "bin2md_line": "3.07 Reference transactions 14,206"
+  },
+  {
+   "file": "annual report FY24.pdf",
+   "tbl": 2,
+   "label": "Reference transactions",
+   "values": {
+    "Reference transactions": "13,940"
+   },
+   "bin2md_line": "3.07 Reference transactions 13,940"
+  },
+  {
+   "file": "annualreport_fy21_v2.pdf",
+   "tbl": 2,
+   "label": "Reference transactions",
+   "values": {
+    "Reference transactions": "9,140"
+   },
+   "bin2md_line": "3.07 Reference transactions 9,140"
+  }
+ ],
+ "ground_truth": {
+  "caseId": "soc-25-4031.00_task-1702_v1",
+  "phases": {
+   "final": {
+    "artifacts": {
+     "primary": {
+      "checks": [
+       {
+        "id": "s2-comparison",
+        "type": "table_row_rules",
+        "sheet": "Comparison",
+        "headerAliases": {
+         "Document": [
+          "Document",
+          "File",
+          "Source"
+         ],
+         "Reference transactions": [
+          "Reference transactions"
+         ]
+        },
+        "keyField": "Document",
+        "allowExtraRows": false,
+        "rows": {
+         "2022 PLS submitted.pdf": {
+          "Reference transactions": {
+           "regex": "^12,?880(\\.0+)?$"
+          }
+         },
+         "annual report FY23.pdf": {
+          "Reference transactions": {
+           "regex": "^14,?206(\\.0+)?$"
+          }
+         },
+         "annual report FY24.pdf": {
+          "Reference transactions": {
+           "regex": "^13,?940(\\.0+)?$"
+          }
+         },
+         "annualreport_fy21_v2.pdf": {
+          "Reference transactions": {
+           "regex": "^9,?140(\\.0+)?$"
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    "semanticAssertions": []
+   }
+  }
+ }
+}

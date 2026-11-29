@@ -1,0 +1,239 @@
+[
+ {
+  "fid": "f1",
+  "claim": "Harvest Log 2024.xlsx :: Dropped two files: `Harvest Log 2024.xlsx` (the shared-drive master) and `Harvest Log 2024 - Copy (JM).xlsx`, which is exactly the thing that drives our supervisor crazy — someone had the master open in May, so JM made a local copy, entered",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Harvest Log 2024.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 2",
+  "tok": "Harvest Log 2024.xlsx"
+ },
+ {
+  "fid": "f2",
+  "claim": "Harvest Log 2024 - Copy (JM).xlsx :: Dropped two files: `Harvest Log 2024.xlsx` (the shared-drive master) and `Harvest Log 2024 - Copy (JM).xlsx`, which is exactly the thing that drives our supervisor crazy — someone had the master open in May, so JM made a local copy, entered",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Harvest Log 2024 - Copy (JM).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 2",
+  "tok": "Harvest Log 2024 - Copy (JM).xlsx"
+ },
+ {
+  "fid": "f3",
+  "claim": "FISH Probe QC Log rev2 DO NOT USE.xlsx :: - **`FISH Probe QC Log rev2 DO NOT USE.xlsx`** — 22 tabs, the thing rev 3 replaced.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "FISH Probe QC Log rev2 DO NOT USE.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "FISH Probe QC Log rev2 DO NOT USE.xlsx",
+  "also": [
+   "turn 13"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "22 :: - **`FISH Probe QC Log rev2 DO NOT USE.xlsx`** — 22 tabs, the thing rev 3 replaced.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CaseVolume_export_28MAR2024.csv",
+    "line": 248
+   },
+   {
+    "file": "FISH QC binder - typed pages.txt",
+    "line": 3
+   },
+   {
+    "file": "FISH normal cutoff studies summary.docx",
+    "line": 156
+   }
+  ],
+  "from": "turn 12",
+  "tok": "22",
+  "also": [
+   "summary line 73"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "FISH probe inventory.xlsx :: - **`FISH probe inventory.xlsx`** — LS's file, different naming for the same probes (\"LSI MLL DC BA\" vs \"Vysis LSI MLL Dual Color BA\"), and it's the only place the catalog numbers and vial counts live.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "FISH probe inventory.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "FISH probe inventory.xlsx"
+ },
+ {
+  "fid": "f6",
+  "claim": "65 :: One question while we're there: if rev 4 happened, would you actually re-key all 65 binder pages, or only the lots that are currently in service — and who decides that?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FISH QC binder - typed pages.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 14",
+  "tok": "65",
+  "also": [
+   "turn 17",
+   "summary line 64",
+   "summary line 68",
+   "summary line 101",
+   "summary line 102",
+   "summary line 111"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "4.3 :: **Some fields are legitimately empty forever.** PDGFRB has no known-abnormal control material and never will — that's allowed under SOP 4.3 with director approval, and the approval is a signature on a paper page.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FISH QC binder - typed pages.txt",
+    "line": 3
+   },
+   {
+    "file": "SOP CG-031 FISH probe QC v4.docx",
+    "line": 18
+   }
+  ],
+  "from": "turn 17",
+  "tok": "4.3",
+  "also": [
+   "summary line 89"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "16 :: - **\"The lots currently in service\" is undefined and the sources disagree.** Rev 3 has 16 lot rows;",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CaseVolume_export_28MAR2024.csv",
+    "line": 236
+   },
+   {
+    "file": "CaseVolume_export_28MAR2024.csv",
+    "line": 238
+   },
+   {
+    "file": "FISH QC binder - typed pages.txt",
+    "line": 3
+   },
+   {
+    "file": "FISH-HER2 Empire package insert rev 04-2023.txt",
+    "line": 3
+   }
+  ],
+  "from": "summary line 72",
+  "tok": "16",
+  "also": [
+   "summary line 102"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "500 :: engraftment probes 500; FFPE 60–100 across two observers; HER2 is not a percentage at all but a",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FISH Probe QC Log rev2 DO NOT USE.xlsx",
+    "sheet": "CEPXY",
+    "a": "E5",
+    "v": "500",
+    "line": 554
+   },
+   {
+    "file": "FISH Probe QC Log rev2 DO NOT USE.xlsx",
+    "sheet": "CEPXY",
+    "a": "E6",
+    "v": "500",
+    "line": 565
+   },
+   {
+    "file": "FISH Probe QC Log rev2 DO NOT USE.xlsx",
+    "sheet": "CEPXY",
+    "a": "E7",
+    "v": "500",
+    "line": 575
+   }
+  ],
+  "from": "summary line 81",
+  "tok": "500"
+ },
+ {
+  "fid": "f10",
+  "claim": "60 :: engraftment probes 500; FFPE 60–100 across two observers; HER2 is not a percentage at all but a",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FISH Probe QC Log rev2 DO NOT USE.xlsx",
+    "sheet": "HER2",
+    "a": "E5",
+    "v": "60",
+    "line": 688
+   },
+   {
+    "file": "FISH Probe QC Log rev2 DO NOT USE.xlsx",
+    "sheet": "HER2",
+    "a": "E6",
+    "v": "60",
+    "line": 699
+   }
+  ],
+  "from": "summary line 81",
+  "tok": "60"
+ },
+ {
+  "fid": "f11",
+  "claim": "100 :: engraftment probes 500; FFPE 60–100 across two observers; HER2 is not a percentage at all but a",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FISH Probe QC Log rev2 DO NOT USE.xlsx",
+    "sheet": "ALK",
+    "a": "E5",
+    "v": "100",
+    "line": 647
+   },
+   {
+    "file": "FISH Probe QC Log rev2 DO NOT USE.xlsx",
+    "sheet": "ALK",
+    "a": "E6",
+    "v": "100",
+    "line": 658
+   }
+  ],
+  "from": "summary line 81",
+  "tok": "100"
+ },
+ {
+  "fid": "f12",
+  "claim": "1.02 :: **ratio** (e.g. 1.02 against a cutoff of 2.0).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FISH normal cutoff studies summary.docx",
+    "line": 170
+   }
+  ],
+  "from": "summary line 82",
+  "tok": "1.02"
+ }
+]

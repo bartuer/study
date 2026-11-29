@@ -1,0 +1,7 @@
+[
+  {
+    "qid": "cd21_office-retail-bench_76-q1",
+    "jclass": "J2",
+    "sql": "SELECT sm.rowid AS _row_sm, ms.rowid AS _row_ms, cs.rowid AS _row_cs, cl.rowid AS _row_cl, sm.store_id, ms.criterion, ms.criterion_score, cs.rating, cl.complaint_id FROM query4input_xlsx_store_master AS sm JOIN query4input_xlsx_mystery_shop AS ms ON ms.store_id = sm.store_id AND ms.rowid = (SELECT MIN(ms2.rowid) FROM query4input_xlsx_mystery_shop AS ms2 WHERE ms2.store_id = sm.store_id) JOIN query4input_xlsx_customer_survey AS cs ON cs.store_id = sm.store_id AND cs.rowid = (SELECT MIN(cs2.rowid) FROM query4input_xlsx_customer_survey AS cs2 WHERE cs2.store_id = sm.store_id) JOIN query4input_xlsx_complaint_log AS cl ON cl.store_id = sm.store_id AND cl.rowid = (SELECT MIN(cl2.rowid) FROM query4input_xlsx_complaint_log AS cl2 WHERE cl2.store_id = sm.store_id) ORDER BY sm.store_id"
+  }
+]

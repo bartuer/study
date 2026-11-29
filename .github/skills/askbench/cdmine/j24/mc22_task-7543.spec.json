@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc22_task-7543-q1",
+    "jclass": "J1",
+    "query": "For each public interconnection queue project that is included in the outlook model, show the project name, county, fuel type, public queue status and net capacity alongside the model's build probability, adjusted capacity, and assumed commercial-operation year.",
+    "sql": "SELECT q.rowid AS _row_q, h.rowid AS _row_h, q.queue_id, q.project_name, q.county, q.fuel_type, q.status, q.net_mw, h.tech, h.nameplate_mw, h.prob_build, h.adj_mw, h.assumed_cod FROM queue_9_30_final_1_xlsx_queue_public q JOIN ref_outlook_model_v14_oct2024_jl_xlsx_iq_haircut h ON h.queue_id = q.queue_id ORDER BY q.position"
+  }
+]

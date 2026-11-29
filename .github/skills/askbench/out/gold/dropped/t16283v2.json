@@ -1,0 +1,152 @@
+[
+ {
+  "tok": "=COUNTIF(...)",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".lst",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".lst",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".lst",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".lst",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".lst",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "118",
+  "from": "turn 4",
+  "why": "ambiguous:40"
+ },
+ {
+  "tok": "IMG_2231.jpg",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".lst",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".lst",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".lst",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".lst",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".lst",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RE_ PRX-305 - DM CAPA status - overdue items.eml",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "outlier_labs_02DEC2024_RETRO.lst",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RE_ PRX-305 - DM CAPA status - overdue items.eml",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "outlier_labs_02DEC2024_RETRO.lst",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "/* still need to add */",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 16",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "DM_Metrics",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "118",
+  "from": "summary line 87",
+  "why": "ambiguous:40"
+ },
+ {
+  "tok": "DM_Metrics",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "summary line 130",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IMG_2231.jpg",
+  "from": "summary line 133",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=COUNTIF(...)",
+  "from": "summary line 146",
+  "why": "unresolved"
+ }
+]

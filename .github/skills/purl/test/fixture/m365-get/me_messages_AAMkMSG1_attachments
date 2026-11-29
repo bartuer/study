@@ -1,0 +1,1 @@
+{"value":[{"@odata.type":"#microsoft.graph.fileAttachment","id":"AT1","name":"t.csv","contentType":"text/csv","size":14},{"@odata.type":"#microsoft.graph.itemAttachment","id":"AT2","name":"fwd","contentType":null,"size":900}]}

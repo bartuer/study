@@ -1,0 +1,412 @@
+[
+ {
+  "tok": "VILLA",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "subj_03_chino",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "subj_NN",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LPR plate 8TRK293",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "flock export 0210 RAW",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "phones",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "timeline",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "query log",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 smokeshops OLD",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet3",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ENTITY LIST",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0885514",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "flock export 0210 RAW",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LPR plate 8TRK293",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "45",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "34",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ENTITY LIST",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet3",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet3",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 smokeshops OLD",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet3",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RFI Tracker MASTER",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RFI Tracker MASTER",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(2)",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "8TRK293",
+  "from": "turn 6",
+  "why": "ambiguous:43"
+ },
+ {
+  "tok": "8TRK293",
+  "from": "turn 6",
+  "why": "ambiguous:43"
+ },
+ {
+  "tok": "7XYW882",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet3",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "459",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ramos_j_2023booking.jpg",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LPR plate 8TRK293",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "query log",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "...DRAFT.docx",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "query log",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "query log",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "412",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "subj_03_chino",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RMS reports RAMOS",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "jail calls",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "34",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 12",
+  "why": "ambiguous:42"
+ },
+ {
+  "tok": "flock_export_...csv",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "25-0092 chart v2.anb",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "READ? = n",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "109",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "34",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "34",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "POSS =",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "109",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "READ? = n",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "109",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "named exactly",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "READ? = n",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "109",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 smokeshops OLD",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "READ? = n",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "109",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 smokeshops OLD",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "21",
+  "from": "summary line 74",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "LPR plate 8TRK293",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "...Z",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ENTITY LIST",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "jail calls",
+  "from": "summary line 100",
+  "why": "unresolved"
+ },
+ {
+  "tok": "109",
+  "from": "summary line 100",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RMS reports RAMOS",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "READ? = n",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 smokeshops OLD",
+  "from": "summary line 113",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet3",
+  "from": "summary line 115",
+  "why": "unresolved"
+ },
+ {
+  "tok": "phones",
+  "from": "summary line 120",
+  "why": "unresolved"
+ },
+ {
+  "tok": "query log",
+  "from": "summary line 123",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 123",
+  "why": "ambiguous:42"
+ },
+ {
+  "tok": "subj_03_chino",
+  "from": "summary line 134",
+  "why": "unresolved"
+ }
+]

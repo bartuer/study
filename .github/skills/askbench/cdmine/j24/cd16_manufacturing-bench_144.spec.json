@@ -1,0 +1,1 @@
+[{"qid":"cd16_manufacturing-bench_144-q1","jclass":"J2","sql":"SELECT i.inspection_id, i.supplier_id, i.qty_inspected, i.qty_defective, i.defect_rate_pct, i.inspection_result, d.material_id, i.rowid AS _row_i, d.rowid AS _row_d FROM query4input_xlsx_inspections i JOIN query4input_xlsx_deliveries d ON d.delivery_id=i.delivery_id ORDER BY i.rowid"}]

@@ -1,0 +1,10 @@
+{
+  "id": "revenue-lookup",
+  "query": "Look up the vendor documentation for revenue.",
+  "expected": {
+    "tool": "lookup_vendor_documentation",
+    "arguments": {
+      "topic": "revenue"
+    }
+  }
+}

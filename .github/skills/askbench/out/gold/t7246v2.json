@@ -1,0 +1,477 @@
+[
+ {
+  "fid": "f1",
+  "claim": "15 :: That last one is not an official system, it's just how I keep from losing track of 15 open files.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q2 2025 IA Performance Review_Region 4.pdf",
+    "line": 7
+   }
+  ],
+  "from": "turn 1",
+  "tok": "15"
+ },
+ {
+  "fid": "f2",
+  "claim": "AD assignments 2024 - Ramirez.xlsx :: `AD assignments 2024 - Ramirez.xlsx` is from the guy who had this territory before me, `Labor Rate Survey_Region4_v3 FINAL.xlsx` is what the carrier sends out, and the \"cheat sheet\" is my own list of not-included operations so I stop forget",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "AD assignments 2024 - Ramirez.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 2",
+  "tok": "AD assignments 2024 - Ramirez.xlsx"
+ },
+ {
+  "fid": "f3",
+  "claim": "Labor Rate Survey_Region4_v3 FINAL.xlsx :: `AD assignments 2024 - Ramirez.xlsx` is from the guy who had this territory before me, `Labor Rate Survey_Region4_v3 FINAL.xlsx` is what the carrier sends out, and the \"cheat sheet\" is my own list of not-included operations so I stop forget",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Labor Rate Survey_Region4_v3 FINAL.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 2",
+  "tok": "Labor Rate Survey_Region4_v3 FINAL.xlsx",
+  "also": [
+   "turn 13",
+   "summary line 109"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "65 :: My tab is a cross-check and a memory aid — mostly for non-DRP shops and for when a shop owner is on the phone telling me his door rate is 65 and I need to know what the carrier will actually pay.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "appraisal log 2025 - Copy (1).xlsx",
+    "sheet": "rates",
+    "a": "C11",
+    "v": "65",
+    "line": 4910
+   },
+   {
+    "file": "appraisal log 2025.xlsx",
+    "sheet": "rates",
+    "a": "C11",
+    "v": "65",
+    "line": 5371
+   }
+  ],
+  "from": "turn 6",
+  "tok": "65"
+ },
+ {
+  "fid": "f5",
+  "claim": "40 :: What's the thing you'd actually want handed to you — the list of the files behind that 40%, with the notes?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Labor Rate Survey_Region4_v3 FINAL.xlsx",
+    "sheet": "Q3 2024",
+    "a": "H4",
+    "v": "40",
+    "line": 42
+   },
+   {
+    "file": "Labor Rate Survey_Region4_v3 FINAL.xlsx",
+    "sheet": "Q2 2024",
+    "a": "H2",
+    "v": "40",
+    "line": 155
+   },
+   {
+    "file": "Labor Rate Survey_Region4_v3 FINAL.xlsx",
+    "sheet": "Q2 2024",
+    "a": "H3",
+    "v": "40",
+    "line": 165
+   },
+   {
+    "file": "Labor Rate Survey_Region4_v3 FINAL.xlsx",
+    "sheet": "Q2 2024",
+    "a": "H5",
+    "v": "40",
+    "line": 185
+   },
+   {
+    "file": "Labor Rate Survey_Region4_v3 FINAL.xlsx",
+    "sheet": "Q2 2024",
+    "a": "H8",
+    "v": "40",
+    "line": 215
+   }
+  ],
+  "from": "turn 11",
+  "tok": "40"
+ },
+ {
+  "fid": "f6",
+  "claim": "appraisal log 2025 - Copy (1).xlsx :: And `appraisal log 2025 - Copy (1).xlsx` is the accidental copy — it stops about 38 rows short of the live one, which is the only way you can tell them apart.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "appraisal log 2025 - Copy (1).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "appraisal log 2025 - Copy (1).xlsx",
+  "also": [
+   "summary line 107"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "38 :: And `appraisal log 2025 - Copy (1).xlsx` is the accidental copy — it stops about 38 rows short of the live one, which is the only way you can tell them apart.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Labor Rate Survey_Region4_v3 FINAL.xlsx",
+    "sheet": "Q2 2024",
+    "a": "H4",
+    "v": "38",
+    "line": 175
+   }
+  ],
+  "from": "turn 12",
+  "tok": "38",
+  "also": [
+   "summary line 107"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "cheat sheet - not included ops.xlsx :: - `cheat sheet - not included ops.xlsx` — reference, but for a completely different task.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "cheat sheet - not included ops.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "cheat sheet - not included ops.xlsx"
+ },
+ {
+  "fid": "f9",
+  "claim": "134 :: Important: everything you just told me about the traps — the blank Supp column, the notes being noise, the two stray date types, the duplicate row, the trailing spaces, the 134-vs-129 gap — do **not** put that in the prompt.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q2 2025 IA Performance Review_Region 4.pdf",
+    "line": 5
+   }
+  ],
+  "from": "turn 16",
+  "tok": "134",
+  "also": [
+   "summary line 85"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "43 :: - The scorecard is State Farm-only; the log holds four carriers, so any cut of all 129 Q2 rows answers a different question than the 43%.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Q2 2025 IA Performance Review_Region 4.pdf",
+    "line": 5
+   },
+   {
+    "file": "Q2 2025 IA Performance Review_Region 4.pdf",
+    "line": 7
+   }
+  ],
+  "from": "turn 18",
+  "tok": "43",
+  "also": [
+   "summary line 72"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "Supp :: - `Supp` is a count, not a flag — a `2` is one file with two supplements.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AD assignments 2024 - Ramirez.xlsx",
+    "sheet": "Oct",
+    "a": "H1",
+    "v": "Supp",
+    "line": 11
+   },
+   {
+    "file": "AD assignments 2024 - Ramirez.xlsx",
+    "sheet": "Sept",
+    "a": "H1",
+    "v": "Supp",
+    "line": 169
+   },
+   {
+    "file": "appraisal log 2025 - Copy (1).xlsx",
+    "sheet": "2025 OPEN",
+    "a": "J1",
+    "v": "Supp",
+    "line": 105
+   },
+   {
+    "file": "appraisal log 2025.xlsx",
+    "sheet": "2025 OPEN",
+    "a": "J1",
+    "v": "Supp",
+    "line": 105
+   }
+  ],
+  "from": "turn 18",
+  "tok": "Supp",
+  "also": [
+   "turn 18",
+   "summary line 76",
+   "summary line 78",
+   "summary line 80"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "Est Total :: - `Est Total` is text with thousands separators and at least one blank on a cancelled row — any dollar average off it will be quietly wrong.",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "AD assignments 2024 - Ramirez.xlsx",
+    "sheet": "Oct",
+    "a": "G1",
+    "v": "Est Total",
+    "line": 10
+   },
+   {
+    "file": "AD assignments 2024 - Ramirez.xlsx",
+    "sheet": "Sept",
+    "a": "G1",
+    "v": "Est Total",
+    "line": 168
+   },
+   {
+    "file": "appraisal log 2025 - Copy (1).xlsx",
+    "sheet": "Q4 24",
+    "a": "F1",
+    "v": "Est Total",
+    "line": 9
+   },
+   {
+    "file": "appraisal log 2025 - Copy (1).xlsx",
+    "sheet": "2025 OPEN",
+    "a": "H1",
+    "v": "Est Total",
+    "line": 103
+   },
+   {
+    "file": "appraisal log 2025.xlsx",
+    "sheet": "Q4 24",
+    "a": "F1",
+    "v": "Est Total",
+    "line": 9
+   },
+   {
+    "file": "appraisal log 2025.xlsx",
+    "sheet": "2025 OPEN",
+    "a": "H1",
+    "v": "Est Total",
+    "line": 103
+   }
+  ],
+  "from": "turn 18",
+  "tok": "Est Total",
+  "also": [
+   "summary line 89"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "Date Assign :: - `Date Assign` is text on 429 rows and a real date on 2; the log is keyed to assign date while the carrier counts close date, and there is no close date in the file at all. 134 closed vs 129 assigned is the visible edge of that gap.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "appraisal log 2025 - Copy (1).xlsx",
+    "sheet": "2025 OPEN",
+    "a": "A1",
+    "v": "Date Assign",
+    "line": 96
+   },
+   {
+    "file": "appraisal log 2025.xlsx",
+    "sheet": "2025 OPEN",
+    "a": "A1",
+    "v": "Date Assign",
+    "line": 96
+   }
+  ],
+  "from": "turn 18",
+  "tok": "Date Assign",
+  "also": [
+   "summary line 84",
+   "summary line 87"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "Carrier :: `Carrier` must be filtered to `STFM` first.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "appraisal log 2025 - Copy (1).xlsx",
+    "sheet": "Q4 24",
+    "a": "C1",
+    "v": "Carrier",
+    "line": 6
+   },
+   {
+    "file": "appraisal log 2025 - Copy (1).xlsx",
+    "sheet": "2025 OPEN",
+    "a": "C1",
+    "v": "Carrier",
+    "line": 98
+   },
+   {
+    "file": "appraisal log 2025 - Copy (1).xlsx",
+    "sheet": "rates",
+    "a": "A3",
+    "v": "Carrier",
+    "line": 4867
+   },
+   {
+    "file": "appraisal log 2025.xlsx",
+    "sheet": "Q4 24",
+    "a": "C1",
+    "v": "Carrier",
+    "line": 6
+   },
+   {
+    "file": "appraisal log 2025.xlsx",
+    "sheet": "2025 OPEN",
+    "a": "C1",
+    "v": "Carrier",
+    "line": 98
+   },
+   {
+    "file": "appraisal log 2025.xlsx",
+    "sheet": "rates",
+    "a": "A3",
+    "v": "Carrier",
+    "line": 5328
+   }
+  ],
+  "from": "summary line 72",
+  "tok": "Carrier"
+ },
+ {
+  "fid": "f15",
+  "claim": "Date Sent :: has only `Date Assign` and `Date Sent`, and no close date at all.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "appraisal log 2025 - Copy (1).xlsx",
+    "sheet": "2025 OPEN",
+    "a": "K1",
+    "v": "Date Sent",
+    "line": 106
+   },
+   {
+    "file": "appraisal log 2025.xlsx",
+    "sheet": "2025 OPEN",
+    "a": "K1",
+    "v": "Date Sent",
+    "line": 106
+   }
+  ],
+  "from": "summary line 84",
+  "tok": "Date Sent"
+ },
+ {
+  "fid": "f16",
+  "claim": "Status :: `Status` flips to CLOSED whenever",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "appraisal log 2025 - Copy (1).xlsx",
+    "sheet": "Q4 24",
+    "a": "G1",
+    "v": "Status",
+    "line": 10
+   },
+   {
+    "file": "appraisal log 2025 - Copy (1).xlsx",
+    "sheet": "2025 OPEN",
+    "a": "I1",
+    "v": "Status",
+    "line": 104
+   },
+   {
+    "file": "appraisal log 2025.xlsx",
+    "sheet": "Q4 24",
+    "a": "G1",
+    "v": "Status",
+    "line": 10
+   },
+   {
+    "file": "appraisal log 2025.xlsx",
+    "sheet": "2025 OPEN",
+    "a": "I1",
+    "v": "Status",
+    "line": 104
+   }
+  ],
+  "from": "summary line 84",
+  "tok": "Status"
+ },
+ {
+  "fid": "f17",
+  "claim": "Shop / Location :: - **`owner home` appears in the `Shop / Location` column but is not a shop** — it's a field call in the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "appraisal log 2025 - Copy (1).xlsx",
+    "sheet": "2025 OPEN",
+    "a": "F1",
+    "v": "Shop / Location",
+    "line": 101
+   },
+   {
+    "file": "appraisal log 2025.xlsx",
+    "sheet": "2025 OPEN",
+    "a": "F1",
+    "v": "Shop / Location",
+    "line": 101
+   }
+  ],
+  "from": "summary line 92",
+  "tok": "Shop / Location"
+ },
+ {
+  "fid": "f18",
+  "claim": "owner ret :: \"no shop yet.\" (`owner ret` appears on the Q4 24 tab similarly.)",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "appraisal log 2025 - Copy (1).xlsx",
+    "sheet": "Q4 24",
+    "a": "E5",
+    "v": "owner ret",
+    "line": 39
+   },
+   {
+    "file": "appraisal log 2025.xlsx",
+    "sheet": "Q4 24",
+    "a": "E5",
+    "v": "owner ret",
+    "line": 39
+   }
+  ],
+  "from": "summary line 94",
+  "tok": "owner ret"
+ }
+]

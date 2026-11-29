@@ -1,0 +1,167 @@
+[
+ {
+  "tok": "Ops Review OCT FINAL v3_JM",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Ops Review OCT FINAL v3_JM (rev4)",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6.74",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6.74",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$13.6M",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$13.6M",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$13.6M",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2024-0x",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CAP-24-0xx",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2 KPI (old)",
+  "from": "summary line 92",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6.74",
+  "from": "summary line 104",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "summary line 111",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "summary line 112",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "summary line 114",
+  "why": "unresolved"
+ },
+ {
+  "tok": "18.61M",
+  "from": "summary line 117",
+  "why": "unresolved"
+ },
+ {
+  "tok": "18.412M",
+  "from": "summary line 117",
+  "why": "unresolved"
+ },
+ {
+  "tok": "[DM commentary to be inserted]",
+  "from": "summary line 123",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C4:C{r-1})-C{r-1}",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({L}2:{L}{r-1})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({L}4:{L}{r-1})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F5:F{r-1})",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(I5:I{r-1})",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({L}5:{L}{r-1})",
+  "from": "tool_call 16",
+  "why": "unresolved"
+ }
+]

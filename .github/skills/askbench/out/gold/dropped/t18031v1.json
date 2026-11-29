@@ -1,0 +1,217 @@
+[
+ {
+  "tok": "FA-2023-011 (old)",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2024-01",
+  "from": "turn 4",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "Sep 24",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Oct 24",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "execute_python",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Rate calc",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3-Q4",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Mgmt Review Q1 2024",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2 2024",
+  "from": "turn 13",
+  "why": "ambiguous:35"
+ },
+ {
+  "tok": "MRM Q3 2024 deck v2 (JS edits)",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MRM Q4 2024 deck",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sterilization metrics.PNG",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_cvol_*",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_cfam_*",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_capa_*",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_rate_2024",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P:\\Quality\\Audits\\",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P:\\Quality\\Field Actions\\",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Rate calc",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2023 (old)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 16",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "Q3/Q4",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1/Q2",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Nov 24",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 88",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "Rate calc",
+  "from": "summary line 95",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B/(C/1000)",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B/(D/1000)",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2023 (old)",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 115",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "Q3-Q4",
+  "from": "summary line 119",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3/Q4",
+  "from": "summary line 119",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1/Q2",
+  "from": "summary line 119",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sterilization metrics.PNG",
+  "from": "summary line 120",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P:\\Quality\\Audits\\",
+  "from": "summary line 138",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3/Q4",
+  "from": "summary line 139",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P:\\Quality\\Field Actions\\",
+  "from": "summary line 139",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "summary line 141",
+  "why": "unresolved"
+ }
+]

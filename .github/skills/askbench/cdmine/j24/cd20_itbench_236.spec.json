@@ -1,0 +1,7 @@
+[
+  {
+    "qid": "cd20_itbench_236-q1",
+    "jclass": "J5",
+    "sql": "SELECT i.rowid AS _row_i, m.rowid AS _row_m, p.rowid AS _row_p, pi.rowid AS _row_pi, i.circuitid, i.locationid, i.circuittype, i.provisionedbandwidthmbps, m.avgutilizationpct, pi.inputvalue AS overprovisioned_threshold, p.nextlowertiermbps, i.monthlyrecurringcost FROM query4input_xlsx_circuitinventory AS i JOIN query4input_xlsx_circuitmonthly AS m ON m.circuitid = i.circuitid JOIN query4input_xlsx_bandwidthpricing AS p ON p.circuittype = i.circuittype AND p.bandwidthtiermbps = i.provisionedbandwidthmbps JOIN query4input_xlsx_planninginputs AS pi ON pi.inputname = 'OverProvisionedThreshold' WHERE m.monthstart IN (SELECT monthstart FROM query4input_xlsx_circuitmonthly GROUP BY monthstart ORDER BY monthstart DESC LIMIT 6) ORDER BY i.circuitid, m.monthstart"
+  }
+]

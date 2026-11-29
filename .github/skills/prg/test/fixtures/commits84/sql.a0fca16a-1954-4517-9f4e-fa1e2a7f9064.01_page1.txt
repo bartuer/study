@@ -1,0 +1,1 @@
+SELECT * FROM (SELECT t.rowid AS _row, t.* FROM "sales_csv" t WHERE t."region" = 'North' AND t."id" <= 200) p WHERE p._row BETWEEN 2 AND 91

@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc04_task-2916-q1",
+    "jclass": "J1",
+    "query": "For each shop budget account, compare the combined Riverside and Ellsworth spending in March 2024 with March 2025 and report the year-over-year change.",
+    "sql": "SELECT m24.rowid AS _row_m24, m24.acct, m24.description, m24.riverside, m24.ellsworth, m25.rowid AS _row_m25, m25.riverside, m25.ellsworth, (m24.riverside + m24.ellsworth) AS march_2024_spend, (m25.riverside + m25.ellsworth) AS march_2025_spend, (m25.riverside + m25.ellsworth) - (m24.riverside + m24.ellsworth) AS yoy_change FROM shop_budget_tracker_2022_present_v2_xlsx_2024_03 m24 JOIN shop_budget_tracker_2022_present_v2_xlsx_2025_03 m25 ON m25.acct = m24.acct ORDER BY m24.acct"
+  }
+]

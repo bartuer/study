@@ -1,0 +1,361 @@
+[
+ {
+  "fid": "f1",
+  "claim": "24 :: The red fill rows are whatever the person at the time thought was on fire that week; I honestly don't know what the culvert one in April '24 was about.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SW_PIPES_fieldcheck_20250612.csv",
+    "line": 125
+   }
+  ],
+  "from": "turn 2",
+  "tok": "24",
+  "also": [
+   "turn 18",
+   "summary line 62",
+   "summary line 94"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "qc_fieldcheck.py :: **`qc_fieldcheck.py`** is the script.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "qc checklist DRAFT.txt",
+    "line": 3
+   },
+   {
+    "file": "qc_fieldcheck.py",
+    "line": 3
+   }
+  ],
+  "from": "turn 2",
+  "tok": "qc_fieldcheck.py",
+  "also": [
+   "turn 12"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "Data_QC_Log_2019_working_KM (1).xlsx :: There's a `Data_QC_Log_2019_working_KM (1).xlsx` sitting in that same folder from someone doing exactly that and never merging it back.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Data_QC_Log_2019_working_KM (1).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 3",
+  "tok": "Data_QC_Log_2019_working_KM (1).xlsx",
+  "also": [
+   "summary line 104"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "14 :: There's no geometry, so the whole QC is different: duplicate permit numbers, addresses that are legal descriptions instead of addresses (\"Lot 14 Blk 3 Sunny Acres\"), permit dates in the future, and then the geocode match rate — if it drops ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SW_STRUCT_fieldcheck_20250612.csv",
+    "line": 149
+   }
+  ],
+  "from": "turn 4",
+  "tok": "14"
+ },
+ {
+  "fid": "f5",
+  "claim": "qc checklist DRAFT.txt :: `qc checklist DRAFT.txt` is the other from-scratch thing, and it's a Notepad file on my desktop, not on the network.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "qc checklist DRAFT.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 7",
+  "tok": "qc checklist DRAFT.txt",
+  "also": [
+   "turn 12",
+   "turn 16"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "SW_schema_v2_datadictionary.xlsx :: **References** — `SW_schema_v2_datadictionary.xlsx` (what I'm citing in item 2), `SewerStorm_AsBuilt_ScanIndex.xlsx` (Jenn's index, how I find the mylars — note SD-0167 is \"NOT SCANNED\" and SD-0295 is digital-only, so a chunk of Willow Bend",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "SW_schema_v2_datadictionary.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "SW_schema_v2_datadictionary.xlsx",
+  "also": [
+   "summary line 86"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "SewerStorm_AsBuilt_ScanIndex.xlsx :: **References** — `SW_schema_v2_datadictionary.xlsx` (what I'm citing in item 2), `SewerStorm_AsBuilt_ScanIndex.xlsx` (Jenn's index, how I find the mylars — note SD-0167 is \"NOT SCANNED\" and SD-0295 is digital-only, so a chunk of Willow Bend",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "SewerStorm_AsBuilt_ScanIndex.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "SewerStorm_AsBuilt_ScanIndex.xlsx"
+ },
+ {
+  "fid": "f8",
+  "claim": "87 :: \"87 null INSTALL_DT\" is easy to write; \"we don't know what a 5 means and neither does he\" isn't.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RE Stormwater inventory - Phase 1 delivery.txt",
+    "line": 3
+   },
+   {
+    "file": "SW_STRUCT_fieldcheck_20250612.csv",
+    "line": 152
+   }
+  ],
+  "from": "turn 14",
+  "tok": "87"
+ },
+ {
+  "fid": "f9",
+  "claim": "Reviewed By :: **What the cells mean.** `Reviewed By` is initials — AT is me, DT and KM are the two people before me, and nothing in the file says so.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Data_QC_Log_2019_working_KM (1).xlsx",
+    "sheet": "QC Log",
+    "a": "E1",
+    "v": "Reviewed By",
+    "line": 8
+   },
+   {
+    "file": "Data_QC_Log_2019_working_KM.xlsx",
+    "sheet": "QC Log",
+    "a": "E1",
+    "v": "Reviewed By",
+    "line": 8
+   },
+   {
+    "file": "Data_QC_Log_2019_working_KM.xlsx",
+    "sheet": "QC Log",
+    "a": "E19",
+    "v": "Reviewed By",
+    "line": 149
+   }
+  ],
+  "from": "turn 17",
+  "tok": "Reviewed By",
+  "also": [
+   "turn 18",
+   "summary line 91"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "Delivery # :: `Delivery #` counts attempts at *that dataset*, not deliveries this year.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Data_QC_Log_2019_working_KM.xlsx",
+    "sheet": "QC Log",
+    "a": "I1",
+    "v": "Delivery #",
+    "line": 12
+   },
+   {
+    "file": "Data_QC_Log_2019_working_KM.xlsx",
+    "sheet": "QC Log",
+    "a": "I19",
+    "v": "Delivery #",
+    "line": 153
+   }
+  ],
+  "from": "turn 17",
+  "tok": "Delivery #",
+  "also": [
+   "turn 18",
+   "summary line 65",
+   "summary line 93",
+   "summary line 116"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "Metadata? :: `Metadata?` I always qualify: \"N - default template xml only\" is different from a bare N.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Data_QC_Log_2019_working_KM.xlsx",
+    "sheet": "QC Log",
+    "a": "K1",
+    "v": "Metadata?",
+    "line": 14
+   },
+   {
+    "file": "Data_QC_Log_2019_working_KM.xlsx",
+    "sheet": "QC Log",
+    "a": "K19",
+    "v": "Metadata?",
+    "line": 155
+   }
+  ],
+  "from": "turn 17",
+  "tok": "Metadata?",
+  "also": [
+   "summary line 66",
+   "summary line 83"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "Date Rec'd :: **Traps recorded, not in the prompt:** live tab is \"QC Log\"; duplicate header at row 19 must be left alone and not mistaken for the table start; `Date Rec'd` is really the review date (6/12) not receipt (6/10); `Proj OK? = N` is one column ",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "Data_QC_Log_2019_working_KM (1).xlsx",
+    "sheet": "QC Log",
+    "a": "A1",
+    "v": "Date Rec'd",
+    "line": 4
+   },
+   {
+    "file": "Data_QC_Log_2019_working_KM.xlsx",
+    "sheet": "QC Log",
+    "a": "A1",
+    "v": "Date Rec'd",
+    "line": 4
+   },
+   {
+    "file": "Data_QC_Log_2019_working_KM.xlsx",
+    "sheet": "QC Log",
+    "a": "A19",
+    "v": "Date Rec'd",
+    "line": 145
+   }
+  ],
+  "from": "turn 18",
+  "tok": "Date Rec'd",
+  "also": [
+   "summary line 67"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "Domains? :: `Domains?`, `Metadata?`, `Loaded to SDE`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Data_QC_Log_2019_working_KM.xlsx",
+    "sheet": "QC Log",
+    "a": "J1",
+    "v": "Domains?",
+    "line": 13
+   },
+   {
+    "file": "Data_QC_Log_2019_working_KM.xlsx",
+    "sheet": "QC Log",
+    "a": "J19",
+    "v": "Domains?",
+    "line": 154
+   }
+  ],
+  "from": "summary line 66",
+  "tok": "Domains?"
+ },
+ {
+  "fid": "f14",
+  "claim": "5/8/2023 :: `5/8/2023`, inherited — do not imitate it and do not fix it.)",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Data_QC_Log_2019_working_KM (1).xlsx",
+    "sheet": "QC Log",
+    "a": "A8",
+    "v": "5/8/2023",
+    "line": 57
+   },
+   {
+    "file": "Data_QC_Log_2019_working_KM.xlsx",
+    "sheet": "QC Log",
+    "a": "A8",
+    "v": "5/8/2023",
+    "line": 61
+   }
+  ],
+  "from": "summary line 71",
+  "tok": "5/8/2023"
+ },
+ {
+  "fid": "f15",
+  "claim": "Proj OK? :: - **`Proj OK?` = `N`, and this is a deliberate half-truth**: structures were in the correct",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Data_QC_Log_2019_working_KM (1).xlsx",
+    "sheet": "QC Log",
+    "a": "F1",
+    "v": "Proj OK?",
+    "line": 9
+   },
+   {
+    "file": "Data_QC_Log_2019_working_KM.xlsx",
+    "sheet": "QC Log",
+    "a": "F1",
+    "v": "Proj OK?",
+    "line": 9
+   },
+   {
+    "file": "Data_QC_Log_2019_working_KM.xlsx",
+    "sheet": "QC Log",
+    "a": "F19",
+    "v": "Proj OK?",
+    "line": 150
+   }
+  ],
+  "from": "summary line 72",
+  "tok": "Proj OK?"
+ },
+ {
+  "fid": "f16",
+  "claim": "4204 :: NAD83 StatePlane 4204 US ft, only the pipes were Web Mercator.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RE Stormwater inventory - Phase 1 delivery.txt",
+    "line": 3
+   },
+   {
+    "file": "qc checklist DRAFT.txt",
+    "line": 3
+   }
+  ],
+  "from": "summary line 73",
+  "tok": "4204"
+ },
+ {
+  "fid": "f17",
+  "claim": "Source :: - **Follow her 2025 rows, not the older ones.** 2023 rows put person names in `Source`",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RE Stormwater inventory - Phase 1 delivery.txt",
+    "line": 3
+   }
+  ],
+  "from": "summary line 90",
+  "tok": "Source"
+ }
+]

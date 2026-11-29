@@ -1,0 +1,202 @@
+[
+ {
+  "tok": "100",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(I9:I32)",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 2024",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "55",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "534",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Z1.4",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "400",
+  "from": "turn 6",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "100",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "100",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.6",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q:\\Quality\\Incoming\\",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Apr-Jun (2)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SUM",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "541",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Apr-Jun (2)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 2024",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SUM",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Apr-Jun (2)",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "541",
+  "from": "summary line 69",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 2024",
+  "from": "summary line 73",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Jan-Mar",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Apr-Jun",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 2024",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Apr-Jun (2)",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2 working",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "400",
+  "from": "summary line 88",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "11",
+  "from": "summary line 88",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "~$Incoming Insp Log 2024.xlsx",
+  "from": "summary line 111",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "summary line 112",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({L}8:{L}{last})",
+  "from": "tool_call 2",
+  "why": "unresolved"
+ }
+]

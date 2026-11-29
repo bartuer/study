@@ -1,0 +1,162 @@
+[
+ {
+  "tok": "=TEXT(E2/86400,\"h:mm:ss\")",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "86400",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "371,420",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(not set)",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": ", the covid note next to",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "13",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "trace.jsonl",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "fbclid",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(not set)",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "index.php",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "fbclid",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "h:mm:ss",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0:00:36",
+  "from": "summary line 41",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=TEXT(E2/86400,\"h:mm:ss\")",
+  "from": "summary line 41",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "summary line 43",
+  "why": "unresolved"
+ },
+ {
+  "tok": "A1:E21",
+  "from": "summary line 43",
+  "why": "unresolved"
+ },
+ {
+  "tok": "/academics/nursing/bsn/",
+  "from": "summary line 45",
+  "why": "unresolved"
+ },
+ {
+  "tok": "82,320",
+  "from": "summary line 45",
+  "why": "unresolved"
+ },
+ {
+  "tok": "/calendar?view=month",
+  "from": "summary line 46",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Top pages Oct",
+  "from": "summary line 47",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Top pages Nov",
+  "from": "summary line 47",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Top pages Sep",
+  "from": "summary line 50",
+  "why": "unresolved"
+ },
+ {
+  "tok": "nursing ask 9-12",
+  "from": "summary line 51",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 52",
+  "why": "unresolved"
+ }
+]

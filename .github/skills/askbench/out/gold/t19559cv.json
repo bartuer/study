@@ -1,0 +1,759 @@
+[
+ {
+  "fid": "f1",
+  "claim": "60 :: Level 1 smile sheets come out of Cornerstone as an export, but our 60-day manager follow-up survey is in Qualtrics, so those are two different files that don't share an ID field cleanly.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "L&D Metrics Deck_Q3FY25_v2_FINAL.pptx",
+    "line": 217
+   }
+  ],
+  "from": "turn 1",
+  "tok": "60",
+  "also": [
+   "turn 2",
+   "turn 17",
+   "summary line 125",
+   "summary line 145"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "$2,400 :: I don't have access to the contracts library — that's Procurement's SharePoint — so I have a copy Karen emailed me in 2023 sitting in my Downloads folder. $2,400 a day.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "B7",
+    "v": "2400",
+    "line": 13
+   },
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "C7",
+    "v": "2400",
+    "line": 14
+   },
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "D7",
+    "v": "2400",
+    "line": 15
+   }
+  ],
+  "from": "turn 7",
+  "tok": "$2,400",
+  "also": [
+   "turn 17",
+   "summary line 135"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "84 :: And the 84% completion for the virtual pilot came from my own pilot readout, which I built in a hurry in 2024 and I'm honestly not sure whether that was \"finished all four sessions\" or \"marked complete in the LMS,\" which aren't the same thi",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Travel pull (Concur)",
+    "a": "F12",
+    "v": "84",
+    "line": 263
+   }
+  ],
+  "from": "turn 8",
+  "tok": "84",
+  "also": [
+   "summary line 100",
+   "summary line 101"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "16 :: And I still got one wrong: I typed N=16 for LE 2024-3 and it should have been 15.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Eval L1 L2",
+    "a": "C10",
+    "v": "16",
+    "line": 361
+   }
+  ],
+  "from": "turn 10",
+  "tok": "16",
+  "also": [
+   "turn 14",
+   "summary line 143"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "78 :: The two CSVs are what's actually open next to it — Cornerstone is 121 rows with the three-cohort spread and the two email domains, Qualtrics is 78 with its three header rows, and you'll see the older cohorts have a typed employee name and n",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "L&D Metrics Deck_Q3FY25_v2_FINAL.pptx",
+    "line": 202
+   }
+  ],
+  "from": "turn 12",
+  "tok": "78"
+ },
+ {
+  "fid": "f6",
+  "claim": "18 :: Brianna's row is \"Leadership Essentials, Q3, 18 people,\" and that only accidentally maps to a cohort.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare (Q2 sales onb)",
+    "a": "C5",
+    "v": "18",
+    "line": 163
+   },
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Eval L1 L2",
+    "a": "C9",
+    "v": "18",
+    "line": 354
+   },
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Eval L1 L2",
+    "a": "C11",
+    "v": "18",
+    "line": 368
+   }
+  ],
+  "from": "turn 14",
+  "tok": "18",
+  "also": [
+   "turn 17",
+   "summary line 67",
+   "summary line 134",
+   "summary line 146"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "100 :: The LE row on it reads identically to slide 3 — 1 session, 18 participants, 100%, 4.5 — which is the dangerous kind of wrong, because pulling the wrong slide *confirms* your answer instead of breaking.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "L&D Metrics Deck_Q3FY25_v2_FINAL.pptx",
+    "line": 79
+   },
+   {
+    "file": "L&D Metrics Deck_Q3FY25_v2_FINAL.pptx",
+    "line": 84
+   },
+   {
+    "file": "L&D Metrics Deck_Q3FY25_v2_FINAL.pptx",
+    "line": 142
+   },
+   {
+    "file": "L&D Metrics Deck_Q3FY25_v2_FINAL.pptx",
+    "line": 145
+   }
+  ],
+  "from": "turn 17",
+  "tok": "100",
+  "also": [
+   "summary line 67",
+   "summary line 100"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "4.5 :: The LE row on it reads identically to slide 3 — 1 session, 18 participants, 100%, 4.5 — which is the dangerous kind of wrong, because pulling the wrong slide *confirms* your answer instead of breaking.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Eval L1 L2",
+    "a": "D11",
+    "v": "4.5",
+    "line": 369
+   }
+  ],
+  "from": "turn 17",
+  "tok": "4.5",
+  "also": [
+   "summary line 67"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "$68 :: - $68 loaded hourly rate — FY24, off an HR slide, never revalidated, and it's the biggest line in the model.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "B30",
+    "v": "68",
+    "line": 95
+   },
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "C30",
+    "v": "68",
+    "line": 96
+   },
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "D30",
+    "v": "68",
+    "line": 97
+   },
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Travel pull (Concur)",
+    "a": "F15",
+    "v": "68",
+    "line": 287
+   }
+  ],
+  "from": "turn 17",
+  "tok": "$68",
+  "also": [
+   "summary line 133",
+   "summary line 134"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "$1,150 :: - $1,150 facilitator travel — my eyeball off an old invoice.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "B10",
+    "v": "1150",
+    "line": 27
+   },
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "D10",
+    "v": "1150",
+    "line": 29
+   }
+  ],
+  "from": "turn 17",
+  "tok": "$1,150",
+  "also": [
+   "summary line 136"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "LE_60day_manager_survey_Qualtrics_export.csv :: - `LE_60day_manager_survey_Qualtrics_export.csv` has **three header rows**, not one: machine names, then",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "LE_60day_manager_survey_Qualtrics_export.csv",
+    "line": 2
+   }
+  ],
+  "from": "summary line 106",
+  "tok": "LE_60day_manager_survey_Qualtrics_export.csv"
+ },
+ {
+  "fid": "f12",
+  "claim": "ParticipantEmail :: blank `ParticipantEmail`; newer ones have the email piped in.** Half the file joins on email, half on a",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "LE_60day_manager_survey_Qualtrics_export.csv",
+    "line": 1126
+   },
+   {
+    "file": "LE_60day_manager_survey_Qualtrics_export.csv",
+    "line": 1128
+   },
+   {
+    "file": "LE_60day_manager_survey_Qualtrics_export.csv",
+    "line": 1129
+   }
+  ],
+  "from": "summary line 111",
+  "tok": "ParticipantEmail"
+ },
+ {
+  "fid": "f13",
+  "claim": "4.0 :: - Cornerstone numerics are inconsistently typed — some cells \"4.0\", some \"5\" — same column.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Eval L1 L2",
+    "a": "G9",
+    "v": "4",
+    "line": 358
+   },
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Eval L1 L2",
+    "a": "G11",
+    "v": "4",
+    "line": 372
+   }
+  ],
+  "from": "summary line 122",
+  "tok": "4.0"
+ },
+ {
+  "fid": "f14",
+  "claim": "20 :: revalidated — and it is the single largest line in the model (68 × 20 hrs × 18 people).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "B29",
+    "v": "20",
+    "line": 90
+   }
+  ],
+  "from": "summary line 134",
+  "tok": "20"
+ },
+ {
+  "fid": "f15",
+  "claim": "AVG AIR :: - On `Travel pull (Concur)`: `AVG AIR` uses AVERAGEIF to exclude drivers, `AVG ALL-IN` includes them; the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Travel pull (Concur)",
+    "a": "C18",
+    "v": "AVG AIR",
+    "line": 298
+   }
+  ],
+  "from": "summary line 139",
+  "tok": "AVG AIR"
+ },
+ {
+  "fid": "f16",
+  "claim": "AVG ALL-IN :: - On `Travel pull (Concur)`: `AVG AIR` uses AVERAGEIF to exclude drivers, `AVG ALL-IN` includes them; the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Travel pull (Concur)",
+    "a": "C19",
+    "v": "AVG ALL-IN",
+    "line": 300
+   }
+  ],
+  "from": "summary line 139",
+  "tok": "AVG ALL-IN"
+ },
+ {
+  "fid": "f17",
+  "claim": "388 :: 388 used in the cost model is the first.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "B22",
+    "v": "388",
+    "line": 67
+   },
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "D22",
+    "v": "388",
+    "line": 69
+   }
+  ],
+  "from": "summary line 140",
+  "tok": "388"
+ },
+ {
+  "fid": "f18",
+  "claim": "Event :: The `Event` column is the user hand-tagging free-text Concur",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Travel pull (Concur)",
+    "a": "C4",
+    "v": "Event",
+    "line": 196
+   }
+  ],
+  "from": "summary line 140",
+  "tok": "Event"
+ },
+ {
+  "fid": "f19",
+  "claim": "LE 2024-3 :: - `LE 2024-3` shows **N=16 in this file; the true value is 15.** The user fixed it in a later copy, so anyone",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Eval L1 L2",
+    "a": "A10",
+    "v": "LE 2024-3",
+    "line": 359
+   }
+  ],
+  "from": "summary line 143",
+  "tok": "LE 2024-3"
+ },
+ {
+  "fid": "f20",
+  "claim": "=B7*B8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "B9",
+    "v": "=B7*B8",
+    "line": 23,
+    "f": "B7*B8"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B7*B8",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f21",
+  "claim": "=C7*C8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "C9",
+    "v": "=C7*C8",
+    "line": 24,
+    "f": "C7*C8"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C7*C8",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f22",
+  "claim": "=D7*D8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "D9",
+    "v": "=D7*D8",
+    "line": 25,
+    "f": "D7*D8"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D7*D8",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f23",
+  "claim": "=B21*(B22+B23+B24+B25)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "B26",
+    "v": "=B21*(B22+B23+B24+B25)",
+    "line": 85,
+    "f": "B21*(B22+B23+B24+B25)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B21*(B22+B23+B24+B25)",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f24",
+  "claim": "=D21*(D22+D23+D24+D25)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "D26",
+    "v": "=D21*(D22+D23+D24+D25)",
+    "line": 87,
+    "f": "D21*(D22+D23+D24+D25)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D21*(D22+D23+D24+D25)",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f25",
+  "claim": "=B29*B30*18",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "B31",
+    "v": "=B29*B30*18",
+    "line": 100,
+    "f": "B29*B30*18"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B29*B30*18",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f26",
+  "claim": "=C29*C30*18",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "C31",
+    "v": "=C29*C30*18",
+    "line": 101,
+    "f": "C29*C30*18"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C29*C30*18",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f27",
+  "claim": "=D29*D30*18",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "D31",
+    "v": "=D29*D30*18",
+    "line": 102,
+    "f": "D29*D30*18"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D29*D30*18",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f28",
+  "claim": "=B9+B10+B12+B17+B26+B31",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "B33",
+    "v": "=B9+B10+B12+B17+B26+B31",
+    "line": 104,
+    "f": "B9+B10+B12+B17+B26+B31"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B9+B10+B12+B17+B26+B31",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f29",
+  "claim": "=C9+C10+C12+C17+C26+C31",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "C33",
+    "v": "=C9+C10+C12+C17+C26+C31",
+    "line": 105,
+    "f": "C9+C10+C12+C17+C26+C31"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C9+C10+C12+C17+C26+C31",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f30",
+  "claim": "=D9+D10+D12+D17+D26+D31",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "D33",
+    "v": "=D9+D10+D12+D17+D26+D31",
+    "line": 106,
+    "f": "D9+D10+D12+D17+D26+D31"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D9+D10+D12+D17+D26+D31",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f31",
+  "claim": "=C34-B34",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "C37",
+    "v": "=C34-B34",
+    "line": 116,
+    "f": "C34-B34"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C34-B34",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f32",
+  "claim": "=D34-B34",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare v3",
+    "a": "D37",
+    "v": "=D34-B34",
+    "line": 117,
+    "f": "D34-B34"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D34-B34",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f33",
+  "claim": "=SUM(B4:B8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare (Q2 sales onb)",
+    "a": "B9",
+    "v": "=SUM(B4:B8)",
+    "line": 175,
+    "f": "SUM(B4:B8)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(B4:B8)",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f34",
+  "claim": "=SUM(C4:C8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Cost Compare (Q2 sales onb)",
+    "a": "C9",
+    "v": "=SUM(C4:C8)",
+    "line": 176,
+    "f": "SUM(C4:C8)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(C4:C8)",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f35",
+  "claim": "=AVERAGE(H5:H16)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Travel pull (Concur)",
+    "a": "D19",
+    "v": "=AVERAGE(H5:H16)",
+    "line": 301,
+    "f": "AVERAGE(H5:H16)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=AVERAGE(H5:H16)",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f36",
+  "claim": "=SUM(E6:E10)*2.2",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Delivery Mode Analysis - Leadership Essentials FY25 v3 JM.xlsx",
+    "sheet": "Carbon (for Priya)",
+    "a": "E12",
+    "v": "=SUM(E6:E10)*2.2",
+    "line": 429,
+    "f": "SUM(E6:E10)*2.2"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(E6:E10)*2.2",
+  "also": [
+   "tool_call 9"
+  ]
+ }
+]

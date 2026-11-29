@@ -1,0 +1,297 @@
+[
+ {
+  "tok": "=B-1",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "60",
+  "from": "turn 2",
+  "why": "ambiguous:4040"
+ },
+ {
+  "tok": "0.60",
+  "from": "turn 2",
+  "why": "ambiguous:65"
+ },
+ {
+  "tok": "1.2",
+  "from": "turn 2",
+  "why": "ambiguous:73"
+ },
+ {
+  "tok": "97.1",
+  "from": "turn 3",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "14",
+  "from": "turn 4",
+  "why": "ambiguous:277"
+ },
+ {
+  "tok": "MERIDIAN Q3 2021 JT.xls",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "180",
+  "from": "turn 8",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "0.35",
+  "from": "turn 8",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "lb per ton CALC",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "lb per ton CALC",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1-Q2",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1/Q2",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.021",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".msg",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1 DO NOT USE",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "84,900",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2025 CEMS QA due dates.xlsx",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1 DO NOT USE",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "184",
+  "from": "turn 16",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.35",
+  "from": "summary line 48",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "15",
+  "from": "summary line 48",
+  "why": "ambiguous:275"
+ },
+ {
+  "tok": "20",
+  "from": "summary line 48",
+  "why": "ambiguous:285"
+ },
+ {
+  "tok": "2,184",
+  "from": "summary line 51",
+  "why": "unresolved"
+ },
+ {
+  "tok": "184",
+  "from": "summary line 51",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "184",
+  "from": "summary line 52",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "4.2",
+  "from": "summary line 52",
+  "why": "ambiguous:94"
+ },
+ {
+  "tok": "Q1 DO NOT USE",
+  "from": "summary line 55",
+  "why": "unresolved"
+ },
+ {
+  "tok": "97.1",
+  "from": "summary line 60",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "99.2",
+  "from": "summary line 60",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14,000",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "16",
+  "from": "summary line 61",
+  "why": "ambiguous:281"
+ },
+ {
+  "tok": "20",
+  "from": "summary line 61",
+  "why": "ambiguous:285"
+ },
+ {
+  "tok": "168,400",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "184",
+  "from": "summary line 67",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "reference",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(ISNUMBER(G{r}),G{r}*$T$3,",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{rr-29}:C{rr})/SUM(B{rr-29}:B{rr})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=COUNT(E5:E{r-1})",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E5:E{r-1})",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B4:B6)",
+  "from": "tool_call 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=C4*D4*B4*1.194E-7",
+  "from": "tool_call 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=E4/F4",
+  "from": "tool_call 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=C5*D5*B5*1.194E-7",
+  "from": "tool_call 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=E5/F5",
+  "from": "tool_call 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=C6*D6*B6*1.194E-7",
+  "from": "tool_call 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=E6/F6",
+  "from": "tool_call 18",
+  "why": "unresolved"
+ }
+]

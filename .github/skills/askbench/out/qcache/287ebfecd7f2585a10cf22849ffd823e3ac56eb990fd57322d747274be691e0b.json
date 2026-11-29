@@ -1,0 +1,33 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f20",
+    "f21",
+    "f22",
+    "f23"
+   ],
+   "query": "Show me the October gross margin miss broken down by plant",
+   "why": "Tests whether the system correctly identifies gross margin formulas by plant in Consolidated sheet"
+  },
+  {
+   "fids": [
+    "f9",
+    "f10"
+   ],
+   "query": "What one-time items hit October gross margin?",
+   "why": "Tests recognition of the $31K 3PL true-up and Unalloc. items as non-recurring"
+  },
+  {
+   "fids": [
+    "f9",
+    "f10",
+    "f20",
+    "f21",
+    "f22"
+   ],
+   "query": "Walk me through the gross margin variance for each manufacturing location in October and flag anything that's non-recurring",
+   "why": "Tests both plant-level margin calculation and identification of one-time items like the 3PL true-up and Unalloc."
+  }
+ ]
+}

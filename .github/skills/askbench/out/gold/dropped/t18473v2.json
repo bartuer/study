@@ -1,0 +1,222 @@
+[
+ {
+  "tok": "TI3013/3014",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.3",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1187",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "turn 2",
+  "why": "ambiguous:57"
+ },
+ {
+  "tok": "AVERAGE",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MAX",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B2-D2",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MAX",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "500",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "hh:mm",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "34",
+  "from": "turn 2",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "24-1187",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "turn 3",
+  "why": "ambiguous:57"
+ },
+ {
+  "tok": "500",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "turn 4",
+  "why": "ambiguous:57"
+ },
+ {
+  "tok": "1502",
+  "from": "turn 6",
+  "why": "ambiguous:26"
+ },
+ {
+  "tok": "19",
+  "from": "turn 12",
+  "why": "ambiguous:122"
+ },
+ {
+  "tok": "24",
+  "from": "turn 12",
+  "why": "ambiguous:57"
+ },
+ {
+  "tok": "chw header 3-12 (from utilities).png",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "19",
+  "from": "turn 13",
+  "why": "ambiguous:122"
+ },
+ {
+  "tok": "24",
+  "from": "turn 13",
+  "why": "ambiguous:57"
+ },
+ {
+  "tok": "Save As",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "APR24 v2",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "13",
+  "from": "turn 15",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "21",
+  "from": "turn 15",
+  "why": "ambiguous:136"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "R-303",
+  "from": "turn 16",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "303",
+  "from": "turn 16",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "24-1187",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "turn 16",
+  "why": "ambiguous:50"
+ },
+ {
+  "tok": "52",
+  "from": "turn 16",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "R-303",
+  "from": "summary line 51",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "303",
+  "from": "summary line 51",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "24-1187",
+  "from": "summary line 53",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "summary line 59",
+  "why": "ambiguous:50"
+ },
+ {
+  "tok": "52",
+  "from": "summary line 59",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "13",
+  "from": "summary line 61",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "JT conflicted copy 6-10",
+  "from": "summary line 64",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 64",
+  "why": "ambiguous:57"
+ },
+ {
+  "tok": "APR24 v2",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B{i}/100*$B$10-$C$12",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ }
+]

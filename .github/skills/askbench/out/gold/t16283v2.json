@@ -1,0 +1,540 @@
+[
+ {
+  "fid": "f1",
+  "claim": "DaysOpen :: Dates come out as DDMMMYYYY text, `DaysOpen` is blank for anything closed, and there's no \"aging bucket\" — I build that myself every month.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DM_Metrics_PRX305_13MAY25_v3_KP.xlsx",
+    "sheet": "RawQueryExport",
+    "a": "O1",
+    "v": "DaysOpen",
+    "line": 42
+   }
+  ],
+  "from": "turn 1",
+  "tok": "DaysOpen",
+  "also": [
+   "turn 14",
+   "turn 16",
+   "turn 17",
+   "summary line 117",
+   "summary line 149"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "outlier_labs_v2.sas :: - **`outlier_labs_v2.sas`** — the inherited lab check.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PRX305_Data Review Plan_Sec6_v2.0_DRAFT_KP.docx",
+    "line": 32
+   },
+   {
+    "file": "outlier_labs_v2.sas",
+    "line": 3
+   }
+  ],
+  "from": "turn 1",
+  "tok": "outlier_labs_v2.sas",
+  "also": [
+   "turn 10",
+   "turn 12",
+   "turn 13",
+   "turn 16",
+   "summary line 83",
+   "summary line 123"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "outlier_labs_13MAY2025.lst :: - **`outlier_labs_13MAY2025.lst`** — the SAS listing output.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "outlier_labs_v2.sas",
+    "line": 3
+   }
+  ],
+  "from": "turn 1",
+  "tok": "outlier_labs_13MAY2025.lst",
+  "also": [
+   "turn 13"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "181 :: The workbook tells a story on its own — the READ ME with five manual refresh steps, \"pivot_do not touch\", and Sheet1 with `=COUNTIF(...)` next to \"181 open as of 13may - matches dashboard?\" That last one is doing a lot of work.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "DM_Metrics_PRX305_13MAY25_v3_KP.xlsx",
+    "sheet": "Sheet1",
+    "a": "A4",
+    "v": "181",
+    "line": 8308
+   }
+  ],
+  "from": "turn 2",
+  "tok": "181",
+  "also": [
+   "summary line 146"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "lbstnrlo :: The outlier program can't flag anything without `lbstnrlo`/`lbstnrhi`, so if a site changes analyser mid-study — which 118 did in January — my flags go wrong until I catch it.",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "PRX305_Central Lab Data Transfer Spec_v2.0_Covance_22JUL2024.xlsx",
+    "sheet": "Variable Spec",
+    "a": "A17",
+    "v": "LBSTNRLO",
+    "line": 78
+   }
+  ],
+  "from": "turn 4",
+  "tok": "lbstnrlo"
+ },
+ {
+  "fid": "f6",
+  "claim": "lbstnrhi :: The outlier program can't flag anything without `lbstnrlo`/`lbstnrhi`, so if a site changes analyser mid-study — which 118 did in January — my flags go wrong until I catch it.",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "PRX305_Central Lab Data Transfer Spec_v2.0_Covance_22JUL2024.xlsx",
+    "sheet": "Variable Spec",
+    "a": "A18",
+    "v": "LBSTNRHI",
+    "line": 84
+   }
+  ],
+  "from": "turn 4",
+  "tok": "lbstnrhi"
+ },
+ {
+  "fid": "f7",
+  "claim": "30 :: Yes, but I'd push back on \"from nothing.\" It happens maybe three or four times a year, and it's real — writing the Data Review Plan section that lists which manual checks we run and why, or the aging bucket definitions when a new sponsor as",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ABC2201_DataReview_Metrics_08NOV2024_v3_JD.xlsx",
+    "sheet": "Query by Form",
+    "a": "D4",
+    "v": "30",
+    "line": 80
+   }
+  ],
+  "from": "turn 5",
+  "tok": "30"
+ },
+ {
+  "fid": "f8",
+  "claim": "21 :: Yes, but I'd push back on \"from nothing.\" It happens maybe three or four times a year, and it's real — writing the Data Review Plan section that lists which manual checks we run and why, or the aging bucket definitions when a new sponsor as",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DM_Metrics_PRX305_13MAY25_v3_KP.xlsx",
+    "sheet": "QueryAging",
+    "a": "G5",
+    "v": "21",
+    "line": 6348
+   },
+   {
+    "file": "DM_Metrics_PRX305_13MAY25_v3_KP.xlsx",
+    "sheet": "QueryAging",
+    "a": "G7",
+    "v": "21",
+    "line": 6366
+   },
+   {
+    "file": "DM_Metrics_PRX305_13MAY25_v3_KP.xlsx",
+    "sheet": "Query Aging_MARCH (old)",
+    "a": "B6",
+    "v": "21",
+    "line": 6508
+   }
+  ],
+  "from": "turn 5",
+  "tok": "21"
+ },
+ {
+  "fid": "f9",
+  "claim": "6.5 :: Two things worth noticing in it: the ABX-118 sentence in 6.5 that I never took out, and \"Backup: TBD\" in 6.6, which has said TBD since November.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ABX-118_Data Review Plan_Sec6_v3.0_FINAL.docx",
+    "line": 65
+   },
+   {
+    "file": "PRX305_Data Review Plan_Sec6_v2.0_DRAFT_KP.docx",
+    "line": 65
+   }
+  ],
+  "from": "turn 5",
+  "tok": "6.5",
+  "also": [
+   "turn 16",
+   "turn 17",
+   "summary line 97"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "6.6 :: Two things worth noticing in it: the ABX-118 sentence in 6.5 that I never took out, and \"Backup: TBD\" in 6.6, which has said TBD since November.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ABX-118_Data Review Plan_Sec6_v3.0_FINAL.docx",
+    "line": 67
+   },
+   {
+    "file": "PRX305_Data Review Plan_Sec6_v2.0_DRAFT_KP.docx",
+    "line": 68
+   }
+  ],
+  "from": "turn 5",
+  "tok": "6.6",
+  "also": [
+   "turn 11",
+   "turn 16",
+   "summary line 99"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "6.3 :: The one thing I *should* open is the SAS program, to check I'm describing checks that actually run — and I do glance at it, but clearly not hard enough, since Hy's Law is sitting in 6.3 and not in the code.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ABX-118_Data Review Plan_Sec6_v3.0_FINAL.docx",
+    "line": 31
+   },
+   {
+    "file": "PRX305_Data Review Plan_Sec6_v2.0_DRAFT_KP.docx",
+    "line": 31
+   }
+  ],
+  "from": "turn 7",
+  "tok": "6.3",
+  "also": [
+   "turn 11",
+   "turn 16",
+   "summary line 105"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "104 :: Add a sentence to 6.3 covering sites where we hold no ranges — site 104's coags, never provided, chased three times.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ABC2201_DataReview_Metrics_08NOV2024_v3_JD.xlsx",
+    "sheet": "Lab Outliers",
+    "a": "A9",
+    "v": "104",
+    "line": 194
+   },
+   {
+    "file": "ABC2201_DataReview_Metrics_08NOV2024_v3_JD.xlsx",
+    "sheet": "Lab Outliers",
+    "a": "A10",
+    "v": "104",
+    "line": 204
+   },
+   {
+    "file": "ABC2201_DataReview_Metrics_08NOV2024_v3_JD.xlsx",
+    "sheet": "Lab Outliers",
+    "a": "A11",
+    "v": "104",
+    "line": 214
+   },
+   {
+    "file": "ABC2201_DataReview_Metrics_08NOV2024_v3_JD.xlsx",
+    "sheet": "Lab Outliers",
+    "a": "A12",
+    "v": "104",
+    "line": 224
+   },
+   {
+    "file": "ABC2201_DataReview_Metrics_08NOV2024_v3_JD.xlsx",
+    "sheet": "Lab Outliers",
+    "a": "A13",
+    "v": "104",
+    "line": 234
+   },
+   {
+    "file": "ABC2201_DataReview_Metrics_08NOV2024_v3_JD.xlsx",
+    "sheet": "RAW query export",
+    "a": "L176",
+    "v": "104",
+    "line": 2284
+   }
+  ],
+  "from": "turn 11",
+  "tok": "104",
+  "also": [
+   "turn 16",
+   "summary line 106"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "6.4 :: And the safety shared drive, because 6.4 says SAE reconciliation is quarterly and the only recon tab I have is September 2024, so I'd be writing a line I already suspect isn't true.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PRX305 lab flags for MM review_13MAY25.xlsx",
+    "sheet": "13MAY25",
+    "a": "E10",
+    "v": "6.4",
+    "line": 79
+   }
+  ],
+  "from": "turn 11",
+  "tok": "6.4",
+  "also": [
+   "turn 16",
+   "summary line 93",
+   "summary line 112"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "PRX305_Data Review Plan_Sec6_v2.0_DRAFT_KP.docx :: - `PRX305_Data Review Plan_Sec6_v2.0_DRAFT_KP.docx` — the only thing I'd actually edit.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "PRX305_Data Review Plan_Sec6_v2.0_DRAFT_KP.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "PRX305_Data Review Plan_Sec6_v2.0_DRAFT_KP.docx"
+ },
+ {
+  "fid": "f15",
+  "claim": "PRX305_CAPA tracker_MAY2025.xlsx :: - `PRX305_CAPA tracker_MAY2025.xlsx` — sponsor's copy, read-only to me.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "PRX305_CAPA tracker_MAY2025.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "PRX305_CAPA tracker_MAY2025.xlsx"
+ },
+ {
+  "fid": "f16",
+  "claim": "PRX305_Data Management Plan_v3.1_APPROVED_14AUG2024.docx :: - `PRX305_Data Management Plan_v3.1_APPROVED_14AUG2024.docx` — the authority the DRP must not contradict.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "PRX305_Data Management Plan_v3.1_APPROVED_14AUG2024.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "PRX305_Data Management Plan_v3.1_APPROVED_14AUG2024.docx",
+  "also": [
+   "summary line 94"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "prx305_query_extract_20250513.csv :: - `prx305_query_extract_20250513.csv` — not touched for this task, it's DRM assembly.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "prx305_query_extract_20250513.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "prx305_query_extract_20250513.csv",
+  "also": [
+   "summary line 155"
+  ]
+ },
+ {
+  "fid": "f18",
+  "claim": "60 :: The doc says cancelled excluded, answered-not-closed counted as open, buckets 0-14/15-30/31-60/>60 from OpenDate to data cut.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ABC2201_DataReview_Metrics_08NOV2024_v3_JD.xlsx",
+    "sheet": "RAW query export",
+    "a": "L77",
+    "v": "60",
+    "line": 1195
+   },
+   {
+    "file": "ABC2201_DataReview_Metrics_08NOV2024_v3_JD.xlsx",
+    "sheet": "RAW query export",
+    "a": "L127",
+    "v": "60",
+    "line": 1745
+   }
+  ],
+  "from": "turn 14",
+  "tok": "60",
+  "also": [
+   "turn 14",
+   "turn 15",
+   "turn 16",
+   "summary line 114",
+   "summary line 139"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "6.2 :: In Word I'm looking at a sentence and asking \"is this true.\" In Excel I'm looking at a formula and asking \"what does this actually do, and does the plan describe it right.\" Sitting on the QueryAging tab I'd type something like: *\"What is th",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ABX-118_Data Review Plan_Sec6_v3.0_FINAL.docx",
+    "line": 8
+   },
+   {
+    "file": "PRX305_Data Management Plan_v3.1_APPROVED_14AUG2024.docx",
+    "line": 52
+   },
+   {
+    "file": "PRX305_Data Review Plan_Sec6_v2.0_DRAFT_KP.docx",
+    "line": 8
+   },
+   {
+    "file": "abc2201_lb_raw_08NOV2024.csv",
+    "line": 15311
+   }
+  ],
+  "from": "turn 16",
+  "tok": "6.2",
+  "also": [
+   "summary line 117",
+   "summary line 139"
+  ]
+ },
+ {
+  "fid": "f20",
+  "claim": "88.4 :: What the SAS actually does is silently multiply creatinine by 88.4 for sites reporting mg/dL.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PRX305_Central Lab Data Transfer Spec_v2.0_Covance_22JUL2024.xlsx",
+    "sheet": "Units",
+    "a": "D2",
+    "v": "88.40000000000001",
+    "line": 144
+   }
+  ],
+  "from": "turn 16",
+  "tok": "88.4",
+  "also": [
+   "summary line 87"
+  ]
+ },
+ {
+  "fid": "f21",
+  "claim": "107 :: The SAS silently multiplies creatinine by 88.4 for any record reporting mg/dL (sites 107 and 118",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ABC2201_DataReview_Metrics_08NOV2024_v3_JD.xlsx",
+    "sheet": "Lab Outliers",
+    "a": "A17",
+    "v": "107",
+    "line": 274
+   },
+   {
+    "file": "ABC2201_DataReview_Metrics_08NOV2024_v3_JD.xlsx",
+    "sheet": "Lab Outliers",
+    "a": "A18",
+    "v": "107",
+    "line": 284
+   },
+   {
+    "file": "ABC2201_DataReview_Metrics_08NOV2024_v3_JD.xlsx",
+    "sheet": "Lab Outliers",
+    "a": "A19",
+    "v": "107",
+    "line": 295
+   },
+   {
+    "file": "ABC2201_DataReview_Metrics_08NOV2024_v3_JD.xlsx",
+    "sheet": "RAW query export",
+    "a": "L92",
+    "v": "107",
+    "line": 1360
+   }
+  ],
+  "from": "summary line 87",
+  "tok": "107"
+ },
+ {
+  "fid": "f22",
+  "claim": "500 :: (ABX-118's table had it as >500 ms or +60 ms from baseline - that is *their* threshold,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ABX-118_Data Review Plan_Sec6_v3.0_FINAL.docx",
+    "line": 61
+   }
+  ],
+  "from": "summary line 114",
+  "tok": "500"
+ },
+ {
+  "fid": "f23",
+  "claim": "73 :: and 73 days overdue.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ABC2201_DataReview_Metrics_08NOV2024_v3_JD.xlsx",
+    "sheet": "RAW query export",
+    "a": "L104",
+    "v": "73",
+    "line": 1492
+   },
+   {
+    "file": "ABC2201_DataReview_Metrics_08NOV2024_v3_JD.xlsx",
+    "sheet": "RAW query export",
+    "a": "L261",
+    "v": "73",
+    "line": 3219
+   }
+  ],
+  "from": "summary line 134",
+  "tok": "73"
+ },
+ {
+  "fid": "f24",
+  "claim": "DM_Metrics_PRX305_13MAY25_v3_KP.xlsx :: - **`DM_Metrics_PRX305_13MAY25_v3_KP.xlsx` contains stale tabs presented alongside live ones**:",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "DM_Metrics_PRX305_13MAY25_v3_KP.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 135",
+  "tok": "DM_Metrics_PRX305_13MAY25_v3_KP.xlsx"
+ },
+ {
+  "fid": "f25",
+  "claim": "ABX-118_Data Review Plan_Sec6_v3.0_FINAL.docx :: - **`ABX-118_Data Review Plan_Sec6_v3.0_FINAL.docx` is a trap dressed as a template.** Its aging",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "ABX-118_Data Review Plan_Sec6_v3.0_FINAL.docx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 150",
+  "tok": "ABX-118_Data Review Plan_Sec6_v3.0_FINAL.docx"
+ }
+]

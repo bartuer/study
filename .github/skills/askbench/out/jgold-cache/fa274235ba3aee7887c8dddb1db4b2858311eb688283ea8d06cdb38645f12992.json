@@ -1,0 +1,19 @@
+{
+ "questions": [
+  {
+   "query": "werner 4471902 - pull every tab that has this account.",
+   "sql": "SELECT 'UNBILLED_DISCH_RPT_100824.csv' AS source_a, a.acct AS acct_csv, a.name AS name_csv, a.bill_stat AS bill_stat_csv, b.acct AS acct_tracker, b.patient AS patient_tracker, b.reason AS reason_tracker, b.days AS days_tracker, a.rowid AS _row_a, b.rowid AS _row_b FROM unbilled_disch_rpt_100824_csv a JOIN unbilled_tracker_master_xlsx_dnfb_10_08 b ON b.acct = a.acct WHERE a.acct = 4471902 OR upper(a.name) LIKE 'WERNER%' OR upper(b.patient) LIKE 'WERNER%'",
+   "why": "Matches the named account/patient across the 10-08 unbilled CSV extract and the DNFB 10.08 tracker tab; neither file alone shows both the billing status and the tracker reason/owner."
+  },
+  {
+   "query": "werner 4471902 - pull every tab that has this account.",
+   "sql": "SELECT c.acct AS acct_csv, c.name AS name_csv, c.dis_dt AS dis_dt_csv, c.tot_chg AS tot_chg_csv, d.acct AS acct_tracker, d.patient AS patient_tracker, d.reason AS reason_tracker, d.prior_reason AS prior_reason_tracker, c.rowid AS _row_c, d.rowid AS _row_d FROM unbilled_disch_rpt_100324_csv c JOIN unbilled_tracker_master_xlsx_dnfb_10_03 d ON d.acct = c.acct WHERE c.acct = 4471902 OR upper(c.name) LIKE 'WERNER%' OR upper(d.patient) LIKE 'WERNER%'",
+   "why": "Checks the same account on the 10-03 pairing (CSV discharge report vs DNFB 10.03 tab) so we can see whether the reason code changed between pulls."
+  },
+  {
+   "query": "werner 4471902 - pull every tab that has this account.",
+   "sql": "SELECT e.acct AS acct_sep_csv, e.name AS name_sep_csv, e.bill_stat AS bill_stat_sep_csv, f.acct AS acct_oct_tracker, f.patient AS patient_oct_tracker, f.reason AS reason_oct_tracker, f.owner AS owner_oct_tracker, e.rowid AS _row_e, f.rowid AS _row_f FROM unbilled_disch_rpt_092424_csv e JOIN unbilled_tracker_master_xlsx_dnfb_10_08 f ON f.acct = e.acct WHERE e.acct = 4471902 OR upper(e.name) LIKE 'WERNER%' OR upper(f.patient) LIKE 'WERNER%'",
+   "why": "Ties the 9-24 CSV snapshot to the latest DNFB 10.08 tracker tab for the same account, showing carry-over that no single tab records."
+  }
+ ]
+}

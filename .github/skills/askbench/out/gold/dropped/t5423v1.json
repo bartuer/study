@@ -1,0 +1,522 @@
+[
+ {
+  "tok": "60",
+  "from": "turn 1",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "FLU 22-23 power (old)",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "assumptions",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "michigan_revised 1-30",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "site_inputs!G12",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "site_inputs!G12",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "G5 + G12",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "michigan_revised 1-30",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "site_inputs",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.4218",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "site_inputs",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "assumptions",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "assumptions",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "coverage_BRFSS_paste",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6.2",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "site_inputs",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "site_inputs",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "75",
+  "from": "turn 8",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "assumptions",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "site_inputs",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "65",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "70",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "80",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "site_inputs",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "assumptions",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "site_inputs",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "michigan_revised 1-30",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "G12",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "assumptions",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RE_ RE_ volumes for the power calc.eml",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "site_inputs",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "assumptions!B18",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FINAL(2)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "G12/G13/G14",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "site_inputs",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "assumptions!B18",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "G10",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "p_pos_75 <- 0.095",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Total 10250 / 4720 (thru Jan)",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".eml",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Table1_..._v4.docx",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "assumptions",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "G12",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "G13",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "G14",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "assumptions!B18",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "G10",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4,720",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4,720",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "54",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "p_pos_75 <- 0.095",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "75",
+  "from": "turn 16",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "power_grid!A40",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.72",
+  "from": "turn 16",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "G12/G13/G14",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "assumptions!B18",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "G10",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "p_pos_75 = 0.095",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "75",
+  "from": "turn 17",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "0.72",
+  "from": "turn 17",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "47",
+  "from": "summary line 36",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4,720 (thru Jan)",
+  "from": "summary line 38",
+  "why": "unresolved"
+ },
+ {
+  "tok": "54",
+  "from": "summary line 38",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4,720",
+  "from": "summary line 38",
+  "why": "unresolved"
+ },
+ {
+  "tok": "7,040",
+  "from": "summary line 38",
+  "why": "unresolved"
+ },
+ {
+  "tok": "67",
+  "from": "summary line 38",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.72",
+  "from": "summary line 38",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "Total 4,720 (thru Jan)",
+  "from": "summary line 39",
+  "why": "unresolved"
+ },
+ {
+  "tok": "G12",
+  "from": "summary line 40",
+  "why": "unresolved"
+ },
+ {
+  "tok": "G13",
+  "from": "summary line 40",
+  "why": "unresolved"
+ },
+ {
+  "tok": "G14",
+  "from": "summary line 40",
+  "why": "unresolved"
+ },
+ {
+  "tok": "assumptions!B18",
+  "from": "summary line 40",
+  "why": "unresolved"
+ },
+ {
+  "tok": "site_inputs!G10",
+  "from": "summary line 40",
+  "why": "unresolved"
+ },
+ {
+  "tok": "power_grid!A40",
+  "from": "summary line 41",
+  "why": "unresolved"
+ },
+ {
+  "tok": "p_pos_75 <- 0.095",
+  "from": "summary line 41",
+  "why": "unresolved"
+ },
+ {
+  "tok": "75",
+  "from": "summary line 41",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "0.115",
+  "from": "summary line 41",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.5",
+  "from": "summary line 41",
+  "why": "unresolved"
+ },
+ {
+  "tok": "75",
+  "from": "summary line 42",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "FINAL(2)",
+  "from": "summary line 43",
+  "why": "unresolved"
+ },
+ {
+  "tok": "elig = 0.72",
+  "from": "summary line 44",
+  "why": "unresolved"
+ },
+ {
+  "tok": "iis_match = 0.81",
+  "from": "summary line 44",
+  "why": "unresolved"
+ },
+ {
+  "tok": "assumptions",
+  "from": "summary line 44",
+  "why": "unresolved"
+ },
+ {
+  "tok": "site_inputs!A12",
+  "from": "summary line 45",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RSV+ 23-24 = 418",
+  "from": "summary line 46",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "summary line 47",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FLU 22-23 power (old)",
+  "from": "summary line 48",
+  "why": "unresolved"
+ },
+ {
+  "tok": "assumptions",
+  "from": "summary line 48",
+  "why": "unresolved"
+ },
+ {
+  "tok": "B21 = 0.45",
+  "from": "summary line 48",
+  "why": "unresolved"
+ },
+ {
+  "tok": "B22 = 0.19",
+  "from": "summary line 48",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=site_inputs!G14*B15*B16",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}5:{col}8)",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=G10-G5+G12",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B4:B10)",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C4:C7)",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}5:{col}8)",
+  "from": "tool_call 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}7:{col}{r-1})",
+  "from": "tool_call 21",
+  "why": "unresolved"
+ }
+]

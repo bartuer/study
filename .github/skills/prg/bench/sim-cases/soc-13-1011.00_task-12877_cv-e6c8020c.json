@@ -1,0 +1,208 @@
+{
+  "id": "soc-13-1011.00_task-12877_cv-e6c8020c",
+  "corpus_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-13-1011.00_task-12877_cv-e6c8020c",
+  "query": "Every February our bookkeeper emails me her list of charges she can't code for\nthe prior year, with the ones she needs highlighted. About twenty are mine.\nSome are coaches and trainers I hired for clients, some are ubers and flowers\nand headshots. I have to work out which is which, then figure out which client\neach coaching payment was for, then send it back. It takes a Sunday. Most of\nthat Sunday is me searching my own text messages.\n\nFor each post_date in \"UNRECONCILED_JB_2023 (1).xlsx\" [Sheet1], total the amount values from \"UNRECONCILED_JB_2023.xlsx\" [Sheet1] for that post_date, and put the total next to it.",
+  "expected": {
+    "chain": "bin2md --corpus -> schema.prg.json .fk[].join -> bin2md --query (rowid, JOIN + CAST aggregate) -> addressed cells",
+    "join": {
+      "L": "unreconciled_jb_2023_1_xlsx_sheet1",
+      "file": "UNRECONCILED_JB_2023 (1).xlsx",
+      "sheet": "Sheet1",
+      "key": "post_date",
+      "R": "unreconciled_jb_2023_xlsx_sheet1",
+      "rfile": "UNRECONCILED_JB_2023.xlsx",
+      "rsheet": "Sheet1",
+      "rkey": "post_date",
+      "num": "amount",
+      "jaccard": 0.867,
+      "shared": 26
+    },
+    "sql": "SELECT l.rowid AS _row, l.\"post_date\" AS \"post_date\", SUM(CAST(r.\"amount\" AS REAL)) AS agg, COUNT(r.rowid) AS n FROM \"unreconciled_jb_2023_1_xlsx_sheet1\" l JOIN \"unreconciled_jb_2023_xlsx_sheet1\" r ON TRIM(l.\"post_date\") = TRIM(r.\"post_date\") WHERE r.\"amount\" IS NOT NULL GROUP BY l.rowid ORDER BY l.rowid",
+    "sheet": "Sheet1",
+    "file": "UNRECONCILED_JB_2023 (1).xlsx",
+    "gold": [
+      {
+        "row": 1,
+        "a": "A4",
+        "key": "01/17/23",
+        "agg": 60.0,
+        "n": 1
+      },
+      {
+        "row": 2,
+        "a": "A5",
+        "key": "01/23/23",
+        "agg": 150.0,
+        "n": 1
+      },
+      {
+        "row": 3,
+        "a": "A6",
+        "key": "02/06/23",
+        "agg": 89.95,
+        "n": 1
+      },
+      {
+        "row": 4,
+        "a": "A7",
+        "key": "02/14/23",
+        "agg": 42.16,
+        "n": 1
+      },
+      {
+        "row": 5,
+        "a": "A8",
+        "key": "02/28/23",
+        "agg": 200.0,
+        "n": 1
+      },
+      {
+        "row": 6,
+        "a": "A9",
+        "key": "03/02/23",
+        "agg": 180.0,
+        "n": 1
+      },
+      {
+        "row": 7,
+        "a": "A10",
+        "key": "03/09/23",
+        "agg": 388.4,
+        "n": 1
+      },
+      {
+        "row": 8,
+        "a": "A11",
+        "key": "03/15/23",
+        "agg": 61.22,
+        "n": 1
+      },
+      {
+        "row": 9,
+        "a": "A12",
+        "key": "03/21/23",
+        "agg": 150.0,
+        "n": 1
+      },
+      {
+        "row": 10,
+        "a": "A13",
+        "key": "04/04/23",
+        "agg": 95.0,
+        "n": 1
+      },
+      {
+        "row": 11,
+        "a": "A14",
+        "key": "04/12/23",
+        "agg": 27.88,
+        "n": 1
+      },
+      {
+        "row": 12,
+        "a": "A15",
+        "key": "04/28/23",
+        "agg": 300.0,
+        "n": 1
+      },
+      {
+        "row": 13,
+        "a": "A16",
+        "key": "05/03/23",
+        "agg": 68.0,
+        "n": 1
+      },
+      {
+        "row": 14,
+        "a": "A17",
+        "key": "05/16/23",
+        "agg": 150.0,
+        "n": 1
+      },
+      {
+        "row": 15,
+        "a": "A18",
+        "key": "06/01/23",
+        "agg": 34.71,
+        "n": 1
+      },
+      {
+        "row": 16,
+        "a": "A19",
+        "key": "06/20/23",
+        "agg": 180.0,
+        "n": 1
+      },
+      {
+        "row": 17,
+        "a": "A20",
+        "key": "07/07/23",
+        "agg": 650.0,
+        "n": 1
+      },
+      {
+        "row": 18,
+        "a": "A21",
+        "key": "07/19/23",
+        "agg": 95.0,
+        "n": 1
+      },
+      {
+        "row": 19,
+        "a": "A22",
+        "key": "08/02/23",
+        "agg": 2.99,
+        "n": 1
+      },
+      {
+        "row": 20,
+        "a": "A23",
+        "key": "08/14/23",
+        "agg": 95.0,
+        "n": 1
+      },
+      {
+        "row": 21,
+        "a": "A24",
+        "key": "09/06/23",
+        "agg": 55.0,
+        "n": 1
+      },
+      {
+        "row": 22,
+        "a": "A25",
+        "key": "09/22/23",
+        "agg": 300.0,
+        "n": 1
+      },
+      {
+        "row": 23,
+        "a": "A26",
+        "key": "10/05/23",
+        "agg": 88.99,
+        "n": 1
+      },
+      {
+        "row": 24,
+        "a": "A27",
+        "key": "10/25/23",
+        "agg": 80.0,
+        "n": 1
+      },
+      {
+        "row": 25,
+        "a": "A28",
+        "key": "11/09/23",
+        "agg": 23.4,
+        "n": 1
+      },
+      {
+        "row": 26,
+        "a": "A29",
+        "key": "11/28/23",
+        "agg": 120.0,
+        "n": 1
+      }
+    ]
+  }
+}

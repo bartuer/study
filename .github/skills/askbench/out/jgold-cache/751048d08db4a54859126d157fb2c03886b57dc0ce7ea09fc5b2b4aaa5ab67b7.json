@@ -1,0 +1,19 @@
+{
+ "questions": [
+  {
+   "query": "For the dept 44 report SKUs, show me the FY24 vs FY25 side-by-side (received, sold, on hand, GM$, avg retail, markdown) next to what the RESET GRID has for cost, retail and FY25 action - and flag any report SKU that isn't on the grid.",
+   "sql": "SELECT r24.rowid AS _row_r24, r25.rowid AS _row_r25, g.rowid AS _row_g, r24.item AS sku, r24.description AS description, r24.qty_rcv AS fy24_rcv, r24.qty_sld AS fy24_sold, r24.on_hnd AS fy24_oh, r24.gm__num AS fy24_gm, r24.avg_rtl AS fy24_avg_rtl, r24.mkd AS fy24_mkd, r25.qty_rcv AS fy25_rcv, r25.qty_sld AS fy25_sold, r25.on_hnd AS fy25_oh, r25.gm__num AS fy25_gm, r25.avg_rtl AS fy25_avg_rtl, r25.mkd AS fy25_mkd, g.cost AS grid_cost, g.retail AS grid_retail, g.fy25_action AS grid_fy25_action FROM rim44_0106_csv r24 JOIN rim44_0106_csv r25 ON r25.item = r24.item AND r25.fy = 'FY25' LEFT JOIN _44_kitchen_tools_reset_fy26_xlsx_reset_grid g ON g.sku = CAST(r24.item AS TEXT) WHERE r24.fy = 'FY24' ORDER BY r24.item LIMIT 200",
+   "why": "Pairs the FY24/FY25 rows of the external rim44 report against the open workbook's RESET GRID rows; neither file alone has both the two-year report metrics and the grid's cost/retail/action."
+  },
+  {
+   "query": "Which SKUs on the dept 44 report are missing from SELLTHRU25 (so the current VLOOKUPs would go blank), and which are on SELLTHRU25 but not in the report?",
+   "sql": "SELECT r.rowid AS _row_r, s.rowid AS _row_s, r.item AS sku, r.description AS report_description, r.fy AS fy, r.qty_sld AS report_sold, s.sku AS sellthru_sku, s.description AS sellthru_description, s.sold AS sellthru_sold, s.oh AS sellthru_oh, s.gm AS sellthru_gm FROM rim44_0106_csv r LEFT JOIN _44_kitchen_tools_reset_fy26_xlsx_sellthru25 s ON s.sku = CAST(r.item AS TEXT) WHERE r.fy = 'FY25' AND s.sku IS NULL ORDER BY r.item LIMIT 200",
+   "why": "Match-rate check between the external report file and the SELLTHRU25 tab the grid formulas point at; only a cross-file join exposes the non-matching SKUs."
+  },
+  {
+   "query": "For the report SKUs, how does FY25 sold and on hand in the rim44 file compare to the SELLTHRU25 tab numbers the grid lookups use - show any SKU where they disagree.",
+   "sql": "SELECT r.rowid AS _row_r, s.rowid AS _row_s, r.item AS sku, r.description AS description, r.qty_sld AS report_fy25_sold, s.sold AS sellthru_sold, r.on_hnd AS report_fy25_oh, s.oh AS sellthru_oh, r.gm__num AS report_fy25_gm, s.gm AS sellthru_gm, r.mkd AS report_fy25_mkd, s.mkd AS sellthru_mkd FROM rim44_0106_csv r JOIN _44_kitchen_tools_reset_fy26_xlsx_sellthru25 s ON s.sku = CAST(r.item AS TEXT) WHERE r.fy = 'FY25' AND (r.qty_sld <> s.sold OR r.on_hnd <> s.oh) ORDER BY r.item LIMIT 200",
+   "why": "Value-level reconciliation of the same FY25 metrics across the CSV report and the workbook's SELLTHRU25 tab; discrepancies only surface when both files are joined."
+  }
+ ]
+}

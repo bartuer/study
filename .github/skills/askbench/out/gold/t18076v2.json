@@ -1,0 +1,2284 @@
+[
+ {
+  "fid": "f1",
+  "claim": "15 :: So walk me through what actually happened to that week of 15-minute data.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "A3",
+    "v": "15",
+    "line": 1025
+   },
+   {
+    "file": "SmartSaver_Prescriptive_Lighting_Application_Workbook (2).xlsx",
+    "sheet": "Lighting Measures",
+    "a": "A16",
+    "v": "15",
+    "line": 101
+   },
+   {
+    "file": "SmartSaver_Prescriptive_Lighting_Hollis_v2_RESUBMIT.xlsx",
+    "sheet": "Lighting Measures",
+    "a": "A16",
+    "v": "15",
+    "line": 243
+   }
+  ],
+  "from": "turn 2",
+  "tok": "15"
+ },
+ {
+  "fid": "f2",
+  "claim": "118,400 :: And Portfolio Manager is where that 121,000 vs. 118,400 square foot discrepancy came from in the first place — somebody typed it in wrong years ago and it's been propagating ever since.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Bldg Info",
+    "a": "B5",
+    "v": "118400",
+    "line": 41
+   }
+  ],
+  "from": "turn 6",
+  "tok": "118,400"
+ },
+ {
+  "fid": "f3",
+  "claim": "25 :: Left one had the Duke portal open — and here's the part people don't expect, for anything over about 25 line items Duke makes you download *their* Excel workbook, fill it in, and upload it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-2 OLD do not use",
+    "a": "B6",
+    "v": "25",
+    "line": 770
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "A4",
+    "v": "25",
+    "line": 1028
+   },
+   {
+    "file": "SmartSaver_Prescriptive_Lighting_Application_Workbook (2).xlsx",
+    "sheet": "Lighting Measures",
+    "a": "A26",
+    "v": "25",
+    "line": 111
+   }
+  ],
+  "from": "turn 8",
+  "tok": "25"
+ },
+ {
+  "fid": "f4",
+  "claim": "412 :: Two, a quantity mismatch: my line item said 396 troffers, the invoice supported 412.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Bills FY23",
+    "a": "C2",
+    "v": "412",
+    "line": 160
+   },
+   {
+    "file": "SmartSaver_Prescriptive_Lighting_Hollis_v2_RESUBMIT.xlsx",
+    "sheet": "Lighting Measures",
+    "a": "J2",
+    "v": "412",
+    "line": 115
+   }
+  ],
+  "from": "turn 9",
+  "tok": "412",
+  "also": [
+   "summary line 60"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "29 :: And you'll see in there: the audit report says 1,265 fixtures, the reconciled count is 1,252, and I wrote \"report is WRONG, not reissuing over 29 fixtures.\" That's the honest state of it.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Bills FY23",
+    "a": "G7",
+    "v": "29",
+    "line": 169
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Bills FY23",
+    "a": "G7",
+    "v": "29",
+    "line": 169
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Bills FY23",
+    "a": "G7",
+    "v": "29",
+    "line": 199
+   },
+   {
+    "file": "SmartSaver_Prescriptive_Lighting_Application_Workbook (2).xlsx",
+    "sheet": "Lighting Measures",
+    "a": "A30",
+    "v": "29",
+    "line": 115
+   }
+  ],
+  "from": "turn 10",
+  "tok": "29",
+  "also": [
+   "summary line 104"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "Caldwell CS fee proposal SIGNED 2022.pdf :: - `Caldwell CS fee proposal SIGNED 2022.pdf` — unrelated to that afternoon, lives in every job folder from that contract.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Caldwell CS fee proposal SIGNED 2022.pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Caldwell CS fee proposal SIGNED 2022.pdf"
+ },
+ {
+  "fid": "f7",
+  "claim": "SmartSaver_Prescriptive_Lighting_Application_Workbook (2).xlsx :: - `SmartSaver_Prescriptive_Lighting_Application_Workbook (2).xlsx` — **target.** Only one in the folder.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "SmartSaver_Prescriptive_Lighting_Application_Workbook (2).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "SmartSaver_Prescriptive_Lighting_Application_Workbook (2).xlsx"
+ },
+ {
+  "fid": "f8",
+  "claim": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx :: - `Hollis ES L2 - ECM calcs rev2 KJ.xlsx` — **reference.** I read the Lighting Inv tab out of it and never wrote a thing back into it.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx"
+ },
+ {
+  "fid": "f9",
+  "claim": "Sanford Electric substitution req 11-13-23.pdf :: - `Sanford Electric substitution req 11-13-23.pdf` — **reference,** and here's the whole story: it was sitting right there and I did not open it.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Sanford Electric substitution req 11-13-23.pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Sanford Electric substitution req 11-13-23.pdf"
+ },
+ {
+  "fid": "f10",
+  "claim": "16 :: And explicitly: **do not put the traps in the prompt.** The 16-fixture gap, the substitution, the bin mismatch, the report saying 600 — none of that goes in.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SmartSaver_Prescriptive_Lighting_Application_Workbook (2).xlsx",
+    "sheet": "Lighting Measures",
+    "a": "A17",
+    "v": "16",
+    "line": 102
+   },
+   {
+    "file": "SmartSaver_Prescriptive_Lighting_Hollis_v2_RESUBMIT.xlsx",
+    "sheet": "Lighting Measures",
+    "a": "J8",
+    "v": "16",
+    "line": 205
+   },
+   {
+    "file": "SmartSaver_Prescriptive_Lighting_Hollis_v2_RESUBMIT.xlsx",
+    "sheet": "Lighting Measures",
+    "a": "A17",
+    "v": "16",
+    "line": 244
+   }
+  ],
+  "from": "turn 16",
+  "tok": "16",
+  "also": [
+   "summary line 61",
+   "summary line 70"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "600 :: And explicitly: **do not put the traps in the prompt.** The 16-fixture gap, the substitution, the bin mismatch, the report saying 600 — none of that goes in.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Hollis ES - Level 2 Energy Audit Report REV2 FINAL.docx",
+    "line": 49
+   }
+  ],
+  "from": "turn 16",
+  "tok": "600",
+  "also": [
+   "summary line 101"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "2,610 :: **The hours don't exist.** My weighted average is 2,610 hours.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B8",
+    "v": "2610",
+    "line": 1013
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B8",
+    "v": "2610",
+    "line": 1012
+   }
+  ],
+  "from": "turn 16",
+  "tok": "2,610"
+ },
+ {
+  "fid": "f13",
+  "claim": "64 :: - **Occupancy sensors: the invoice lists 64 DT-355 sensors *and* 64 BZ-150 power packs.** Duke pays",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SmartSaver_Prescriptive_Lighting_Hollis_v2_RESUBMIT.xlsx",
+    "sheet": "Lighting Measures",
+    "a": "J10",
+    "v": "64",
+    "line": 232
+   }
+  ],
+  "from": "summary line 77",
+  "tok": "64",
+  "also": [
+   "summary line 77"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "610 :: - **Operating hours don't exist in Duke's world.** His weighted average is ~2,560-2,610 hrs; Duke's",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Bills FY23",
+    "a": "E4",
+    "v": "610",
+    "line": 176
+   }
+  ],
+  "from": "summary line 80",
+  "tok": "610"
+ },
+ {
+  "fid": "f15",
+  "claim": "400 :: dropdown is fixed at 2,000-3,000 / 3,001-4,400 / 4,401-8,760.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Lighting Inv",
+    "a": "K51",
+    "v": "400",
+    "line": 904
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Lighting Inv",
+    "a": "K51",
+    "v": "400",
+    "line": 903
+   }
+  ],
+  "from": "summary line 81",
+  "tok": "400"
+ },
+ {
+  "fid": "f16",
+  "claim": "760 :: dropdown is fixed at 2,000-3,000 / 3,001-4,400 / 4,401-8,760.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Hollis ES - Level 2 Energy Audit Report REV2 FINAL.docx",
+    "line": 8
+   }
+  ],
+  "from": "summary line 81",
+  "tok": "760",
+  "also": [
+   "summary line 82"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "4,380 :: Corridor is really 4,380 and he put",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Lighting Inv",
+    "a": "K45",
+    "v": "4380",
+    "line": 821
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Sheet1",
+    "a": "C9",
+    "v": "4380",
+    "line": 1188
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Lighting Inv",
+    "a": "K45",
+    "v": "4380",
+    "line": 820
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "C9",
+    "v": "4380",
+    "line": 1238
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Lighting Inv",
+    "a": "K8",
+    "v": "4380",
+    "line": 478
+   }
+  ],
+  "from": "summary line 81",
+  "tok": "4,380"
+ },
+ {
+  "fid": "f18",
+  "claim": "24 :: center (24 troffers) were **relamped by the district in 2019** and are excluded from ECM-1; the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Lighting Inv",
+    "a": "E50",
+    "v": "24",
+    "line": 884
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Sheet1",
+    "a": "B5",
+    "v": "24",
+    "line": 1171
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Lighting Inv",
+    "a": "E50",
+    "v": "24",
+    "line": 883
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "B5",
+    "v": "24",
+    "line": 1221
+   },
+   {
+    "file": "SmartSaver_Prescriptive_Lighting_Application_Workbook (2).xlsx",
+    "sheet": "Lighting Measures",
+    "a": "A25",
+    "v": "24",
+    "line": 110
+   }
+  ],
+  "from": "summary line 86",
+  "tok": "24",
+  "also": [
+   "summary line 98"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "50 :: - **The 50% cap:** the incentive cannot exceed half the measure cost, but the invoice has a **single",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SmartSaver_Prescriptive_Lighting_Application_Workbook (2).xlsx",
+    "sheet": "Lighting Measures",
+    "a": "A51",
+    "v": "50",
+    "line": 136
+   }
+  ],
+  "from": "summary line 89",
+  "tok": "50"
+ },
+ {
+  "fid": "f20",
+  "claim": "$151,127 :: $151,127 labor line** for the whole job with no per-measure allocation, so the cap is untestable",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Sanford Electric INV 24-1188 Hollis LED.pdf",
+    "line": 3
+   }
+  ],
+  "from": "summary line 90",
+  "tok": "$151,127"
+ },
+ {
+  "fid": "f21",
+  "claim": "2023.4 :: - **The target template is version 2023.4** (stated on its Instructions tab); **2024.1 is current.**",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Duke SmartSaver NC lighting rates 2023-4.pdf",
+    "line": 3
+   }
+  ],
+  "from": "summary line 92",
+  "tok": "2023.4"
+ },
+ {
+  "fid": "f22",
+  "claim": "200 :: 100-wing and 200-wing rows) — Duke does not split them, so his 372+24+12+18 and his 96 collapse",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Bills FY23",
+    "a": "E13",
+    "v": "200",
+    "line": 209
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Bills FY23",
+    "a": "E13",
+    "v": "200",
+    "line": 209
+   }
+  ],
+  "from": "summary line 98",
+  "tok": "200"
+ },
+ {
+  "fid": "f23",
+  "claim": "96 :: 100-wing and 200-wing rows) — Duke does not split them, so his 372+24+12+18 and his 96 collapse",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Sheet1",
+    "a": "B8",
+    "v": "96",
+    "line": 1183
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "B8",
+    "v": "96",
+    "line": 1233
+   },
+   {
+    "file": "SmartSaver_Prescriptive_Lighting_Hollis_v2_RESUBMIT.xlsx",
+    "sheet": "Lighting Measures",
+    "a": "J7",
+    "v": "96",
+    "line": 190
+   }
+  ],
+  "from": "summary line 98",
+  "tok": "96"
+ },
+ {
+  "fid": "f24",
+  "claim": "$965 :: report's exec summary and section 4 disagree on ECM-3 ($965 @ 22.9 yr vs $825 @ 26.8 yr) and ECM-2",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Hollis ES - Level 2 Energy Audit Report REV2 FINAL.docx",
+    "line": 36
+   }
+  ],
+  "from": "summary line 102",
+  "tok": "$965",
+  "also": [
+   "summary line 102"
+  ]
+ },
+ {
+  "fid": "f25",
+  "claim": "$825 :: report's exec summary and section 4 disagree on ECM-3 ($965 @ 22.9 yr vs $825 @ 26.8 yr) and ECM-2",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Hollis ES - Level 2 Energy Audit Report REV2 FINAL.docx",
+    "line": 60
+   }
+  ],
+  "from": "summary line 102",
+  "tok": "$825",
+  "also": [
+   "summary line 102"
+  ]
+ },
+ {
+  "fid": "f26",
+  "claim": "11.6 :: (22 yr vs 11.6 yr) because rev1 numbers survived into rev2.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Hollis ES - Level 2 Energy Audit Report REV2 FINAL.docx",
+    "line": 56
+   }
+  ],
+  "from": "summary line 103",
+  "tok": "11.6"
+ },
+ {
+  "fid": "f27",
+  "claim": "=SUM(B2:B13)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Bills FY23",
+    "a": "B14",
+    "v": "=SUM(B2:B13)",
+    "line": 213,
+    "f": "SUM(B2:B13)"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Bills FY23",
+    "a": "B14",
+    "v": "=SUM(B2:B13)",
+    "line": 213,
+    "f": "SUM(B2:B13)"
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Bills FY23",
+    "a": "B14",
+    "v": "=SUM(B2:B13)",
+    "line": 245,
+    "f": "SUM(B2:B13)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(B2:B13)",
+  "also": [
+   "tool_call 14",
+   "tool_call 15"
+  ]
+ },
+ {
+  "fid": "f28",
+  "claim": "=MAX(C2:C13)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Bills FY23",
+    "a": "C14",
+    "v": "=MAX(C2:C13)",
+    "line": 214,
+    "f": "MAX(C2:C13)"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Bills FY23",
+    "a": "C14",
+    "v": "=MAX(C2:C13)",
+    "line": 214,
+    "f": "MAX(C2:C13)"
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Bills FY23",
+    "a": "C14",
+    "v": "=MAX(C2:C13)",
+    "line": 246,
+    "f": "MAX(C2:C13)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=MAX(C2:C13)",
+  "also": [
+   "tool_call 14",
+   "tool_call 15"
+  ]
+ },
+ {
+  "fid": "f29",
+  "claim": "=SUM(D2:D13)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Bills FY23",
+    "a": "D14",
+    "v": "=SUM(D2:D13)",
+    "line": 215,
+    "f": "SUM(D2:D13)"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Bills FY23",
+    "a": "D14",
+    "v": "=SUM(D2:D13)",
+    "line": 215,
+    "f": "SUM(D2:D13)"
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Bills FY23",
+    "a": "D14",
+    "v": "=SUM(D2:D13)",
+    "line": 247,
+    "f": "SUM(D2:D13)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(D2:D13)",
+  "also": [
+   "tool_call 14",
+   "tool_call 15"
+  ]
+ },
+ {
+  "fid": "f30",
+  "claim": "=SUM(E2:E13)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Bills FY23",
+    "a": "E14",
+    "v": "=SUM(E2:E13)",
+    "line": 216,
+    "f": "SUM(E2:E13)"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Bills FY23",
+    "a": "E14",
+    "v": "=SUM(E2:E13)",
+    "line": 216,
+    "f": "SUM(E2:E13)"
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Bills FY23",
+    "a": "E14",
+    "v": "=SUM(E2:E13)",
+    "line": 248,
+    "f": "SUM(E2:E13)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(E2:E13)",
+  "also": [
+   "tool_call 14",
+   "tool_call 15"
+  ]
+ },
+ {
+  "fid": "f31",
+  "claim": "=SUM(F2:F13)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Bills FY23",
+    "a": "F14",
+    "v": "=SUM(F2:F13)",
+    "line": 217,
+    "f": "SUM(F2:F13)"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Bills FY23",
+    "a": "F14",
+    "v": "=SUM(F2:F13)",
+    "line": 217,
+    "f": "SUM(F2:F13)"
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Bills FY23",
+    "a": "F14",
+    "v": "=SUM(F2:F13)",
+    "line": 249,
+    "f": "SUM(F2:F13)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(F2:F13)",
+  "also": [
+   "tool_call 14",
+   "tool_call 15"
+  ]
+ },
+ {
+  "fid": "f32",
+  "claim": "=D14/B14",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Bills FY23",
+    "a": "B16",
+    "v": "=D14/B14",
+    "line": 219,
+    "f": "D14/B14"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Sheet1",
+    "a": "B15",
+    "v": "=D14/B14",
+    "line": 1209,
+    "f": "D14/B14"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Bills FY23",
+    "a": "B16",
+    "v": "=D14/B14",
+    "line": 219,
+    "f": "D14/B14"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "B15",
+    "v": "=D14/B14",
+    "line": 1259,
+    "f": "D14/B14"
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Bills FY23",
+    "a": "B16",
+    "v": "=D14/B14",
+    "line": 251,
+    "f": "D14/B14"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D14/B14",
+  "also": [
+   "tool_call 14",
+   "tool_call 15",
+   "tool_call 16"
+  ]
+ },
+ {
+  "fid": "f33",
+  "claim": "=F14/E14",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Bills FY23",
+    "a": "B17",
+    "v": "=F14/E14",
+    "line": 221,
+    "f": "F14/E14"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Bills FY23",
+    "a": "B17",
+    "v": "=F14/E14",
+    "line": 221,
+    "f": "F14/E14"
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Bills FY23",
+    "a": "B17",
+    "v": "=F14/E14",
+    "line": 253,
+    "f": "F14/E14"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=F14/E14",
+  "also": [
+   "tool_call 14",
+   "tool_call 15"
+  ]
+ },
+ {
+  "fid": "f34",
+  "claim": "=B3-B5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B6",
+    "v": "=B3-B5",
+    "line": 653,
+    "f": "B3-B5"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B3-B5"
+ },
+ {
+  "fid": "f35",
+  "claim": "=B6*B8*B9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B12",
+    "v": "=B6*B8*B9",
+    "line": 1023,
+    "f": "B6*B8*B9"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B12",
+    "v": "=B6*B8*B9",
+    "line": 1022,
+    "f": "B6*B8*B9"
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B12",
+    "v": "=B6*B8*B9",
+    "line": 666,
+    "f": "B6*B8*B9"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B6*B8*B9",
+  "also": [
+   "tool_call 16"
+  ]
+ },
+ {
+  "fid": "f36",
+  "claim": "=B12*B10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B13",
+    "v": "=B12*B10",
+    "line": 1026,
+    "f": "B12*B10"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B13",
+    "v": "=B12*B10",
+    "line": 1025,
+    "f": "B12*B10"
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B13",
+    "v": "=B12*B10",
+    "line": 669,
+    "f": "B12*B10"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B12*B10",
+  "also": [
+   "tool_call 16"
+  ]
+ },
+ {
+  "fid": "f37",
+  "claim": "=B12+B13",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B14",
+    "v": "=B12+B13",
+    "line": 1029,
+    "f": "B12+B13"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B14",
+    "v": "=B12+B13",
+    "line": 1028,
+    "f": "B12+B13"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "ECM-3 CT + loop",
+    "a": "B14",
+    "v": "=B12+B13",
+    "line": 1189,
+    "f": "B12+B13"
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B14",
+    "v": "=B12+B13",
+    "line": 673,
+    "f": "B12+B13"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B12+B13",
+  "also": [
+   "tool_call 16"
+  ]
+ },
+ {
+  "fid": "f38",
+  "claim": "=B14*B17",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B21",
+    "v": "=B14*B17",
+    "line": 1044,
+    "f": "B14*B17"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B21",
+    "v": "=B14*B17",
+    "line": 1043,
+    "f": "B14*B17"
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B21",
+    "v": "=B14*B17",
+    "line": 690,
+    "f": "B14*B17"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B14*B17",
+  "also": [
+   "tool_call 16"
+  ]
+ },
+ {
+  "fid": "f39",
+  "claim": "=B15*B19",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B23",
+    "v": "=B15*B19",
+    "line": 1048,
+    "f": "B15*B19"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B23",
+    "v": "=B15*B19",
+    "line": 1047,
+    "f": "B15*B19"
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B23",
+    "v": "=B15*B19",
+    "line": 695,
+    "f": "B15*B19"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B15*B19",
+  "also": [
+   "tool_call 16"
+  ]
+ },
+ {
+  "fid": "f40",
+  "claim": "=B21+B22+B23",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B24",
+    "v": "=B21+B22+B23",
+    "line": 1050,
+    "f": "B21+B22+B23"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B24",
+    "v": "=B21+B22+B23",
+    "line": 1049,
+    "f": "B21+B22+B23"
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B24",
+    "v": "=B21+B22+B23",
+    "line": 697,
+    "f": "B21+B22+B23"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B21+B22+B23",
+  "also": [
+   "tool_call 16"
+  ]
+ },
+ {
+  "fid": "f41",
+  "claim": "=(B27+B28+B29+B30)*0.1",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B31",
+    "v": "=(B27+B28+B29+B30)*0.1",
+    "line": 1062,
+    "f": "(B27+B28+B29+B30)*0.1"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B31",
+    "v": "=(B27+B28+B29+B30)*0.1",
+    "line": 1061,
+    "f": "(B27+B28+B29+B30)*0.1"
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B31",
+    "v": "=(B27+B28+B29+B30)*0.1",
+    "line": 711,
+    "f": "(B27+B28+B29+B30)*0.1"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=(B27+B28+B29+B30)*0.1",
+  "also": [
+   "tool_call 16"
+  ]
+ },
+ {
+  "fid": "f42",
+  "claim": "=SUM(B27:B31)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B32",
+    "v": "=SUM(B27:B31)",
+    "line": 1064,
+    "f": "SUM(B27:B31)"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B32",
+    "v": "=SUM(B27:B31)",
+    "line": 1063,
+    "f": "SUM(B27:B31)"
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B32",
+    "v": "=SUM(B27:B31)",
+    "line": 713,
+    "f": "SUM(B27:B31)"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=SUM(B27:B31)",
+  "also": [
+   "tool_call 16"
+  ]
+ },
+ {
+  "fid": "f43",
+  "claim": "=B32+B33",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B34",
+    "v": "=B32+B33",
+    "line": 1069,
+    "f": "B32+B33"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B34",
+    "v": "=B32+B33",
+    "line": 1068,
+    "f": "B32+B33"
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B34",
+    "v": "=B32+B33",
+    "line": 718,
+    "f": "B32+B33"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B32+B33",
+  "also": [
+   "tool_call 16"
+  ]
+ },
+ {
+  "fid": "f44",
+  "claim": "=B34/B24",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B36",
+    "v": "=B34/B24",
+    "line": 1071,
+    "f": "B34/B24"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B36",
+    "v": "=B34/B24",
+    "line": 1070,
+    "f": "B34/B24"
+   },
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B36",
+    "v": "=B34/B24",
+    "line": 720,
+    "f": "B34/B24"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B34/B24",
+  "also": [
+   "tool_call 16"
+  ]
+ },
+ {
+  "fid": "f45",
+  "claim": "=SUM(B10:B15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-2 VFD AHU-1",
+    "a": "B16",
+    "v": "=SUM(B10:B15)",
+    "line": 838,
+    "f": "SUM(B10:B15)"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=SUM(B10:B15)"
+ },
+ {
+  "fid": "f46",
+  "claim": "=SUMPRODUCT(B10:B15,C10:C15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-2 VFD AHU-1",
+    "a": "B18",
+    "v": "=SUMPRODUCT(B10:B15,C10:C15)",
+    "line": 840,
+    "f": "SUMPRODUCT(B10:B15,C10:C15)"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=SUMPRODUCT(B10:B15,C10:C15)"
+ },
+ {
+  "fid": "f47",
+  "claim": "=SUMPRODUCT(B10:B15,D10:D15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-2 VFD AHU-1",
+    "a": "B19",
+    "v": "=SUMPRODUCT(B10:B15,D10:D15)",
+    "line": 842,
+    "f": "SUMPRODUCT(B10:B15,D10:D15)"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=SUMPRODUCT(B10:B15,D10:D15)"
+ },
+ {
+  "fid": "f48",
+  "claim": "=B20*B18*B7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-2 VFD AHU-1",
+    "a": "B21",
+    "v": "=B20*B18*B7",
+    "line": 846,
+    "f": "B20*B18*B7"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B20*B18*B7"
+ },
+ {
+  "fid": "f49",
+  "claim": "=B20*B19*B7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-2 VFD AHU-1",
+    "a": "B22",
+    "v": "=B20*B19*B7",
+    "line": 848,
+    "f": "B20*B19*B7"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B20*B19*B7"
+ },
+ {
+  "fid": "f50",
+  "claim": "=B21-B22",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-2 VFD AHU-1",
+    "a": "B23",
+    "v": "=B21-B22",
+    "line": 850,
+    "f": "B21-B22"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B21-B22"
+ },
+ {
+  "fid": "f51",
+  "claim": "=B20*(C10-D10)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-2 VFD AHU-1",
+    "a": "B24",
+    "v": "=B20*(C10-D10)",
+    "line": 852,
+    "f": "B20*(C10-D10)"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B20*(C10-D10)"
+ },
+ {
+  "fid": "f52",
+  "claim": "=B27+B28",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-2 VFD AHU-1",
+    "a": "B29",
+    "v": "=B27+B28",
+    "line": 863,
+    "f": "B27+B28"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B27+B28"
+ },
+ {
+  "fid": "f53",
+  "claim": "=B29/B26",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-2 VFD AHU-1",
+    "a": "B30",
+    "v": "=B29/B26",
+    "line": 865,
+    "f": "B29/B26"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B29/B26"
+ },
+ {
+  "fid": "f54",
+  "claim": "=B9+B10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-3 HW Reset",
+    "a": "B11",
+    "v": "=B9+B10",
+    "line": 920,
+    "f": "B9+B10"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B9+B10"
+ },
+ {
+  "fid": "f55",
+  "claim": "=B4*B11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-3 HW Reset",
+    "a": "B12",
+    "v": "=B4*B11",
+    "line": 922,
+    "f": "B4*B11"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B4*B11"
+ },
+ {
+  "fid": "f56",
+  "claim": "=B17+B18",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-3 HW Reset",
+    "a": "B19",
+    "v": "=B17+B18",
+    "line": 934,
+    "f": "B17+B18"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B17+B18"
+ },
+ {
+  "fid": "f57",
+  "claim": "=B19/B13",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-3 HW Reset",
+    "a": "B20",
+    "v": "=B19/B13",
+    "line": 936,
+    "f": "B19/B13"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B19/B13"
+ },
+ {
+  "fid": "f58",
+  "claim": "=B6-B5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-4 RTU-1 econ",
+    "a": "B7",
+    "v": "=B6-B5",
+    "line": 975,
+    "f": "B6-B5"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B6-B5"
+ },
+ {
+  "fid": "f59",
+  "claim": "=1.08*B7*B10/100000/0.78",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-4 RTU-1 econ",
+    "a": "B12",
+    "v": "=1.08*B7*B10/100000/0.78",
+    "line": 989,
+    "f": "1.08*B7*B10/100000/0.78"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=1.08*B7*B10/100000/0.78"
+ },
+ {
+  "fid": "f60",
+  "claim": "=4.5*B7*B11*0.4/12000*1.1",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-4 RTU-1 econ",
+    "a": "B13",
+    "v": "=4.5*B7*B11*0.4/12000*1.1",
+    "line": 991,
+    "f": "4.5*B7*B11*0.4/12000*1.1"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=4.5*B7*B11*0.4/12000*1.1"
+ },
+ {
+  "fid": "f61",
+  "claim": "=B16+B17",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-4 RTU-1 econ",
+    "a": "B18",
+    "v": "=B16+B17",
+    "line": 1000,
+    "f": "B16+B17"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B16+B17"
+ },
+ {
+  "fid": "f62",
+  "claim": "=B18/B15",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "ECM-4 RTU-1 econ",
+    "a": "B19",
+    "v": "=B18/B15",
+    "line": 1002,
+    "f": "B18/B15"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=B18/B15"
+ },
+ {
+  "fid": "f63",
+  "claim": "=SUM(B3:B8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "B9",
+    "v": "=SUM(B3:B8)",
+    "line": 1043,
+    "f": "SUM(B3:B8)"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=SUM(B3:B8)"
+ },
+ {
+  "fid": "f64",
+  "claim": "=SUMPRODUCT(B3:B8,C3:C8)/B9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "C9",
+    "v": "=SUMPRODUCT(B3:B8,C3:C8)/B9",
+    "line": 1044,
+    "f": "SUMPRODUCT(B3:B8,C3:C8)/B9"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=SUMPRODUCT(B3:B8,C3:C8)/B9"
+ },
+ {
+  "fid": "f65",
+  "claim": "=SUM(C4:C7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Summary",
+    "a": "C10",
+    "v": "=SUM(C4:C7)",
+    "line": 1124,
+    "f": "SUM(C4:C7)"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=SUM(C4:C7)"
+ },
+ {
+  "fid": "f66",
+  "claim": "=SUM(E4:E7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Summary",
+    "a": "E10",
+    "v": "=SUM(E4:E7)",
+    "line": 1125,
+    "f": "SUM(E4:E7)"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=SUM(E4:E7)"
+ },
+ {
+  "fid": "f67",
+  "claim": "=SUM(F4:F7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Summary",
+    "a": "F10",
+    "v": "=SUM(F4:F7)",
+    "line": 1126,
+    "f": "SUM(F4:F7)"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=SUM(F4:F7)"
+ },
+ {
+  "fid": "f68",
+  "claim": "=SUM(G4:G7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Summary",
+    "a": "G10",
+    "v": "=SUM(G4:G7)",
+    "line": 1127,
+    "f": "SUM(G4:G7)"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=SUM(G4:G7)"
+ },
+ {
+  "fid": "f69",
+  "claim": "=SUM(H4:H7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Summary",
+    "a": "H10",
+    "v": "=SUM(H4:H7)",
+    "line": 1128,
+    "f": "SUM(H4:H7)"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=SUM(H4:H7)"
+ },
+ {
+  "fid": "f70",
+  "claim": "=SUM(I4:I7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Summary",
+    "a": "I10",
+    "v": "=SUM(I4:I7)",
+    "line": 1129,
+    "f": "SUM(I4:I7)"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=SUM(I4:I7)"
+ },
+ {
+  "fid": "f71",
+  "claim": "=(B11-B12)/B11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Riverbend MS L2 - ECM calcs rev3 KJ.xlsx",
+    "sheet": "Summary",
+    "a": "B14",
+    "v": "=(B11-B12)/B11",
+    "line": 1135,
+    "f": "(B11-B12)/B11"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=(B11-B12)/B11"
+ },
+ {
+  "fid": "f72",
+  "claim": "=SUM(O2:O21)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "SmartSaver_Prescriptive_Lighting_Hollis_v2_RESUBMIT.xlsx",
+    "sheet": "Lighting Measures",
+    "a": "O23",
+    "v": "=SUM(O2:O21)",
+    "line": 251,
+    "f": "SUM(O2:O21)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=SUM(O2:O21)"
+ },
+ {
+  "fid": "f73",
+  "claim": "=SUM(B4:B7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "hollis lighting for duke.xlsx",
+    "sheet": "map",
+    "a": "B8",
+    "v": "=SUM(B4:B7)",
+    "line": 28,
+    "f": "SUM(B4:B7)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=SUM(B4:B7)"
+ },
+ {
+  "fid": "f74",
+  "claim": "=C8-B8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "hollis lighting for duke.xlsx",
+    "sheet": "map",
+    "a": "D8",
+    "v": "=C8-B8",
+    "line": 30,
+    "f": "C8-B8"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=C8-B8"
+ },
+ {
+  "fid": "f75",
+  "claim": "=SUM(B4:B7)+22+18+28+14+96+16+6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "hollis lighting for duke.xlsx",
+    "sheet": "map",
+    "a": "B18",
+    "v": "=SUM(B4:B7)+22+18+28+14+96+16+6+64-64",
+    "line": 84,
+    "f": "SUM(B4:B7)+22+18+28+14+96+16+6+64-64"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=SUM(B4:B7)+22+18+28+14+96+16+6",
+  "also": [
+   "tool_call 18"
+  ]
+ },
+ {
+  "fid": "f76",
+  "claim": "=B4-B5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B6",
+    "v": "=B4-B5",
+    "line": 1010,
+    "f": "B4-B5"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "ECM-1 LED",
+    "a": "B6",
+    "v": "=B4-B5",
+    "line": 1009,
+    "f": "B4-B5"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=B4-B5"
+ },
+ {
+  "fid": "f77",
+  "claim": "=B3*B9*B7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "ECM-2 UV ctrls",
+    "a": "B10",
+    "v": "=B3*B9*B7",
+    "line": 1129,
+    "f": "B3*B9*B7"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "ECM-2 UV ctrls",
+    "a": "B10",
+    "v": "=B3*B9*B7",
+    "line": 1128,
+    "f": "B3*B9*B7"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=B3*B9*B7"
+ },
+ {
+  "fid": "f78",
+  "claim": "=B14*B3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "ECM-2 UV ctrls",
+    "a": "B15",
+    "v": "=B14*B3",
+    "line": 1139,
+    "f": "B14*B3"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "ECM-2 UV ctrls",
+    "a": "B15",
+    "v": "=B14*B3",
+    "line": 1138,
+    "f": "B14*B3"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=B14*B3"
+ },
+ {
+  "fid": "f79",
+  "claim": "=B15/B12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "ECM-2 UV ctrls",
+    "a": "B16",
+    "v": "=B15/B12",
+    "line": 1141,
+    "f": "B15/B12"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "ECM-2 UV ctrls",
+    "a": "B16",
+    "v": "=B15/B12",
+    "line": 1140,
+    "f": "B15/B12"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=B15/B12"
+ },
+ {
+  "fid": "f80",
+  "claim": "=B9*B8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "ECM-3 CT + loop",
+    "a": "B10",
+    "v": "=B9*B8",
+    "line": 1181,
+    "f": "B9*B8"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=B9*B8"
+ },
+ {
+  "fid": "f81",
+  "claim": "=B14/B11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "ECM-3 CT + loop",
+    "a": "B15",
+    "v": "=B14/B11",
+    "line": 1191,
+    "f": "B14/B11"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=B14/B11"
+ },
+ {
+  "fid": "f82",
+  "claim": "=B4*C4",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Sheet1",
+    "a": "D4",
+    "v": "=B4*C4",
+    "line": 1169,
+    "f": "B4*C4"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "D4",
+    "v": "=B4*C4",
+    "line": 1219,
+    "f": "B4*C4"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=B4*C4"
+ },
+ {
+  "fid": "f83",
+  "claim": "=B5*C5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Sheet1",
+    "a": "D5",
+    "v": "=B5*C5",
+    "line": 1173,
+    "f": "B5*C5"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "D5",
+    "v": "=B5*C5",
+    "line": 1223,
+    "f": "B5*C5"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=B5*C5"
+ },
+ {
+  "fid": "f84",
+  "claim": "=B6*C6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Sheet1",
+    "a": "D6",
+    "v": "=B6*C6",
+    "line": 1177,
+    "f": "B6*C6"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "D6",
+    "v": "=B6*C6",
+    "line": 1227,
+    "f": "B6*C6"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=B6*C6"
+ },
+ {
+  "fid": "f85",
+  "claim": "=B7*C7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Sheet1",
+    "a": "D7",
+    "v": "=B7*C7",
+    "line": 1181,
+    "f": "B7*C7"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "D7",
+    "v": "=B7*C7",
+    "line": 1231,
+    "f": "B7*C7"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=B7*C7"
+ },
+ {
+  "fid": "f86",
+  "claim": "=B8*C8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Sheet1",
+    "a": "D8",
+    "v": "=B8*C8",
+    "line": 1185,
+    "f": "B8*C8"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "D8",
+    "v": "=B8*C8",
+    "line": 1235,
+    "f": "B8*C8"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=B8*C8"
+ },
+ {
+  "fid": "f87",
+  "claim": "=B9*C9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Sheet1",
+    "a": "D9",
+    "v": "=B9*C9",
+    "line": 1189,
+    "f": "B9*C9"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "D9",
+    "v": "=B9*C9",
+    "line": 1239,
+    "f": "B9*C9"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=B9*C9"
+ },
+ {
+  "fid": "f88",
+  "claim": "=B10*C10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Sheet1",
+    "a": "D10",
+    "v": "=B10*C10",
+    "line": 1193,
+    "f": "B10*C10"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "D10",
+    "v": "=B10*C10",
+    "line": 1243,
+    "f": "B10*C10"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=B10*C10"
+ },
+ {
+  "fid": "f89",
+  "claim": "=B11*C11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Sheet1",
+    "a": "D11",
+    "v": "=B11*C11",
+    "line": 1197,
+    "f": "B11*C11"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "D11",
+    "v": "=B11*C11",
+    "line": 1247,
+    "f": "B11*C11"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=B11*C11"
+ },
+ {
+  "fid": "f90",
+  "claim": "=B12*C12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Sheet1",
+    "a": "D12",
+    "v": "=B12*C12",
+    "line": 1201,
+    "f": "B12*C12"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "D12",
+    "v": "=B12*C12",
+    "line": 1251,
+    "f": "B12*C12"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=B12*C12"
+ },
+ {
+  "fid": "f91",
+  "claim": "=B13*C13",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Sheet1",
+    "a": "D13",
+    "v": "=B13*C13",
+    "line": 1205,
+    "f": "B13*C13"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "D13",
+    "v": "=B13*C13",
+    "line": 1255,
+    "f": "B13*C13"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=B13*C13"
+ },
+ {
+  "fid": "f92",
+  "claim": "=SUM(B4:B13)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Sheet1",
+    "a": "B14",
+    "v": "=SUM(B4:B13)",
+    "line": 1206,
+    "f": "SUM(B4:B13)"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "B14",
+    "v": "=SUM(B4:B13)",
+    "line": 1256,
+    "f": "SUM(B4:B13)"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=SUM(B4:B13)"
+ },
+ {
+  "fid": "f93",
+  "claim": "=SUM(D4:D13)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev1.xlsx",
+    "sheet": "Sheet1",
+    "a": "D14",
+    "v": "=SUM(D4:D13)",
+    "line": 1207,
+    "f": "SUM(D4:D13)"
+   },
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Sheet1",
+    "a": "D14",
+    "v": "=SUM(D4:D13)",
+    "line": 1257,
+    "f": "SUM(D4:D13)"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=SUM(D4:D13)"
+ },
+ {
+  "fid": "f94",
+  "claim": "=C4+C6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Summary",
+    "a": "C7",
+    "v": "=C4+C6",
+    "line": 1326,
+    "f": "C4+C6"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=C4+C6"
+ },
+ {
+  "fid": "f95",
+  "claim": "=F4+F6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Summary",
+    "a": "F7",
+    "v": "=F4+F6",
+    "line": 1329,
+    "f": "F4+F6"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=F4+F6"
+ },
+ {
+  "fid": "f96",
+  "claim": "=G4+G6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Summary",
+    "a": "G7",
+    "v": "=G4+G6",
+    "line": 1330,
+    "f": "G4+G6"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=G4+G6"
+ },
+ {
+  "fid": "f97",
+  "claim": "=I4+I6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Hollis ES L2 - ECM calcs rev2 KJ.xlsx",
+    "sheet": "Summary",
+    "a": "I7",
+    "v": "=I4+I6",
+    "line": 1332,
+    "f": "I4+I6"
+   }
+  ],
+  "from": "tool_call 16",
+  "tok": "=I4+I6"
+ },
+ {
+  "fid": "f98",
+  "claim": "=SUM(O2:O51)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "SmartSaver_Prescriptive_Lighting_Application_Workbook (2).xlsx",
+    "sheet": "Lighting Measures",
+    "a": "O52",
+    "v": "=SUM(O2:O51)",
+    "line": 138,
+    "f": "SUM(O2:O51)"
+   }
+  ],
+  "from": "tool_call 18",
+  "tok": "=SUM(O2:O51)"
+ }
+]

@@ -1,0 +1,25 @@
+{
+ "phase": "79/S4",
+ "case": "soc-15-2021.00_task-7371_v2",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-15-2021.00_task-7371_v2",
+ "class": "place",
+ "entity": "WTG-12",
+ "window": {
+  "t1": "2024-08-13 02:15",
+  "t2": "2024-08-13 06:00"
+ },
+ "qid": "s4-place",
+ "query": "What did the August 10-minute SCADA record for turbine WTG-12 between 2024-08-13 02:15 and 06:00, during the pitch-system outage in the outage log?",
+ "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.turbine, a.type, a.reason_notes, b.asset_id, b.ts_local, b.p_avg_mw, b.ws_avg_ms FROM copy_of_outage_log_2024_1_xlsx_outage_log a JOIN hrw_10min_202408_csv b ON trim(a.turbine)=trim(b.asset_id) AND a.date=substr(b.ts_local,1,10) WHERE trim(a.turbine)='WTG-12' AND a.date='2024-08-13' AND a.reason_notes LIKE 'pitch system%' AND b.ts_local BETWEEN '2024-08-13 02:15' AND '2024-08-13 06:00'",
+ "files": [
+  "Copy of Outage_Log_2024 (1).xlsx",
+  "HRW_10min_202408.csv"
+ ],
+ "tables": [
+  "copy_of_outage_log_2024_1_xlsx_outage_log",
+  "hrw_10min_202408_csv"
+ ],
+ "gold": "gold.json",
+ "rows": 22,
+ "cells": 91
+}

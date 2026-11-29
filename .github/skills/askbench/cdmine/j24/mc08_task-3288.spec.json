@@ -1,0 +1,8 @@
+[
+ {
+  "qid": "mc08_task-3288-q1",
+  "jclass": "J1",
+  "query": "For each FY25 forecast cost center, what current FTE and projected loaded cost are shown in the FY26 department forecast?",
+  "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.cost_center, a.current_fte, b.current_fte_11_3, b.proj_loaded FROM fy25_headcount_forecast_final_xlsx_fy25_fcst_by_dept a JOIN headcount_forecast_fy26_v7_kd_1119_xlsx_fcst_by_dept b ON a.cost_center=b.cost_center"
+ }
+]

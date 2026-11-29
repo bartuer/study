@@ -1,0 +1,9 @@
+{ "name":   "fixture",
+  "from":   ["test/purl.test.sh -- offline fixture, no upstream SDK"],
+  "notes":  "@FIX@ is replaced by the test with the absolute fixture dir; every URL is file://",
+  "auth":   "none",
+  "search": { "url": "file://@FIX@/search.json?q={q}&n={n}",
+              "headers": ["Accept: application/json"],
+              "items": ".hits[] | {url: \"file://@FIX@/\\(.path)\", name: .title}" },
+  "fetch":  { "url": "{url}", "headers": [], "ext": "md" },
+  "rate":   { "parallel": 3, "retry": 1, "delay_ms": 0 } }

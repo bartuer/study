@@ -1,0 +1,232 @@
+[
+ {
+  "tok": "M$5-$N$5",
+  "from": "turn 2",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "200",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MIC summary",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MIC summary",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MIC50/MIC90",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "64",
+  "from": "turn 8",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "isolate panel",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "KX in vivo master_AP - Copy",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MIC summary",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "isolate panel",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cytotox HepG2",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 15",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OLD Mar panel DO NOT USE",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "KX-118",
+  "from": "turn 17",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "2.1",
+  "from": "turn 17",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "10",
+  "from": "turn 17",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": ">=64",
+  "from": "turn 17",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "16",
+  "from": "turn 17",
+  "why": "ambiguous:41"
+ },
+ {
+  "tok": "MIC summary",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.1",
+  "from": "turn 17",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "surface=word",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "action=read",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "material=heavy",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.1",
+  "from": "summary line 84",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "OLD Mar panel DO NOT USE",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.12",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.005",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MIC summary",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.1",
+  "from": "summary line 91",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "KX-118",
+  "from": "summary line 102",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 104",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "200",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 105",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "11.9",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11",
+  "from": "summary line 107",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "64",
+  "from": "summary line 107",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "16",
+  "from": "summary line 108",
+  "why": "ambiguous:41"
+ },
+ {
+  "tok": "16",
+  "from": "summary line 121",
+  "why": "ambiguous:41"
+ },
+ {
+  "tok": "16",
+  "from": "summary line 121",
+  "why": "ambiguous:41"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 127",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "=AVERAGE(D{r}:F{r})",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=STDEV(D{r}:F{r})",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ }
+]

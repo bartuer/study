@@ -1,0 +1,39 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f6",
+    "f13",
+    "f14",
+    "f18",
+    "f24",
+    "f27"
+   ],
+   "query": "I just changed project cost to 71,900 on Measure 1 - does that break the incentive cap, and what else in this workbook and in the report has to change to match?",
+   "why": "Tests that the user changed cost from $68,420 to $71,900 in the Custom Incentive Calc rev8 template, that simple payback changes from 2.8 to 2.9 years, that the citation date/quote number must update to 4/12/2024 and 24-1188R in the report, and that Table 1 sort order changes when ECM-1 payback increases."
+  },
+  {
+   "fids": [
+    "f13",
+    "f14",
+    "f18",
+    "f27",
+    "f28"
+   ],
+   "query": "What's the payback now after I updated the project cost, and does the measure order in Table 1 need to change?",
+   "why": "Tests that payback increases from 2.8 to 2.9 years when cost goes from $68,420 to $71,900, and that ECM-1 now sorts below ECM-3 (1.1 yr) in the table."
+  },
+  {
+   "fids": [
+    "f11",
+    "f13",
+    "f14",
+    "f24",
+    "f25",
+    "f27"
+   ],
+   "query": "After updating the lighting project cost to match Corrigan's revised quote, what has to change in the DRAFT3 report besides the dollar amount?",
+   "why": "Tests recognition that DRAFT3 is the current report file, that the citation needs date and quote number updates, that the executive summary already has a mismatch to fix, and that sort order changes when payback increases."
+  }
+ ]
+}

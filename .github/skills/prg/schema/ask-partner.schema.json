@@ -1,0 +1,7 @@
+{"type":"object","required":["add"],
+ "properties":{
+  "add":{"type":"array","items":{"type":"object","required":["table","where","why"],
+    "properties":{"table":{"type":"string","description":"a CANDIDATE table name, exactly as listed"},
+                  "where":{"type":"string","description":"SQLite boolean over alias t keeping the rows the question needs; empty = all rows"},
+                  "why":{"type":"string","description":"which part of the question this file answers"}}},
+    "description":"candidate tables the question also needs; [] when the plan already reads every file the question needs"}}}

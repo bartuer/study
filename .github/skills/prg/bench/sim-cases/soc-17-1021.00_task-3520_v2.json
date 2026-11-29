@@ -1,0 +1,145 @@
+{
+  "id": "soc-17-1021.00_task-3520_v2",
+  "corpus_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-17-1021.00_task-3520_v2",
+  "query": "Countywide 2 ft contour job (21-046, Fairfield Co GIS). Back on 5/6 I found a\nrectangular patch of garbage contours in the northwest of the county - straight\nedges, so it's a tile boundary, not terrain. I let it sit for most of a month.\nNow the hillshade goes to the county on 6/8 and they'll see the same square I\nsaw, so on 6/2 I finally sat down to find out how far it goes.\n\nIn real life I start in ArcGIS Pro, zoomed to the bad square, symbolizing the\nLAS by class code to get the tile name off it. Then I go to the vendor's\ndelivery manifest with that name in hand. The manifest is the only place that\nsays anything about how the tiles were processed, and it covers the whole\ncentral delivery block, not just my county.\n\nWhat I need is not one tile. I need to know how many are like it, and where\nthey are, because that decides whether I write to the vendor and ask them to\nreprocess or just reclassify them myself in LP360 and eat the time.\n\nFor each tile in \"Deliverables Tracker_Hocking Ck 23-118.xlsx\" [LiDAR tiles], total the las_ver values from \"OSIP2_Hocking_delivery_manifest.csv\" [] for that tile, and put the total next to it.",
+  "expected": {
+    "chain": "bin2md --corpus -> schema.prg.json .fk[].join -> bin2md --query (rowid, JOIN + CAST aggregate) -> addressed cells",
+    "join": {
+      "L": "deliverables_tracker_hocking_ck_23_118_xlsx_lidar_tiles",
+      "file": "Deliverables Tracker_Hocking Ck 23-118.xlsx",
+      "sheet": "LiDAR tiles",
+      "key": "tile",
+      "R": "osip2_hocking_delivery_manifest_csv",
+      "rfile": "OSIP2_Hocking_delivery_manifest.csv",
+      "rsheet": "",
+      "rkey": "tile_name",
+      "num": "las_ver",
+      "jaccard": 0.85,
+      "shared": 17
+    },
+    "sql": "SELECT l.rowid AS _row, l.\"tile\" AS \"tile\", SUM(CAST(r.\"las_ver\" AS REAL)) AS agg, COUNT(r.rowid) AS n FROM \"deliverables_tracker_hocking_ck_23_118_xlsx_lidar_tiles\" l JOIN \"osip2_hocking_delivery_manifest_csv\" r ON TRIM(l.\"tile\") = TRIM(r.\"tile_name\") WHERE r.\"las_ver\" IS NOT NULL GROUP BY l.rowid ORDER BY l.rowid",
+    "sheet": "LiDAR tiles",
+    "file": "Deliverables Tracker_Hocking Ck 23-118.xlsx",
+    "gold": [
+      {
+        "row": 1,
+        "a": "A3",
+        "key": "N2160E1690",
+        "agg": 1.4,
+        "n": 1
+      },
+      {
+        "row": 2,
+        "a": "A4",
+        "key": "N2160E1695",
+        "agg": 1.4,
+        "n": 1
+      },
+      {
+        "row": 3,
+        "a": "A5",
+        "key": "N2160E1700",
+        "agg": 1.4,
+        "n": 1
+      },
+      {
+        "row": 4,
+        "a": "A6",
+        "key": "N2165E1690",
+        "agg": 1.4,
+        "n": 1
+      },
+      {
+        "row": 5,
+        "a": "A7",
+        "key": "N2165E1695",
+        "agg": 1.4,
+        "n": 1
+      },
+      {
+        "row": 6,
+        "a": "A8",
+        "key": "N2165E1700",
+        "agg": 1.4,
+        "n": 1
+      },
+      {
+        "row": 7,
+        "a": "A9",
+        "key": "N2165E1705",
+        "agg": 1.4,
+        "n": 1
+      },
+      {
+        "row": 8,
+        "a": "A10",
+        "key": "N2170E1695",
+        "agg": 1.4,
+        "n": 1
+      },
+      {
+        "row": 9,
+        "a": "A11",
+        "key": "N2170E1700",
+        "agg": 1.4,
+        "n": 1
+      },
+      {
+        "row": 10,
+        "a": "A12",
+        "key": "N2170E1705",
+        "agg": 1.4,
+        "n": 1
+      },
+      {
+        "row": 11,
+        "a": "A13",
+        "key": "N2175E1700",
+        "agg": 1.4,
+        "n": 1
+      },
+      {
+        "row": 12,
+        "a": "A14",
+        "key": "N2175E1705",
+        "agg": 1.4,
+        "n": 1
+      },
+      {
+        "row": 13,
+        "a": "A15",
+        "key": "S2180-1710",
+        "agg": 1.4,
+        "n": 1
+      },
+      {
+        "row": 14,
+        "a": "A16",
+        "key": "S2180-1715",
+        "agg": 1.4,
+        "n": 1
+      },
+      {
+        "row": 15,
+        "a": "A17",
+        "key": "S2185-1710",
+        "agg": 1.4,
+        "n": 1
+      },
+      {
+        "row": 16,
+        "a": "A18",
+        "key": "S2185-1715",
+        "agg": 1.4,
+        "n": 1
+      },
+      {
+        "row": 17,
+        "a": "A19",
+        "key": "S2190-1715",
+        "agg": 1.4,
+        "n": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+ "caseId": "S3-7380-fac1050-w44",
+ "derivedFrom": "soc-15-2031.00_task-7380_v2",
+ "goldMethod": "sql:case.prg.db",
+ "sql": {
+  "row_count": "SELECT count(*) FROM backtest_detail_csv WHERE CAST(facility_id AS TEXT)='1050' AND week='W44'",
+  "act_cases_total": "SELECT sum(act_cases) FROM backtest_detail_csv WHERE CAST(facility_id AS TEXT)='1050' AND week='W44'",
+  "delta_total": "SELECT sum(delta) FROM backtest_detail_csv WHERE CAST(facility_id AS TEXT)='1050' AND week='W44'",
+  "max_act_cases_store": "SELECT rowid,store_id FROM backtest_detail_csv WHERE CAST(facility_id AS TEXT)='1050' AND week='W44' ORDER BY CAST(act_cases AS REAL) DESC, rowid LIMIT 1"
+ },
+ "phases": {
+  "final": {
+   "artifacts": {
+    "primary": {
+     "checks": [
+      {
+       "type": "table_row_rules",
+       "sheet": "Answer",
+       "headerAliases": {
+        "Metric": [
+         "Metric"
+        ],
+        "Value": [
+         "Value"
+        ],
+        "Source cells": [
+         "Source cells",
+         "Source",
+         "Source row"
+        ]
+       },
+       "keyField": "Metric",
+       "allowExtraRows": true,
+       "rows": {
+        "row_count": {
+         "Value": 1830,
+         "Source cells": {
+          "containsAll": [
+           "backtest_detail.csv"
+          ]
+         }
+        },
+        "act_cases_total": {
+         "Value": 1873991,
+         "Source cells": {
+          "containsAll": [
+           "backtest_detail.csv"
+          ]
+         }
+        },
+        "delta_total": {
+         "Value": -14987,
+         "Source cells": {
+          "containsAll": [
+           "backtest_detail.csv"
+          ]
+         }
+        },
+        "max_act_cases_store": {
+         "Value": {
+          "equals": "04736"
+         },
+         "Source cells": {
+          "regex": "backtest_detail\\.csv.*\\brow\\s*61038(?!\\d)"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

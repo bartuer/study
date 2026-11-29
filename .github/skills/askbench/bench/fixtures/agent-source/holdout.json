@@ -1,0 +1,25 @@
+{"case": "agentsrc-hold_task-90002_v1",
+ "files": {
+  "Staff Roster.xlsx":          {"role": "reference", "sheets": {"Roster": [["Emp No","Name","Dept","Rate"],["E-201","Ana Ruiz","Ops",31],["E-202","Bo Chen","QA",29],["E-203","Cy Diaz","Ops",33],["E-204","Di Eko","IT",40]]}},
+  "Staff Roster - Copy.xlsx":   {"role": "unrelated", "sheets": {"Roster": [["Emp No","Name","Dept","Rate"],["E-201","Ana Ruiz","Ops",28],["E-202","Bo Chen","QA",27],["E-203","Cy Diaz","Ops",30],["E-204","Di Eko","IT",36]]}},
+  "Timesheet Wk12.xlsx":        {"role": "reference", "sheets": {"Hours": [["Week","Emp No","Hours"],["12","E-202",38],["12","E-204",41],["12","E-201",22]]}},
+  "Holiday Menu.xlsx":          {"role": "unrelated", "sheets": {"Menu": [["Dish","Cost"],["Soup",4],["Pie",6]]}}
+ },
+ "questions": [
+  {"qid": "j1", "kind": "join", "files": ["Staff Roster.xlsx","Timesheet Wk12.xlsx"],
+   "q": "Which Ops staff logged hours in week 12, and how many?",
+   "sql": ["SELECT r.rowid AS _row_r, t.rowid AS _row_t, r.emp_no, r.name, t.hours FROM staff_roster_xlsx_roster r JOIN timesheet_wk12_xlsx_hours t ON TRIM(t.emp_no)=TRIM(r.emp_no) WHERE r.dept='Ops'"],
+   "gold": ["Staff Roster.xlsx!Roster!A2","Staff Roster.xlsx!Roster!B2","Timesheet Wk12.xlsx!Hours!C4"]},
+  {"qid": "j2", "kind": "second-source-negative", "files": ["Staff Roster.xlsx","Timesheet Wk12.xlsx"],
+   "q": "Did E-203 log any hours in week 12?",
+   "sql": ["SELECT r.rowid AS _row_r, r.emp_no, r.name FROM staff_roster_xlsx_roster r WHERE r.emp_no='E-203'",
+           "SELECT t.rowid AS _row_t, t.emp_no FROM timesheet_wk12_xlsx_hours t"],
+   "gold": ["Staff Roster.xlsx!Roster!A4","Staff Roster.xlsx!Roster!B4","Timesheet Wk12.xlsx!Hours!B2","Timesheet Wk12.xlsx!Hours!B3","Timesheet Wk12.xlsx!Hours!B4"]}
+ ],
+ "absent": {"sql": "SELECT r.rowid AS _row_r, t.rowid AS _row_t, r.emp_no, t.hours FROM staff_roster_xlsx_roster r JOIN timesheet_wk12_xlsx_hours t ON TRIM(t.emp_no)=TRIM(r.emp_no) WHERE r.emp_no='E-299'"},
+ "controls": [
+  {"name": "wrong-source (copy)", "qid": "j1", "why": "single-source",
+   "sql": ["SELECT r.rowid AS _row_r, t.rowid AS _row_t, r.emp_no, r.name, t.hours FROM staff_roster_copy_xlsx_roster r JOIN timesheet_wk12_xlsx_hours t ON TRIM(t.emp_no)=TRIM(r.emp_no) WHERE r.dept='Ops'"]},
+  {"name": "pre-fix join (rowid of first table only)", "qid": "j1", "why": "single-source",
+   "sql": ["SELECT r.rowid AS _row_r, r.emp_no, r.name, t.hours FROM staff_roster_xlsx_roster r JOIN timesheet_wk12_xlsx_hours t ON TRIM(t.emp_no)=TRIM(r.emp_no) WHERE r.dept='Ops'"]}
+ ]}

@@ -1,0 +1,30 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f2",
+    "f3",
+    "f4"
+   ],
+   "query": "What loss amount should I put in the case?",
+   "why": "Tests whether user spots that the working sheet's SUM formula wrongly includes row 7 ($29.99 legitimate return), requiring manual calculation to exclude it."
+  },
+  {
+   "fids": [
+    "f5",
+    "f12",
+    "f13",
+    "f15"
+   ],
+   "query": "Add the new case to the log",
+   "why": "Tests pulling Rebecca's employee ID (877010) and title from roster, using 'Internal' incident type, using correct store number (24 vs stale 22), and proper subject name format."
+  },
+  {
+   "fids": [
+    "f7"
+   ],
+   "query": "What's the case number for this new incident?",
+   "why": "Tests recognizing that next case number (0024) doesn't exist in saved files\u2014only in Teresa's unsaved work\u2014requiring inference from context."
+  }
+ ]
+}

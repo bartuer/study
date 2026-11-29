@@ -1,0 +1,7 @@
+[
+  {
+    "qid": "cd03_biz-ops-bench_38-q1",
+    "jclass": "J4",
+    "sql": "WITH base AS (SELECT d.rowid AS _row_d, e.rowid AS _row_e, c.rowid AS _row_c, o.rowid AS _row_o, d.site_id, d.site_name, d.region, e.amount_usd, c.contacts_handled, o.aht_seconds, SUM(e.amount_usd) OVER (PARTITION BY d.site_id) AS fy2025_expense, SUM(c.contacts_handled) OVER (PARTITION BY d.site_id) / 5.0 AS contacts, SUM(o.aht_seconds * c.contacts_handled) OVER (PARTITION BY d.site_id) * 1.0 / SUM(c.contacts_handled) OVER (PARTITION BY d.site_id) AS weighted_aht, ROW_NUMBER() OVER (PARTITION BY d.site_id ORDER BY e.rowid) AS rn FROM query3_input_xlsx_site_directory d JOIN query3_input_xlsx_expense_actuals e ON e.site_id = d.site_id AND e.fiscal_year = 2025 JOIN query3_input_xlsx_contact_volume c ON c.site_id = e.site_id AND c.month = e.month AND c.fiscal_year = e.fiscal_year JOIN query3_input_xlsx_operational_metrics o ON o.site_id = e.site_id AND o.month = e.month AND o.fiscal_year = e.fiscal_year), one_site AS (SELECT *, fy2025_expense / contacts AS cpc FROM base WHERE rn = 1), ranked AS (SELECT *, RANK() OVER (ORDER BY cpc) AS cpc_rank FROM one_site) SELECT _row_d, _row_e, _row_c, _row_o, site_id, site_name, region, amount_usd, contacts_handled, aht_seconds, fy2025_expense, contacts, weighted_aht, cpc, cpc_rank, CASE WHEN cpc_rank <= 7 THEN 'Top' WHEN cpc_rank <= 14 THEN 'Middle' ELSE 'Bottom' END AS performance_tier FROM ranked ORDER BY cpc_rank"
+  }
+]

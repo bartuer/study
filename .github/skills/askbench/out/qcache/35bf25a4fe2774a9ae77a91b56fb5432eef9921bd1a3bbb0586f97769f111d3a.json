@@ -1,0 +1,23 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f12"
+   ],
+   "query": "What dollar amount is Truman asking for?",
+   "why": "Tests whether user correctly reads the $13,200 figure from Truman's deck rather than inventing a reasonable value"
+  },
+  {
+   "fids": [
+    "f13"
+   ],
+   "query": "In Truman's comparison, how many students were in the pilot sections and what did they compare it to?",
+   "why": "Tests whether user captures both the n=104 pilot size and the undefined 'district average' comparison from the deck"
+  },
+  {
+   "fids": [],
+   "query": "Who's teaching Read 180 next year according to what's in the deck?",
+   "why": "Tests the 'leave blank if not in deck' instruction - the deck doesn't specify next year's teachers, so this should be left empty rather than filled with something reasonable"
+  }
+ ]
+}

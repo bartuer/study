@@ -1,0 +1,152 @@
+[
+ {
+  "tok": "CR_Job_Profile_by_Family",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Career Path_MfgEng_v6_kj.xlsx",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2024.1",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "v5_DR comments",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ops reorg mapping.xlsx",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "189",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ops reorg mapping.xlsx",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2024.1",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2023.2",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2024.1",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$56k",
+  "from": "summary line 38",
+  "why": "unresolved"
+ },
+ {
+  "tok": "M4/M3",
+  "from": "summary line 39",
+  "why": "unresolved"
+ },
+ {
+  "tok": "169.2",
+  "from": "summary line 42",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 42",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "13",
+  "from": "summary line 42",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "RGT2023.2...xlsx",
+  "from": "summary line 43",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2024.1",
+  "from": "summary line 43",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.4",
+  "from": "summary line 43",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2024 Salary Structure",
+  "from": "summary line 45",
+  "why": "unresolved"
+ },
+ {
+  "tok": "134,500",
+  "from": "summary line 47",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,689 @@
+[
+ {
+  "fid": "f1",
+  "claim": "11 :: What I actually had open: a scanned PDF of the as-built plan set (11 sheets, C-4 through C-6 are the storm profiles), ArcGIS Pro with our stormwater feature dataset checked out from SDE, and an Excel workbook I key the structures into befor",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Stonebridge Ph 3 FINAL PLAT.pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 1",
+  "tok": "11"
+ },
+ {
+  "fid": "f2",
+  "claim": "Willow_Creek_Ph2_stormentry_KT.xlsx :: I dropped both a copy of the workbook and the CSV in here so you can see what I'm actually looking at — `Willow_Creek_Ph2_stormentry_KT.xlsx` and `0417_topo_RAW.csv`.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Willow_Creek_Ph2_stormentry_KT.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 1",
+  "tok": "Willow_Creek_Ph2_stormentry_KT.xlsx",
+  "also": [
+   "turn 13"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "0417_topo_RAW.csv :: I dropped both a copy of the workbook and the CSV in here so you can see what I'm actually looking at — `Willow_Creek_Ph2_stormentry_KT.xlsx` and `0417_topo_RAW.csv`.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "0417_topo_RAW.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 1",
+  "tok": "0417_topo_RAW.csv",
+  "also": [
+   "turn 13"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "Asbuilt_Tracking.xlsx :: The tracking log is a shared Excel file on the P: drive, `Asbuilt_Tracking.xlsx`, and I don't own it — the development review folks started it and we all write in it.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Asbuilt_Tracking.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 3",
+  "tok": "Asbuilt_Tracking.xlsx",
+  "also": [
+   "turn 12"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "22 :: You'll see the sanitary and water columns are empty for everything before 2021 because they didn't exist yet, there's a header row stuck in the middle around row 141 where somebody pasted a block in, a handful of dates are text like \"spring",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Subdivision_Plat_Tracking.xlsx",
+    "sheet": "FY25",
+    "a": "I2",
+    "v": "22",
+    "line": 25
+   },
+   {
+    "file": "Subdivision_Plat_Tracking_KLcopy_0505.xlsx",
+    "sheet": "FY25",
+    "a": "I2",
+    "v": "22",
+    "line": 25
+   }
+  ],
+  "from": "turn 4",
+  "tok": "22"
+ },
+ {
+  "fid": "f6",
+  "claim": "Subdivision_Plat_Tracking_KLcopy_0505.xlsx :: There's no `Subdivision_Plat_Tracking_KLcopy_0505.xlsx` in here; I only put in three files, the Willow Creek workbook, the Trimble CSV, and the tracking log.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Subdivision_Plat_Tracking_KLcopy_0505.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 5",
+  "tok": "Subdivision_Plat_Tracking_KLcopy_0505.xlsx"
+ },
+ {
+  "fid": "f7",
+  "claim": "16 :: And I count rows — 16 structures, one of which (STR 15, the flared end) has no coordinates at all with a remark saying it was scaled, and one (STR 16) was added by a field change order and I need to make sure it's actually on the plan sheet",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "21-0847 STONEBRIDGE PH 3 RECORD DWGS.pdf",
+    "line": 5
+   },
+   {
+    "file": "EMAIL from Dave (in Outlook - typed out for you).txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 8",
+  "tok": "16",
+  "also": [
+   "turn 8",
+   "turn 14",
+   "turn 16",
+   "summary line 46",
+   "summary line 50",
+   "summary line 61"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "48\" MH :: `48\" MH`, `60\" MH`, `72\" MH` all become MH; there's a DIAMETER field in the feature class but it's null on probably 80% of records, and I'll be honest, I usually don't fill it, or I stick \"60 in\" in NOTES.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3 STORM STRUCTURE TABLE_10-14-24 REV2.xlsx",
+    "sheet": "STORM",
+    "a": "B10",
+    "v": "48\" MH",
+    "line": 42
+   }
+  ],
+  "from": "turn 11",
+  "tok": "48\" MH",
+  "also": [
+   "summary line 52"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "60\" MH :: `48\" MH`, `60\" MH`, `72\" MH` all become MH; there's a DIAMETER field in the feature class but it's null on probably 80% of records, and I'll be honest, I usually don't fill it, or I stick \"60 in\" in NOTES.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3 STORM STRUCTURE TABLE_10-14-24 REV2.xlsx",
+    "sheet": "STORM",
+    "a": "B12",
+    "v": "60\" MH",
+    "line": 58
+   },
+   {
+    "file": "SB3 STORM STRUCTURE TABLE_10-14-24 REV2.xlsx",
+    "sheet": "STORM",
+    "a": "B15",
+    "v": "60\" MH",
+    "line": 81
+   }
+  ],
+  "from": "turn 11",
+  "tok": "60\" MH",
+  "also": [
+   "summary line 52"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "72\" MH :: `48\" MH`, `60\" MH`, `72\" MH` all become MH; there's a DIAMETER field in the feature class but it's null on probably 80% of records, and I'll be honest, I usually don't fill it, or I stick \"60 in\" in NOTES.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3 STORM STRUCTURE TABLE_10-14-24 REV2.xlsx",
+    "sheet": "STORM",
+    "a": "B18",
+    "v": "72\" MH",
+    "line": 104
+   }
+  ],
+  "from": "turn 11",
+  "tok": "72\" MH",
+  "also": [
+   "summary line 52"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "24\" FES :: `24\" FES` becomes FES.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3 STORM STRUCTURE TABLE_10-14-24 REV2.xlsx",
+    "sheet": "STORM",
+    "a": "B21",
+    "v": "24\" FES",
+    "line": 130
+   }
+  ],
+  "from": "turn 11",
+  "tok": "24\" FES",
+  "also": [
+   "summary line 52"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "EMAIL from Dave (in Outlook - typed out for you).txt :: - **`EMAIL from Dave (in Outlook - typed out for you).txt`** — that is not a file on my drive.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "EMAIL from Dave (in Outlook - typed out for you).txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "EMAIL from Dave (in Outlook - typed out for you).txt"
+ },
+ {
+  "fid": "f13",
+  "claim": "268 LF - 24\" RCP @ 0.13% :: The pipe labels like `268 LF - 24\" RCP @ 0.13%` are exactly what feeds my LENGTH_FT and SLOPE columns.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "21-0847 STONEBRIDGE PH 3 RECORD DWGS.pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 12",
+  "tok": "268 LF - 24\" RCP @ 0.13%",
+  "also": [
+   "summary line 54"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "SB3_stormentry_KT.xlsx :: **The answer lands in** — `SB3_stormentry_KT.xlsx`, with a caveat I want to be clear about: that workbook is staging, not the deliverable.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "SB3_stormentry_KT.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "SB3_stormentry_KT.xlsx"
+ },
+ {
+  "fid": "f15",
+  "claim": "40 :: That stretch is maybe 40 minutes for 16 structures and it's almost entirely mechanical, and it's also where every error I've ever made has happened.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Subdivision_Plat_Tracking.xlsx",
+    "sheet": "FY24 (old)",
+    "a": "I2",
+    "v": "40",
+    "line": 272
+   },
+   {
+    "file": "Subdivision_Plat_Tracking_KLcopy_0505.xlsx",
+    "sheet": "FY24 (old)",
+    "a": "I2",
+    "v": "40",
+    "line": 272
+   }
+  ],
+  "from": "turn 14",
+  "tok": "40",
+  "also": [
+   "turn 21"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "1046790.115 :: A northing that came back as 1046790.1 instead of 1046790.115 is a two-inch shift and I'd rather know that in the first five minutes than after the pipes are drawn.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3 STORM STRUCTURE TABLE_10-14-24 REV2.xlsx",
+    "sheet": "STORM",
+    "a": "C10",
+    "v": "1046790.115",
+    "line": 43
+   }
+  ],
+  "from": "turn 17",
+  "tok": "1046790.115",
+  "also": [
+   "summary line 61"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "NOTES: :: - **There is a NOTES block below the data and it is load-bearing, not decoration.** Blank row after STR 16, then `NOTES:` and six numbered notes.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3 STORM STRUCTURE TABLE_10-14-24 REV2.xlsx",
+    "sheet": "STORM",
+    "a": "A23",
+    "v": "NOTES:",
+    "line": 143
+   }
+  ],
+  "from": "summary line 46",
+  "tok": "NOTES:"
+ },
+ {
+  "fid": "f18",
+  "claim": "SANITARY :: - **The `SANITARY` tab must not come along.** Sanitary goes to a separate utility district, not the county.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "EMAIL from Dave (in Outlook - typed out for you).txt",
+    "line": 3
+   }
+  ],
+  "from": "summary line 47",
+  "tok": "SANITARY"
+ },
+ {
+  "fid": "f19",
+  "claim": "PIPE TO :: - **STR 15 looks complete and is not.** It has an invert, a remark and a `PIPE TO`, but **no northing and no easting**, and the text string `N/A` where a rim elevation goes.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3 STORM STRUCTURE TABLE_10-14-24 REV2.xlsx",
+    "sheet": "STORM",
+    "a": "I6",
+    "v": "PIPE TO",
+    "line": 16
+   }
+  ],
+  "from": "summary line 48",
+  "tok": "PIPE TO",
+  "also": [
+   "summary line 49"
+  ]
+ },
+ {
+  "fid": "f20",
+  "claim": "POND B :: - **`PIPE TO` for STR 15 is `POND B`, which is not a structure ID.** It's an outfall.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3 STORM STRUCTURE TABLE_10-14-24 REV2.xlsx",
+    "sheet": "STORM",
+    "a": "I21",
+    "v": "POND B",
+    "line": 133
+   }
+  ],
+  "from": "summary line 49",
+  "tok": "POND B"
+ },
+ {
+  "fid": "f21",
+  "claim": "STR 16 ADDED PER FCO #3 - 44 LF - 15\" RCP @ 0.50% :: - **STR 16 is real but invisible on the profile.** Added by field change order #3; its pipe appears nowhere on the profile drawing, only in a sentence at the bottom of sheet C4.3 (`STR 16 ADDED PER FCO #3 - 44 LF - 15\" RCP @ 0.50%`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "21-0847 STONEBRIDGE PH 3 RECORD DWGS.pdf",
+    "line": 5
+   }
+  ],
+  "from": "summary line 50",
+  "tok": "STR 16 ADDED PER FCO #3 - 44 LF - 15\" RCP @ 0.50%"
+ },
+ {
+  "fid": "f22",
+  "claim": "T/C :: - **`T/C` means top of casting and maps to her `RIM`.** Not obvious from the header.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3 STORM STRUCTURE TABLE_10-14-24 REV2.xlsx",
+    "sheet": "STORM",
+    "a": "E6",
+    "v": "T/C",
+    "line": 12
+   }
+  ],
+  "from": "summary line 51",
+  "tok": "T/C"
+ },
+ {
+  "fid": "f23",
+  "claim": "RIM :: - **`T/C` means top of casting and maps to her `RIM`.** Not obvious from the header.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3 STORM STRUCTURE TABLE_10-14-24 REV2.xlsx",
+    "sheet": "SANITARY",
+    "a": "D3",
+    "v": "RIM",
+    "line": 184
+   },
+   {
+    "file": "SB3_stormentry_KT.xlsx",
+    "sheet": "Willow Crk Ph2",
+    "a": "E1",
+    "v": "RIM",
+    "line": 8
+   },
+   {
+    "file": "SB3_stormentry_KT.xlsx",
+    "sheet": "Q4 Hidden Vly (DONE)",
+    "a": "E1",
+    "v": "RIM",
+    "line": 130
+   },
+   {
+    "file": "Willow_Creek_Ph2_stormentry_KT.xlsx",
+    "sheet": "Willow Crk Ph2",
+    "a": "E1",
+    "v": "RIM",
+    "line": 8
+   },
+   {
+    "file": "Willow_Creek_Ph2_stormentry_KT.xlsx",
+    "sheet": "Q4 Hidden Vly (DONE)",
+    "a": "E1",
+    "v": "RIM",
+    "line": 130
+   }
+  ],
+  "from": "summary line 51",
+  "tok": "RIM"
+ },
+ {
+  "fid": "f24",
+  "claim": "JUNCTION BOX :: - **TYPE translation, lossy and partly undocumented:** `TYPE 1 CB` → `CB` (the \"Type 1\" state DOT designation, which specifies frame and grate, is thrown away); `48\" MH` / `60\" MH` / `72\" MH` → `MH` (diameter lost — there is a DIAMETER fiel",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3 STORM STRUCTURE TABLE_10-14-24 REV2.xlsx",
+    "sheet": "STORM",
+    "a": "B20",
+    "v": "JUNCTION BOX",
+    "line": 120
+   }
+  ],
+  "from": "summary line 52",
+  "tok": "JUNCTION BOX"
+ },
+ {
+  "fid": "f25",
+  "claim": "FES :: - **TYPE translation, lossy and partly undocumented:** `TYPE 1 CB` → `CB` (the \"Type 1\" state DOT designation, which specifies frame and grate, is thrown away); `48\" MH` / `60\" MH` / `72\" MH` → `MH` (diameter lost — there is a DIAMETER fiel",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3_stormentry_KT.xlsx",
+    "sheet": "Willow Crk Ph2",
+    "a": "B10",
+    "v": "FES",
+    "line": 86
+   },
+   {
+    "file": "Willow_Creek_Ph2_stormentry_KT.xlsx",
+    "sheet": "Willow Crk Ph2",
+    "a": "B10",
+    "v": "FES",
+    "line": 86
+   }
+  ],
+  "from": "summary line 52",
+  "tok": "FES"
+ },
+ {
+  "fid": "f26",
+  "claim": "AREA INLET :: **`AREA INLET` has no rule** — she called them `CB` early on and `INL` later, and both exist in the feature class today with no way to tell which is which except by entry date.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3 STORM STRUCTURE TABLE_10-14-24 REV2.xlsx",
+    "sheet": "STORM",
+    "a": "B7",
+    "v": "AREA INLET",
+    "line": 19
+   },
+   {
+    "file": "SB3 STORM STRUCTURE TABLE_10-14-24 REV2.xlsx",
+    "sheet": "STORM",
+    "a": "B16",
+    "v": "AREA INLET",
+    "line": 90
+   }
+  ],
+  "from": "summary line 52",
+  "tok": "AREA INLET"
+ },
+ {
+  "fid": "f27",
+  "claim": "PIPE_DIA :: - **`PIPE_DIA`, `PIPE_MAT`, `LENGTH_FT`, `SLOPE` do not exist in the engineer's table at all.** They are printed on the profile sheets as labels like `268 LF - 24\" RCP @ 0.13%` — on a 300 dpi scan with **no text layer** (the delivered PDF h",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3_stormentry_KT.xlsx",
+    "sheet": "Willow Crk Ph2",
+    "a": "H1",
+    "v": "PIPE_DIA",
+    "line": 11
+   },
+   {
+    "file": "SB3_stormentry_KT.xlsx",
+    "sheet": "Q4 Hidden Vly (DONE)",
+    "a": "G1",
+    "v": "PIPE_DIA",
+    "line": 132
+   },
+   {
+    "file": "Willow_Creek_Ph2_stormentry_KT.xlsx",
+    "sheet": "Willow Crk Ph2",
+    "a": "H1",
+    "v": "PIPE_DIA",
+    "line": 11
+   },
+   {
+    "file": "Willow_Creek_Ph2_stormentry_KT.xlsx",
+    "sheet": "Q4 Hidden Vly (DONE)",
+    "a": "G1",
+    "v": "PIPE_DIA",
+    "line": 132
+   }
+  ],
+  "from": "summary line 54",
+  "tok": "PIPE_DIA"
+ },
+ {
+  "fid": "f28",
+  "claim": "PIPE_MAT :: - **`PIPE_DIA`, `PIPE_MAT`, `LENGTH_FT`, `SLOPE` do not exist in the engineer's table at all.** They are printed on the profile sheets as labels like `268 LF - 24\" RCP @ 0.13%` — on a 300 dpi scan with **no text layer** (the delivered PDF h",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3_stormentry_KT.xlsx",
+    "sheet": "Willow Crk Ph2",
+    "a": "I1",
+    "v": "PIPE_MAT",
+    "line": 12
+   },
+   {
+    "file": "Willow_Creek_Ph2_stormentry_KT.xlsx",
+    "sheet": "Willow Crk Ph2",
+    "a": "I1",
+    "v": "PIPE_MAT",
+    "line": 12
+   }
+  ],
+  "from": "summary line 54",
+  "tok": "PIPE_MAT"
+ },
+ {
+  "fid": "f29",
+  "claim": "LENGTH_FT :: - **`PIPE_DIA`, `PIPE_MAT`, `LENGTH_FT`, `SLOPE` do not exist in the engineer's table at all.** They are printed on the profile sheets as labels like `268 LF - 24\" RCP @ 0.13%` — on a 300 dpi scan with **no text layer** (the delivered PDF h",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3_stormentry_KT.xlsx",
+    "sheet": "pipes",
+    "a": "C1",
+    "v": "LENGTH_FT",
+    "line": 224
+   },
+   {
+    "file": "Willow_Creek_Ph2_stormentry_KT.xlsx",
+    "sheet": "pipes",
+    "a": "C1",
+    "v": "LENGTH_FT",
+    "line": 224
+   }
+  ],
+  "from": "summary line 54",
+  "tok": "LENGTH_FT"
+ },
+ {
+  "fid": "f30",
+  "claim": "SLOPE :: - **`PIPE_DIA`, `PIPE_MAT`, `LENGTH_FT`, `SLOPE` do not exist in the engineer's table at all.** They are printed on the profile sheets as labels like `268 LF - 24\" RCP @ 0.13%` — on a 300 dpi scan with **no text layer** (the delivered PDF h",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3_stormentry_KT.xlsx",
+    "sheet": "pipes",
+    "a": "F1",
+    "v": "SLOPE",
+    "line": 227
+   },
+   {
+    "file": "Willow_Creek_Ph2_stormentry_KT.xlsx",
+    "sheet": "pipes",
+    "a": "F1",
+    "v": "SLOPE",
+    "line": 227
+   }
+  ],
+  "from": "summary line 54",
+  "tok": "SLOPE"
+ },
+ {
+  "fid": "f31",
+  "claim": "SHEET :: - **`SHEET` is her own bookkeeping**, not the engineer's — which plan sheet she read the row off (C4.2, C4.3).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3_stormentry_KT.xlsx",
+    "sheet": "Willow Crk Ph2",
+    "a": "J1",
+    "v": "SHEET",
+    "line": 13
+   },
+   {
+    "file": "SB3_stormentry_KT.xlsx",
+    "sheet": "Q4 Hidden Vly (DONE)",
+    "a": "H1",
+    "v": "SHEET",
+    "line": 133
+   },
+   {
+    "file": "Willow_Creek_Ph2_stormentry_KT.xlsx",
+    "sheet": "Willow Crk Ph2",
+    "a": "J1",
+    "v": "SHEET",
+    "line": 13
+   },
+   {
+    "file": "Willow_Creek_Ph2_stormentry_KT.xlsx",
+    "sheet": "Q4 Hidden Vly (DONE)",
+    "a": "H1",
+    "v": "SHEET",
+    "line": 133
+   }
+  ],
+  "from": "summary line 56",
+  "tok": "SHEET"
+ },
+ {
+  "fid": "f32",
+  "claim": "STRUCT_ID :: She opens the feature class in Pro, sorts descending on `STRUCT_ID` — a **text** field, so `SD-999` sorts above `SD-1000` — and there are now **two prefixes in the same field** (`STM-` and `SD-`, changed 3/6 per Dave) which she mentally tre",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3_stormentry_KT.xlsx",
+    "sheet": "Willow Crk Ph2",
+    "a": "A1",
+    "v": "STRUCT_ID",
+    "line": 4
+   },
+   {
+    "file": "SB3_stormentry_KT.xlsx",
+    "sheet": "Q4 Hidden Vly (DONE)",
+    "a": "A1",
+    "v": "STRUCT_ID",
+    "line": 126
+   },
+   {
+    "file": "Willow_Creek_Ph2_stormentry_KT.xlsx",
+    "sheet": "Willow Crk Ph2",
+    "a": "A1",
+    "v": "STRUCT_ID",
+    "line": 4
+   },
+   {
+    "file": "Willow_Creek_Ph2_stormentry_KT.xlsx",
+    "sheet": "Q4 Hidden Vly (DONE)",
+    "a": "A1",
+    "v": "STRUCT_ID",
+    "line": 126
+   }
+  ],
+  "from": "summary line 57",
+  "tok": "STRUCT_ID"
+ },
+ {
+  "fid": "f33",
+  "claim": "RIM PER FIELD 8/22/24 :: - **Where sources disagree, the engineer's table wins.** STR 8 is flagged `RIM PER FIELD 8/22/24`; if the profile and the table disagree there, the certified table value is kept, with a note.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "SB3 STORM STRUCTURE TABLE_10-14-24 REV2.xlsx",
+    "sheet": "STORM",
+    "a": "J14",
+    "v": "RIM PER FIELD 8/22/24",
+    "line": 79
+   }
+  ],
+  "from": "summary line 58",
+  "tok": "RIM PER FIELD 8/22/24"
+ }
+]

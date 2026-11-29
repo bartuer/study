@@ -1,0 +1,122 @@
+[
+ {
+  "tok": "..._JT copy.xlsx",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "-011-02",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "-011-03",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DEMAND/YR",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "34",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "192",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "102",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Book1.xlsx - reference",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15",
+  "from": "summary line 75",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "DEMAND/YR",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(J2:J{1+n})",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(J2:J{1+n})",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ }
+]

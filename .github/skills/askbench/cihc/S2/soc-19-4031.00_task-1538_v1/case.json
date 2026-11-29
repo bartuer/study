@@ -1,0 +1,144 @@
+{
+ "plan": "79",
+ "phase": "S2",
+ "case": "soc-19-4031.00_task-1538_v1",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-19-4031.00_task-1538_v1",
+ "metric": "the Water (% w/w, ASTM E1064 KF) test result of each certificate of analysis",
+ "prompt": "Build one sheet comparing the Water (% w/w, ASTM E1064 KF) test result of each certificate of analysis across all documents. Sheet name \"Comparison\": one row per document, column \"Document\" = the PDF file name, then columns \"Water % w/w\".",
+ "inputs": [
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-19-4031.00_task-1538_v1/files/C-24-0069.pdf",
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-19-4031.00_task-1538_v1/files/C-24-0070 24-3117.pdf",
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-19-4031.00_task-1538_v1/files/COA 24-0407R (retest).pdf",
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-19-4031.00_task-1538_v1/files/COA_24-0503.pdf",
+  "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-19-4031.00_task-1538_v1/files/COA_24-0505.pdf"
+ ],
+ "note": "result column sqlname differs per PDF (bin2md promoted the purity row to header); C-24-0069 is a different product (Water row is rowid 1 of its _r3 table)",
+ "sql": "SELECT 'C-24-0069.pdf' AS document, 'c_24_0069_pdf_r3' AS tbl, rowid AS _row, \"ethylene_glycol_w_w\" AS label, \"nd\" AS \"Water % w/w\" FROM \"c_24_0069_pdf_r3\" WHERE rowid = 1\nUNION ALL\nSELECT 'C-24-0070 24-3117.pdf' AS document, 'c_24_0070_24_3117_pdf_r1' AS tbl, rowid AS _row, \"purity_w_w\" AS label, \"_99_38\" AS \"Water % w/w\" FROM \"c_24_0070_24_3117_pdf_r1\" WHERE rowid = 3\nUNION ALL\nSELECT 'COA 24-0407R (retest).pdf' AS document, 'coa_24_0407r_retest_pdf_r1' AS tbl, rowid AS _row, \"purity_w_w\" AS label, \"_99_56\" AS \"Water % w/w\" FROM \"coa_24_0407r_retest_pdf_r1\" WHERE rowid = 3\nUNION ALL\nSELECT 'COA_24-0503.pdf' AS document, 'coa_24_0503_pdf_r1' AS tbl, rowid AS _row, \"purity_w_w\" AS label, \"_99_47\" AS \"Water % w/w\" FROM \"coa_24_0503_pdf_r1\" WHERE rowid = 3\nUNION ALL\nSELECT 'COA_24-0505.pdf' AS document, 'coa_24_0505_pdf_r1' AS tbl, rowid AS _row, \"purity_w_w\" AS label, \"_99_52\" AS \"Water % w/w\" FROM \"coa_24_0505_pdf_r1\" WHERE rowid = 3\nORDER BY document",
+ "fields": [
+  "Water % w/w"
+ ],
+ "questions_row": {
+  "id": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-19-4031.00_task-1538_v1",
+  "qid": "s2",
+  "challenge": true,
+  "fids": [
+   "s2"
+  ],
+  "join": {
+   "files": [
+    "C-24-0069.pdf",
+    "C-24-0070 24-3117.pdf",
+    "COA 24-0407R (retest).pdf",
+    "COA_24-0503.pdf",
+    "COA_24-0505.pdf"
+   ],
+   "jgold": "/workspace/cluster/.github/skills/askbench/cihc/S2/soc-19-4031.00_task-1538_v1/gold.json"
+  }
+ },
+ "evidence": [
+  {
+   "file": "C-24-0069.pdf",
+   "tbl": 2,
+   "label": "Water, % w/w",
+   "values": {
+    "Water % w/w": 0.077
+   },
+   "bin2md_line": "Water, % w/w ASTM E1064 (KF) 0.10 max 0.077"
+  },
+  {
+   "file": "C-24-0070 24-3117.pdf",
+   "tbl": 2,
+   "label": "Water, % w/w",
+   "values": {
+    "Water % w/w": 0.083
+   },
+   "bin2md_line": "Water, % w/w ASTM E1064 (KF) 0.10 max 0.083"
+  },
+  {
+   "file": "COA 24-0407R (retest).pdf",
+   "tbl": 2,
+   "label": "Water, % w/w",
+   "values": {
+    "Water % w/w": 0.061
+   },
+   "bin2md_line": "Water, % w/w ASTM E1064 (KF) 0.10 max 0.061"
+  },
+  {
+   "file": "COA_24-0503.pdf",
+   "tbl": 2,
+   "label": "Water, % w/w",
+   "values": {
+    "Water % w/w": 0.073
+   },
+   "bin2md_line": "Water, % w/w ASTM E1064 (KF) 0.10 max 0.073"
+  },
+  {
+   "file": "COA_24-0505.pdf",
+   "tbl": 2,
+   "label": "Water, % w/w",
+   "values": {
+    "Water % w/w": 0.073
+   },
+   "bin2md_line": "Water, % w/w ASTM E1064 (KF) 0.10 max 0.073"
+  }
+ ],
+ "ground_truth": {
+  "caseId": "soc-19-4031.00_task-1538_v1",
+  "phases": {
+   "final": {
+    "artifacts": {
+     "primary": {
+      "checks": [
+       {
+        "id": "s2-comparison",
+        "type": "table_row_rules",
+        "sheet": "Comparison",
+        "headerAliases": {
+         "Document": [
+          "Document",
+          "File",
+          "Source"
+         ],
+         "Water % w/w": [
+          "Water % w/w",
+          "Water"
+         ]
+        },
+        "keyField": "Document",
+        "allowExtraRows": false,
+        "rows": {
+         "C-24-0069.pdf": {
+          "Water % w/w": {
+           "regex": "^0\\.0770*$"
+          }
+         },
+         "C-24-0070 24-3117.pdf": {
+          "Water % w/w": {
+           "regex": "^0\\.0830*$"
+          }
+         },
+         "COA 24-0407R (retest).pdf": {
+          "Water % w/w": {
+           "regex": "^0\\.0610*$"
+          }
+         },
+         "COA_24-0503.pdf": {
+          "Water % w/w": {
+           "regex": "^0\\.0730*$"
+          }
+         },
+         "COA_24-0505.pdf": {
+          "Water % w/w": {
+           "regex": "^0\\.0730*$"
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    "semanticAssertions": []
+   }
+  }
+ }
+}

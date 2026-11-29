@@ -1,0 +1,287 @@
+[
+ {
+  "tok": "1.732",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "8.5",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Save As",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HOU and assumptions",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4.5",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "102",
+  "from": "turn 8",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "109",
+  "from": "turn 8",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "$27",
+  "from": "turn 8",
+  "why": "ambiguous:57"
+ },
+ {
+  "tok": "[CHECK]",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "50",
+  "from": "turn 9",
+  "why": "ambiguous:277"
+ },
+ {
+  "tok": "51",
+  "from": "turn 10",
+  "why": "ambiguous:108"
+ },
+ {
+  "tok": "55",
+  "from": "turn 10",
+  "why": "ambiguous:326"
+ },
+ {
+  "tok": "Broadleaf Energy/Jobs/2024/24-018 Meridian/",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "01 Bills / 02 Field / 03 Analysis / 04 Report / 05 Client Docs",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "C:\\HOBOware\\Exports",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Broadleaf Energy/Jobs/2024/24-018 Meridian/",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RE_ Meridian MOB - lighting retrofit quote.eml",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "01 Bills",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "38",
+  "from": "turn 12",
+  "why": "ambiguous:60"
+ },
+ {
+  "tok": "RE_ Meridian MOB - lighting retrofit quote.eml",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Corrigan quote 24-1188 ... .pdf",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "79",
+  "from": "turn 13",
+  "why": "ambiguous:28"
+ },
+ {
+  "tok": "C:\\HOBOware\\Exports",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.3",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OLD lighting cnt DO NOT USE",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Northgate rates OLD",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Ridgeway ES - benchmark",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "kW calcs",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "C:\\HOBOware\\Exports",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.3",
+  "from": "summary line 121",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.3",
+  "from": "summary line 122",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.3",
+  "from": "summary line 124",
+  "why": "unresolved"
+ },
+ {
+  "tok": "50",
+  "from": "summary line 126",
+  "why": "ambiguous:277"
+ },
+ {
+  "tok": "TBD",
+  "from": "summary line 131",
+  "why": "unresolved"
+ },
+ {
+  "tok": ", and",
+  "from": "summary line 132",
+  "why": "unresolved"
+ },
+ {
+  "tok": "79",
+  "from": "summary line 139",
+  "why": "ambiguous:28"
+ },
+ {
+  "tok": "39,800",
+  "from": "summary line 143",
+  "why": "unresolved"
+ },
+ {
+  "tok": "102",
+  "from": "summary line 144",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "109",
+  "from": "summary line 144",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "OLD lighting cnt DO NOT USE",
+  "from": "summary line 145",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Northgate rates OLD",
+  "from": "summary line 146",
+  "why": "unresolved"
+ },
+ {
+  "tok": "and",
+  "from": "summary line 147",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(a different job, left by Save As), and",
+  "from": "summary line 147",
+  "why": "unresolved"
+ },
+ {
+  "tok": "kW calcs",
+  "from": "summary line 148",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.1362",
+  "from": "summary line 149",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=HOUR(A{i})",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=WEEKDAY(A{i},2)",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=COUNTIF(calc!$F$10:$F${last},A{i})",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IFERROR(AVERAGEIF(calc!$F$10:$F${last},A{i},calc!$C$10:$C${last}),0)",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUMPRODUCT(calc!C10:C%d)*5/60",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ }
+]

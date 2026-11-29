@@ -1,0 +1,50 @@
+# GROUND TRUTH for 6.17 -- the 9 distinct join-key header pairs of
+# soc-29-2072.00_task-22878_v2 (123 source files).
+#
+# PROVENANCE, and why this is not circular: derived from `prg-join.sh model`,
+# then HAND-VERIFIED against the RAW sources before any model saw the folder,
+# per 6.17's :trap:.  The three name-DIFFERENT pairs were confirmed by reading
+# UNBILLED_DISCH_RPT_052324.csv (header on LINE 4: ACCT,UNIT#,...,TOT CHG) and
+# 'Unbilled Tracker MASTER.xlsx'[2024-05-23 unbilled] (header row 1: Acct #,
+# MRN, ..., Total Chg) with openpyxl -- an independent reader, not our sidecar.
+# Row-level confirmation: acct 4461340 / MRN 1240097 / chg 12489.69 appears in
+# BOTH (csv line 5, xlsx row 2), so the columns genuinely align on VALUES.
+#
+# lcol <TAB> rcol <TAB> same_name <TAB> n_edges
+ACCT	Acct #	false	27
+Total Chg	Total Chg	true	11
+Acct #	Acct #	true	11
+TOT CHG	Total Chg	false	3
+UNIT#	MRN	false	2
+TOT CHG	TOT CHG	true	1
+Patient	Patient	true	1
+MRN	MRN	true	1
+ACCT	ACCT	true	1
+#
+# --- EXTENSION (normalised-overlap pairs) ------------------------------------
+# The 9 rows above are a SUBSET of the truth, not the truth.  They were mined
+# from `prg-join.sh model` when that lens compared values EXACTLY, so any real
+# join whose two sides spell the same value differently was invisible to it and
+# could never enter this file.  The ENDPOINT-2 A/B found two such pairs: the
+# control arm claimed them, they were scored "false joins" against this key,
+# and then MEASURED -- both are real.  A key is a claim about the world, not a
+# definition of it.
+#
+# RE-MINED, not hand-typed.  Values pulled from the raw cells at the schema's
+# real hdr_row (UNBILLED_DISCH_RPT_052324.csv has hdr_row=3, NOT row 1 -- the
+# reason a naive row-1 read returns 0 values and looks like "no such column"):
+#   NAME x Patient   22 vs 40 distinct,   0 exact,  22/22 shared after
+#                    collapsing the space after the comma ("ABERNATHY,DUANE C"
+#                    vs "ABERNATHY, DUANE C").          rule: whitespace
+#   DIS DT x Disch Dt 16 vs 209 distinct,  0 exact,  16/16 shared after
+#                    widening the 2-digit year ("04/08/24" vs "04/08/2024").
+#                                                       rule: yy->yyyy
+# n_edges is left UNMEASURED (-) deliberately: the exact-match sweep that
+# produced the counts above cannot count these pairs at all, so any number
+# here would be fabricated.  Fill it in from a normalised sweep or leave it.
+#
+# same_name is false for both -- these are RENAMED pairs, which is exactly the
+# class 6.17 predicted a model would miss.  Scoring an arm against the 9-row
+# key alone therefore PENALISES the arm that found MORE truth.
+NAME	Patient	false	-
+DIS DT	Disch Dt	false	-

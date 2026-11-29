@@ -1,0 +1,147 @@
+[
+ {
+  "tok": "$63",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "140335",
+  "from": "turn 3",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "12",
+  "from": "turn 3",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "???",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "turn 4",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "P:\\Purchasing\\MRO\\",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DELMAR_SuggOrder_10-30-25.pdf",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "turn 13",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "140335",
+  "from": "turn 17",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "10",
+  "from": "turn 17",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "???",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "???",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "bizchat",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "read",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "light",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "140335",
+  "from": "turn 21",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "DELMAR_SuggOrder_10-30-25.pdf",
+  "from": "summary line 68",
+  "why": "unresolved"
+ },
+ {
+  "tok": "140335",
+  "from": "summary line 76",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "14-0335",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 79",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 79",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "=ROUND(G{r}/6,1)",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G8:G{last})",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ }
+]

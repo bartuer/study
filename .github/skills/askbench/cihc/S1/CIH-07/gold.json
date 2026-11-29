@@ -1,0 +1,16 @@
+{
+ "caseId": "CIH-07",
+ "kind": "pointer",
+ "ground_truth": "/workspace/datasets/Context_Intelligence_Harness_Eval_Set_-_10_Cases/ground_truth/CIH-07-ground-truth.json",
+ "sha256": "ee5f46d5bc06719b547294e49025ddf0488a6ec3aa045d6507ed7e0bbb7284c9",
+ "golden": {
+  "final": {
+   "artifact": "/workspace/datasets/Context_Intelligence_Harness_Eval_Set_-_10_Cases/golden/CIH-07-Final-Expected.xlsx",
+   "sha256": "436827286012f699ed215431f89b8076d2b17ecc5617217db498c493899200e5"
+  },
+  "turn1": {
+   "artifact": "/workspace/datasets/Context_Intelligence_Harness_Eval_Set_-_10_Cases/golden/CIH-07-Turn1-Expected.xlsx",
+   "sha256": "a9f18c62ffb36c3bad9b81beab6054bc72efa951358298635c837cc1d9e79d73"
+  }
+ }
+}

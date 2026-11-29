@@ -1,0 +1,222 @@
+[
+ {
+  "tok": "OLD FY23 review (kh)",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "85",
+  "from": "turn 4",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "8.2",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "22",
+  "from": "turn 5",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "$180K",
+  "from": "turn 5",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "$95K",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 5",
+  "why": "ambiguous:21"
+ },
+ {
+  "tok": "8.2",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "turn 8",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "Credit Review 2024",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Shared\\Commercial Credit\\Borrowers\\Delmarva Sign & Awning\\",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CRE mortgages ... ?",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "28",
+  "from": "turn 14",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "WHAT I NEED / FROM WHO / ASKED ON",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "WHAT I NEED / FROM WHO / ASKED ON",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "found in file?",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cite",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,840",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,884",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,884",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,884",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$60K",
+  "from": "turn 20",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "10",
+  "from": "turn 20",
+  "why": "ambiguous:21"
+ },
+ {
+  "tok": "2,884",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "050",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "turn 20",
+  "why": "ambiguous:26"
+ },
+ {
+  "tok": "$2,840M",
+  "from": "summary line 60",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$2,884M",
+  "from": "summary line 60",
+  "why": "unresolved"
+ },
+ {
+  "tok": "048",
+  "from": "summary line 65",
+  "why": "unresolved"
+ },
+ {
+  "tok": "WHAT I NEED / FROM WHO / ASKED ON",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "8.2",
+  "from": "summary line 68",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$340,000",
+  "from": "summary line 70",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "summary line 71",
+  "why": "ambiguous:26"
+ },
+ {
+  "tok": "2,884",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Delmarva - global cash flow addendum 1-2025.xlsx",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "summary line 88",
+  "why": "unresolved"
+ }
+]

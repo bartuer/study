@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc12_task-16336-q1",
+    "jclass": "J3",
+    "query": "For project 21-0384's engineering analysis phase, which employees, labor categories, hours, rates, and amounts contributed, and how do those entries compare with the phase's budgeted and job-to-date hours?",
+    "sql": "SELECT l.rowid AS _row_l, p.rowid AS _row_p, p.proj_no, p.project_name, p.phase, p.phase_desc, p.bud_hrs, p.jtd_hrs, p.hrs_var, l.trans_date, l.employee, l.labor_cat, l.hours, l.rate, l.amount, l.timesheet_comment FROM _21_0384_labor_detail_thru_10_31_23_xlsx_sheet1 l JOIN pm_reports_november_2023_xlsx_pm_report p ON p.phase = l.phase WHERE p.proj_no = '21-0384' AND p.phase = 300 ORDER BY l.trans_date, l.employee"
+  }
+]

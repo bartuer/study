@@ -1,0 +1,277 @@
+[
+ {
+  "tok": "MRF-NORTH scale export...",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RG-22-0148 Cart Grant Tracker.xlsx",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MRF-NORTH scale export",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CURBSIDE - CITYWIDE / SSR",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Grant Tracking FY24",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5470",
+  "from": "turn 3",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "P:\\Public Works\\Solid Waste\\Grants\\DEQ RIG-2023-0417\\",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5470",
+  "from": "turn 5",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "-2,100.00",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Form rev. 11/2019",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "audit tie out.xlsx",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4,102",
+  "from": "turn 8",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "P:\\",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P:\\Public Works\\Solid Waste\\Grants\\DEQ RIG-2023-0417\\",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4,643",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "P:\\Public Works\\Solid Waste\\Grants\\DEQ RIG-2023-0417\\",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IMG_4471.JPG",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IMG_4471.JPG",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Screenshot 2024-04-15 143302.png",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "IMG_4471.JPG",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Screenshot 2024-04-15 143302.png",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "audit tie out.xlsx",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,595",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "774",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "774",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4,102",
+  "from": "turn 17",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "4,643",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,595",
+  "from": "summary line 67",
+  "why": "unresolved"
+ },
+ {
+  "tok": "774",
+  "from": "summary line 67",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4,102",
+  "from": "summary line 72",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "4,102",
+  "from": "summary line 75",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "113",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "~$ant Tracking FY24 (working copy).xlsx",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "audit tie out.xlsx",
+  "from": "summary line 95",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=C{r}*SUM(D{r}:I{r})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUMPRODUCT($C$4:$C$9,{L}4:{L}9)",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(J4:J9)",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C2:C11)",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B4*C4",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B5*C5",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B6*C6",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D4:D6)",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=A1*A2",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=A5-A3",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ }
+]

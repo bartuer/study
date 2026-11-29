@@ -1,0 +1,352 @@
+[
+ {
+  "tok": "Enrollment Forecast FY26 v3 KM edits.xlsx",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "brightwheel_roster_export_2025-09-08 (1).csv",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.4",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10.5",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.5",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "136",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Screenshot 2025-06-30 163912.png",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SEL curriculum compare.xlsx",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "toddler room math.xlsx",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Enrollment Forecast FY26 v3 KM edits.xlsx",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "brightwheel_roster_export_2025-09-08 (1).csv",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sept 2025 board - enrollment.docx",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Book1.xlsx",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Book1.xlsx",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "toddler room math.xlsx",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Screenshot 2025-06-30 163912.png",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".pptx",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "136",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SEL curriculum compare.xlsx - target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".pptx",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "136",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Book1.xlsx",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "136",
+  "from": "summary line 67",
+  "why": "unresolved"
+ },
+ {
+  "tok": "136",
+  "from": "summary line 68",
+  "why": "unresolved"
+ },
+ {
+  "tok": "7.5",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$18.50",
+  "from": "summary line 83",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$8,941",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$8,941",
+  "from": "summary line 113",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12",
+  "from": "summary line 116",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "old 24-25",
+  "from": "summary line 119",
+  "why": "unresolved"
+ },
+ {
+  "tok": "163912",
+  "from": "summary line 123",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(I6:I16)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B5:B9)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C5:C9)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D5:D9)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E5:E9)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F5:F9)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G5:G9)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(H5:H9)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(I5:I9)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(J5:J9)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(K5:K9)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(L5:L9)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(M5:M9)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B11-B12",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=C11-C12",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=D11-D12",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=E11-E12",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=F11-F12",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=G11-G12",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=H11-H12",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=I11-I12",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=J11-J12",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=K11-K12",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=L11-L12",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=M11-M12",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B3/B4",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B7*B10",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=C7*C10",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B11-B12",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=C11-C12",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=C5*C3",
+  "from": "tool_call 14",
+  "why": "unresolved"
+ }
+]

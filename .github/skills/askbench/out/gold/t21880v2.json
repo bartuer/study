@@ -1,0 +1,362 @@
+[
+ {
+  "fid": "f1",
+  "claim": "104881 :: And the entire note under the table — the bit about 104881 moving July's TRIR from 2.62 to 2.79, and the 8/4 back strain not being in any count — that's judgment.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Monthly Safety Review - AUG25 v2 JM.pptx",
+    "line": 72
+   },
+   {
+    "file": "Monthly Safety Review - AUG25 v2 JM.pptx",
+    "line": 73
+   },
+   {
+    "file": "Monthly Safety Review - JULY25 v3 FINAL.pptx",
+    "line": 72
+   },
+   {
+    "file": "Monthly Safety Review - JULY25 v3 FINAL.pptx",
+    "line": 73
+   },
+   {
+    "file": "origami_export_incidents_20250908.csv",
+    "line": 862
+   }
+  ],
+  "from": "turn 10",
+  "tok": "104881",
+  "also": [
+   "turn 15",
+   "summary line 86",
+   "summary line 121"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "2.62 :: And the entire note under the table — the bit about 104881 moving July's TRIR from 2.62 to 2.79, and the 8/4 back strain not being in any count — that's judgment.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Rate Calc",
+    "a": "M17",
+    "v": "2.62",
+    "line": 1523
+   }
+  ],
+  "from": "turn 10",
+  "tok": "2.62",
+  "also": [
+   "summary line 121"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "2.79 :: And the entire note under the table — the bit about 104881 moving July's TRIR from 2.62 to 2.79, and the 8/4 back strain not being in any count — that's judgment.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Monthly Safety Review - AUG25 v2 JM.pptx",
+    "line": 73
+   },
+   {
+    "file": "Monthly Safety Review - JULY25 v3 FINAL.pptx",
+    "line": 73
+   }
+  ],
+  "from": "turn 10",
+  "tok": "2.79",
+  "also": [
+   "summary line 121"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "Incident Log FY25 - working copy.xlsx :: Behind that, `Incident Log FY25 - working copy.xlsx` — cleaned paste is done, August rows are in (they came in spelled \"Bowling Green OH\" and \"Maumee OH\" from the export, so now there are six spellings of plant in that column instead of fou",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Incident Log FY25 - working copy.xlsx"
+ },
+ {
+  "fid": "f5",
+  "claim": "16 :: Behind that, `Incident Log FY25 - working copy.xlsx` — cleaned paste is done, August rows are in (they came in spelled \"Bowling Green OH\" and \"Maumee OH\" from the export, so now there are six spellings of plant in that column instead of fou",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "300A worksheet",
+    "a": "B11",
+    "v": "16",
+    "line": 1581
+   }
+  ],
+  "from": "turn 12",
+  "tok": "16"
+ },
+ {
+  "fid": "f6",
+  "claim": "Copy of HOURS BY LOCATION_AUG.xlsx :: `Copy of HOURS BY LOCATION_AUG.xlsx`, Angie's attachment — note the temps are broken out below in a separate block and Napoleon's are estimated because the agency invoice isn't in.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Copy of HOURS BY LOCATION_AUG.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Copy of HOURS BY LOCATION_AUG.xlsx"
+ },
+ {
+  "fid": "f7",
+  "claim": "RE_ weld burn 7-28 + 8-12 - sleeve spec.txt :: `RE_ weld burn 7-28 + 8-12 - sleeve spec.txt` is the Tim Blaine thread — that's where I found out it's the same welder both times, which is not in any system.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "RE_ weld burn 7-28 + 8-12 - sleeve spec.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "RE_ weld burn 7-28 + 8-12 - sleeve spec.txt"
+ },
+ {
+  "fid": "f8",
+  "claim": "Sedgwick_claims_thru_08312025.csv :: `Sedgwick_claims_thru_08312025.csv` and `Q3 FY25 Corp EHS Rollup_TEMPLATE_v4 (1).xlsx` are just leftovers from the July quarterly that never got moved; the \"(1)\" is because I downloaded it twice.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Sedgwick_claims_thru_08312025.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Sedgwick_claims_thru_08312025.csv"
+ },
+ {
+  "fid": "f9",
+  "claim": "Q3 FY25 Corp EHS Rollup_TEMPLATE_v4 (1).xlsx :: `Sedgwick_claims_thru_08312025.csv` and `Q3 FY25 Corp EHS Rollup_TEMPLATE_v4 (1).xlsx` are just leftovers from the July quarterly that never got moved; the \"(1)\" is because I downloaded it twice.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Q3 FY25 Corp EHS Rollup_TEMPLATE_v4 (1).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Q3 FY25 Corp EHS Rollup_TEMPLATE_v4 (1).xlsx"
+ },
+ {
+  "fid": "f10",
+  "claim": "capa past due - screen paste 9-8.txt :: One thing to be straight about: `capa past due - screen paste 9-8.txt` is not a file that exists in real life.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "capa past due - screen paste 9-8.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "capa past due - screen paste 9-8.txt"
+ },
+ {
+  "fid": "f11",
+  "claim": "27 :: Reading 27 rows off a browser and typing six columns is not engineering.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "N59",
+    "v": "27",
+    "line": 992
+   }
+  ],
+  "from": "turn 14",
+  "tok": "27",
+  "also": [
+   "turn 17",
+   "summary line 115"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "Maumee OH :: `Maumee OH` / `Bowling Green OH` / `Napoleon OH`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "D66",
+    "v": "Maumee OH",
+    "line": 1083
+   },
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "D67",
+    "v": "Maumee OH",
+    "line": 1095
+   }
+  ],
+  "from": "summary line 71",
+  "tok": "Maumee OH",
+  "also": [
+   "summary line 74"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "Bowling Green OH :: `Maumee OH` / `Bowling Green OH` / `Napoleon OH`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "D65",
+    "v": "Bowling Green OH",
+    "line": 1067
+   },
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "D68",
+    "v": "Bowling Green OH",
+    "line": 1112
+   },
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "D70",
+    "v": "Bowling Green OH",
+    "line": 1142
+   }
+  ],
+  "from": "summary line 71",
+  "tok": "Bowling Green OH"
+ },
+ {
+  "fid": "f14",
+  "claim": "Napoleon OH :: `Maumee OH` / `Bowling Green OH` / `Napoleon OH`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "D69",
+    "v": "Napoleon OH",
+    "line": 1125
+   }
+  ],
+  "from": "summary line 71",
+  "tok": "Napoleon OH",
+  "also": [
+   "summary line 75"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "Plant 2 - BG :: On slides an eighth form is used, `Plant 2 - BG`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "300A worksheet",
+    "a": "C4",
+    "v": "Plant 2 - BG",
+    "line": 1554
+   }
+  ],
+  "from": "summary line 71",
+  "tok": "Plant 2 - BG"
+ },
+ {
+  "fid": "f16",
+  "claim": "10 :: February is the seam and both systems were in use for ~10 days.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "300A worksheet",
+    "a": "C11",
+    "v": "10",
+    "line": 1582
+   }
+  ],
+  "from": "summary line 77",
+  "tok": "10"
+ },
+ {
+  "fid": "f17",
+  "claim": "INC-104881 :: `INC-104881` is one of these.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "A60",
+    "v": "INC-104881",
+    "line": 998
+   }
+  ],
+  "from": "summary line 80",
+  "tok": "INC-104881"
+ },
+ {
+  "fid": "f18",
+  "claim": "PENDING - need dr note :: is `PENDING - need dr note` with no recordable flag and no class; the 8/4 Napoleon back strain has",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Incident Log FY25 - working copy.xlsx",
+    "sheet": "Incidents FY25",
+    "a": "T60",
+    "v": "PENDING - need dr note",
+    "line": 1008
+   }
+  ],
+  "from": "summary line 82",
+  "tok": "PENDING - need dr note"
+ },
+ {
+  "fid": "f19",
+  "claim": "Burn thermal L forearm :: (`Laceration R index`, `Burn thermal L forearm`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Monthly Safety Review - AUG25 v2 JM.pptx",
+    "line": 72
+   },
+   {
+    "file": "Monthly Safety Review - JULY25 v3 FINAL.pptx",
+    "line": 72
+   }
+  ],
+  "from": "summary line 89",
+  "tok": "Burn thermal L forearm"
+ },
+ {
+  "fid": "f20",
+  "claim": "EventDescription :: - **The Origami `EventDescription` field does not match its own coded fields.** Descriptions are",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "origami_export_incidents_20250908.csv",
+    "line": 833
+   }
+  ],
+  "from": "summary line 100",
+  "tok": "EventDescription",
+  "also": [
+   "summary line 101",
+   "summary line 102"
+  ]
+ }
+]

@@ -1,0 +1,142 @@
+[
+ {
+  "tok": "1,850",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "90",
+  "from": "turn 15",
+  "why": "ambiguous:28"
+ },
+ {
+  "tok": "90",
+  "from": "turn 15",
+  "why": "ambiguous:28"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,850",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SO#######",
+  "from": "summary line 84",
+  "why": "unresolved"
+ },
+ {
+  "tok": "47xxxxx",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "51200-100",
+  "from": "summary line 89",
+  "why": "ambiguous:144"
+ },
+ {
+  "tok": "-220",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "COLLECT",
+  "from": "summary line 92",
+  "why": "ambiguous:59"
+ },
+ {
+  "tok": "PPD & ADD",
+  "from": "summary line 92",
+  "why": "ambiguous:60"
+ },
+ {
+  "tok": "80k",
+  "from": "summary line 95",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "100",
+  "from": "summary line 108",
+  "why": "ambiguous:320"
+ },
+ {
+  "tok": "Sept Cass paste",
+  "from": "summary line 112",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$520,201",
+  "from": "summary line 116",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$4k",
+  "from": "summary line 116",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "=PROPER(C%d)",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B2-B3-B4",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B5/B2",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=PROPER(C%d)",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ }
+]

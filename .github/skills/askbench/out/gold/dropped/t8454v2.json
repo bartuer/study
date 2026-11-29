@@ -1,0 +1,82 @@
+[
+ {
+  "tok": "42",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "42",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(3)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(6)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HOT LIST (n)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "42",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "42",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SO # / PART / CUST / QTY / SHIP DATE / DEPT / NOTES",
+  "from": "summary line 64",
+  "why": "unresolved"
+ },
+ {
+  "tok": "455",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "455",
+  "from": "summary line 97",
+  "why": "unresolved"
+ }
+]

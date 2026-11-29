@@ -1,0 +1,247 @@
+[
+ {
+  "tok": "EBC-YbDS-00x",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "YDS-23-xx",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12.9",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SR19",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SR20",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Run 21",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Run22_Aug",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "21",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "21",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Fig3 data",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "paste 10-14",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "scratch",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "paste 10-14",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "paste 10-14",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "EBC_analysis_v3",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "120",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "[TBD - confirm 3 vs 6 coupons owed to NASA]",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Fig3 mass change.png",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Fig3 mass change_v2 rescaled.png",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Fig6 thermal cond.png",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Materials & lab supplies",
+  "from": "turn 13",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "500",
+  "from": "turn 15",
+  "why": "ambiguous:22"
+ },
+ {
+  "tok": "250",
+  "from": "turn 15",
+  "why": "ambiguous:23"
+ },
+ {
+  "tok": "500",
+  "from": "turn 15",
+  "why": "ambiguous:22"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "500",
+  "from": "turn 16",
+  "why": "ambiguous:22"
+ },
+ {
+  "tok": "500",
+  "from": "turn 16",
+  "why": "ambiguous:22"
+ },
+ {
+  "tok": "250",
+  "from": "turn 16",
+  "why": "ambiguous:23"
+ },
+ {
+  "tok": "500",
+  "from": "turn 16",
+  "why": "ambiguous:22"
+ },
+ {
+  "tok": "500",
+  "from": "turn 17",
+  "why": "ambiguous:22"
+ },
+ {
+  "tok": "500",
+  "from": "summary line 63",
+  "why": "ambiguous:22"
+ },
+ {
+  "tok": "500",
+  "from": "summary line 64",
+  "why": "ambiguous:22"
+ },
+ {
+  "tok": "500",
+  "from": "summary line 66",
+  "why": "ambiguous:22"
+ },
+ {
+  "tok": "250",
+  "from": "summary line 66",
+  "why": "ambiguous:23"
+ },
+ {
+  "tok": "as run 8-23",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "51",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "48",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "EBC-YbDS-00x",
+  "from": "summary line 90",
+  "why": "unresolved"
+ },
+ {
+  "tok": "YDS-23-xx",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Materials & lab supplies",
+  "from": "summary line 94",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "FY23 matrix",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "500",
+  "from": "summary line 102",
+  "why": "ambiguous:22"
+ },
+ {
+  "tok": "=AVERAGE(B{0}:C{0})*D{0}*F{0}*100",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E5:E14)",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E5:E{})",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ }
+]

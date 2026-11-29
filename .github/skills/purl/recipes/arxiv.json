@@ -1,0 +1,12 @@
+{ "name":   "arxiv",
+  "from":   ["https://github.com/lukasschwab/arxiv.py/blob/master/arxiv/__init__.py",
+             "https://info.arxiv.org/help/api/user-manual.html",
+             "https://info.arxiv.org/help/api/tou.html"],
+  "notes":  "C.1 values from arxiv.py: Client.query_url_format = https://export.arxiv.org/api/query?{} with search_query / start / max_results / sortBy / sortOrder; Search defaults sort_by=relevance, sort_order=descending (sent explicitly here). Query syntax (user manual): field prefixes ti: au: abs: co: jr: cat: rn: id: all:, boolean AND OR ANDNOT, phrases in %22..%22; all:{q} with a space-separated q is ORed by the API (feed title: all:spreadsheet OR all:formula). Paging: start + max_results, arxiv.py page_size=100 default, the manual caps one call at 2000 and a whole result set at 30000 -- purl makes ONE search call, so -n <= 2000. Rate: arxiv.py Client(delay_seconds=3.0, num_retries=3); the API ToU asks for no more than 1 request per 3 s on a single connection -> delay_ms 3000 (purl fetches sequentially with curl --rate 1200/h) and retry 3. pdf link: arxiv.py Result._get_pdf_url takes the <link title=\"pdf\"> of each <entry>; jq cannot read Atom XML, so recipes/arxiv.sh items parses it (python3 xml.etree) -> {url,name=<arxiv id>vN,title}.",
+  "auth":   "none",
+  "intent": ["\\barxiv\\b"],
+  "search": { "url": "https://export.arxiv.org/api/query?search_query=all:{q}&start=0&max_results={n}&sortBy=relevance&sortOrder=descending",
+              "headers": [],
+              "items": "recipes/arxiv.sh items" },
+  "fetch":  { "url": "{url}", "headers": [], "ext": "pdf" },
+  "rate":   { "parallel": 1, "retry": 3, "delay_ms": 3000 } }

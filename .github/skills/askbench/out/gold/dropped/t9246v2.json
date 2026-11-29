@@ -1,0 +1,142 @@
+[
+ {
+  "tok": "$34",
+  "from": "turn 1",
+  "why": "ambiguous:51"
+ },
+ {
+  "tok": "$34",
+  "from": "turn 2",
+  "why": "ambiguous:51"
+ },
+ {
+  "tok": "$24",
+  "from": "turn 3",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "$24",
+  "from": "turn 4",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "$34",
+  "from": "turn 8",
+  "why": "ambiguous:51"
+ },
+ {
+  "tok": "35",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "35",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$28",
+  "from": "turn 13",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$28",
+  "from": "turn 16",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$28",
+  "from": "turn 17",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "$28",
+  "from": "turn 18",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "$28",
+  "from": "turn 18",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "$10",
+  "from": "summary line 103",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "$0.37",
+  "from": "summary line 104",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "$0.115",
+  "from": "summary line 104",
+  "why": "ambiguous:21"
+ },
+ {
+  "tok": "$2,000",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OLD fees 7-1-19",
+  "from": "summary line 113",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OLD 2019 DO NOT USE",
+  "from": "summary line 114",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Calc (2)",
+  "from": "summary line 116",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$34",
+  "from": "summary line 118",
+  "why": "ambiguous:51"
+ },
+ {
+  "tok": "1,000",
+  "from": "summary line 119",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$0.50",
+  "from": "summary line 120",
+  "why": "ambiguous:27"
+ }
+]

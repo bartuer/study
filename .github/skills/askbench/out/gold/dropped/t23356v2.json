@@ -1,0 +1,342 @@
+[
+ {
+  "tok": "$180",
+  "from": "turn 2",
+  "why": "ambiguous:28"
+ },
+ {
+  "tok": "44",
+  "from": "turn 3",
+  "why": "ambiguous:65"
+ },
+ {
+  "tok": "44",
+  "from": "turn 12",
+  "why": "ambiguous:65"
+ },
+ {
+  "tok": "saturday scale sheet - photo 1/2",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "101",
+  "from": "turn 14",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "102",
+  "from": "turn 14",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "116",
+  "from": "turn 14",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "4,712",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "240",
+  "from": "turn 14",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "102",
+  "from": "turn 14",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "240",
+  "from": "turn 14",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "250",
+  "from": "turn 14",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "250",
+  "from": "turn 14",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4,712",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "107",
+  "from": "turn 16",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "44",
+  "from": "turn 16",
+  "why": "ambiguous:65"
+ },
+ {
+  "tok": "39.5",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "116",
+  "from": "turn 16",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "4,712",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "118",
+  "from": "turn 16",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "212",
+  "from": "turn 16",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "109",
+  "from": "turn 16",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "116",
+  "from": "turn 17",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "116",
+  "from": "summary line 60",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "115",
+  "from": "summary line 64",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "101",
+  "from": "summary line 68",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "102",
+  "from": "summary line 68",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "102",
+  "from": "summary line 68",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "240",
+  "from": "summary line 68",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "240",
+  "from": "summary line 69",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "118",
+  "from": "summary line 73",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "118",
+  "from": "summary line 74",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "107",
+  "from": "summary line 75",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "44",
+  "from": "summary line 76",
+  "why": "ambiguous:65"
+ },
+ {
+  "tok": "$760",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "211",
+  "from": "summary line 78",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "155",
+  "from": "summary line 84",
+  "why": "ambiguous:21"
+ },
+ {
+  "tok": "212",
+  "from": "summary line 85",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "109",
+  "from": "summary line 86",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "44",
+  "from": "summary line 88",
+  "why": "ambiguous:65"
+ },
+ {
+  "tok": "39.5",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "104",
+  "from": "summary line 92",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "201",
+  "from": "summary line 94",
+  "why": "ambiguous:21"
+ },
+ {
+  "tok": "=SUM(C{r}:H{r})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(M{r}>K{r},M{r}-K{r},0)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(I5:I{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(K5:K{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(N5:N{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(O5:O{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{r}:H{r})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(M{r}>K{r},M{r}-K{r},0)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C5:H5)",
+  "from": "tool_call 1",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "=SUM(C6:H6)",
+  "from": "tool_call 1",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "=SUM(C7:H7)",
+  "from": "tool_call 1",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "=SUM(C8:H8)",
+  "from": "tool_call 1",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "=SUM(C9:H9)",
+  "from": "tool_call 1",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "=SUM(C{r}:H{r})",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(M{r}>K{r},M{r}-K{r},0)",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({l}5:{l}{r-1})",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{r}:H{r})",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(M{r}>K{r},M{r}-K{r},0)",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{r}:H{r})",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,407 @@
+[
+ {
+  "tok": "FY25_SalesForecast_v7_JT_working.xlsx",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BusinessReport-8-4-25.csv",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "WF-PIT-10",
+  "from": "turn 1",
+  "why": "ambiguous:361"
+ },
+ {
+  "tok": "10PIT-WHT",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FIND(\" :\",A4)",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 Act",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "WF-PIT-10",
+  "from": "turn 2",
+  "why": "ambiguous:361"
+ },
+ {
+  "tok": "SKU map",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "assumptions",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "assumptions",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,340",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,240",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.4",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.04",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,000",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".eml",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "NEW-SLATE-10CUP (TBD)",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10PIT-SLT : 10CUP PITCHER SLATE",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".eml",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "900K",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$2M",
+  "from": "summary line 40",
+  "why": "ambiguous:23"
+ },
+ {
+  "tok": "$11,068K",
+  "from": "summary line 40",
+  "why": "unresolved"
+ },
+ {
+  "tok": "7.5",
+  "from": "summary line 41",
+  "why": "unresolved"
+ },
+ {
+  "tok": "200K",
+  "from": "summary line 41",
+  "why": "unresolved"
+ },
+ {
+  "tok": "900K",
+  "from": "summary line 41",
+  "why": "unresolved"
+ },
+ {
+  "tok": "900K",
+  "from": "summary line 41",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SUMMARY for finance",
+  "from": "summary line 44",
+  "why": "unresolved"
+ },
+ {
+  "tok": "units by sku",
+  "from": "summary line 44",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11,540",
+  "from": "summary line 45",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11,068",
+  "from": "summary line 45",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY24 Fcst - WORKING",
+  "from": "summary line 46",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FY23 Act",
+  "from": "summary line 46",
+  "why": "unresolved"
+ },
+ {
+  "tok": "11",
+  "from": "summary line 50",
+  "why": "ambiguous:95"
+ },
+ {
+  "tok": "310K",
+  "from": "summary line 51",
+  "why": "unresolved"
+ },
+ {
+  "tok": "405K",
+  "from": "summary line 51",
+  "why": "unresolved"
+ },
+ {
+  "tok": "12.0",
+  "from": "summary line 52",
+  "why": "ambiguous:56"
+ },
+ {
+  "tok": "By Category",
+  "from": "summary line 52",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({first}{r}:{last}{r})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}5:{col}{r-1})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(Q5:Q{r-1})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUMPRODUCT({col}5:{col}{r-1},$D$5:$D${r-1})",
+  "from": "tool_call 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{r}:N{r})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{r}:E{r})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E{r}:P{r})",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}5:{col}{r-1})",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(Q5:Q{r-1})",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUMPRODUCT({col}5:{col}{r-1},$D$5:$D${r-1})",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{r}:N{r})",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{r}:E{r})",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=C4/E4-1",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=C5/E5-1",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=C6/E6-1",
+  "from": "tool_call 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}5:{col}7)",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:{col_end}{r})",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B4:B6)",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B7-B9",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B15:B{r-1})+B14",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=1-C7/C6",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=C15*C16",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=C17+C18",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=C19*C6+C20*34.99",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=C26*C27*52",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=C22+C29",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}6:{col}8)",
+  "from": "tool_call 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{rr}:M{rr})",
+  "from": "tool_call 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E{r}:P{r})",
+  "from": "tool_call 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}5:{col}{r-1})",
+  "from": "tool_call 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(Q5:Q{r-1})",
+  "from": "tool_call 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUMPRODUCT({col}5:{col}{r-1},$D$5:$D${r-1})",
+  "from": "tool_call 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{r}:N{r})",
+  "from": "tool_call 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:M{r})",
+  "from": "tool_call 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}5:{col}8)",
+  "from": "tool_call 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D{r}:O{r})",
+  "from": "tool_call 19",
+  "why": "unresolved"
+ }
+]

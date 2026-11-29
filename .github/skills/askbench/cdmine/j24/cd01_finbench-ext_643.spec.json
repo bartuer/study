@@ -1,0 +1,7 @@
+[
+  {
+    "qid": "cd01_finbench-ext_643-q1",
+    "jclass": "J1",
+    "sql": "SELECT cp.rowid AS _row_cp, dp.rowid AS _row_dp, cp.workstream, dp.targetcompany AS executive_sponsor, 50000 AS score_divisor FROM query7input_xlsx_cutoverplan AS cp JOIN query7input_xlsx_dealprofile AS dp ON cp.workstream = dp.dealname WHERE cp.rowid = (SELECT MIN(cp2.rowid) FROM query7input_xlsx_cutoverplan AS cp2 WHERE cp2.workstream = cp.workstream) ORDER BY cp.workstream"
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc10_task-15995-q1",
+    "jclass": "J4",
+    "query": "Compare each portfolio level between November and December 2021, showing its description and net return for both months.",
+    "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.level, a.descr, a.ror_net AS nov_return, b.ror_net AS dec_return FROM eagle_ror_emeq01_202111_csv a JOIN eagle_ror_emeq01_202112_csv b ON b.level=a.level ORDER BY a.level"
+  }
+]

@@ -1,0 +1,443 @@
+[
+ {
+  "fid": "f1",
+  "claim": "60 :: The 60-day due dates are typed in by hand, not calculated, because in our state weekends count but a break over five days pauses it, and I have never gotten a formula to handle that right.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "LIN_MOY_composite_export.csv",
+    "line": 487
+   },
+   {
+    "file": "ScoreReport (2).pdf",
+    "line": 3
+   },
+   {
+    "file": "psych report template v3 USE THIS ONE.docx",
+    "line": 61
+   },
+   {
+    "file": "referral process staff PD AUG2024.pptx",
+    "line": 20
+   }
+  ],
+  "from": "turn 2",
+  "tok": "60",
+  "also": [
+   "turn 9",
+   "summary line 43"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "landon points.xlsx :: Those files are throwaway; they're on my desktop with names like `landon points.xlsx` and I don't organize them anywhere.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "landon points.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 7",
+  "tok": "landon points.xlsx",
+  "also": [
+   "turn 12"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "Iverson re-eval DRAFT.docx :: The rest is just what's in the folder: `Iverson re-eval DRAFT.docx` (half-written, has the \"NO PARENT FORM, third year in a row\" note in it), `psych report template v3 USE THIS ONE.docx` which still has Braylen Foster's behavioral observati",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Iverson re-eval DRAFT.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Iverson re-eval DRAFT.docx"
+ },
+ {
+  "fid": "f4",
+  "claim": "psych report template v3 USE THIS ONE.docx :: The rest is just what's in the folder: `Iverson re-eval DRAFT.docx` (half-written, has the \"NO PARENT FORM, third year in a row\" note in it), `psych report template v3 USE THIS ONE.docx` which still has Braylen Foster's behavioral observati",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "psych report template v3 USE THIS ONE.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "psych report template v3 USE THIS ONE.docx"
+ },
+ {
+  "fid": "f5",
+  "claim": "obs Iverson 12-4.docx :: The rest is just what's in the folder: `Iverson re-eval DRAFT.docx` (half-written, has the \"NO PARENT FORM, third year in a row\" note in it), `psych report template v3 USE THIS ONE.docx` which still has Braylen Foster's behavioral observati",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "obs Iverson 12-4.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "obs Iverson 12-4.docx"
+ },
+ {
+  "fid": "f6",
+  "claim": "SST notes 12-6 marquez.docx :: The rest is just what's in the folder: `Iverson re-eval DRAFT.docx` (half-written, has the \"NO PARENT FORM, third year in a row\" note in it), `psych report template v3 USE THIS ONE.docx` which still has Braylen Foster's behavioral observati",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "SST notes 12-6 marquez.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "SST notes 12-6 marquez.docx"
+ },
+ {
+  "fid": "f7",
+  "claim": "ScoreReport (2).pdf :: The rest is just what's in the folder: `Iverson re-eval DRAFT.docx` (half-written, has the \"NO PARENT FORM, third year in a row\" note in it), `psych report template v3 USE THIS ONE.docx` which still has Braylen Foster's behavioral observati",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "ScoreReport (2).pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "ScoreReport (2).pdf"
+ },
+ {
+  "fid": "f8",
+  "claim": "LIN_MOY_composite_export.csv :: The rest is just what's in the folder: `Iverson re-eval DRAFT.docx` (half-written, has the \"NO PARENT FORM, third year in a row\" note in it), `psych report template v3 USE THIS ONE.docx` which still has Braylen Foster's behavioral observati",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "LIN_MOY_composite_export.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "LIN_MOY_composite_export.csv"
+ },
+ {
+  "fid": "f9",
+  "claim": "Eval Tracker 24-25_updated.xlsx :: - **`scan_20250106_0806.pdf` is Brynn Novak, gr 6 re-eval — she is on NOTHING.** Not in `Eval Tracker 24-25_updated.xlsx`, and not in `Evaluation Timeline Report_121324.xlsx` (that export was run 12/13; her consent arrived 12/17).",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Eval Tracker 24-25_updated.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 36",
+  "tok": "Eval Tracker 24-25_updated.xlsx"
+ },
+ {
+  "fid": "f10",
+  "claim": "Evaluation Timeline Report_121324.xlsx :: - **`scan_20250106_0806.pdf` is Brynn Novak, gr 6 re-eval — she is on NOTHING.** Not in `Eval Tracker 24-25_updated.xlsx`, and not in `Evaluation Timeline Report_121324.xlsx` (that export was run 12/13; her consent arrived 12/17).",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Evaluation Timeline Report_121324.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 36",
+  "tok": "Evaluation Timeline Report_121324.xlsx",
+  "also": [
+   "summary line 48"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "18 :: - **Only 5 of the 18 columns are readable from the scan**: Student, ID, Gr, Bldg, Type.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ScoreReport (2).pdf",
+    "line": 3
+   }
+  ],
+  "from": "summary line 44",
+  "tok": "18"
+ },
+ {
+  "fid": "f12",
+  "claim": "Consent rec'd :: Three are derived/judgment: `Consent rec'd` (received date), `Consent sent` (they substitute page 1's \"Date of this Notice\" — close but not truly the send-home date), `60-day due` (hand-counted).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Eval Tracker 24-25_updated.xlsx",
+    "sheet": "24-25 Evals",
+    "a": "H1",
+    "v": "Consent rec'd",
+    "line": 11
+   }
+  ],
+  "from": "summary line 44",
+  "tok": "Consent rec'd"
+ },
+ {
+  "fid": "f13",
+  "claim": "Consent sent :: Three are derived/judgment: `Consent rec'd` (received date), `Consent sent` (they substitute page 1's \"Date of this Notice\" — close but not truly the send-home date), `60-day due` (hand-counted).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Eval Tracker 24-25_updated.xlsx",
+    "sheet": "24-25 Evals",
+    "a": "G1",
+    "v": "Consent sent",
+    "line": 10
+   }
+  ],
+  "from": "summary line 44",
+  "tok": "Consent sent"
+ },
+ {
+  "fid": "f14",
+  "claim": "60-day due :: Three are derived/judgment: `Consent rec'd` (received date), `Consent sent` (they substitute page 1's \"Date of this Notice\" — close but not truly the send-home date), `60-day due` (hand-counted).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Eval Tracker 24-25_updated.xlsx",
+    "sheet": "24-25 Evals",
+    "a": "I1",
+    "v": "60-day due",
+    "line": 12
+   }
+  ],
+  "from": "summary line 44",
+  "tok": "60-day due"
+ },
+ {
+  "fid": "f15",
+  "claim": "Referral/SST date :: - **`Referral/SST date` looks derivable and is not.** For one initial (Chidi) it's buried in the narrative (\"SST 12/6 recommended eval\"); for the re-evals there is no SST at all.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Eval Tracker 24-25_updated.xlsx",
+    "sheet": "24-25 Evals",
+    "a": "F1",
+    "v": "Referral/SST date",
+    "line": 9
+   }
+  ],
+  "from": "summary line 45",
+  "tok": "Referral/SST date"
+ },
+ {
+  "fid": "f16",
+  "claim": "Alvarez, Mateo :: - **Name format changed mid-file and new rows must follow the NEW convention**: rows above ~December are `Alvarez, Mateo`; from December on they are `M., Sofia` / `K., Dominic` (first name + last initial, adopted for privacy after the drive",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Eval Tracker 24-25_updated.xlsx",
+    "sheet": "24-25 Evals",
+    "a": "A2",
+    "v": "Alvarez, Mateo",
+    "line": 22
+   }
+  ],
+  "from": "summary line 47",
+  "tok": "Alvarez, Mateo"
+ },
+ {
+  "fid": "f17",
+  "claim": "M., Sofia :: - **Name format changed mid-file and new rows must follow the NEW convention**: rows above ~December are `Alvarez, Mateo`; from December on they are `M., Sofia` / `K., Dominic` (first name + last initial, adopted for privacy after the drive",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Eval Tracker 24-25_updated.xlsx",
+    "sheet": "24-25 Evals",
+    "a": "A11",
+    "v": "M., Sofia",
+    "line": 157
+   }
+  ],
+  "from": "summary line 47",
+  "tok": "M., Sofia"
+ },
+ {
+  "fid": "f18",
+  "claim": "K., Dominic :: - **Name format changed mid-file and new rows must follow the NEW convention**: rows above ~December are `Alvarez, Mateo`; from December on they are `M., Sofia` / `K., Dominic` (first name + last initial, adopted for privacy after the drive",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Eval Tracker 24-25_updated.xlsx",
+    "sheet": "24-25 Evals",
+    "a": "A10",
+    "v": "K., Dominic",
+    "line": 145
+   }
+  ],
+  "from": "summary line 47",
+  "tok": "K., Dominic"
+ },
+ {
+  "fid": "f19",
+  "claim": "MARQUEZ, SOFIA :: The reference export is a third format entirely: `MARQUEZ, SOFIA`, `KOWALCZYK, DOMINIC`, `FOSTER, BRAYLEN A` in CAPS LAST, FIRST.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Evaluation Timeline Report_121324.xlsx",
+    "sheet": "Sheet1",
+    "a": "A9",
+    "v": "MARQUEZ, SOFIA",
+    "line": 71
+   }
+  ],
+  "from": "summary line 47",
+  "tok": "MARQUEZ, SOFIA"
+ },
+ {
+  "fid": "f20",
+  "claim": "KOWALCZYK, DOMINIC :: The reference export is a third format entirely: `MARQUEZ, SOFIA`, `KOWALCZYK, DOMINIC`, `FOSTER, BRAYLEN A` in CAPS LAST, FIRST.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Evaluation Timeline Report_121324.xlsx",
+    "sheet": "Sheet1",
+    "a": "A8",
+    "v": "KOWALCZYK, DOMINIC",
+    "line": 60
+   }
+  ],
+  "from": "summary line 47",
+  "tok": "KOWALCZYK, DOMINIC"
+ },
+ {
+  "fid": "f21",
+  "claim": "FOSTER, BRAYLEN A :: The reference export is a third format entirely: `MARQUEZ, SOFIA`, `KOWALCZYK, DOMINIC`, `FOSTER, BRAYLEN A` in CAPS LAST, FIRST.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Evaluation Timeline Report_121324.xlsx",
+    "sheet": "Sheet1",
+    "a": "A4",
+    "v": "FOSTER, BRAYLEN A",
+    "line": 16
+   }
+  ],
+  "from": "summary line 47",
+  "tok": "FOSTER, BRAYLEN A"
+ },
+ {
+  "fid": "f22",
+  "claim": "Days Remaining :: - **`Evaluation Timeline Report_121324.xlsx` has 2 junk rows before the header row** (title row + blank) and a footnote row at the bottom, and its `Days Remaining` column is stale (computed 12/13).",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Evaluation Timeline Report_121324.xlsx",
+    "sheet": "Sheet1",
+    "a": "H3",
+    "v": "Days Remaining",
+    "line": 12
+   }
+  ],
+  "from": "summary line 48",
+  "tok": "Days Remaining"
+ },
+ {
+  "fid": "f23",
+  "claim": "Foster, Braylen :: - **Rows that look complete but are not**: `Foster, Braylen` and `Hoang, Kevin` have `Mtg date` filled with `Elig` blank — the meetings had not happened yet.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Eval Tracker 24-25_updated.xlsx",
+    "sheet": "24-25 Evals",
+    "a": "A6",
+    "v": "Foster, Braylen",
+    "line": 89
+   }
+  ],
+  "from": "summary line 49",
+  "tok": "Foster, Braylen"
+ },
+ {
+  "fid": "f24",
+  "claim": "Hoang, Kevin :: - **Rows that look complete but are not**: `Foster, Braylen` and `Hoang, Kevin` have `Mtg date` filled with `Elig` blank — the meetings had not happened yet.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Eval Tracker 24-25_updated.xlsx",
+    "sheet": "24-25 Evals",
+    "a": "A7",
+    "v": "Hoang, Kevin",
+    "line": 104
+   },
+   {
+    "file": "Evaluation Timeline Report_121324.xlsx",
+    "sheet": "Sheet1",
+    "a": "A5",
+    "v": "HOANG, KEVIN",
+    "line": 27
+   }
+  ],
+  "from": "summary line 49",
+  "tok": "Hoang, Kevin"
+ },
+ {
+  "fid": "f25",
+  "claim": "Mtg date :: - **Rows that look complete but are not**: `Foster, Braylen` and `Hoang, Kevin` have `Mtg date` filled with `Elig` blank — the meetings had not happened yet.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Eval Tracker 24-25_updated.xlsx",
+    "sheet": "24-25 Evals",
+    "a": "N1",
+    "v": "Mtg date",
+    "line": 17
+   }
+  ],
+  "from": "summary line 49",
+  "tok": "Mtg date",
+  "also": [
+   "summary line 49"
+  ]
+ },
+ {
+  "fid": "f26",
+  "claim": "Elig :: - **Rows that look complete but are not**: `Foster, Braylen` and `Hoang, Kevin` have `Mtg date` filled with `Elig` blank — the meetings had not happened yet.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Eval Tracker 24-25_updated.xlsx",
+    "sheet": "24-25 Evals",
+    "a": "O1",
+    "v": "Elig",
+    "line": 18
+   },
+   {
+    "file": "Eval Tracker 24-25_updated.xlsx",
+    "sheet": "23-24 (OLD)",
+    "a": "H1",
+    "v": "Elig",
+    "line": 191
+   }
+  ],
+  "from": "summary line 49",
+  "tok": "Elig",
+  "also": [
+   "summary line 49"
+  ]
+ },
+ {
+  "fid": "f27",
+  "claim": "Medicaid billed :: - **The `Medicaid billed` column is dead** (inherited from a psych two predecessors ago) and should never be populated.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Eval Tracker 24-25_updated.xlsx",
+    "sheet": "24-25 Evals",
+    "a": "Q1",
+    "v": "Medicaid billed",
+    "line": 20
+   }
+  ],
+  "from": "summary line 54",
+  "tok": "Medicaid billed"
+ }
+]

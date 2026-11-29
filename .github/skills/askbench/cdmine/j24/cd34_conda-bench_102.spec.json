@@ -1,0 +1,7 @@
+[
+  {
+    "qid": "cd34_conda-bench_102-q1",
+    "jclass": "J1",
+    "sql": "SELECT y15.rowid AS _row_y15, y15.country, y15.happiness_rank AS rank_2015, y18.rowid AS _row_y18, y18.country_or_region, y18.overall_rank AS rank_2018, y15.happiness_rank - y18.overall_rank AS rank_improvement FROM world_happiness_report_eda_clustering_xlsx_2015 y15 JOIN world_happiness_report_eda_clustering_xlsx_2018 y18 ON y18.country_or_region = y15.country WHERE y15.country = 'Finland'"
+  }
+]

@@ -1,0 +1,1026 @@
+[
+ {
+  "fid": "f1",
+  "claim": "11 :: What I had to pull together: the copy came in as one Word doc with tracked changes still live and half of it typed in Calibri 11 with manual bolding instead of styles, plus three emails after that with \"one more class.\" Art was a mess like ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall Winter 25 GUIDE COPY_rev 8-22.docx",
+    "line": 19
+   },
+   {
+    "file": "Fall Winter 25 GUIDE COPY_rev 8-22.docx",
+    "line": 36
+   },
+   {
+    "file": "PRD_ProgramGuide_Spring25_PRESS.pdf",
+    "line": 7
+   }
+  ],
+  "from": "turn 1",
+  "tok": "11"
+ },
+ {
+  "fid": "f2",
+  "claim": "60 :: What I had to pull together: the copy came in as one Word doc with tracked changes still live and half of it typed in Calibri 11 with manual bolding instead of styles, plus three emails after that with \"one more class.\" Art was a mess like ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "I4",
+    "v": "60",
+    "line": 24
+   },
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "I5",
+    "v": "60",
+    "line": 34
+   },
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "Spring25 (old) DO NOT USE",
+    "a": "I4",
+    "v": "60",
+    "line": 168
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "I5",
+    "v": "60",
+    "line": 25
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "I6",
+    "v": "60",
+    "line": 35
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "Spring25 (old) DO NOT USE",
+    "a": "I4",
+    "v": "60",
+    "line": 440
+   }
+  ],
+  "from": "turn 1",
+  "tok": "60"
+ },
+ {
+  "fid": "f3",
+  "claim": "FA25-101 :: The activity numbers change format partway down the main tab because their registration person retired in July and the new one codes them backwards (`FA25-101` vs `1043-F25`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "A4",
+    "v": "FA25-101",
+    "line": 16
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "A5",
+    "v": "FA25-101",
+    "line": 17
+   }
+  ],
+  "from": "turn 2",
+  "tok": "FA25-101"
+ },
+ {
+  "fid": "f4",
+  "claim": "1043-F25 :: The activity numbers change format partway down the main tab because their registration person retired in July and the new one codes them backwards (`FA25-101` vs `1043-F25`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "A16",
+    "v": "1043-F25",
+    "line": 133
+   }
+  ],
+  "from": "turn 2",
+  "tok": "1043-F25",
+  "also": [
+   "summary line 81",
+   "summary line 116"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "9:00-10:00am :: Times are typed five different ways — `9:00-10:00am`, `10:00 - 10:45 a.m.`, `times vary` — and three of the date cells are real Excel dates while the rest are text like `9/13 - 10/18`, so when I paste into InDesign those three come out as `",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "E4",
+    "v": "9:00-10:00am",
+    "line": 20
+   },
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "Spring25 (old) DO NOT USE",
+    "a": "E4",
+    "v": "9:00-10:00am",
+    "line": 164
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "E5",
+    "v": "9:00-10:00am",
+    "line": 21
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "Spring25 (old) DO NOT USE",
+    "a": "E4",
+    "v": "9:00-10:00am",
+    "line": 436
+   }
+  ],
+  "from": "turn 2",
+  "tok": "9:00-10:00am"
+ },
+ {
+  "fid": "f6",
+  "claim": "10:00 - 10:45 a.m. :: Times are typed five different ways — `9:00-10:00am`, `10:00 - 10:45 a.m.`, `times vary` — and three of the date cells are real Excel dates while the rest are text like `9/13 - 10/18`, so when I paste into InDesign those three come out as `",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "E6",
+    "v": "10:00 - 10:45 a.m.",
+    "line": 40
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "E7",
+    "v": "10:00 - 10:45 a.m.",
+    "line": 41
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "E8",
+    "v": "10:00 - 10:45 a.m.",
+    "line": 51
+   }
+  ],
+  "from": "turn 2",
+  "tok": "10:00 - 10:45 a.m."
+ },
+ {
+  "fid": "f7",
+  "claim": "times vary :: Times are typed five different ways — `9:00-10:00am`, `10:00 - 10:45 a.m.`, `times vary` — and three of the date cells are real Excel dates while the rest are text like `9/13 - 10/18`, so when I paste into InDesign those three come out as `",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "E10",
+    "v": "times vary",
+    "line": 83
+   },
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "Spring25 (old) DO NOT USE",
+    "a": "E8",
+    "v": "times vary",
+    "line": 200
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "E12",
+    "v": "times vary",
+    "line": 94
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "Spring25 (old) DO NOT USE",
+    "a": "E8",
+    "v": "times vary",
+    "line": 472
+   }
+  ],
+  "from": "turn 2",
+  "tok": "times vary",
+  "also": [
+   "summary line 117"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "9/13 - 10/18 :: Times are typed five different ways — `9:00-10:00am`, `10:00 - 10:45 a.m.`, `times vary` — and three of the date cells are real Excel dates while the rest are text like `9/13 - 10/18`, so when I paste into InDesign those three come out as `",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "F4",
+    "v": "9/13 - 10/18",
+    "line": 21
+   },
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "F5",
+    "v": "9/13 - 10/18",
+    "line": 31
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "F5",
+    "v": "9/13 - 10/18",
+    "line": 22
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "F6",
+    "v": "9/13 - 10/18",
+    "line": 32
+   }
+  ],
+  "from": "turn 2",
+  "tok": "9/13 - 10/18",
+  "also": [
+   "summary line 117"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "48 :: Same reason I don't retype anything in their columns — if their fee says 48 in quotes as text, I fix it in InDesign, not in the spreadsheet, because the spreadsheet is supposed to match what's in RecTrac.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "AQUATICS",
+    "a": "J4",
+    "v": "48",
+    "line": 232
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "AQUATICS",
+    "a": "J5",
+    "v": "48",
+    "line": 243
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "AQUATICS",
+    "a": "J6",
+    "v": "48",
+    "line": 254
+   }
+  ],
+  "from": "turn 4",
+  "tok": "48"
+ },
+ {
+  "fid": "f10",
+  "claim": "$42 :: Call it eight or nine that arrived only by email after the pull — the Pilates one is actually in the file because Karen typed it in below her red line, but the rest were just messages: \"add Turkey Trot registration,\" \"wreath class went to $",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PRD_ProgramGuide_Spring25_PRESS.pdf",
+    "line": 7
+   }
+  ],
+  "from": "turn 5",
+  "tok": "$42",
+  "also": [
+   "summary line 81",
+   "summary line 138"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "16 :: Last summer a camp printed with the wrong week — the grid said week of June 16 and the description said \"the week after Father's Day,\" and I set the grid, and the grid was the wrong one.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall Winter 25 GUIDE COPY_rev 8-22.docx",
+    "line": 30
+   },
+   {
+    "file": "PRD_ProgramGuide_Spring25_PRESS.pdf",
+    "line": 7
+   }
+  ],
+  "from": "turn 9",
+  "tok": "16",
+  "also": [
+   "summary line 99",
+   "summary line 147",
+   "summary line 148"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "Fall25 Program Grid_v2_KM.xlsx :: `Fall25 Program Grid_v2_KM.xlsx` is the 7/30 draft that's superseded and that nobody will ever delete — it has pickleball alive, a different fee for Little Tumblers, and a row that just says \"Swim Lessons - see Marcy.\" I keep it because twi",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Fall25 Program Grid_v2_KM.xlsx",
+  "also": [
+   "summary line 141"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "PRD_ProgramGuide_Spring25_PRESS.pdf :: `PRD_ProgramGuide_Spring25_PRESS.pdf` is last season's press file, open all day — it's where the facility hours, the mail panel and the policy pages actually come from.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "PRD_ProgramGuide_Spring25_PRESS.pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "PRD_ProgramGuide_Spring25_PRESS.pdf"
+ },
+ {
+  "fid": "f14",
+  "claim": "$10 :: Line dancing - let me check with the senior center on the fee, I think it is free for members and $10 for everybody else but I do not want to say that for sure.\n>\n> Thanks!!\n> Karen",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "I14",
+    "v": "10",
+    "line": 129
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "AQUATICS",
+    "a": "K4",
+    "v": "10",
+    "line": 233
+   }
+  ],
+  "from": "turn 14",
+  "tok": "$10",
+  "also": [
+   "summary line 88"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "35 :: Not every listing has a description — the copy doc only writes up maybe 35 or 40 of the programs, the rest just sit in the grid.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "I17",
+    "v": "35",
+    "line": 152
+   }
+  ],
+  "from": "turn 15",
+  "tok": "35",
+  "also": [
+   "summary line 150"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "40 :: Not every listing has a description — the copy doc only writes up maybe 35 or 40 of the programs, the rest just sit in the grid.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "H8",
+    "v": "40",
+    "line": 65
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "H10",
+    "v": "40",
+    "line": 76
+   }
+  ],
+  "from": "turn 15",
+  "tok": "40",
+  "also": [
+   "summary line 150"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "1045-F25 :: paragraph); grid row `1045-F25` lists three dates, `1/10, 1/24, 2/7`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "A18",
+    "v": "1045-F25",
+    "line": 155
+   }
+  ],
+  "from": "summary line 75",
+  "tok": "1045-F25"
+ },
+ {
+  "fid": "f18",
+  "claim": "1/10, 1/24, 2/7 :: paragraph); grid row `1045-F25` lists three dates, `1/10, 1/24, 2/7`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "F18",
+    "v": "1/10, 1/24, 2/7",
+    "line": 160
+   }
+  ],
+  "from": "summary line 75",
+  "tok": "1/10, 1/24, 2/7",
+  "also": [
+   "summary line 117"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "104 :: - **Ski bus price is unconfirmed:** grid says $89/$104, NOTES says \"ck w/ Dan on price\", email says \"still $89",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "I18",
+    "v": "104",
+    "line": 163
+   }
+  ],
+  "from": "summary line 76",
+  "tok": "104"
+ },
+ {
+  "fid": "f20",
+  "claim": "$89 :: - **Ski bus price is unconfirmed:** grid says $89/$104, NOTES says \"ck w/ Dan on price\", email says \"still $89",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "H18",
+    "v": "89",
+    "line": 162
+   }
+  ],
+  "from": "summary line 76",
+  "tok": "$89",
+  "also": [
+   "summary line 77"
+  ]
+ },
+ {
+  "fid": "f21",
+  "claim": "FA25-103 :: - **Little Tumblers day:** prose says \"Tuesday mornings\"; grid has two sections, `FA25-103` (Tue) and `FA25-104`",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "A6",
+    "v": "FA25-103",
+    "line": 36
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "A7",
+    "v": "FA25-103",
+    "line": 37
+   }
+  ],
+  "from": "summary line 78",
+  "tok": "FA25-103"
+ },
+ {
+  "fid": "f22",
+  "claim": "FA25-104 :: - **Little Tumblers day:** prose says \"Tuesday mornings\"; grid has two sections, `FA25-103` (Tue) and `FA25-104`",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "A8",
+    "v": "FA25-104",
+    "line": 47
+   }
+  ],
+  "from": "summary line 78",
+  "tok": "FA25-104"
+ },
+ {
+  "fid": "f23",
+  "claim": "$38 :: - **Wreath making fee:** prose says \"$38 fee\"; grid `1043-F25` says 38; Karen's 8/22 email says **$42** (\"greens",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "H16",
+    "v": "38",
+    "line": 140
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "AQUATICS",
+    "a": "I4",
+    "v": "38",
+    "line": 231
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "AQUATICS",
+    "a": "I5",
+    "v": "38",
+    "line": 242
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "AQUATICS",
+    "a": "I6",
+    "v": "38",
+    "line": 253
+   }
+  ],
+  "from": "summary line 81",
+  "tok": "$38",
+  "also": [
+   "summary line 81"
+  ]
+ },
+ {
+  "fid": "f24",
+  "claim": "1046-F25 :: - **Line dancing fee has three answers, none confirmed:** main tab `1046-F25` says Res `FREE` / NR `10`; Seniors",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "A19",
+    "v": "1046-F25",
+    "line": 166
+   }
+  ],
+  "from": "summary line 88",
+  "tok": "1046-F25",
+  "also": [
+   "summary line 143"
+  ]
+ },
+ {
+  "fid": "f25",
+  "claim": "FREE :: - **Line dancing fee has three answers, none confirmed:** main tab `1046-F25` says Res `FREE` / NR `10`; Seniors",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "H14",
+    "v": "FREE",
+    "line": 128
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "H19",
+    "v": "FREE",
+    "line": 173
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "SENIORS",
+    "a": "E4",
+    "v": "Free",
+    "line": 368
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "SENIORS",
+    "a": "E5",
+    "v": "Free",
+    "line": 374
+   }
+  ],
+  "from": "summary line 88",
+  "tok": "FREE"
+ },
+ {
+  "fid": "f26",
+  "claim": "28 :: Dec 1-3\"; the copy's Facility Hours block still says \"Pool closed November 28–30.\" This is a *later* date than",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall Winter 25 GUIDE COPY_rev 8-22.docx",
+    "line": 41
+   },
+   {
+    "file": "Fall Winter 25 GUIDE COPY_rev 8-22.docx",
+    "line": 42
+   },
+   {
+    "file": "PRD_ProgramGuide_Spring25_PRESS.pdf",
+    "line": 9
+   }
+  ],
+  "from": "summary line 92",
+  "tok": "28",
+  "also": [
+   "summary line 94"
+  ]
+ },
+ {
+  "fid": "f27",
+  "claim": "30 :: Dec 1-3\"; the copy's Facility Hours block still says \"Pool closed November 28–30.\" This is a *later* date than",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall Winter 25 GUIDE COPY_rev 8-22.docx",
+    "line": 25
+   },
+   {
+    "file": "Fall Winter 25 GUIDE COPY_rev 8-22.docx",
+    "line": 33
+   },
+   {
+    "file": "Fall Winter 25 GUIDE COPY_rev 8-22.docx",
+    "line": 36
+   },
+   {
+    "file": "Fall Winter 25 GUIDE COPY_rev 8-22.docx",
+    "line": 41
+   },
+   {
+    "file": "PRD_ProgramGuide_Spring25_PRESS.pdf",
+    "line": 7
+   },
+   {
+    "file": "storytime flyer FALL.pdf",
+    "line": 3
+   }
+  ],
+  "from": "summary line 92",
+  "tok": "30"
+ },
+ {
+  "fid": "f28",
+  "claim": "27 :: is a different closure entirely (Thanksgiving), or the \"Offices closed November 27–28...\" line.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall Winter 25 GUIDE COPY_rev 8-22.docx",
+    "line": 42
+   },
+   {
+    "file": "PRD_ProgramGuide_Spring25_PRESS.pdf",
+    "line": 5
+   }
+  ],
+  "from": "summary line 94",
+  "tok": "27"
+ },
+ {
+  "fid": "f29",
+  "claim": "18 :: - **Fill colour carries meaning with no legend and no column:** green (`CCFFCC`) on rows 16–18 means *NEW",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PRD_ProgramGuide_Spring25_PRESS.pdf",
+    "line": 5
+   },
+   {
+    "file": "PRD_ProgramGuide_Spring25_PRESS.pdf",
+    "line": 7
+   },
+   {
+    "file": "storytime flyer FALL.pdf",
+    "line": 3
+   }
+  ],
+  "from": "summary line 99",
+  "tok": "18"
+ },
+ {
+  "fid": "f30",
+  "claim": "20 :: Row 20 and 22 are blank.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "AQUATICS",
+    "a": "K12",
+    "v": "20",
+    "line": 320
+   }
+  ],
+  "from": "summary line 104",
+  "tok": "20"
+ },
+ {
+  "fid": "f31",
+  "claim": "22 :: Row 20 and 22 are blank.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall Winter 25 GUIDE COPY_rev 8-22.docx",
+    "line": 4
+   },
+   {
+    "file": "PRD_ProgramGuide_Spring25_PRESS.pdf",
+    "line": 5
+   },
+   {
+    "file": "storytime flyer FALL.pdf",
+    "line": 3
+   }
+  ],
+  "from": "summary line 104",
+  "tok": "22"
+ },
+ {
+  "fid": "f32",
+  "claim": "FA25-107 :: - **Silent date-type problem:** three cells in the Dates column are real Excel datetimes (`FA25-107` 9/17/2025,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "A7",
+    "v": "FA25-107",
+    "line": 47
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "A9",
+    "v": "FA25-107",
+    "line": 58
+   }
+  ],
+  "from": "summary line 115",
+  "tok": "FA25-107",
+  "also": [
+   "summary line 118"
+  ]
+ },
+ {
+  "fid": "f33",
+  "claim": "FA25-118 :: `FA25-118` 10/11/2025, `1043-F25` 12/4/2025, `1044-F25` 12/12/2025) while every other cell is text like",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "A11",
+    "v": "FA25-118",
+    "line": 89
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "A13",
+    "v": "FA25-118",
+    "line": 101
+   }
+  ],
+  "from": "summary line 116",
+  "tok": "FA25-118"
+ },
+ {
+  "fid": "f34",
+  "claim": "1044-F25 :: `FA25-118` 10/11/2025, `1043-F25` 12/4/2025, `1044-F25` 12/12/2025) while every other cell is text like",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "A17",
+    "v": "1044-F25",
+    "line": 144
+   }
+  ],
+  "from": "summary line 116",
+  "tok": "1044-F25"
+ },
+ {
+  "fid": "f35",
+  "claim": "ongoing :: `9/13 - 10/18`, `ongoing`, `1/10, 1/24, 2/7`, `times vary`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "F13",
+    "v": "ongoing",
+    "line": 115
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "F15",
+    "v": "ongoing",
+    "line": 127
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "AQUATICS",
+    "a": "G11",
+    "v": "ongoing",
+    "line": 306
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "AQUATICS",
+    "a": "H11",
+    "v": "ongoing",
+    "line": 307
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "SENIORS",
+    "a": "D4",
+    "v": "ongoing",
+    "line": 367
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "SENIORS",
+    "a": "D5",
+    "v": "ongoing",
+    "line": 373
+   }
+  ],
+  "from": "summary line 117",
+  "tok": "ongoing",
+  "also": [
+   "summary line 132"
+  ]
+ },
+ {
+  "fid": "f36",
+  "claim": "Adult Lap Swim :: text; `Adult Lap Swim` is priced per visit ($4/$6) and its dates are `ongoing`; `Max` is `'n/a'` for that row.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "AQUATICS",
+    "a": "A11",
+    "v": "Adult Lap Swim",
+    "line": 300
+   }
+  ],
+  "from": "summary line 132",
+  "tok": "Adult Lap Swim"
+ },
+ {
+  "fid": "f37",
+  "claim": "Max :: text; `Adult Lap Swim` is priced per visit ($4/$6) and its dates are `ongoing`; `Max` is `'n/a'` for that row.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "AQUATICS",
+    "a": "K3",
+    "v": "Max",
+    "line": 222
+   }
+  ],
+  "from": "summary line 132",
+  "tok": "Max"
+ },
+ {
+  "fid": "f38",
+  "claim": "FA25-130 :: is alive in it, Little Tumblers is $65/$80 instead of $68/$83, line dancing is `FA25-130` instead of",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "A14",
+    "v": "FA25-130",
+    "line": 121
+   }
+  ],
+  "from": "summary line 142",
+  "tok": "FA25-130"
+ },
+ {
+  "fid": "f39",
+  "claim": "80 :: is alive in it, Little Tumblers is $65/$80 instead of $68/$83, line dancing is `FA25-130` instead of",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "I6",
+    "v": "80",
+    "line": 44
+   }
+  ],
+  "from": "summary line 142",
+  "tok": "80"
+ },
+ {
+  "fid": "f40",
+  "claim": "83 :: is alive in it, Little Tumblers is $65/$80 instead of $68/$83, line dancing is `FA25-130` instead of",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "I7",
+    "v": "83",
+    "line": 45
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "I8",
+    "v": "83",
+    "line": 55
+   }
+  ],
+  "from": "summary line 142",
+  "tok": "83"
+ },
+ {
+  "fid": "f41",
+  "claim": "26 :: playoffs\", \"Rosters due September 26\", \"Captains meeting October 1\", \"Space is limited to 16\", \"Lunch is $5\",",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall Winter 25 GUIDE COPY_rev 8-22.docx",
+    "line": 25
+   }
+  ],
+  "from": "summary line 147",
+  "tok": "26"
+ },
+ {
+  "fid": "f42",
+  "claim": "110 :: - **Not every listing has a description** (~35–40 of ~110).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "I7",
+    "v": "110",
+    "line": 55
+   },
+   {
+    "file": "Fall25 Program Grid_v2_KM.xlsx",
+    "sheet": "Spring25 (old) DO NOT USE",
+    "a": "I6",
+    "v": "110",
+    "line": 186
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "ADULT + YOUTH",
+    "a": "I9",
+    "v": "110",
+    "line": 66
+   },
+   {
+    "file": "Fall25 Program Grid_v3_KM_CORRECTED.xlsx",
+    "sheet": "Spring25 (old) DO NOT USE",
+    "a": "I6",
+    "v": "110",
+    "line": 458
+   }
+  ],
+  "from": "summary line 150",
+  "tok": "110"
+ }
+]

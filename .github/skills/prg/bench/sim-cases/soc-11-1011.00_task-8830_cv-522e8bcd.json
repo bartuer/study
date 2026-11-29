@@ -1,0 +1,166 @@
+{
+  "id": "soc-11-1011.00_task-8830_cv-522e8bcd",
+  "corpus_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-11-1011.00_task-8830_cv-522e8bcd",
+  "query": "Wednesday night before a Thursday distribution. The board deck was assembled by our FP&A analyst from\nthe operations package, by hand - nothing is linked - and I am the last set of eyes on it. I am in the\ndeck writing my own commentary pages and fixing whatever I catch, jumping back to the ops workbook\nevery time I hit a number or a caption I do not trust. Last cycle that was a couple dozen hops over\ntwo evenings, ten seconds at a time.\n\nFor each description in \"Ops Review OCT FINAL v3_JM (rev4).xlsx\" [P&L Detail], total the oct_actual values from \"Ops Review OCT FINAL v3_JM.xlsx\" [P&L Detail] for that description, and put the total next to it.",
+  "expected": {
+    "chain": "bin2md --corpus -> schema.prg.json .fk[].join -> bin2md --query (rowid, JOIN + CAST aggregate) -> addressed cells",
+    "join": {
+      "L": "ops_review_oct_final_v3_jm_rev4_xlsx_p_l_detail",
+      "file": "Ops Review OCT FINAL v3_JM (rev4).xlsx",
+      "sheet": "P&L Detail",
+      "key": "description",
+      "R": "ops_review_oct_final_v3_jm_xlsx_p_l_detail",
+      "rfile": "Ops Review OCT FINAL v3_JM.xlsx",
+      "rsheet": "P&L Detail",
+      "rkey": "description",
+      "num": "oct_actual",
+      "jaccard": 1,
+      "shared": 21
+    },
+    "sql": "SELECT l.rowid AS _row, l.\"description\" AS \"description\", SUM(CAST(r.\"oct_actual\" AS REAL)) AS agg, COUNT(r.rowid) AS n FROM \"ops_review_oct_final_v3_jm_rev4_xlsx_p_l_detail\" l JOIN \"ops_review_oct_final_v3_jm_xlsx_p_l_detail\" r ON TRIM(l.\"description\") = TRIM(r.\"description\") WHERE r.\"oct_actual\" IS NOT NULL GROUP BY l.rowid ORDER BY l.rowid",
+    "sheet": "P&L Detail",
+    "file": "Ops Review OCT FINAL v3_JM (rev4).xlsx",
+    "gold": [
+      {
+        "row": 1,
+        "a": "B4",
+        "key": "Sales - Building Products",
+        "agg": 11204800.0,
+        "n": 1
+      },
+      {
+        "row": 2,
+        "a": "B5",
+        "key": "Sales - Millwork",
+        "agg": 3980200.0,
+        "n": 1
+      },
+      {
+        "row": 3,
+        "a": "B6",
+        "key": "Sales - Special Order",
+        "agg": 2411900.0,
+        "n": 1
+      },
+      {
+        "row": 4,
+        "a": "B7",
+        "key": "Freight Billed",
+        "agg": 815400.0,
+        "n": 1
+      },
+      {
+        "row": 5,
+        "a": "B8",
+        "key": "Sales Returns & Allowances",
+        "agg": -244300.0,
+        "n": 1
+      },
+      {
+        "row": 6,
+        "a": "B10",
+        "key": "COGS - Building Products",
+        "agg": -8721400.0,
+        "n": 1
+      },
+      {
+        "row": 7,
+        "a": "B11",
+        "key": "COGS - Millwork",
+        "agg": -3105600.0,
+        "n": 1
+      },
+      {
+        "row": 8,
+        "a": "B12",
+        "key": "COGS - Special Order",
+        "agg": -1874200.0,
+        "n": 1
+      },
+      {
+        "row": 9,
+        "a": "B13",
+        "key": "Freight In",
+        "agg": -598200.0,
+        "n": 1
+      },
+      {
+        "row": 10,
+        "a": "B14",
+        "key": "Vendor Rebates (contra)",
+        "agg": 258900.0,
+        "n": 1
+      },
+      {
+        "row": 11,
+        "a": "B15",
+        "key": "Inventory Shrink / Adj",
+        "agg": -52600.0,
+        "n": 1
+      },
+      {
+        "row": 12,
+        "a": "B17",
+        "key": "Salaries & Wages - Ops",
+        "agg": -1402800.0,
+        "n": 1
+      },
+      {
+        "row": 13,
+        "a": "B18",
+        "key": "Overtime - Warehouse",
+        "agg": -118700.0,
+        "n": 1
+      },
+      {
+        "row": 14,
+        "a": "B19",
+        "key": "Temp Labor",
+        "agg": -96400.0,
+        "n": 1
+      },
+      {
+        "row": 15,
+        "a": "B20",
+        "key": "Delivery - Fleet",
+        "agg": -412600.0,
+        "n": 1
+      },
+      {
+        "row": 16,
+        "a": "B21",
+        "key": "Delivery - 3rd Party",
+        "agg": -188300.0,
+        "n": 1
+      },
+      {
+        "row": 17,
+        "a": "B22",
+        "key": "Occupancy",
+        "agg": -311000.0,
+        "n": 1
+      },
+      {
+        "row": 18,
+        "a": "B23",
+        "key": "SG&A - Corporate",
+        "agg": -402100.0,
+        "n": 1
+      },
+      {
+        "row": 19,
+        "a": "B24",
+        "key": "Vendor rebate true-up (Oct only)",
+        "agg": -214000.0,
+        "n": 1
+      },
+      {
+        "row": 20,
+        "a": "B25",
+        "key": "Depreciation",
+        "agg": -193300.0,
+        "n": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,192 @@
+[
+ {
+  "tok": "Copy of 24-0910-A",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 hardness trend",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MMDDYY-P#",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 hardness trend",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "cpk chart",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "90",
+  "from": "turn 7",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "61",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Item 7 lot list",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "M2M raw",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "61",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".txt",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".md",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".xlsx",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".txt",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".msg",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "80",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Lot 23-0412-B",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CWG Audit 2024 - prep.xlsx",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q:\\Quality\\Audits\\2024 CWG\\",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q:\\Quality\\Deviations\\",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q:\\Quality\\OOS\\",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q:\\Quality\\Scans\\",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q:\\Quality\\In-Process\\",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q:\\Quality\\APR\\VITA-D3\\",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "C:\\6D\\export\\",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "YY-MMDD-X",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "and",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=ROUND(AVERAGE(M9:M{8+n}),1)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=ROUND(STDEV(C9:L{8+n}),2)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=ROUND(AVERAGE(H7:H{last}),1)",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=ROUND(AVERAGE(J7:J{last}),2)",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=MIN(J7:J{last})",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ }
+]

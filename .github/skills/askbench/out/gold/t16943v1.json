@@ -1,0 +1,413 @@
+[
+ {
+  "fid": "f1",
+  "claim": "1.4 :: But that tab has a \"USED?\" column with one row blank, a note saying you used 1.4% flat instead of the segment-specific rates, and a second note about growing the ramps at 1.9%.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MapleAve_SL_2045_v2_rev_DK.xlsx",
+    "sheet": "2045 EC v2",
+    "a": "T1072",
+    "v": "1.4",
+    "line": 69240
+   }
+  ],
+  "from": "turn 8",
+  "tok": "1.4",
+  "also": [
+   "turn 8",
+   "turn 10"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "MapleAve_SL_2045_v2_rev_DK.xlsx :: What actually arrived was `MapleAve_SL_2045_v2_rev_DK.xlsx`, and the \"v2_rev\" matters — v1 came a week earlier and had the Route 14 widening coded into the 2045 network.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "MapleAve_SL_2045_v2_rev_DK.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 8",
+  "tok": "MapleAve_SL_2045_v2_rev_DK.xlsx",
+  "also": [
+   "turn 14"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "Maple_Ave_LOS_calcs_v2_JR - Copy.xlsx :: Also there: **`Maple_Ave_LOS_calcs_v2_JR - Copy.xlsx`**, the desktop copy from working over VPN — it's missing the Maple-Pine PM tab, so it predates March 19 and I never reconciled it.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Maple_Ave_LOS_calcs_v2_JR - Copy.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Maple_Ave_LOS_calcs_v2_JR - Copy.xlsx",
+  "also": [
+   "summary line 102"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "MapleAve_SL_2045_v1_DK.xlsx :: - `MapleAve_SL_2045_v1_DK.xlsx` — not reference.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "MapleAve_SL_2045_v1_DK.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 14",
+  "tok": "MapleAve_SL_2045_v1_DK.xlsx",
+  "also": [
+   "summary line 83"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "Maple_Ave_LOS_calcs_v2_JR.xlsx :: **Suppose you were already sitting in `Maple_Ave_LOS_calcs_v2_JR.xlsx` with the 2045 growth tab in front of you — could you ask for this same thing from there, and how would you word it?** Or is it simply not reachable from inside Excel?",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Maple_Ave_LOS_calcs_v2_JR.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 16",
+  "tok": "Maple_Ave_LOS_calcs_v2_JR.xlsx"
+ },
+ {
+  "fid": "f6",
+  "claim": "25k :: And to be clear so you don't fight the prompt: the AB_SLFLOW sort, the 10–25k band, the length check, the v1 hazard, \"east of Pine is junk\" — **none of that goes in the prompt.** Tell it to me here in the conversation instead; I'm recording",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Maple_Existing_HCM_reports_3-28.txt",
+    "line": 3
+   },
+   {
+    "file": "crash_export_20240215.csv",
+    "line": 1979
+   }
+  ],
+  "from": "turn 16",
+  "tok": "25k",
+  "also": [
+   "turn 17"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "AB_SLFLOW :: - **Do not use `AB_SLFLOW`/`BA_SLFLOW` as the volume.** Those are the select-link *share* of the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MapleAve_SL_2045_v1_DK.xlsx",
+    "sheet": "2019 BY",
+    "a": "N1",
+    "v": "AB_SLFLOW",
+    "line": 17
+   },
+   {
+    "file": "MapleAve_SL_2045_v1_DK.xlsx",
+    "sheet": "2045 EC",
+    "a": "N1",
+    "v": "AB_SLFLOW",
+    "line": 48102
+   },
+   {
+    "file": "MapleAve_SL_2045_v2_rev_DK.xlsx",
+    "sheet": "2019 BY",
+    "a": "N1",
+    "v": "AB_SLFLOW",
+    "line": 17
+   },
+   {
+    "file": "MapleAve_SL_2045_v2_rev_DK.xlsx",
+    "sheet": "2045 EC v2",
+    "a": "N1",
+    "v": "AB_SLFLOW",
+    "line": 48102
+   }
+  ],
+  "from": "summary line 64",
+  "tok": "AB_SLFLOW"
+ },
+ {
+  "fid": "f8",
+  "claim": "BA_SLFLOW :: - **Do not use `AB_SLFLOW`/`BA_SLFLOW` as the volume.** Those are the select-link *share* of the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MapleAve_SL_2045_v1_DK.xlsx",
+    "sheet": "2019 BY",
+    "a": "O1",
+    "v": "BA_SLFLOW",
+    "line": 18
+   },
+   {
+    "file": "MapleAve_SL_2045_v1_DK.xlsx",
+    "sheet": "2045 EC",
+    "a": "O1",
+    "v": "BA_SLFLOW",
+    "line": 48103
+   },
+   {
+    "file": "MapleAve_SL_2045_v2_rev_DK.xlsx",
+    "sheet": "2019 BY",
+    "a": "O1",
+    "v": "BA_SLFLOW",
+    "line": 18
+   },
+   {
+    "file": "MapleAve_SL_2045_v2_rev_DK.xlsx",
+    "sheet": "2045 EC v2",
+    "a": "O1",
+    "v": "BA_SLFLOW",
+    "line": 48103
+   }
+  ],
+  "from": "summary line 64",
+  "tok": "BA_SLFLOW"
+ },
+ {
+  "fid": "f9",
+  "claim": "2,317 :: - **~70 of 2,317 rows are relevant** — five segments × six or seven links each × two directions,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MapleAve_SL_2045_v1_DK.xlsx",
+    "sheet": "2019 BY",
+    "a": "N1865",
+    "v": "2317",
+    "line": 36824
+   },
+   {
+    "file": "MapleAve_SL_2045_v1_DK.xlsx",
+    "sheet": "2045 EC",
+    "a": "O1696",
+    "v": "2317",
+    "line": 81569
+   },
+   {
+    "file": "MapleAve_SL_2045_v2_rev_DK.xlsx",
+    "sheet": "2019 BY",
+    "a": "N1865",
+    "v": "2317",
+    "line": 36824
+   },
+   {
+    "file": "MapleAve_SL_2045_v2_rev_DK.xlsx",
+    "sheet": "2045 EC v2",
+    "a": "O1696",
+    "v": "2317",
+    "line": 81569
+   }
+  ],
+  "from": "summary line 67",
+  "tok": "2,317"
+ },
+ {
+  "fid": "f10",
+  "claim": "ST_NAME :: - **`ST_NAME` cannot identify the rows.** In the 2019 BY tab: 9 rows say `MAPLE AVE`, 5 say",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MapleAve_SL_2045_v1_DK.xlsx",
+    "sheet": "2019 BY",
+    "a": "D1",
+    "v": "ST_NAME",
+    "line": 7
+   },
+   {
+    "file": "MapleAve_SL_2045_v1_DK.xlsx",
+    "sheet": "2045 EC",
+    "a": "D1",
+    "v": "ST_NAME",
+    "line": 48092
+   },
+   {
+    "file": "MapleAve_SL_2045_v2_rev_DK.xlsx",
+    "sheet": "2019 BY",
+    "a": "D1",
+    "v": "ST_NAME",
+    "line": 7
+   },
+   {
+    "file": "MapleAve_SL_2045_v2_rev_DK.xlsx",
+    "sheet": "2045 EC v2",
+    "a": "D1",
+    "v": "ST_NAME",
+    "line": 48092
+   }
+  ],
+  "from": "summary line 70",
+  "tok": "ST_NAME"
+ },
+ {
+  "fid": "f11",
+  "claim": "FCLASS :: - **`FCLASS` is only half-useful:** Maple is coded PRINCIPAL ARTERIAL west of Highland and MINOR",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MapleAve_SL_2045_v1_DK.xlsx",
+    "sheet": "2019 BY",
+    "a": "E1",
+    "v": "FCLASS",
+    "line": 8
+   },
+   {
+    "file": "MapleAve_SL_2045_v1_DK.xlsx",
+    "sheet": "2045 EC",
+    "a": "E1",
+    "v": "FCLASS",
+    "line": 48093
+   },
+   {
+    "file": "MapleAve_SL_2045_v2_rev_DK.xlsx",
+    "sheet": "2019 BY",
+    "a": "E1",
+    "v": "FCLASS",
+    "line": 8
+   },
+   {
+    "file": "MapleAve_SL_2045_v2_rev_DK.xlsx",
+    "sheet": "2045 EC v2",
+    "a": "E1",
+    "v": "FCLASS",
+    "line": 48093
+   }
+  ],
+  "from": "summary line 72",
+  "tok": "FCLASS"
+ },
+ {
+  "fid": "f12",
+  "claim": "LENGTH :: - **Length check (the one that has actually caught errors twice):** sum `LENGTH` for the links",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MapleAve_SL_2045_v1_DK.xlsx",
+    "sheet": "2019 BY",
+    "a": "C1",
+    "v": "LENGTH",
+    "line": 6
+   },
+   {
+    "file": "MapleAve_SL_2045_v1_DK.xlsx",
+    "sheet": "2045 EC",
+    "a": "C1",
+    "v": "LENGTH",
+    "line": 48091
+   },
+   {
+    "file": "MapleAve_SL_2045_v2_rev_DK.xlsx",
+    "sheet": "2019 BY",
+    "a": "C1",
+    "v": "LENGTH",
+    "line": 6
+   },
+   {
+    "file": "MapleAve_SL_2045_v2_rev_DK.xlsx",
+    "sheet": "2045 EC v2",
+    "a": "C1",
+    "v": "LENGTH",
+    "line": 48091
+   }
+  ],
+  "from": "summary line 80",
+  "tok": "LENGTH"
+ },
+ {
+  "fid": "f13",
+  "claim": "0.6 :: Cedar-to-Rt14 is ~0.6 mi;",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MapleAve_SL_2045_v1_DK.xlsx",
+    "sheet": "2045 EC",
+    "a": "Q1330",
+    "v": "0.6",
+    "line": 74339
+   },
+   {
+    "file": "MapleAve_SL_2045_v2_rev_DK.xlsx",
+    "sheet": "2019 BY",
+    "a": "C1211",
+    "v": "0.6",
+    "line": 23889
+   },
+   {
+    "file": "MapleAve_SL_2045_v2_rev_DK.xlsx",
+    "sheet": "2019 BY",
+    "a": "T1580",
+    "v": "0.6",
+    "line": 31203
+   },
+   {
+    "file": "MapleAve_SL_2045_v2_rev_DK.xlsx",
+    "sheet": "2045 EC v2",
+    "a": "Q1330",
+    "v": "0.6",
+    "line": 74339
+   }
+  ],
+  "from": "summary line 81",
+  "tok": "0.6"
+ },
+ {
+  "fid": "f14",
+  "claim": "USED? :: headed `USED?` — he considers that a defect in his own work.)",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Maple_Ave_LOS_calcs_v2_JR - Copy.xlsx",
+    "sheet": "2045 growth",
+    "a": "F3",
+    "v": "USED?",
+    "line": 1490
+   },
+   {
+    "file": "Maple_Ave_LOS_calcs_v2_JR.xlsx",
+    "sheet": "2045 growth",
+    "a": "F3",
+    "v": "USED?",
+    "line": 1694
+   }
+  ],
+  "from": "summary line 92",
+  "tok": "USED?"
+ },
+ {
+  "fid": "f15",
+  "claim": "=SUM(B5:B12)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Maple_Ave_LOS_calcs_v2_JR - Copy.xlsx",
+    "sheet": "crash summary",
+    "a": "B14",
+    "v": "=SUM(B5:B12)",
+    "line": 1690,
+    "f": "SUM(B5:B12)"
+   },
+   {
+    "file": "Maple_Ave_LOS_calcs_v2_JR.xlsx",
+    "sheet": "crash summary",
+    "a": "B14",
+    "v": "=SUM(B5:B12)",
+    "line": 1894,
+    "f": "SUM(B5:B12)"
+   }
+  ],
+  "from": "tool_call 3",
+  "tok": "=SUM(B5:B12)",
+  "also": [
+   "tool_call 15"
+  ]
+ }
+]

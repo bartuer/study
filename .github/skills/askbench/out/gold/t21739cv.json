@@ -1,0 +1,476 @@
+[
+ {
+  "fid": "f1",
+  "claim": "30 :: First one, my division manager — she puts together a blurb for the Public Works annual report every January, and one year she asked \"how many staff did we train on GIS this year.\" I counted rows on the two tabs from that year, subtracted th",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PW Annual Report 2024 DRAFT v3 (RA).docx",
+    "line": 8
+   },
+   {
+    "file": "Survey123_intro_ENV_v2.pptx",
+    "line": 38
+   }
+  ],
+  "from": "turn 3",
+  "tok": "30",
+  "also": [
+   "turn 17",
+   "summary line 57"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "created_user :: I had ArcGIS Pro open already, so while he was still on the phone I added the culvert inspection layer from Portal, zoomed to the area he was describing — he was giving me road names, not IDs — lassoed the bad ones, opened the attribute tab",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "culvert_bad_points_20250318.csv",
+    "line": 195
+   }
+  ],
+  "from": "turn 7",
+  "tok": "created_user",
+  "also": [
+   "turn 7"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "45 :: Half of them don't have county email addresses they check — they've got accounts, but the guy's phone is in a truck and he's not reading Outlook at 6:45 in the morning.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Survey123_intro_ENV_v2.pptx",
+    "line": 11
+   },
+   {
+    "file": "culvert_bad_points_20250318.csv",
+    "line": 217
+   }
+  ],
+  "from": "turn 8",
+  "tok": "45"
+ },
+ {
+  "fid": "f4",
+  "claim": "Survey123_intro_ENV_v2.pptx :: And `Survey123_intro_ENV_v2.pptx` is the April deck — that's not a reference in the sense of data, it's the only proof that session happened.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Survey123_intro_ENV_v2.pptx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Survey123_intro_ENV_v2.pptx"
+ },
+ {
+  "fid": "f5",
+  "claim": "parcel roll notes 2025.txt :: And `parcel roll notes 2025.txt` is what I'm actually in the middle of when her message lands.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "parcel roll notes 2025.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "parcel roll notes 2025.txt"
+ },
+ {
+  "fid": "f6",
+  "claim": "teams_renee_120925.txt :: Just to record it cleanly, confirm my labels: starting material = `teams_renee_120925.txt`; target = `GIS_Training_Attendance_2021.xlsx`; reference = the 2024 draft `.docx` and the Survey123 `.pptx`; the culvert CSV and parcel roll notes ar",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "teams_renee_120925.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "teams_renee_120925.txt",
+  "also": [
+   "turn 17"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "GIS_Training_Attendance_2021.xlsx :: Just to record it cleanly, confirm my labels: starting material = `teams_renee_120925.txt`; target = `GIS_Training_Attendance_2021.xlsx`; reference = the 2024 draft `.docx` and the Survey123 `.pptx`; the culvert CSV and parcel roll notes ar",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "GIS_Training_Attendance_2021.xlsx",
+  "also": [
+   "turn 17"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "48 :: And one thing I don't want to assume: the 9:48 Field Maps ask — do you answer that in the same Teams reply, or does it turn into something else?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "teams_renee_120925.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 13",
+  "tok": "48",
+  "also": [
+   "summary line 59"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "13 :: The 13 isn't rigorous, it's just what survived — the only session I bothered to type up.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "culvert_bad_points_20250318.csv",
+    "line": 204
+   },
+   {
+    "file": "culvert_bad_points_20250318.csv",
+    "line": 205
+   },
+   {
+    "file": "culvert_bad_points_20250318.csv",
+    "line": 206
+   },
+   {
+    "file": "culvert_bad_points_20250318.csv",
+    "line": 207
+   }
+  ],
+  "from": "turn 15",
+  "tok": "13",
+  "also": [
+   "turn 15",
+   "turn 16",
+   "summary line 55"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "gis_svc_fieldmaps :: That export also contains `gis_svc_fieldmaps`, a service account that looks exactly like a person.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "portal export 10-9",
+    "a": "A24",
+    "v": "gis_svc_fieldmaps",
+    "line": 562
+   }
+  ],
+  "from": "turn 16",
+  "tok": "gis_svc_fieldmaps",
+  "also": [
+   "summary line 46"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "jgarcia :: - **Three mutually incompatible name formats**: `Lastname, Firstname` (2021, 2022, FieldMaps), `Firstname Lastname` (Lunch&Learn, ArcPro), and portal usernames (`jgarcia`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "FieldMaps_Roads",
+    "a": "C8",
+    "v": "jgarcia",
+    "line": 354
+   },
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "portal export 10-9",
+    "a": "A5",
+    "v": "jgarcia",
+    "line": 448
+   }
+  ],
+  "from": "summary line 33",
+  "tok": "jgarcia"
+ },
+ {
+  "fid": "f12",
+  "claim": "Whitaker, Jr., Leon :: - **`Whitaker, Jr., Leon`** on the Roads_2022 tab contains a comma inside the name in a \"Lastname, Firstname\" column — it is the same person as `Whitaker, Leon` / `lwhitaker2`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "Roads_2022",
+    "a": "A13",
+    "v": "Whitaker, Jr., Leon",
+    "line": 148
+   }
+  ],
+  "from": "summary line 34",
+  "tok": "Whitaker, Jr., Leon"
+ },
+ {
+  "fid": "f13",
+  "claim": "Whitaker, Leon :: - **`Whitaker, Jr., Leon`** on the Roads_2022 tab contains a comma inside the name in a \"Lastname, Firstname\" column — it is the same person as `Whitaker, Leon` / `lwhitaker2`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "FieldMaps_Roads",
+    "a": "A13",
+    "v": "Whitaker, Leon",
+    "line": 378
+   }
+  ],
+  "from": "summary line 34",
+  "tok": "Whitaker, Leon"
+ },
+ {
+  "fid": "f14",
+  "claim": "lwhitaker2 :: - **`Whitaker, Jr., Leon`** on the Roads_2022 tab contains a comma inside the name in a \"Lastname, Firstname\" column — it is the same person as `Whitaker, Leon` / `lwhitaker2`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "FieldMaps_Roads",
+    "a": "C13",
+    "v": "lwhitaker2",
+    "line": 380
+   },
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "portal export 10-9",
+    "a": "A11",
+    "v": "lwhitaker2",
+    "line": 484
+   }
+  ],
+  "from": "summary line 34",
+  "tok": "lwhitaker2",
+  "also": [
+   "summary line 48"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "Cert? :: - **The `Cert?` column is dead** — used for two people in 2021 and abandoned.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "Collector Rollout",
+    "a": "F4",
+    "v": "Cert?",
+    "line": 11
+   }
+  ],
+  "from": "summary line 35",
+  "tok": "Cert?"
+ },
+ {
+  "fid": "f16",
+  "claim": "11 :: - **`Roads_2022` has two attendance columns (8/16 and 8/23) that are two sessions of the same course.** Summing them double-counts; a note row at the bottom says \"11 total ...",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "culvert_bad_points_20250318.csv",
+    "line": 197
+   },
+   {
+    "file": "culvert_bad_points_20250318.csv",
+    "line": 198
+   },
+   {
+    "file": "culvert_bad_points_20250318.csv",
+    "line": 199
+   },
+   {
+    "file": "parcel roll notes 2025.txt",
+    "line": 3
+   },
+   {
+    "file": "teams_renee_120925.txt",
+    "line": 3
+   }
+  ],
+  "from": "summary line 36",
+  "tok": "11"
+ },
+ {
+  "fid": "f17",
+  "claim": "Nolan (Planning? intern) :: - **The Lunch&Learn walk-in rows are headcounts masquerading as rows**: `Nolan (Planning? intern)` (one person, uncertain), and `2 from Health Dept - didn't get names` (two people, one row, no names).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "Q3 23 Lunch&Learn",
+    "a": "B15",
+    "v": "Nolan (Planning? intern)",
+    "line": 224
+   }
+  ],
+  "from": "summary line 38",
+  "tok": "Nolan (Planning? intern)"
+ },
+ {
+  "fid": "f18",
+  "claim": "2 from Health Dept - didn't get names :: - **The Lunch&Learn walk-in rows are headcounts masquerading as rows**: `Nolan (Planning? intern)` (one person, uncertain), and `2 from Health Dept - didn't get names` (two people, one row, no names).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "Q3 23 Lunch&Learn",
+    "a": "B16",
+    "v": "2 from Health Dept - didn't get names",
+    "line": 225
+   }
+  ],
+  "from": "summary line 38",
+  "tok": "2 from Health Dept - didn't get names"
+ },
+ {
+  "fid": "f19",
+  "claim": "new guy - Marcus? :: - **`new guy - Marcus?`** on FieldMaps_Roads is a real attendee with no last name, no username, and no Portal account — \"illegible last name on sheet.\"",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "FieldMaps_Roads",
+    "a": "A17",
+    "v": "new guy - Marcus?",
+    "line": 398
+   }
+  ],
+  "from": "summary line 41",
+  "tok": "new guy - Marcus?"
+ },
+ {
+  "fid": "f20",
+  "claim": "jkirtland :: - **`jkirtland` is himself.** He appears in the Portal export and as an instructor row on the ArcPro tab.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "portal export 10-9",
+    "a": "A16",
+    "v": "jkirtland",
+    "line": 514
+   }
+  ],
+  "from": "summary line 47",
+  "tok": "jkirtland"
+ },
+ {
+  "fid": "f21",
+  "claim": "lwhitaker :: - **Leon Whitaker has two Portal accounts on the same email address** (`lwhitaker` never logged in, `lwhitaker2` last login 9/30).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "portal export 10-9",
+    "a": "A10",
+    "v": "lwhitaker",
+    "line": 478
+   }
+  ],
+  "from": "summary line 48",
+  "tok": "lwhitaker"
+ },
+ {
+  "fid": "f22",
+  "claim": "iCCCCCCCCCC :: - **Role codes in the export are obfuscated** (`iAAAAAAAAAA`, `iBBBBBBBBBB`, `iCCCCCCCCCC`, `org_admin`); the human-readable signal is the User Type column.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "portal export 10-9",
+    "a": "D15",
+    "v": "iCCCCCCCCCC",
+    "line": 511
+   },
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "portal export 10-9",
+    "a": "D17",
+    "v": "iCCCCCCCCCC",
+    "line": 523
+   },
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "portal export 10-9",
+    "a": "D18",
+    "v": "iCCCCCCCCCC",
+    "line": 529
+   },
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "portal export 10-9",
+    "a": "D19",
+    "v": "iCCCCCCCCCC",
+    "line": 535
+   },
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "portal export 10-9",
+    "a": "D20",
+    "v": "iCCCCCCCCCC",
+    "line": 541
+   },
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "portal export 10-9",
+    "a": "D21",
+    "v": "iCCCCCCCCCC",
+    "line": 547
+   }
+  ],
+  "from": "summary line 49",
+  "tok": "iCCCCCCCCCC"
+ },
+ {
+  "fid": "f23",
+  "claim": "org_admin :: - **Role codes in the export are obfuscated** (`iAAAAAAAAAA`, `iBBBBBBBBBB`, `iCCCCCCCCCC`, `org_admin`); the human-readable signal is the User Type column.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GIS_Training_Attendance_2021.xlsx",
+    "sheet": "portal export 10-9",
+    "a": "D16",
+    "v": "org_admin",
+    "line": 517
+   }
+  ],
+  "from": "summary line 49",
+  "tok": "org_admin"
+ },
+ {
+  "fid": "f24",
+  "claim": "15 :: At least three other 2025 events happened and have zero rows: a two-hour Survey123 session for Environmental in April (~6–7 people), an Experience Builder walkthrough at the June Steering Committee (~15 in the room), and ~9 onboarding one-o",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PW Annual Report 2024 DRAFT v3 (RA).docx",
+    "line": 14
+   },
+   {
+    "file": "culvert_bad_points_20250318.csv",
+    "line": 218
+   },
+   {
+    "file": "teams_renee_120925.txt",
+    "line": 3
+   }
+  ],
+  "from": "summary line 55",
+  "tok": "15",
+  "also": [
+   "summary line 57"
+  ]
+ }
+]

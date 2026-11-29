@@ -1,0 +1,31 @@
+{
+  "name": "mail",
+  "from": [
+    "https://learn.microsoft.com/en-us/graph/api/search-query?view=graph-rest-1.0 (POST /search/query; one entityType group per request; from/size paging, moreResultsAvailable)",
+    "https://learn.microsoft.com/en-us/graph/search-concept-messages (entityTypes message; size max 25 per page; hitId = message id)",
+    "https://learn.microsoft.com/en-us/graph/api/message-get?view=graph-rest-1.0 (GET /me/messages/{id}; Prefer: outlook.body-content-type=\"text\")",
+    "https://github.com/microsoftgraph/msgraph-sdk-python (search.query.post / me.messages.by_message_id.get)"
+  ],
+  "notes": "106 W. QUERY = KQL as typed (MEASURED 2026-10-19: simple terms work; a complex A OR B OR \"C\" string returned 0 for message). search.url is a cheap GET for the token check; recipes/m365.sh items message does the POST (size <= 25 per page, pages to -n). Each hit -> /me/messages/{hitId} JSON (.prg.json, bin2md skips it); fetch.post m365.sh md writes <date>_<subject>_<id6>.eml (GET {msg}/$value, RFC 822; bin2md kind eml) + <name>.att/<file> per fileAttachment, no .md (106 Y2; PURL_MAIL_EML=0 = the old .md). Token: graph (Office client d3590ed6: Mail.ReadWrite). Throttling 429 Retry-After: curl --retry honours it. Private data: stays in the purl DIR, never posted to a room.",
+  "auth": "graph",
+  "intent": [
+    "\\bsearch (?:in )?(?:my |the )?(?:e-?mails?|mail|mailbox|inbox|outlook)\\b"
+  ],
+  "search": {
+    "url": "https://graph.microsoft.com/v1.0/me?$select=id",
+    "items": "recipes/m365.sh items message"
+  },
+  "fetch": {
+    "url": "{url}",
+    "ext": "prg.json",
+    "headers": [
+      "Prefer: outlook.body-content-type=\"text\""
+    ],
+    "post": "recipes/m365.sh md"
+  },
+  "rate": {
+    "parallel": 4,
+    "retry": 3,
+    "delay_ms": 0
+  }
+}

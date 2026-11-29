@@ -1,0 +1,117 @@
+[
+ {
+  "tok": "13",
+  "from": "turn 12",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "50460",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "named exactly",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$57K",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$57K",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MB Sage Map",
+  "from": "summary line 86",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 FCST (old)",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OT detail",
+  "from": "summary line 92",
+  "why": "unresolved"
+ },
+ {
+  "tok": "18.5",
+  "from": "summary line 95",
+  "why": "unresolved"
+ },
+ {
+  "tok": "50460",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "13",
+  "from": "summary line 123",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "13",
+  "from": "summary line 123",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "=SUM(B{r}:E{r})",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ }
+]

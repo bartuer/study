@@ -1,0 +1,316 @@
+[
+ {
+  "fid": "f1",
+  "claim": "25 :: I don't trust the system's start dates because half our routers still have standards from before we bought the newer Haas machines, so a job it says is 25 hours is really 40.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ECN 25-118 S-4471 REV D.pdf",
+    "line": 3
+   },
+   {
+    "file": "Epicor_dispatch_101025.csv",
+    "line": 216
+   },
+   {
+    "file": "Epicor_dispatch_101025.csv",
+    "line": 224
+   }
+  ],
+  "from": "turn 1",
+  "tok": "25"
+ },
+ {
+  "fid": "f2",
+  "claim": "40 :: I don't trust the system's start dates because half our routers still have standards from before we bought the newer Haas machines, so a job it says is 25 hours is really 40.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Aerotek_timecard_wkend_100425.pdf",
+    "line": 3
+   },
+   {
+    "file": "Epicor_dispatch_101025.csv",
+    "line": 216
+   }
+  ],
+  "from": "turn 1",
+  "tok": "40",
+  "also": [
+   "summary line 96"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "41 :: So if you look at WK 41 in that workbook it doesn't actually reflect what happened that week.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Epicor_dispatch_101025.csv",
+    "line": 223
+   },
+   {
+    "file": "Haas_NGC_Alarm_Codes_excerpt.pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 3",
+  "tok": "41"
+ },
+ {
+  "fid": "f4",
+  "claim": "30 :: The moment I can actually act is Thursday at 2:30.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2026 Open Enrollment - Employee Guide.pdf",
+    "line": 3
+   },
+   {
+    "file": "Epicor_dispatch_101025.csv",
+    "line": 214
+   },
+   {
+    "file": "Epicor_dispatch_101025.csv",
+    "line": 217
+   },
+   {
+    "file": "Epicor_dispatch_101025.csv",
+    "line": 219
+   },
+   {
+    "file": "Epicor_dispatch_101025.csv",
+    "line": 225
+   }
+  ],
+  "from": "turn 11",
+  "tok": "30"
+ },
+ {
+  "fid": "f5",
+  "claim": "44 :: I overwrote it with the real one: 44 rows, whole plant, plus her PAST DUE tab and an empty Sheet2.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Epicor_dispatch_101025.csv",
+    "line": 216
+   }
+  ],
+  "from": "turn 12",
+  "tok": "44",
+  "also": [
+   "summary line 71"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "image001.png :: Rest of the junk is just what's in that folder — the ECN for the shaft rev change, a Haas alarm code sheet I downloaded the night the spindle faulted, the temp's timecard I have to sign, HR's open enrollment guide, `image001.png` which is t",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HOT LIST email 10-8.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 12",
+  "tok": "image001.png"
+ },
+ {
+  "fid": "f7",
+  "claim": "HOT LIST email 10-8.txt :: **Starting material.** `HOT LIST email 10-8.txt` and `HOT LIST (7).xlsx` — that's the one thing I'm actually looking at Wednesday.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "HOT LIST email 10-8.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "HOT LIST email 10-8.txt",
+  "also": [
+   "summary line 60"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "HOT LIST (7).xlsx :: **Starting material.** `HOT LIST email 10-8.txt` and `HOT LIST (7).xlsx` — that's the one thing I'm actually looking at Wednesday.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "HOT LIST (7).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "HOT LIST (7).xlsx"
+ },
+ {
+  "fid": "f9",
+  "claim": "WEEKLY SCHEDULE 2nd shift wk42 rev2.xlsx :: **Target.** Only one: `WEEKLY SCHEDULE 2nd shift wk42 rev2.xlsx`, the WK 42 tab.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "WEEKLY SCHEDULE 2nd shift wk42 rev2.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "WEEKLY SCHEDULE 2nd shift wk42 rev2.xlsx"
+ },
+ {
+  "fid": "f10",
+  "claim": "attendance points 2nd shift.xlsx :: `attendance points 2nd shift.xlsx` maybe once a month, not weekly.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "attendance points 2nd shift.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "attendance points 2nd shift.xlsx"
+ },
+ {
+  "fid": "f11",
+  "claim": "HOT LIST (6).xlsx :: **Neither — and I want to be straight about this.** `HOT LIST (6).xlsx` is the file you'd need to answer my question, and I have never once opened it.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "HOT LIST (6).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "HOT LIST (6).xlsx",
+  "also": [
+   "summary line 53",
+   "summary line 58"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "600 :: The other thing I'd want on that line is what's left to run, not just the date. 600 pieces, 145 done — that's in Epicor, not in her file.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ECN 25-118 S-4471 REV D.pdf",
+    "line": 3
+   },
+   {
+    "file": "Epicor_dispatch_101025.csv",
+    "line": 217
+   },
+   {
+    "file": "Epicor_dispatch_101025.csv",
+    "line": 218
+   }
+  ],
+  "from": "turn 14",
+  "tok": "600",
+  "also": [
+   "summary line 88"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "145 :: The other thing I'd want on that line is what's left to run, not just the date. 600 pieces, 145 done — that's in Epicor, not in her file.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Epicor_dispatch_101025.csv",
+    "line": 218
+   }
+  ],
+  "from": "turn 14",
+  "tok": "145",
+  "also": [
+   "summary line 88"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "250 :: What I'd actually want to ask sitting there with WK 42 up is the other direction: \"does anything on Deb's list break this schedule.\" Or more specifically, \"I've got the 250 housings finishing Wednesday on VF-4 #1 and assembly needs them Wed",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ECN 25-118 S-4471 REV D.pdf",
+    "line": 3
+   },
+   {
+    "file": "Epicor_dispatch_101025.csv",
+    "line": 212
+   },
+   {
+    "file": "Epicor_dispatch_101025.csv",
+    "line": 213
+   },
+   {
+    "file": "Epicor_dispatch_101025.csv",
+    "line": 214
+   },
+   {
+    "file": "Epicor_dispatch_101025.csv",
+    "line": 222
+   },
+   {
+    "file": "HOT LIST email 10-8.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 16",
+  "tok": "250"
+ },
+ {
+  "fid": "f15",
+  "claim": "HOT LIST.xlsx :: - **Filename numbering is not chronology.** Deb's attachment is named `HOT LIST.xlsx` every",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "HOT LIST.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 55",
+  "tok": "HOT LIST.xlsx",
+  "also": [
+   "summary line 57"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "CUST ASK :: Also: the change may be *only* in the `CUST ASK` column",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HOT LIST (3).xlsx",
+    "sheet": "HOT LIST",
+    "a": "F4",
+    "v": "CUST ASK",
+    "line": 11
+   },
+   {
+    "file": "HOT LIST (5).xlsx",
+    "sheet": "HOT LIST",
+    "a": "F4",
+    "v": "CUST ASK",
+    "line": 11
+   },
+   {
+    "file": "HOT LIST (6).xlsx",
+    "sheet": "HOT LIST",
+    "a": "F4",
+    "v": "CUST ASK",
+    "line": 11
+   },
+   {
+    "file": "HOT LIST (7).xlsx",
+    "sheet": "HOT LIST",
+    "a": "F4",
+    "v": "CUST ASK",
+    "line": 11
+   }
+  ],
+  "from": "summary line 77",
+  "tok": "CUST ASK"
+ }
+]

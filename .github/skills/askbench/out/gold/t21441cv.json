@@ -1,0 +1,431 @@
+[
+ {
+  "fid": "f1",
+  "claim": "DP Corrections Log FY25.xlsx :: When I find something wrong — coded to the wrong cause of loss, a payment posted to loss that should've been LAE, close date off, a file that got reopened after the audit — it goes on a line in my correction log, `DP Corrections Log FY25.xl",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 1",
+  "tok": "DP Corrections Log FY25.xlsx"
+ },
+ {
+  "fid": "f2",
+  "claim": "51 :: The transaction codes are Data Processing's, not the ones in my log; 51 is a loss-paid adjustment, 53 is recovery, 61 is reopen, and I have the rest on a printed list taped inside my drawer because they're not on the form and they're not on",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CC_ClosedClaims_JAN25_run2.csv",
+    "line": 244
+   }
+  ],
+  "from": "turn 2",
+  "tok": "51"
+ },
+ {
+  "fid": "f3",
+  "claim": "$500 :: The two CA-0122011 lines came from our subro vendor's month-end statement; they collected $500 in December and it never posted on our side, so I'm backing the paid down and posting the recovery.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Nov",
+    "a": "L4",
+    "v": "500",
+    "line": 135
+   },
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Nov",
+    "a": "L13",
+    "v": "500",
+    "line": 270
+   },
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Jan",
+    "a": "L4",
+    "v": "500",
+    "line": 552
+   },
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Jan",
+    "a": "L11",
+    "v": "500",
+    "line": 657
+   },
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Jan (2)",
+    "a": "L4",
+    "v": "500",
+    "line": 744
+   }
+  ],
+  "from": "turn 4",
+  "tok": "$500",
+  "also": [
+   "summary line 54",
+   "summary line 67"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "DP14 Log 2024.xlsx :: And note the fiscal year only starts in the Oct tab — July through September are in `DP14 Log 2024.xlsx`, which is the old file and the old naming, and I never moved them over.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "DP14 Log 2024.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "DP14 Log 2024.xlsx",
+  "also": [
+   "turn 13",
+   "turn 17",
+   "turn 18",
+   "summary line 73"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "File review schedule 2025.xlsx :: **Unrelated** — `File review schedule 2025.xlsx` and the Legal Ops list, which both just live in that folder.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "File review schedule 2025.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "File review schedule 2025.xlsx"
+ },
+ {
+  "fid": "f6",
+  "claim": "134 :: But it's debris that occasionally has to be reference — Sandra's bottom row is dated 9/18 and aged 134 days, and September is only in that old file.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Unmatched items 12-31-24 SLR.xlsx",
+    "sheet": "Unmatched",
+    "a": "G9",
+    "v": "134",
+    "line": 65
+   }
+  ],
+  "from": "turn 13",
+  "tok": "134",
+  "also": [
+   "summary line 72"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "$875 :: That's what I should have done on the $875 row instead of matching on amount.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Jan",
+    "a": "L9",
+    "v": "875",
+    "line": 627
+   },
+   {
+    "file": "Unmatched items 12-31-24 SLR.xlsx",
+    "sheet": "Unmatched",
+    "a": "D4",
+    "v": "875",
+    "line": 28
+   }
+  ],
+  "from": "turn 14",
+  "tok": "$875",
+  "also": [
+   "turn 16",
+   "turn 18",
+   "summary line 56"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "CA-0122011 :: **Identifiers don't match anywhere.** My log says `CA-0122011`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Jan",
+    "a": "A3",
+    "v": "CA-0122011",
+    "line": 526
+   },
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Jan",
+    "a": "A4",
+    "v": "CA-0122011",
+    "line": 541
+   },
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Jan (2)",
+    "a": "A3",
+    "v": "CA-0122011",
+    "line": 718
+   },
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Jan (2)",
+    "a": "A4",
+    "v": "CA-0122011",
+    "line": 733
+   }
+  ],
+  "from": "turn 16",
+  "tok": "CA-0122011",
+  "also": [
+   "turn 18"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "22 :: **The sources disagree on the dollar figure, on purpose.** Northgate reports gross recovery, their 22% fee, and the net wired.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "CC_ClosedClaims_JAN25_run2.csv",
+    "line": 237
+   },
+   {
+    "file": "NRP-042-2412.pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 16",
+  "tok": "22",
+  "also": [
+   "turn 18",
+   "summary line 51"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "$340 :: And the stale-dated draft for $340 traces to HO-0234455 on the Oct tab, where the change column is blank and the note literally says \"dup of above? kmp check\" — I never checked.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Sheet1",
+    "a": "B3",
+    "v": "340",
+    "line": 11
+   },
+   {
+    "file": "Unmatched items 12-31-24 SLR.xlsx",
+    "sheet": "Unmatched",
+    "a": "D6",
+    "v": "340",
+    "line": 42
+   }
+  ],
+  "from": "turn 16",
+  "tok": "$340",
+  "also": [
+   "turn 18",
+   "summary line 69"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "CC_ClosedClaims_JAN25_run2.csv :: The one that should drop to unrelated is `CC_ClosedClaims_JAN25_run2.csv`.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "CC_ClosedClaims_JAN25_run2.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 17",
+  "tok": "CC_ClosedClaims_JAN25_run2.csv",
+  "also": [
+   "summary line 84"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "702.00 :: - **The amounts are supposed to disagree.** Northgate reports gross / 22% fee / net; Sandra's ledger sees net (702.00), the log carries gross (900.00).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Unmatched items 12-31-24 SLR.xlsx",
+    "sheet": "Unmatched",
+    "a": "D8",
+    "v": "702",
+    "line": 56
+   }
+  ],
+  "from": "turn 18",
+  "tok": "702.00",
+  "also": [
+   "summary line 52"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "900.00 :: - **The amounts are supposed to disagree.** Northgate reports gross / 22% fee / net; Sandra's ledger sees net (702.00), the log carries gross (900.00).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NRP-042-2412.pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 18",
+  "tok": "900.00",
+  "also": [
+   "summary line 50",
+   "summary line 52"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "Verified? :: - **Rows that look finished aren't.** One DP ticket covers an entire batch, so a ticket means \"emailed,\" not \"posted.\" The `Verified?` Y's are a mix of actually-checked-in-ClaimCenter and tidied-up-after-sending, and can't be told apart now",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Nov",
+    "a": "O1",
+    "v": "Verified?",
+    "line": 93
+   },
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Dec",
+    "a": "O1",
+    "v": "Verified?",
+    "line": 319
+   },
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Jan",
+    "a": "O1",
+    "v": "Verified?",
+    "line": 510
+   },
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Jan (2)",
+    "a": "O1",
+    "v": "Verified?",
+    "line": 702
+   },
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Feb",
+    "a": "O1",
+    "v": "Verified?",
+    "line": 816
+   }
+  ],
+  "from": "turn 18",
+  "tok": "Verified?",
+  "also": [
+   "summary line 62"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "Amt Impact :: - **The workbook fights back.** `Jan (2)` doubles hits on six claims; `Sheet1` is an old ClaimCenter paste that looks like data; `Dana Q2` is a count table; `Oct24 old fmt` renames columns and splits the claim suffix; Jul–Sep live in the se",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Nov",
+    "a": "L1",
+    "v": "Amt Impact",
+    "line": 90
+   },
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Dec",
+    "a": "L1",
+    "v": "Amt Impact",
+    "line": 316
+   },
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Jan",
+    "a": "L1",
+    "v": "Amt Impact",
+    "line": 507
+   },
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Jan (2)",
+    "a": "L1",
+    "v": "Amt Impact",
+    "line": 699
+   },
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Feb",
+    "a": "L1",
+    "v": "Amt Impact",
+    "line": 813
+   }
+  ],
+  "from": "turn 18",
+  "tok": "Amt Impact"
+ },
+ {
+  "fid": "f16",
+  "claim": "NRP-042-2412.pdf :: own reference and appears nowhere in the workbook — only in `NRP-042-2412.pdf`; one description is",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "NRP-042-2412.pdf",
+    "line": 2
+   }
+  ],
+  "from": "summary line 48",
+  "tok": "NRP-042-2412.pdf"
+ },
+ {
+  "fid": "f17",
+  "claim": "Claims :: Dana Q2 is a quarterly count table with adjuster names, a `Claims` vs `Lines` distinction, and a",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Dana Q2",
+    "a": "C3",
+    "v": "Claims",
+    "line": 848
+   }
+  ],
+  "from": "summary line 79",
+  "tok": "Claims"
+ },
+ {
+  "fid": "f18",
+  "claim": "Lines :: Dana Q2 is a quarterly count table with adjuster names, a `Claims` vs `Lines` distinction, and a",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DP Corrections Log FY25.xlsx",
+    "sheet": "Dana Q2",
+    "a": "B3",
+    "v": "Lines",
+    "line": 847
+   }
+  ],
+  "from": "summary line 79",
+  "tok": "Lines"
+ }
+]

@@ -1,0 +1,157 @@
+[
+ {
+  "tok": "4400",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "17",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "EmployeeRoster_20241218_1041.xlsx",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "640",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "470",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "640",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "134",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "13",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "13",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "119",
+  "from": "summary line 59",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Pay Type = Salary",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "134",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "119",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "13",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "13",
+  "from": "summary line 65",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Adkins",
+  "from": "summary line 71",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "Zickefoose",
+  "from": "summary line 71",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "Last, First",
+  "from": "summary line 73",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Leave of Absence",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Active",
+  "from": "summary line 86",
+  "why": "ambiguous:3355"
+ },
+ {
+  "tok": "13",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "640",
+  "from": "summary line 94",
+  "why": "unresolved"
+ },
+ {
+  "tok": "13",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=COUNTIF(ukg!$A$5:$A${nlast},A{r})",
+  "from": "tool_call 11",
+  "why": "unresolved"
+ }
+]

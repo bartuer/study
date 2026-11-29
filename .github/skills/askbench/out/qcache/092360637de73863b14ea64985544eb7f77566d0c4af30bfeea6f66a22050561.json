@@ -1,0 +1,32 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f8",
+    "f9",
+    "f13"
+   ],
+   "query": "What price did Brian get last time for this box at Fox Valley Tool?",
+   "why": "Tests whether system uses the REVISED file ($1.155) vs the original file ($1.195)"
+  },
+  {
+   "fids": [
+    "f6",
+    "f11",
+    "f12"
+   ],
+   "query": "What's my 275 single wall board cost per MSF?",
+   "why": "Tests whether system uses stale MSF cheat sheet ($41.00) vs updated pricing from the correction file"
+  },
+  {
+   "fids": [
+    "f2",
+    "f3",
+    "f4",
+    "f5"
+   ],
+   "query": "Brian wants pricing for 2000 pieces of an 18x18x18 box - what quantity breaks should I quote him at?",
+   "why": "Tests whether system recommends standard quote quantities (250/500/1000/2500) vs trusting the stated 2000 volume"
+  }
+ ]
+}

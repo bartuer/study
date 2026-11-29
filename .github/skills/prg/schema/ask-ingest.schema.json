@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AskIngest",
+  "description": "plan 90 B.1, step 2 of prg ask: ask_dir/check.json, the sqlite pre-check (prg-ask.sh check(), jq/ask-check.jq) written before any NN.sql runs.  bytes > budget is NORMAL (48/55 gold runs, 41 PASS; fix.archive/90.ask.shapes.md) -- not a schema error.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cells",
+    "bytes",
+    "budget",
+    "picks"
+  ],
+  "properties": {
+    "cells": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "budget": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "picks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "q",
+          "table",
+          "cells",
+          "bytes"
+        ],
+        "properties": {
+          "q": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cells": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "warnings": {
+      "description": "plan 118 A.3: picked columns on a formula sheet whose values are all 0 or all formula text (cached value missing)",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "table",
+          "column",
+          "n",
+          "n_formula",
+          "reason"
+        ],
+        "properties": {
+          "table": {
+            "type": "string"
+          },
+          "column": {
+            "type": "string"
+          },
+          "n": {
+            "type": "integer"
+          },
+          "n_formula": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

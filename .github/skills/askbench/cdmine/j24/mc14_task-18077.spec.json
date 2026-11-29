@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc14_task-18077-q1",
+    "jclass": "J1",
+    "query": "For each Concord Plaza efficiency measure in the report, show its annual savings, net cost, and payback together with the measure category and expected life from the savings calculations.",
+    "sql": "SELECT rpt.rowid AS _row_rpt, rpt.no, rpt.measure, rpt.annual_savings, rpt.net_cost, rpt.spb_yr, calc.rowid AS _row_calc, calc.measure, calc.life, calc.cat FROM _24_0117_concord_plaza_l2_report_draft_rev_c_docx rpt JOIN concord_plaza_mob_l2_savings_calcs_v4_jt_xlsx_summary calc ON calc.c = rpt.no WHERE rpt.no <> '' ORDER BY rpt.no"
+  }
+]

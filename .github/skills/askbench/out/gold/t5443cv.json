@@ -1,0 +1,1343 @@
+[
+ {
+  "fid": "f1",
+  "claim": "20 :: So \"devising the method\" is honestly 20% devising and 80% not breaking comparability with Waves 1 and 2.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "A21",
+    "v": "20",
+    "line": 266
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "E5",
+    "v": "20",
+    "line": 22
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A23",
+    "v": "20",
+    "line": 126
+   }
+  ],
+  "from": "turn 1",
+  "tok": "20"
+ },
+ {
+  "fid": "f2",
+  "claim": "80 :: So \"devising the method\" is honestly 20% devising and 80% not breaking comparability with Waves 1 and 2.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "E24",
+    "v": "80",
+    "line": 137
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "E25",
+    "v": "80",
+    "line": 143
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "E26",
+    "v": "80",
+    "line": 149
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "E27",
+    "v": "80",
+    "line": 155
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "E28",
+    "v": "80",
+    "line": 161
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A83",
+    "v": "80",
+    "line": 487
+   }
+  ],
+  "from": "turn 1",
+  "tok": "80"
+ },
+ {
+  "fid": "f3",
+  "claim": "3.5 :: So when the tab says \"BA_7 grid: 3.5 min,\" that's 11 attributes × 5 seconds × some fudge, not a measurement.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "panel bids W3 comparison.xlsx",
+    "sheet": "LOI + dropoff",
+    "a": "B4",
+    "v": "3.5",
+    "line": 88
+   }
+  ],
+  "from": "turn 2",
+  "tok": "3.5"
+ },
+ {
+  "fid": "f4",
+  "claim": "11 :: So when the tab says \"BA_7 grid: 3.5 min,\" that's 11 attributes × 5 seconds × some fudge, not a measurement.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "A12",
+    "v": "11",
+    "line": 203
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A14",
+    "v": "11",
+    "line": 72
+   },
+   {
+    "file": "HyVee_BrandTracker_W3_QNR_v4_JT.xlsx",
+    "sheet": "Brand list",
+    "a": "A12",
+    "v": "11",
+    "line": 397
+   }
+  ],
+  "from": "turn 2",
+  "tok": "11",
+  "also": [
+   "turn 9",
+   "summary line 39",
+   "summary line 43"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "W2_timing_export_sept24.csv :: That's `W2_timing_export_sept24.csv` — it's not the full wave, it's the soft-launch pull I grabbed to check timing before we opened full field.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "W2_timing_export_sept24.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 3",
+  "tok": "W2_timing_export_sept24.csv",
+  "also": [
+   "turn 12",
+   "summary line 49"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "Duration (in seconds) :: Everything else I'm inferring from the total `Duration (in seconds)`, which includes people who walked away mid-survey and came back, so the mean is garbage and I use the median.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "W2_timing_export_sept24.csv",
+    "line": 1629
+   },
+   {
+    "file": "W2_timing_export_sept24.csv",
+    "line": 1631
+   }
+  ],
+  "from": "turn 3",
+  "tok": "Duration (in seconds)",
+  "also": [
+   "summary line 49"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "51 :: I told the client early on that loyalty-card was a hard quota when it's a soft quota, and we had a slightly awkward conversation two weeks later about why the sample was 51% cardholders instead of 55%.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A54",
+    "v": "51",
+    "line": 313
+   }
+  ],
+  "from": "turn 4",
+  "tok": "51"
+ },
+ {
+  "fid": "f8",
+  "claim": "55 :: I told the client early on that loyalty-card was a hard quota when it's a soft quota, and we had a slightly awkward conversation two weeks later about why the sample was 51% cardholders instead of 55%.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A58",
+    "v": "55",
+    "line": 337
+   }
+  ],
+  "from": "turn 4",
+  "tok": "55",
+  "also": [
+   "turn 7",
+   "turn 11",
+   "summary line 40"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "2.5 :: So when I decided to cut CP_3 from seven satisfaction items to five, I did it in the questionnaire tab, and then I had to remember to go change 2.5 to 2.0 in the other file, and then re-add the Cumulative column, which is hand-typed values,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "panel bids W3 comparison.xlsx",
+    "sheet": "LOI + dropoff",
+    "a": "B5",
+    "v": "2.5",
+    "line": 92
+   },
+   {
+    "file": "panel bids W3 comparison.xlsx",
+    "sheet": "LOI + dropoff",
+    "a": "B6",
+    "v": "2.5",
+    "line": 96
+   }
+  ],
+  "from": "turn 8",
+  "tok": "2.5"
+ },
+ {
+  "fid": "f10",
+  "claim": "QID20 :: Her spec runs off the SPSS data map, which inherits from Qualtrics, so she's got things like `QID20` or `BA7k` where I've got `BA_4` and `BA_7 item k`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "W2_timing_export_sept24.csv",
+    "line": 1632
+   }
+  ],
+  "from": "turn 9",
+  "tok": "QID20"
+ },
+ {
+  "fid": "f11",
+  "claim": "BA_4 :: Her spec runs off the SPSS data map, which inherits from Qualtrics, so she's got things like `QID20` or `BA7k` where I've got `BA_4` and `BA_7 item k`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HyVee_BrandTracker_W3_QNR_v4_JT.xlsx",
+    "sheet": "Main Qs v4",
+    "a": "A5",
+    "v": "BA_4",
+    "line": 76
+   },
+   {
+    "file": "HyVee_BrandTracker_W3_QNR_v4_JT.xlsx",
+    "sheet": "Main Qs v4",
+    "a": "F6",
+    "v": "BA_4",
+    "line": 88
+   },
+   {
+    "file": "HyVee_BrandTracker_W3_QNR_v4_JT.xlsx",
+    "sheet": "Main Qs v4",
+    "a": "F8",
+    "v": "BA_4",
+    "line": 102
+   }
+  ],
+  "from": "turn 9",
+  "tok": "BA_4"
+ },
+ {
+  "fid": "f12",
+  "claim": "34 :: And I don't edit her file — I reply to her email with \"row 34, BA_7 is 11 items this wave not 10, and kill the Q7 net.\" She makes the change.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "A35",
+    "v": "34",
+    "line": 364
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A37",
+    "v": "34",
+    "line": 211
+   }
+  ],
+  "from": "turn 9",
+  "tok": "34"
+ },
+ {
+  "fid": "f13",
+  "claim": "10 :: And I don't edit her file — I reply to her email with \"row 34, BA_7 is 11 items this wave not 10, and kill the Q7 net.\" She makes the change.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "A11",
+    "v": "10",
+    "line": 196
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A13",
+    "v": "10",
+    "line": 66
+   },
+   {
+    "file": "HyVee_BrandTracker_W3_QNR_v4_JT.xlsx",
+    "sheet": "Brand list",
+    "a": "A11",
+    "v": "10",
+    "line": 393
+   }
+  ],
+  "from": "turn 9",
+  "tok": "10",
+  "also": [
+   "summary line 34"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "HV W3 banner spec DRAFT PT 3-4.xlsx :: That's `HV W3 banner spec DRAFT PT 3-4.xlsx` — note her convention is initials plus the date she sent it, mine is version plus initials, so the two files don't sort together in any useful way.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 10",
+  "tok": "HV W3 banner spec DRAFT PT 3-4.xlsx"
+ },
+ {
+  "fid": "f15",
+  "claim": "50 :: Table 50 is a switching analysis you cannot do because this isn't a panel, we're not re-interviewing the same people, and she'd already flagged that herself.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "A51",
+    "v": "50",
+    "line": 476
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A53",
+    "v": "50",
+    "line": 307
+   }
+  ],
+  "from": "turn 10",
+  "tok": "50",
+  "also": [
+   "turn 13",
+   "turn 14",
+   "summary line 43"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "S1=3,4 :: The banner one: she has 18-34 as `S1=3,4` and 55+ as `S1=7,8`, and your screener only goes to code 7.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Banner",
+    "a": "C7",
+    "v": "S1=3,4",
+    "line": 22
+   },
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "W2 banner (copy)",
+    "a": "C5",
+    "v": "S1=3,4",
+    "line": 618
+   }
+  ],
+  "from": "turn 11",
+  "tok": "S1=3,4",
+  "also": [
+   "turn 11",
+   "turn 16"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "S1=7,8 :: The banner one: she has 18-34 as `S1=3,4` and 55+ as `S1=7,8`, and your screener only goes to code 7.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Banner",
+    "a": "C9",
+    "v": "S1=7,8",
+    "line": 30
+   },
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "W2 banner (copy)",
+    "a": "C7",
+    "v": "S1=7,8",
+    "line": 624
+   }
+  ],
+  "from": "turn 11",
+  "tok": "S1=7,8"
+ },
+ {
+  "fid": "f18",
+  "claim": "Q7_1 :: That's the bridge between her variable names and mine, and it's where you can see `Q7_1` through `Q7_8` genuinely exist in the Wave 2 file, which is why her template happily carried those tables forward — the variables are real, they're jus",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "B81",
+    "v": "Q7_1",
+    "line": 476
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Value labels",
+    "a": "A40",
+    "v": "Q7_1",
+    "line": 953
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Value labels",
+    "a": "A41",
+    "v": "Q7_1",
+    "line": 956
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Q7_1",
+  "also": [
+   "turn 16",
+   "summary line 35"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "Q7_8 :: That's the bridge between her variable names and mine, and it's where you can see `Q7_1` through `Q7_8` genuinely exist in the Wave 2 file, which is why her template happily carried those tables forward — the variables are real, they're jus",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "B88",
+    "v": "Q7_8",
+    "line": 518
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Q7_8",
+  "also": [
+   "turn 16",
+   "summary line 35"
+  ]
+ },
+ {
+  "fid": "f20",
+  "claim": "panel bids W3 comparison.xlsx :: **Debris** — `panel bids W3 comparison.xlsx` and `W2_timing_export_sept24.csv` are both mine and both live in this folder, but I did not have either open on Thursday; they're leftovers from the costing work.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "panel bids W3 comparison.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "panel bids W3 comparison.xlsx",
+  "also": [
+   "summary line 44",
+   "summary line 48"
+  ]
+ },
+ {
+  "fid": "f21",
+  "claim": "18 :: One thing I noticed setting this up and I'm not thrilled about it: the Notes tab of that data map says, in red, \"S1 restructured this wave — 'Under 18' added as code 1.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "A19",
+    "v": "18",
+    "line": 252
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A21",
+    "v": "18",
+    "line": 114
+   }
+  ],
+  "from": "turn 12",
+  "tok": "18",
+  "also": [
+   "summary line 41"
+  ]
+ },
+ {
+  "fid": "f22",
+  "claim": "72 :: Of her 72-ish rows — 50 tables plus 22 banner columns — how many actually forced you into the questionnaire, versus ones you could clear at a glance?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A75",
+    "v": "72",
+    "line": 439
+   }
+  ],
+  "from": "turn 13",
+  "tok": "72"
+ },
+ {
+  "fid": "f23",
+  "claim": "22 :: Of her 72-ish rows — 50 tables plus 22 banner columns — how many actually forced you into the questionnaire, versus ones you could clear at a glance?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "A23",
+    "v": "22",
+    "line": 280
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A25",
+    "v": "22",
+    "line": 139
+   }
+  ],
+  "from": "turn 13",
+  "tok": "22"
+ },
+ {
+  "fid": "f24",
+  "claim": "12 :: If she'd put it at row 12 instead of row 28 I'd have skated right past it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "A13",
+    "v": "12",
+    "line": 210
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A15",
+    "v": "12",
+    "line": 78
+   },
+   {
+    "file": "HyVee_BrandTracker_W3_QNR_v4_JT.xlsx",
+    "sheet": "Brand list",
+    "a": "A13",
+    "v": "12",
+    "line": 401
+   }
+  ],
+  "from": "turn 13",
+  "tok": "12"
+ },
+ {
+  "fid": "f25",
+  "claim": "28 :: If she'd put it at row 12 instead of row 28 I'd have skated right past it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "A29",
+    "v": "28",
+    "line": 322
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A31",
+    "v": "28",
+    "line": 175
+   }
+  ],
+  "from": "turn 13",
+  "tok": "28",
+  "also": [
+   "turn 16",
+   "summary line 35"
+  ]
+ },
+ {
+  "fid": "f26",
+  "claim": "target :: - **Files** — one line per file, each ending in exactly one of: `starting material`, `target`, `reference`, `unrelated`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Weighting",
+    "a": "B3",
+    "v": "Target",
+    "line": 580
+   },
+   {
+    "file": "HyVee_BrandTracker_W3_QNR_v4_JT.xlsx",
+    "sheet": "Brand list",
+    "a": "B6",
+    "v": "Target",
+    "line": 374
+   }
+  ],
+  "from": "turn 16",
+  "tok": "target"
+ },
+ {
+  "fid": "f27",
+  "claim": "BA7a :: - **Names don't match across the two files.** She writes `BA7a`, `PL2a`, `BA5`; I write `BA_7` with lettered sub-items, `PL_2`, `BA_5`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "B18",
+    "v": "BA7a",
+    "line": 246
+   }
+  ],
+  "from": "turn 16",
+  "tok": "BA7a",
+  "also": [
+   "turn 18",
+   "summary line 32"
+  ]
+ },
+ {
+  "fid": "f28",
+  "claim": "PL2a :: - **Names don't match across the two files.** She writes `BA7a`, `PL2a`, `BA5`; I write `BA_7` with lettered sub-items, `PL_2`, `BA_5`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "B33",
+    "v": "PL2a",
+    "line": 351
+   }
+  ],
+  "from": "turn 16",
+  "tok": "PL2a",
+  "also": [
+   "summary line 32"
+  ]
+ },
+ {
+  "fid": "f29",
+  "claim": "BA5 :: - **Names don't match across the two files.** She writes `BA7a`, `PL2a`, `BA5`; I write `BA_7` with lettered sub-items, `PL_2`, `BA_5`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "B15",
+    "v": "BA5",
+    "line": 225
+   },
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Nets + recodes",
+    "a": "C4",
+    "v": "BA5",
+    "line": 551
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "B66",
+    "v": "BA5",
+    "line": 386
+   }
+  ],
+  "from": "turn 16",
+  "tok": "BA5",
+  "also": [
+   "summary line 32"
+  ]
+ },
+ {
+  "fid": "f30",
+  "claim": "BA_7 :: - **Names don't match across the two files.** She writes `BA7a`, `PL2a`, `BA5`; I write `BA_7` with lettered sub-items, `PL_2`, `BA_5`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HyVee_BrandTracker_W3_QNR_v4_JT.xlsx",
+    "sheet": "Main Qs v4",
+    "a": "A8",
+    "v": "BA_7",
+    "line": 97
+   }
+  ],
+  "from": "turn 16",
+  "tok": "BA_7",
+  "also": [
+   "turn 18",
+   "summary line 32"
+  ]
+ },
+ {
+  "fid": "f31",
+  "claim": "PL_2 :: - **Names don't match across the two files.** She writes `BA7a`, `PL2a`, `BA5`; I write `BA_7` with lettered sub-items, `PL_2`, `BA_5`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HyVee_BrandTracker_W3_QNR_v4_JT.xlsx",
+    "sheet": "Main Qs v4",
+    "a": "A21",
+    "v": "PL_2",
+    "line": 123
+   }
+  ],
+  "from": "turn 16",
+  "tok": "PL_2",
+  "also": [
+   "summary line 32"
+  ]
+ },
+ {
+  "fid": "f32",
+  "claim": "BA_5 :: - **Names don't match across the two files.** She writes `BA7a`, `PL2a`, `BA5`; I write `BA_7` with lettered sub-items, `PL_2`, `BA_5`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HyVee_BrandTracker_W3_QNR_v4_JT.xlsx",
+    "sheet": "Main Qs v4",
+    "a": "A6",
+    "v": "BA_5",
+    "line": 83
+   }
+  ],
+  "from": "turn 16",
+  "tok": "BA_5",
+  "also": [
+   "summary line 32"
+  ]
+ },
+ {
+  "fid": "f33",
+  "claim": "Q13 :: And about a third of my variables are still Wave 1 numbering — `Q12`, `Q13`, `Q14`, `Q15` — because renaming them would break the trend syntax.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "B5",
+    "v": "Q13",
+    "line": 155
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "B94",
+    "v": "Q13",
+    "line": 554
+   },
+   {
+    "file": "HyVee_BrandTracker_W3_QNR_v4_JT.xlsx",
+    "sheet": "Main Qs v4",
+    "a": "A28",
+    "v": "Q13",
+    "line": 172
+   },
+   {
+    "file": "HyVee_BrandTracker_W3_QNR_v4_JT.xlsx",
+    "sheet": "Main Qs v4",
+    "a": "B28",
+    "v": "Q13",
+    "line": 173
+   }
+  ],
+  "from": "turn 16",
+  "tok": "Q13"
+ },
+ {
+  "fid": "f34",
+  "claim": "Q15 :: And about a third of my variables are still Wave 1 numbering — `Q12`, `Q13`, `Q14`, `Q15` — because renaming them would break the trend syntax.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "B7",
+    "v": "Q15",
+    "line": 169
+   },
+   {
+    "file": "HyVee_BrandTracker_W3_QNR_v4_JT.xlsx",
+    "sheet": "Main Qs v4",
+    "a": "A30",
+    "v": "Q15",
+    "line": 186
+   },
+   {
+    "file": "HyVee_BrandTracker_W3_QNR_v4_JT.xlsx",
+    "sheet": "Main Qs v4",
+    "a": "B30",
+    "v": "Q15",
+    "line": 187
+   }
+  ],
+  "from": "turn 16",
+  "tok": "Q15",
+  "also": [
+   "summary line 33"
+  ]
+ },
+ {
+  "fid": "f35",
+  "claim": "30 :: - **The data map will actively lie about Q7.** `Q7_1` through `Q7_8` are real variables in the Wave 2 file, so if anything checks her tables 28–30 against the data map instead of the Wave 3 questionnaire, it'll say they're fine.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "A31",
+    "v": "30",
+    "line": 336
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A33",
+    "v": "30",
+    "line": 187
+   }
+  ],
+  "from": "turn 16",
+  "tok": "30",
+  "also": [
+   "summary line 35"
+  ]
+ },
+ {
+  "fid": "f36",
+  "claim": "tvar_loyal :: - **Not being in the questionnaire isn't automatically an error.** `tvar_loyal` and `tvar_dma` are never asked — one's appended from the client's loyalty file, one's derived from ZIP.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "B9",
+    "v": "tvar_loyal",
+    "line": 183
+   },
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Nets + recodes",
+    "a": "A8",
+    "v": "tvar_loyal",
+    "line": 561
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "B23",
+    "v": "tvar_loyal",
+    "line": 127
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Value labels",
+    "a": "A42",
+    "v": "tvar_loyal",
+    "line": 959
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Value labels",
+    "a": "A43",
+    "v": "tvar_loyal",
+    "line": 962
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Value labels",
+    "a": "A44",
+    "v": "tvar_loyal",
+    "line": 965
+   }
+  ],
+  "from": "turn 16",
+  "tok": "tvar_loyal",
+  "also": [
+   "turn 18",
+   "summary line 39"
+  ]
+ },
+ {
+  "fid": "f37",
+  "claim": "tvar_dma :: - **Not being in the questionnaire isn't automatically an error.** `tvar_loyal` and `tvar_dma` are never asked — one's appended from the client's loyalty file, one's derived from ZIP.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "B4",
+    "v": "tvar_dma",
+    "line": 148
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "B22",
+    "v": "tvar_dma",
+    "line": 121
+   }
+  ],
+  "from": "turn 16",
+  "tok": "tvar_dma",
+  "also": [
+   "turn 18",
+   "summary line 39"
+  ]
+ },
+ {
+  "fid": "f38",
+  "claim": "BA7j :: - **No variable-name key exists.** `BA7a`–`BA7j` in the spec must be matched to `BA_7` plus its lettered sub-rows in `Main Qs v4`; `PL2a`–`PL2f` to `PL_2`; `BA5` to `BA_5`; `CP3a`–`CP3g` to `CP_3`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "B27",
+    "v": "BA7j",
+    "line": 309
+   }
+  ],
+  "from": "summary line 32",
+  "tok": "BA7j"
+ },
+ {
+  "fid": "f39",
+  "claim": "PL2f :: - **No variable-name key exists.** `BA7a`–`BA7j` in the spec must be matched to `BA_7` plus its lettered sub-rows in `Main Qs v4`; `PL2a`–`PL2f` to `PL_2`; `BA5` to `BA_5`; `CP3a`–`CP3g` to `CP_3`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "B38",
+    "v": "PL2f",
+    "line": 386
+   }
+  ],
+  "from": "summary line 32",
+  "tok": "PL2f"
+ },
+ {
+  "fid": "f40",
+  "claim": "CP3a :: - **No variable-name key exists.** `BA7a`–`BA7j` in the spec must be matched to `BA_7` plus its lettered sub-rows in `Main Qs v4`; `PL2a`–`PL2f` to `PL_2`; `BA5` to `BA_5`; `CP3a`–`CP3g` to `CP_3`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "B42",
+    "v": "CP3a",
+    "line": 414
+   }
+  ],
+  "from": "summary line 32",
+  "tok": "CP3a"
+ },
+ {
+  "fid": "f41",
+  "claim": "CP3g :: - **No variable-name key exists.** `BA7a`–`BA7j` in the spec must be matched to `BA_7` plus its lettered sub-rows in `Main Qs v4`; `PL2a`–`PL2f` to `PL_2`; `BA5` to `BA_5`; `CP3a`–`CP3g` to `CP_3`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "B48",
+    "v": "CP3g",
+    "line": 456
+   }
+  ],
+  "from": "summary line 32",
+  "tok": "CP3g"
+ },
+ {
+  "fid": "f42",
+  "claim": "CP_3 :: - **No variable-name key exists.** `BA7a`–`BA7j` in the spec must be matched to `BA_7` plus its lettered sub-rows in `Main Qs v4`; `PL2a`–`PL2f` to `PL_2`; `BA5` to `BA_5`; `CP3a`–`CP3g` to `CP_3`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HyVee_BrandTracker_W3_QNR_v4_JT.xlsx",
+    "sheet": "Main Qs v4",
+    "a": "A25",
+    "v": "CP_3",
+    "line": 151
+   }
+  ],
+  "from": "summary line 32",
+  "tok": "CP_3"
+ },
+ {
+  "fid": "f43",
+  "claim": "BA7_summ :: The count is the whole point: the spec has ten (a–j), the questionnaire has eleven — the new item **k, \"Makes it easy to shop online or pick up,\"** is missing from the spec, and must also be added to the `BA7_summ` summary table (row 27 sti",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "B28",
+    "v": "BA7_summ",
+    "line": 316
+   }
+  ],
+  "from": "summary line 34",
+  "tok": "BA7_summ"
+ },
+ {
+  "fid": "f44",
+  "claim": "27 :: The count is the whole point: the spec has ten (a–j), the questionnaire has eleven — the new item **k, \"Makes it easy to shop online or pick up,\"** is missing from the spec, and must also be added to the `BA7_summ` summary table (row 27 sti",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "A28",
+    "v": "27",
+    "line": 315
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A30",
+    "v": "27",
+    "line": 169
+   }
+  ],
+  "from": "summary line 34",
+  "tok": "27"
+ },
+ {
+  "fid": "f45",
+  "claim": "HV_W2_datamap_FINAL_v2.xlsx :: - **Tables 28–30 (Q7 importance battery) must be killed, and the reference file will argue otherwise.** `Q7_1`–`Q7_8` genuinely exist in `HV_W2_datamap_FINAL_v2.xlsx`, because they were fielded in Wave 2.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 35",
+  "tok": "HV_W2_datamap_FINAL_v2.xlsx",
+  "also": [
+   "summary line 41"
+  ]
+ },
+ {
+  "fid": "f46",
+  "claim": "Top3 importance :: - **The `Top3 importance` net on the spec's `Nets + recodes` tab must go with them.** It is carried from the W2 template and points at a question that no longer exists.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Nets + recodes",
+    "a": "A7",
+    "v": "Top3 importance",
+    "line": 558
+   }
+  ],
+  "from": "summary line 36",
+  "tok": "Top3 importance"
+ },
+ {
+  "fid": "f47",
+  "claim": "Screener :: Getting there means joining band labels in the `Quotas` tab to code numbers in the `Screener` tab.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "panel bids W3 comparison.xlsx",
+    "sheet": "LOI + dropoff",
+    "a": "A2",
+    "v": "Screener",
+    "line": 79
+   }
+  ],
+  "from": "summary line 40",
+  "tok": "Screener"
+ },
+ {
+  "fid": "f48",
+  "claim": "Notes :: - **The cause of that is documented only in the reference file, in prose.** `HV_W2_datamap_FINAL_v2.xlsx` → `Notes` tab: \"S1 restructured this wave — 'Under 18' added as code 1.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HyVee_BrandTracker_W3_QNR_v4_JT.xlsx",
+    "sheet": "Q's v3 (old) DO NOT USE",
+    "a": "C1",
+    "v": "NOTES",
+    "line": 235
+   },
+   {
+    "file": "HyVee_BrandTracker_W3_QNR_v4_JT.xlsx",
+    "sheet": "Quotas",
+    "a": "E3",
+    "v": "Notes",
+    "line": 272
+   },
+   {
+    "file": "panel bids W3 comparison.xlsx",
+    "sheet": "W3 bids",
+    "a": "J3",
+    "v": "Notes",
+    "line": 14
+   }
+  ],
+  "from": "summary line 41",
+  "tok": "Notes"
+ },
+ {
+  "fid": "f49",
+  "claim": "S2=2,3 :: - **Banner column C wants flagging, not solving.** Spec has `Female = S2=2,3,4`; the W2 banner copy has `S2=2,3`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "W2 banner (copy)",
+    "a": "C4",
+    "v": "S2=2,3",
+    "line": 615
+   }
+  ],
+  "from": "summary line 42",
+  "tok": "S2=2,3"
+ },
+ {
+  "fid": "f50",
+  "claim": "BA2 :: - **Table 49 is a duplicate of table 11** (both `BA2` aided awareness); the spec's own note asks.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "B12",
+    "v": "BA2",
+    "line": 204
+   },
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "B50",
+    "v": "BA2",
+    "line": 470
+   }
+  ],
+  "from": "summary line 43",
+  "tok": "BA2"
+ },
+ {
+  "fid": "f51",
+  "claim": "49 :: - **Table 49 is a duplicate of table 11** (both `BA2` aided awareness); the spec's own note asks.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "A50",
+    "v": "49",
+    "line": 469
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A52",
+    "v": "49",
+    "line": 301
+   }
+  ],
+  "from": "summary line 43",
+  "tok": "49"
+ },
+ {
+  "fid": "f52",
+  "claim": "BA4_sw :: Table 50 (`BA4_sw`, switching W2 vs W3) is impossible — not a panel — and the analyst already flagged it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "B51",
+    "v": "BA4_sw",
+    "line": 477
+   }
+  ],
+  "from": "summary line 43",
+  "tok": "BA4_sw"
+ },
+ {
+  "fid": "f53",
+  "claim": "41 :: LOI issue\"; the spec has seven CP3 tables (41–47); the actual decision lives on the `LOI + dropoff` tab of `panel bids W3 comparison.xlsx` (the cut options list).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "A42",
+    "v": "41",
+    "line": 413
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A44",
+    "v": "41",
+    "line": 253
+   }
+  ],
+  "from": "summary line 44",
+  "tok": "41"
+ },
+ {
+  "fid": "f54",
+  "claim": "47 :: LOI issue\"; the spec has seven CP3 tables (41–47); the actual decision lives on the `LOI + dropoff` tab of `panel bids W3 comparison.xlsx` (the cut options list).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "A48",
+    "v": "47",
+    "line": 455
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A50",
+    "v": "47",
+    "line": 289
+   }
+  ],
+  "from": "summary line 44",
+  "tok": "47"
+ },
+ {
+  "fid": "f55",
+  "claim": "35 :: - **PL_2 item d is unresolved on both sides** — questionnaire says \"client to confirm wording on item d,\" spec table 35 says `PL - [WORDING TBC] ... waiting on JT`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "A36",
+    "v": "35",
+    "line": 371
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A38",
+    "v": "35",
+    "line": 217
+   }
+  ],
+  "from": "summary line 45",
+  "tok": "35"
+ },
+ {
+  "fid": "f56",
+  "claim": "14 :: - **Silent format problem in the debris**, if anything reaches for it: `W2_timing_export_sept24.csv` has **three header rows** (Qualtrics style), timers exist for only 3 of ~14 pages (`t_scr`, `t_ba7`, `t_demo`), dropouts have blank timer c",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HV W3 banner spec DRAFT PT 3-4.xlsx",
+    "sheet": "Table list",
+    "a": "A15",
+    "v": "14",
+    "line": 224
+   },
+   {
+    "file": "HV_W2_datamap_FINAL_v2.xlsx",
+    "sheet": "Variable list",
+    "a": "A17",
+    "v": "14",
+    "line": 90
+   },
+   {
+    "file": "HyVee_BrandTracker_W3_QNR_v4_JT.xlsx",
+    "sheet": "Brand list",
+    "a": "A15",
+    "v": "14",
+    "line": 409
+   },
+   {
+    "file": "panel bids W3 comparison.xlsx",
+    "sheet": "LOI + dropoff",
+    "a": "C6",
+    "v": "14",
+    "line": 97
+   }
+  ],
+  "from": "summary line 49",
+  "tok": "14"
+ },
+ {
+  "fid": "f57",
+  "claim": "=A2-A1",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "HyVee_BrandTracker_W3_QNR_v4_JT.xlsx",
+    "sheet": "Sheet1",
+    "a": "A3",
+    "v": "=A2-A1",
+    "line": 440,
+    "f": "A2-A1"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=A2-A1"
+ }
+]

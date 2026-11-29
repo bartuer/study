@@ -1,0 +1,20 @@
+{"r":1,"c":1,"v":"shop_ref"}
+{"r":1,"c":2,"v":"shop_ref\u0001v"}
+{"r":1,"c":3,"v":"storeref"}
+{"r":1,"c":4,"v":"storeref\u0001v"}
+{"r":1,"c":5,"v":"shop_date"}
+{"r":1,"c":6,"v":"shop_date\u0001v"}
+{"r":1,"c":7,"v":"quarter"}
+{"r":1,"c":8,"v":"quarter\u0001v"}
+{"r":1,"c":9,"v":"crit"}
+{"r":1,"c":10,"v":"crit\u0001v"}
+{"r":2,"c":1,"v":"50"}
+{"r":2,"c":2,"v":"MS001\u001fMS002\u001fMS003\u001fMS004\u001fMS005\u001fMS006\u001fMS007\u001fMS008\u001fMS009\u001fMS010\u001fMS011\u001fMS012\u001fMS013"}
+{"r":2,"c":3,"v":"25"}
+{"r":2,"c":4,"v":"S01\u001fS02\u001fS03\u001fS04\u001fS05\u001fS06\u001fS07\u001fS08\u001fS09\u001fS10\u001fS11\u001fS12\u001fS13"}
+{"r":2,"c":5,"v":"6"}
+{"r":2,"c":6,"v":"2025-10-14\u001f2025-11-18\u001f2025-12-09\u001f2026-01-20\u001f2026-02-17\u001f2026-03-10"}
+{"r":2,"c":7,"v":"2"}
+{"r":2,"c":8,"v":"Q1-2026\u001fQ4-2025"}
+{"r":2,"c":9,"v":"6"}
+{"r":2,"c":10,"v":"Checkout Speed\u001fCleanliness\u001fGreeting\u001fProblem Resolution\u001fProduct Knowledge\u001fStaff Availability"}

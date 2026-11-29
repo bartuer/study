@@ -1,0 +1,12 @@
+{ "name":   "onedrive",
+  "from":   ["https://learn.microsoft.com/en-us/graph/api/search-query?view=graph-rest-1.0 (POST /search/query, entityTypes driveItem, KQL queryString)",
+             "https://learn.microsoft.com/en-us/graph/search-concept-files (driveItem search; path: KQL restricts to a site/drive url)",
+             "https://learn.microsoft.com/en-us/graph/api/driveitem-get-content?view=graph-rest-1.0 (GET /drives/{drive-id}/items/{item-id}/content -> 302 pre-authenticated url)",
+             "https://learn.microsoft.com/en-us/graph/api/drive-get?view=graph-rest-1.0 (GET /me/drive -> webUrl)",
+             "https://github.com/microsoftgraph/msgraph-sdk-python (search.query.post / drives.by_drive_id.items.by_drive_item_id.content.get)"],
+  "notes":  "106 J. QUERY = a file-name substring, e.g. 'Vulnerability'. Mount first: recipes/onedrive.sh finds names under PURL_ONEDRIVE_MOUNT (default the first /mnt/c/Users/*/OneDrive - Microsoft) and emits file:// urls; no mount (e.g. PURL_ONEDRIVE_MOUNT=/nonexistent, or a non-WSL tier) -> Graph POST /search/query with 'Q path:\"<GET /me/drive .webUrl>\"', name-filtered to the same predicate, url /drives/{d}/items/{i}/content. MEASURED: /me/drive/root/search(q=Vulnerability) does NOT return 'AllUp Vulnerability Details.xlsx' that search/query and the mount both find; the graph token needs Files.Read.All, which the Azure CLI client lacks -- fleet-token-server mints graph with the Office client d3590ed6 (106 J). The search GET below is only for .webUrl; the mount path ignores its body.",
+  "auth":   "graph",
+  "search": { "url": "https://graph.microsoft.com/v1.0/me/drive?$select=webUrl",
+              "items": "recipes/onedrive.sh items" },
+  "fetch":  { "url": "{url}", "ext": "bin" },
+  "rate":   { "parallel": 4, "retry": 3, "delay_ms": 0 } }

@@ -1,0 +1,684 @@
+[
+ {
+  "fid": "f1",
+  "claim": "$400K :: While you do: when the CFO said \"$400K too high,\" what did you actually open first?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "5310 Transportation FY26 - Bieler.pdf",
+    "line": 5
+   },
+   {
+    "file": "FY26 Budget Review_Div40_v7 DRAFT.pptx",
+    "line": 9
+   },
+   {
+    "file": "FY26 Planning Kickoff_CorpFPA_10.9.25.pptx",
+    "line": 96
+   },
+   {
+    "file": "FY26 Planning Kickoff_CorpFPA_10.9.25.pptx",
+    "line": 97
+   }
+  ],
+  "from": "turn 2",
+  "tok": "$400K",
+  "also": [
+   "turn 2",
+   "turn 12"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "3.5 :: And the honest answer is it came from three places: I dropped merit from 3.5% to 3.0% and moved the effective date from January to April, which is most of it; the medical renewal came in at 9.8% versus the 12% placeholder I'd used, which wa",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY26 Budget Review_Div40_v7 DRAFT.pptx",
+    "line": 14
+   },
+   {
+    "file": "FY26 Planning Kickoff_CorpFPA_10.9.25.pptx",
+    "line": 28
+   },
+   {
+    "file": "FY26 Planning Kickoff_CorpFPA_10.9.25.pptx",
+    "line": 95
+   }
+  ],
+  "from": "turn 2",
+  "tok": "3.5"
+ },
+ {
+  "fid": "f3",
+  "claim": "9.8 :: And the honest answer is it came from three places: I dropped merit from 3.5% to 3.0% and moved the effective date from January to April, which is most of it; the medical renewal came in at 9.8% versus the 12% placeholder I'd used, which wa",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2026 Medical Renewal - Div 40.pdf",
+    "line": 3
+   },
+   {
+    "file": "FY26 Budget Review_Div40_v7 DRAFT.pptx",
+    "line": 15
+   }
+  ],
+  "from": "turn 2",
+  "tok": "9.8",
+  "also": [
+   "turn 17",
+   "summary line 69"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "$180K :: And his added rows I don't put in the tab at all — those go on a list I keep for the review meeting, because $180K of shift leads isn't mine to approve.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Copy of FY26 Dept Budget Template_5300_MRodriguez(1).xlsx",
+    "sheet": "Budget Input",
+    "a": "D15",
+    "v": "180000",
+    "line": 156
+   }
+  ],
+  "from": "turn 3",
+  "tok": "$180K"
+ },
+ {
+  "fid": "f5",
+  "claim": "$268K :: Mike's overtime request was $268K against $255K annualized, and I had to go back and ask whether the Saturdays are volume or a staffing gap, because if it's a staffing gap the answer is a headcount req, not overtime.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Book1.xlsx",
+    "sheet": "Sheet",
+    "a": "A2",
+    "v": "268000",
+    "line": 6
+   },
+   {
+    "file": "Copy of FY26 Dept Budget Template_5300_MRodriguez(1).xlsx",
+    "sheet": "Budget Input",
+    "a": "D6",
+    "v": "268000",
+    "line": 28
+   }
+  ],
+  "from": "turn 3",
+  "tok": "$268K",
+  "also": [
+   "turn 4"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "$255K :: Mike's overtime request was $268K against $255K annualized, and I had to go back and ask whether the Saturdays are volume or a staffing gap, because if it's a staffing gap the answer is a headcount req, not overtime.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY26 Budget Build_OPEX_v7.xlsx",
+    "sheet": "5300 Warehouse",
+    "a": "C6",
+    "v": "255000",
+    "line": 3464
+   }
+  ],
+  "from": "turn 3",
+  "tok": "$255K"
+ },
+ {
+  "fid": "f7",
+  "claim": "FY26 Budget Build_OPEX_v6.xlsx :: **Was actually in the folder on the morning of 11/4:** `FY26 Budget Build_OPEX_v6.xlsx` (open — hence the `~$` lock file sitting next to it), `5310 Transportation FY26 - Bieler.pdf`, Mike's `Copy of ...5300_MRodriguez(1).xlsx`, `FY26 Dept B",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "FY26 Budget Build_OPEX_v6.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "FY26 Budget Build_OPEX_v6.xlsx"
+ },
+ {
+  "fid": "f8",
+  "claim": "5310 Transportation FY26 - Bieler.pdf :: **Was actually in the folder on the morning of 11/4:** `FY26 Budget Build_OPEX_v6.xlsx` (open — hence the `~$` lock file sitting next to it), `5310 Transportation FY26 - Bieler.pdf`, Mike's `Copy of ...5300_MRodriguez(1).xlsx`, `FY26 Dept B",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "5310 Transportation FY26 - Bieler.pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "5310 Transportation FY26 - Bieler.pdf"
+ },
+ {
+  "fid": "f9",
+  "claim": "FY26 Dept Budget Template_5320 Receiving.xlsx :: **Was actually in the folder on the morning of 11/4:** `FY26 Budget Build_OPEX_v6.xlsx` (open — hence the `~$` lock file sitting next to it), `5310 Transportation FY26 - Bieler.pdf`, Mike's `Copy of ...5300_MRodriguez(1).xlsx`, `FY26 Dept B",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "FY26 Dept Budget Template_5320 Receiving.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "FY26 Dept Budget Template_5320 Receiving.xlsx",
+  "also": [
+   "turn 13"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "Copy of Copy of FY26 Dept Budget Template_5330 REVISED 11-3.xlsx :: **Was actually in the folder on the morning of 11/4:** `FY26 Budget Build_OPEX_v6.xlsx` (open — hence the `~$` lock file sitting next to it), `5310 Transportation FY26 - Bieler.pdf`, Mike's `Copy of ...5300_MRodriguez(1).xlsx`, `FY26 Dept B",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Copy of Copy of FY26 Dept Budget Template_5330 REVISED 11-3.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Copy of Copy of FY26 Dept Budget Template_5330 REVISED 11-3.xlsx"
+ },
+ {
+  "fid": "f11",
+  "claim": "FY26 Dept Budget TEMPLATE.xlsx :: **Was actually in the folder on the morning of 11/4:** `FY26 Budget Build_OPEX_v6.xlsx` (open — hence the `~$` lock file sitting next to it), `5310 Transportation FY26 - Bieler.pdf`, Mike's `Copy of ...5300_MRodriguez(1).xlsx`, `FY26 Dept B",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "FY26 Dept Budget TEMPLATE.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "FY26 Dept Budget TEMPLATE.xlsx"
+ },
+ {
+  "fid": "f12",
+  "claim": "Headcount roster 10-6-25.xlsx :: **Was actually in the folder on the morning of 11/4:** `FY26 Budget Build_OPEX_v6.xlsx` (open — hence the `~$` lock file sitting next to it), `5310 Transportation FY26 - Bieler.pdf`, Mike's `Copy of ...5300_MRodriguez(1).xlsx`, `FY26 Dept B",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Headcount roster 10-6-25.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Headcount roster 10-6-25.xlsx"
+ },
+ {
+  "fid": "f13",
+  "claim": "SmartList Export (2).xlsx :: **Was actually in the folder on the morning of 11/4:** `FY26 Budget Build_OPEX_v6.xlsx` (open — hence the `~$` lock file sitting next to it), `5310 Transportation FY26 - Bieler.pdf`, Mike's `Copy of ...5300_MRodriguez(1).xlsx`, `FY26 Dept B",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "SmartList Export (2).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "SmartList Export (2).xlsx",
+  "also": [
+   "turn 13"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "2026 Medical Renewal - Div 40.pdf :: **Was actually in the folder on the morning of 11/4:** `FY26 Budget Build_OPEX_v6.xlsx` (open — hence the `~$` lock file sitting next to it), `5310 Transportation FY26 - Bieler.pdf`, Mike's `Copy of ...5300_MRodriguez(1).xlsx`, `FY26 Dept B",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "2026 Medical Renewal - Div 40.pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "2026 Medical Renewal - Div 40.pdf",
+  "also": [
+   "turn 13"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "Book1.xlsx :: **Was actually in the folder on the morning of 11/4:** `FY26 Budget Build_OPEX_v6.xlsx` (open — hence the `~$` lock file sitting next to it), `5310 Transportation FY26 - Bieler.pdf`, Mike's `Copy of ...5300_MRodriguez(1).xlsx`, `FY26 Dept B",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Book1.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Book1.xlsx",
+  "also": [
+   "turn 12"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "FY25 Budget v9 FINAL (loaded to GP).xlsx :: **Was actually in the folder on the morning of 11/4:** `FY26 Budget Build_OPEX_v6.xlsx` (open — hence the `~$` lock file sitting next to it), `5310 Transportation FY26 - Bieler.pdf`, Mike's `Copy of ...5300_MRodriguez(1).xlsx`, `FY26 Dept B",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "FY25 Budget v9 FINAL (loaded to GP).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "FY25 Budget v9 FINAL (loaded to GP).xlsx"
+ },
+ {
+  "fid": "f17",
+  "claim": "Copy of FY26 Dept Budget Template_5300_MRodriguez(1).xlsx :: **Neither — pending work, not part of this one:** `Copy of FY26 Dept Budget Template_5300_MRodriguez(1).xlsx`, `FY26 Dept Budget Template_5320 Receiving.xlsx`, and the 5330 one.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Copy of FY26 Dept Budget Template_5300_MRodriguez(1).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Copy of FY26 Dept Budget Template_5300_MRodriguez(1).xlsx"
+ },
+ {
+  "fid": "f18",
+  "claim": "5330 :: **Neither — pending work, not part of this one:** `Copy of FY26 Dept Budget Template_5300_MRodriguez(1).xlsx`, `FY26 Dept Budget Template_5320 Receiving.xlsx`, and the 5330 one.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY25 Budget v9 FINAL (loaded to GP).xlsx",
+    "sheet": "Summary",
+    "a": "A12",
+    "v": "5330",
+    "line": 46
+   },
+   {
+    "file": "Headcount roster 10-6-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "C20",
+    "v": "5330",
+    "line": 152
+   }
+  ],
+  "from": "turn 13",
+  "tok": "5330"
+ },
+ {
+  "fid": "f19",
+  "claim": "$1,740,000 :: What I actually do: I look at whether the total moved by roughly what I expected — I'd guessed 5310 comes in around $1.8M against $1,740,000 last year, so if v6's total jumps by $1.8M and change, nothing's obviously broken.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY25 Budget v9 FINAL (loaded to GP).xlsx",
+    "sheet": "Summary",
+    "a": "D10",
+    "v": "1740000",
+    "line": 39
+   }
+  ],
+  "from": "turn 14",
+  "tok": "$1,740,000",
+  "also": [
+   "turn 17",
+   "summary line 93"
+  ]
+ },
+ {
+  "fid": "f20",
+  "claim": "$130K :: If I'd keyed R-116 twice, the only thing that catches it is me noticing that transportation looks $130K heavier than it should.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "5310 Transportation FY26 - Bieler.pdf",
+    "line": 3
+   },
+   {
+    "file": "5310 Transportation FY26 - Bieler.pdf",
+    "line": 5
+   }
+  ],
+  "from": "turn 14",
+  "tok": "$130K"
+ },
+ {
+  "fid": "f21",
+  "claim": "$23M :: I put it into the Q3 reforecast, absorbed it, and moved on, because by August it's a rounding error in a $23M number and raising it means explaining that the FY25 budget had a hole in it since January.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "5310 Transportation FY26 - Bieler.pdf",
+    "line": 5
+   }
+  ],
+  "from": "turn 15",
+  "tok": "$23M",
+  "also": [
+   "summary line 63"
+  ]
+ },
+ {
+  "fid": "f22",
+  "claim": "$4.10 :: All the things you've told me — the page 1 vs page 2 rounding, the $4.10 vs $3.65, the capex trucks, REDO AFTER 5310, the washout contract — do **not** go in the prompt.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "5310 Transportation FY26 - Bieler.pdf",
+    "line": 3
+   },
+   {
+    "file": "5310 Transportation FY26 - Bieler.pdf",
+    "line": 7
+   },
+   {
+    "file": "EMAIL THREADS - typed out for you, these are not files on my drive.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 16",
+  "tok": "$4.10",
+  "also": [
+   "turn 16"
+  ]
+ },
+ {
+  "fid": "f23",
+  "claim": "$3.65 :: All the things you've told me — the page 1 vs page 2 rounding, the $4.10 vs $3.65, the capex trucks, REDO AFTER 5310, the washout contract — do **not** go in the prompt.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "EMAIL THREADS - typed out for you, these are not files on my drive.txt",
+    "line": 3
+   },
+   {
+    "file": "FY26 Budget Review_Div40_v7 DRAFT.pptx",
+    "line": 27
+   }
+  ],
+  "from": "turn 16",
+  "tok": "$3.65",
+  "also": [
+   "turn 16",
+   "turn 17",
+   "summary line 58",
+   "summary line 61",
+   "summary line 62"
+  ]
+ },
+ {
+  "fid": "f24",
+  "claim": "$3.98 :: **Fuel is at $4.10 and mine is $3.65**, so his fuel has to be restated down by that ratio; and he's not wrong that the fleet card ran $3.98 through September, so my number may be the wrong one.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "5310 Transportation FY26 - Bieler.pdf",
+    "line": 7
+   },
+   {
+    "file": "EMAIL THREADS - typed out for you, these are not files on my drive.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 16",
+  "tok": "$3.98",
+  "also": [
+   "turn 17",
+   "summary line 60"
+  ]
+ },
+ {
+  "fid": "f25",
+  "claim": "$148K :: For my notes, the things deliberately kept out of the prompt: page 1 and page 2 of Ron's PDF disagree by ~$4K (monthly view rounds; page 2 annual buildup is the one to use); his fuel is priced at $4.10/gal against the assumptions tab's $3.6",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "5310 Transportation FY26 - Bieler.pdf",
+    "line": 5
+   },
+   {
+    "file": "FY26 Planning Kickoff_CorpFPA_10.9.25.pptx",
+    "line": 95
+   }
+  ],
+  "from": "turn 17",
+  "tok": "$148K",
+  "also": [
+   "summary line 63",
+   "summary line 94"
+  ]
+ },
+ {
+  "fid": "f26",
+  "claim": "1,795,680 :: Page 2 is the annual route buildup and is the authoritative total (1,795,680).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "5310 recut JT.xlsx",
+    "sheet": "recut",
+    "a": "G19",
+    "v": "1795680",
+    "line": 111
+   }
+  ],
+  "from": "summary line 57",
+  "tok": "1,795,680"
+ },
+ {
+  "fid": "f27",
+  "claim": "62100 Fuel :: - **Fuel is split across two rows on the target tab**: `62100 Fuel` (CC 5310, Ron's routes) and",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "5310 recut JT.xlsx",
+    "sheet": "recut",
+    "a": "A33",
+    "v": "62100 Fuel",
+    "line": 128
+   }
+  ],
+  "from": "summary line 73",
+  "tok": "62100 Fuel"
+ },
+ {
+  "fid": "f28",
+  "claim": "$34,000 :: `62100 Fuel - yard/vans` (CC 5300, $34,000, already populated).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY26 Budget Build_OPEX_v6.xlsx",
+    "sheet": "5300 Warehouse",
+    "a": "D19",
+    "v": "34000",
+    "line": 3561
+   }
+  ],
+  "from": "summary line 74",
+  "tok": "$34,000"
+ },
+ {
+  "fid": "f29",
+  "claim": "$20K :: 61200 R&M - Bldg which is Mike's and already filled with the March dock-door $20K spike).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "2026 Medical Renewal - Div 40.pdf",
+    "line": 3
+   },
+   {
+    "file": "5310 Transportation FY26 - Bieler.pdf",
+    "line": 5
+   },
+   {
+    "file": "FY26 Planning Kickoff_CorpFPA_10.9.25.pptx",
+    "line": 94
+   }
+  ],
+  "from": "summary line 77",
+  "tok": "$20K"
+ },
+ {
+  "fid": "f30",
+  "claim": "=SUM(F5:F24) :: - **Do not insert rows.** The TOTAL row sums a fixed range (`=SUM(F5:F24)`); the analyst has broken a",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "FY26 Budget Build_OPEX_v6.xlsx",
+    "sheet": "5300 Warehouse",
+    "a": "F25",
+    "v": "=SUM(F5:F24)",
+    "line": 3666,
+    "f": "SUM(F5:F24)"
+   }
+  ],
+  "from": "summary line 83",
+  "tok": "=SUM(F5:F24)"
+ },
+ {
+  "fid": "f31",
+  "claim": "5320 :: - **Cost-center granularity must survive.** The tab carries a `CC` column (5300 / 5310 / 5320 / all);",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY25 Budget v9 FINAL (loaded to GP).xlsx",
+    "sheet": "Summary",
+    "a": "A11",
+    "v": "5320",
+    "line": 41
+   },
+   {
+    "file": "Headcount roster 10-6-25.xlsx",
+    "sheet": "Sheet1",
+    "a": "C6",
+    "v": "5320",
+    "line": 26
+   }
+  ],
+  "from": "summary line 89",
+  "tok": "5320"
+ },
+ {
+  "fid": "f32",
+  "claim": "5300 Warehouse :: the workbook has 4 header rows before the header row at row 4; sheet name is `5300 Warehouse`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FY26 Budget Build_OPEX_v7.xlsx",
+    "sheet": "5300 Warehouse",
+    "a": "A1",
+    "v": "5300 Warehouse",
+    "line": 3424
+   }
+  ],
+  "from": "summary line 96",
+  "tok": "5300 Warehouse"
+ },
+ {
+  "fid": "f33",
+  "claim": "=B4/B3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FY26 Budget Build_OPEX_v6.xlsx",
+    "sheet": "Sheet1",
+    "a": "B5",
+    "v": "=B4/B3",
+    "line": 4327,
+    "f": "B4/B3"
+   },
+   {
+    "file": "FY26 Budget Build_OPEX_v7.xlsx",
+    "sheet": "Sheet1",
+    "a": "B5",
+    "v": "=B4/B3",
+    "line": 4310,
+    "f": "B4/B3"
+   }
+  ],
+  "from": "tool_call 4",
+  "tok": "=B4/B3",
+  "also": [
+   "tool_call 22"
+  ]
+ },
+ {
+  "fid": "f34",
+  "claim": "=B9*B7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FY26 Budget Build_OPEX_v6.xlsx",
+    "sheet": "Sheet1",
+    "a": "B10",
+    "v": "=B9*B7",
+    "line": 4333,
+    "f": "B9*B7"
+   },
+   {
+    "file": "FY26 Budget Build_OPEX_v7.xlsx",
+    "sheet": "Sheet1",
+    "a": "B10",
+    "v": "=B9*B7",
+    "line": 4316,
+    "f": "B9*B7"
+   }
+  ],
+  "from": "tool_call 4",
+  "tok": "=B9*B7",
+  "also": [
+   "tool_call 22"
+  ]
+ },
+ {
+  "fid": "f35",
+  "claim": "=A2-A3",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Book1.xlsx",
+    "sheet": "Sheet",
+    "a": "A4",
+    "v": "=A2-A3",
+    "line": 12,
+    "f": "A2-A3"
+   }
+  ],
+  "from": "tool_call 24",
+  "tok": "=A2-A3"
+ },
+ {
+  "fid": "f36",
+  "claim": "=A2/A3-1",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Book1.xlsx",
+    "sheet": "Sheet",
+    "a": "A5",
+    "v": "=A2/A3-1",
+    "line": 15,
+    "f": "A2/A3-1"
+   }
+  ],
+  "from": "tool_call 24",
+  "tok": "=A2/A3-1"
+ },
+ {
+  "fid": "f37",
+  "claim": "=E3-E2",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Book1.xlsx",
+    "sheet": "Sheet",
+    "a": "E4",
+    "v": "=E3-E2",
+    "line": 14,
+    "f": "E3-E2"
+   }
+  ],
+  "from": "tool_call 24",
+  "tok": "=E3-E2"
+ }
+]

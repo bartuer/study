@@ -1,0 +1,247 @@
+[
+ {
+  "tok": "F1/F2",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "600",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "578",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "322",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "790",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "21",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "55",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "790",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "915",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "790",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sixmile Cattle grazing plan OLD.xlsx",
+  "from": "turn 19",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=C5*D5",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,428",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "224",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "230",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "915",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "913",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "790",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "175",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "55",
+  "from": "summary line 62",
+  "why": "unresolved"
+ },
+ {
+  "tok": "40",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5.5",
+  "from": "summary line 65",
+  "why": "unresolved"
+ },
+ {
+  "tok": "utilization 8-19-21",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "70",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "80",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "45",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,380",
+  "from": "summary line 69",
+  "why": "unresolved"
+ },
+ {
+  "tok": "578",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "578",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "322",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Hinderliter",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Deaver",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "224",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "230",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "224",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "230",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "F1/F2",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G5:G14)",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(H5:H14)",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ }
+]

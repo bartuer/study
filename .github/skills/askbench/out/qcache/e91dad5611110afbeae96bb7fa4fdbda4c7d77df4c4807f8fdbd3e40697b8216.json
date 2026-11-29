@@ -1,0 +1,30 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f3",
+    "f7",
+    "f8"
+   ],
+   "query": "My director just called out for tonight and I've got a football remote pulling out at 4:15 plus a 6 and a 10 to crew. Who do I have who can direct or TD that isn't already on the game, and how much overtime am I in if I use them?",
+   "why": "Tests that the system recognizes the live workbook (f3), understands this is a who-can-physically-be-here-by-4:15 availability question (f7), and that OT calculation comes second after finding available people (f8)."
+  },
+  {
+   "fids": [
+    "f3",
+    "f7"
+   ],
+   "query": "Who's available to direct tonight who isn't on the football remote?",
+   "why": "Tests recognition of the correct workbook (f3) and understanding that availability means not already assigned to the game, not just 'OFF' status (f7)."
+  },
+  {
+   "fids": [
+    "f3",
+    "f8",
+    "f9"
+   ],
+   "query": "If I pull someone in to cover the director callout tonight, how much OT am I looking at?",
+   "why": "Tests use of the correct workbook (f3), understanding that OT calculation is secondary to staffing (f8), and that HRS column shows intent not actuals (f9)."
+  }
+ ]
+}

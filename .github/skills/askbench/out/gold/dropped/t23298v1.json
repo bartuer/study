@@ -1,0 +1,157 @@
+[
+ {
+  "tok": "$20,000",
+  "from": "turn 1",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "$50,000",
+  "from": "turn 1",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "0396",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0399",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$5,000",
+  "from": "turn 8",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "$7,500",
+  "from": "turn 11",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "0419",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$35,000",
+  "from": "turn 14",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0419",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$35,000",
+  "from": "turn 16",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "30",
+  "from": "turn 16",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "30",
+  "from": "turn 17",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "CF-25-0419",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0419",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0394",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$35,000",
+  "from": "summary line 85",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "2025 Apps",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2024 (do not use)",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Phone list",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "17",
+  "from": "summary line 88",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "N30",
+  "from": "summary line 90",
+  "why": "ambiguous:35"
+ },
+ {
+  "tok": "30",
+  "from": "summary line 90",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "$20k",
+  "from": "summary line 92",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "0389",
+  "from": "summary line 107",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0390",
+  "from": "summary line 108",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0389",
+  "from": "summary line 112",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(O2:O14)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ }
+]

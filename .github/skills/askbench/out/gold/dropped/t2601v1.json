@@ -1,0 +1,277 @@
+[
+ {
+  "tok": "12",
+  "from": "turn 7",
+  "why": "ambiguous:17"
+ },
+ {
+  "tok": "086310",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "086900",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "087251 — LAST # USED - AS 12/23 2:15pm",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "087255",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "087256",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "087260",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "086749",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "086749",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "086749",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "087251",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "086749",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Doc No",
+  "from": "turn 17",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "PENDING TRAY",
+  "from": "turn 17",
+  "why": "ambiguous:42"
+ },
+ {
+  "tok": "86318",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15",
+  "from": "turn 17",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "11",
+  "from": "turn 17",
+  "why": "ambiguous:23"
+ },
+ {
+  "tok": "2024 Log",
+  "from": "summary line 54",
+  "why": "unresolved"
+ },
+ {
+  "tok": "087251",
+  "from": "summary line 55",
+  "why": "unresolved"
+ },
+ {
+  "tok": "087252",
+  "from": "summary line 55",
+  "why": "unresolved"
+ },
+ {
+  "tok": "087255",
+  "from": "summary line 55",
+  "why": "unresolved"
+ },
+ {
+  "tok": "087255",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "086749",
+  "from": "summary line 59",
+  "why": "unresolved"
+ },
+ {
+  "tok": "087256",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "087252",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "dup of 086310??",
+  "from": "summary line 68",
+  "why": "unresolved"
+ },
+ {
+  "tok": "086308 — VOID - stamper double fed",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "087241 — VOID",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Doc No",
+  "from": "summary line 78",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "86318",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2024 Log",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2023 Log",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Filed In = \"PENDING TRAY\"",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Project",
+  "from": "summary line 86",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "Q3 backlog",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 backlog",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 92",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CODES",
+  "from": "summary line 95",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2025 Log",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "213",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "767",
+  "from": "summary line 100",
+  "why": "unresolved"
+ },
+ {
+  "tok": "086750",
+  "from": "summary line 102",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Doc No",
+  "from": "summary line 108",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "15",
+  "from": "summary line 111",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "11",
+  "from": "summary line 111",
+  "why": "ambiguous:23"
+ },
+ {
+  "tok": "~$DocLog_2024.xlsx",
+  "from": "summary line 115",
+  "why": "unresolved"
+ }
+]

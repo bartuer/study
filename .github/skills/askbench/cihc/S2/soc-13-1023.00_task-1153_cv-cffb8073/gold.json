@@ -1,0 +1,77 @@
+[
+ {
+  "qid": "s2",
+  "query": "Build one sheet comparing the price of MSC part 09348852 (list and current agreement price -- not the proposed price) across the price agreements across all documents",
+  "sql": "SELECT 'CPA-118844-R2 signed 8-19-24.pdf' AS document, 'cpa_118844_r2_signed_8_19_24_pdf' AS tbl, rowid AS _row, \"msc_part_no\" AS label, \"list\" AS \"List\", \"contract\" AS \"Price\" FROM \"cpa_118844_r2_signed_8_19_24_pdf\" WHERE rowid = 1\nUNION ALL\nSELECT 'MSC Price Agreement 25-26 (rec''d 6-12).pdf' AS document, 'msc_price_agreement_25_26_rec_d_6_12_pdf' AS tbl, rowid AS _row, \"msc_part_no\" AS label, \"list\" AS \"List\", \"current\" AS \"Price\" FROM \"msc_price_agreement_25_26_rec_d_6_12_pdf\" WHERE rowid = 1\nORDER BY document",
+  "files": [
+   "CPA-118844-R2 signed 8-19-24.pdf",
+   "MSC Price Agreement 25-26 (rec'd 6-12).pdf"
+  ],
+  "tables": [
+   "cpa_118844_r2_signed_8_19_24_pdf",
+   "msc_price_agreement_25_26_rec_d_6_12_pdf"
+  ],
+  "rows": [
+   {
+    "document": "CPA-118844-R2 signed 8-19-24.pdf",
+    "tbl": "cpa_118844_r2_signed_8_19_24_pdf",
+    "_row": 1,
+    "label": "09348852",
+    "List": 3.12,
+    "Price": 1.87
+   },
+   {
+    "document": "MSC Price Agreement 25-26 (rec'd 6-12).pdf",
+    "tbl": "msc_price_agreement_25_26_rec_d_6_12_pdf",
+    "_row": 1,
+    "label": "09348852",
+    "List": 3.12,
+    "Price": 1.87
+   }
+  ],
+  "addr": [
+   {
+    "file": "CPA-118844-R2 signed 8-19-24.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 1,
+    "v": "09348852"
+   },
+   {
+    "file": "CPA-118844-R2 signed 8-19-24.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 4,
+    "v": "3.12"
+   },
+   {
+    "file": "CPA-118844-R2 signed 8-19-24.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 5,
+    "v": "1.87"
+   },
+   {
+    "file": "MSC Price Agreement 25-26 (rec'd 6-12).pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 1,
+    "v": "09348852"
+   },
+   {
+    "file": "MSC Price Agreement 25-26 (rec'd 6-12).pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 4,
+    "v": "3.12"
+   },
+   {
+    "file": "MSC Price Agreement 25-26 (rec'd 6-12).pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 5,
+    "v": "1.87"
+   }
+  ]
+ }
+]

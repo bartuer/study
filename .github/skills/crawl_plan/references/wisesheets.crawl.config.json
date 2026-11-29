@@ -1,0 +1,31 @@
+{
+  "_comment": [
+    "Next.js shape: SEO sitemap rejected; two server-rendered documentation islands split by heading."
+  ],
+  "vendor": "wisesheets",
+  "base_url": "https://www.wisesheets.io",
+  "discovery": {
+    "mode": "crawl"
+  },
+  "seeds": [
+    "https://www.wisesheets.io/pages/docs",
+    "https://www.wisesheets.io/available-data"
+  ],
+  "include_url_patterns": [
+    "^https://www\\.wisesheets\\.io/(?:pages/docs|available-data)$"
+  ],
+  "default_category": "pages",
+  "fetch_workers": 2,
+  "content_selectors": [
+    "article",
+    "div[class*=\"contentWrapper\"]",
+    "body"
+  ],
+  "split_rules": [
+    {
+      "match": "/(?:pages/docs|available-data)$",
+      "heading_level": 2
+    }
+  ],
+  "user_agent": "SymbolicSkillGenerator/1.0 (documentation crawler; contact: repository maintainers)"
+}

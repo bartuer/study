@@ -1,0 +1,117 @@
+[
+ {
+  "tok": "90",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14",
+  "from": "turn 7",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "100124",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "101324",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "17,673",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4471",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4471",
+  "from": "summary line 46",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10-01 to 10-05",
+  "from": "summary line 48",
+  "why": "unresolved"
+ },
+ {
+  "tok": ",,TOTAL RECEIPTS:,26,30582,30570,-12",
+  "from": "summary line 50",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10-01 to 10-05",
+  "from": "summary line 51",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10-7 to 10-11",
+  "from": "summary line 51",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SEPT",
+  "from": "summary line 52",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OSD LOG",
+  "from": "summary line 52",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C4:C{r-1})",
+  "from": "tool_call 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C4:C{r-1})",
+  "from": "tool_call 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F5:F{r-1})",
+  "from": "tool_call 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G5:G{r-1})",
+  "from": "tool_call 14",
+  "why": "unresolved"
+ }
+]

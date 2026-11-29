@@ -1,0 +1,19 @@
+{
+ "questions": [
+  {
+   "query": "For every critical task in the trace file, show me the hazard ID and the matching task analysis step text from the AMB-200 task analysis, plus the harm and severity from each side so I can see where they disagree.",
+   "sql": "SELECT tr.rowid AS _row_tr, ta.rowid AS _row_ta, tr.observed_event_hf, tr.task_analysis_step, tr.hazard_id_jama, tr.harm, tr.hf_severity, tr.qa_severity, ta.step, ta.jama_id, ta.task_step, ta.potential_harm, ta.sev_1_5 FROM use_error_to_hazard_trace_hf_2431_mcole_template_mr_filled_12_08_xlsx_trace tr JOIN amb_200_use_related_task_analysis_rev4_working_xlsx_task_analysis ta ON replace(replace(upper(trim(tr.task_analysis_step)),' ',''),'STEP','') LIKE '%'||trim(ta.step)||'%' WHERE tr.hazard_id_jama IS NOT NULL AND trim(tr.hazard_id_jama) <> '' ORDER BY ta.step LIMIT 200",
+   "why": "Trace sheet's 'Task analysis step' is a free-text reference into the AMB-200 Task Analysis step numbers; neither file alone pairs hazard IDs with task step wording and both severity ratings."
+  },
+  {
+   "query": "Which task analysis steps in the AMB-200 workbook are named as the task analysis step for a traced hazard but carry a severity that doesn't match the HF severity recorded in the trace file?",
+   "sql": "SELECT ta.rowid AS _row_ta, tr.rowid AS _row_tr, ta.step, ta.jama_id, ta.task_step, ta.sev_1_5, tr.hazard_id_jama, tr.hf_severity, tr.qa_severity, tr.observed_event_hf FROM amb_200_use_related_task_analysis_rev4_working_xlsx_task_analysis ta JOIN use_error_to_hazard_trace_hf_2431_mcole_template_mr_filled_12_08_xlsx_trace tr ON replace(replace(upper(trim(tr.task_analysis_step)),' ',''),'STEP','') LIKE '%'||trim(ta.step)||'%' WHERE trim(coalesce(ta.sev_1_5,'')) <> trim(coalesce(tr.hf_severity,'')) ORDER BY ta.step LIMIT 200",
+   "why": "Requires joining trace rows to the task analysis by step reference and comparing severity columns that live in different files."
+  },
+  {
+   "query": "Cross the critical tasks from the trace file against the F2 report's participants so I can see which hazard IDs each nurse and caregiver would be tested on \u2014 just the task, hazard ID, participant ID and group, nothing filled in yet.",
+   "sql": "SELECT tr.rowid AS _row_tr, p.rowid AS _row_p, tr.task_analysis_step, tr.hazard_id_jama, tr.observed_event_hf, p.id, p.group, p.role_setting FROM use_error_to_hazard_trace_hf_2431_mcole_template_mr_filled_12_08_xlsx_trace tr JOIN hf_2431_formative2_report_signed_docx_appendix_a_participants p WHERE trim(coalesce(tr.hazard_id_jama,'')) <> '' ORDER BY tr.hazard_id_jama, p.id LIMIT 200",
+   "why": "Builds the session grid by crossing trace-file critical tasks with the F2 report participant roster; neither file holds both tasks and participants."
+  }
+ ]
+}

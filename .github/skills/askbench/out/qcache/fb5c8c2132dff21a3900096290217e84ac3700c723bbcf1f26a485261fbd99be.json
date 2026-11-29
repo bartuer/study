@@ -1,0 +1,44 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f2",
+    "f3",
+    "f12",
+    "f13",
+    "f14",
+    "f15",
+    "f19",
+    "f22",
+    "f23",
+    "f24"
+   ],
+   "query": "Process the March export the same way as Feb25",
+   "why": "Tests recognizing that 'the export' refers to ControlledSubstanceDispensing_20250401_1032.xlsx (f2), processing into CS Review 2024.xlsx (f3), using the newer Feb25 column schema (f12-f15), and handling export quirks like footer rows (f19, f22) and text dates (f23, f24)."
+  },
+  {
+   "fids": [
+    "f2",
+    "f3",
+    "f21",
+    "f12",
+    "f13",
+    "f14",
+    "f15"
+   ],
+   "query": "the export file is in the folder, do March like you did for February",
+   "why": "Tests file identification (f2: the export is ControlledSubstanceDispensing_20250401_1032.xlsx), target workbook handling (f3, f21: CS Review 2024.xlsx with its quirks), and replicating the Feb25 column structure (f12-f15)."
+  },
+  {
+   "fids": [
+    "f2",
+    "f3",
+    "f19",
+    "f22",
+    "f30"
+   ],
+   "query": "same process as Feb25 for the March data, the export's ready",
+   "why": "Tests recognizing the March export file (f2), copying to the review workbook (f3), excluding footer rows (f19, f22), and handling the Early column calculation issue (f30) that affects sorting."
+  }
+ ]
+}

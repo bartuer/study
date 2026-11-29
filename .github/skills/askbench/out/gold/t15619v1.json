@@ -1,0 +1,767 @@
+[
+ {
+  "fid": "f1",
+  "claim": "GW_Levels_MASTER_v3.xlsx :: **`GW_Levels_MASTER_v3.xlsx`** — this is the workbook I actually work in.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "GW_Levels_MASTER_v3.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 1",
+  "tok": "GW_Levels_MASTER_v3.xlsx",
+  "also": [
+   "turn 14",
+   "turn 17"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "19S/15E-09J001 :: The `Fall2025` tab has rows the CSV doesn't have — Silva Dairy (locked gate) isn't in the export at all, and the SWN in row 9 of the tab is `19S/15E-09J001` where the CSV has `3400121`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Fall2025_field_sheets.xlsx",
+    "sheet": "Day 3-4",
+    "a": "A34",
+    "v": "19S/15E-09J001",
+    "line": 299
+   },
+   {
+    "file": "GW_Levels_MASTER_v3 - Copy.xlsx",
+    "sheet": "Fall2025",
+    "a": "A63",
+    "v": "19S/15E-09J001",
+    "line": 599
+   },
+   {
+    "file": "GW_Levels_MASTER_v3 - Copy.xlsx",
+    "sheet": "Well Info",
+    "a": "A63",
+    "v": "19S/15E-09J001",
+    "line": 2589
+   },
+   {
+    "file": "GW_Levels_MASTER_v3.xlsx",
+    "sheet": "Fall2025",
+    "a": "A63",
+    "v": "19S/15E-09J001",
+    "line": 599
+   },
+   {
+    "file": "GW_Levels_MASTER_v3.xlsx",
+    "sheet": "Well Info",
+    "a": "A63",
+    "v": "19S/15E-09J001",
+    "line": 2589
+   }
+  ],
+  "from": "turn 2",
+  "tok": "19S/15E-09J001",
+  "also": [
+   "turn 2",
+   "summary line 99"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "3400121 :: The `Fall2025` tab has rows the CSV doesn't have — Silva Dairy (locked gate) isn't in the export at all, and the SWN in row 9 of the tab is `19S/15E-09J001` where the CSV has `3400121`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AnnualReport_WY2024_GWL_upload_FINAL_v2.csv",
+    "line": 512
+   },
+   {
+    "file": "DWR_upload_errors_20250401.txt",
+    "line": 3
+   },
+   {
+    "file": "GW_Fall2025_FieldMaps_export_10Oct.csv",
+    "line": 1064
+   }
+  ],
+  "from": "turn 2",
+  "tok": "3400121",
+  "also": [
+   "turn 2",
+   "turn 17",
+   "summary line 98"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "Chowchilla_boundary_wells_Fall2025.xlsx :: `Chowchilla_boundary_wells_Fall2025.xlsx` is the neighbor's file as it actually arrived — one unnamed sheet, a title row and a caveat row above the headers so nothing lines up with anything, ALL CAPS headers that are different from last yea",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Chowchilla_boundary_wells_Fall2025.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 5",
+  "tok": "Chowchilla_boundary_wells_Fall2025.xlsx",
+  "also": [
+   "turn 14"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "use_in_contour :: Note what's in the `use_in_contour` column: that's me, by hand, every event, deciding which points belong on the upper-aquifer map.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "contour_input_Fall2025_upper.csv",
+    "line": 299
+   }
+  ],
+  "from": "turn 7",
+  "tok": "use_in_contour"
+ },
+ {
+  "fid": "f6",
+  "claim": "GW_Levels_2015-2020_ARCHIVE.xls :: I had to go back into the master workbook event tab by event tab to get the DTW, and those tabs change headers partway back, and five years takes you past 2020 into an older file — `GW_Levels_2015-2020_ARCHIVE.xls`, still in the old format,",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "GW_Levels_2015-2020_ARCHIVE.xls",
+    "line": 2
+   }
+  ],
+  "from": "turn 8",
+  "tok": "GW_Levels_2015-2020_ARCHIVE.xls",
+  "also": [
+   "turn 14",
+   "turn 17"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "64 :: `Fall2025` and `Spring2025` on the current template, `Fall2024` on the old one keyed to Local ID with no state well number column at all, `Q3_2023_old_DONOTUSE`, `Well Info` (64 rows including the two destroyed wells), and the surveyor's 14",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "GW_Levels_MASTER_v3 - Copy.xlsx",
+    "sheet": "Q3_2023_old_DONOTUSE",
+    "a": "D4",
+    "v": "64",
+    "line": 1698
+   },
+   {
+    "file": "GW_Levels_MASTER_v3.xlsx",
+    "sheet": "Q3_2023_old_DONOTUSE",
+    "a": "D4",
+    "v": "64",
+    "line": 1698
+   }
+  ],
+  "from": "turn 13",
+  "tok": "64",
+  "also": [
+   "summary line 88"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "Hydrographs_AnnualReport.xlsx :: - **`Hydrographs_AnnualReport.xlsx`** — AllData is 728 rows, not the 370 I said earlier; that was the trimmed version I showed you. 33 RMS wells, semiannual back to 2015, still keyed on Local ID, still has the two Solinst rows that shouldn'",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Hydrographs_AnnualReport.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Hydrographs_AnnualReport.xlsx",
+  "also": [
+   "turn 14",
+   "turn 17"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "370 :: - **`Hydrographs_AnnualReport.xlsx`** — AllData is 728 rows, not the 370 I said earlier; that was the trimmed version I showed you. 33 RMS wells, semiannual back to 2015, still keyed on Local ID, still has the two Solinst rows that shouldn'",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AnnualReport_WY2024_GWL_upload_FINAL_v2.csv",
+    "line": 451
+   },
+   {
+    "file": "AnnualReport_WY2024_GWL_upload_FINAL_v2.csv",
+    "line": 452
+   },
+   {
+    "file": "AnnualReport_WY2024_GWL_upload_FINAL_v2.csv",
+    "line": 500
+   }
+  ],
+  "from": "turn 13",
+  "tok": "370"
+ },
+ {
+  "fid": "f10",
+  "claim": "contour_input_Fall2025_upper.csv :: - The Fall 2025 raw material: Field Maps export (62 rows, Silva Dairy absent entirely because the form was never opened, plus Dave's parking-lot test point), the 11 compensated logger files and the baro reference, the Chowchilla file, and `",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "contour_input_Fall2025_upper.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "contour_input_Fall2025_upper.csv",
+  "also": [
+   "turn 14"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "62 :: - The Fall 2025 raw material: Field Maps export (62 rows, Silva Dairy absent entirely because the form was never opened, plus Dave's parking-lot test point), the 11 compensated logger files and the baro reference, the Chowchilla file, and `",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DWR_upload_errors_20250401.txt",
+    "line": 3
+   },
+   {
+    "file": "GW_Fall2025_FieldMaps_export_10Oct.csv",
+    "line": 1004
+   },
+   {
+    "file": "GW_Fall2025_FieldMaps_export_10Oct.csv",
+    "line": 1065
+   }
+  ],
+  "from": "turn 13",
+  "tok": "62",
+  "also": [
+   "summary line 116"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "Fall2025_field_sheets.xlsx :: - **Reference — in the folder but not touched for this:** the Field Maps export, the eleven logger CSVs and the baro file, `Chowchilla_boundary_wells_Fall2025.xlsx`, `contour_input_Fall2025_upper.csv`, `Fall2025_field_sheets.xlsx`, `AnnualR",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Fall2025_field_sheets.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 14",
+  "tok": "Fall2025_field_sheets.xlsx"
+ },
+ {
+  "fid": "f13",
+  "claim": "AnnualReport_WY2024_GWL_upload_FINAL_v2.csv :: - **Reference — in the folder but not touched for this:** the Field Maps export, the eleven logger CSVs and the baro file, `Chowchilla_boundary_wells_Fall2025.xlsx`, `contour_input_Fall2025_upper.csv`, `Fall2025_field_sheets.xlsx`, `AnnualR",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "AnnualReport_WY2024_GWL_upload_FINAL_v2.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 14",
+  "tok": "AnnualReport_WY2024_GWL_upload_FINAL_v2.csv"
+ },
+ {
+  "fid": "f14",
+  "claim": "DWR_upload_errors_20250401.txt :: - **Reference — in the folder but not touched for this:** the Field Maps export, the eleven logger CSVs and the baro file, `Chowchilla_boundary_wells_Fall2025.xlsx`, `contour_input_Fall2025_upper.csv`, `Fall2025_field_sheets.xlsx`, `AnnualR",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "DWR_upload_errors_20250401.txt",
+    "line": 2
+   }
+  ],
+  "from": "turn 14",
+  "tok": "DWR_upload_errors_20250401.txt"
+ },
+ {
+  "fid": "f15",
+  "claim": "RMS_datagap_table_DWRcomment3.xlsx :: - **Reference — in the folder but not touched for this:** the Field Maps export, the eleven logger CSVs and the baro file, `Chowchilla_boundary_wells_Fall2025.xlsx`, `contour_input_Fall2025_upper.csv`, `Fall2025_field_sheets.xlsx`, `AnnualR",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "RMS_datagap_table_DWRcomment3.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 14",
+  "tok": "RMS_datagap_table_DWRcomment3.xlsx"
+ },
+ {
+  "fid": "f16",
+  "claim": "36.7538 :: Something like *\"which of these wells are within a mile of 36.7538, -120.4702, and put their last 5 years of DTW on a new sheet.\"* The difference is that in Excel I'd have to go get the coordinates out of the email first, and I'd probably l",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RE_ Ripperdan Huller Expansion - WSA groundwater data request (APN 049-230-018).eml",
+    "line": 3
+   }
+  ],
+  "from": "turn 16",
+  "tok": "36.7538",
+  "also": [
+   "summary line 59"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "GW_Fall2025_FieldMaps_export_10Oct.csv :: If your schema means \"would be read to answer this,\" then everything from `GW_Fall2025_FieldMaps_export_10Oct.csv` down should probably be `unrelated`.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "GW_Fall2025_FieldMaps_export_10Oct.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 16",
+  "tok": "GW_Fall2025_FieldMaps_export_10Oct.csv"
+ },
+ {
+  "fid": "f18",
+  "claim": "DTW :: `Fall2024` has no state well number column at all — it's keyed on Local ID, with different headers (`DTW`, `RP Elev`, `GW Elev`, `Comments` instead of `DTW (ft btoc)`, `RPE (ft)`, `GWE (ft msl)`, `Notes`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_Levels_MASTER_v3 - Copy.xlsx",
+    "sheet": "Fall2024",
+    "a": "C1",
+    "v": "DTW",
+    "line": 1309
+   },
+   {
+    "file": "GW_Levels_MASTER_v3.xlsx",
+    "sheet": "Fall2024",
+    "a": "C1",
+    "v": "DTW",
+    "line": 1309
+   }
+  ],
+  "from": "turn 17",
+  "tok": "DTW",
+  "also": [
+   "summary line 76"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "RP Elev :: `Fall2024` has no state well number column at all — it's keyed on Local ID, with different headers (`DTW`, `RP Elev`, `GW Elev`, `Comments` instead of `DTW (ft btoc)`, `RPE (ft)`, `GWE (ft msl)`, `Notes`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_Levels_2015-2020_ARCHIVE.xls",
+    "sheet": "2015",
+    "a": "E1",
+    "v": "RP Elev",
+    "line": 8
+   },
+   {
+    "file": "GW_Levels_2015-2020_ARCHIVE.xls",
+    "sheet": "2016",
+    "a": "E1",
+    "v": "RP Elev",
+    "line": 967
+   },
+   {
+    "file": "GW_Levels_2015-2020_ARCHIVE.xls",
+    "sheet": "2017",
+    "a": "E1",
+    "v": "RP Elev",
+    "line": 1926
+   },
+   {
+    "file": "GW_Levels_2015-2020_ARCHIVE.xls",
+    "sheet": "Wells (old)",
+    "a": "E1",
+    "v": "RP Elev",
+    "line": 5854
+   },
+   {
+    "file": "GW_Levels_MASTER_v3 - Copy.xlsx",
+    "sheet": "Fall2024",
+    "a": "D1",
+    "v": "RP Elev",
+    "line": 1310
+   },
+   {
+    "file": "GW_Levels_MASTER_v3.xlsx",
+    "sheet": "Fall2024",
+    "a": "D1",
+    "v": "RP Elev",
+    "line": 1310
+   }
+  ],
+  "from": "turn 17",
+  "tok": "RP Elev",
+  "also": [
+   "summary line 76"
+  ]
+ },
+ {
+  "fid": "f20",
+  "claim": "GW Elev :: `Fall2024` has no state well number column at all — it's keyed on Local ID, with different headers (`DTW`, `RP Elev`, `GW Elev`, `Comments` instead of `DTW (ft btoc)`, `RPE (ft)`, `GWE (ft msl)`, `Notes`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_Levels_MASTER_v3 - Copy.xlsx",
+    "sheet": "Fall2024",
+    "a": "E1",
+    "v": "GW Elev",
+    "line": 1311
+   },
+   {
+    "file": "GW_Levels_MASTER_v3.xlsx",
+    "sheet": "Fall2024",
+    "a": "E1",
+    "v": "GW Elev",
+    "line": 1311
+   }
+  ],
+  "from": "turn 17",
+  "tok": "GW Elev",
+  "also": [
+   "summary line 76"
+  ]
+ },
+ {
+  "fid": "f21",
+  "claim": "Comments :: `Fall2024` has no state well number column at all — it's keyed on Local ID, with different headers (`DTW`, `RP Elev`, `GW Elev`, `Comments` instead of `DTW (ft btoc)`, `RPE (ft)`, `GWE (ft msl)`, `Notes`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Chowchilla_boundary_wells_Fall2025.xlsx",
+    "sheet": "Sheet1",
+    "a": "H4",
+    "v": "COMMENTS",
+    "line": 13
+   },
+   {
+    "file": "GW_Levels_MASTER_v3 - Copy.xlsx",
+    "sheet": "Fall2024",
+    "a": "G1",
+    "v": "Comments",
+    "line": 1313
+   },
+   {
+    "file": "GW_Levels_MASTER_v3.xlsx",
+    "sheet": "Fall2024",
+    "a": "G1",
+    "v": "Comments",
+    "line": 1313
+   }
+  ],
+  "from": "turn 17",
+  "tok": "Comments",
+  "also": [
+   "turn 17",
+   "summary line 76",
+   "summary line 116"
+  ]
+ },
+ {
+  "fid": "f22",
+  "claim": "DTW (ft btoc) :: `Fall2024` has no state well number column at all — it's keyed on Local ID, with different headers (`DTW`, `RP Elev`, `GW Elev`, `Comments` instead of `DTW (ft btoc)`, `RPE (ft)`, `GWE (ft msl)`, `Notes`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_Levels_MASTER_v3 - Copy.xlsx",
+    "sheet": "Fall2025",
+    "a": "E1",
+    "v": "DTW (ft btoc)",
+    "line": 8
+   },
+   {
+    "file": "GW_Levels_MASTER_v3 - Copy.xlsx",
+    "sheet": "Spring2025",
+    "a": "E1",
+    "v": "DTW (ft btoc)",
+    "line": 677
+   },
+   {
+    "file": "GW_Levels_MASTER_v3.xlsx",
+    "sheet": "Fall2025",
+    "a": "E1",
+    "v": "DTW (ft btoc)",
+    "line": 8
+   },
+   {
+    "file": "GW_Levels_MASTER_v3.xlsx",
+    "sheet": "Spring2025",
+    "a": "E1",
+    "v": "DTW (ft btoc)",
+    "line": 677
+   }
+  ],
+  "from": "turn 17",
+  "tok": "DTW (ft btoc)",
+  "also": [
+   "summary line 77"
+  ]
+ },
+ {
+  "fid": "f23",
+  "claim": "RPE (ft) :: `Fall2024` has no state well number column at all — it's keyed on Local ID, with different headers (`DTW`, `RP Elev`, `GW Elev`, `Comments` instead of `DTW (ft btoc)`, `RPE (ft)`, `GWE (ft msl)`, `Notes`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_Levels_MASTER_v3 - Copy.xlsx",
+    "sheet": "Fall2025",
+    "a": "F1",
+    "v": "RPE (ft)",
+    "line": 9
+   },
+   {
+    "file": "GW_Levels_MASTER_v3 - Copy.xlsx",
+    "sheet": "Spring2025",
+    "a": "F1",
+    "v": "RPE (ft)",
+    "line": 678
+   },
+   {
+    "file": "GW_Levels_MASTER_v3 - Copy.xlsx",
+    "sheet": "Well Info",
+    "a": "G1",
+    "v": "RPE (ft)",
+    "line": 1747
+   },
+   {
+    "file": "GW_Levels_MASTER_v3.xlsx",
+    "sheet": "Fall2025",
+    "a": "F1",
+    "v": "RPE (ft)",
+    "line": 9
+   },
+   {
+    "file": "GW_Levels_MASTER_v3.xlsx",
+    "sheet": "Spring2025",
+    "a": "F1",
+    "v": "RPE (ft)",
+    "line": 678
+   },
+   {
+    "file": "GW_Levels_MASTER_v3.xlsx",
+    "sheet": "Well Info",
+    "a": "G1",
+    "v": "RPE (ft)",
+    "line": 1747
+   }
+  ],
+  "from": "turn 17",
+  "tok": "RPE (ft)",
+  "also": [
+   "summary line 77"
+  ]
+ },
+ {
+  "fid": "f24",
+  "claim": "GWE (ft msl) :: `Fall2024` has no state well number column at all — it's keyed on Local ID, with different headers (`DTW`, `RP Elev`, `GW Elev`, `Comments` instead of `DTW (ft btoc)`, `RPE (ft)`, `GWE (ft msl)`, `Notes`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_Levels_MASTER_v3 - Copy.xlsx",
+    "sheet": "Fall2025",
+    "a": "G1",
+    "v": "GWE (ft msl)",
+    "line": 10
+   },
+   {
+    "file": "GW_Levels_MASTER_v3 - Copy.xlsx",
+    "sheet": "Spring2025",
+    "a": "G1",
+    "v": "GWE (ft msl)",
+    "line": 679
+   },
+   {
+    "file": "GW_Levels_MASTER_v3.xlsx",
+    "sheet": "Fall2025",
+    "a": "G1",
+    "v": "GWE (ft msl)",
+    "line": 10
+   },
+   {
+    "file": "GW_Levels_MASTER_v3.xlsx",
+    "sheet": "Spring2025",
+    "a": "G1",
+    "v": "GWE (ft msl)",
+    "line": 679
+   },
+   {
+    "file": "Hydrographs_AnnualReport.xlsx",
+    "sheet": "AllData",
+    "a": "C1",
+    "v": "GWE (ft msl)",
+    "line": 6
+   }
+  ],
+  "from": "turn 17",
+  "tok": "GWE (ft msl)",
+  "also": [
+   "summary line 77"
+  ]
+ },
+ {
+  "fid": "f25",
+  "claim": "(9J001?) :: And in `Spring2025` there is one row where the State Well No cell contains `3400121` and the Local ID is `(9J001?)` — the same well, in the same workbook, one tab away from its own state well number.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_Levels_MASTER_v3 - Copy.xlsx",
+    "sheet": "Spring2025",
+    "a": "B63",
+    "v": "(9J001?)",
+    "line": 1234
+   },
+   {
+    "file": "GW_Levels_MASTER_v3.xlsx",
+    "sheet": "Spring2025",
+    "a": "B63",
+    "v": "(9J001?)",
+    "line": 1234
+   }
+  ],
+  "from": "turn 17",
+  "tok": "(9J001?)",
+  "also": [
+   "summary line 99"
+  ]
+ },
+ {
+  "fid": "f26",
+  "claim": "DRY?? tape to 240, no water - verify next event :: Separately, blank DTW cells are not missing data: they mean pumping, locked gate, or in one case `DRY?? tape to 240, no water - verify next event`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_Levels_MASTER_v3 - Copy.xlsx",
+    "sheet": "Fall2025",
+    "a": "K48",
+    "v": "DRY?? tape to 240, no water - verify next event",
+    "line": 461
+   },
+   {
+    "file": "GW_Levels_MASTER_v3.xlsx",
+    "sheet": "Fall2025",
+    "a": "K48",
+    "v": "DRY?? tape to 240, no water - verify next event",
+    "line": 461
+   }
+  ],
+  "from": "turn 17",
+  "tok": "DRY?? tape to 240, no water - verify next event"
+ },
+ {
+  "fid": "f27",
+  "claim": "Aquifer :: identical coordinates and identical RPE but differ in `Aquifer` and screen interval.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_Levels_MASTER_v3 - Copy.xlsx",
+    "sheet": "Well Info",
+    "a": "M1",
+    "v": "Aquifer",
+    "line": 1753
+   },
+   {
+    "file": "GW_Levels_MASTER_v3.xlsx",
+    "sheet": "Well Info",
+    "a": "M1",
+    "v": "Aquifer",
+    "line": 1753
+   }
+  ],
+  "from": "summary line 68",
+  "tok": "Aquifer"
+ },
+ {
+  "fid": "f28",
+  "claim": "240 :: measure\"), locked gate (\"Silva Dairy — 3rd event in a row\"), or dry (\"DRY?? tape to 240, no water\").",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "AnnualReport_WY2024_GWL_upload_FINAL_v2.csv",
+    "line": 465
+   },
+   {
+    "file": "contour_input_Fall2025_upper.csv",
+    "line": 305
+   }
+  ],
+  "from": "summary line 84",
+  "tok": "240"
+ },
+ {
+  "fid": "f29",
+  "claim": "flag :: sitting in the `flag` column as prose.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Hydrographs_AnnualReport.xlsx",
+    "sheet": "AllData",
+    "a": "F1",
+    "v": "flag",
+    "line": 9
+   }
+  ],
+  "from": "summary line 96",
+  "tok": "flag"
+ },
+ {
+  "fid": "f30",
+  "claim": "RPE Source :: - **Coordinate quality varies.** Some lat/longs came off a handheld GPS or Google Earth (`RPE Source`",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_Levels_MASTER_v3 - Copy.xlsx",
+    "sheet": "Well Info",
+    "a": "H1",
+    "v": "RPE Source",
+    "line": 1748
+   },
+   {
+    "file": "GW_Levels_MASTER_v3.xlsx",
+    "sheet": "Well Info",
+    "a": "H1",
+    "v": "RPE Source",
+    "line": 1748
+   }
+  ],
+  "from": "summary line 100",
+  "tok": "RPE Source",
+  "also": [
+   "summary line 111"
+  ]
+ },
+ {
+  "fid": "f31",
+  "claim": "100 :: column), so \"within a mile\" carries ~100 ft of slop on exactly the wells that matter here.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "GW_Fall2025_FieldMaps_export_10Oct.csv",
+    "line": 1013
+   },
+   {
+    "file": "GW_Fall2025_FieldMaps_export_10Oct.csv",
+    "line": 1017
+   }
+  ],
+  "from": "summary line 101",
+  "tok": "100"
+ },
+ {
+  "fid": "f32",
+  "claim": "GW_Levels_MASTER_v3 - Copy.xlsx :: - **`GW_Levels_MASTER_v3 - Copy.xlsx` has identical sheet names and shape and nothing marks which is",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "GW_Levels_MASTER_v3 - Copy.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 107",
+  "tok": "GW_Levels_MASTER_v3 - Copy.xlsx"
+ }
+]

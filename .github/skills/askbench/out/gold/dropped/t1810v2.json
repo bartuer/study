@@ -1,0 +1,412 @@
+[
+ {
+  "tok": "Nov24",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Dec 24",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Jan25",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MARCH",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "- Copy",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "naloxone offers",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "90",
+  "from": "turn 6",
+  "why": "ambiguous:215"
+ },
+ {
+  "tok": "LAST, FIRST M.",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "280",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "- Copy",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LAST, FIRST M.",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "9.30832E+09",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Feb25 (2)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "VARGAS, DOROTHY",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "VARGAS, DEBORAH",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Drug",
+  "from": "turn 14",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "Sch",
+  "from": "turn 14",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "Qty",
+  "from": "turn 14",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "Fill Date",
+  "from": "turn 14",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "Prescriber",
+  "from": "turn 14",
+  "why": "ambiguous:14"
+ },
+ {
+  "tok": "Notes",
+  "from": "turn 14",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "*** CONFIDENTIAL ***",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LAST, FIRST M.",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "VARGAS, DOROTHY",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "VARGAS, DEBORAH",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Dec 24",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Jan25",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "*** CONFIDENTIAL ***",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LAST, FIRST M.",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "VARGAS, DOROTHY",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "VARGAS, DEBORAH",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Dec 24",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Jan25",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Nov24",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Dec 24",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Jan25",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MARCH",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "90",
+  "from": "turn 17",
+  "why": "ambiguous:215"
+ },
+ {
+  "tok": "40",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Total Rx: 283",
+  "from": "summary line 36",
+  "why": "unresolved"
+ },
+ {
+  "tok": "290",
+  "from": "summary line 36",
+  "why": "unresolved"
+ },
+ {
+  "tok": "291",
+  "from": "summary line 36",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Fill Date",
+  "from": "summary line 37",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "'03/21/2025'",
+  "from": "summary line 37",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LAST, FIRST M.",
+  "from": "summary line 39",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Nov24",
+  "from": "summary line 44",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Dec 24",
+  "from": "summary line 44",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Jan25",
+  "from": "summary line 44",
+  "why": "unresolved"
+ },
+ {
+  "tok": "; the export is",
+  "from": "summary line 46",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Payment = CASH",
+  "from": "summary line 48",
+  "why": "unresolved"
+ },
+ {
+  "tok": "35",
+  "from": "summary line 51",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sch",
+  "from": "summary line 51",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "URGENT CARE-WALK IN",
+  "from": "summary line 53",
+  "why": "ambiguous:32"
+ },
+ {
+  "tok": "PAIN CTR - DR LIU",
+  "from": "summary line 53",
+  "why": "ambiguous:29"
+ },
+ {
+  "tok": "Notes",
+  "from": "summary line 55",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "Nov24",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Dec 24",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Jan25",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Feb25",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MARCH",
+  "from": "summary line 57",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Nov24",
+  "from": "summary line 58",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Dec 24",
+  "from": "summary line 58",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Jan25",
+  "from": "summary line 58",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Feb25",
+  "from": "summary line 58",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MARCH",
+  "from": "summary line 58",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MonthYY",
+  "from": "summary line 58",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Refusal Log (old)",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "naloxone offers",
+  "from": "summary line 61",
+  "why": "unresolved"
+ },
+ {
+  "tok": "60",
+  "from": "summary line 61",
+  "why": "ambiguous:260"
+ },
+ {
+  "tok": "MARCH",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Feb25 (2)",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "~$CS Review 2024.xlsx",
+  "from": "summary line 64",
+  "why": "unresolved"
+ }
+]

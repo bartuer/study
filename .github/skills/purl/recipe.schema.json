@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "purl/recipe.schema.json",
+  "title": "purl recipe",
+  "description": "THE recipe contract. purl.sh check reads .required, .properties.*.required, .properties.*.enum and minItems from THIS file with jq, so the schema and the checker cannot drift. Add a key only when a source needs it.",
+  "type": "object",
+  "required": ["name", "from", "auth", "search", "fetch"],
+  "properties": {
+    "name":   { "type": "string", "description": "source name; equals the file stem recipes/<name>.json" },
+    "from":   { "type": "array", "minItems": 1, "items": { "type": "string" },
+                "description": "the SDK file / client source / doc URL every parameter below was taken from (research first)" },
+    "notes":  { "type": "string", "description": "which values were copied from `from` and why" },
+    "auth":   { "type": "string", "enum": ["none", "ado", "kusto", "graph"],
+                "description": "none, or a fleet-token.sh verb; the token is sent as Authorization: ******" },
+    "intent": { "type": "array", "items": { "type": "string" },
+                "description": "106 T.1: case-insensitive Perl regexes over a user QUESTION that mean 'fetch from this source' (a source PHRASE, never a bare brand word); `purl.sh intent` takes the first recipe that matches"},
+    "intent_topic": { "type": "object", "additionalProperties": { "type": "string" },
+                "description": "170 B.1: QUERY = the value of the first key (a case-insensitive Perl regex) the question matches, instead of the words around the intent phrase.  For a recipe whose QUERY is a NAME, not a topic (fin: a case name).  No key matches -> the recipe emits no line."},
+    "search": { "type": "object", "required": ["url", "items"],
+                "properties": {
+                  "url":     { "type": "string", "description": "template; {q} = query (jq @uri), {q1}..{q9} = its whitespace-separated words (each @uri, missing = empty), {n} = item count" },
+                  "headers": { "type": "array", "items": { "type": "string" } },
+                  "items":   { "type": "string", "description": "jq expression over the search body (with $q = the raw query) -> {url,name[,ext]} objects; or, when it starts with recipes/, a command (stdin body, env PURL_Q = query, PURL_N = -n, stdout JSONL)" } } },
+    "fetch":  { "type": "object", "required": ["url", "ext"],
+                "properties": {
+                  "url":     { "type": "string", "description": "template over the item keys, e.g. {url}" },
+                  "headers": { "type": "array", "items": { "type": "string" } },
+                  "ext":     { "type": "string", "description": "file extension written: DIR/<name>.<ext> (an item's .ext wins)" },
+                  "post":    { "type": "string", "description": "optional command starting with recipes/, run from the skill dir as `<cmd> FILE` once per file fetched (not on skip) -- e.g. unpack an archive beside it; nonzero exit is reported, the file stays" } } },
+    "rate":   { "type": "object",
+                "properties": {
+                  "parallel": { "type": "integer", "description": "curl --parallel-max (default 4)" },
+                  "retry":    { "type": "integer", "description": "curl --retry (default 3); curl honors Retry-After" },
+                  "delay_ms": { "type": "integer", "description": "min gap between requests; > 0 runs the fetch sequentially with curl --rate" },
+                  "max_time": { "type": "integer", "description": "per-transfer cap in s, curl --max-time (default 300; env PURL_MAX_TIME wins); a hit is a fail row" },
+                  "stall_s":  { "type": "integer", "description": "abort a transfer below 1 B/s for this many s, curl --speed-limit 1 --speed-time (default 30; env PURL_STALL wins)" } } }
+  }
+}

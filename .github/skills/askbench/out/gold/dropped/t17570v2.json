@@ -1,0 +1,237 @@
+[
+ {
+  "tok": "TRX_######.mp4",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0412_MMDD_###.mp4",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "61",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$400",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$2,140",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$2,410",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0733",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.1",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0412",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "VALUE()",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "13",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$4,100",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_hl0.png",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_hl9.png",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_hl*.png",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_hl4",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_hl7",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "180",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$500",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$4,100",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0219",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "turn 17",
+  "why": "ambiguous:53"
+ },
+ {
+  "tok": "10",
+  "from": "turn 18",
+  "why": "ambiguous:53"
+ },
+ {
+  "tok": "180",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$500",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0904",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "180",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$500",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "heading, different column shape) says",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0904",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q4 2023 (old)",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$4,100",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "SKM_C36824021309420.pdf",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "30",
+  "from": "summary line 114",
+  "why": "ambiguous:43"
+ },
+ {
+  "tok": "26",
+  "from": "summary line 115",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(ISTEXT(C{idx}),DATEVALUE(C{idx}),C{idx})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(N2:N{last})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F4:F{r})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,157 @@
+[
+ {
+  "tok": "34,720",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,900",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B58*0.9",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6,500",
+  "from": "turn 12",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,000,000",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,068,800",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$18,000",
+  "from": "summary line 79",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "6,500",
+  "from": "summary line 79",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "1,000,000",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,068,800",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": "6,500",
+  "from": "summary line 116",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "73",
+  "from": "summary line 129",
+  "why": "unresolved"
+ },
+ {
+  "tok": "69",
+  "from": "summary line 131",
+  "why": "unresolved"
+ },
+ {
+  "tok": "35,200",
+  "from": "summary line 135",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Delta press sched",
+  "from": "summary line 139",
+  "why": "unresolved"
+ },
+ {
+  "tok": "~$Kirkwood M&E 2024 working.xlsx",
+  "from": "summary line 141",
+  "why": "unresolved"
+ },
+ {
+  "tok": "18,000",
+  "from": "summary line 146",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "12,000",
+  "from": "summary line 148",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "=SUM(M6:M{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(N6:N{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(M6:M{last})",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(N6:N{last})",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ }
+]

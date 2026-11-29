@@ -1,0 +1,30 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f9",
+    "f10"
+   ],
+   "query": "Can you use the quote from A-1 and set up the sublet section in RO 8863?",
+   "why": "Tests whether the system recognizes that RO 8863 doesn't exist yet and needs A-1 email as input material"
+  },
+  {
+   "fids": [
+    "f9",
+    "f18",
+    "f20",
+    "f22"
+   ],
+   "query": "For RO 8863, copy from the Kinsey KT-114 file and add Terry's two pricing options as separate sublet lines",
+   "why": "Tests that 8863 must be created from 8842, inherits wrong PO number, and will have broken total formula with two sublet lines"
+  },
+  {
+   "fids": [
+    "f7",
+    "f22"
+   ],
+   "query": "I need both the $640 recore and the $1,085 aftermarket option on separate rows in the sublet section for 8863",
+   "why": "Tests recognition of Terry's two pricing options and that adding both as separate lines breaks the SUM formula"
+  }
+ ]
+}

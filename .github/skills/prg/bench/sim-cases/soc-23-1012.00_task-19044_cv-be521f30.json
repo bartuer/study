@@ -1,0 +1,341 @@
+{
+  "id": "soc-23-1012.00_task-19044_cv-be521f30",
+  "corpus_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-23-1012.00_task-19044_cv-be521f30",
+  "query": "I'm a judicial law clerk in Division II. Every month the panel hears argument, decides tentatively at conference right after, and the presiding judge's assistant emails around a \"conference results\" doc a week or so later saying who was assigned to write each opinion. Nobody files those anywhere; they sit in Outlook. Our judicial assistant Sandra keeps the chambers tracking workbook, and I contribute to it opportunistically. At the end of the fiscal year the Chief's office wants the disposition numbers, Sandra's tally didn't match what the clerk of court's office had, and because the disagreements were all about who authored what and when things were submitted, she asked me to sort it out. I have to fix the FILED FY24 tab so the counts and the authoring judges are right before she sends the numbers up.\n\nFor each case_nbr in \"CTRACK_DISP_DIVII_20240701.xlsx\" [Sheet1], total the days values from \"Chambers Case Tracking FY24 (Sandra's copy).xlsx\" [FILED FY24] for that case_nbr, and put the total next to it.",
+  "expected": {
+    "chain": "bin2md --corpus -> schema.prg.json .fk[].join -> bin2md --query (rowid, JOIN + CAST aggregate) -> addressed cells",
+    "join": {
+      "L": "ctrack_disp_divii_20240701_xlsx_sheet1",
+      "file": "CTRACK_DISP_DIVII_20240701.xlsx",
+      "sheet": "Sheet1",
+      "key": "case_nbr",
+      "R": "chambers_case_tracking_fy24_sandra_s_copy_xlsx_filed_fy24",
+      "rfile": "Chambers Case Tracking FY24 (Sandra's copy).xlsx",
+      "rsheet": "FILED FY24",
+      "rkey": "case_no",
+      "num": "days",
+      "jaccard": 0.918,
+      "shared": 45
+    },
+    "sql": "SELECT l.rowid AS _row, l.\"case_nbr\" AS \"case_nbr\", SUM(CAST(r.\"days\" AS REAL)) AS agg, COUNT(r.rowid) AS n FROM \"ctrack_disp_divii_20240701_xlsx_sheet1\" l JOIN \"chambers_case_tracking_fy24_sandra_s_copy_xlsx_filed_fy24\" r ON TRIM(l.\"case_nbr\") = TRIM(r.\"case_no\") WHERE r.\"days\" IS NOT NULL GROUP BY l.rowid ORDER BY l.rowid",
+    "sheet": "Sheet1",
+    "file": "CTRACK_DISP_DIVII_20240701.xlsx",
+    "gold": [
+      {
+        "row": 1,
+        "a": "A5",
+        "key": "2022-CA-00779",
+        "agg": 0.0,
+        "n": 1
+      },
+      {
+        "row": 2,
+        "a": "A6",
+        "key": "2022-CA-00801",
+        "agg": 0.0,
+        "n": 1
+      },
+      {
+        "row": 3,
+        "a": "A7",
+        "key": "2022-CA-00815",
+        "agg": 0.0,
+        "n": 1
+      },
+      {
+        "row": 4,
+        "a": "A8",
+        "key": "2022-CA-00824",
+        "agg": 52.0,
+        "n": 1
+      },
+      {
+        "row": 5,
+        "a": "A9",
+        "key": "2022-CA-00830",
+        "agg": 59.0,
+        "n": 1
+      },
+      {
+        "row": 6,
+        "a": "A10",
+        "key": "2022-CA-00838",
+        "agg": 66.0,
+        "n": 1
+      },
+      {
+        "row": 7,
+        "a": "A11",
+        "key": "2022-CA-00844",
+        "agg": 73.0,
+        "n": 1
+      },
+      {
+        "row": 8,
+        "a": "A12",
+        "key": "2022-CA-00851",
+        "agg": 59.0,
+        "n": 1
+      },
+      {
+        "row": 9,
+        "a": "A13",
+        "key": "2023-CA-00860",
+        "agg": 248.0,
+        "n": 1
+      },
+      {
+        "row": 10,
+        "a": "A14",
+        "key": "2023-CA-00863",
+        "agg": 66.0,
+        "n": 1
+      },
+      {
+        "row": 11,
+        "a": "A15",
+        "key": "2023-CA-00869",
+        "agg": 59.0,
+        "n": 1
+      },
+      {
+        "row": 12,
+        "a": "A16",
+        "key": "2023-CA-00871",
+        "agg": 66.0,
+        "n": 1
+      },
+      {
+        "row": 13,
+        "a": "A17",
+        "key": "2023-CA-00877",
+        "agg": 73.0,
+        "n": 1
+      },
+      {
+        "row": 14,
+        "a": "A18",
+        "key": "2023-CA-00882",
+        "agg": 80.0,
+        "n": 1
+      },
+      {
+        "row": 15,
+        "a": "A19",
+        "key": "2023-CA-00888",
+        "agg": 52.0,
+        "n": 1
+      },
+      {
+        "row": 16,
+        "a": "A20",
+        "key": "2023-CA-00891",
+        "agg": 0.0,
+        "n": 1
+      },
+      {
+        "row": 17,
+        "a": "A21",
+        "key": "2023-CA-00896",
+        "agg": 58.0,
+        "n": 1
+      },
+      {
+        "row": 18,
+        "a": "A22",
+        "key": "2023-CA-00901",
+        "agg": 66.0,
+        "n": 1
+      },
+      {
+        "row": 19,
+        "a": "A23",
+        "key": "2023-CA-00905",
+        "agg": 52.0,
+        "n": 1
+      },
+      {
+        "row": 20,
+        "a": "A24",
+        "key": "2023-CA-00910",
+        "agg": 59.0,
+        "n": 1
+      },
+      {
+        "row": 21,
+        "a": "A25",
+        "key": "2023-CA-00913",
+        "agg": 66.0,
+        "n": 1
+      },
+      {
+        "row": 22,
+        "a": "A26",
+        "key": "2023-CA-00918",
+        "agg": 73.0,
+        "n": 1
+      },
+      {
+        "row": 23,
+        "a": "A27",
+        "key": "2023-CA-00922",
+        "agg": 59.0,
+        "n": 1
+      },
+      {
+        "row": 24,
+        "a": "A28",
+        "key": "2023-CA-00927",
+        "agg": 66.0,
+        "n": 1
+      },
+      {
+        "row": 25,
+        "a": "A29",
+        "key": "2023-CA-00931",
+        "agg": 73.0,
+        "n": 1
+      },
+      {
+        "row": 26,
+        "a": "A30",
+        "key": "2023-CA-00934",
+        "agg": 80.0,
+        "n": 1
+      },
+      {
+        "row": 27,
+        "a": "A31",
+        "key": "2023-CA-00939",
+        "agg": 59.0,
+        "n": 1
+      },
+      {
+        "row": 28,
+        "a": "A32",
+        "key": "2023-CA-00943",
+        "agg": 66.0,
+        "n": 1
+      },
+      {
+        "row": 29,
+        "a": "A33",
+        "key": "2023-CA-00947",
+        "agg": 73.0,
+        "n": 1
+      },
+      {
+        "row": 30,
+        "a": "A34",
+        "key": "2023-CA-00951",
+        "agg": 59.0,
+        "n": 1
+      },
+      {
+        "row": 31,
+        "a": "A35",
+        "key": "2023-CA-00954",
+        "agg": 66.0,
+        "n": 1
+      },
+      {
+        "row": 32,
+        "a": "A36",
+        "key": "2023-CA-00958",
+        "agg": 73.0,
+        "n": 1
+      },
+      {
+        "row": 33,
+        "a": "A37",
+        "key": "2023-CA-00961",
+        "agg": 80.0,
+        "n": 1
+      },
+      {
+        "row": 34,
+        "a": "A38",
+        "key": "2023-CA-00965",
+        "agg": 59.0,
+        "n": 1
+      },
+      {
+        "row": 35,
+        "a": "A39",
+        "key": "2023-CA-00969",
+        "agg": 66.0,
+        "n": 1
+      },
+      {
+        "row": 36,
+        "a": "A40",
+        "key": "2023-CA-00972",
+        "agg": 73.0,
+        "n": 1
+      },
+      {
+        "row": 38,
+        "a": "A42",
+        "key": "2023-CA-00978",
+        "agg": 80.0,
+        "n": 1
+      },
+      {
+        "row": 39,
+        "a": "A43",
+        "key": "2023-CA-00981",
+        "agg": 59.0,
+        "n": 1
+      },
+      {
+        "row": 40,
+        "a": "A44",
+        "key": "2023-CA-00984",
+        "agg": 66.0,
+        "n": 1
+      },
+      {
+        "row": 41,
+        "a": "A45",
+        "key": "2023-CA-00990",
+        "agg": 73.0,
+        "n": 1
+      },
+      {
+        "row": 42,
+        "a": "A46",
+        "key": "2023-CA-00996",
+        "agg": 80.0,
+        "n": 1
+      },
+      {
+        "row": 43,
+        "a": "A47",
+        "key": "2023-CA-01000",
+        "agg": 59.0,
+        "n": 1
+      },
+      {
+        "row": 44,
+        "a": "A48",
+        "key": "2023-CA-01005",
+        "agg": 66.0,
+        "n": 1
+      },
+      {
+        "row": 45,
+        "a": "A49",
+        "key": "2023-CA-01008",
+        "agg": 73.0,
+        "n": 1
+      },
+      {
+        "row": 46,
+        "a": "A50",
+        "key": "2023-CA-01012",
+        "agg": 80.0,
+        "n": 1
+      }
+    ]
+  }
+}

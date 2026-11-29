@@ -1,0 +1,142 @@
+[
+ {
+  "qid": "s4-place",
+  "query": "For site 103, which paper CRFs were received and which Rave queries were opened between 2024-08-01 and 2024-11-30?",
+  "why": "S4 time-keyed place join, window 2024-08-01..2024-11-30",
+  "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.site, a.date_rec_d, b.site, b.queryid, b.openeddate FROM crf_tracking_onc2019_014_v3_jt_updated_11nov_xlsx_paper_rec_d_log a JOIN rave_openquery_export_4_csv b ON trim(a.site)=trim(b.site) WHERE trim(a.site)='103' AND a.date_rec_d BETWEEN '2024-08-01' AND '2024-11-30' AND b.openeddate BETWEEN '2024-08-01' AND '2024-11-30'",
+  "files": [
+   "CRF_Tracking_ONC2019-014_v3_JT_UPDATED_11NOV.xlsx",
+   "Rave_OpenQuery_Export (4).csv"
+  ],
+  "tables": [
+   "crf_tracking_onc2019_014_v3_jt_updated_11nov_xlsx_paper_rec_d_log",
+   "rave_openquery_export_4_csv"
+  ],
+  "rows": 15,
+  "addr": [
+   {
+    "file": "CRF_Tracking_ONC2019-014_v3_JT_UPDATED_11NOV.xlsx",
+    "sheet": "Paper Rec'd Log",
+    "a": "C16",
+    "v": "103"
+   },
+   {
+    "file": "CRF_Tracking_ONC2019-014_v3_JT_UPDATED_11NOV.xlsx",
+    "sheet": "Paper Rec'd Log",
+    "a": "A16",
+    "v": "2024-08-02"
+   },
+   {
+    "file": "Rave_OpenQuery_Export (4).csv",
+    "tbl": 2,
+    "r": 8,
+    "c": 2,
+    "v": "103"
+   },
+   {
+    "file": "Rave_OpenQuery_Export (4).csv",
+    "tbl": 2,
+    "r": 8,
+    "c": 1,
+    "v": "Q-85901"
+   },
+   {
+    "file": "Rave_OpenQuery_Export (4).csv",
+    "tbl": 2,
+    "r": 8,
+    "c": 9,
+    "v": "2024-08-09"
+   },
+   {
+    "file": "Rave_OpenQuery_Export (4).csv",
+    "tbl": 2,
+    "r": 12,
+    "c": 2,
+    "v": "103"
+   },
+   {
+    "file": "Rave_OpenQuery_Export (4).csv",
+    "tbl": 2,
+    "r": 12,
+    "c": 1,
+    "v": "Q-87700"
+   },
+   {
+    "file": "Rave_OpenQuery_Export (4).csv",
+    "tbl": 2,
+    "r": 12,
+    "c": 9,
+    "v": "2024-09-03"
+   },
+   {
+    "file": "Rave_OpenQuery_Export (4).csv",
+    "tbl": 2,
+    "r": 16,
+    "c": 2,
+    "v": "103"
+   },
+   {
+    "file": "Rave_OpenQuery_Export (4).csv",
+    "tbl": 2,
+    "r": 16,
+    "c": 1,
+    "v": "Q-91570"
+   },
+   {
+    "file": "Rave_OpenQuery_Export (4).csv",
+    "tbl": 2,
+    "r": 16,
+    "c": 9,
+    "v": "2024-11-21"
+   },
+   {
+    "file": "CRF_Tracking_ONC2019-014_v3_JT_UPDATED_11NOV.xlsx",
+    "sheet": "Paper Rec'd Log",
+    "a": "C17",
+    "v": "103"
+   },
+   {
+    "file": "CRF_Tracking_ONC2019-014_v3_JT_UPDATED_11NOV.xlsx",
+    "sheet": "Paper Rec'd Log",
+    "a": "A17",
+    "v": "2024-08-07"
+   },
+   {
+    "file": "CRF_Tracking_ONC2019-014_v3_JT_UPDATED_11NOV.xlsx",
+    "sheet": "Paper Rec'd Log",
+    "a": "C24",
+    "v": "103"
+   },
+   {
+    "file": "CRF_Tracking_ONC2019-014_v3_JT_UPDATED_11NOV.xlsx",
+    "sheet": "Paper Rec'd Log",
+    "a": "A24",
+    "v": "2024-10-29"
+   },
+   {
+    "file": "CRF_Tracking_ONC2019-014_v3_JT_UPDATED_11NOV.xlsx",
+    "sheet": "Paper Rec'd Log",
+    "a": "C28",
+    "v": "103"
+   },
+   {
+    "file": "CRF_Tracking_ONC2019-014_v3_JT_UPDATED_11NOV.xlsx",
+    "sheet": "Paper Rec'd Log",
+    "a": "A28",
+    "v": "2024-11-06"
+   },
+   {
+    "file": "CRF_Tracking_ONC2019-014_v3_JT_UPDATED_11NOV.xlsx",
+    "sheet": "Paper Rec'd Log",
+    "a": "C35",
+    "v": "103"
+   },
+   {
+    "file": "CRF_Tracking_ONC2019-014_v3_JT_UPDATED_11NOV.xlsx",
+    "sheet": "Paper Rec'd Log",
+    "a": "A35",
+    "v": "2024-11-20"
+   }
+  ]
+ }
+]

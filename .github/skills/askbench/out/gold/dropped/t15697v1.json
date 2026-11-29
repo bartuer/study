@@ -1,0 +1,207 @@
+[
+ {
+  "tok": "430",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "340",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10077",
+  "from": "turn 1",
+  "why": "ambiguous:29"
+ },
+ {
+  "tok": "$18k",
+  "from": "turn 3",
+  "why": "ambiguous:22"
+ },
+ {
+  "tok": "$41k",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "v4 MR",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10076",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "21",
+  "from": "turn 8",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10076",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10077",
+  "from": "turn 16",
+  "why": "ambiguous:29"
+ },
+ {
+  "tok": "10076",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10077",
+  "from": "turn 17",
+  "why": "ambiguous:29"
+ },
+ {
+  "tok": "Fairmont Stamping Pl2",
+  "from": "summary line 61",
+  "why": "ambiguous:23"
+ },
+ {
+  "tok": "10076",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10077",
+  "from": "summary line 63",
+  "why": "ambiguous:29"
+ },
+ {
+  "tok": "21",
+  "from": "summary line 68",
+  "why": "ambiguous:30"
+ },
+ {
+  "tok": "10077",
+  "from": "summary line 68",
+  "why": "ambiguous:29"
+ },
+ {
+  "tok": "10077",
+  "from": "summary line 68",
+  "why": "ambiguous:29"
+ },
+ {
+  "tok": "PPM working",
+  "from": "summary line 73",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Vendor xwalk",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ERP name",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Pareto (thru Sept)",
+  "from": "summary line 87",
+  "why": "unresolved"
+ },
+ {
+  "tok": ", lowercase",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "and",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": ", blank and the free text",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(G{r}>=0.95,40,IF(G{r}>=0.9,34,IF(G{r}>=0.85,28,IF(G{r}>=0.8,20,IF(G{r}>=0.7,12,4)))))",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IFERROR(J{r}/K{r}*1000000,0)",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(L{r}<=500,30,IF(L{r}<=2000,24,IF(L{r}<=5000,16,IF(L{r}<=10000,8,2))))",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(N{r}<=0,20,IF(N{r}<=0.01,16,IF(N{r}<=0.03,10,IF(N{r}<=0.05,5,0))))",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E6:E{r-1})",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=AVERAGE(G6:G{r-1})",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=AVERAGE(R6:R{r-1})",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IFERROR(C{r}/D{r}*1000000,0)",
+  "from": "tool_call 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(G{r}>=0.95,35,IF(G{r}>=0.9,30,IF(G{r}>=0.85,24,IF(G{r}>=0.8,17,IF(G{r}>=0.7,10,3)))))",
+  "from": "tool_call 22",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(L{r}<=500,35,IF(L{r}<=2000,28,IF(L{r}<=5000,18,IF(L{r}<=10000,9,2))))",
+  "from": "tool_call 22",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(N{r}<=0,20,IF(N{r}<=0.01,16,IF(N{r}<=0.03,10,IF(N{r}<=0.05,5,0))))",
+  "from": "tool_call 22",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,477 @@
+[
+ {
+  "tok": "40",
+  "from": "turn 1",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "Fall2025",
+  "from": "turn 1",
+  "why": "ambiguous:33"
+ },
+ {
+  "tok": "Spring2025",
+  "from": "turn 1",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "Fall2024",
+  "from": "turn 1",
+  "why": "ambiguous:32"
+ },
+ {
+  "tok": "Q3_2023_old_DONOTUSE",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Well Info",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RPE_survey_2019_Bourgeois",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.5",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "turn 1",
+  "why": "ambiguous:419"
+ },
+ {
+  "tok": "Fall2025",
+  "from": "turn 2",
+  "why": "ambiguous:33"
+ },
+ {
+  "tok": "Fall2025",
+  "from": "turn 2",
+  "why": "ambiguous:33"
+ },
+ {
+  "tok": "Spring2025",
+  "from": "turn 2",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "Fall2025",
+  "from": "turn 2",
+  "why": "ambiguous:33"
+ },
+ {
+  "tok": "Well Info",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "20",
+  "from": "turn 2",
+  "why": "ambiguous:419"
+ },
+ {
+  "tok": "Fall2025",
+  "from": "turn 3",
+  "why": "ambiguous:33"
+ },
+ {
+  "tok": "Spring2025",
+  "from": "turn 3",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "Fall2024",
+  "from": "turn 3",
+  "why": "ambiguous:32"
+ },
+ {
+  "tok": "AllData",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "chart build MW-1 MW-3 etc",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Well Info",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "24",
+  "from": "turn 5",
+  "why": "ambiguous:355"
+ },
+ {
+  "tok": "Well Info",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Well Info",
+  "from": "turn 6",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Well Info",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "W:\\",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "W:\\Groundwater\\Monitoring\\2025\\",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Well Info",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Well Info",
+  "from": "turn 11",
+  "why": "unresolved"
+ },
+ {
+  "tok": "W:\\Groundwater\\Monitoring\\2025\\",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "logger_downloads",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Fall2025",
+  "from": "turn 13",
+  "why": "ambiguous:33"
+ },
+ {
+  "tok": "Spring2025",
+  "from": "turn 13",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "Fall2024",
+  "from": "turn 13",
+  "why": "ambiguous:32"
+ },
+ {
+  "tok": "Q3_2023_old_DONOTUSE",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Well Info",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14",
+  "from": "turn 13",
+  "why": "ambiguous:341"
+ },
+ {
+  "tok": "728",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "33",
+  "from": "turn 13",
+  "why": "ambiguous:775"
+ },
+ {
+  "tok": "11",
+  "from": "turn 13",
+  "why": "ambiguous:372"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".eml",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Well Info",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "- Copy",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.9",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.4",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Well Info",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "- Copy",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Well Info",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Active? = N",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Fall2025",
+  "from": "turn 17",
+  "why": "ambiguous:33"
+ },
+ {
+  "tok": "Spring2025",
+  "from": "turn 17",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "Fall2024",
+  "from": "turn 17",
+  "why": "ambiguous:32"
+ },
+ {
+  "tok": "Notes",
+  "from": "turn 17",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "Bourgeois",
+  "from": "turn 17",
+  "why": "ambiguous:23"
+ },
+ {
+  "tok": "Bourgeois Ranch #2",
+  "from": "turn 17",
+  "why": "ambiguous:33"
+ },
+ {
+  "tok": "Spring2025",
+  "from": "turn 17",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "Q3_2023_old_DONOTUSE",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Well Info",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Notes",
+  "from": "turn 17",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "airline",
+  "from": "turn 17",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "Q3_2023_old_DONOTUSE",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Well Info",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": ".eml",
+  "from": "turn 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.87",
+  "from": "summary line 60",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.96",
+  "from": "summary line 60",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.43",
+  "from": "summary line 60",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Well Info",
+  "from": "summary line 64",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Active? = N",
+  "from": "summary line 64",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Fall2025",
+  "from": "summary line 71",
+  "why": "ambiguous:33"
+ },
+ {
+  "tok": "Spring2025",
+  "from": "summary line 71",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "Fall2024",
+  "from": "summary line 72",
+  "why": "ambiguous:32"
+ },
+ {
+  "tok": "Bourgeois",
+  "from": "summary line 74",
+  "why": "ambiguous:23"
+ },
+ {
+  "tok": "Bourgeois Ranch #2",
+  "from": "summary line 75",
+  "why": "ambiguous:33"
+ },
+ {
+  "tok": "Notes",
+  "from": "summary line 77",
+  "why": "ambiguous:12"
+ },
+ {
+  "tok": "Q3_2023_old_DONOTUSE",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.5",
+  "from": "summary line 80",
+  "why": "unresolved"
+ },
+ {
+  "tok": "32",
+  "from": "summary line 88",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "GWE",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "OR(E=\"\",F=\"\")",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "AllData",
+  "from": "summary line 92",
+  "why": "unresolved"
+ },
+ {
+  "tok": "AllData",
+  "from": "summary line 94",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Spring2025",
+  "from": "summary line 98",
+  "why": "ambiguous:34"
+ },
+ {
+  "tok": "State Well No",
+  "from": "summary line 98",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "airline",
+  "from": "summary line 116",
+  "why": "ambiguous:16"
+ }
+]

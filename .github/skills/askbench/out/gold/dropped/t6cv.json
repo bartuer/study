@@ -1,0 +1,212 @@
+[
+ {
+  "tok": "SCAN_20251022_0043.pdf",
+  "from": "turn 7",
+  "why": "unresolved"
+ },
+ {
+  "tok": "90K",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Ruszkowski, J.",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Ruszkowski, Jim",
+  "from": "turn 17",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "1,294,000",
+  "from": "summary line 62",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,161,000",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "914,000",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "645,000",
+  "from": "summary line 63",
+  "why": "unresolved"
+ },
+ {
+  "tok": "552,000",
+  "from": "summary line 64",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5,316,000",
+  "from": "summary line 64",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5,095,576",
+  "from": "summary line 65",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q4 2025",
+  "from": "summary line 66",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10",
+  "from": "summary line 73",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "Ruszkowski, J.",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Ruszkowski, Jim",
+  "from": "summary line 76",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "Slsp",
+  "from": "summary line 77",
+  "why": "ambiguous:18"
+ },
+ {
+  "tok": "=SUM(C5:E5)",
+  "from": "summary line 84",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "20",
+  "from": "summary line 88",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "5,316,000",
+  "from": "summary line 90",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q1 25",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2 25",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 2025",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q4 2025",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TN2",
+  "from": "summary line 93",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "90K",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Rates",
+  "from": "summary line 112",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(H5:H{rr-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}5:{col}{r-1})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{r}:E{r})",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}4:{col}{r-1})",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{r}:E{r})",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}4:{col}{r-1})",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{r}:E{r})",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(G{r}:I{r})",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}5:{col}{r-1})",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C{r}:E{r})",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}5:{col}10)",
+  "from": "tool_call 10",
+  "why": "unresolved"
+ }
+]

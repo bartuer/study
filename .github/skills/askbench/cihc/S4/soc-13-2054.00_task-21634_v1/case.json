@@ -1,0 +1,25 @@
+{
+ "phase": "79/S4",
+ "case": "soc-13-2054.00_task-21634_v1",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-13-2054.00_task-21634_v1",
+ "class": "project",
+ "entity": "book REPO-01",
+ "window": {
+  "t1": "2025-06-10",
+  "t2": "2025-06-10"
+ },
+ "qid": "s4-project",
+ "query": "Which REPO-01 book positions as of 2025-06-10 appear in both the risk pack's engine paste and the VaR engine position-risk export, and what market value does each side carry?",
+ "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.book_id, a.position_id, a.mv_usd, b.book_id, b.position_id, b.asof_dt, b.mv_usd FROM daily_market_risk_pack_2025_06_11_xlsx_engine_paste_do_not_edit a JOIN vareng_posrisk_20250610_0215_csv b ON a.position_id=b.position_id AND a.book_id=b.book_id AND a.as_of=b.asof_dt WHERE a.book_id='REPO-01' AND b.asof_dt BETWEEN '2025-06-10' AND '2025-06-10'",
+ "files": [
+  "Daily_Market_Risk_Pack_2025-06-11.xlsx",
+  "VARENG_POSRISK_20250610_0215.csv"
+ ],
+ "tables": [
+  "daily_market_risk_pack_2025_06_11_xlsx_engine_paste_do_not_edit",
+  "vareng_posrisk_20250610_0215_csv"
+ ],
+ "gold": "gold.json",
+ "rows": 6,
+ "cells": 42
+}

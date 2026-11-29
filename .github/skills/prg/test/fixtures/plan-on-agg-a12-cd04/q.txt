@@ -1,0 +1,1 @@
+Using the Site Directory, Expense Actuals, Expense Budget, and Contact Volume tabs, build site-level expense rankings for Training & QA and Management & Overhead, following the same column structure as Query 1.

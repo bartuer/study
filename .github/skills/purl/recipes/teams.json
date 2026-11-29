@@ -1,0 +1,28 @@
+{
+  "name": "teams",
+  "from": [
+    "https://learn.microsoft.com/en-us/graph/api/search-query?view=graph-rest-1.0 (POST /search/query; one entityType group per request; from/size paging, moreResultsAvailable)",
+    "https://learn.microsoft.com/en-us/graph/search-concept-chat-messages (entityTypes chatMessage; hit.resource carries chatId, channelIdentity{teamId,channelId}, id)",
+    "https://learn.microsoft.com/en-us/graph/api/chatmessage-get?view=graph-rest-1.0 (GET /teams/{t}/channels/{c}/messages/{id} | /chats/{c}/messages/{id}; body contentType html)",
+    "https://github.com/microsoftgraph/msgraph-sdk-python (search.query.post / teams.by_team_id.channels.by_channel_id.messages.by_chat_message_id.get)"
+  ],
+  "notes": "106 W. QUERY as typed. recipes/m365.sh items chatMessage POSTs search/query (size <= 25 per page); channel hits -> /teams/{teamId}/channels/{channelId}/messages/{id}, chat hits -> /chats/{chatId}/messages/{id} (MEASURED 2026-10-19: 4/4 channel GETs 200, html body). fetch.post m365.sh md: html -> text (python3 html.parser) -> <date>_<subject>_<id6>.md. Token: graph (Office client d3590ed6: Chat.ReadWrite, ChannelMessage.Read.All). Private data: stays in the purl DIR, never posted to a room.",
+  "auth": "graph",
+  "intent": [
+    "\\bsearch (?:in )?(?:my |the )?(?:ms |microsoft )?teams(?: chats?| channels?| messages?)?\\b"
+  ],
+  "search": {
+    "url": "https://graph.microsoft.com/v1.0/me?$select=id",
+    "items": "recipes/m365.sh items chatMessage"
+  },
+  "fetch": {
+    "url": "{url}",
+    "ext": "prg.json",
+    "post": "recipes/m365.sh md"
+  },
+  "rate": {
+    "parallel": 4,
+    "retry": 3,
+    "delay_ms": 0
+  }
+}

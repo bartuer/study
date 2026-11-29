@@ -1,0 +1,7 @@
+[
+  {
+    "qid": "cd11_repbench-rule_163-q1",
+    "jclass": "J4",
+    "sql": "SELECT s.rowid AS _row_s, msa.rowid AS _row_ms, aa.rowid AS _row_a, dla.rowid AS _row_dl, '0301100' AS source_cost_center FROM initial_state_rule_xlsx_all_cost_centers AS s LEFT JOIN initial_state_rule_xlsx_0301100_ms AS ms ON ms.ledger_account = s.ledger_accounts LEFT JOIN initial_state_rule_xlsx_0301100_ms AS msa ON msa.rowid = ms.rowid + 1 LEFT JOIN initial_state_rule_xlsx_0301200_as AS a ON a.ledger_account = s.ledger_accounts LEFT JOIN initial_state_rule_xlsx_0301200_as AS aa ON aa.rowid = a.rowid + 1 LEFT JOIN initial_state_rule_xlsx_0301500_dl AS dl ON dl.ledger_account = s.ledger_accounts LEFT JOIN initial_state_rule_xlsx_0301500_dl AS dla ON dla.rowid = dl.rowid + 1 WHERE s.ledger_accounts IS NOT NULL ORDER BY s.ledger_accounts"
+  }
+]

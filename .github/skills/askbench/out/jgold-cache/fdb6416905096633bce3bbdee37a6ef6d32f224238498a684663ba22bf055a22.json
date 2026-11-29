@@ -1,0 +1,19 @@
+{
+ "questions": [
+  {
+   "query": "For each subject in the August monitoring letter, show my Current status next to the monitor's Status so I can fill in the column where they disagree.",
+   "sql": "SELECT e.rowid AS _row_e, l.rowid AS _row_l, e.subject, e.initials, e.current_status, l.status, l.off_study_date_reason FROM onc_2214_screening_and_enrollment_log_xlsx_enrollment e JOIN onc_2214_site014_imv5_followupletter_12aug2025_pdf_r1 l ON TRIM(e.subject) = TRIM(l.subject) ORDER BY e.subject",
+   "why": "Status column lives only in the monitoring letter PDF; Current status only in the enrollment log workbook."
+  },
+  {
+   "query": "Which subjects does the monitor's follow-up letter list as off study with a date/reason, but my enrollment log has a blank off study date?",
+   "sql": "SELECT e.rowid AS _row_e, l.rowid AS _row_l, e.subject, e.current_status, e.off_study_date, e.off_study_reason, l.status, l.off_study_date_reason FROM onc_2214_screening_and_enrollment_log_xlsx_enrollment e JOIN onc_2214_site014_imv5_followupletter_12aug2025_pdf_r1 l ON TRIM(e.subject) = TRIM(l.subject) WHERE TRIM(COALESCE(l.off_study_date_reason,'')) <> '' AND TRIM(COALESCE(e.off_study_date,'')) = '' ORDER BY e.subject",
+   "why": "Requires the PDF's off-study date/reason compared against the log's empty off-study date column."
+  },
+  {
+   "query": "Do the ICF date and first dose in Danielle's letter match the consent date and C1D1 in my enrollment log for every subject listed?",
+   "sql": "SELECT e.rowid AS _row_e, l.rowid AS _row_l, e.subject, e.consent_date, l.icf_date, e.c1d1, l.first_dose FROM onc_2214_screening_and_enrollment_log_xlsx_enrollment e JOIN onc_2214_site014_imv5_followupletter_12aug2025_pdf_r1 l ON TRIM(e.subject) = TRIM(l.subject) ORDER BY e.subject",
+   "why": "Pairs PDF-only ICF date/first dose against workbook-only consent date/C1D1."
+  }
+ ]
+}

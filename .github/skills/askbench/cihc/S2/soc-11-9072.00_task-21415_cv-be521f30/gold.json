@@ -1,0 +1,132 @@
+[
+ {
+  "qid": "s2",
+  "query": "Build one sheet comparing OCCUPANCY % (actual, last year, budget) across the PACE summaries across all documents",
+  "sql": "SELECT 'PACE Summary - Pinecrest Bay - 10.03.24.pdf' AS document, 'pace_summary_pinecrest_bay_10_03_24_pdf' AS tbl, rowid AS _row, \"metric\" AS label, \"actual\" AS \"Actual\", \"last_year\" AS \"Last year\", \"budget\" AS \"Budget\" FROM \"pace_summary_pinecrest_bay_10_03_24_pdf\" WHERE rowid = 1\nUNION ALL\nSELECT 'PACE Summary - Pinecrest Bay - 11.04.24.pdf' AS document, 'pace_summary_pinecrest_bay_11_04_24_pdf' AS tbl, rowid AS _row, \"metric\" AS label, \"actual\" AS \"Actual\", \"last_year\" AS \"Last year\", \"budget\" AS \"Budget\" FROM \"pace_summary_pinecrest_bay_11_04_24_pdf\" WHERE rowid = 1\nUNION ALL\nSELECT 'PACE Summary - Pinecrest Bay - 11.04.24 (1).pdf' AS document, 'pace_summary_pinecrest_bay_11_04_24_1_pdf' AS tbl, rowid AS _row, \"metric\" AS label, \"actual\" AS \"Actual\", \"last_year\" AS \"Last year\", \"budget\" AS \"Budget\" FROM \"pace_summary_pinecrest_bay_11_04_24_1_pdf\" WHERE rowid = 1\nORDER BY document",
+  "files": [
+   "PACE Summary - Pinecrest Bay - 10.03.24.pdf",
+   "PACE Summary - Pinecrest Bay - 11.04.24 (1).pdf",
+   "PACE Summary - Pinecrest Bay - 11.04.24.pdf"
+  ],
+  "tables": [
+   "pace_summary_pinecrest_bay_10_03_24_pdf",
+   "pace_summary_pinecrest_bay_11_04_24_1_pdf",
+   "pace_summary_pinecrest_bay_11_04_24_pdf"
+  ],
+  "rows": [
+   {
+    "document": "PACE Summary - Pinecrest Bay - 10.03.24.pdf",
+    "tbl": "pace_summary_pinecrest_bay_10_03_24_pdf",
+    "_row": 1,
+    "label": "OCCUPANCY %",
+    "Actual": 72.4,
+    "Last year": 68.5,
+    "Budget": 76.3
+   },
+   {
+    "document": "PACE Summary - Pinecrest Bay - 11.04.24 (1).pdf",
+    "tbl": "pace_summary_pinecrest_bay_11_04_24_1_pdf",
+    "_row": 1,
+    "label": "OCCUPANCY %",
+    "Actual": 60.8,
+    "Last year": 63.5,
+    "Budget": 59.4
+   },
+   {
+    "document": "PACE Summary - Pinecrest Bay - 11.04.24.pdf",
+    "tbl": "pace_summary_pinecrest_bay_11_04_24_pdf",
+    "_row": 1,
+    "label": "OCCUPANCY %",
+    "Actual": 60.8,
+    "Last year": 63.5,
+    "Budget": 59.4
+   }
+  ],
+  "addr": [
+   {
+    "file": "PACE Summary - Pinecrest Bay - 10.03.24.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 1,
+    "v": "OCCUPANCY %"
+   },
+   {
+    "file": "PACE Summary - Pinecrest Bay - 10.03.24.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 2,
+    "v": "72.4"
+   },
+   {
+    "file": "PACE Summary - Pinecrest Bay - 10.03.24.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 3,
+    "v": "68.5"
+   },
+   {
+    "file": "PACE Summary - Pinecrest Bay - 10.03.24.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 5,
+    "v": "76.3"
+   },
+   {
+    "file": "PACE Summary - Pinecrest Bay - 11.04.24 (1).pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 1,
+    "v": "OCCUPANCY %"
+   },
+   {
+    "file": "PACE Summary - Pinecrest Bay - 11.04.24 (1).pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 2,
+    "v": "60.8"
+   },
+   {
+    "file": "PACE Summary - Pinecrest Bay - 11.04.24 (1).pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 3,
+    "v": "63.5"
+   },
+   {
+    "file": "PACE Summary - Pinecrest Bay - 11.04.24 (1).pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 5,
+    "v": "59.4"
+   },
+   {
+    "file": "PACE Summary - Pinecrest Bay - 11.04.24.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 1,
+    "v": "OCCUPANCY %"
+   },
+   {
+    "file": "PACE Summary - Pinecrest Bay - 11.04.24.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 2,
+    "v": "60.8"
+   },
+   {
+    "file": "PACE Summary - Pinecrest Bay - 11.04.24.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 3,
+    "v": "63.5"
+   },
+   {
+    "file": "PACE Summary - Pinecrest Bay - 11.04.24.pdf",
+    "tbl": 1,
+    "r": 2,
+    "c": 5,
+    "v": "59.4"
+   }
+  ]
+ }
+]

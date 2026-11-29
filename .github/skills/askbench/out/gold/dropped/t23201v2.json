@@ -1,0 +1,187 @@
+[
+ {
+  "tok": "401",
+  "from": "turn 4",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "408",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "404",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "408",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "408",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Fund_Lineup_RS",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.15",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.25",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Attachment C",
+  "from": "turn 13",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "457",
+  "from": "turn 16",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "0.25",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.35",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$18,000",
+  "from": "summary line 71",
+  "why": "unresolved"
+ },
+ {
+  "tok": "18,000",
+  "from": "summary line 72",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$18,826",
+  "from": "summary line 73",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$18,826",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$9.41M",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$18,000",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$9.0M",
+  "from": "summary line 77",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$8M",
+  "from": "summary line 77",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "$12M",
+  "from": "summary line 77",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "121*45",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$360",
+  "from": "summary line 82",
+  "why": "unresolved"
+ },
+ {
+  "tok": "457",
+  "from": "summary line 88",
+  "why": "ambiguous:20"
+ },
+ {
+  "tok": "401",
+  "from": "summary line 89",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "$9.41M",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$10.52M",
+  "from": "summary line 90",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.25",
+  "from": "summary line 93",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$2.88M",
+  "from": "summary line 97",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$9.41M",
+  "from": "summary line 106",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.45",
+  "from": "summary line 114",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUMIF(Holdings!$I$5:$I$20,A{r},Holdings!$F$5:$F$20)",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ }
+]

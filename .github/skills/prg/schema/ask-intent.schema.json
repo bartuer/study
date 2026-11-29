@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AskIntent",
+  "description": "plan 90 B.1, step 1 of prg ask: ask_dir/intent.json.  slots = slots.schema.min.json (titles/descriptions kept byte-equal, check-embed.sh) typed: term non-empty, task enum, optional shape.  $defs.slots (minus shape) is the --tool-schema of the intent model call.",
+  "type": "object",
+  "required": [
+    "text",
+    "by",
+    "slots"
+  ],
+  "properties": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "by": {
+      "enum": [
+        "keyword",
+        "model",
+        "model-plan"
+      ],
+      "description": "keyword = no model; model = slots by prg-llm; model-plan = 75 R3 planner also ran"
+    },
+    "slots": {
+      "$ref": "#/$defs/slots"
+    }
+  },
+  "$defs": {
+    "slots": {
+      "title": "Slots",
+      "description": "The three-slot decomposition of one utterance (the parse recipe).",
+      "type": "object",
+      "required": [
+        "source",
+        "term",
+        "task"
+      ],
+      "properties": {
+        "source": {
+          "description": "WHICH corpus -> which prg verb + corpus env.  Parsed from the source words, not assumed: 'who calls X / follow X' -> repo graph; 'when did X change / last hour' -> trace/log; 'in the L-server logs ... by model' -> log; a lone symbol -> repo search.",
+          "title": "Source",
+          "type": "string"
+        },
+        "term": {
+          "description": "The seed(s) fed to the verb (token / symbol / regex / span).  Obeys the fuzz-vs-anchor split: FUZZ the separator for a REPO seed; ANCHOR the identifier when COUNTING over a corpus.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Term",
+          "type": "array",
+          "minItems": 1
+        },
+        "task": {
+          "description": "The downstream OPERATION on the tool's JSON, routed by the downstream-op table (find / count / summarize->doc / callers / when).  A long instruction fuses a SEARCH clause (source+term) with an OPERATION clause (task); the task must not be dropped.",
+          "items": {
+            "enum": [
+              "find",
+              "compare",
+              "count",
+              "sum",
+              "max",
+              "min",
+              "avg"
+            ]
+          },
+          "title": "Task",
+          "type": "array",
+          "minItems": 1
+        },
+        "shape": {
+          "$ref": "#/$defs/shape"
+        },
+        "mode": {
+          "title": "Mode",
+          "description": "plan 109 E.5: optional; absent = answer (the SQL result is the answer).  read = the ctxcore sheet is staging (the READ of the workbook); the answer is a visible live-formula build over the source sheets.  Set only when CTXCORE_ASK_MODE is read or auto.",
+          "enum": [
+            "read"
+          ]
+        },
+        "alias": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "158 B.1: other names the data may use for the terms (synonyms, full/short forms, units, other-language forms, e.g. 车位配比 -> 停车位配建比例); merged into the term list (deduped) that every evidence search uses"
+        }
+      }
+    },
+    "shape": {
+      "type": "object",
+      "description": "81 L.1 output spec the question states (ask-shape.js --extract); {} = none stated.  table: columns[] (+row_key); metric_value: rows[] + metrics[]; per-document key: key_kind=file + file_type.  Open: ask-shape.js may add keys.",
+      "properties": {
+        "sheet": {
+          "type": "string"
+        },
+        "src_sheet": {
+          "type": "string"
+        },
+        "layout": {
+          "enum": [
+            "table",
+            "metric_value"
+          ]
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "row_key": {
+          "type": "string"
+        },
+        "key_kind": {
+          "enum": [
+            "file"
+          ]
+        },
+        "file_type": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "metric": {
+          "type": "string",
+          "description": "legacy singular of metrics[]"
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "fn",
+              "clause"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "fn": {
+                "type": "string"
+              },
+              "clause": {
+                "type": "string"
+              },
+              "col": {
+                "type": "string"
+              },
+              "keys": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cond": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "layout"
+            ],
+            "properties": {
+              "layout": {
+                "const": "table"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "columns"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "layout"
+            ],
+            "properties": {
+              "layout": {
+                "const": "metric_value"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rows",
+              "metrics"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "key_kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "file_type"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

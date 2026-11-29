@@ -1,0 +1,32 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f5",
+    "f20",
+    "f24"
+   ],
+   "query": "Load today's QC errors from the qc folder and flag the ones I've already signed off on - put the remaining issues on a separate sheet sorted by error type, and split out the systematic problems from the one-offs",
+   "why": "Tests whether system recognizes QC CSV files as throwaway output (f5), understands 'signed off' means marked 'done' (f20), and that dismissals live in notes not done column (f24)"
+  },
+  {
+   "fids": [
+    "f5",
+    "f7",
+    "f11",
+    "f34"
+   ],
+   "query": "Import this morning's addr_qc CSV and cross-check what I already handled - separate sheet for leftovers grouped by error code, with bulk value mismatches isolated from individual review items",
+   "why": "Tests recognition of addr_qc CSV pattern (f5), understanding that systematic errors like CO RD 12 appear across many records (f7, f11, f34), and need separation from individual cases"
+  },
+  {
+   "fids": [
+    "f15",
+    "f21",
+    "f22"
+   ],
+   "query": "Pull the latest QC run and mark anything already in my working file as done - want leftovers on their own tab by error code, separating the mass-value problems from the individual fixes",
+   "why": "Tests cross-referencing new QC data against NG911_2024Q1_WORKING.xlsx (f15), matching records by NGUID not OID (f21, f22), and understanding the desire for differential analysis"
+  }
+ ]
+}

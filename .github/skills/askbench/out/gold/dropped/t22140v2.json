@@ -1,0 +1,82 @@
+[
+ {
+  "tok": "10",
+  "from": "turn 1",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "14",
+  "from": "turn 2",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Peterson 410 2022",
+  "from": "summary line 48",
+  "why": "unresolved"
+ },
+ {
+  "tok": "96",
+  "from": "summary line 49",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "410 design VOGEL…rev3.xlsx",
+  "from": "summary line 54",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1004.5",
+  "from": "summary line 55",
+  "why": "unresolved"
+ },
+ {
+  "tok": "100",
+  "from": "summary line 73",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "100",
+  "from": "summary line 76",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "350",
+  "from": "summary line 81",
+  "why": "unresolved"
+ },
+ {
+  "tok": "412_waterway_HOFFMAN…",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F3:F{row-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ }
+]

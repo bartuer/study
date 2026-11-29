@@ -1,0 +1,512 @@
+[
+ {
+  "tok": "RSN_CD",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DOA",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "31",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "B/R",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BUYERS REMORSE",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "dmg carrier",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DISP_CD",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HOLD-ENG REVIEW",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 volumes (old)",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "18",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RSN_CD",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RSN_CLEAN",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RSN_BUCKET",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "TRIM(cell)",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RSN_CLEAN",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RSN_BUCKET",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "#N/A",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "xwalk",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "added",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "xwalk",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "#REF!",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ORIG_SO",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CUST_TYPE",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "9.7",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1.4",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RCV_DT",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "9.7",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$1.9M",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "RCV_DT",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "18",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "18",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "diversion calc",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "48",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "build",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "83,650",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "76,100",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3PL rate card",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MIN()",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$9.34",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BizChat",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Word",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PowerPoint",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3PL rate card",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3PL rate card",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$14.01",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$300K",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Summary!H12",
+  "from": "summary line 98",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$300K",
+  "from": "summary line 100",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Labor build",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3PL rate card",
+  "from": "summary line 113",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Summary!B12",
+  "from": "summary line 118",
+  "why": "unresolved"
+ },
+ {
+  "tok": "83,650",
+  "from": "summary line 120",
+  "why": "unresolved"
+ },
+ {
+  "tok": "build!B15",
+  "from": "summary line 121",
+  "why": "unresolved"
+ },
+ {
+  "tok": "76,100",
+  "from": "summary line 122",
+  "why": "unresolved"
+ },
+ {
+  "tok": "8,000",
+  "from": "summary line 123",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Summary!C6:C7",
+  "from": "summary line 132",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Labor build",
+  "from": "summary line 132",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Freight!G32",
+  "from": "summary line 140",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Summary!I6:I11",
+  "from": "summary line 146",
+  "why": "unresolved"
+ },
+ {
+  "tok": "build!C12",
+  "from": "summary line 152",
+  "why": "unresolved"
+ },
+ {
+  "tok": "96.2",
+  "from": "summary line 159",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3.8",
+  "from": "summary line 159",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Path x family",
+  "from": "summary line 162",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q3 volumes (old)",
+  "from": "summary line 166",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 167",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Time Study 1-28",
+  "from": "summary line 170",
+  "why": "unresolved"
+ },
+ {
+  "tok": "AVERAGE(...)",
+  "from": "summary line 171",
+  "why": "unresolved"
+ },
+ {
+  "tok": "MIN(H:K)",
+  "from": "summary line 176",
+  "why": "unresolved"
+ },
+ {
+  "tok": "\"no bid\"",
+  "from": "summary line 176",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B6:B{r-1})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(K6:K{r-1})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IFERROR(AVERAGE(D{r_}:H{r_}),\\",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r_}:D{r_})",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B2-B3",
+  "from": "tool_call 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=UPPER(TRIM(G{i}))",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B4:B9)",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D4:D9)",
+  "from": "tool_call 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B6:B{r-1})",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D6:D{r-1})",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D{r}:G{r})",
+  "from": "tool_call 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=B3/(B3+B4)",
+  "from": "tool_call 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B6:B{r-1})",
+  "from": "tool_call 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUMPRODUCT(B6:B{r-1},H6:H{r-1})/B{r}",
+  "from": "tool_call 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(K6:K{r-1})",
+  "from": "tool_call 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:F{r})",
+  "from": "tool_call 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=ROUND(Summary!B{c+4}*{famshare[f]},0)",
+  "from": "tool_call 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:G{r})",
+  "from": "tool_call 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E4:E{r-1})",
+  "from": "tool_call 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IFERROR(AVERAGE(D{r}:H{r}),",
+  "from": "tool_call 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r_}:D{r_})",
+  "from": "tool_call 21",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=MIN(H{r}:K{r})",
+  "from": "tool_call 22",
+  "why": "unresolved"
+ }
+]

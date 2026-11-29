@@ -1,0 +1,8 @@
+[
+ {
+  "qid": "mc09_task-7525-q1",
+  "jclass": "J1",
+  "query": "For each current Chamaeleon target, what spectral type and extinction were recorded in the September target list?",
+  "sql": "SELECT m.rowid AS _row_m, s.rowid AS _row_s, m.id, m.status, s.spt, s.av FROM cha_master_targets_xlsx_targets m JOIN cha_targets_2023sep_csv s ON s.id=m.id LIMIT 200"
+ }
+]

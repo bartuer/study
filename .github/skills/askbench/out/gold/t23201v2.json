@@ -1,0 +1,891 @@
+[
+ {
+  "fid": "f1",
+  "claim": "Molina proposal worksheet v4.xlsx :: There's no `Molina proposal worksheet v4.xlsx`; Molina isn't anyone I work with, and I only put the one Brennan workbook in this folder.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Molina proposal worksheet v4.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 3",
+  "tok": "Molina proposal worksheet v4.xlsx"
+ },
+ {
+  "fid": "f2",
+  "claim": "$90K :: And the other message-driven one is inbound from an existing client that turns into a proposal sideways: \"I have an old 401(k) at my last employer, what should I do with it?\" That's a service question that I turn into a rollover proposal, a",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "RFP 2021-07 Deferred Comp Consulting Services (1).docx",
+    "line": 49
+   },
+   {
+    "file": "RFP 2021-07 Deferred Comp Consulting Services.docx",
+    "line": 49
+   }
+  ],
+  "from": "turn 4",
+  "tok": "$90K"
+ },
+ {
+  "fid": "f3",
+  "claim": "38 :: What actually landed in my inbox was their 408(b)(2) service provider disclosure, the participant 404(a)(5) notice, a fund lineup printout, and — unasked for and unencrypted — a census spreadsheet with 38 names, dates of birth, and compensa",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Attachment D - lineup and fees 12-31-20 (REISSUED w Add 1).xlsx",
+    "sheet": "Attachment D",
+    "a": "G17",
+    "v": "38",
+    "line": 97
+   }
+  ],
+  "from": "turn 8",
+  "tok": "38",
+  "also": [
+   "turn 8"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "15 :: The **Current Fees** tab has a \"Source (pg)\" column, which is the only column I've ever added to Marcus's template myself, and it exists because the incumbent will challenge every number and I need to be able to say \"exhibit B, page 15.\" Th",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RFP 2021-07 Deferred Comp Consulting Services (1).docx",
+    "line": 118
+   },
+   {
+    "file": "RFP 2021-07 Deferred Comp Consulting Services.docx",
+    "line": 118
+   }
+  ],
+  "from": "turn 9",
+  "tok": "15"
+ },
+ {
+  "fid": "f5",
+  "claim": "11 :: There's also a \"SAMPLE - Acme Mfg\" tab that came with the template and I've never deleted, and the **Compare** tab is the one that becomes slide 11 — retyped by hand, same as the retail decks.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Attachment D - lineup and fees 12-31-20 (REISSUED w Add 1).xlsx",
+    "sheet": "Attachment D",
+    "a": "G16",
+    "v": "11",
+    "line": 90
+   }
+  ],
+  "from": "turn 9",
+  "tok": "11"
+ },
+ {
+  "fid": "f6",
+  "claim": "$9,412,880 :: - **The asset base is ambiguous.** $9,412,880 is the 457(b) only.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Addendum No 1 - RFP 2021-07.pdf",
+    "line": 3
+   },
+   {
+    "file": "Attachment C - Fee Proposal Form.docx",
+    "line": 29
+   },
+   {
+    "file": "RFP 2021-07 Deferred Comp Consulting Services (1).docx",
+    "line": 32
+   },
+   {
+    "file": "RFP 2021-07 Deferred Comp Consulting Services.docx",
+    "line": 32
+   }
+  ],
+  "from": "turn 16",
+  "tok": "$9,412,880",
+  "also": [
+   "summary line 73",
+   "summary line 88"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "Empower indicative pricing :: `Empower indicative pricing` cell A20 reads \"-> min binds at this asset level. use 18,000\". 0.20% ×",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PCPD RFP checklist jb.docx",
+    "line": 7
+   }
+  ],
+  "from": "summary line 72",
+  "tok": "Empower indicative pricing"
+ },
+ {
+  "fid": "f8",
+  "claim": "0.20 :: `Empower indicative pricing` cell A20 reads \"-> min binds at this asset level. use 18,000\". 0.20% ×",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Alloc",
+    "a": "D9",
+    "v": "0.2",
+    "line": 198
+   },
+   {
+    "file": "Pipeline 2025 KM.xlsx",
+    "sheet": "2025 Pipeline",
+    "a": "G7",
+    "v": "0.2",
+    "line": 51
+   }
+  ],
+  "from": "summary line 72",
+  "tok": "0.20",
+  "also": [
+   "summary line 76"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "$16M :: So the minimum binds at the **$8M** column of Table 1 and not at $12M or $16M; in the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Attachment C - Fee Proposal Form.docx",
+    "line": 20
+   },
+   {
+    "file": "RFP 2021-07 Deferred Comp Consulting Services (1).docx",
+    "line": 119
+   },
+   {
+    "file": "RFP 2021-07 Deferred Comp Consulting Services.docx",
+    "line": 119
+   }
+  ],
+  "from": "summary line 77",
+  "tok": "$16M"
+ },
+ {
+  "fid": "f10",
+  "claim": "Empower :: - **Two different per-head recordkeeping numbers sit in the same row.** `Empower` C6 = 42, note D6 =",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Kirchner 401k fee analysis v3 jb.xlsx",
+    "sheet": "Proposed",
+    "a": "B4",
+    "v": "Empower",
+    "line": 291
+   }
+  ],
+  "from": "summary line 80",
+  "tok": "Empower"
+ },
+ {
+  "fid": "f11",
+  "claim": "42 :: - **Two different per-head recordkeeping numbers sit in the same row.** `Empower` C6 = 42, note D6 =",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Empower indicative pricing - PCPD (Marcus 8-19-21).xlsx",
+    "sheet": "Indicative",
+    "a": "C6",
+    "v": "42",
+    "line": 13
+   }
+  ],
+  "from": "summary line 80",
+  "tok": "42"
+ },
+ {
+  "fid": "f12",
+  "claim": "45 :: \"quoted 40-45, using 45 for safety\", and formula B15 uses `121*45`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RFP 2021-07 Deferred Comp Consulting Services (1).docx",
+    "line": 153
+   },
+   {
+    "file": "RFP 2021-07 Deferred Comp Consulting Services.docx",
+    "line": 153
+   }
+  ],
+  "from": "summary line 81",
+  "tok": "45"
+ },
+ {
+  "fid": "f13",
+  "claim": "118 :: - **The participant count in the RFP body is superseded.** Section I says 118 participants with a balance.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Addendum No 1 - RFP 2021-07.pdf",
+    "line": 3
+   },
+   {
+    "file": "RFP 2021-07 Deferred Comp Consulting Services (1).docx",
+    "line": 33
+   },
+   {
+    "file": "RFP 2021-07 Deferred Comp Consulting Services.docx",
+    "line": 33
+   }
+  ],
+  "from": "summary line 84",
+  "tok": "118",
+  "also": [
+   "summary line 86"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "121 :: Addendum No. 1 corrects it to **121**, and Attachment C instructs \"Assume 121 participants with a balance",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Addendum No 1 - RFP 2021-07.pdf",
+    "line": 3
+   },
+   {
+    "file": "Attachment C - Fee Proposal Form.docx",
+    "line": 10
+   }
+  ],
+  "from": "summary line 85",
+  "tok": "121",
+  "also": [
+   "summary line 85"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "$1,106,240 :: is a separate 401(a) money purchase plan at $1,106,240, and Section II's scope covers **both**. $9.41M vs",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RFP 2021-07 Deferred Comp Consulting Services (1).docx",
+    "line": 35
+   },
+   {
+    "file": "RFP 2021-07 Deferred Comp Consulting Services.docx",
+    "line": 35
+   }
+  ],
+  "from": "summary line 89",
+  "tok": "$1,106,240"
+ },
+ {
+  "fid": "f16",
+  "claim": "6.0 :: - **Headcount is held flat while assets grow.** Table 2 instructions: 6.0% growth, no change in participant",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Attachment C - Fee Proposal Form.docx",
+    "line": 29
+   }
+  ],
+  "from": "summary line 107",
+  "tok": "6.0"
+ },
+ {
+  "fid": "f17",
+  "claim": "=SUM(F5:F20)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Holdings",
+    "a": "F22",
+    "v": "=SUM(F5:F20)",
+    "line": 130,
+    "f": "SUM(F5:F20)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(F5:F20)"
+ },
+ {
+  "fid": "f18",
+  "claim": "=SUM(F5:F9)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Holdings",
+    "a": "B24",
+    "v": "=SUM(F5:F9)",
+    "line": 132,
+    "f": "SUM(F5:F9)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(F5:F9)"
+ },
+ {
+  "fid": "f19",
+  "claim": "=SUM(F11:F15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Holdings",
+    "a": "B25",
+    "v": "=SUM(F11:F15)",
+    "line": 134,
+    "f": "SUM(F11:F15)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(F11:F15)"
+ },
+ {
+  "fid": "f20",
+  "claim": "=SUM(F17:F20)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Holdings",
+    "a": "B26",
+    "v": "=SUM(F17:F20)",
+    "line": 136,
+    "f": "SUM(F17:F20)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(F17:F20)"
+ },
+ {
+  "fid": "f21",
+  "claim": "=SUM(B4:B10)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Alloc",
+    "a": "B11",
+    "v": "=SUM(B4:B10)",
+    "line": 206,
+    "f": "SUM(B4:B10)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(B4:B10)"
+ },
+ {
+  "fid": "f22",
+  "claim": "=Holdings!F8/B11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Alloc",
+    "a": "B13",
+    "v": "=Holdings!F8/B11",
+    "line": 208,
+    "f": "Holdings!F8/B11"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=Holdings!F8/B11"
+ },
+ {
+  "fid": "f23",
+  "claim": "=C6+D6+E6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Fee Compare",
+    "a": "F6",
+    "v": "=C6+D6+E6",
+    "line": 240,
+    "f": "C6+D6+E6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C6+D6+E6"
+ },
+ {
+  "fid": "f24",
+  "claim": "=B6*F6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Fee Compare",
+    "a": "G6",
+    "v": "=B6*F6",
+    "line": 241,
+    "f": "B6*F6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B6*F6"
+ },
+ {
+  "fid": "f25",
+  "claim": "=C7+D7+E7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Fee Compare",
+    "a": "F7",
+    "v": "=C7+D7+E7",
+    "line": 247,
+    "f": "C7+D7+E7"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C7+D7+E7"
+ },
+ {
+  "fid": "f26",
+  "claim": "=B7*F7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Fee Compare",
+    "a": "G7",
+    "v": "=B7*F7",
+    "line": 248,
+    "f": "B7*F7"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B7*F7"
+ },
+ {
+  "fid": "f27",
+  "claim": "=C8+D8+E8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Fee Compare",
+    "a": "F8",
+    "v": "=C8+D8+E8",
+    "line": 254,
+    "f": "C8+D8+E8"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C8+D8+E8"
+ },
+ {
+  "fid": "f28",
+  "claim": "=B8*F8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Fee Compare",
+    "a": "G8",
+    "v": "=B8*F8",
+    "line": 255,
+    "f": "B8*F8"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B8*F8"
+ },
+ {
+  "fid": "f29",
+  "claim": "=SUM(B6:B8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Fee Compare",
+    "a": "B9",
+    "v": "=SUM(B6:B8)",
+    "line": 257,
+    "f": "SUM(B6:B8)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(B6:B8)"
+ },
+ {
+  "fid": "f30",
+  "claim": "=G9/B9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Fee Compare",
+    "a": "F9",
+    "v": "=G9/B9",
+    "line": 258,
+    "f": "G9/B9"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=G9/B9"
+ },
+ {
+  "fid": "f31",
+  "claim": "=SUM(G6:G8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Fee Compare",
+    "a": "G9",
+    "v": "=SUM(G6:G8)",
+    "line": 259,
+    "f": "SUM(G6:G8)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(G6:G8)"
+ },
+ {
+  "fid": "f32",
+  "claim": "=C11+D11+E11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Fee Compare",
+    "a": "F11",
+    "v": "=C11+D11+E11",
+    "line": 265,
+    "f": "C11+D11+E11"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=C11+D11+E11"
+ },
+ {
+  "fid": "f33",
+  "claim": "=B11*F11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Fee Compare",
+    "a": "G11",
+    "v": "=B11*F11",
+    "line": 266,
+    "f": "B11*F11"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B11*F11"
+ },
+ {
+  "fid": "f34",
+  "claim": "=F11-F9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Fee Compare",
+    "a": "F12",
+    "v": "=F11-F9",
+    "line": 268,
+    "f": "F11-F9"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=F11-F9"
+ },
+ {
+  "fid": "f35",
+  "claim": "=G11-G9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Fee Compare",
+    "a": "G12",
+    "v": "=G11-G9",
+    "line": 269,
+    "f": "G11-G9"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=G11-G9"
+ },
+ {
+  "fid": "f36",
+  "claim": "=B3*B4",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "NUA scratch",
+    "a": "B5",
+    "v": "=B3*B4",
+    "line": 291,
+    "f": "B3*B4"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B3*B4"
+ },
+ {
+  "fid": "f37",
+  "claim": "=B5-B6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "NUA scratch",
+    "a": "B7",
+    "v": "=B5-B6",
+    "line": 295,
+    "f": "B5-B6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B5-B6"
+ },
+ {
+  "fid": "f38",
+  "claim": "=SUM(E3:E7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Brennan holdings analysis v2_jb.xlsx",
+    "sheet": "Ruiz-Delgado",
+    "a": "E9",
+    "v": "=SUM(E3:E7)",
+    "line": 349,
+    "f": "SUM(E3:E7)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(E3:E7)"
+ },
+ {
+  "fid": "f39",
+  "claim": "=SUM(D6:D13)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Kirchner 401k fee analysis v3 jb.xlsx",
+    "sheet": "Current Fees",
+    "a": "D14",
+    "v": "=SUM(D6:D13)",
+    "line": 86,
+    "f": "SUM(D6:D13)"
+   }
+  ],
+  "from": "tool_call 4",
+  "tok": "=SUM(D6:D13)"
+ },
+ {
+  "fid": "f40",
+  "claim": "=D14/$B$32",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Kirchner 401k fee analysis v3 jb.xlsx",
+    "sheet": "Current Fees",
+    "a": "E14",
+    "v": "=D14/$B$32",
+    "line": 87,
+    "f": "D14/$B$32"
+   }
+  ],
+  "from": "tool_call 4",
+  "tok": "=D14/$B$32"
+ },
+ {
+  "fid": "f41",
+  "claim": "=SUM(C4:C17)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Kirchner 401k fee analysis v3 jb.xlsx",
+    "sheet": "Fund Lineup",
+    "a": "C19",
+    "v": "=SUM(C4:C17)",
+    "line": 249,
+    "f": "SUM(C4:C17)"
+   }
+  ],
+  "from": "tool_call 4",
+  "tok": "=SUM(C4:C17)"
+ },
+ {
+  "fid": "f42",
+  "claim": "=SUMPRODUCT(D4:D17,E4:E17)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Kirchner 401k fee analysis v3 jb.xlsx",
+    "sheet": "Fund Lineup",
+    "a": "E19",
+    "v": "=SUMPRODUCT(D4:D17,E4:E17)",
+    "line": 250,
+    "f": "SUMPRODUCT(D4:D17,E4:E17)"
+   }
+  ],
+  "from": "tool_call 4",
+  "tok": "=SUMPRODUCT(D4:D17,E4:E17)"
+ },
+ {
+  "fid": "f43",
+  "claim": "=SUM(I4:I17)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Kirchner 401k fee analysis v3 jb.xlsx",
+    "sheet": "Fund Lineup",
+    "a": "I19",
+    "v": "=SUM(I4:I17)",
+    "line": 251,
+    "f": "SUM(I4:I17)"
+   }
+  ],
+  "from": "tool_call 4",
+  "tok": "=SUM(I4:I17)"
+ },
+ {
+  "fid": "f44",
+  "claim": "=I19*C19",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Kirchner 401k fee analysis v3 jb.xlsx",
+    "sheet": "Fund Lineup",
+    "a": "B23",
+    "v": "=I19*C19",
+    "line": 257,
+    "f": "I19*C19"
+   }
+  ],
+  "from": "tool_call 4",
+  "tok": "=I19*C19"
+ },
+ {
+  "fid": "f45",
+  "claim": "=SUM(D4:D10)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Kirchner 401k fee analysis v3 jb.xlsx",
+    "sheet": "Proposed",
+    "a": "D12",
+    "v": "=SUM(D4:D10)",
+    "line": 326,
+    "f": "SUM(D4:D10)"
+   }
+  ],
+  "from": "tool_call 4",
+  "tok": "=SUM(D4:D10)"
+ },
+ {
+  "fid": "f46",
+  "claim": "=B4-C4",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Kirchner 401k fee analysis v3 jb.xlsx",
+    "sheet": "Compare",
+    "a": "D4",
+    "v": "=B4-C4",
+    "line": 349,
+    "f": "B4-C4"
+   }
+  ],
+  "from": "tool_call 4",
+  "tok": "=B4-C4"
+ },
+ {
+  "fid": "f47",
+  "claim": "=B5-C5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Kirchner 401k fee analysis v3 jb.xlsx",
+    "sheet": "Compare",
+    "a": "D5",
+    "v": "=B5-C5",
+    "line": 353,
+    "f": "B5-C5"
+   }
+  ],
+  "from": "tool_call 4",
+  "tok": "=B5-C5"
+ },
+ {
+  "fid": "f48",
+  "claim": "=B6-C6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Kirchner 401k fee analysis v3 jb.xlsx",
+    "sheet": "Compare",
+    "a": "D6",
+    "v": "=B6-C6",
+    "line": 357,
+    "f": "B6-C6"
+   }
+  ],
+  "from": "tool_call 4",
+  "tok": "=B6-C6"
+ },
+ {
+  "fid": "f49",
+  "claim": "=B7-C7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Kirchner 401k fee analysis v3 jb.xlsx",
+    "sheet": "Compare",
+    "a": "D7",
+    "v": "=B7-C7",
+    "line": 361,
+    "f": "B7-C7"
+   }
+  ],
+  "from": "tool_call 4",
+  "tok": "=B7-C7"
+ },
+ {
+  "fid": "f50",
+  "claim": "=B2*(B4-B5)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Kirchner 401k fee analysis v3 jb.xlsx",
+    "sheet": "SAMPLE - Acme Mfg",
+    "a": "B6",
+    "v": "=B2*(B4-B5)",
+    "line": 392,
+    "f": "B2*(B4-B5)"
+   }
+  ],
+  "from": "tool_call 4",
+  "tok": "=B2*(B4-B5)"
+ },
+ {
+  "fid": "f51",
+  "claim": "=SUM(D6:D21)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Attachment D - lineup and fees 12-31-20 (REISSUED w Add 1).xlsx",
+    "sheet": "Attachment D",
+    "a": "D22",
+    "v": "=SUM(D6:D21)",
+    "line": 125,
+    "f": "SUM(D6:D21)"
+   }
+  ],
+  "from": "tool_call 10",
+  "tok": "=SUM(D6:D21)"
+ }
+]

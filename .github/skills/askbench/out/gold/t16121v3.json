@@ -1,0 +1,519 @@
+[
+ {
+  "fid": "f1",
+  "claim": "fct_gl_transaction :: Two tests were red: a uniqueness test on `fct_gl_transaction` on the natural key, and a relationship test from the fact to `dim_cost_center`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FIN_Recon_JUN2024_v3_jt.xlsx",
+    "sheet": "rowcounts",
+    "a": "B4",
+    "v": "FCT_GL_TRANSACTION",
+    "line": 123
+   },
+   {
+    "file": "FIN_Recon_JUN2024_v3_jt.xlsx",
+    "sheet": "dbt_test_fails 0702",
+    "a": "B2",
+    "v": "fct_gl_transaction",
+    "line": 260
+   },
+   {
+    "file": "FIN_Recon_JUN2024_v3_jt.xlsx",
+    "sheet": "dbt_test_fails 0702",
+    "a": "B3",
+    "v": "fct_gl_transaction",
+    "line": 267
+   },
+   {
+    "file": "FIN_Recon_MAR2025_v2_jt.xlsx",
+    "sheet": "rowcounts",
+    "a": "B4",
+    "v": "FCT_GL_TRANSACTION",
+    "line": 135
+   }
+  ],
+  "from": "turn 1",
+  "tok": "fct_gl_transaction",
+  "also": [
+   "turn 8"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "dim_cost_center :: Two tests were red: a uniqueness test on `fct_gl_transaction` on the natural key, and a relationship test from the fact to `dim_cost_center`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FIN_Recon_JUN2024_v3_jt.xlsx",
+    "sheet": "rowcounts",
+    "a": "B7",
+    "v": "DIM_COST_CENTER",
+    "line": 144
+   },
+   {
+    "file": "FIN_Recon_MAR2025_v2_jt.xlsx",
+    "sheet": "rowcounts",
+    "a": "B7",
+    "v": "DIM_COST_CENTER",
+    "line": 156
+   }
+  ],
+  "from": "turn 1",
+  "tok": "dim_cost_center"
+ },
+ {
+  "fid": "f3",
+  "claim": "tb_extract_v4.sql :: I run the `tb_extract_v4.sql` in Toad against the EBS replica, right-click the grid, Export to Excel, which dumps a separate little .xlsx that I then copy-paste values into column C.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "tb_extract_v4.sql",
+    "line": 3
+   },
+   {
+    "file": "tb_recon_snowflake_v2.sql",
+    "line": 3
+   }
+  ],
+  "from": "turn 2",
+  "tok": "tb_extract_v4.sql",
+  "also": [
+   "turn 11",
+   "turn 12"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "$412K :: First: **a message** — Tuesday actually began with Bea pinging you in Teams about a $412K gap.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FIN-22 post-close revenue postings - DW reconstruction v4.xlsx",
+    "sheet": "FIN-22 detail",
+    "a": "B2",
+    "v": "412000",
+    "line": 124
+   }
+  ],
+  "from": "turn 4",
+  "tok": "$412K"
+ },
+ {
+  "fid": "f5",
+  "claim": "gl_date <= '2024-03-31' :: Opened Snowsight, wrote a query against `FCT_GL_TRANSACTION` filtering on `dw_insert_ts > '2024-03-31'` and `gl_date <= '2024-03-31'`, ran it, and got 2.38 million rows back — because `dw_insert_ts` is set at load time and the table is trun",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "fin22_reconstruct.sql",
+    "line": 3
+   }
+  ],
+  "from": "turn 8",
+  "tok": "gl_date <= '2024-03-31'",
+  "also": [
+   "turn 8",
+   "turn 9",
+   "turn 12"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "dw_insert_ts :: Opened Snowsight, wrote a query against `FCT_GL_TRANSACTION` filtering on `dw_insert_ts > '2024-03-31'` and `gl_date <= '2024-03-31'`, ran it, and got 2.38 million rows back — because `dw_insert_ts` is set at load time and the table is trun",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FIN-22 post-close revenue postings - DW reconstruction v4.xlsx",
+    "sheet": "first try DONT USE",
+    "a": "A3",
+    "v": "DW_INSERT_TS",
+    "line": 2529
+   }
+  ],
+  "from": "turn 8",
+  "tok": "dw_insert_ts"
+ },
+ {
+  "fid": "f7",
+  "claim": "STG_EBS_GL_JE_LINES :: Then I checked staging: `STG_EBS_GL_JE_LINES` is also truncate-reload.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FIN_Recon_JUN2024_v3_jt.xlsx",
+    "sheet": "rowcounts",
+    "a": "B15",
+    "v": "STG_EBS_GL_JE_LINES",
+    "line": 200
+   },
+   {
+    "file": "FIN_Recon_MAR2025_v2_jt.xlsx",
+    "sheet": "rowcounts",
+    "a": "B15",
+    "v": "STG_EBS_GL_JE_LINES",
+    "line": 212
+   }
+  ],
+  "from": "turn 8",
+  "tok": "STG_EBS_GL_JE_LINES"
+ },
+ {
+  "fid": "f8",
+  "claim": "STG_EBS_GL_JE_HEADERS :: `STG_EBS_GL_JE_HEADERS` happens to be insert-only with a `batch_id` and a real insert timestamp, because someone set it up that way years ago for an unrelated reason, so I had header-level arrival dates but not line-level amounts.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FIN_Recon_JUN2024_v3_jt.xlsx",
+    "sheet": "rowcounts",
+    "a": "B16",
+    "v": "STG_EBS_GL_JE_HEADERS",
+    "line": 207
+   },
+   {
+    "file": "FIN_Recon_MAR2025_v2_jt.xlsx",
+    "sheet": "rowcounts",
+    "a": "B16",
+    "v": "STG_EBS_GL_JE_HEADERS",
+    "line": 219
+   }
+  ],
+  "from": "turn 8",
+  "tok": "STG_EBS_GL_JE_HEADERS"
+ },
+ {
+  "fid": "f9",
+  "claim": "1,309 :: What I handed back on the 21st: a workbook with the transaction detail, a count reconciliation showing how I got from 1,309 to the final population, and a written methodology note — because I could not honestly say \"this came from the data ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FIN-22 post-close revenue postings - DW reconstruction v4.xlsx",
+    "sheet": "count recon",
+    "a": "C4",
+    "v": "1309",
+    "line": 65
+   }
+  ],
+  "from": "turn 8",
+  "tok": "1,309"
+ },
+ {
+  "fid": "f10",
+  "claim": "JE_LINE_ID :: That's why those column headers are `JE_LINE_ID`, `FIRST_SEEN_FILE_DT`, screaming uppercase — they're the SQL column names untouched — while every other tab has titles I typed like a human.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FIN-22 post-close revenue postings - DW reconstruction v4.xlsx",
+    "sheet": "FIN-22 detail",
+    "a": "A1",
+    "v": "JE_LINE_ID",
+    "line": 104
+   }
+  ],
+  "from": "turn 9",
+  "tok": "JE_LINE_ID"
+ },
+ {
+  "fid": "f11",
+  "claim": "FIRST_SEEN_FILE_DT :: That's why those column headers are `JE_LINE_ID`, `FIRST_SEEN_FILE_DT`, screaming uppercase — they're the SQL column names untouched — while every other tab has titles I typed like a human.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FIN-22 post-close revenue postings - DW reconstruction v4.xlsx",
+    "sheet": "FIN-22 detail",
+    "a": "J1",
+    "v": "FIRST_SEEN_FILE_DT",
+    "line": 113
+   }
+  ],
+  "from": "turn 9",
+  "tok": "FIRST_SEEN_FILE_DT"
+ },
+ {
+  "fid": "f12",
+  "claim": "in_reopen_period :: I did *not* do the last column, `in_reopen_period`, in SQL — I added that in Excel after the fact with a formula off the period name, then pasted it as values, because by then Bea and I had figured out the reopen thing and I didn't want to ",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FIN-22 post-close revenue postings - DW reconstruction v4.xlsx",
+    "sheet": "FIN-22 detail",
+    "a": "S1",
+    "v": "in_reopen_period",
+    "line": 122
+   }
+  ],
+  "from": "turn 9",
+  "tok": "in_reopen_period"
+ },
+ {
+  "fid": "f13",
+  "claim": "SNOWFLAKE.ACCOUNT_USAGE.GRANTS_TO_USERS :: Kim's request lands in the list, I read it, and it's about twenty minutes of actual work: a query joining `SNOWFLAKE.ACCOUNT_USAGE.GRANTS_TO_USERS` and the `USERS` view for role, grant date, last login.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "access_listing_query.sql",
+    "line": 3
+   }
+  ],
+  "from": "turn 10",
+  "tok": "SNOWFLAKE.ACCOUNT_USAGE.GRANTS_TO_USERS",
+  "also": [
+   "turn 10",
+   "turn 12"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "SVC_INFA_PROD :: The catch is it never ends at \"filed.\" Kim came back four days later asking about three service accounts with `ACCOUNTADMIN` — `SVC_INFA_PROD`, `SVC_FIVETRAN`, and one called `SVC_TEMP_MIGRATION` that has been there since the 2021 Snowflake",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Snowflake user access listing 3-31-24.xlsx",
+    "sheet": "Sheet1",
+    "a": "A125",
+    "v": "SVC_INFA_PROD",
+    "line": 1359
+   },
+   {
+    "file": "Snowflake user access listing 3-31-24.xlsx",
+    "sheet": "Sheet1",
+    "a": "B125",
+    "v": "SVC_INFA_PROD",
+    "line": 1360
+   },
+   {
+    "file": "Snowflake user access listing 3-31-24.xlsx",
+    "sheet": "Sheet1",
+    "a": "A126",
+    "v": "SVC_INFA_PROD",
+    "line": 1369
+   },
+   {
+    "file": "Snowflake user access listing 3-31-24.xlsx",
+    "sheet": "Sheet1",
+    "a": "B126",
+    "v": "SVC_INFA_PROD",
+    "line": 1370
+   },
+   {
+    "file": "Snowflake user access listing 3-31-24.xlsx",
+    "sheet": "Sheet1",
+    "a": "A127",
+    "v": "SVC_INFA_PROD",
+    "line": 1379
+   },
+   {
+    "file": "Snowflake user access listing 3-31-24.xlsx",
+    "sheet": "Sheet1",
+    "a": "B127",
+    "v": "SVC_INFA_PROD",
+    "line": 1380
+   }
+  ],
+  "from": "turn 10",
+  "tok": "SVC_INFA_PROD"
+ },
+ {
+  "fid": "f15",
+  "claim": "SVC_FIVETRAN :: The catch is it never ends at \"filed.\" Kim came back four days later asking about three service accounts with `ACCOUNTADMIN` — `SVC_INFA_PROD`, `SVC_FIVETRAN`, and one called `SVC_TEMP_MIGRATION` that has been there since the 2021 Snowflake",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Snowflake user access listing 3-31-24.xlsx",
+    "sheet": "Sheet1",
+    "a": "A128",
+    "v": "SVC_FIVETRAN",
+    "line": 1389
+   },
+   {
+    "file": "Snowflake user access listing 3-31-24.xlsx",
+    "sheet": "Sheet1",
+    "a": "B128",
+    "v": "SVC_FIVETRAN",
+    "line": 1390
+   },
+   {
+    "file": "Snowflake user access listing 3-31-24.xlsx",
+    "sheet": "Sheet1",
+    "a": "A129",
+    "v": "SVC_FIVETRAN",
+    "line": 1399
+   },
+   {
+    "file": "Snowflake user access listing 3-31-24.xlsx",
+    "sheet": "Sheet1",
+    "a": "B129",
+    "v": "SVC_FIVETRAN",
+    "line": 1400
+   },
+   {
+    "file": "Snowflake user access listing 3-31-24.xlsx",
+    "sheet": "Sheet1",
+    "a": "A130",
+    "v": "SVC_FIVETRAN",
+    "line": 1409
+   },
+   {
+    "file": "Snowflake user access listing 3-31-24.xlsx",
+    "sheet": "Sheet1",
+    "a": "B130",
+    "v": "SVC_FIVETRAN",
+    "line": 1410
+   }
+  ],
+  "from": "turn 10",
+  "tok": "SVC_FIVETRAN"
+ },
+ {
+  "fid": "f16",
+  "claim": "SVC_TEMP_MIGRATION :: The catch is it never ends at \"filed.\" Kim came back four days later asking about three service accounts with `ACCOUNTADMIN` — `SVC_INFA_PROD`, `SVC_FIVETRAN`, and one called `SVC_TEMP_MIGRATION` that has been there since the 2021 Snowflake",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Snowflake user access listing 3-31-24.xlsx",
+    "sheet": "Sheet1",
+    "a": "A139",
+    "v": "SVC_TEMP_MIGRATION",
+    "line": 1499
+   },
+   {
+    "file": "Snowflake user access listing 3-31-24.xlsx",
+    "sheet": "Sheet1",
+    "a": "B139",
+    "v": "SVC_TEMP_MIGRATION",
+    "line": 1500
+   },
+   {
+    "file": "Snowflake user access listing 3-31-24.xlsx",
+    "sheet": "Sheet1",
+    "a": "A140",
+    "v": "SVC_TEMP_MIGRATION",
+    "line": 1510
+   },
+   {
+    "file": "Snowflake user access listing 3-31-24.xlsx",
+    "sheet": "Sheet1",
+    "a": "B140",
+    "v": "SVC_TEMP_MIGRATION",
+    "line": 1511
+   },
+   {
+    "file": "Snowflake user access listing 3-31-24.xlsx",
+    "sheet": "Sheet1",
+    "a": "A141",
+    "v": "SVC_TEMP_MIGRATION",
+    "line": 1521
+   },
+   {
+    "file": "Snowflake user access listing 3-31-24.xlsx",
+    "sheet": "Sheet1",
+    "a": "B141",
+    "v": "SVC_TEMP_MIGRATION",
+    "line": 1522
+   }
+  ],
+  "from": "turn 10",
+  "tok": "SVC_TEMP_MIGRATION"
+ },
+ {
+  "fid": "f17",
+  "claim": "PBC List FY24 Interim - IT DATA - JT working copy.xlsx :: **Reference.** Last year's `PBC List FY24 Interim - IT DATA - JT working copy.xlsx` and the `_MAedits` copy Mike sent back — two files that are 95% the same and I never merged them.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "PBC List FY24 Interim - IT DATA - JT working copy.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "PBC List FY24 Interim - IT DATA - JT working copy.xlsx"
+ },
+ {
+  "fid": "f18",
+  "claim": "95 :: **Reference.** Last year's `PBC List FY24 Interim - IT DATA - JT working copy.xlsx` and the `_MAedits` copy Mike sent back — two files that are 95% the same and I never merged them.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FW FY25 interim PBC - IT and Data section.eml",
+    "line": 3
+   }
+  ],
+  "from": "turn 12",
+  "tok": "95",
+  "also": [
+   "turn 16",
+   "turn 17",
+   "summary line 60"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "tb_recon_snowflake_v2.sql :: The four .sql files: `tb_extract_v4.sql` (Oracle TB, edit history in the header comments going back to 2019), `tb_recon_snowflake_v2.sql`, `access_listing_query.sql`, and `fin22_reconstruct.sql` which I kept specifically because I knew FIN-",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "tb_recon_snowflake_v2.sql",
+    "line": 3
+   }
+  ],
+  "from": "turn 12",
+  "tok": "tb_recon_snowflake_v2.sql"
+ },
+ {
+  "fid": "f20",
+  "claim": "90 :: - **Airflow task history realistically stops around 1 January 2025** (90-day prune, request period",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FW FY25 interim PBC - IT and Data section.eml",
+    "line": 3
+   },
+   {
+    "file": "fin22_reconstruct.sql",
+    "line": 3
+   }
+  ],
+  "from": "summary line 56",
+  "tok": "90"
+ },
+ {
+  "fid": "f21",
+  "claim": "=SUM(F6:F22)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Q2 Bookings by Region FINAL(1).xlsx",
+    "sheet": "Sheet1",
+    "a": "F23",
+    "v": "=SUM(F6:F22)",
+    "line": 142,
+    "f": "SUM(F6:F22)"
+   }
+  ],
+  "from": "tool_call 4",
+  "tok": "=SUM(F6:F22)"
+ },
+ {
+  "fid": "f22",
+  "claim": "=SUM(D4:D6)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "FIN_Recon_JUN2024_v3_jt.xlsx",
+    "sheet": "Sheet1 (2)",
+    "a": "D7",
+    "v": "=SUM(D4:D6)",
+    "line": 366,
+    "f": "SUM(D4:D6)"
+   },
+   {
+    "file": "FIN_Recon_MAR2025_v2_jt.xlsx",
+    "sheet": "Sheet1 (2)",
+    "a": "D7",
+    "v": "=SUM(D4:D6)",
+    "line": 320,
+    "f": "SUM(D4:D6)"
+   }
+  ],
+  "from": "tool_call 12",
+  "tok": "=SUM(D4:D6)"
+ }
+]

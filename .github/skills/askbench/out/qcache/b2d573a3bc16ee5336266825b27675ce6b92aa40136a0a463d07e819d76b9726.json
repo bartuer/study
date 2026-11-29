@@ -1,0 +1,32 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f3",
+    "f4",
+    "f5",
+    "f6"
+   ],
+   "query": "compare these three months to the sales and headcount slides in the bank deck Kim sent this morning",
+   "why": "Tests whether the assistant identifies the correct bank package file and the three correct monthly ops review files (Oct v2, Nov FINAL, Dec v4) that correspond to Q1 FY25"
+  },
+  {
+   "fids": [
+    "f19",
+    "f20",
+    "f21"
+   ],
+   "query": "what are the sales figures from those three months that should be on the bank deck?",
+   "why": "Tests retrieval of the specific net sales values from the correct three monthly files (Oct 782,030, Nov 696,790, Dec 525,360)"
+  },
+  {
+   "fids": [
+    "f3",
+    "f9",
+    "f24"
+   ],
+   "query": "where does the headcount data for slide 4 come from?",
+   "why": "Tests whether assistant identifies that headcount on bank deck slide 4 comes from PayrollSummaryByLocation file, not the monthly ops reviews, and understands the Grand Total row structure"
+  }
+ ]
+}

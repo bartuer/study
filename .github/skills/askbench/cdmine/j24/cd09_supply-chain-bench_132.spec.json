@@ -1,0 +1,7 @@
+[
+ {
+  "qid": "cd09_supply-chain-bench_132-q1",
+  "jclass": "J5",
+  "sql": "SELECT s.rowid AS _row_s, l.rowid AS _row_l, r.rowid AS _row_r, s.shipment_id, s.carrier_id, s.lane_id, s.billed_amount, s.accessorial_charges, l.distance_miles, r.contract_rate_per_mile FROM query8input_xlsx_shipments s JOIN query8input_xlsx_lane_master l ON l.lane_id=s.lane_id JOIN query8input_xlsx_carrier_rate_card r ON r.carrier_id=s.carrier_id AND r.lane_id=s.lane_id LIMIT 200"
+ }
+]

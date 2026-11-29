@@ -1,0 +1,74 @@
+{
+  "id": "https://openalex.org/W2626778328",
+  "doi": "https://doi.org/10.48550/arxiv.1706.03762",
+  "title": "Attention Is All You Need",
+  "publication_year": 2017,
+  "cited_by_count": 135148,
+  "ids": {
+    "openalex": "https://openalex.org/W2626778328",
+    "doi": "https://doi.org/10.48550/arxiv.1706.03762",
+    "mag": "2626778328"
+  },
+  "concepts": [
+    {
+      "display_name": "Computer science"
+    },
+    {
+      "display_name": "Machine translation"
+    },
+    {
+      "display_name": "Transformer"
+    }
+  ],
+  "topics": [
+    {
+      "display_name": "Natural Language Processing Techniques"
+    },
+    {
+      "display_name": "Topic Modeling"
+    }
+  ],
+  "locations": [
+    {
+      "landing_page_url": "http://arxiv.org/abs/1706.03762"
+    },
+    {
+      "landing_page_url": "https://doi.org/10.48550/arxiv.1706.03762"
+    },
+    {
+      "landing_page_url": "https://arxiv.org/pdf/1706.03762v5"
+    }
+  ],
+  "abstract_inverted_index": {
+    "The": [
+      0
+    ],
+    "dominant": [
+      1
+    ],
+    "sequence": [
+      2
+    ],
+    "transduction": [
+      3
+    ],
+    "models": [
+      4
+    ],
+    "are": [
+      5
+    ],
+    "based": [
+      6
+    ],
+    "on": [
+      7
+    ],
+    "the": [
+      8
+    ],
+    "Transformer.": [
+      9
+    ]
+  }
+}

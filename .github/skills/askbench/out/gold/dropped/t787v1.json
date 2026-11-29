@@ -1,0 +1,137 @@
+[
+ {
+  "tok": "2244",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2266",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2211",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2299",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2306",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2318",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2290",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "10/1",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "9-2025 deposit log.xlsx",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D2:D39)",
+  "from": "summary line 96",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2290",
+  "from": "summary line 104",
+  "why": "unresolved"
+ },
+ {
+  "tok": "5512",
+  "from": "summary line 104",
+  "why": "unresolved"
+ },
+ {
+  "tok": "9-2025 deposit log.xlsx",
+  "from": "summary line 111",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2244",
+  "from": "summary line 115",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2266",
+  "from": "summary line 115",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2211",
+  "from": "summary line 115",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2299",
+  "from": "summary line 115",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2306",
+  "from": "summary line 115",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2318",
+  "from": "summary line 115",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2290",
+  "from": "summary line 116",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D2:D39)",
+  "from": "tool_call 6",
+  "why": "unresolved"
+ }
+]

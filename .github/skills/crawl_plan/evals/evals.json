@@ -1,0 +1,23 @@
+{
+  "skill_name": "crawl-plan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan a crawler config for an unfamiliar GitBook documentation URL. Probe robots, sitemap, llms.txt, and a sample page; reject incomplete indexes and emit only config plus rationale.",
+      "expected_output": "A crawl.config.json using a count-verified discovery rung and a rationale with probe evidence.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "This vendor docs page uses MadCap Flare and has no trustworthy sitemap. Produce the data-only crawl plan and verification commands without writing crawler code.",
+      "expected_output": "A BFS or explicit-seed config with MadCap selectors and independent completeness evidence.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "The site sitemap is HTTP 200 but lists marketing pages, while one Next.js docs page contains all topics server-side. Design and verify the cheapest complete crawler config.",
+      "expected_output": "An explicit-seed and heading-split config that rejects the SEO sitemap and does not add a browser dependency.",
+      "files": []
+    }
+  ]
+}

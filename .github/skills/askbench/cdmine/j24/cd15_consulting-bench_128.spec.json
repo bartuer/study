@@ -1,0 +1,7 @@
+[
+  {
+    "qid": "cd15_consulting-bench_128-q1",
+    "jclass": "J2",
+    "sql": "SELECT t.rowid AS _row_t, c.rowid AS _row_c, r.rowid AS _row_r, t.invoice_id, t.rep_id, r.rep_name, c.region, t.discount_pct, t.revenue_at_net, 10000 AS deal_band_ceiling FROM query3input_xlsx_transactions AS t JOIN query3input_xlsx_customermaster AS c ON c.customer_id = t.customer_id JOIN query3input_xlsx_repmaster AS r ON r.rep_id = t.rep_id ORDER BY t.discount_pct DESC LIMIT 200"
+  }
+]

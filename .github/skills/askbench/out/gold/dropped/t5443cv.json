@@ -1,0 +1,242 @@
+[
+ {
+  "tok": "Q1, Q2, Q12",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BA_",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PL_",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CP_",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LOI + dropoff",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LOI + dropoff",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "t_scr",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "t_ba7",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "t_demo",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_v4_JT",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15.8",
+  "from": "turn 5",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LOI + dropoff",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2.0",
+  "from": "turn 8",
+  "why": "ambiguous:25"
+ },
+ {
+  "tok": "BA7k",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "BA_7 item k",
+  "from": "turn 9",
+  "why": "unresolved"
+ },
+ {
+  "tok": "trace.jsonl",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q12",
+  "from": "turn 16",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "Q14",
+  "from": "turn 16",
+  "why": "ambiguous:10"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "prairieridge_kw_ranks_MAR.csv",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "trace.jsonl",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Main Qs v4",
+  "from": "summary line 32",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q12",
+  "from": "summary line 33",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "Nets + recodes",
+  "from": "summary line 36",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q's v3 (old) DO NOT USE",
+  "from": "summary line 37",
+  "why": "unresolved"
+ },
+ {
+  "tok": "W2 banner (copy)",
+  "from": "summary line 37",
+  "why": "unresolved"
+ },
+ {
+  "tok": "D 18-34 = S1=3,4",
+  "from": "summary line 40",
+  "why": "unresolved"
+ },
+ {
+  "tok": "E 35-54 = S1=5,6",
+  "from": "summary line 40",
+  "why": "unresolved"
+ },
+ {
+  "tok": "F 55+ = S1=7,8",
+  "from": "summary line 40",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1 = Under 18 (terminate)",
+  "from": "summary line 40",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Quotas",
+  "from": "summary line 40",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Female = S2=2,3,4",
+  "from": "summary line 42",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "summary line 44",
+  "why": "unresolved"
+ },
+ {
+  "tok": "LOI + dropoff",
+  "from": "summary line 44",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PL - [WORDING TBC] ... waiting on JT",
+  "from": "summary line 45",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,147",
+  "from": "summary line 47",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "~430",
+  "from": "summary line 47",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "t_scr",
+  "from": "summary line 49",
+  "why": "unresolved"
+ },
+ {
+  "tok": "t_ba7",
+  "from": "summary line 49",
+  "why": "unresolved"
+ },
+ {
+  "tok": "t_demo",
+  "from": "summary line 49",
+  "why": "unresolved"
+ }
+]

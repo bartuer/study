@@ -1,0 +1,197 @@
+[
+ {
+  "tok": "11",
+  "from": "turn 1",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "099",
+  "from": "turn 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "80",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "HR accession log.xlsx",
+  "from": "turn 2",
+  "why": "unresolved"
+ },
+ {
+  "tok": "082",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "100",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "020 LIB",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "070.5 SMI",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "020 LIB",
+  "from": "turn 4",
+  "why": "unresolved"
+ },
+ {
+  "tok": "McBride, James",
+  "from": "turn 8",
+  "why": "ambiguous:7"
+ },
+ {
+  "tok": "newitems-jan24.docx",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "212",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Tech Services\\Heritage Room\\",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Tech Services\\Policies",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Documents\\Newsletter lists",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "sampling.json",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "(1)",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "new items MAR - working.xlsx",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "118600",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "100000",
+  "from": "turn 15",
+  "why": "unresolved"
+ },
+ {
+  "tok": "named exactly",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "New items Mar 2024.docx",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "66",
+  "from": "turn 18",
+  "why": "unresolved"
+ },
+ {
+  "tok": "DVD",
+  "from": "summary line 67",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "100000",
+  "from": "summary line 75",
+  "why": "unresolved"
+ },
+ {
+  "tok": "116",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "15",
+  "from": "summary line 99",
+  "why": "unresolved"
+ },
+ {
+  "tok": "66",
+  "from": "summary line 111",
+  "why": "unresolved"
+ },
+ {
+  "tok": "14",
+  "from": "summary line 121",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "13",
+  "from": "summary line 123",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "100",
+  "from": "summary line 123",
+  "why": "unresolved"
+ },
+ {
+  "tok": "020 LIB",
+  "from": "summary line 124",
+  "why": "unresolved"
+ },
+ {
+  "tok": "070.5 SMI",
+  "from": "summary line 124",
+  "why": "unresolved"
+ },
+ {
+  "tok": "70.5",
+  "from": "summary line 124",
+  "why": "unresolved"
+ }
+]

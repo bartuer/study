@@ -1,0 +1,8 @@
+[
+  {
+    "qid": "mc33_task-18551-q1",
+    "jclass": "J3",
+    "query": "Which frames from the October order were not fully shipped on the Europa invoice or were billed at a different unit cost?",
+    "sql": "SELECT i.rowid AS _row_i, o.rowid AS _row_o, i.item, i.collection_model, i.color, i.size, i.qty, i.ship, i.unit, i.ext, o.vendor, o.collection, o.model, o.color, o.size, o.qty, o.cost, o.notes FROM europa_inv_2210447_pdf i JOIN frame_orders_2025_xlsx_order_10_14 o ON LOWER(o.color) = LOWER(i.color) AND o.size = i.size AND o.qty = i.qty WHERE i.ship <> o.qty OR i.unit <> o.cost ORDER BY o.model"
+  }
+]

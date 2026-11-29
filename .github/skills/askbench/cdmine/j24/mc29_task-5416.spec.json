@@ -1,0 +1,8 @@
+[
+ {
+  "qid": "mc29_task-5416-q1",
+  "jclass": "J3",
+  "query": "For each enrolled cow, what treatment was assigned and what milk and afternoon milk values appear in the controller export?",
+  "sql": "SELECT e.rowid AS _row_e, d.rowid AS _row_d, e.cow, e.trt, e.enrolled, d.day, d.milk, d.pmilk FROM hs24_enrollment_randomization_xlsx_assign e JOIN dc305_export_0814_csv d ON d.id=e.cow LIMIT 200"
+ }
+]

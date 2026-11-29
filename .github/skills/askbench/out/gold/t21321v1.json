@@ -1,0 +1,2113 @@
+[
+ {
+  "fid": "f1",
+  "claim": "12 :: The tabs are: the comp accrual build, the branch P&L for the month, the rolling 12 forecast (`Fcst_Roll12_v3` — v3 because the CFO reset the Dec–Feb revenue assumptions on 10/28), a reconciliation of Salesforce bookings to GL revenue, and a",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NESP Q3 2025 Compliance Certificate - EXECUTED.pdf",
+    "line": 3
+   },
+   {
+    "file": "TrialBalance1201.csv",
+    "line": 496
+   },
+   {
+    "file": "TrialBalance1201.csv",
+    "line": 516
+   }
+  ],
+  "from": "turn 1",
+  "tok": "12",
+  "also": [
+   "turn 7"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "1.5 :: Half the inputs are somebody's verbal estimate — \"1.5 FTE per Rasmussen,\" \"call it 2.8, could be 3.\" That file is not auditable and it was never meant to be; it was meant to answer one question by Monday.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "Sheet1",
+    "a": "B10",
+    "v": "1.5",
+    "line": 20
+   }
+  ],
+  "from": "turn 5",
+  "tok": "1.5"
+ },
+ {
+  "fid": "f3",
+  "claim": "45 :: Realistic time on this, if nothing's wrong, is about 45 minutes.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "NESP Q3 2025 Compliance Certificate - EXECUTED.pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 8",
+  "tok": "45",
+  "also": [
+   "turn 14"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "$4,100 :: There's $4,100 of service revenue and the whole balance sheet with no department, so branch totals never equal company totals and I've stopped trying to make them.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TrialBalance1201.csv",
+    "line": 523
+   }
+  ],
+  "from": "turn 8",
+  "tok": "$4,100",
+  "also": [
+   "summary line 75"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "$1,328 :: There's $1,328 of bonus accrual sitting in \"HAR2 - Hartford (legacy - do not use),\" the old pre-conversion department.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "TrialBalance1201.csv",
+    "line": 562
+   }
+  ],
+  "from": "turn 8",
+  "tok": "$1,328",
+  "also": [
+   "turn 8",
+   "turn 12",
+   "turn 18",
+   "summary line 70"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "$4,098.05 :: My Hartford bonus accrual on the comp tab is $4,098.05 and the GL says $4,098.05 in department 200 — so that $1,328 is in the general ledger and is not in my P&L.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TrialBalance1201.csv",
+    "line": 545
+   }
+  ],
+  "from": "turn 8",
+  "tok": "$4,098.05",
+  "also": [
+   "turn 8"
+  ]
+ },
+ {
+  "fid": "f7",
+  "claim": "5150 :: Accounts that have been added since aren't on it: 6420 Software Subscriptions didn't exist as a separate account when that was built, 5150 Vendor Rebates Earned wasn't broken out, and 5200 Inventory Reserve Expense used to be a manual entry",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TrialBalance1103.csv",
+    "line": 537
+   },
+   {
+    "file": "TrialBalance1105.csv",
+    "line": 537
+   },
+   {
+    "file": "TrialBalance1201.csv",
+    "line": 536
+   }
+  ],
+  "from": "turn 10",
+  "tok": "5150",
+  "also": [
+   "turn 18",
+   "summary line 75",
+   "summary line 77"
+  ]
+ },
+ {
+  "fid": "f8",
+  "claim": "5200 :: Accounts that have been added since aren't on it: 6420 Software Subscriptions didn't exist as a separate account when that was built, 5150 Vendor Rebates Earned wasn't broken out, and 5200 Inventory Reserve Expense used to be a manual entry",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TrialBalance1103.csv",
+    "line": 538
+   },
+   {
+    "file": "TrialBalance1105.csv",
+    "line": 538
+   },
+   {
+    "file": "TrialBalance1201.csv",
+    "line": 537
+   }
+  ],
+  "from": "turn 10",
+  "tok": "5200",
+  "also": [
+   "summary line 77",
+   "summary line 78"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "Branch_Financial_Review_FY25.xlsx :: So: the CSV exactly as NetSuite hands it to you, and `Branch_Financial_Review_FY25.xlsx` in the state it's in before you've typed November's numbers in (whatever's genuinely already there stays; the cells you can only fill once you have the",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Branch_Financial_Review_FY25.xlsx"
+ },
+ {
+  "fid": "f10",
+  "claim": "Nov-25 F :: `Fcst_Roll12_v3` still says \"updated thru Oct actual\" and Nov is still a forecast column, `Nov-25 F`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Fcst_Roll12_v3",
+    "a": "D4",
+    "v": "Nov-25 F",
+    "line": 199
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Nov-25 F"
+ },
+ {
+  "fid": "f11",
+  "claim": "HAR2 - Hartford (legacy - do not use) :: And note the legacy `HAR2 - Hartford (legacy - do not use)` department is in all three trial balances, $1,004 in October and $1,328 in November.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TrialBalance1103.csv",
+    "line": 563
+   },
+   {
+    "file": "TrialBalance1105.csv",
+    "line": 563
+   },
+   {
+    "file": "TrialBalance1201.csv",
+    "line": 562
+   }
+  ],
+  "from": "turn 12",
+  "tok": "HAR2 - Hartford (legacy - do not use)",
+  "also": [
+   "turn 18"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "$1,004 :: And note the legacy `HAR2 - Hartford (legacy - do not use)` department is in all three trial balances, $1,004 in October and $1,328 in November.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TrialBalance1103.csv",
+    "line": 563
+   },
+   {
+    "file": "TrialBalance1105.csv",
+    "line": 563
+   }
+  ],
+  "from": "turn 12",
+  "tok": "$1,004",
+  "also": [
+   "turn 18",
+   "summary line 70"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "NESP Q3 2025 Compliance Certificate - EXECUTED.pdf :: - `NESP Q3 2025 Compliance Certificate - EXECUTED.pdf` — reference, but not for this task.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "NESP Q3 2025 Compliance Certificate - EXECUTED.pdf",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "NESP Q3 2025 Compliance Certificate - EXECUTED.pdf"
+ },
+ {
+  "fid": "f14",
+  "claim": "26 :: That's not a 26% increase in labor; a chunk of New Haven's admin salaries sat in Corporate in FY24 and got pushed down to the branch in the conversion.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TrialBalance1105.csv",
+    "line": 575
+   },
+   {
+    "file": "TrialBalance1201.csv",
+    "line": 550
+   }
+  ],
+  "from": "turn 13",
+  "tok": "26",
+  "also": [
+   "turn 16",
+   "turn 18",
+   "summary line 81",
+   "summary line 83",
+   "summary line 112"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "TrialBalance1103.csv :: One last thing so my notes are right: you labelled `TrialBalance1103.csv` and `TrialBalance1105.csv` as reference rather than unrelated.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "TrialBalance1103.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 17",
+  "tok": "TrialBalance1103.csv",
+  "also": [
+   "summary line 57"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "TrialBalance1105.csv :: One last thing so my notes are right: you labelled `TrialBalance1103.csv` and `TrialBalance1105.csv` as reference rather than unrelated.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "TrialBalance1105.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 17",
+  "tok": "TrialBalance1105.csv",
+  "also": [
+   "summary line 57"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "TrialBalance1201.csv :: `TrialBalance1201.csv` is November; `TrialBalance1103.csv` and `TrialBalance1105.csv` are both",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "TrialBalance1201.csv",
+    "line": 2
+   }
+  ],
+  "from": "summary line 57",
+  "tok": "TrialBalance1201.csv"
+ },
+ {
+  "fid": "f18",
+  "claim": "Total :: - **Four preamble rows and a trailing `Total` row.** Column headers are on row 5 of the CSV; the last",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "AR aging paste",
+    "a": "G3",
+    "v": "Total",
+    "line": 135
+   },
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "AR aging paste",
+    "a": "A12",
+    "v": "TOTAL",
+    "line": 192
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Comp Accr - Oct",
+    "a": "A8",
+    "v": "TOTAL",
+    "line": 38
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "E3",
+    "v": "Total",
+    "line": 77
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Recon - SFDC",
+    "a": "E3",
+    "v": "Total",
+    "line": 312
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "FY24 Oct (do not delete)",
+    "a": "E4",
+    "v": "Total",
+    "line": 367
+   }
+  ],
+  "from": "summary line 60",
+  "tok": "Total",
+  "also": [
+   "summary line 61"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "Net (Base) :: - **Amounts are text with thousands separators; credits are parenthesised** in `Net (Base)`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TrialBalance1103.csv",
+    "line": 498
+   },
+   {
+    "file": "TrialBalance1105.csv",
+    "line": 498
+   },
+   {
+    "file": "TrialBalance1201.csv",
+    "line": 497
+   }
+  ],
+  "from": "summary line 62",
+  "tok": "Net (Base)"
+ },
+ {
+  "fid": "f20",
+  "claim": "Incentive Comp (accr) :: - **`Incentive Comp (accr)` must be left alone.** It is the only formula row on the P&L, pointing at",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "A8",
+    "v": "Incentive Comp (accr)",
+    "line": 118
+   }
+  ],
+  "from": "summary line 84",
+  "tok": "Incentive Comp (accr)"
+ },
+ {
+  "fid": "f21",
+  "claim": "Other Opex :: - **`Other Opex` is the plug, and that is a defect he wants surfaced, not reproduced.** His tie-out check",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "A11",
+    "v": "Other Opex",
+    "line": 145
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "FY24 Oct (do not delete)",
+    "a": "A11",
+    "v": "Other Opex",
+    "line": 398
+   }
+  ],
+  "from": "summary line 90",
+  "tok": "Other Opex"
+ },
+ {
+  "fid": "f22",
+  "claim": "6900 :: Below the operating lines, 6900 depreciation / 7000 interest / 7100 other",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TrialBalance1103.csv",
+    "line": 595
+   },
+   {
+    "file": "TrialBalance1105.csv",
+    "line": 595
+   },
+   {
+    "file": "TrialBalance1201.csv",
+    "line": 594
+   }
+  ],
+  "from": "summary line 97",
+  "tok": "6900"
+ },
+ {
+  "fid": "f23",
+  "claim": "7000 :: Below the operating lines, 6900 depreciation / 7000 interest / 7100 other",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TrialBalance1103.csv",
+    "line": 596
+   },
+   {
+    "file": "TrialBalance1105.csv",
+    "line": 596
+   },
+   {
+    "file": "TrialBalance1201.csv",
+    "line": 595
+   }
+  ],
+  "from": "summary line 97",
+  "tok": "7000"
+ },
+ {
+  "fid": "f24",
+  "claim": "7100 :: Below the operating lines, 6900 depreciation / 7000 interest / 7100 other",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TrialBalance1103.csv",
+    "line": 597
+   },
+   {
+    "file": "TrialBalance1105.csv",
+    "line": 597
+   },
+   {
+    "file": "TrialBalance1201.csv",
+    "line": 596
+   }
+  ],
+  "from": "summary line 97",
+  "tok": "7100"
+ },
+ {
+  "fid": "f25",
+  "claim": "8000 :: / 8000 taxes are corporate and not on this tab.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "TrialBalance1103.csv",
+    "line": 598
+   },
+   {
+    "file": "TrialBalance1105.csv",
+    "line": 598
+   },
+   {
+    "file": "TrialBalance1201.csv",
+    "line": 597
+   }
+  ],
+  "from": "summary line 98",
+  "tok": "8000"
+ },
+ {
+  "fid": "f26",
+  "claim": "$296,700 :: $296,700 (Oct FY25) is not a 26% labour increase — admin salaries moved from Corporate to branch in the",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "D7",
+    "v": "296700",
+    "line": 112
+   }
+  ],
+  "from": "summary line 112",
+  "tok": "$296,700"
+ },
+ {
+  "fid": "f27",
+  "claim": "=SUM(B13:B15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "Sheet1",
+    "a": "B16",
+    "v": "=SUM(B13:B15)",
+    "line": 30,
+    "f": "SUM(B13:B15)"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=SUM(B13:B15)"
+ },
+ {
+  "fid": "f28",
+  "claim": "=B20-B19",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "Sheet1",
+    "a": "B21",
+    "v": "=B20-B19",
+    "line": 38,
+    "f": "B20-B19"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=B20-B19"
+ },
+ {
+  "fid": "f29",
+  "claim": "=B19+B16",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "Sheet1",
+    "a": "B22",
+    "v": "=B19+B16",
+    "line": 40,
+    "f": "B19+B16"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=B19+B16"
+ },
+ {
+  "fid": "f30",
+  "claim": "=B20-B22",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "Sheet1",
+    "a": "B23",
+    "v": "=B20-B22",
+    "line": 42,
+    "f": "B20-B22"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=B20-B22"
+ },
+ {
+  "fid": "f31",
+  "claim": "=B23/B20",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "Sheet1",
+    "a": "B24",
+    "v": "=B23/B20",
+    "line": 44,
+    "f": "B23/B20"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=B23/B20"
+ },
+ {
+  "fid": "f32",
+  "claim": "=B5*B7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "Sheet1",
+    "a": "B29",
+    "v": "=B5*B7",
+    "line": 48,
+    "f": "B5*B7"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=B5*B7"
+ },
+ {
+  "fid": "f33",
+  "claim": "=SUM(B29:B32)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "Sheet1",
+    "a": "B33",
+    "v": "=SUM(B29:B32)",
+    "line": 58,
+    "f": "SUM(B29:B32)"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=SUM(B29:B32)"
+ },
+ {
+  "fid": "f34",
+  "claim": "=B33+B35",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "Sheet1",
+    "a": "B36",
+    "v": "=B33+B35",
+    "line": 62,
+    "f": "B33+B35"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=B33+B35"
+ },
+ {
+  "fid": "f35",
+  "claim": "=B39/B40",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "Sheet1",
+    "a": "B41",
+    "v": "=B39/B40",
+    "line": 70,
+    "f": "B39/B40"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=B39/B40"
+ },
+ {
+  "fid": "f36",
+  "claim": "=B39+B33",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "Sheet1",
+    "a": "B42",
+    "v": "=B39+B33",
+    "line": 72,
+    "f": "B39+B33"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=B39+B33"
+ },
+ {
+  "fid": "f37",
+  "claim": "=B40-B35",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "Sheet1",
+    "a": "B43",
+    "v": "=B40-B35",
+    "line": 74,
+    "f": "B40-B35"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=B40-B35"
+ },
+ {
+  "fid": "f38",
+  "claim": "=B42/B43",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "Sheet1",
+    "a": "B44",
+    "v": "=B42/B43",
+    "line": 76,
+    "f": "B42/B43"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=B42/B43"
+ },
+ {
+  "fid": "f39",
+  "claim": "=B44-B45",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "Sheet1",
+    "a": "B46",
+    "v": "=B44-B45",
+    "line": 80,
+    "f": "B44-B45"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=B44-B45"
+ },
+ {
+  "fid": "f40",
+  "claim": "=SUM(B4:B11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "AR aging paste",
+    "a": "B12",
+    "v": "=SUM(B4:B11)",
+    "line": 193,
+    "f": "SUM(B4:B11)"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=SUM(B4:B11)"
+ },
+ {
+  "fid": "f41",
+  "claim": "=SUM(C4:C11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "AR aging paste",
+    "a": "C12",
+    "v": "=SUM(C4:C11)",
+    "line": 194,
+    "f": "SUM(C4:C11)"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=SUM(C4:C11)"
+ },
+ {
+  "fid": "f42",
+  "claim": "=SUM(D4:D11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "AR aging paste",
+    "a": "D12",
+    "v": "=SUM(D4:D11)",
+    "line": 195,
+    "f": "SUM(D4:D11)"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=SUM(D4:D11)"
+ },
+ {
+  "fid": "f43",
+  "claim": "=SUM(E4:E11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "AR aging paste",
+    "a": "E12",
+    "v": "=SUM(E4:E11)",
+    "line": 196,
+    "f": "SUM(E4:E11)"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=SUM(E4:E11)"
+ },
+ {
+  "fid": "f44",
+  "claim": "=SUM(F4:F11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "AR aging paste",
+    "a": "F12",
+    "v": "=SUM(F4:F11)",
+    "line": 197,
+    "f": "SUM(F4:F11)"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=SUM(F4:F11)"
+ },
+ {
+  "fid": "f45",
+  "claim": "=SUM(G4:G11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Bayside deal - WC and covenant impact_v2 (DM).xlsx",
+    "sheet": "AR aging paste",
+    "a": "G12",
+    "v": "=SUM(G4:G11)",
+    "line": 198,
+    "f": "SUM(G4:G11)"
+   }
+  ],
+  "from": "tool_call 6",
+  "tok": "=SUM(G4:G11)"
+ },
+ {
+  "fid": "f46",
+  "claim": "=B5+C5+D5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Comp Accr - Oct",
+    "a": "E5",
+    "v": "=B5+C5+D5",
+    "line": 18,
+    "f": "B5+C5+D5"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=B5+C5+D5"
+ },
+ {
+  "fid": "f47",
+  "claim": "=E5-F5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Comp Accr - Oct",
+    "a": "G5",
+    "v": "=E5-F5",
+    "line": 20,
+    "f": "E5-F5"
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "G5",
+    "v": "=E5-F5",
+    "line": 97,
+    "f": "E5-F5"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=E5-F5",
+  "also": [
+   "tool_call 14"
+  ]
+ },
+ {
+  "fid": "f48",
+  "claim": "=IF(F5=0,0,G5/F5)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Comp Accr - Oct",
+    "a": "H5",
+    "v": "=IF(F5=0,0,G5/F5)",
+    "line": 21,
+    "f": "IF(F5=0,0,G5/F5)"
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "H5",
+    "v": "=IF(F5=0,0,G5/F5)",
+    "line": 98,
+    "f": "IF(F5=0,0,G5/F5)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=IF(F5=0,0,G5/F5)",
+  "also": [
+   "tool_call 14"
+  ]
+ },
+ {
+  "fid": "f49",
+  "claim": "=B6+C6+D6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Comp Accr - Oct",
+    "a": "E6",
+    "v": "=B6+C6+D6",
+    "line": 26,
+    "f": "B6+C6+D6"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=B6+C6+D6"
+ },
+ {
+  "fid": "f50",
+  "claim": "=E6-F6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Comp Accr - Oct",
+    "a": "G6",
+    "v": "=E6-F6",
+    "line": 28,
+    "f": "E6-F6"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=E6-F6"
+ },
+ {
+  "fid": "f51",
+  "claim": "=IF(F6=0,0,G6/F6)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Comp Accr - Oct",
+    "a": "H6",
+    "v": "=IF(F6=0,0,G6/F6)",
+    "line": 29,
+    "f": "IF(F6=0,0,G6/F6)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=IF(F6=0,0,G6/F6)"
+ },
+ {
+  "fid": "f52",
+  "claim": "=B7+C7+D7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Comp Accr - Oct",
+    "a": "E7",
+    "v": "=B7+C7+D7",
+    "line": 34,
+    "f": "B7+C7+D7"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=B7+C7+D7"
+ },
+ {
+  "fid": "f53",
+  "claim": "=E7-F7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Comp Accr - Oct",
+    "a": "G7",
+    "v": "=E7-F7",
+    "line": 36,
+    "f": "E7-F7"
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "G7",
+    "v": "=E7-F7",
+    "line": 115,
+    "f": "E7-F7"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=E7-F7",
+  "also": [
+   "tool_call 14"
+  ]
+ },
+ {
+  "fid": "f54",
+  "claim": "=IF(F7=0,0,G7/F7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Comp Accr - Oct",
+    "a": "H7",
+    "v": "=IF(F7=0,0,G7/F7)",
+    "line": 37,
+    "f": "IF(F7=0,0,G7/F7)"
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "H7",
+    "v": "=IF(F7=0,0,G7/F7)",
+    "line": 116,
+    "f": "IF(F7=0,0,G7/F7)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=IF(F7=0,0,G7/F7)",
+  "also": [
+   "tool_call 14"
+  ]
+ },
+ {
+  "fid": "f55",
+  "claim": "=SUM(B5:B7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Comp Accr - Oct",
+    "a": "B8",
+    "v": "=SUM(B5:B7)",
+    "line": 39,
+    "f": "SUM(B5:B7)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(B5:B7)"
+ },
+ {
+  "fid": "f56",
+  "claim": "=SUM(C5:C7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Comp Accr - Oct",
+    "a": "C8",
+    "v": "=SUM(C5:C7)",
+    "line": 40,
+    "f": "SUM(C5:C7)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(C5:C7)"
+ },
+ {
+  "fid": "f57",
+  "claim": "=SUM(D5:D7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Comp Accr - Oct",
+    "a": "D8",
+    "v": "=SUM(D5:D7)",
+    "line": 41,
+    "f": "SUM(D5:D7)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(D5:D7)"
+ },
+ {
+  "fid": "f58",
+  "claim": "=SUM(E5:E7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Comp Accr - Oct",
+    "a": "E8",
+    "v": "=SUM(E5:E7)",
+    "line": 42,
+    "f": "SUM(E5:E7)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(E5:E7)"
+ },
+ {
+  "fid": "f59",
+  "claim": "=SUM(F5:F7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Comp Accr - Oct",
+    "a": "F8",
+    "v": "=SUM(F5:F7)",
+    "line": 43,
+    "f": "SUM(F5:F7)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(F5:F7)"
+ },
+ {
+  "fid": "f60",
+  "claim": "=SUM(G5:G7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Comp Accr - Oct",
+    "a": "G8",
+    "v": "=SUM(G5:G7)",
+    "line": 44,
+    "f": "SUM(G5:G7)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(G5:G7)"
+ },
+ {
+  "fid": "f61",
+  "claim": "=B15-B16",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Comp Accr - Oct",
+    "a": "B17",
+    "v": "=B15-B16",
+    "line": 54,
+    "f": "B15-B16"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=B15-B16"
+ },
+ {
+  "fid": "f62",
+  "claim": "=SUM(B4:D4)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "E4",
+    "v": "=SUM(B4:D4)",
+    "line": 86,
+    "f": "SUM(B4:D4)"
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Recon - SFDC",
+    "a": "E4",
+    "v": "=SUM(B4:D4)",
+    "line": 317,
+    "f": "SUM(B4:D4)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(B4:D4)",
+  "also": [
+   "tool_call 14"
+  ]
+ },
+ {
+  "fid": "f63",
+  "claim": "=E4-F4",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "G4",
+    "v": "=E4-F4",
+    "line": 88,
+    "f": "E4-F4"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=E4-F4"
+ },
+ {
+  "fid": "f64",
+  "claim": "=IF(F4=0,0,G4/F4)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "H4",
+    "v": "=IF(F4=0,0,G4/F4)",
+    "line": 89,
+    "f": "IF(F4=0,0,G4/F4)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=IF(F4=0,0,G4/F4)"
+ },
+ {
+  "fid": "f65",
+  "claim": "=SUM(B5:D5)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "E5",
+    "v": "=SUM(B5:D5)",
+    "line": 95,
+    "f": "SUM(B5:D5)"
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Recon - SFDC",
+    "a": "E5",
+    "v": "=SUM(B5:D5)",
+    "line": 322,
+    "f": "SUM(B5:D5)"
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "FY24 Oct (do not delete)",
+    "a": "E5",
+    "v": "=SUM(B5:D5)",
+    "line": 372,
+    "f": "SUM(B5:D5)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(B5:D5)",
+  "also": [
+   "tool_call 14"
+  ]
+ },
+ {
+  "fid": "f66",
+  "claim": "=B4-B5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "B6",
+    "v": "=B4-B5",
+    "line": 101,
+    "f": "B4-B5"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=B4-B5"
+ },
+ {
+  "fid": "f67",
+  "claim": "=C4-C5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "C6",
+    "v": "=C4-C5",
+    "line": 102,
+    "f": "C4-C5"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=C4-C5"
+ },
+ {
+  "fid": "f68",
+  "claim": "=D4-D5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "D6",
+    "v": "=D4-D5",
+    "line": 103,
+    "f": "D4-D5"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=D4-D5"
+ },
+ {
+  "fid": "f69",
+  "claim": "=E4-E5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "E6",
+    "v": "=E4-E5",
+    "line": 104,
+    "f": "E4-E5"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=E4-E5"
+ },
+ {
+  "fid": "f70",
+  "claim": "=F4-F5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "F6",
+    "v": "=F4-F5",
+    "line": 105,
+    "f": "F4-F5"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=F4-F5"
+ },
+ {
+  "fid": "f71",
+  "claim": "=G4-G5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "G6",
+    "v": "=G4-G5",
+    "line": 106,
+    "f": "G4-G5"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=G4-G5"
+ },
+ {
+  "fid": "f72",
+  "claim": "=H4-H5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "H6",
+    "v": "=H4-H5",
+    "line": 107,
+    "f": "H4-H5"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=H4-H5"
+ },
+ {
+  "fid": "f73",
+  "claim": "=I4-I5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "I6",
+    "v": "=I4-I5",
+    "line": 108,
+    "f": "I4-I5"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=I4-I5"
+ },
+ {
+  "fid": "f74",
+  "claim": "=SUM(B7:D7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "E7",
+    "v": "=SUM(B7:D7)",
+    "line": 113,
+    "f": "SUM(B7:D7)"
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Recon - SFDC",
+    "a": "E7",
+    "v": "=SUM(B7:D7)",
+    "line": 332,
+    "f": "SUM(B7:D7)"
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "FY24 Oct (do not delete)",
+    "a": "E7",
+    "v": "=SUM(B7:D7)",
+    "line": 382,
+    "f": "SUM(B7:D7)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(B7:D7)",
+  "also": [
+   "tool_call 14"
+  ]
+ },
+ {
+  "fid": "f75",
+  "claim": "=SUM(B8:D8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "E8",
+    "v": "=SUM(B8:D8)",
+    "line": 122,
+    "f": "SUM(B8:D8)"
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Recon - SFDC",
+    "a": "E8",
+    "v": "=SUM(B8:D8)",
+    "line": 337,
+    "f": "SUM(B8:D8)"
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "FY24 Oct (do not delete)",
+    "a": "E8",
+    "v": "=SUM(B8:D8)",
+    "line": 387,
+    "f": "SUM(B8:D8)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(B8:D8)",
+  "also": [
+   "tool_call 14"
+  ]
+ },
+ {
+  "fid": "f76",
+  "claim": "=E8-F8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "G8",
+    "v": "=E8-F8",
+    "line": 124,
+    "f": "E8-F8"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=E8-F8"
+ },
+ {
+  "fid": "f77",
+  "claim": "=IF(F8=0,0,G8/F8)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "H8",
+    "v": "=IF(F8=0,0,G8/F8)",
+    "line": 125,
+    "f": "IF(F8=0,0,G8/F8)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=IF(F8=0,0,G8/F8)"
+ },
+ {
+  "fid": "f78",
+  "claim": "=SUM(B9:D9)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "E9",
+    "v": "=SUM(B9:D9)",
+    "line": 131,
+    "f": "SUM(B9:D9)"
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Recon - SFDC",
+    "a": "E9",
+    "v": "=SUM(B9:D9)",
+    "line": 342,
+    "f": "SUM(B9:D9)"
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "FY24 Oct (do not delete)",
+    "a": "E9",
+    "v": "=SUM(B9:D9)",
+    "line": 392,
+    "f": "SUM(B9:D9)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(B9:D9)",
+  "also": [
+   "tool_call 14"
+  ]
+ },
+ {
+  "fid": "f79",
+  "claim": "=E9-F9",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "G9",
+    "v": "=E9-F9",
+    "line": 133,
+    "f": "E9-F9"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=E9-F9"
+ },
+ {
+  "fid": "f80",
+  "claim": "=IF(F9=0,0,G9/F9)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "H9",
+    "v": "=IF(F9=0,0,G9/F9)",
+    "line": 134,
+    "f": "IF(F9=0,0,G9/F9)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=IF(F9=0,0,G9/F9)"
+ },
+ {
+  "fid": "f81",
+  "claim": "=SUM(B10:D10)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "E10",
+    "v": "=SUM(B10:D10)",
+    "line": 140,
+    "f": "SUM(B10:D10)"
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Recon - SFDC",
+    "a": "E10",
+    "v": "=SUM(B10:D10)",
+    "line": 347,
+    "f": "SUM(B10:D10)"
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "FY24 Oct (do not delete)",
+    "a": "E10",
+    "v": "=SUM(B10:D10)",
+    "line": 397,
+    "f": "SUM(B10:D10)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(B10:D10)",
+  "also": [
+   "tool_call 14"
+  ]
+ },
+ {
+  "fid": "f82",
+  "claim": "=E10-F10",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "G10",
+    "v": "=E10-F10",
+    "line": 142,
+    "f": "E10-F10"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=E10-F10"
+ },
+ {
+  "fid": "f83",
+  "claim": "=IF(F10=0,0,G10/F10)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "H10",
+    "v": "=IF(F10=0,0,G10/F10)",
+    "line": 143,
+    "f": "IF(F10=0,0,G10/F10)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=IF(F10=0,0,G10/F10)"
+ },
+ {
+  "fid": "f84",
+  "claim": "=SUM(B11:D11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "E11",
+    "v": "=SUM(B11:D11)",
+    "line": 149,
+    "f": "SUM(B11:D11)"
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "FY24 Oct (do not delete)",
+    "a": "E11",
+    "v": "=SUM(B11:D11)",
+    "line": 402,
+    "f": "SUM(B11:D11)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(B11:D11)",
+  "also": [
+   "tool_call 14"
+  ]
+ },
+ {
+  "fid": "f85",
+  "claim": "=E11-F11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "G11",
+    "v": "=E11-F11",
+    "line": 151,
+    "f": "E11-F11"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=E11-F11"
+ },
+ {
+  "fid": "f86",
+  "claim": "=IF(F11=0,0,G11/F11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "H11",
+    "v": "=IF(F11=0,0,G11/F11)",
+    "line": 152,
+    "f": "IF(F11=0,0,G11/F11)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=IF(F11=0,0,G11/F11)"
+ },
+ {
+  "fid": "f87",
+  "claim": "=SUM(B7:B11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "B12",
+    "v": "=SUM(B7:B11)",
+    "line": 155,
+    "f": "SUM(B7:B11)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(B7:B11)"
+ },
+ {
+  "fid": "f88",
+  "claim": "=SUM(C7:C11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "C12",
+    "v": "=SUM(C7:C11)",
+    "line": 156,
+    "f": "SUM(C7:C11)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(C7:C11)"
+ },
+ {
+  "fid": "f89",
+  "claim": "=SUM(D7:D11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "D12",
+    "v": "=SUM(D7:D11)",
+    "line": 157,
+    "f": "SUM(D7:D11)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(D7:D11)"
+ },
+ {
+  "fid": "f90",
+  "claim": "=SUM(E7:E11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "E12",
+    "v": "=SUM(E7:E11)",
+    "line": 158,
+    "f": "SUM(E7:E11)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(E7:E11)"
+ },
+ {
+  "fid": "f91",
+  "claim": "=SUM(F7:F11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "F12",
+    "v": "=SUM(F7:F11)",
+    "line": 159,
+    "f": "SUM(F7:F11)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(F7:F11)"
+ },
+ {
+  "fid": "f92",
+  "claim": "=SUM(G7:G11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "G12",
+    "v": "=SUM(G7:G11)",
+    "line": 160,
+    "f": "SUM(G7:G11)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(G7:G11)"
+ },
+ {
+  "fid": "f93",
+  "claim": "=SUM(H7:H11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "H12",
+    "v": "=SUM(H7:H11)",
+    "line": 161,
+    "f": "SUM(H7:H11)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(H7:H11)"
+ },
+ {
+  "fid": "f94",
+  "claim": "=SUM(I7:I11)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "I12",
+    "v": "=SUM(I7:I11)",
+    "line": 162,
+    "f": "SUM(I7:I11)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(I7:I11)"
+ },
+ {
+  "fid": "f95",
+  "claim": "=B6-B12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "B13",
+    "v": "=B6-B12",
+    "line": 164,
+    "f": "B6-B12"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=B6-B12"
+ },
+ {
+  "fid": "f96",
+  "claim": "=C6-C12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "C13",
+    "v": "=C6-C12",
+    "line": 165,
+    "f": "C6-C12"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=C6-C12"
+ },
+ {
+  "fid": "f97",
+  "claim": "=D6-D12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "D13",
+    "v": "=D6-D12",
+    "line": 166,
+    "f": "D6-D12"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=D6-D12"
+ },
+ {
+  "fid": "f98",
+  "claim": "=E6-E12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "E13",
+    "v": "=E6-E12",
+    "line": 167,
+    "f": "E6-E12"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=E6-E12"
+ },
+ {
+  "fid": "f99",
+  "claim": "=F6-F12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "F13",
+    "v": "=F6-F12",
+    "line": 168,
+    "f": "F6-F12"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=F6-F12"
+ },
+ {
+  "fid": "f100",
+  "claim": "=G6-G12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "G13",
+    "v": "=G6-G12",
+    "line": 169,
+    "f": "G6-G12"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=G6-G12"
+ },
+ {
+  "fid": "f101",
+  "claim": "=H6-H12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "H13",
+    "v": "=H6-H12",
+    "line": 170,
+    "f": "H6-H12"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=H6-H12"
+ },
+ {
+  "fid": "f102",
+  "claim": "=I6-I12",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Branch P&L Oct25",
+    "a": "I13",
+    "v": "=I6-I12",
+    "line": 171,
+    "f": "I6-I12"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=I6-I12"
+ },
+ {
+  "fid": "f103",
+  "claim": "=SUM(B6:D6)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Recon - SFDC",
+    "a": "E6",
+    "v": "=SUM(B6:D6)",
+    "line": 327,
+    "f": "SUM(B6:D6)"
+   },
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "FY24 Oct (do not delete)",
+    "a": "E6",
+    "v": "=SUM(B6:D6)",
+    "line": 377,
+    "f": "SUM(B6:D6)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(B6:D6)",
+  "also": [
+   "tool_call 14"
+  ]
+ },
+ {
+  "fid": "f104",
+  "claim": "=SUM(B4:B7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Recon - SFDC",
+    "a": "B8",
+    "v": "=SUM(B4:B7)",
+    "line": 334,
+    "f": "SUM(B4:B7)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(B4:B7)"
+ },
+ {
+  "fid": "f105",
+  "claim": "=SUM(C4:C7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Recon - SFDC",
+    "a": "C8",
+    "v": "=SUM(C4:C7)",
+    "line": 335,
+    "f": "SUM(C4:C7)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(C4:C7)"
+ },
+ {
+  "fid": "f106",
+  "claim": "=SUM(D4:D7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Recon - SFDC",
+    "a": "D8",
+    "v": "=SUM(D4:D7)",
+    "line": 336,
+    "f": "SUM(D4:D7)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(D4:D7)"
+ },
+ {
+  "fid": "f107",
+  "claim": "=B9-B8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Recon - SFDC",
+    "a": "B10",
+    "v": "=B9-B8",
+    "line": 344,
+    "f": "B9-B8"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=B9-B8"
+ },
+ {
+  "fid": "f108",
+  "claim": "=C9-C8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Recon - SFDC",
+    "a": "C10",
+    "v": "=C9-C8",
+    "line": 345,
+    "f": "C9-C8"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=C9-C8"
+ },
+ {
+  "fid": "f109",
+  "claim": "=D9-D8",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Branch_Financial_Review_FY25.xlsx",
+    "sheet": "Recon - SFDC",
+    "a": "D10",
+    "v": "=D9-D8",
+    "line": 346,
+    "f": "D9-D8"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=D9-D8"
+ }
+]

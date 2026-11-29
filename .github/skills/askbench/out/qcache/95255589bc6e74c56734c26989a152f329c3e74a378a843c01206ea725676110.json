@@ -1,0 +1,43 @@
+{
+ "questions": [
+  {
+   "fids": [
+    "f4",
+    "f6",
+    "f8",
+    "f9",
+    "f12",
+    "f13",
+    "f14",
+    "f15"
+   ],
+   "query": "Where does the 43% branching number in this report come from? I need the actual file and the rows it was calculated from, and whether the n=3 is three separate experiments. Ana ran all of this and she's gone, so check whatever is in the DRP1 imaging folder. If you can't tell which file it came from, say so.",
+   "why": "Tests whether the system can trace a specific percentage (43%) to source files, distinguish it from similar values (38%, 40%, 51%), identify the correct calculation basis (per-cell vs per-image), and recognize pseudo-replication issues with n values."
+  },
+  {
+   "fids": [
+    "f12",
+    "f13",
+    "f14",
+    "f15",
+    "f16",
+    "f17",
+    "f18"
+   ],
+   "query": "Is the 37.3% reduction calculated per-image or per-cell, and which one should I use for the figure?",
+   "why": "Tests understanding of the per-image vs per-cell trap, the pseudo-replication issue with treating 515 cells as independent n, and the hidden imbalance across experiments."
+  },
+  {
+   "fids": [
+    "f4",
+    "f6",
+    "f8",
+    "f9",
+    "f15",
+    "f18"
+   ],
+   "query": "The report says 43% reduction with n=3. Can you show me which three experiments those are and the raw data files?",
+   "why": "Tests ability to identify the source of '43%', connect it to actual experiment dates, understand what n=3 means (experiments vs replicates), and locate raw data files from Ana's work."
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+[
+ {
+  "qid": "s4-place",
+  "query": "Which on-hand lots were received at Doraville (DVL) between 2025-09-01 and 2025-09-30, the month its consolidation tracker marks a milestone done?",
+  "why": "S4 time-keyed place join, window 2025-09-01..2025-09-30",
+  "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.site, a.milestone, a.status, b.facility, b.item, b.lot, b.qty_onhand, b.rcvd_dt FROM sedc_consolidation_tracker_v4_xlsx_milestones a JOIN onhand_by_loc_v2_20251013_csv b ON trim(a.site)=trim(b.facility) WHERE trim(a.site)='DVL' AND a.fcst_actual BETWEEN '2025-09-01' AND '2025-09-30' AND b.rcvd_dt BETWEEN '2025-09-01' AND '2025-09-30'",
+  "files": [
+   "SEDC_Consolidation_Tracker_v4.xlsx",
+   "ONHAND_BY_LOC_v2_20251013.csv"
+  ],
+  "tables": [
+   "sedc_consolidation_tracker_v4_xlsx_milestones",
+   "onhand_by_loc_v2_20251013_csv"
+  ],
+  "rows": 3,
+  "addr": [
+   {
+    "file": "SEDC_Consolidation_Tracker_v4.xlsx",
+    "sheet": "Milestones",
+    "a": "D15",
+    "v": "DVL"
+   },
+   {
+    "file": "SEDC_Consolidation_Tracker_v4.xlsx",
+    "sheet": "Milestones",
+    "a": "C15",
+    "v": "Wave 1 stock transfer - Doraville"
+   },
+   {
+    "file": "SEDC_Consolidation_Tracker_v4.xlsx",
+    "sheet": "Milestones",
+    "a": "H15",
+    "v": "Complete"
+   },
+   {
+    "file": "ONHAND_BY_LOC_v2_20251013.csv",
+    "tbl": 2,
+    "r": 14,
+    "c": 1,
+    "v": "DVL"
+   },
+   {
+    "file": "ONHAND_BY_LOC_v2_20251013.csv",
+    "tbl": 2,
+    "r": 14,
+    "c": 4,
+    "v": "B92441"
+   },
+   {
+    "file": "ONHAND_BY_LOC_v2_20251013.csv",
+    "tbl": 2,
+    "r": 14,
+    "c": 12,
+    "v": "L222536"
+   },
+   {
+    "file": "ONHAND_BY_LOC_v2_20251013.csv",
+    "tbl": 2,
+    "r": 14,
+    "c": 7,
+    "v": "1610"
+   },
+   {
+    "file": "ONHAND_BY_LOC_v2_20251013.csv",
+    "tbl": 2,
+    "r": 14,
+    "c": 13,
+    "v": "2025-09-20"
+   },
+   {
+    "file": "ONHAND_BY_LOC_v2_20251013.csv",
+    "tbl": 2,
+    "r": 15,
+    "c": 1,
+    "v": "DVL"
+   },
+   {
+    "file": "ONHAND_BY_LOC_v2_20251013.csv",
+    "tbl": 2,
+    "r": 15,
+    "c": 4,
+    "v": "K41248"
+   },
+   {
+    "file": "ONHAND_BY_LOC_v2_20251013.csv",
+    "tbl": 2,
+    "r": 15,
+    "c": 12,
+    "v": "L234968"
+   },
+   {
+    "file": "ONHAND_BY_LOC_v2_20251013.csv",
+    "tbl": 2,
+    "r": 15,
+    "c": 7,
+    "v": "3208"
+   },
+   {
+    "file": "ONHAND_BY_LOC_v2_20251013.csv",
+    "tbl": 2,
+    "r": 15,
+    "c": 13,
+    "v": "2025-09-03"
+   },
+   {
+    "file": "ONHAND_BY_LOC_v2_20251013.csv",
+    "tbl": 2,
+    "r": 17,
+    "c": 1,
+    "v": "DVL"
+   },
+   {
+    "file": "ONHAND_BY_LOC_v2_20251013.csv",
+    "tbl": 2,
+    "r": 17,
+    "c": 4,
+    "v": "K58337"
+   },
+   {
+    "file": "ONHAND_BY_LOC_v2_20251013.csv",
+    "tbl": 2,
+    "r": 17,
+    "c": 12,
+    "v": "L221172"
+   },
+   {
+    "file": "ONHAND_BY_LOC_v2_20251013.csv",
+    "tbl": 2,
+    "r": 17,
+    "c": 7,
+    "v": "1077"
+   },
+   {
+    "file": "ONHAND_BY_LOC_v2_20251013.csv",
+    "tbl": 2,
+    "r": 17,
+    "c": 13,
+    "v": "2025-09-01"
+   }
+  ]
+ }
+]

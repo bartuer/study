@@ -1,0 +1,8 @@
+[
+ {
+  "qid": "mc38_task-21280-q1",
+  "jclass": "J1",
+  "query": "For each December invoice, how do the amount and review note in the conflicted facilities tracker compare with the working tracker?",
+  "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.ref_inv, a.amount, a.rh_note, b.amount, b.rh_note FROM fy25_facilities_budget_tracker_v4_working_rhalvorsen_s_conflicted_copy_2025_12_15_xlsx_gl_dump_12_31 a JOIN fy25_facilities_budget_tracker_v4_working_xlsx_gl_dump_12_31 b ON a.ref_inv=b.ref_inv"
+ }
+]

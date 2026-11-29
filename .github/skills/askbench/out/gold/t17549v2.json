@@ -1,0 +1,680 @@
+[
+ {
+  "fid": "f1",
+  "claim": "Subjects :: - `Subjects` — the master grid, one row per person, with columns for name-as-given vs. true name, DOB/SID, AKAs, LKA, phones, vehicles.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RFI 25-0088 Response FINAL.docx",
+    "line": 28
+   },
+   {
+    "file": "RFI 25-0088 Response FINAL.docx",
+    "line": 37
+   },
+   {
+    "file": "RFI 25-0092 Response DRAFT.docx",
+    "line": 28
+   },
+   {
+    "file": "RFI 25-0092 Response DRAFT.docx",
+    "line": 37
+   }
+  ],
+  "from": "turn 2",
+  "tok": "Subjects",
+  "also": [
+   "turn 5",
+   "turn 8",
+   "turn 14",
+   "summary line 95",
+   "summary line 116",
+   "summary line 117"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "RAMOS J :: - `RAMOS J` and `VILLA` — per-subject deep dives.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ORC WG vehicles list FVPD 020625 (2).xlsx",
+    "sheet": "Sheet1",
+    "a": "D12",
+    "v": "ramos j",
+    "line": 63
+   }
+  ],
+  "from": "turn 2",
+  "tok": "RAMOS J",
+  "also": [
+   "turn 3",
+   "turn 15"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "OH bulletin 25-071 plate check.xlsx :: I didn't put an `OH bulletin 25-071 plate check.xlsx` or an `RFI Tracker MASTER` in the folder, and I don't have files by those names.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "OH bulletin 25-071 plate check.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 6",
+  "tok": "OH bulletin 25-071 plate check.xlsx"
+ },
+ {
+  "fid": "f4",
+  "claim": "CA 7XYW882 :: It has a stale \"old tab dec\" nobody deletes, plates in three different formats (`8TRK293`, `CA 7XYW882`, `NV 812-K4L`), and a duplicate row at the bottom that a different analyst entered in lowercase.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "ORC WG vehicles list FVPD 020625 (2).xlsx",
+    "sheet": "Sheet1",
+    "a": "A9",
+    "v": "CA 7XYW882",
+    "line": 44
+   }
+  ],
+  "from": "turn 6",
+  "tok": "CA 7XYW882"
+ },
+ {
+  "fid": "f5",
+  "claim": "NV 812-K4L :: It has a stale \"old tab dec\" nobody deletes, plates in three different formats (`8TRK293`, `CA 7XYW882`, `NV 812-K4L`), and a duplicate row at the bottom that a different analyst entered in lowercase.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "ORC WG vehicles list FVPD 020625 (2).xlsx",
+    "sheet": "Sheet1",
+    "a": "A10",
+    "v": "NV 812-K4L",
+    "line": 52
+   }
+  ],
+  "from": "turn 6",
+  "tok": "NV 812-K4L"
+ },
+ {
+  "fid": "f6",
+  "claim": "RFI 25-0412 HOLLINS.docx :: There's no `RFI 25-0412 HOLLINS.docx` in what I gave you, and our RFI numbers don't run to 412 in February.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "RFI 25-0412 HOLLINS.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 10",
+  "tok": "RFI 25-0412 HOLLINS.docx"
+ },
+ {
+  "fid": "f7",
+  "claim": "RFI 25-0092 ORC smokeshop WORKING.xlsx :: - `RFI 25-0092 ORC smokeshop WORKING.xlsx` — the workbook, now at its real length: 14 tabs, the LPR tab has all 34 reads instead of the 10 I showed you, plus `RMS reports RAMOS` (the 14 reports with a \"READ?\" column where half say \"skim\") a",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "RFI 25-0092 ORC smokeshop WORKING.xlsx"
+ },
+ {
+  "fid": "f8",
+  "claim": "14 :: - `RFI 25-0092 ORC smokeshop WORKING.xlsx` — the workbook, now at its real length: 14 tabs, the LPR tab has all 34 reads instead of the 10 I showed you, plus `RMS reports RAMOS` (the 14 reports with a \"READ?\" column where half say \"skim\") a",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RFI LOG 2025 - JT copy.xlsx",
+    "sheet": "2025",
+    "a": "J16",
+    "v": "14",
+    "line": 158
+   },
+   {
+    "file": "RFI LOG 2025 - JT copy.xlsx",
+    "sheet": "STATS for Barrera",
+    "a": "B4",
+    "v": "14",
+    "line": 260
+   },
+   {
+    "file": "RFI LOG 2025 - JT copy.xlsx",
+    "sheet": "STATS for Barrera",
+    "a": "B11",
+    "v": "14",
+    "line": 271
+   },
+   {
+    "file": "RFI Tracker MASTER (do not edit - copy).xlsx",
+    "sheet": "FY23",
+    "a": "H15",
+    "v": "14",
+    "line": 116
+   },
+   {
+    "file": "RFI Tracker MASTER (do not edit - copy).xlsx",
+    "sheet": "FY23",
+    "a": "H42",
+    "v": "14",
+    "line": 319
+   },
+   {
+    "file": "RFI Tracker MASTER (do not edit - copy).xlsx",
+    "sheet": "FY23",
+    "a": "H74",
+    "v": "14",
+    "line": 563
+   }
+  ],
+  "from": "turn 12",
+  "tok": "14",
+  "also": [
+   "turn 12"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "117 :: - `RFI 25-0092 ORC smokeshop WORKING.xlsx` — the workbook, now at its real length: 14 tabs, the LPR tab has all 34 reads instead of the 10 I showed you, plus `RMS reports RAMOS` (the 14 reports with a \"READ?\" column where half say \"skim\") a",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "jail calls ramos NOTES.docx",
+    "line": 4
+   },
+   {
+    "file": "vigilant detections 8TRK293.csv",
+    "line": 62
+   },
+   {
+    "file": "vigilant detections 8TRK293.csv",
+    "line": 63
+   },
+   {
+    "file": "vigilant detections 8TRK293.csv",
+    "line": 64
+   },
+   {
+    "file": "vigilant detections 8TRK293.csv",
+    "line": 65
+   },
+   {
+    "file": "vigilant detections 8TRK293.csv",
+    "line": 68
+   }
+  ],
+  "from": "turn 12",
+  "tok": "117",
+  "also": [
+   "summary line 101"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "jail calls ramos NOTES.docx :: - `jail calls ramos NOTES.docx`, `flock_export_...csv`, `vigilant detections 8TRK293.csv` (plate as `CA:8TRK293`, UTC, and two reads from a private repo camera I'm not allowed to use in a product), `ORC WG vehicles list FVPD 020625 (2).xlsx",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "jail calls ramos NOTES.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "jail calls ramos NOTES.docx"
+ },
+ {
+  "fid": "f11",
+  "claim": "vigilant detections 8TRK293.csv :: - `jail calls ramos NOTES.docx`, `flock_export_...csv`, `vigilant detections 8TRK293.csv` (plate as `CA:8TRK293`, UTC, and two reads from a private repo camera I'm not allowed to use in a product), `ORC WG vehicles list FVPD 020625 (2).xlsx",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "vigilant detections 8TRK293.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "vigilant detections 8TRK293.csv",
+  "also": [
+   "summary line 84"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "CA:8TRK293 :: - `jail calls ramos NOTES.docx`, `flock_export_...csv`, `vigilant detections 8TRK293.csv` (plate as `CA:8TRK293`, UTC, and two reads from a private repo camera I'm not allowed to use in a product), `ORC WG vehicles list FVPD 020625 (2).xlsx",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "vigilant detections 8TRK293.csv",
+    "line": 62
+   },
+   {
+    "file": "vigilant detections 8TRK293.csv",
+    "line": 64
+   },
+   {
+    "file": "vigilant detections 8TRK293.csv",
+    "line": 65
+   },
+   {
+    "file": "vigilant detections 8TRK293.csv",
+    "line": 66
+   },
+   {
+    "file": "vigilant detections 8TRK293.csv",
+    "line": 67
+   },
+   {
+    "file": "vigilant detections 8TRK293.csv",
+    "line": 68
+   }
+  ],
+  "from": "turn 12",
+  "tok": "CA:8TRK293",
+  "also": [
+   "summary line 90"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "ORC WG vehicles list FVPD 020625 (2).xlsx :: - `jail calls ramos NOTES.docx`, `flock_export_...csv`, `vigilant detections 8TRK293.csv` (plate as `CA:8TRK293`, UTC, and two reads from a private repo camera I'm not allowed to use in a product), `ORC WG vehicles list FVPD 020625 (2).xlsx",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "ORC WG vehicles list FVPD 020625 (2).xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "ORC WG vehicles list FVPD 020625 (2).xlsx",
+  "also": [
+   "summary line 109"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "master entity list ALL CASES dg.xlsx :: - `jail calls ramos NOTES.docx`, `flock_export_...csv`, `vigilant detections 8TRK293.csv` (plate as `CA:8TRK293`, UTC, and two reads from a private repo camera I'm not allowed to use in a product), `ORC WG vehicles list FVPD 020625 (2).xlsx",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "master entity list ALL CASES dg.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "master entity list ALL CASES dg.xlsx",
+  "also": [
+   "turn 13"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "Vigilant* :: While we've got the workbook open — I notice things in it that clearly must *not* make it into the response: the `Vigilant*` asterisk rows, the two private-repo camera reads, `READ? = n` reports, \"+109 more calls not reviewed,\" the CI conte",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "LPR plate 8TRK293",
+    "a": "D6",
+    "v": "Vigilant*",
+    "line": 250
+   },
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "LPR plate 8TRK293",
+    "a": "D7",
+    "v": "Vigilant*",
+    "line": 257
+   },
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "LPR plate 8TRK293",
+    "a": "D22",
+    "v": "Vigilant*",
+    "line": 345
+   },
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "LPR plate 8TRK293",
+    "a": "D23",
+    "v": "Vigilant*",
+    "line": 352
+   }
+  ],
+  "from": "turn 14",
+  "tok": "Vigilant*",
+  "also": [
+   "turn 16",
+   "turn 17",
+   "summary line 86"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "8TRKZ93 :: A machine — or a new analyst — writes \"Ramos was observed at 880 E Commercial Blvd on 34 occasions.\" That sentence is wrong three ways: it's a vehicle not a person, the plate isn't his, and 34 includes the `8TRKZ93` misread and the two priv",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "LPR plate 8TRK293",
+    "a": "E7",
+    "v": "8TRKZ93",
+    "line": 258
+   }
+  ],
+  "from": "turn 14",
+  "tok": "8TRKZ93",
+  "also": [
+   "turn 16",
+   "turn 17",
+   "summary line 82"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "880 :: A machine — or a new analyst — writes \"Ramos was observed at 880 E Commercial Blvd on 34 occasions.\" That sentence is wrong three ways: it's a vehicle not a person, the plate isn't his, and 34 includes the `8TRKZ93` misread and the two priv",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Accurint_RAMOS_JOSE_L_021025.pdf",
+    "line": 3
+   }
+  ],
+  "from": "turn 14",
+  "tok": "880",
+  "also": [
+   "summary line 80"
+  ]
+ },
+ {
+  "fid": "f18",
+  "claim": "60 :: Every one I listed is in there in writing: \"cannot confirm,\" \"POSS =,\" \"DO NOT PUT IN CHART AS ID'D,\" \"+109 not reviewed.\" So it isn't that I'm holding it in my head; it's that the hedge lives as prose in a notes column at the far right tha",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "sent items export 10-14 to 01-08.csv",
+    "line": 303
+   }
+  ],
+  "from": "turn 15",
+  "tok": "60",
+  "also": [
+   "turn 17"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "target :: - `## Files` — one line per file, each ending in exactly one of: `starting material`, `target`, `reference`, `unrelated`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "master entity list ALL CASES dg.xlsx",
+    "sheet": "entities",
+    "a": "D3",
+    "v": "target",
+    "line": 14
+   },
+   {
+    "file": "master entity list ALL CASES dg.xlsx",
+    "sheet": "entities",
+    "a": "D6",
+    "v": "target",
+    "line": 31
+   },
+   {
+    "file": "master entity list ALL CASES dg.xlsx",
+    "sheet": "entities",
+    "a": "D11",
+    "v": "target",
+    "line": 59
+   }
+  ],
+  "from": "turn 16",
+  "tok": "target"
+ },
+ {
+  "fid": "f20",
+  "claim": "PRIVATE - REPO :: **Rows that look complete but must not be used:** the `8TRKZ93` misread, the two `PRIVATE - REPO` reads in the Vigilant CSV (outside our user agreement, can't go in a product), and the `Vigilant*` rows where the asterisk means I converted U",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "vigilant detections 8TRK293.csv",
+    "line": 66
+   },
+   {
+    "file": "vigilant detections 8TRK293.csv",
+    "line": 67
+   }
+  ],
+  "from": "turn 16",
+  "tok": "PRIVATE - REPO",
+  "also": [
+   "turn 17",
+   "summary line 84"
+  ]
+ },
+ {
+  "fid": "f21",
+  "claim": "27 :: 21–27 January source list.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RFI 25-0088 Response FINAL.docx",
+    "line": 39
+   },
+   {
+    "file": "RFI 25-0088 Response FINAL.docx",
+    "line": 47
+   },
+   {
+    "file": "RFI 25-0092 Response DRAFT.docx",
+    "line": 39
+   },
+   {
+    "file": "RFI 25-0092 Response DRAFT.docx",
+    "line": 47
+   },
+   {
+    "file": "sent items export 10-14 to 01-08.csv",
+    "line": 317
+   }
+  ],
+  "from": "summary line 74",
+  "tok": "27"
+ },
+ {
+  "fid": "f22",
+  "claim": "2214 :: - **`8TRKZ93` (01/07/2025 2214) is a misread of the same vehicle** and must not be counted as a separate read",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "jail calls ramos NOTES.docx",
+    "line": 6
+   }
+  ],
+  "from": "summary line 82",
+  "tok": "2214"
+ },
+ {
+  "fid": "f23",
+  "claim": "TIMESTAMP_UTC :: - **Flock timestamps are UTC (`TIMESTAMP_UTC`, `...Z`), Vigilant is UTC in a different plate format",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "flock export 0210 RAW",
+    "a": "D2",
+    "v": "TIMESTAMP_UTC",
+    "line": 494
+   }
+  ],
+  "from": "summary line 89",
+  "tok": "TIMESTAMP_UTC"
+ },
+ {
+  "fid": "f24",
+  "claim": "4JJT119 :: - **`4JJT119` rows on the LPR tab are Villalobos's white Rogue, not the subject plate** — they support an",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "ORC WG vehicles list FVPD 020625 (2).xlsx",
+    "sheet": "Sheet1",
+    "a": "A6",
+    "v": "4JJT119",
+    "line": 22
+   },
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "LPR plate 8TRK293",
+    "a": "E9",
+    "v": "4JJT119",
+    "line": 271
+   },
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "LPR plate 8TRK293",
+    "a": "E32",
+    "v": "4JJT119",
+    "line": 408
+   },
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "flock export 0210 RAW",
+    "a": "B8",
+    "v": "4JJT119",
+    "line": 552
+   },
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "ENTITY LIST",
+    "a": "A15",
+    "v": "4JJT119",
+    "line": 708
+   }
+  ],
+  "from": "summary line 92",
+  "tok": "4JJT119"
+ },
+ {
+  "fid": "f25",
+  "claim": "skim :: not reviewed\" (8 of 117 reviewed); `RMS reports RAMOS` has `READ? = n` on six of fourteen and `skim` on",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "RMS reports RAMOS",
+    "a": "G4",
+    "v": "skim",
+    "line": 929
+   },
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "RMS reports RAMOS",
+    "a": "G11",
+    "v": "skim",
+    "line": 975
+   },
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "RMS reports RAMOS",
+    "a": "G16",
+    "v": "skim",
+    "line": 1008
+   }
+  ],
+  "from": "summary line 101",
+  "tok": "skim"
+ },
+ {
+  "fid": "f26",
+  "claim": "Accurint_RAMOS_JOSE_L_021025.pdf :: - **`Accurint_RAMOS_JOSE_L_021025.pdf` lists a HOLLOWAY as a \"possible associate\" on a bare name match** —",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Accurint_RAMOS_JOSE_L_021025.pdf",
+    "line": 2
+   }
+  ],
+  "from": "summary line 107",
+  "tok": "Accurint_RAMOS_JOSE_L_021025.pdf"
+ },
+ {
+  "fid": "f27",
+  "claim": "RAMOS, Maria D. :: - **`RAMOS, Maria D.` in the entity list is flagged NOT A SUBJECT — mother — \"do not chart.\"** She must not be",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "ENTITY LIST",
+    "a": "A5",
+    "v": "RAMOS, Maria D.",
+    "line": 653
+   }
+  ],
+  "from": "summary line 118",
+  "tok": "RAMOS, Maria D."
+ },
+ {
+  "fid": "f28",
+  "claim": "555.402.8891 :: - **`phones` row 5 (`555.402.8891`) is a formatting duplicate of row 2**, and `555-402-1130` is listed by both",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "phones",
+    "a": "A6",
+    "v": "555.402.8891",
+    "line": 622
+   }
+  ],
+  "from": "summary line 120",
+  "tok": "555.402.8891"
+ },
+ {
+  "fid": "f29",
+  "claim": "555-402-1130 :: - **`phones` row 5 (`555.402.8891`) is a formatting duplicate of row 2**, and `555-402-1130` is listed by both",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "phones",
+    "a": "A3",
+    "v": "555-402-1130",
+    "line": 605
+   },
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "query log",
+    "a": "C6",
+    "v": "555-402-1130",
+    "line": 810
+   },
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "jail calls",
+    "a": "C3",
+    "v": "555-402-1130",
+    "line": 1037
+   },
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "jail calls",
+    "a": "C4",
+    "v": "555-402-1130",
+    "line": 1044
+   },
+   {
+    "file": "RFI 25-0092 ORC smokeshop WORKING.xlsx",
+    "sheet": "jail calls",
+    "a": "C7",
+    "v": "555-402-1130",
+    "line": 1064
+   }
+  ],
+  "from": "summary line 120",
+  "tok": "555-402-1130"
+ }
+]

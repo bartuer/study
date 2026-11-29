@@ -1,0 +1,1060 @@
+[
+ {
+  "fid": "f1",
+  "claim": "=Utility!J2 :: Okay, this is genuinely useful — I can see the broken `=Utility!J2`, the 5 empty HOBO event columns, and the semicolon/comma-decimal Fluke file.",
+  "kind": "error",
+  "addr": [
+   {
+    "file": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx",
+    "sheet": "kW calcs",
+    "a": "B16",
+    "v": "=Utility!J2",
+    "line": 665,
+    "f": "Utility!J2"
+   }
+  ],
+  "from": "turn 2",
+  "tok": "=Utility!J2",
+  "also": [
+   "turn 16",
+   "turn 17",
+   "summary line 148"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "Meridian RTU3 loadprofile.xlsx :: Here's what actually happened, and I just dropped the file so you can see it: `Meridian RTU3 loadprofile.xlsx`.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Meridian RTU3 loadprofile.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 2",
+  "tok": "Meridian RTU3 loadprofile.xlsx"
+ },
+ {
+  "fid": "f3",
+  "claim": "480 :: Inside that file: raw paste tab untouched, a calc tab where I convert amps to kW (×480×1.732×0.85, and the 0.85 is an assumption — I never got PF on that unit, I only had it from the Fluke on the panel main), a helper column that buckets ea",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Meridian RTU3 loadprofile.xlsx",
+    "sheet": "calc",
+    "a": "B4",
+    "v": "480",
+    "line": 8012
+   }
+  ],
+  "from": "turn 2",
+  "tok": "480"
+ },
+ {
+  "fid": "f4",
+  "claim": "0.85 :: Inside that file: raw paste tab untouched, a calc tab where I convert amps to kW (×480×1.732×0.85, and the 0.85 is an assumption — I never got PF on that unit, I only had it from the Fluke on the panel main), a helper column that buckets ea",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "EndUse Calib Model_MERIDIAN_v2.xlsx",
+    "sheet": "EndUse Model",
+    "a": "D5",
+    "v": "0.85",
+    "line": 221
+   },
+   {
+    "file": "EndUse Calib Model_MERIDIAN_v2.xlsx",
+    "sheet": "EndUse Model",
+    "a": "D12",
+    "v": "0.85",
+    "line": 270
+   },
+   {
+    "file": "Meridian RTU3 loadprofile.xlsx",
+    "sheet": "calc",
+    "a": "B3",
+    "v": "0.85",
+    "line": 8010
+   }
+  ],
+  "from": "turn 2",
+  "tok": "0.85",
+  "also": [
+   "turn 2"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "12 :: What I actually use the logger for is *how it runs* — that the fan runs overnight some nights when it shouldn't, that the stage-2 step looked like 8.5 amps when nameplate says it should be more like 12 — and then the actual annual energy nu",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "HOU and assumptions - JT.xlsx",
+    "sheet": "conversions",
+    "a": "B4",
+    "v": "12",
+    "line": 98
+   },
+   {
+    "file": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx",
+    "sheet": "Lighting Count",
+    "a": "D2",
+    "v": "12",
+    "line": 219
+   },
+   {
+    "file": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx",
+    "sheet": "OLD lighting cnt DO NOT USE",
+    "a": "C2",
+    "v": "12",
+    "line": 363
+   },
+   {
+    "file": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx",
+    "sheet": "kW calcs",
+    "a": "B9",
+    "v": "12",
+    "line": 628
+   }
+  ],
+  "from": "turn 2",
+  "tok": "12"
+ },
+ {
+  "fid": "f6",
+  "claim": "Custom Incentive Calc rev8 - MERIDIAN 4-9-24.xlsx :: The second message was the one that spawned `Custom Incentive Calc rev8 - MERIDIAN 4-9-24.xlsx` — the utility program admin emailed \"use rev 8, we won't accept rev 7 anymore.\" That's a locked template, blue cells only, don't add rows, and i",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Custom Incentive Calc rev8 - MERIDIAN 4-9-24.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 4",
+  "tok": "Custom Incentive Calc rev8 - MERIDIAN 4-9-24.xlsx"
+ },
+ {
+  "fid": "f7",
+  "claim": "365 :: I'm in desktop Excel, Microsoft 365, files sitting in a OneDrive-synced job folder — not Excel Online, the calibration model chokes in the browser.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "20845321 RTU3.csv",
+    "line": 6373
+   }
+  ],
+  "from": "turn 5",
+  "tok": "365"
+ },
+ {
+  "fid": "f8",
+  "claim": "Trend_Export_MERIDIAN_20240325.csv :: On Meridian, Dave eventually got me a read-only Metasys login, and I exported a week of trends myself — `Trend_Export_MERIDIAN_20240325.csv`.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Trend_Export_MERIDIAN_20240325.csv",
+    "line": 2
+   }
+  ],
+  "from": "turn 6",
+  "tok": "Trend_Export_MERIDIAN_20240325.csv"
+ },
+ {
+  "fid": "f9",
+  "claim": "672 :: Note the shape: it's not columns per point, it's one long stacked list, object name / timestamp / value / units / status, six points × 672 intervals in one file, with occasional \"Unreliable\" status rows I have to filter out.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "20845321 RTU3.csv",
+    "line": 6680
+   }
+  ],
+  "from": "turn 6",
+  "tok": "672"
+ },
+ {
+  "fid": "f10",
+  "claim": "42 :: The Metasys CSV opens as its own workbook, I filter it, build a pivot right there in that file, stare at it, and then carry exactly one or two conclusions across — \"fan ran 4.5 hrs unoccupied Saturday,\" \"OA damper never went above 42%.\" The",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Custom Incentive Calc rev8 - MERIDIAN 4-9-24.xlsx",
+    "sheet": "Measure 1",
+    "a": "C5",
+    "v": "42",
+    "line": 94
+   }
+  ],
+  "from": "turn 7",
+  "tok": "42"
+ },
+ {
+  "fid": "f11",
+  "claim": "Meridian L2 Audit Report DRAFT3 JT.docx :: Here's the draft as it actually sits: `Meridian L2 Audit Report DRAFT3 JT.docx`.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Meridian L2 Audit Report DRAFT3 JT.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 8",
+  "tok": "Meridian L2 Audit Report DRAFT3 JT.docx"
+ },
+ {
+  "fid": "f12",
+  "claim": "$28,597 :: And the thing that's actually wrong in there right now: the executive summary says $27,4XX and Table 1 totals $28,597, because I updated one measure and not the paragraph.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Meridian L2 Audit Report DRAFT2 JT.docx",
+    "line": 11
+   },
+   {
+    "file": "Meridian L2 Audit Report DRAFT2 JT.docx",
+    "line": 74
+   },
+   {
+    "file": "Meridian L2 Audit Report DRAFT3 JT.docx",
+    "line": 75
+   }
+  ],
+  "from": "turn 8",
+  "tok": "$28,597",
+  "also": [
+   "turn 16",
+   "summary line 129"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "$71,900 :: Corrigan sent a revised electrical quote — $71,900 instead of $68,420, they'd caught that the east-row poles needed new bases.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Corrigan quote 24-1188R Meridian lighting REVISED.pdf",
+    "line": 3
+   },
+   {
+    "file": "RE_ Meridian MOB - lighting retrofit quote.eml",
+    "line": 3
+   }
+  ],
+  "from": "turn 9",
+  "tok": "$71,900",
+  "also": [
+   "turn 11",
+   "summary line 113"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "$68,420 :: Corrigan sent a revised electrical quote — $71,900 instead of $68,420, they'd caught that the east-row poles needed new bases.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Corrigan quote 24-1188 Meridian lighting.pdf",
+    "line": 3
+   },
+   {
+    "file": "Meridian L2 Audit Report DRAFT2 JT.docx",
+    "line": 79
+   },
+   {
+    "file": "Meridian L2 Audit Report DRAFT3 JT.docx",
+    "line": 92
+   }
+  ],
+  "from": "turn 9",
+  "tok": "$68,420",
+  "also": [
+   "turn 16",
+   "summary line 105"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "2.1 :: Or are some of those numbers — the sort order, the \"2.1 years\" — only ever computed in your head and never written down anywhere in a sheet?",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Meridian L2 Audit Report DRAFT2 JT.docx",
+    "line": 81
+   },
+   {
+    "file": "Meridian L2 Audit Report DRAFT3 JT.docx",
+    "line": 94
+   }
+  ],
+  "from": "turn 10",
+  "tok": "2.1",
+  "also": [
+   "turn 10",
+   "turn 15",
+   "turn 16",
+   "summary line 120",
+   "summary line 121",
+   "summary line 123"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "82 :: **ECM-1 kWh savings** — findable, formulas in the calc template and in my kW calcs tab, though those two disagree slightly because of that 82-vs-34+48 fixture count.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Custom Incentive Calc rev8 - MERIDIAN 4-9-24.xlsx",
+    "sheet": "Measure 1",
+    "a": "C4",
+    "v": "82",
+    "line": 86
+   }
+  ],
+  "from": "turn 10",
+  "tok": "82",
+  "also": [
+   "summary line 139"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "48 :: **ECM-1 kWh savings** — findable, formulas in the calc template and in my kW calcs tab, though those two disagree slightly because of that 82-vs-34+48 fixture count.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx",
+    "sheet": "Lighting Count",
+    "a": "D7",
+    "v": "48",
+    "line": 266
+   },
+   {
+    "file": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx",
+    "sheet": "kW calcs",
+    "a": "B13",
+    "v": "48",
+    "line": 652
+   }
+  ],
+  "from": "turn 10",
+  "tok": "48",
+  "also": [
+   "summary line 139"
+  ]
+ },
+ {
+  "fid": "f18",
+  "claim": "2.8 :: **ECM-1 simple payback, 2.8 years** — *not* findable.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Meridian L2 Audit Report DRAFT2 JT.docx",
+    "line": 67
+   },
+   {
+    "file": "Meridian L2 Audit Report DRAFT2 JT.docx",
+    "line": 80
+   },
+   {
+    "file": "Meridian L2 Audit Report DRAFT3 JT.docx",
+    "line": 68
+   },
+   {
+    "file": "Meridian L2 Audit Report DRAFT3 JT.docx",
+    "line": 93
+   }
+  ],
+  "from": "turn 10",
+  "tok": "2.8",
+  "also": [
+   "summary line 115"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "21.6 :: \"Where each cell came from\" is the whole value, but be careful what you claim — the 21.6 kW connected lighting genuinely traces to a cell in the Lighting Count tab.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "EndUse Calib Model_MERIDIAN_v2.xlsx",
+    "sheet": "EndUse Model",
+    "a": "B5",
+    "v": "21.6",
+    "line": 219
+   }
+  ],
+  "from": "turn 11",
+  "tok": "21.6",
+  "also": [
+   "summary line 157"
+  ]
+ },
+ {
+  "fid": "f20",
+  "claim": "42,600 :: That folder holds up — the DK phone comments living only at the bottom of DRAFT2, the questionnaire saying \"42,600 per lease,\" the lock file with your name in it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Custom Incentive Calc rev8 - MERIDIAN 4-9-24.xlsx",
+    "sheet": "Applicant Info",
+    "a": "B11",
+    "v": "42600",
+    "line": 41
+   },
+   {
+    "file": "EndUse Calib Model_MERIDIAN_v2.xlsx",
+    "sheet": "Bills",
+    "a": "B20",
+    "v": "42600",
+    "line": 160
+   }
+  ],
+  "from": "turn 13",
+  "tok": "42,600",
+  "also": [
+   "summary line 142"
+  ]
+ },
+ {
+  "fid": "f21",
+  "claim": "EndUse Calib Model_MERIDIAN_v2.xlsx :: `EndUse Calib Model_MERIDIAN_v2.xlsx` for the savings and the rates, which don't change but I need them to redo the division.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "EndUse Calib Model_MERIDIAN_v2.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "EndUse Calib Model_MERIDIAN_v2.xlsx"
+ },
+ {
+  "fid": "f22",
+  "claim": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx :: `MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx` for the fixture counts, and that one is arguably a target now given Ray's 79-vs-82 note, except I chose not to touch it that night.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx"
+ },
+ {
+  "fid": "f23",
+  "claim": "Meridian L2 Audit Report DRAFT2 JT.docx :: And `Meridian L2 Audit Report DRAFT2 JT.docx` — reference, because Dave's phone comments only exist at the bottom of it and I check them every draft to make sure I haven't dropped one.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Meridian L2 Audit Report DRAFT2 JT.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "Meridian L2 Audit Report DRAFT2 JT.docx",
+  "also": [
+   "summary line 104"
+  ]
+ },
+ {
+  "fid": "f24",
+  "claim": "(Corrigan Electric, 4/5/2024) :: - **The citation `(Corrigan Electric, 4/5/2024)` has to become 4/12/2024 and the quote number changes to 24-1188R.** Changing the dollar figure and leaving the date is the classic half-fix.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Meridian L2 Audit Report DRAFT2 JT.docx",
+    "line": 79
+   },
+   {
+    "file": "Meridian L2 Audit Report DRAFT3 JT.docx",
+    "line": 92
+   }
+  ],
+  "from": "turn 16",
+  "tok": "(Corrigan Electric, 4/5/2024)",
+  "also": [
+   "summary line 112"
+  ]
+ },
+ {
+  "fid": "f25",
+  "claim": "$27,4XX :: - **The executive summary already disagrees with Table 1** before anything changed — `$27,4XX` vs `$28,597`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Meridian L2 Audit Report DRAFT3 JT.docx",
+    "line": 12
+   },
+   {
+    "file": "Meridian L2 Audit Report DRAFT3 JT.docx",
+    "line": 76
+   }
+  ],
+  "from": "turn 16",
+  "tok": "$27,4XX",
+  "also": [
+   "summary line 128"
+  ]
+ },
+ {
+  "fid": "f26",
+  "claim": "Corrigan quote 24-1188 Meridian lighting.pdf :: - **`Corrigan quote 24-1188 Meridian lighting.pdf` (the 4/5 original) must not be \"corrected.\"**",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Corrigan quote 24-1188 Meridian lighting.pdf",
+    "line": 2
+   }
+  ],
+  "from": "summary line 110",
+  "tok": "Corrigan quote 24-1188 Meridian lighting.pdf"
+ },
+ {
+  "fid": "f27",
+  "claim": "2.9 :: - **The Table 1 sort order changes.** ECM-1 goes 2.8 → 2.9 yr and falls below ECM-3 (1.1 yr) in",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Meridian L2 Audit Report DRAFT2 JT.docx",
+    "line": 11
+   }
+  ],
+  "from": "summary line 115",
+  "tok": "2.9"
+ },
+ {
+  "fid": "f28",
+  "claim": "1.1 :: - **The Table 1 sort order changes.** ECM-1 goes 2.8 → 2.9 yr and falls below ECM-3 (1.1 yr) in",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Meridian L2 Audit Report DRAFT2 JT.docx",
+    "line": 69
+   },
+   {
+    "file": "Meridian L2 Audit Report DRAFT3 JT.docx",
+    "line": 70
+   }
+  ],
+  "from": "summary line 115",
+  "tok": "1.1"
+ },
+ {
+  "fid": "f29",
+  "claim": "34 :: - **The fixture count disagrees three ways and nobody is right yet**: field sheet says 34 exam +",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Custom Incentive Calc rev8 - MERIDIAN 4-9-24.xlsx",
+    "sheet": "Measure 1",
+    "a": "C3",
+    "v": "34",
+    "line": 78
+   },
+   {
+    "file": "EndUse Calib Model_MERIDIAN_v2.xlsx",
+    "sheet": "Bills",
+    "a": "B13",
+    "v": "34",
+    "line": 116
+   },
+   {
+    "file": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx",
+    "sheet": "Lighting Count",
+    "a": "D3",
+    "v": "34",
+    "line": 228
+   },
+   {
+    "file": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx",
+    "sheet": "OLD lighting cnt DO NOT USE",
+    "a": "C3",
+    "v": "34",
+    "line": 367
+   },
+   {
+    "file": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx",
+    "sheet": "Utility 2022-2024",
+    "a": "D14",
+    "v": "34",
+    "line": 526
+   },
+   {
+    "file": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx",
+    "sheet": "kW calcs",
+    "a": "B10",
+    "v": "34",
+    "line": 634
+   }
+  ],
+  "from": "summary line 138",
+  "tok": "34"
+ },
+ {
+  "fid": "f30",
+  "claim": "Unreliable :: decimals and five preamble lines; the Metasys export is stacked long-format with `Unreliable`",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Trend_Export_MERIDIAN_20240325.csv",
+    "line": 21524
+   },
+   {
+    "file": "Trend_Export_MERIDIAN_20240325.csv",
+    "line": 21749
+   },
+   {
+    "file": "Trend_Export_MERIDIAN_20240325.csv",
+    "line": 21871
+   },
+   {
+    "file": "Trend_Export_MERIDIAN_20240325.csv",
+    "line": 22087
+   }
+  ],
+  "from": "summary line 155",
+  "tok": "Unreliable"
+ },
+ {
+  "fid": "f31",
+  "claim": "1.11 :: The 1.11 cooling interactive factor came off a utility program table he read once and",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Custom Incentive Calc rev8 - MERIDIAN 4-9-24.xlsx",
+    "sheet": "Measure 1",
+    "a": "B11",
+    "v": "1.11",
+    "line": 121
+   }
+  ],
+  "from": "summary line 158",
+  "tok": "1.11"
+ },
+ {
+  "fid": "f32",
+  "claim": "=SUM(G2:G14)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx",
+    "sheet": "Lighting Count",
+    "a": "G16",
+    "v": "=SUM(G2:G14)",
+    "line": 339,
+    "f": "SUM(G2:G14)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(G2:G14)"
+ },
+ {
+  "fid": "f33",
+  "claim": "=SUM(E2:E16)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx",
+    "sheet": "Utility 2022-2024",
+    "a": "E18",
+    "v": "=SUM(E2:E16)",
+    "line": 554,
+    "f": "SUM(E2:E16)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(E2:E16)"
+ },
+ {
+  "fid": "f34",
+  "claim": "=MAX(F2:F16)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx",
+    "sheet": "Utility 2022-2024",
+    "a": "F18",
+    "v": "=MAX(F2:F16)",
+    "line": 555,
+    "f": "MAX(F2:F16)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=MAX(F2:F16)"
+ },
+ {
+  "fid": "f35",
+  "claim": "=SUM(G2:G16)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx",
+    "sheet": "Utility 2022-2024",
+    "a": "G18",
+    "v": "=SUM(G2:G16)",
+    "line": 556,
+    "f": "SUM(G2:G16)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(G2:G16)"
+ },
+ {
+  "fid": "f36",
+  "claim": "=SUM(H2:H16)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx",
+    "sheet": "Utility 2022-2024",
+    "a": "H18",
+    "v": "=SUM(H2:H16)",
+    "line": 557,
+    "f": "SUM(H2:H16)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(H2:H16)"
+ },
+ {
+  "fid": "f37",
+  "claim": "=SUM(I2:I16)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx",
+    "sheet": "Utility 2022-2024",
+    "a": "I18",
+    "v": "=SUM(I2:I16)",
+    "line": 558,
+    "f": "SUM(I2:I16)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(I2:I16)"
+ },
+ {
+  "fid": "f38",
+  "claim": "=SUM(F9:F14)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MERIDIAN_MedOffice_L2_fielddata_v3_JT.xlsx",
+    "sheet": "kW calcs",
+    "a": "E15",
+    "v": "=SUM(F9:F14)",
+    "line": 663,
+    "f": "SUM(F9:F14)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(F9:F14)"
+ },
+ {
+  "fid": "f39",
+  "claim": "=SUM(B4:B7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Meridian RTU3 loadprofile.xlsx",
+    "sheet": "summary",
+    "a": "B8",
+    "v": "=SUM(B4:B7)",
+    "line": 22027,
+    "f": "SUM(B4:B7)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=SUM(B4:B7)"
+ },
+ {
+  "fid": "f40",
+  "claim": "=SUM(C4:C7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Meridian RTU3 loadprofile.xlsx",
+    "sheet": "summary",
+    "a": "C8",
+    "v": "=SUM(C4:C7)",
+    "line": 22028,
+    "f": "SUM(C4:C7)"
+   }
+  ],
+  "from": "tool_call 11",
+  "tok": "=SUM(C4:C7)"
+ },
+ {
+  "fid": "f41",
+  "claim": "=SUM(B4:B15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "EndUse Calib Model_MERIDIAN_v2.xlsx",
+    "sheet": "Bills",
+    "a": "B16",
+    "v": "=SUM(B4:B15)",
+    "line": 149,
+    "f": "SUM(B4:B15)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(B4:B15)"
+ },
+ {
+  "fid": "f42",
+  "claim": "=SUM(C4:C15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "EndUse Calib Model_MERIDIAN_v2.xlsx",
+    "sheet": "Bills",
+    "a": "C16",
+    "v": "=SUM(C4:C15)",
+    "line": 150,
+    "f": "SUM(C4:C15)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(C4:C15)"
+ },
+ {
+  "fid": "f43",
+  "claim": "=MAX(D4:D15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "EndUse Calib Model_MERIDIAN_v2.xlsx",
+    "sheet": "Bills",
+    "a": "D16",
+    "v": "=MAX(D4:D15)",
+    "line": 151,
+    "f": "MAX(D4:D15)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=MAX(D4:D15)"
+ },
+ {
+  "fid": "f44",
+  "claim": "=SUM(E4:E15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "EndUse Calib Model_MERIDIAN_v2.xlsx",
+    "sheet": "Bills",
+    "a": "E16",
+    "v": "=SUM(E4:E15)",
+    "line": 152,
+    "f": "SUM(E4:E15)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(E4:E15)"
+ },
+ {
+  "fid": "f45",
+  "claim": "=SUM(F4:F15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "EndUse Calib Model_MERIDIAN_v2.xlsx",
+    "sheet": "Bills",
+    "a": "F16",
+    "v": "=SUM(F4:F15)",
+    "line": 153,
+    "f": "SUM(F4:F15)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(F4:F15)"
+ },
+ {
+  "fid": "f46",
+  "claim": "=SUM(G4:G15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "EndUse Calib Model_MERIDIAN_v2.xlsx",
+    "sheet": "Bills",
+    "a": "G16",
+    "v": "=SUM(G4:G15)",
+    "line": 154,
+    "f": "SUM(G4:G15)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(G4:G15)"
+ },
+ {
+  "fid": "f47",
+  "claim": "=SUM(H4:H15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "EndUse Calib Model_MERIDIAN_v2.xlsx",
+    "sheet": "Bills",
+    "a": "H16",
+    "v": "=SUM(H4:H15)",
+    "line": 155,
+    "f": "SUM(H4:H15)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(H4:H15)"
+ },
+ {
+  "fid": "f48",
+  "claim": "=SUM(I4:I15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "EndUse Calib Model_MERIDIAN_v2.xlsx",
+    "sheet": "Bills",
+    "a": "I16",
+    "v": "=SUM(I4:I15)",
+    "line": 156,
+    "f": "SUM(I4:I15)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(I4:I15)"
+ },
+ {
+  "fid": "f49",
+  "claim": "=SUM(E5:E15)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "EndUse Calib Model_MERIDIAN_v2.xlsx",
+    "sheet": "EndUse Model",
+    "a": "E16",
+    "v": "=SUM(E5:E15)",
+    "line": 294,
+    "f": "SUM(E5:E15)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=SUM(E5:E15)"
+ },
+ {
+  "fid": "f50",
+  "claim": "=(E16-E17)/E17",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "EndUse Calib Model_MERIDIAN_v2.xlsx",
+    "sheet": "EndUse Model",
+    "a": "E18",
+    "v": "=(E16-E17)/E17",
+    "line": 298,
+    "f": "(E16-E17)/E17"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=(E16-E17)/E17"
+ },
+ {
+  "fid": "f51",
+  "claim": "=AVERAGE(B10:B14)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "EndUse Calib Model_MERIDIAN_v2.xlsx",
+    "sheet": "regression",
+    "a": "B16",
+    "v": "=AVERAGE(B10:B14)",
+    "line": 376,
+    "f": "AVERAGE(B10:B14)"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=AVERAGE(B10:B14)"
+ },
+ {
+  "fid": "f52",
+  "claim": "=(B6-B15)/C6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "EndUse Calib Model_MERIDIAN_v2.xlsx",
+    "sheet": "regression",
+    "a": "B17",
+    "v": "=(B6-B15)/C6",
+    "line": 378,
+    "f": "(B6-B15)/C6"
+   }
+  ],
+  "from": "tool_call 13",
+  "tok": "=(B6-B15)/C6"
+ },
+ {
+  "fid": "f53",
+  "claim": "=SUM(C3:C7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Custom Incentive Calc rev8 - MERIDIAN 4-9-24.xlsx",
+    "sheet": "Measure 1",
+    "a": "C9",
+    "v": "=SUM(C3:C7)",
+    "line": 117,
+    "f": "SUM(C3:C7)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(C3:C7)"
+ },
+ {
+  "fid": "f54",
+  "claim": "=SUM(G3:G7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Custom Incentive Calc rev8 - MERIDIAN 4-9-24.xlsx",
+    "sheet": "Measure 1",
+    "a": "G9",
+    "v": "=SUM(G3:G7)",
+    "line": 118,
+    "f": "SUM(G3:G7)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(G3:G7)"
+ },
+ {
+  "fid": "f55",
+  "claim": "=SUM(H3:H7)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Custom Incentive Calc rev8 - MERIDIAN 4-9-24.xlsx",
+    "sheet": "Measure 1",
+    "a": "H9",
+    "v": "=SUM(H3:H7)",
+    "line": 119,
+    "f": "SUM(H3:H7)"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=SUM(H3:H7)"
+ },
+ {
+  "fid": "f56",
+  "claim": "=G9*B11",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "Custom Incentive Calc rev8 - MERIDIAN 4-9-24.xlsx",
+    "sheet": "Measure 1",
+    "a": "B12",
+    "v": "=G9*B11",
+    "line": 123,
+    "f": "G9*B11"
+   }
+  ],
+  "from": "tool_call 14",
+  "tok": "=G9*B11"
+ }
+]

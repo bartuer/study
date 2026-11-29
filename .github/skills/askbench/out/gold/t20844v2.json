@@ -1,0 +1,462 @@
+[
+ {
+  "fid": "f1",
+  "claim": "24 :: Fair warning: I stopped marking at row 24 or so because I got pulled onto a field day and never went back to finish the bottom of the list — I'd already found what Whitfield asked about.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "EC-25-0106 Report of Investigation.docx",
+    "line": 33
+   }
+  ],
+  "from": "turn 8",
+  "tok": "24",
+  "also": [
+   "turn 8",
+   "turn 10",
+   "turn 17"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "25 :: There's no state that says \"row 25 through 31, unexamined.\" There's me, a highlight color, and a red note to myself, and if I don't come back inside a week or two I never come back.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "EC-25-0106 Report of Investigation.docx",
+    "line": 19
+   },
+   {
+    "file": "NOV L-4471 EC-25-0106 8-20-24.docx",
+    "line": 7
+   }
+  ],
+  "from": "turn 9",
+  "tok": "25"
+ },
+ {
+  "fid": "f3",
+  "claim": "31 :: There's no state that says \"row 25 through 31, unexamined.\" There's me, a highlight color, and a red note to myself, and if I don't come back inside a week or two I never come back.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "FW Open enforcement actions - Region 3.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 9",
+  "tok": "31",
+  "also": [
+   "turn 14"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "PTSEXTR Q1FY25 - RM working.xlsx :: - `PTSEXTR Q1FY25 - RM working.xlsx` — my deduped, D2-only version with notes.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "PTSEXTR Q1FY25 - RM working.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "PTSEXTR Q1FY25 - RM working.xlsx"
+ },
+ {
+  "fid": "f5",
+  "claim": "Fair vendor permit check 2023.xlsx :: **Debris, not part of this at all** — `Fair vendor permit check 2023.xlsx` and `NOV template (local copy).docx`.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "Fair vendor permit check 2023.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "Fair vendor permit check 2023.xlsx"
+ },
+ {
+  "fid": "f6",
+  "claim": "NOV template (local copy).docx :: **Debris, not part of this at all** — `Fair vendor permit check 2023.xlsx` and `NOV template (local copy).docx`.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "NOV template (local copy).docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 12",
+  "tok": "NOV template (local copy).docx"
+ },
+ {
+  "fid": "f7",
+  "claim": "ACTION_ID :: Their `ACTION_ID` is stable, so a matched pair would tell me which rows I've already ruled on.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Open Enforcement Actions Reg 3 05-2025.xlsx",
+    "sheet": "Query1",
+    "a": "A1",
+    "v": "ACTION_ID",
+    "line": 4
+   }
+  ],
+  "from": "turn 14",
+  "tok": "ACTION_ID"
+ },
+ {
+  "fid": "f8",
+  "claim": "30 :: The only reason row 30 surfaced today is that you scrolled past where I stopped.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "EC-25-0106 Report of Investigation.docx",
+    "line": 46
+   },
+   {
+    "file": "NOV L-4471 EC-25-0106 8-20-24.docx",
+    "line": 12
+   },
+   {
+    "file": "NOV template (local copy).docx",
+    "line": 12
+   }
+  ],
+  "from": "turn 15",
+  "tok": "30",
+  "also": [
+   "turn 17"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "SITE_ADDRESS :: So anything that tries to match DEQ's `SITE_ADDRESS` to a lease is matching against nothing, unless it's willing to open thirty-eight permit PDFs and read Exhibit A, and the pre-2015 ones don't even give a street address, just metes and bou",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Open Enforcement Actions Reg 3 05-2025.xlsx",
+    "sheet": "Query1",
+    "a": "C1",
+    "v": "SITE_ADDRESS",
+    "line": 6
+   }
+  ],
+  "from": "turn 16",
+  "tok": "SITE_ADDRESS",
+  "also": [
+   "summary line 83"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "12 :: - **No address-to-lease key exists anywhere.** PTS can't export one; the case log covers only ~12 of ~38 active leaseholds; the inspection schedule uses nicknames (\"Old armory\", \"Surplus yard\").",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "EC-25-0106 Report of Investigation.docx",
+    "line": 23
+   },
+   {
+    "file": "EC-25-0106 Report of Investigation.docx",
+    "line": 39
+   },
+   {
+    "file": "EC-25-0106 Report of Investigation.docx",
+    "line": 43
+   },
+   {
+    "file": "NOV L-4471 EC-25-0106 8-20-24.docx",
+    "line": 11
+   }
+  ],
+  "from": "turn 17",
+  "tok": "12",
+  "also": [
+   "summary line 81"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "PENINSULA MARINE SERVICES INC :: `PENINSULA MARINE SERVICES INC` (DEQ) is",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Open Enforcement Actions Reg 3 05-2025.xlsx",
+    "sheet": "Query1",
+    "a": "B7",
+    "v": "PENINSULA MARINE SERVICES INC",
+    "line": 53
+   }
+  ],
+  "from": "summary line 93",
+  "tok": "PENINSULA MARINE SERVICES INC"
+ },
+ {
+  "fid": "f12",
+  "claim": "ARMORY EVENTS LLC :: a match failure.** `ARMORY EVENTS LLC` at 2 CEDAR ST is not a permittee on L-0925 — that is a DBA",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Open Enforcement Actions Reg 3 05-2025.xlsx",
+    "sheet": "Query1",
+    "a": "B25",
+    "v": "ARMORY EVENTS LLC",
+    "line": 197
+   }
+  ],
+  "from": "summary line 97",
+  "tok": "ARMORY EVENTS LLC"
+ },
+ {
+  "fid": "f13",
+  "claim": "ENF-2411-0087 :: - **Some DEQ rows are echoes of DGS's own work.** `ENF-2411-0087` (8/21/2024, Brightline at 4471",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Open Enforcement Actions Reg 3 05-2025.xlsx",
+    "sheet": "Query1",
+    "a": "A2",
+    "v": "ENF-2411-0087",
+    "line": 12
+   }
+  ],
+  "from": "summary line 100",
+  "tok": "ENF-2411-0087"
+ },
+ {
+  "fid": "f14",
+  "claim": "MIDSTATE SALVAGE & HAULING :: - **Same-name-different-address is a real distinction.** `MIDSTATE SALVAGE & HAULING` appears at",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Open Enforcement Actions Reg 3 05-2025.xlsx",
+    "sheet": "Query1",
+    "a": "B6",
+    "v": "MIDSTATE SALVAGE & HAULING",
+    "line": 45
+   },
+   {
+    "file": "Open Enforcement Actions Reg 3 05-2025.xlsx",
+    "sheet": "Query1",
+    "a": "B21",
+    "v": "MIDSTATE SALVAGE & HAULING",
+    "line": 165
+   }
+  ],
+  "from": "summary line 106",
+  "tok": "MIDSTATE SALVAGE & HAULING"
+ },
+ {
+  "fid": "f15",
+  "claim": "41 :: of addresses (\"TOWER SITE 7712\", \"ST FAIRGROUNDS BLDG C\", \"MP 41 HWY 6\", \"SLIP 1 HARBOR RD\").",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "EC-25-0106 Report of Investigation.docx",
+    "line": 40
+   },
+   {
+    "file": "EC-25-0106 Report of Investigation.docx",
+    "line": 47
+   }
+  ],
+  "from": "summary line 111",
+  "tok": "41"
+ },
+ {
+  "fid": "f16",
+  "claim": "LSE_PRMT_NO :: `LSE_PRMT_NO` and `PERMITTEE_NM` (so nothing matches typed values), dates as integers",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PTSEXTR Q1FY25 - RM working.xlsx",
+    "sheet": "Sheet1",
+    "a": "A1",
+    "v": "LSE_PRMT_NO",
+    "line": 4
+   },
+   {
+    "file": "PTSEXTR_EXPPRMT_Q1FY25.xlsx",
+    "sheet": "Sheet1",
+    "a": "A1",
+    "v": "LSE_PRMT_NO",
+    "line": 4
+   },
+   {
+    "file": "expiring permits working copy.xlsx",
+    "sheet": "Sheet1",
+    "a": "A1",
+    "v": "LSE_PRMT_NO",
+    "line": 4
+   }
+  ],
+  "from": "summary line 116",
+  "tok": "LSE_PRMT_NO"
+ },
+ {
+  "fid": "f17",
+  "claim": "PERMITTEE_NM :: `LSE_PRMT_NO` and `PERMITTEE_NM` (so nothing matches typed values), dates as integers",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PTSEXTR Q1FY25 - RM working.xlsx",
+    "sheet": "Sheet1",
+    "a": "G1",
+    "v": "PERMITTEE_NM",
+    "line": 10
+   },
+   {
+    "file": "PTSEXTR_EXPPRMT_Q1FY25.xlsx",
+    "sheet": "Sheet1",
+    "a": "G1",
+    "v": "PERMITTEE_NM",
+    "line": 10
+   },
+   {
+    "file": "expiring permits working copy.xlsx",
+    "sheet": "Sheet1",
+    "a": "D1",
+    "v": "PERMITTEE_NM",
+    "line": 7
+   }
+  ],
+  "from": "summary line 116",
+  "tok": "PERMITTEE_NM"
+ },
+ {
+  "fid": "f18",
+  "claim": "STAT_CD :: appears four times with the same expiry, and `STAT_CD` A/E/P with no legend anywhere except in",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "PTSEXTR Q1FY25 - RM working.xlsx",
+    "sheet": "Sheet1",
+    "a": "I1",
+    "v": "STAT_CD",
+    "line": 12
+   },
+   {
+    "file": "PTSEXTR_EXPPRMT_Q1FY25.xlsx",
+    "sheet": "Sheet1",
+    "a": "I1",
+    "v": "STAT_CD",
+    "line": 12
+   },
+   {
+    "file": "expiring permits working copy.xlsx",
+    "sheet": "Sheet1",
+    "a": "E1",
+    "v": "STAT_CD",
+    "line": 8
+   }
+  ],
+  "from": "summary line 118",
+  "tok": "STAT_CD"
+ },
+ {
+  "fid": "f19",
+  "claim": "14 :: precisely how L-5502 looked un-expired for 14 months while the contractor kept invoicing).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "EC-25-0106 Report of Investigation.docx",
+    "line": 21
+   }
+  ],
+  "from": "summary line 120",
+  "tok": "14"
+ },
+ {
+  "fid": "f20",
+  "claim": "ROW-91-04 :: `ROW-91-04` in the extract is D4 despite appearing in his district's case history.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Enforcement Case Log FY24-FY25 (RM copy 3-12-25).xlsx",
+    "sheet": "FY25 Cases",
+    "a": "D14",
+    "v": "ROW-91-04",
+    "line": 154
+   },
+   {
+    "file": "Enforcement Case Log FY24-FY25 (RM copy 3-12-25).xlsx",
+    "sheet": "FY24 Cases",
+    "a": "D10",
+    "v": "ROW-91-04",
+    "line": 437
+   },
+   {
+    "file": "Enforcement Case Log FY24-FY25.xlsx",
+    "sheet": "FY25 Cases",
+    "a": "D14",
+    "v": "ROW-91-04",
+    "line": 154
+   },
+   {
+    "file": "Enforcement Case Log FY24-FY25.xlsx",
+    "sheet": "FY25 Cases",
+    "a": "D26",
+    "v": "ROW-91-04",
+    "line": 311
+   },
+   {
+    "file": "Enforcement Case Log FY24-FY25.xlsx",
+    "sheet": "FY24 Cases",
+    "a": "D10",
+    "v": "ROW-91-04",
+    "line": 463
+   },
+   {
+    "file": "PTSEXTR_EXPPRMT_Q1FY25.xlsx",
+    "sheet": "Sheet1",
+    "a": "A16",
+    "v": "ROW-91-04",
+    "line": 159
+   }
+  ],
+  "from": "summary line 122",
+  "tok": "ROW-91-04"
+ },
+ {
+  "fid": "f21",
+  "claim": "ENF-2501-0098 :: - **A `CLOSED` DEQ status is still worth reporting** — `ENF-2501-0098` (Harbor Fuel Dock, closed",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "Open Enforcement Actions Reg 3 05-2025.xlsx",
+    "sheet": "Query1",
+    "a": "A16",
+    "v": "ENF-2501-0098",
+    "line": 124
+   }
+  ],
+  "from": "summary line 123",
+  "tok": "ENF-2501-0098"
+ },
+ {
+  "fid": "f22",
+  "claim": "20 :: a sentence (\"name matches L-5502 permittee but addr is not our yard - see row 20\").",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "EC-25-0106 Report of Investigation.docx",
+    "line": 46
+   },
+   {
+    "file": "EC-25-0106 Report of Investigation.docx",
+    "line": 47
+   },
+   {
+    "file": "FW Open enforcement actions - Region 3.txt",
+    "line": 3
+   },
+   {
+    "file": "NOV L-4471 EC-25-0106 8-20-24.docx",
+    "line": 4
+   }
+  ],
+  "from": "summary line 132",
+  "tok": "20"
+ }
+]

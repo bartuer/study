@@ -1,0 +1,33 @@
+{"case": "agentsrc-dev_task-90001_v1",
+ "files": {
+  "Orders v2.xlsx": {"role": "reference", "sheets": {"Orders": [["Order ID","Item","Qty","Price"],["PO-1001","Bolts",40,1.5],["PO-1002","Nuts",25,0.75],["PO-1003","Washers",60,0.2],["PO-1004","Rivets",10,0.05]]}},
+  "Orders v1.xlsx": {"role": "unrelated", "sheets": {"Orders": [["Order ID","Item","Qty","Price"],["PO-1001","Bolts",35,1.5],["PO-1002","Nuts",20,0.75],["PO-1003","Washers",50,0.2]]}},
+  "Ships.xlsx":     {"role": "reference", "sheets": {"Ships": [["Order ID","Ship Date","Carrier"],["PO-1001","2025-03-02","UPS"],["PO-1003","2025-03-04","FedEx"]]}},
+  "Notes.xlsx":     {"role": "unrelated", "sheets": {"Notes": [["Topic","Owner"],["Parking","Lee"],["Badges","Kim"]]}}
+ },
+ "questions": [
+  {"qid": "j1", "kind": "join", "files": ["Orders v2.xlsx","Ships.xlsx"],
+   "q": "Using Orders v2, which orders shipped, with item, qty and carrier?",
+   "sql": ["SELECT o.rowid AS _row_o, s.rowid AS _row_s, o.order_id, o.item, o.qty, s.carrier FROM orders_v2_xlsx_orders o JOIN ships_xlsx_ships s ON TRIM(s.order_id)=TRIM(o.order_id)"],
+   "gold": ["Orders v2.xlsx!Orders!A2","Orders v2.xlsx!Orders!B2","Orders v2.xlsx!Orders!C2","Orders v2.xlsx!Orders!A4","Orders v2.xlsx!Orders!B4","Orders v2.xlsx!Orders!C4","Ships.xlsx!Ships!C2","Ships.xlsx!Ships!C3"]},
+  {"qid": "j2", "kind": "second-source-negative", "files": ["Orders v2.xlsx","Ships.xlsx"],
+   "q": "Has order PO-1002 shipped?",
+   "sql": ["SELECT o.rowid AS _row_o, o.order_id, o.item FROM orders_v2_xlsx_orders o WHERE o.order_id='PO-1002'",
+           "SELECT s.rowid AS _row_s, s.order_id FROM ships_xlsx_ships s"],
+   "gold": ["Orders v2.xlsx!Orders!A3","Orders v2.xlsx!Orders!B3","Ships.xlsx!Ships!A2","Ships.xlsx!Ships!A3"]}
+ ],
+ "absent": {"sql": "SELECT o.rowid AS _row_o, s.rowid AS _row_s, o.order_id, s.carrier FROM orders_v2_xlsx_orders o JOIN ships_xlsx_ships s ON TRIM(s.order_id)=TRIM(o.order_id) WHERE o.order_id='PO-1009'"},
+ "controls": [
+  {"name": "wrong-source (old version)", "qid": "j1", "why": "single-source",
+   "sql": ["SELECT o.rowid AS _row_o, s.rowid AS _row_s, o.order_id, o.item, o.qty, s.carrier FROM orders_v1_xlsx_orders o JOIN ships_xlsx_ships s ON TRIM(s.order_id)=TRIM(o.order_id)"]},
+  {"name": "over-pick (both versions)", "qid": "j1", "why": "unrelated",
+   "sql": ["SELECT o.rowid AS _row_o, s.rowid AS _row_s, o.order_id, o.item, o.qty, s.carrier FROM orders_v2_xlsx_orders o JOIN ships_xlsx_ships s ON TRIM(s.order_id)=TRIM(o.order_id)",
+           "SELECT o.rowid AS _row_o, o.order_id, o.item, o.qty FROM orders_v1_xlsx_orders o WHERE o.order_id IN ('PO-1001','PO-1003')"]},
+  {"name": "pre-fix join (rowid of first table only)", "qid": "j1", "why": "single-source",
+   "sql": ["SELECT o.rowid AS _row_o, o.order_id, o.item, o.qty, s.carrier FROM orders_v2_xlsx_orders o JOIN ships_xlsx_ships s ON TRIM(s.order_id)=TRIM(o.order_id)"]},
+  {"name": "second source omitted", "qid": "j2", "why": "single-source",
+   "sql": ["SELECT o.rowid AS _row_o, o.order_id, o.item FROM orders_v2_xlsx_orders o WHERE o.order_id='PO-1002'"]},
+  {"name": "bulk dump", "qid": "j1", "why": "unrelated",
+   "sql": ["SELECT o.rowid AS _row_o, s.rowid AS _row_s, o.order_id, o.item, o.qty, s.carrier FROM orders_v2_xlsx_orders o JOIN ships_xlsx_ships s ON TRIM(s.order_id)=TRIM(o.order_id)",
+           "SELECT n.rowid AS _row_n, n.topic, n.owner FROM notes_xlsx_notes n"]}
+ ]}

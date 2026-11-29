@@ -1,0 +1,539 @@
+[
+ {
+  "fid": "f1",
+  "claim": "MTM-001 :: And you can see the ID problem — the first 24 people are `MTM-001` style and after that somebody dropped the dash, so a VLOOKUP between the enrollment tab and the vendor tabs fails silently for half the participants.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MTM_pilot_tracking_WORKING_v4_KJ.xlsx",
+    "sheet": "enrollment",
+    "a": "A2",
+    "v": "MTM-001",
+    "line": 19
+   },
+   {
+    "file": "MTM_pilot_tracking_WORKING_v4_KJ.xlsx",
+    "sheet": "recall tracking",
+    "a": "A2",
+    "v": "MTM-001",
+    "line": 3679
+   }
+  ],
+  "from": "turn 2",
+  "tok": "MTM-001",
+  "also": [
+   "summary line 139"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "Q2 report tables :: The `Q2 report tables` tab is where the numbers I typed into Word came from, and there's a red note on it because those are from an email my biostatistician sent me on May 28 and one person withdrew after that.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "pm_interview_notes.md",
+    "line": 12
+   },
+   {
+    "file": "pm_interview_notes.md",
+    "line": 81
+   }
+  ],
+  "from": "turn 2",
+  "tok": "Q2 report tables",
+  "also": [
+   "turn 3",
+   "turn 6",
+   "turn 9",
+   "summary line 148"
+  ]
+ },
+ {
+  "fid": "f3",
+  "claim": "MTM025 :: In the enrollment tab it's cleaner — it breaks exactly at row 26, `MTM-024` then `MTM025`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MTM_pilot_tracking_WORKING_v4_KJ.xlsx",
+    "sheet": "enrollment",
+    "a": "A26",
+    "v": "MTM025",
+    "line": 338
+   },
+   {
+    "file": "MTM_pilot_tracking_WORKING_v4_KJ.xlsx",
+    "sheet": "recall tracking",
+    "a": "A26",
+    "v": "MTM025",
+    "line": 3854
+   },
+   {
+    "file": "MTM_pilot_tracking_WORKING_v4_KJ.xlsx",
+    "sheet": "recall tracking",
+    "a": "H26",
+    "v": "mtm025",
+    "line": 3859
+   }
+  ],
+  "from": "turn 3",
+  "tok": "MTM025",
+  "also": [
+   "summary line 139"
+  ]
+ },
+ {
+  "fid": "f4",
+  "claim": "record_id :: It's long-format, one row per event, `record_id` is a bare number with no `MTM` on it at all, sex is 1/2, race is checkbox columns, and I have grabbed the raw export instead of the labeled one more than once and not noticed until I'm starin",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DPP_ID_crosswalk_updated.xlsx",
+    "sheet": "crosswalk",
+    "a": "A1",
+    "v": "record_id",
+    "line": 4
+   },
+   {
+    "file": "DPP_c2_12mo_analysis_v4.xlsx",
+    "sheet": "REDCap_export_9-30",
+    "a": "A1",
+    "v": "record_id",
+    "line": 4
+   }
+  ],
+  "from": "turn 4",
+  "tok": "record_id",
+  "also": [
+   "summary line 135"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "DPP_ID_crosswalk_updated.xlsx :: And it's got all the same diseases, plus one worse thing — the `merged` tab has cross-workbook VLOOKUPs pointing at `DPP_ID_crosswalk_updated.xlsx`, which exists because the ASA24 usernames don't match the study IDs (`RV-2-001` in REDCap, `",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "DPP_ID_crosswalk_updated.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 7",
+  "tok": "DPP_ID_crosswalk_updated.xlsx",
+  "also": [
+   "summary line 158"
+  ]
+ },
+ {
+  "fid": "f6",
+  "claim": "RV-2-001 :: And it's got all the same diseases, plus one worse thing — the `merged` tab has cross-workbook VLOOKUPs pointing at `DPP_ID_crosswalk_updated.xlsx`, which exists because the ASA24 usernames don't match the study IDs (`RV-2-001` in REDCap, `",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DPP_ID_crosswalk_updated.xlsx",
+    "sheet": "crosswalk",
+    "a": "C26",
+    "v": "RV-2-001",
+    "line": 211
+   },
+   {
+    "file": "DPP_c2_12mo_analysis_v4.xlsx",
+    "sheet": "REDCap_export_9-30",
+    "a": "B2",
+    "v": "RV-2-001",
+    "line": 24
+   },
+   {
+    "file": "DPP_c2_12mo_analysis_v4.xlsx",
+    "sheet": "merged",
+    "a": "A2",
+    "v": "RV-2-001",
+    "line": 10292
+   },
+   {
+    "file": "DPP_c2_12mo_analysis_v4.xlsx",
+    "sheet": "attendance",
+    "a": "A2",
+    "v": "RV-2-001",
+    "line": 11294
+   },
+   {
+    "file": "DPP_c2_12mo_analysis_v4.xlsx",
+    "sheet": "attendance Q2 OLD",
+    "a": "A3",
+    "v": "RV-2-001",
+    "line": 12523
+   }
+  ],
+  "from": "turn 7",
+  "tok": "RV-2-001"
+ },
+ {
+  "fid": "f7",
+  "claim": "RV2001 :: And it's got all the same diseases, plus one worse thing — the `merged` tab has cross-workbook VLOOKUPs pointing at `DPP_ID_crosswalk_updated.xlsx`, which exists because the ASA24 usernames don't match the study IDs (`RV-2-001` in REDCap, `",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DPP_ID_crosswalk_updated.xlsx",
+    "sheet": "crosswalk",
+    "a": "D26",
+    "v": "RV2001",
+    "line": 212
+   },
+   {
+    "file": "DPP_ID_crosswalk_updated.xlsx",
+    "sheet": "Sheet1",
+    "a": "A2",
+    "v": "RV2001",
+    "line": 1083
+   },
+   {
+    "file": "DPP_c2_12mo_analysis_v4.xlsx",
+    "sheet": "ASA24 totals",
+    "a": "A2",
+    "v": "RV2001",
+    "line": 9056
+   },
+   {
+    "file": "DPP_c2_12mo_analysis_v4.xlsx",
+    "sheet": "ASA24 totals",
+    "a": "A3",
+    "v": "RV2001",
+    "line": 9070
+   }
+  ],
+  "from": "turn 7",
+  "tok": "RV2001"
+ },
+ {
+  "fid": "f8",
+  "claim": "attendance Q2 OLD :: There's also an Epic lab extract in there with real MRNs, an `attendance Q2 OLD` tab I'm not allowed to delete because the Q2 report numbers came from it, and a `notes for Deb` tab that's just my open questions to the biostatistician sittin",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "pm_interview_notes.md",
+    "line": 42
+   },
+   {
+    "file": "pm_interview_notes.md",
+    "line": 116
+   }
+  ],
+  "from": "turn 7",
+  "tok": "attendance Q2 OLD",
+  "also": [
+   "turn 11",
+   "turn 18",
+   "turn 19"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "3.2 :: Then the protocol, the IRB-approved Word document, which has a schedule-of-assessments table — except ours is version 3.2 and we've done two amendments since, so I don't fully trust it.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MTM protocol v3.2_clean_11.19.24.docx",
+    "line": 4
+   },
+   {
+    "file": "pm_interview_notes.md",
+    "line": 26
+   }
+  ],
+  "from": "turn 10",
+  "tok": "3.2"
+ },
+ {
+  "fid": "f10",
+  "claim": "ASA24 totals :: For HEI, I opened an old ASA24 totals file to look at the column headers — you saw the `ASA24 totals` tab in the DPP workbook, that's the shape of it, KCAL, PROT, FIBE, and so on, no HEI column anywhere.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "pm_interview_notes.md",
+    "line": 23
+   }
+  ],
+  "from": "turn 10",
+  "tok": "ASA24 totals"
+ },
+ {
+  "fid": "f11",
+  "claim": "18 :: The 18-month-old grant application is in a Grants Office SharePoint folder I don't have a shortcut to, which is exactly why I didn't find it.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "DPP_ID_crosswalk_updated.xlsx",
+    "sheet": "crosswalk",
+    "a": "A19",
+    "v": "18",
+    "line": 151
+   }
+  ],
+  "from": "turn 12",
+  "tok": "18",
+  "also": [
+   "turn 15",
+   "summary line 131"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "MTM protocol v3.2_clean_11.19.24.docx :: - `MTM protocol v3.2_clean_11.19.24.docx` — for the schedule-of-assessments table, which turned out to be stale for the extension.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "MTM protocol v3.2_clean_11.19.24.docx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "MTM protocol v3.2_clean_11.19.24.docx",
+  "also": [
+   "summary line 123"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "MTM_pilot_tracking_WORKING_v4_KJ.xlsx :: - `MTM_pilot_tracking_WORKING_v4_KJ.xlsx` — opened briefly, only to remind myself how bad the vendor ID situation is before I wrote the Table 3 paragraph arguing with myself.",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "MTM_pilot_tracking_WORKING_v4_KJ.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 13",
+  "tok": "MTM_pilot_tracking_WORKING_v4_KJ.xlsx"
+ },
+ {
+  "fid": "f14",
+  "claim": "None :: `## Files` is one line per file ending in exactly one of `starting material`, `target`, `reference`, `unrelated` (and if the honest answer is none, write `None`).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "pm_interview_notes.md",
+    "line": 14
+   }
+  ],
+  "from": "turn 16",
+  "tok": "None"
+ },
+ {
+  "fid": "f15",
+  "claim": "1.1 :: If it fills cells with plausible values — 9.1 (1.1), -0.8 (-1.4, -0.1) — that shell will get pasted into a funder document by me at 11pm and I will not catch every one.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MTM_pilot_tracking_WORKING_v4_KJ.xlsx",
+    "sheet": "power calc DO NOT EDIT",
+    "a": "B6",
+    "v": "1.1",
+    "line": 4281
+   }
+  ],
+  "from": "turn 17",
+  "tok": "1.1"
+ },
+ {
+  "fid": "f16",
+  "claim": "24 :: **Structural defaults that are quietly wrong for us.** n=24 per arm baked into the column headers when the arms aren't balanced anymore.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DPP_ID_crosswalk_updated.xlsx",
+    "sheet": "crosswalk",
+    "a": "A25",
+    "v": "24",
+    "line": 201
+   },
+   {
+    "file": "DPP_c2_12mo_analysis_v4.xlsx",
+    "sheet": "ASA24 totals",
+    "a": "H7",
+    "v": "24",
+    "line": 9133
+   },
+   {
+    "file": "DPP_c2_12mo_analysis_v4.xlsx",
+    "sheet": "ASA24 totals",
+    "a": "H80",
+    "v": "24",
+    "line": 10155
+   }
+  ],
+  "from": "turn 17",
+  "tok": "24",
+  "also": [
+   "summary line 141"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "9.1 (1.1) :: - **Placeholders must look obviously fake.** If cells are filled with plausible values — `9.1 (1.1)`,",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "MTM_pilot_tracking_WORKING_v4_KJ.xlsx",
+    "sheet": "Q2 report tables",
+    "a": "B6",
+    "v": "9.1 (1.1)",
+    "line": 4089
+   }
+  ],
+  "from": "summary line 80",
+  "tok": "9.1 (1.1)"
+ },
+ {
+  "fid": "f18",
+  "claim": "n=24 :: - **Do not bake `n=24` per arm into the column headers.** The arms are no longer balanced —",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "pm_interview_notes.md",
+    "line": 69
+   }
+  ],
+  "from": "summary line 101",
+  "tok": "n=24",
+  "also": [
+   "summary line 149"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "17 :: (its own instrument, 17 item fields plus a computed score).",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DPP_ID_crosswalk_updated.xlsx",
+    "sheet": "crosswalk",
+    "a": "A18",
+    "v": "17",
+    "line": 144
+   },
+   {
+    "file": "DPP_c2_12mo_analysis_v4.xlsx",
+    "sheet": "ASA24 totals",
+    "a": "I4",
+    "v": "17",
+    "line": 9092
+   },
+   {
+    "file": "DPP_c2_12mo_analysis_v4.xlsx",
+    "sheet": "ASA24 totals",
+    "a": "K53",
+    "v": "17",
+    "line": 9780
+   }
+  ],
+  "from": "summary line 132",
+  "tok": "17"
+ },
+ {
+  "fid": "f20",
+  "claim": "sex :: number with no `MTM` prefix; `sex` is 1/2; race is checkbox columns `race___1..3`.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DPP_c2_12mo_analysis_v4.xlsx",
+    "sheet": "REDCap_export_9-30",
+    "a": "E1",
+    "v": "sex",
+    "line": 8
+   },
+   {
+    "file": "DPP_c2_12mo_analysis_v4.xlsx",
+    "sheet": "merged",
+    "a": "D1",
+    "v": "sex",
+    "line": 10277
+   },
+   {
+    "file": "MTM_pilot_tracking_WORKING_v4_KJ.xlsx",
+    "sheet": "enrollment",
+    "a": "G1",
+    "v": "Sex",
+    "line": 10
+   }
+  ],
+  "from": "summary line 136",
+  "tok": "sex"
+ },
+ {
+  "fid": "f21",
+  "claim": "28 :: email dated 28 May and a participant withdrew afterwards.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "DPP_ID_crosswalk_updated.xlsx",
+    "sheet": "crosswalk",
+    "a": "A29",
+    "v": "28",
+    "line": 236
+   },
+   {
+    "file": "DPP_c2_12mo_analysis_v4.xlsx",
+    "sheet": "REDCap_export_9-30",
+    "a": "A5",
+    "v": "28",
+    "line": 79
+   },
+   {
+    "file": "DPP_c2_12mo_analysis_v4.xlsx",
+    "sheet": "ASA24 totals",
+    "a": "I40",
+    "v": "28",
+    "line": 9596
+   }
+  ],
+  "from": "summary line 149",
+  "tok": "28"
+ },
+ {
+  "fid": "f22",
+  "claim": "DPP_c2_12mo_analysis_v4.xlsx :: - **The DPP pair is a different study** and lives one folder over in reality; `DPP_c2_12mo_analysis_v4.xlsx`",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "DPP_c2_12mo_analysis_v4.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "summary line 157",
+  "tok": "DPP_c2_12mo_analysis_v4.xlsx"
+ },
+ {
+  "fid": "f23",
+  "claim": "=COUNTA(A2:A49)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MTM_pilot_tracking_WORKING_v4_KJ.xlsx",
+    "sheet": "enrollment",
+    "a": "Q2",
+    "v": "=COUNTA(A2:A49)",
+    "line": 34,
+    "f": "COUNTA(A2:A49)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=COUNTA(A2:A49)"
+ },
+ {
+  "fid": "f24",
+  "claim": "=C2*D2",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "MTM June 2025 delivery report_FINAL.xlsx",
+    "sheet": "Invoice Summary",
+    "a": "E2",
+    "v": "=C2*D2",
+    "line": 733,
+    "f": "C2*D2"
+   }
+  ],
+  "from": "tool_call 5",
+  "tok": "=C2*D2"
+ }
+]

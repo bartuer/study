@@ -1,0 +1,267 @@
+[
+ {
+  "tok": "=BDP(\"US45845LAA24 Corp\",\"PX_BID\")",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "ALLQ",
+  "from": "turn 3",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.00",
+  "from": "turn 4",
+  "why": "ambiguous:75"
+ },
+ {
+  "tok": "12",
+  "from": "turn 6",
+  "why": "ambiguous:21"
+ },
+ {
+  "tok": "4.15",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "212",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,959",
+  "from": "turn 10",
+  "why": "unresolved"
+ },
+ {
+  "tok": "93.25",
+  "from": "turn 10",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "_Aug2024_v5.xlsx",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CRDOPP01",
+  "from": "turn 13",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sep2024_v7",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Aug2024_v5",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "PwC PBC list",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,559",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,711",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,711",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$212k",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,400,000",
+  "from": "turn 17",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "0.8",
+  "from": "turn 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "93.25",
+  "from": "summary line 74",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "FV Level = 3",
+  "from": "summary line 76",
+  "why": "unresolved"
+ },
+ {
+  "tok": "0.00",
+  "from": "summary line 77",
+  "why": "ambiguous:75"
+ },
+ {
+  "tok": "$1,900k",
+  "from": "summary line 78",
+  "why": "unresolved"
+ },
+ {
+  "tok": "FV Level = 3",
+  "from": "summary line 79",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Summary",
+  "from": "summary line 85",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Summary",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Q2 tolerance test",
+  "from": "summary line 90",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Sheet1",
+  "from": "summary line 90",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,559",
+  "from": "summary line 100",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,711",
+  "from": "summary line 100",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,711",
+  "from": "summary line 101",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,959",
+  "from": "summary line 103",
+  "why": "unresolved"
+ },
+ {
+  "tok": "93.25",
+  "from": "summary line 104",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "2,959",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3,714",
+  "from": "summary line 106",
+  "why": "unresolved"
+ },
+ {
+  "tok": "3,711",
+  "from": "summary line 106",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CRDOPP01",
+  "from": "summary line 110",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "$212k",
+  "from": "summary line 119",
+  "why": "unresolved"
+ },
+ {
+  "tok": "2,400,000",
+  "from": "summary line 120",
+  "why": "ambiguous:16"
+ },
+ {
+  "tok": "0.8",
+  "from": "summary line 126",
+  "why": "unresolved"
+ },
+ {
+  "tok": "CRD OPP",
+  "from": "summary line 129",
+  "why": "ambiguous:19"
+ },
+ {
+  "tok": "CRDOPP01",
+  "from": "summary line 129",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "=SUM({col}6:{col}12)",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:D{r})",
+  "from": "tool_call 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}6:{col}12)",
+  "from": "tool_call 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(B{r}:D{r})",
+  "from": "tool_call 16",
+  "why": "unresolved"
+ }
+]

@@ -1,0 +1,25 @@
+{
+ "phase": "79/S4",
+ "case": "soc-19-2043.00_task-18618_v3",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-19-2043.00_task-18618_v3",
+ "class": "place",
+ "entity": "LC-BV-001",
+ "window": {
+  "t1": "2021-01-01",
+  "t2": "2022-12-31"
+ },
+ "qid": "s4-place",
+ "query": "What manual water levels were recorded at site LC-BV-001 from 2021 through 2022, across the 2021 master sheet and the 2022 clean export?",
+ "sql": "SELECT a.rowid AS _row_a, b.rowid AS _row_b, a.site_name, a.dtw_btoc_ft, a.wl_elev_ft, b.std_site, b.date, b.wl_elev_ft FROM lowercedar_manualwl_master_copy_20250206_xlsx_2021 a JOIN wl_clean_2022_csv b ON trim(a.site_name)=trim(b.std_site) WHERE trim(a.site_name)='LC-BV-001' AND a.date BETWEEN '2021-01-01' AND '2022-12-31' AND b.date BETWEEN '2021-01-01' AND '2022-12-31'",
+ "files": [
+  "LowerCedar_ManualWL_MASTER_copy_20250206.xlsx",
+  "wl_clean_2022.csv"
+ ],
+ "tables": [
+  "lowercedar_manualwl_master_copy_20250206_xlsx_2021",
+  "wl_clean_2022_csv"
+ ],
+ "gold": "gold.json",
+ "rows": 32,
+ "cells": 36
+}

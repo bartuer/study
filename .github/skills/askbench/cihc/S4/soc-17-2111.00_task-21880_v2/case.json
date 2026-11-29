@@ -1,0 +1,25 @@
+{
+ "phase": "79/S4",
+ "case": "soc-17-2111.00_task-21880_v2",
+ "case_dir": "/workspace/datasets/microcosmo/crossapp-cases-1224/cases/soc-17-2111.00_task-21880_v2",
+ "class": "person",
+ "entity": "K. Ramsey",
+ "window": {
+  "t1": "2024-12-01",
+  "t2": "2025-07-31"
+ },
+ "qid": "s4-person",
+ "query": "Which incidents involved K. Ramsey between 2024-12-01 and 2025-07-31, per the FY25 incident log and the Origami export?",
+ "sql": "SELECT i.rowid AS _row_i, o.rowid AS _row_o, i.employee, i.injury_type, i.body_part, o.injuredpartyname, o.eventdate, o.eventid, o.natureofinjury FROM incident_log_fy25_working_copy_xlsx_incidents_fy25 i JOIN origami_export_incidents_20250908_csv o ON trim(i.employee)=trim(o.injuredpartyname) WHERE trim(i.employee)='K. Ramsey' AND i.date_of_incident BETWEEN '2024-12-01' AND '2025-07-31' AND o.eventdate BETWEEN '2024-12-01' AND '2025-07-31'",
+ "files": [
+  "Incident Log FY25 - working copy.xlsx",
+  "origami_export_incidents_20250908.csv"
+ ],
+ "tables": [
+  "incident_log_fy25_working_copy_xlsx_incidents_fy25",
+  "origami_export_incidents_20250908_csv"
+ ],
+ "gold": "gold.json",
+ "rows": 15,
+ "cells": 27
+}

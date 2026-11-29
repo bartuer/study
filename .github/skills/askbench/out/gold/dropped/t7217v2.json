@@ -1,0 +1,337 @@
+[
+ {
+  "tok": "52200",
+  "from": "turn 2",
+  "why": "ambiguous:97"
+ },
+ {
+  "tok": "4410",
+  "from": "turn 4",
+  "why": "ambiguous:510"
+ },
+ {
+  "tok": "31.8",
+  "from": "turn 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "26",
+  "from": "turn 8",
+  "why": "ambiguous:223"
+ },
+ {
+  "tok": "25",
+  "from": "turn 8",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "30",
+  "from": "turn 10",
+  "why": "ambiguous:15"
+ },
+ {
+  "tok": "20",
+  "from": "turn 12",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "cross_app_requirement.md",
+  "from": "turn 12",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_ln.pkl",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "_rows.pkl",
+  "from": "turn 13",
+  "why": "unresolved"
+ },
+ {
+  "tok": "JE-0091188 SPLIT LIMS SUPPORT OFF STATE",
+  "from": "turn 14",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$21",
+  "from": "turn 15",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "$980",
+  "from": "turn 15",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "named exactly",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Excel (a different workbook)",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "starting material",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "target",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "reference",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "unrelated",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "Not possible from inside Excel",
+  "from": "turn 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4415",
+  "from": "turn 16",
+  "why": "ambiguous:130"
+ },
+ {
+  "tok": "4410",
+  "from": "turn 18",
+  "why": "ambiguous:510"
+ },
+ {
+  "tok": "4410",
+  "from": "turn 18",
+  "why": "ambiguous:510"
+ },
+ {
+  "tok": "$5K",
+  "from": "turn 18",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "52700",
+  "from": "turn 18",
+  "why": "ambiguous:11"
+ },
+ {
+  "tok": "4415 / 55000",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$39,890.64",
+  "from": "turn 20",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$11,460",
+  "from": "summary line 73",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$9,960",
+  "from": "summary line 73",
+  "why": "unresolved"
+ },
+ {
+  "tok": "4415 / 55000",
+  "from": "summary line 74",
+  "why": "unresolved"
+ },
+ {
+  "tok": "... 011325.csv",
+  "from": "summary line 88",
+  "why": "unresolved"
+ },
+ {
+  "tok": "... 011325 (1).csv",
+  "from": "summary line 89",
+  "why": "unresolved"
+ },
+ {
+  "tok": "1,842,000",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "688,500",
+  "from": "summary line 91",
+  "why": "unresolved"
+ },
+ {
+  "tok": "515,000",
+  "from": "summary line 92",
+  "why": "unresolved"
+ },
+ {
+  "tok": "704,220",
+  "from": "summary line 92",
+  "why": "unresolved"
+ },
+ {
+  "tok": "52200",
+  "from": "summary line 98",
+  "why": "ambiguous:97"
+ },
+ {
+  "tok": "52200",
+  "from": "summary line 98",
+  "why": "ambiguous:97"
+ },
+ {
+  "tok": "14",
+  "from": "summary line 103",
+  "why": "ambiguous:13"
+ },
+ {
+  "tok": "51900",
+  "from": "summary line 104",
+  "why": "ambiguous:214"
+ },
+ {
+  "tok": "51000",
+  "from": "summary line 104",
+  "why": "ambiguous:212"
+ },
+ {
+  "tok": "31.8",
+  "from": "summary line 105",
+  "why": "unresolved"
+ },
+ {
+  "tok": "$21",
+  "from": "summary line 108",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "$980",
+  "from": "summary line 108",
+  "why": "ambiguous:9"
+ },
+ {
+  "tok": "$39,890.64",
+  "from": "summary line 113",
+  "why": "unresolved"
+ },
+ {
+  "tok": "26",
+  "from": "summary line 115",
+  "why": "ambiguous:223"
+ },
+ {
+  "tok": "25",
+  "from": "summary line 115",
+  "why": "ambiguous:8"
+ },
+ {
+  "tok": "=IF(ISNUMBER(C{r}),C{r}-D{r}-E{r},\\",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(ISNUMBER(C{r}),E{r}/C{r},\\",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(C6:C{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(D6:D{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E6:E{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E{r}:J{r})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}2:{col}{r-1})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F{r}:K{r})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=(D{r}+E{r})*SUM(H{r}:K{r})",
+  "from": "tool_call 1",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(H7:H{r-1})",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(I7:I{r-1})",
+  "from": "tool_call 8",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(ISNUMBER(C{r}),C{r}-D{r}-E{r},",
+  "from": "tool_call 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=IF(ISNUMBER(C{r}),E{r}/C{r},",
+  "from": "tool_call 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}6:{col}{r-1})",
+  "from": "tool_call 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(E{r}:P{r})",
+  "from": "tool_call 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM({col}2:{col}{r-1})",
+  "from": "tool_call 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(F{r}:K{r})",
+  "from": "tool_call 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=(D{r}+E{r})*SUM(H{r}:K{r})",
+  "from": "tool_call 16",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(H{row0+1}:H{r-1})",
+  "from": "tool_call 17",
+  "why": "unresolved"
+ },
+ {
+  "tok": "=SUM(I{row0+1}:I{r-1})",
+  "from": "tool_call 17",
+  "why": "unresolved"
+ }
+]

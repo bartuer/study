@@ -1,0 +1,470 @@
+[
+ {
+  "fid": "f1",
+  "claim": "52 :: Client is a 52-year-old woman, divorced, one adult kid still on her insurance, works two jobs.",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "Rodriguez_email correspondence_11-2025.txt",
+    "line": 3
+   }
+  ],
+  "from": "turn 1",
+  "tok": "52",
+  "also": [
+   "turn 13",
+   "turn 14",
+   "turn 16",
+   "turn 17",
+   "summary line 92",
+   "summary line 104",
+   "summary line 108",
+   "summary line 110",
+   "summary line 112",
+   "summary line 113",
+   "summary line 125"
+  ]
+ },
+ {
+  "fid": "f2",
+  "claim": "$400 :: When she can see the budget as I'm building it, she corrects me — \"no, that's not $400, I got that down to $250 in March.\" People are much better at recognizing a wrong number than recalling a right one.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "Ochoa",
+    "a": "B5",
+    "v": "400",
+    "line": 124
+   }
+  ],
+  "from": "turn 6",
+  "tok": "$400"
+ },
+ {
+  "fid": "f3",
+  "claim": "300 :: And the traps, for your notes: (1) the escrow analysis is from February and the payment it announces — 1,620.13 — is current, while the 1,560.86 printed at the bottom is the *prior* payment, and that's the one I grabbed; (2) his two stubs d",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "10422",
+    "a": "B6",
+    "v": "300",
+    "line": 213
+   },
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "10422 review",
+    "a": "B29",
+    "v": "300",
+    "line": 379
+   },
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "10422 review 2",
+    "a": "B9",
+    "v": "300",
+    "line": 437
+   }
+  ],
+  "from": "turn 16",
+  "tok": "300"
+ },
+ {
+  "fid": "f4",
+  "claim": "311 :: And the traps, for your notes: (1) the escrow analysis is from February and the payment it announces — 1,620.13 — is current, while the 1,560.86 printed at the bottom is the *prior* payment, and that's the one I grabbed; (2) his two stubs d",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "Rodriguez",
+    "a": "B20",
+    "v": "311",
+    "line": 482
+   }
+  ],
+  "from": "turn 16",
+  "tok": "311",
+  "also": [
+   "summary line 130"
+  ]
+ },
+ {
+  "fid": "f5",
+  "claim": "budget worksheet MASTER.xlsx :: Works in CounselorMax (client system) with TransUnion pulled live during sessions; does the real budget arithmetic in a personal desktop workbook, `budget worksheet MASTER.xlsx`, one tab per client (~40 active, plus a retired 2022–23 file a",
+  "kind": "trap-file",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "line": 2
+   }
+  ],
+  "from": "turn 17",
+  "tok": "budget worksheet MASTER.xlsx"
+ },
+ {
+  "fid": "f6",
+  "claim": "215,400 :: - **The principal balance already on the tab (215,400) came off a stale credit report and is",
+  "kind": "stale",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "Rodriguez",
+    "a": "B14",
+    "v": "215400",
+    "line": 472
+   }
+  ],
+  "from": "summary line 116",
+  "tok": "215,400"
+ },
+ {
+  "fid": "f7",
+  "claim": "4,680 :: The tab's current 4,680 is a 3 × PITI guess marked GUESS.",
+  "kind": "value",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "Rodriguez",
+    "a": "B16",
+    "v": "4680",
+    "line": 476
+   }
+  ],
+  "from": "summary line 121",
+  "tok": "4,680"
+ },
+ {
+  "fid": "f8",
+  "claim": "=B5+B6",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "Whitfield",
+    "a": "B8",
+    "v": "=B5+B6",
+    "line": 16,
+    "f": "B5+B6"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B5+B6",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f9",
+  "claim": "=SUM(B11:B22)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "Whitfield",
+    "a": "B23",
+    "v": "=SUM(B11:B22)",
+    "line": 45,
+    "f": "SUM(B11:B22)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(B11:B22)",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f10",
+  "claim": "=B8-B23",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "Whitfield",
+    "a": "B25",
+    "v": "=B8-B23",
+    "line": 47,
+    "f": "B8-B23"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B8-B23",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f11",
+  "claim": "=SUM(B28:B32)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "Whitfield",
+    "a": "B33",
+    "v": "=SUM(B28:B32)",
+    "line": 72,
+    "f": "SUM(B28:B32)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(B28:B32)",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f12",
+  "claim": "=SUM(C28:C32)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "Whitfield",
+    "a": "C33",
+    "v": "=SUM(C28:C32)",
+    "line": 73,
+    "f": "SUM(C28:C32)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(C28:C32)",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f13",
+  "claim": "=D4+B5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "Ochoa",
+    "a": "B6",
+    "v": "=D4+B5",
+    "line": 127,
+    "f": "D4+B5"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=D4+B5",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f14",
+  "claim": "=SUM(B9:B17)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "Ochoa",
+    "a": "B18",
+    "v": "=SUM(B9:B17)",
+    "line": 151,
+    "f": "SUM(B9:B17)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(B9:B17)",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f15",
+  "claim": "=B6-B18",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "Ochoa",
+    "a": "B20",
+    "v": "=B6-B18",
+    "line": 153,
+    "f": "B6-B18"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=B6-B18",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f16",
+  "claim": "=SUM(B23:B26)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "Ochoa",
+    "a": "B27",
+    "v": "=SUM(B23:B26)",
+    "line": 176,
+    "f": "SUM(B23:B26)"
+   }
+  ],
+  "from": "tool_call 1",
+  "tok": "=SUM(B23:B26)",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f17",
+  "claim": "=D4+D5",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "Rodriguez",
+    "a": "B6",
+    "v": "=D4+D5",
+    "line": 459,
+    "f": "D4+D5"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=D4+D5",
+  "also": [
+   "tool_call 2",
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f18",
+  "claim": "=B12/B7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "Rodriguez",
+    "a": "B26",
+    "v": "=B12/B7",
+    "line": 493,
+    "f": "B12/B7"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=B12/B7",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f19",
+  "claim": "=NPER(B4/12,-B5,B3)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "Sheet1",
+    "a": "B6",
+    "v": "=NPER(B4/12,-B5,B3)",
+    "line": 537,
+    "f": "NPER(B4/12,-B5,B3)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=NPER(B4/12,-B5,B3)",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f20",
+  "claim": "=NPER(B4/12,-425,B3)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "Sheet1",
+    "a": "B8",
+    "v": "=NPER(B4/12,-425,B3)",
+    "line": 539,
+    "f": "NPER(B4/12,-425,B3)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=NPER(B4/12,-425,B3)",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f21",
+  "claim": "=SUM(C3:C9)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "mileage 2024",
+    "a": "C11",
+    "v": "=SUM(C3:C9)",
+    "line": 574,
+    "f": "SUM(C3:C9)"
+   }
+  ],
+  "from": "tool_call 2",
+  "tok": "=SUM(C3:C9)",
+  "also": [
+   "tool_call 9"
+  ]
+ },
+ {
+  "fid": "f22",
+  "claim": "=SUM(D5:D10)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "CEU tracking.xlsx",
+    "sheet": "hours",
+    "a": "D12",
+    "v": "=SUM(D5:D10)",
+    "line": 42,
+    "f": "SUM(D5:D10)"
+   }
+  ],
+  "from": "tool_call 8",
+  "tok": "=SUM(D5:D10)"
+ },
+ {
+  "fid": "f23",
+  "claim": "=SUM(B19:B22)",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "Rodriguez",
+    "a": "B23",
+    "v": "=SUM(B19:B22)",
+    "line": 490,
+    "f": "SUM(B19:B22)"
+   }
+  ],
+  "from": "tool_call 9",
+  "tok": "=SUM(B19:B22)"
+ },
+ {
+  "fid": "f24",
+  "claim": "=(B12+B23)/B7",
+  "kind": "definition",
+  "addr": [
+   {
+    "file": "budget worksheet MASTER.xlsx",
+    "sheet": "Rodriguez",
+    "a": "B27",
+    "v": "=(B12+B23)/B7",
+    "line": 495,
+    "f": "(B12+B23)/B7"
+   }
+  ],
+  "from": "tool_call 9",
+  "tok": "=(B12+B23)/B7"
+ }
+]
