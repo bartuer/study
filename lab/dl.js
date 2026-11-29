@@ -65,3 +65,17 @@ export function progressBox(host, label, before) {
     fail(msg) { bar.style.background = "#dc2626"; title.textContent = `${label}：失败 ${msg}`; },
   };
 }
+
+// owner 10:25Z: "download it to the backend first -- the download never started from the devtunnel site".  The iPad
+// fetched huggingface.co / jsdelivr directly (blocked or very slow from there).  Now the library, the onnxruntime wasm
+// and the model files are mirrored on c16 under lab/vendor/ + lab/models/ (gitignored, fetched by
+// lab/fetch-models.sh) and served same-origin through the devtunnel; the hub is only a fallback if a file is missing.
+export const LIB = new URL("./vendor/transformers@3.8.1/", import.meta.url).href;
+export async function loadTransformers() {
+  const tf = await import(LIB + "transformers.min.js");
+  tf.env.allowLocalModels = true; tf.env.localModelPath = new URL("./models/", import.meta.url).href;
+  tf.env.allowRemoteModels = true;                    // fallback only: local path is tried first
+  tf.env.backends.onnx.wasm.wasmPaths = LIB;          // ort-wasm-simd-threaded.jsep.{mjs,wasm} from c16 too
+  tf.env.backends.onnx.wasm.numThreads = Math.max(1, Math.min(4, navigator.hardwareConcurrency || 1));
+  return tf;
+}

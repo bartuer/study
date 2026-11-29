@@ -32,10 +32,10 @@ table { border-collapse: collapse; width: 100%; font-size: 1rem; } td, th { bord
 <table id="tbl" hidden><thead><tr><th>模型 · 设备</th><th>下载+加载</th><th>识别用时</th><th>认对</th><th>识别结果</th></tr></thead><tbody></tbody></table>
 <script type="module">
 import { primeAudio, startMicViz } from "./micviz.js";
-import { cachedBytes, progressBox, storageInfo } from "./dl.js";
+import { cachedBytes, loadTransformers, progressBox, storageInfo } from "./dl.js";
 // Same 20 public words as asr.html / bench.html so in-page models compare with the native Web Speech lane.
 const WORDS = "apple book chair dream earth flower garden happy island journey kind light music night ocean pencil quiet river school tree".split(" ");
-const SAMPLE = "https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/jfk.wav";
+const SAMPLE = "./models/samples/jfk.wav";   // mirrored on c16 (owner 10:25Z)
 const SAMPLE_REF = "and so my fellow americans ask not what your country can do for you ask what you can do for your country".split(" ");
 // Lanes run in this order: CPU (wasm) lanes first -- measured headless: a failed WebGPU init left onnxruntime's
 // backend registry broken, so wasm lanes run after it failed with the same webgpu error.  tiny before base.
@@ -101,9 +101,7 @@ function hits(refW, hyp) {
 let tf = null;
 async function lib() {
   if (tf) return tf;
-  tf = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js");
-  tf.env.allowLocalModels = false;
-  tf.env.backends.onnx.wasm.numThreads = Math.max(1, Math.min(4, navigator.hardwareConcurrency || 1));
+  tf = await loadTransformers();                  // library + wasm + models from c16 (lab/dl.js)
   return tf;
 }
 function row(model, device) {

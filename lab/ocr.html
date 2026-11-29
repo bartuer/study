@@ -30,7 +30,7 @@ table { border-collapse: collapse; width: 100%; font-size: 1.05rem; } td, th { b
 <div id="dl"></div>
 <table id="tbl" hidden><thead><tr><th>行</th><th>应写</th><th>识别结果</th><th>字母对</th><th>用时</th></tr></thead><tbody></tbody></table>
 <script type="module">
-import { cachedBytes, progressBox, storageInfo } from "./dl.js";
+import { cachedBytes, loadTransformers, progressBox, storageInfo } from "./dl.js";
 const LINES = ["hello world", "the quick brown fox", "x = 2"];   // public, non-personal test lines
 const $ = id => document.getElementById(id);
 const status = t => { $("status").textContent = t; };
@@ -88,8 +88,7 @@ function charHits(ref, hyp) {
 let tf = null; const loaded = {};
 async function model(name) {
   if (loaded[name]) return loaded[name];
-  if (!tf) { tf = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js");
-    tf.env.allowLocalModels = false; tf.env.backends.onnx.wasm.numThreads = Math.max(1, Math.min(4, navigator.hardwareConcurrency || 1)); }
+  if (!tf) tf = await loadTransformers();           // library + wasm + models from c16 (lab/dl.js)
   const t0 = performance.now();
   // owner 10:16Z: show download progress + size, and whether it came from the cache
   const before = await cachedBytes(name), pb = progressBox($("dl"), name.split("/")[1], before);

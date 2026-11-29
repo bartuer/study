@@ -1,3 +1,5 @@
 lab/reports/
 __pycache__/
 lab/play/
+lab/models/
+lab/vendor/
