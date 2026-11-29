@@ -117,6 +117,7 @@ function score(text, final, key) {
   if (!ok && !final) return;               // wait for the final result unless the interim already matches
   if (key === lastText) return; lastText = key;   // one result slot scores once (interim match, then its final)
   samples.push({ expected: words[index], actual: last, latency: performance.now() - shownAt, ok });
+  addLive(words[index], last, ok);
   $("heard").innerHTML = `听到：<span class="${ok ? "ok" : "bad"}"></span>`;
   $("heard").lastChild.textContent = last + (ok ? " ✓" : " ✗");
   setTimeout(next, 600);
