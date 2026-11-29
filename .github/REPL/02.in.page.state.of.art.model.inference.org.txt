@@ -31,26 +31,28 @@
 
 * Parallel with plan 01 (file ownership, no shared edits)
   - 01 owns: templates/flashcard.html, templates/deck.schema.json, bin/{gen,record,next}.py, yqe data.
-  - 02 owns: lab/** (probe + bench pages, dev server), fix.archive/03.ipad.capabilities.md,
+  - 02 owns: lab/** (probe + bench pages, dev server, problem/hw2tex pages, lab/bank), fix.archive/03.ipad.capabilities.md,
     fix.archive/04.in.page.runtimes.md.
   - Containers (02 B, owner 06:40Z): measure on iPad Lark first (the student's container), then Safari/WeChat.
   - Contract: 01 ships on rung 1 (Web Speech, WebGL2/CSS-3D) without waiting for 02.  02's output is a per-task
     verdict "rung 1 enough | use runtime X + model Y" in fix.archive/04; plan 01 C adopts a rung-2 model only from
     that file.  01 C.0 (capability probe) is executed HERE as Phase B; 01 C.0 is done when 02 B is done.
 
-* Goal [0/3]
+* Goal [2/4]
   :USER_VERBATIM_2026-11-29T05:21Z: "I remember huggingface also has such in browser model inference name candle?
     similar to transformer.js or ONNX, /org_plan 02.in.page.state.of.art.model.inference.org.txt we can first explore
     the foundation tech like WebGPU, WebGL and other tech, not forget make 01 and 02 can parallel exec_plan, I am on a
     macbook, which is very powerful and I have a Nvidia spark, we can test the HTML5 by setup devtunnel and I load the
     dev page on Mac broswer, chrome or safari, and the spark can be a training machine, or analyse machine"
-  - [ ] G1 a dev URL (https, devtunnel) serves the study lab pages from a cluster box; the owner opens it on the Mac
+  - [X] G1 a dev URL (https, devtunnel) serves the study lab pages from a cluster box; the owner opens it on the Mac
         (Chrome + Safari) and the iPad (Safari) and every page posts its measurements back as JSON.
-  - [ ] G2 fix.archive/03.ipad.capabilities.md: per browser (Mac Chrome, Mac Safari, iPad Safari, iPad Lark webview,
+  - [X] G2 fix.archive/03.ipad.capabilities.md: per browser (Mac Chrome, Mac Safari, iPad Safari, iPad Lark webview,
         iPad WeChat webview) -- WebGL2, WebGPU (+ adapter limits, f16), WebNN, WASM SIMD/threads, Web Speech
         ASR/TTS, mic, share(files), pointer pen, frame time.
   - [ ] G3 fix.archive/04.in.page.runtimes.md: the same 3 tasks (ASR, TTS, OCR-one-word) run on >= 2 runtimes
         each, with load size, first-result latency, steady latency, accuracy on our test set; one verdict per task.
+  - [ ] G4 handwriting flow (Phase H): scanned problems and the student's handwritten answers both become LaTeX in
+        the bank / attempt log; a problem page renders, hides/shows solutions and prints a clean PDF.
 
 * Dependencies
   - study repo lab/ (new), python3 on the serving box, devtunnel CLI (copy from dl, per chathook plan 18).
@@ -132,12 +134,60 @@
         skip and record "not needed" if plan 01 has no instant-spell-check template by then.
   - [ ] C.5 fix.archive/04.in.page.runtimes.md: table per task x runtime x browser + one verdict per task against
         plan 01 thresholds (ASR < 1 s final, WER <= 10 %; TTS start < 200 ms; download <= 100 MB, cached offline).
+        Includes the handwriting rows (kiss: folded here instead of a separate H item): TrOCR text lines (iPad Lark
+        10:35Z: 68 MB, load 5.0 s, 0.5-0.75 s/line, CER 34.5 %) and texify formulas from H.4.
     :test_tool: each verdict line cites iPad Safari numbers; plan 01 Context "Front-end AI" rung choice updated
       from it (01's author flips, not 02's workers).
 
+* TODO Phase H -- handwriting + scans -> LaTeX question bank (the four-step experiment) [3/6]
+  :needs: {"tier":"wsl","lane":"ghe"}
+  :after: B
+  :USER_VERBATIM_2026-11-29T13:28Z: (owner, Feishu study group, translated from Chinese) "Organise these four
+    experiment steps and add them to the plan with /org_plan, next to the voice project.  Speech synthesis and speech
+    recognition are now basically reliable; what is still missing is the handwriting flow."
+  The four steps, verbatim (translated from Chinese):
+    - 13:22Z step 1: "Can we extract LaTeX from the scanned PDF -- that digitises the original so it can go into the
+      question bank; then generate solutions, also rendered from LaTeX.  As an experiment, extract the LaTeX from that
+      PDF and render it with MathJax in a web page, so we need not send a big PDF."
+    - 13:23Z step 2: "Then generate a solution for this problem, and a button on the page shows/hides the answer."
+    - 13:25Z step 3: "Add a button called Print that prints a clean, typeset PDF, to turn it into paper easily."
+    - 13:26Z step 4: "If what the user handwrites on a screenshot can also be recognised as LaTeX, the whole
+      question-and-solution flow is fully digital."
+  :decision: one data format for the bank = =lab/bank/<id>.json= (problem stem/parts/table/figure + solution steps +
+    answer + numeric check note; Chinese text with $...$ LaTeX).  Pages only render it (problem.html); the brain
+    (room session) writes it.  Math rendering = MathJax 3 tex-svg served from c16 (lab/vendor, fetch-models.sh).
+  :decision: scan -> LaTeX (step 1) is done by the BRAIN, not in the page: Tesseract garbles formulas; the room
+    session transcribes from the scan, then checks the maths numerically.  Handwriting -> LaTeX in the PAGE (step 4)
+    uses Xenova/texify q8 (321 MB, c16-served, browser-cached).
+  - [X] H.1 step 1: li5 scan (Li5.pdf, "Example 5") (CamScanner, 3 pages, 1.3 MB) -> =lab/bank/li5.json= (7 KB, 3 problems / 10 parts) ->
+        =lab/problem.html= (MathJax).  study 764f67c (c16_yiqine_1).
+    :test_tool: headless: 3 problems, 130 formulas, 0 MathJax errors.
+  - [X] H.2 step 2: worked solutions in the bank + per-problem show/hide button + show-all.  764f67c.
+    :test_tool: numeric checks recorded per problem in li5.json (trig identity err 7.7e-16, alpha = 9pi/16, range
+      [-1/2, sqrt2/2], a = 0 or a >= 5pi/16; pyramid sin = 2sqrt2/3, d = sqrt2; E(X) = 6/5; s1^2 < s2^2).
+  - [X] H.3 step 3: Print buttons (problems only / + answers on their own pages), A4 print CSS; c16 pre-renders
+        =lab/bank/li5.pdf= (1 p, 156 KB) + =li5-ans.pdf= (3 p, 392 KB) via =bin/print-bank.cjs= for webviews where
+        window.print() does nothing.  study 845056d (c16_yiqine_3).
+    :test_tool: headless: print view 0 buttons, answer sheet 3/3 solutions, 0 MathJax errors.
+  - [ ] H.4 step 4: =lab/hw2tex.html= -- Pencil pad or picked screenshot/photo -> ink crop -> texify q8 in the page
+        -> editable LaTeX + MathJax preview.  Built: study adcd269 (c16_yiqine_2); headless exact on 3/3 (typeset
+        sqrt2/2 sin(4x+pi/4); handwriting-font x^2+y^2=r^2, sin2x = 2 sinx cosx), first load 9.9 s, 2-3 s per formula.
+    :test_tool: on the iPad (Lark): >= 10 real Apple Pencil formulas from the bank's answers -> exact-match rate and
+      p50 latency in the report; target >= 8/10 exact after the student's own edit-free pass, p50 <= 3 s, second
+      open from cache (no 321 MB re-download).
+  - [ ] H.5 handwritten ANSWERS on a screenshot of a bank problem (the real student flow): student writes on a
+        screenshot of problem.html -> hw2tex crops the ink per part -> LaTeX per part -> appended as attempt lines
+        (plan 01 record.py, =source:"pdf"=, =input:"pen"=, =answer= = LaTeX) -> the brain grades against the bank
+        solution and replies with where he is stuck.
+    :test_tool: one real screenshot answer to li5 part (2) -> attempt line in yqe with LaTeX answer + grader note,
+      reply in the Lark group <= 2 min.
+  - [ ] H.6 bank growth: a second scanned PDF -> bank json by the same recipe; recipe written to
+        =fix.archive/06.scan-to-bank.md= (transcribe, numeric check, figure as SVG, never trust OCR for formulas).
+    :test_tool: =problem.html?bank=<new id>= renders with 0 MathJax errors; solutions carry check notes.
+
 * TODO Phase Z -- integrate E2E [0/1]
   :needs: {"tier":"wsl","lane":"ghe"}
-  :after: A,B,C
+  :after: A,B,C,H
   - [ ] Z.1 the chosen rung per task runs inside a plan 01 flashcard page generated by gen.py, opened on the iPad
         via the devtunnel URL; numbers within 10 % of the bench.
     :test_tool: one report row from the iPad flashcard page with the same metrics as C.5.
@@ -196,5 +246,7 @@
   - https://github.com/huggingface/candle  (wasm examples: candle-wasm-examples/)
   - https://onnxruntime.ai/docs/tutorials/web/
   - https://webllm.mlc.ai/
+  - https://docs.mathjax.org/en/v3.2-latest/  (MathJax 3 tex-svg, Phase H)
+  - https://huggingface.co/Xenova/texify  (handwritten/printed math -> LaTeX, Phase H.4)
   - https://webkit.org/blog/17333/webkit-features-in-safari-26-0/
   - https://www.w3.org/TR/webnn/
