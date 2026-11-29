@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>本地手写识别测试</title>
+<!-- plan 02 C (u4 07:49Z "let's test local handwriting OCR").  Write with the Pencil on the page, then a
+     handwriting OCR model runs INSIDE the browser (Transformers.js 3.8.1 bundled build + onnxruntime-web, same
+     loading path as lab/infer.html): Xenova/trocr-small-handwritten q8 (~64 MB) first, trocr-base-handwritten q8
+     optional.  TrOCR reads ONE English line per image, so the pad has 3 ruled lines and each line is cropped and
+     recognised separately.  Ink never leaves the device; the report has counts and timings only. -->
+<style>
+:root { color-scheme: light dark; }
+body { font: 20px system-ui; max-width: 52rem; margin: .6rem auto; padding: 0 1rem; line-height: 1.4; }
+h1 { font-size: 1.4rem; margin: .2rem 0; } p { margin: .3rem 0; }
+button, select { font: inherit; padding: .55rem 1rem; border-radius: .6rem; }
+.row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin: .5rem 0; }
+#pad { display: block; width: 100%; height: 330px; background: #fff; border-radius: .6rem; touch-action: none; border: 1px solid #8886; }
+#targets { font-size: 1.15rem; } #targets b { font-family: ui-serif, serif; }
+table { border-collapse: collapse; width: 100%; font-size: 1.05rem; } td, th { border-bottom: 1px solid #8884; padding: .35rem .4rem; text-align: left; }
+.ok { color: #16a34a; } .bad { color: #dc2626; } .dim { opacity: .65; } [hidden] { display: none !important; }
+</style>
+<h1>本地手写识别（OCR）测试 · 模型在浏览器里跑</h1>
+<p id="targets"></p>
+<p class="dim">在白板的三条横线上，各写一行英文（用 Apple Pencil 或手指），写完点“识别”。字迹不上传，只上传对错和耗时。</p>
+<canvas id="pad"></canvas>
+<div class="row"><button id="clear">清空</button><button id="go">识别</button>
+<label>模型 <select id="model"><option value="Xenova/trocr-small-handwritten">TrOCR small（约 64 MB，快）</option>
+<option value="Xenova/trocr-base-handwritten">TrOCR base（约 330 MB，较准，下载慢）</option></select></label></div>
+<p id="status" role="status"></p>
+<table id="tbl" hidden><thead><tr><th>行</th><th>应写</th><th>识别结果</th><th>字母对</th><th>用时</th></tr></thead><tbody></tbody></table>
+<script type="module">
+const LINES = ["hello world", "the quick brown fox", "x = 2"];   // public, non-personal test lines
+const $ = id => document.getElementById(id);
+const status = t => { $("status").textContent = t; };
+$("targets").innerHTML = "请依次写：" + LINES.map((l, i) => `第${i + 1}行 <b></b>`).join("　");
+[...$("targets").querySelectorAll("b")].forEach((b, i) => { b.textContent = LINES[i]; });
+
+// --- pad: Pointer Events, pressure-aware, ruled into 3 lines
+const pad = $("pad"), g = pad.getContext("2d");
+let strokes = [], cur = null, inputs = new Set();
+function size() {
+  const r = pad.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  pad.width = Math.round(r.width * dpr); pad.height = Math.round(r.height * dpr); redraw();
+}
+const band = () => pad.height / LINES.length;
+function redraw() {
+  g.fillStyle = "#fff"; g.fillRect(0, 0, pad.width, pad.height);
+  g.strokeStyle = "#cbd5e1"; g.lineWidth = 1;
+  for (let i = 1; i <= LINES.length; i++) { const y = i * band() - band() * .22; g.beginPath(); g.moveTo(8, y); g.lineTo(pad.width - 8, y); g.stroke(); }
+  g.strokeStyle = "#111"; g.lineCap = g.lineJoin = "round";
+  for (const s of strokes) for (let i = 1; i < s.length; i++) {
+    g.lineWidth = (devicePixelRatio || 1) * (2 + 3 * s[i].p); g.beginPath(); g.moveTo(s[i - 1].x, s[i - 1].y); g.lineTo(s[i].x, s[i].y); g.stroke();
+  }
+}
+const pt = e => { const r = pad.getBoundingClientRect(), k = pad.width / r.width;
+  return { x: (e.clientX - r.left) * k, y: (e.clientY - r.top) * k, p: e.pressure || .5 }; };
+pad.onpointerdown = e => { pad.setPointerCapture(e.pointerId); inputs.add(e.pointerType); cur = [pt(e)]; strokes.push(cur); };
+pad.onpointermove = e => { if (!cur) return;                    // coalesced Pencil samples; an empty list (synthetic
+  const cs = e.getCoalescedEvents?.() || []; for (const c of cs.length ? cs : [e]) cur.push(pt(c)); redraw(); };  // or some WebKit) -> the event itself
+pad.onpointerup = pad.onpointercancel = () => { cur = null; };
+$("clear").onclick = () => { strokes = []; redraw(); $("tbl").hidden = true; status(""); };
+addEventListener("resize", size); size();
+
+// --- crop each ruled line to its ink bounding box (+ margin) on a white canvas, as TrOCR expects one text line
+function crop(i) {
+  const top = i * band(), bot = top + band();
+  const pts = strokes.flat().filter(p => p.y >= top && p.y < bot);
+  if (!pts.length) return null;
+  const m = 24 * (devicePixelRatio || 1);
+  const x0 = Math.max(0, Math.min(...pts.map(p => p.x)) - m), x1 = Math.min(pad.width, Math.max(...pts.map(p => p.x)) + m);
+  const y0 = Math.max(0, Math.min(...pts.map(p => p.y)) - m), y1 = Math.min(pad.height, Math.max(...pts.map(p => p.y)) + m);
+  const c = document.createElement("canvas"); c.width = Math.round(x1 - x0); c.height = Math.round(y1 - y0);
+  c.getContext("2d").drawImage(pad, x0, y0, c.width, c.height, 0, 0, c.width, c.height);
+  return c;
+}
+// letters/digits right, ignoring case, spaces and punctuation (edit distance on characters)
+const norm = s => s.toLowerCase().replace(/[^a-z0-9=]/g, "");
+function charHits(ref, hyp) {
+  const a = norm(ref), b = norm(hyp), d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return { n: a.length, ok: Math.max(0, a.length - d[a.length][b.length]) };
+}
+
+let tf = null; const loaded = {};
+async function model(name) {
+  if (loaded[name]) return loaded[name];
+  if (!tf) { tf = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js");
+    tf.env.allowLocalModels = false; tf.env.backends.onnx.wasm.numThreads = Math.max(1, Math.min(4, navigator.hardwareConcurrency || 1)); }
+  const sizes = {}, t0 = performance.now();
+  status("正在下载并加载模型（第一次要下载，之后走缓存）…");
+  const ocr = await tf.pipeline("image-to-text", name, { dtype: "q8", device: "wasm",
+    progress_callback: p => { if (p.status === "progress" && p.total) { sizes[p.file] = p.total;
+      status(`正在下载模型 ${Math.round(Object.values(sizes).reduce((a, v) => a + v, 0) / 1e6)} MB · ${p.file.split("/").pop()} ${Math.round(p.progress)}%`); } } });
+  loaded[name] = { ocr, load_ms: Math.round(performance.now() - t0), bytes: Object.values(sizes).reduce((a, v) => a + v, 0) || null };
+  return loaded[name];
+}
+
+$("go").onclick = async () => {
+  if (!strokes.length) { status("先在白板上写字。"); return; }
+  $("go").disabled = true; const name = $("model").value, tb = $("tbl").tBodies[0]; tb.replaceChildren();
+  const report = { kind: "runtime", page: "lab/ocr", task: "ocr", runtime: "transformers", model: name, device: "wasm", dtype: "q8",
+    timestamp: new Date().toISOString(), userAgent: navigator.userAgent,
+    container: /MicroMessenger/i.test(navigator.userAgent) ? "ipad-wechat" : /Lark|Feishu/i.test(navigator.userAgent) ? "ipad-lark" : "ipad-safari",
+    input: [...inputs].join("+"), lines: [] };
+  try {
+    const m = await model(name); report.load_ms = m.load_ms; report.model_bytes = m.bytes;
+    for (let i = 0; i < LINES.length; i++) {
+      const tr = tb.insertRow(); tr.innerHTML = "<td></td><td></td><td></td><td></td><td></td>";
+      tr.cells[0].textContent = i + 1; tr.cells[1].textContent = LINES[i]; $("tbl").hidden = false;
+      const c = crop(i);
+      if (!c) { tr.cells[2].textContent = "（这一行没写）"; report.lines.push({ n: norm(LINES[i]).length, ok: 0, empty: true }); continue; }
+      status(`识别第 ${i + 1} 行…`);
+      const t0 = performance.now(), out = await m.ocr(c.toDataURL("image/png"));
+      const ms = Math.round(performance.now() - t0), text = (out[0]?.generated_text || "").trim(), h = charHits(LINES[i], text);
+      tr.cells[2].textContent = text || "（空）";                       // shown on the iPad only, never reported
+      tr.cells[3].innerHTML = `<b class="${h.ok === h.n ? "ok" : "bad"}"></b>`; tr.cells[3].firstChild.textContent = `${h.ok}/${h.n}`;
+      tr.cells[4].textContent = `${(ms / 1000).toFixed(1)} 秒`;
+      report.lines.push({ ...h, infer_ms: ms, w: c.width, h: c.height });
+    }
+    const n = report.lines.reduce((a, l) => a + l.n, 0), ok = report.lines.reduce((a, l) => a + l.ok, 0);
+    report.status = "complete"; report.metrics = { chars: n, correct: ok, cer: n ? +(1 - ok / n).toFixed(3) : null };
+    status(`完成：字母认对 ${ok}/${n}。模型加载 ${(m.load_ms / 1000).toFixed(1)} 秒${m.bytes ? `（${(m.bytes / 1e6).toFixed(0)} MB）` : ""}。`);
+  } catch (e) { report.status = "error"; report.error = String(e.message || e).slice(0, 160); status("出错：" + report.error); }
+  try { await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report) }); } catch {}
+  $("go").disabled = false;
+};
+</script>
+</html>
