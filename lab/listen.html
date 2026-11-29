@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>听音选义</title>
+<!-- u4 08:42Z (translated): "don't give only words starting with A; change the format: you read the word aloud,
+     show four options, I choose."  Device en-US voice (speechSynthesis) reads the word; four Chinese meanings,
+     one correct + three distractors drawn from the same bank; tap to answer.  Bank spans a-z (gaokao 3500
+     high-frequency words); each round draws 20 at random.  Report: counts only. -->
+<style>
+:root { color-scheme: light dark; }
+body { font: 20px system-ui; max-width: 56rem; margin: 1rem auto; padding: 0 1rem; }
+button { font: inherit; padding: .6rem 1rem; border-radius: .6rem; }
+.split { display: flex; gap: 1.2rem; align-items: flex-start; } .main { flex: 1; min-width: 0; }
+.side { width: 13rem; border-left: 1px solid #8884; padding-left: 1rem; font-size: 1.2rem; }
+.side ul { list-style: none; padding: 0; margin: 0; } .side li { padding: .2rem .3rem; border-radius: .4rem; cursor: pointer; }
+.side li.bad { background: #dc262614; }
+#prog { text-align: center; opacity: .7; } #play { display: block; margin: .8rem auto; font-size: 1.4rem; padding: 1rem 2rem; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: 1rem 0; }
+.opts button { padding: 1.1rem .8rem; font-size: 1.15rem; text-align: left; min-height: 4.2rem; }
+.opts button.right { background: #16a34a; color: #fff; } .opts button.wrong { background: #dc2626; color: #fff; }
+#fb { text-align: center; min-height: 1.6em; font-size: 1.3rem; }
+.ok { color: #16a34a; } .bad { color: #dc2626; } [hidden] { display: none !important; }
+.row { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin: .8rem 0; }
+</style>
+<h1 style="text-align:center;margin:.3rem 0">听音选义</h1>
+<div class="split"><div class="main">
+<section id="intro"><p style="text-align:center">点「开始」，听读音，从四个意思里选一个。每轮 20 个词，随机抽，覆盖 A–Z。</p>
+<div class="row"><button id="start">开始</button></div></section>
+<section id="q" hidden>
+<div id="prog"></div>
+<button id="play">🔊 再听一遍</button>
+<div class="opts" id="opts"></div>
+<div id="fb"></div>
+<div class="row"><button id="slow">🐢 慢速</button><button id="next" hidden>下一个 →</button></div>
+</section>
+<section id="done" hidden><h2 id="score" style="text-align:center"></h2>
+<div class="row"><button id="again">错的再练一遍</button><button id="newRound">换一组新词</button></div></section>
+</div>
+<aside class="side"><div><span class="ok">对 <b id="okN">0</b></span> · <span class="bad">错 <b id="badN">0</b></span></div>
+<small>点错的词可以重听</small><ul id="list"></ul></aside></div>
+<p id="status" role="status" style="text-align:center;opacity:.75"></p>
+<script>
+"use strict";
+const BANK = [["abandon","放弃；抛弃"],["absorb","吸收；理解"],["balance","平衡；余额"],["benefit","好处；使受益"],["blame","责备；归咎"],
+ ["campaign","运动；战役"],["capable","有能力的"],["challenge","挑战"],["climate","气候"],["confident","自信的"],["consequence","结果；后果"],
+ ["decline","下降；拒绝"],["defend","保卫；辩护"],["delicate","精致的；易碎的"],["determine","决定；下决心"],["distinguish","区分；辨别"],
+ ["efficient","高效的"],["eliminate","消除；淘汰"],["emerge","出现；浮现"],["encounter","遇到；邂逅"],["evidence","证据"],
+ ["facility","设施；设备"],["flexible","灵活的"],["frequent","频繁的"],["fundamental","根本的；基础的"],
+ ["generate","产生；发电"],["generous","慷慨的"],["genuine","真正的；真诚的"],["guarantee","保证；担保"],
+ ["harmony","和谐"],["hesitate","犹豫"],["humble","谦虚的；卑微的"],
+ ["identify","识别；认出"],["ignore","忽视"],["immediate","立即的；直接的"],["impact","影响；冲击"],["inspire","激励；启发"],
+ ["journey","旅行；旅程"],["justify","证明…正当"],["knowledge","知识"],
+ ["launch","发射；发起"],["legal","合法的；法律的"],["literature","文学"],["loyal","忠诚的"],
+ ["maintain","维持；保养"],["mature","成熟的"],["mental","精神的；心理的"],["minimum","最低限度"],
+ ["negative","消极的；否定的"],["neglect","忽视；疏忽"],["numerous","众多的"],
+ ["obvious","明显的"],["occupy","占据；占用"],["opportunity","机会"],["originate","起源；发起"],
+ ["participate","参加"],["patient","耐心的；病人"],["permanent","永久的"],["precious","珍贵的"],["priority","优先；优先权"],
+ ["qualify","使有资格"],["quote","引用；报价"],
+ ["recover","恢复；痊愈"],["reduce","减少"],["reflect","反映；反思"],["reliable","可靠的"],["resource","资源"],
+ ["satisfy","使满意"],["significant","重要的；显著的"],["strategy","策略"],["sufficient","足够的"],["survive","幸存；活下来"],
+ ["temporary","临时的"],["tolerate","容忍；忍受"],["tradition","传统"],["transform","改变；转变"],
+ ["unique","独特的"],["urgent","紧急的"],["vacant","空的；空缺的"],["valuable","有价值的"],["vary","变化；不同"],["visible","可见的"],
+ ["wander","漫步；徘徊"],["wealth","财富"],["witness","目击；见证"],["yield","产出；屈服"],["zone","区域；地带"]];
+const $ = id => document.getElementById(id);
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let queue = [], pos = 0, results = {}, shownAt = 0, plays = 0, voice = null, answered = false;
+function pickVoice() {
+  const vs = (window.speechSynthesis?.getVoices() || []).filter(v => /^en/i.test(v.lang));
+  voice = vs.find(v => v.localService && /en[-_]US/i.test(v.lang)) || vs.find(v => v.localService) || vs[0] || null;
+}
+if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(rate = .9) {
+  if (!window.speechSynthesis) { $("status").textContent = "这个浏览器不能朗读（没有 speechSynthesis）。"; return; }
+  speechSynthesis.cancel(); plays++;
+  const u = new SpeechSynthesisUtterance(queue[pos][0]); u.lang = "en-US"; u.rate = rate; if (voice) u.voice = voice;
+  speechSynthesis.speak(u);
+}
+function show() {
+  const [w, m] = queue[pos]; answered = false; shownAt = performance.now();
+  $("prog").textContent = `第 ${pos + 1} / ${queue.length} 个`; $("fb").textContent = ""; $("next").hidden = true;
+  const others = shuffle(BANK.filter(x => x[0] !== w)).slice(0, 3).map(x => x[1]);
+  $("opts").replaceChildren(...shuffle([m, ...others]).map(text => {
+    const b = document.createElement("button"); b.textContent = text; b.onclick = () => choose(b, text); return b; }));
+}
+function choose(btn, text) {
+  if (answered) return; answered = true;
+  const [w, m] = queue[pos], ok = text === m;
+  results[w] = { ok, ms: Math.round(performance.now() - shownAt), tries: (results[w]?.tries || 0) + 1 };
+  for (const b of $("opts").children) { b.disabled = true; if (b.textContent === m) b.classList.add("right"); }
+  if (!ok) btn.classList.add("wrong");
+  $("fb").innerHTML = ok ? `<span class="ok">✓ ${w}</span>` : `<span class="bad">✗</span> ${w} = ${m}`;
+  drawList();
+  if (ok) setTimeout(next, 700); else $("next").hidden = false;
+}
+function drawList() {
+  const ws = Object.keys(results), ok = ws.filter(w => results[w].ok).length;
+  $("okN").textContent = ok; $("badN").textContent = ws.length - ok;
+  $("list").replaceChildren(...ws.reverse().map(w => { const r = results[w], li = document.createElement("li");
+    li.className = r.ok ? "ok" : "bad"; li.textContent = (r.ok ? "✓ " : "✗ ") + w;
+    li.onclick = () => { if (!r.ok) start([BANK.find(x => x[0] === w)]); }; return li; }));
+}
+function next() { pos++; if (pos < queue.length) { show(); speak(); } else finish(); }
+async function finish() {
+  $("q").hidden = true; $("done").hidden = false; speechSynthesis?.cancel();
+  const ws = queue.map(x => x[0]).filter(w => results[w]), ok = ws.filter(w => results[w].ok).length;
+  $("score").textContent = `这一轮对 ${ok} / ${ws.length}`;
+  const ms = ws.map(w => results[w].ms).sort((a, b) => a - b);
+  const report = { kind: "runtime", page: "lab/listen", task: "tts-choice", runtime: "native", timestamp: new Date().toISOString(),
+    model: voice ? (voice.localService ? "local:" : "net:") + voice.lang : "default", userAgent: navigator.userAgent, status: "complete",
+    plays, metrics: { items: ws.length, correct: ok, p50_ms: ms[ms.length >> 1] ?? null } };
+  try { const r = await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report) });
+    $("status").textContent = r.ok ? "结果已自动发送。" : "结果发送失败，请截图发到群里。"; } catch { $("status").textContent = "结果发送失败，请截图发到群里。"; }
+}
+function start(items) { queue = items; pos = 0; $("intro").hidden = true; $("done").hidden = true; $("q").hidden = false; show(); speak(); }
+$("start").onclick = () => start(shuffle([...BANK]).slice(0, 20));
+$("newRound").onclick = () => { results = {}; drawList(); start(shuffle([...BANK]).slice(0, 20)); };
+$("again").onclick = () => { const bad = BANK.filter(x => results[x[0]] && !results[x[0]].ok); if (bad.length) start(shuffle(bad)); };
+$("play").onclick = () => speak(.9); $("slow").onclick = () => speak(.55); $("next").onclick = next;
+</script>
+</html>
