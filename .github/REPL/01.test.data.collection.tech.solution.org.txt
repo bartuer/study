@@ -225,13 +225,16 @@
     :test_tool: =python3 bin/record.py --selftest= -> 2 lines appended, 1 bad line rejected, push rc 0.
     DONE: 6312645 (worker c16_01_b5f67d); re-run by the orchestrator 05:31Z: appended=2 rejected=1 push_rc=0 PASS.
 
-* TODO Phase B -- PDF photo -> agentic grade -> records [0/2]
+* DONE Phase B -- PDF photo -> agentic grade -> records [2/2]
   :after: A
-  - [ ] B.1 grader brief =.github/REPL/fix.archive/02.grader.brief.md=: read the photo, per question emit
+  - [X] B.1 grader brief =.github/REPL/fix.archive/02.grader.brief.md=: read the photo, per question emit
         {item, answer, expected, correct, score, note=where stuck}; call bin/record.py once per question.
-  - [ ] B.2 the yiqine pool routes "image + grade" lines to the brief (pool doc one paragraph, no new code).
+  - [X] B.2 the yiqine pool routes "image + grade" lines to the brief (pool doc one paragraph, no new code).
     :test_tool: post one sample marked-up PDF page in the Lark group -> reply with score table AND
       =git -C yqe log -1= shows N lines for N questions within 2 min.
+    DONE 05:35Z (worker c14_01_8bf6b5): study bd8b3cc (fix.archive/02.grader.brief.md), chathook 2c3b963 (pool
+      routing), yqe fc8b384: synthetic 3-question page -> 3 lines in attempts/_pdf_smoke, reply in 34.4 s.
+      Verified by orchestrator: 3 jsonl lines, raw in LFS.  Real student page still pending (Phase Z).
 
 * TODO Phase C -- flash card HTML5 template + generator [0/6]
   :after: A
