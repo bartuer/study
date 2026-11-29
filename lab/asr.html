@@ -7,14 +7,20 @@
 :root { color-scheme: light dark; }
 body { font: 20px system-ui; max-width: 40rem; margin: 1.5rem auto; padding: 0 1rem; }
 button, select { font: inherit; padding: .6rem 1rem; border-radius: .6rem; }
-#word { font-size: 3.2rem; font-weight: 700; text-shadow: 0 0 24px #6b8cff; text-align: center; margin: 1.5rem 0 .5rem; }
+#word { font-size: 3.2rem; font-weight: 700; text-align: center; margin: 1.5rem 0 .5rem; }
 #heard { text-align: center; min-height: 1.6em; }
 .row { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin: 1rem 0; }
 #talk { font-size: 1.3rem; padding: 1rem 2rem; }
 .ok { color: #16a34a; } .bad { color: #dc2626; }
 #spec { display: block; width: 100%; height: 120px; border-radius: .6rem; background: #0b1020; }
 #level { text-align: center; font-size: .9rem; min-height: 1.2em; }
-ol { columns: 2; } [hidden] { display: none !important; }
+ol { columns: 2; }
+.split { display: flex; gap: 1.2rem; align-items: flex-start; } .main { flex: 1; min-width: 0; }
+.side { width: 12rem; border-left: 1px solid #8884; padding-left: 1rem; font-size: 1rem; }
+.side h3 { margin: .2rem 0; font-size: 1.1rem; } .side ul { list-style: none; padding: 0; margin: 0 0 .8rem; }
+.side li { padding: .15rem 0; } .side li.new { animation: in .3s ease-out; }
+@keyframes in { from { opacity: 0; transform: translateX(1rem); } }
+body { max-width: 52rem; } [hidden] { display: none !important; }
 </style>
 <h1>语音识别（ASR）测试</h1>
 <p>只测一件事：手机/平板能不能听懂你读的英文单词。共 20 个词：只在开始时点一次<b>“开始说”</b>，然后屏幕上出现哪个词就读哪个词，识别到后会自动跳到下一个，不用再点按钮。卡住时点“跳过”。</p>
@@ -26,12 +32,17 @@ ol { columns: 2; } [hidden] { display: none !important; }
 <div class="row"><button id="start">开始测试</button></div>
 <p><small>第一次会弹出麦克风权限，请点“允许”。录音不会上传，只上传识别对错和耗时。</small></p>
 </section>
-<section id="play" hidden>
+<section id="play" hidden><div class="split"><div class="main">
 <div id="progress"></div>
 <div id="word"></div>
 <div id="heard"></div>
 <canvas id="spec" hidden></canvas><div id="level"></div>
 <div class="row"><button id="talk">开始说</button><button id="skip">跳过</button></div>
+</div>
+<aside class="side">
+<h3 class="ok">对 <span id="okN">0</span></h3><ul id="okList"></ul>
+<h3 class="bad">错 <span id="badN">0</span></h3><ul id="badList"></ul>
+</aside></div>
 </section>
 <section id="done" hidden>
 <h2 id="score"></h2>
@@ -41,8 +52,6 @@ ol { columns: 2; } [hidden] { display: none !important; }
 <p id="status" role="status"></p>
 <script type="module">
 import { errorRate, percentile } from "./bench-metrics.js";
-import { startFx } from "./fx.js";
-const fx = startFx();
 // Same 20 public words as bench.html so results compare with the native-ASR lane there.
 const words = "apple book chair dream earth flower garden happy island journey kind light music night ocean pencil quiet river school tree".split(" ");
 const $ = id => document.getElementById(id);
@@ -62,7 +71,7 @@ function show() {
 // against the current word and the page advances by itself.  iOS still ends a session after silence ->
 // onend restarts it while the test is running.  The button is only the user gesture the mic needs.
 // u4 07:05Z: "a received-voice Fourier transform showing we are recording is needed".  A live spectrum needs its
-// own getUserMedia stream + AnalyserNode (FFT 2048, bars 80 Hz-8 kHz, log-spaced).  fx.js notes a second mic
+// own getUserMedia stream + AnalyserNode (FFT 2048, bars 80 Hz-8 kHz, log-spaced).  A second mic
 // stream MAY break iOS SpeechRecognition -- unmeasured, so it is a checkbox (default on) and the report records
 // spectrum on/off + restarts: compare one run each way on the iPad.  Audio never leaves the device.
 let spec = null;
@@ -102,16 +111,21 @@ let rec = null, running = false, shownAt = 0, lastText = "", restarts = 0;
 function score(text, final, key) {
   if (!running || index >= words.length) return;
   const t = text.trim(); if (!t) return;
-  $("heard").textContent = "听到：" + t; fx.listen();
+  $("heard").textContent = "听到：" + t;
   const last = t.split(/\s+/).pop();
   const ok = norm(last) === norm(words[index]) || norm(t) === norm(words[index]);
   if (!ok && !final) return;               // wait for the final result unless the interim already matches
   if (key === lastText) return; lastText = key;   // one result slot scores once (interim match, then its final)
   samples.push({ expected: words[index], actual: last, latency: performance.now() - shownAt, ok });
-  ok ? fx.hit() : fx.miss(); fx.progress((index + 1) / words.length);
   $("heard").innerHTML = `听到：<span class="${ok ? "ok" : "bad"}"></span>`;
   $("heard").lastChild.textContent = last + (ok ? " ✓" : " ✗");
   setTimeout(next, 600);
+}
+function tally() { $("okN").textContent = $("okList").children.length; $("badN").textContent = $("badList").children.length; }
+function addLive(expected, heard, ok) {   // u4 07:07Z: right and wrong appended one by one in a side list
+  const li = document.createElement("li"); li.className = "new";
+  li.textContent = ok ? expected : `${expected} → ${heard}`;
+  $(ok ? "okList" : "badList").prepend(li); tally();
 }
 function startRec() {
   rec = new Recognition();
@@ -147,14 +161,14 @@ async function finish() {
     mic_peak_db: spec && !spec.error ? Math.round(spec.peak) : null, status: "complete",
     metrics: { samples: samples.length, skipped: words.length - samples.length, correct: ok,
       steady_samples: lat.length, p50_ms: percentile(lat, .5), p95_ms: percentile(lat, .95),
-      wer: errorRate(samples.map(s => [s.expected, s.actual])) }, fx_frames: fx.frames() };
+      wer: errorRate(samples.map(s => [s.expected, s.actual])) } };
   try { const r = await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report) });
     status(r.ok ? "结果已自动发送，谢谢！" : "结果发送失败（HTTP " + r.status + "），请截图本页发到群里。"); }
   catch { status("结果发送失败（网络），请截图本页发到群里。"); }
 }
 $("start").onclick = () => {
   if (!Recognition) { status("这个浏览器不支持语音识别（没有 SpeechRecognition）。请截图发到群里，这本身就是测试结果。"); return; }
-  index = 0; samples = []; fx.progress(0); $("setup").hidden = true; $("done").hidden = true; $("play").hidden = false; show();
+  index = 0; samples = []; $("okList").replaceChildren(); $("badList").replaceChildren(); tally(); $("setup").hidden = true; $("done").hidden = true; $("play").hidden = false; show();
 };
 $("talk").onclick = talk;
 $("skip").onclick = () => next();
