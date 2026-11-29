@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>词根卡片 · ject（扔）</title>
+<!-- owner 23:38Z (translated): "a map is hard to operate.  The right form: words sharing a root become one SET OF CARDS;
+     flip a card and its back shows a high-quality WebGL 3D animation of the word's meaning, with Chinese narration; the
+     front speaks the word's meaning in Chinese, then a pile of same-root words for the user to pick from."
+     One set = the ject pile (lab/bank/pile-ject.json, 6 words).  Front: tap 🔊 -> Chinese meaning (Aliyun clip), pick the
+     word among the 6 same-root words (wrong -> red, right -> card flips).  Back: three.js scene, the root's ACTION (a hand
+     throws a ball) and the PREFIX's DIRECTION (back / forward / against a wall / under / into a box / out of a box), split
+     re.ject + IPA, Chinese narration of why.  Clips prerendered on c16 (bin/tts.py --lines, Aliyun longanhuan).
+     Report = counts only (first-try right, picks, flips). -->
+<style>
+:root { color-scheme: light dark; --card: #fff; --ink: #111; }
+@media (prefers-color-scheme: dark) { :root { --card: #1b2030; --ink: #eee; } }
+html, body { margin: 0; height: 100%; font: 19px system-ui; }
+#app { max-width: 46rem; margin: 0 auto; padding: .6rem .8rem; display: flex; flex-direction: column; gap: .6rem; min-height: 100%; box-sizing: border-box; }
+h1 { font-size: 1.15rem; margin: 0; } #intro { font-size: .95rem; opacity: .8; }
+.dots { display: flex; gap: .35rem; } .dots i { width: .7rem; height: .7rem; border-radius: 50%; background: #8885; } .dots i.cur { background: #3b82f6; } .dots i.ok { background: #16a34a; } .dots i.bad { background: #dc2626; }
+.scene3d { perspective: 1400px; flex: 1; min-height: 26rem; }
+.card { position: relative; width: 100%; height: 100%; min-height: 26rem; transition: transform .7s cubic-bezier(.3,.7,.2,1); transform-style: preserve-3d; }
+.card.flip { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1.1rem; background: var(--card); color: var(--ink);
+  box-shadow: 0 6px 24px #0003; padding: 1rem; box-sizing: border-box; display: flex; flex-direction: column; gap: .7rem; }
+.back { transform: rotateY(180deg); padding: 0; overflow: hidden; }
+.speak { align-self: center; font-size: 2.4rem; width: 6rem; height: 6rem; border-radius: 50%; border: 0; background: #3b82f6; color: #fff; }
+.meaning { text-align: center; font-size: 1.5rem; font-weight: 600; min-height: 2rem; }
+.hintline { text-align: center; opacity: .7; font-size: .95rem; }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .55rem; margin-top: auto; }
+.choices button { font: 600 1.25rem/1.2 system-ui; padding: .8rem .4rem; border-radius: .8rem; border: 2px solid #8886; background: transparent; color: inherit; }
+.choices button.no { border-color: #dc2626; color: #dc2626; opacity: .55; } .choices button.yes { border-color: #16a34a; background: #16a34a22; }
+#gl { width: 100%; height: 100%; display: block; touch-action: none; }
+.overlay { position: absolute; left: .7rem; right: .7rem; top: .7rem; padding: .5rem .8rem; border-radius: .8rem; background: rgba(255,255,255,.66); color: #111;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); pointer-events: none; }
+.overlay .w { font-size: 1.7rem; font-weight: 700; } .overlay .w b { color: #dc2626; } .overlay .ipa { opacity: .7; margin-left: .5rem; font-size: 1rem; }
+.overlay .why { font-size: 1rem; margin-top: .2rem; }
+.bar { position: absolute; left: .7rem; right: .7rem; bottom: .7rem; display: flex; gap: .5rem; justify-content: space-between; }
+.bar button, .nav button { font: inherit; padding: .5rem 1rem; border-radius: .7rem; }
+.nav { display: flex; gap: .5rem; justify-content: space-between; align-items: center; }
+#done { text-align: center; font-size: 1.2rem; } [hidden] { display: none !important; }
+</style>
+<div id="app">
+<h1>词根卡片 · <span id="root">ject</span>（<span id="rootzh">扔</span>）</h1>
+<div id="intro"></div><button id="introB" style="align-self:flex-start;font:inherit;padding:.35rem .8rem;border-radius:.6rem">🔊 听这一套的说明</button>
+<div class="dots" id="dots"></div>
+<div class="scene3d"><div class="card" id="card">
+  <div class="face front">
+    <button class="speak" id="speak" aria-label="听意思">🔊</button>
+    <div class="meaning" id="meaning"></div>
+    <div class="hintline" id="hint">点喇叭听中文意思，再从下面同词根的词里选出它</div>
+    <div class="choices" id="choices"></div>
+  </div>
+  <div class="face back">
+    <canvas id="gl"></canvas>
+    <div class="overlay"><div><span class="w" id="bw"></span><span class="ipa" id="bipa"></span></div><div class="why" id="bwhy"></div></div>
+    <div class="bar"><button id="replay">↻ 再看一遍</button><button id="nextc">下一张 ▶</button></div>
+  </div>
+</div></div>
+<div class="nav"><button id="prev">◀ 上一张</button><span id="pos"></span><button id="flipb">翻面</button></div>
+<div id="done" hidden></div>
+</div>
+<script src="clip.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
+<script type="module">
+import * as THREE from "three";
+const $ = id => document.getElementById(id);
+const PILE = await (await fetch("bank/pile-ject.json")).json();
+// Chinese meaning (front, spoken) + why (back, spoken) per card -- the same strings were prerendered by bin/tts.py --lines
+const CARDS = {
+  reject:  ["拒绝", "往回扔：别人递过来的东西，你把它扔回去，就是拒绝。", "back"],
+  project: ["项目；投射", "往前扔：把想法向前抛到未来，就是一个项目；把光往前投，就是投射。", "forward"],
+  object:  ["物体；反对", "挡在面前扔：扔到你面前、挡住你的东西是物体；把话扔向对方的观点，就是反对。", "against"],
+  subject: ["学科；主题；受支配的", "往下扔：被扔到别人下面、受人支配；你被放在一门课下面学，就是学科。", "under"],
+  inject:  ["注射；注入", "往里扔：把药扔进身体里，就是注射。", "into"],
+  eject:   ["弹出；驱逐", "往外扔：把东西从里面扔出去，就是弹出或驱逐。", "out"],
+};
+const INTRO = "这一套卡片的词根都是 ject，意思是扔。前缀决定往哪个方向扔。听到意思以后，从下面的同词根单词里选出对的那个。";
+const words = PILE.words.filter(w => CARDS[w.word]).map(w => ({ ...w, zh: CARDS[w.word][0], why: CARDS[w.word][1], dir: CARDS[w.word][2] }));
+$("intro").textContent = INTRO;
+const say = t => window.clip ? clip.play(t) : Promise.resolve("none");
+let k = 0, picks = 0, firstTry = 0, flips = 0, tried = new Set(), result = [];
+const dots = words.map(() => { const i = document.createElement("i"); $("dots").append(i); return i; });
+
+// ---------- three.js back side: a figure throws a ball; the prefix sets where it goes
+const cv = $("gl"), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: false });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.shadowMap.enabled = true;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xdfe8f5); scene.fog = new THREE.Fog(0xdfe8f5, 14, 30);
+const cam = new THREE.PerspectiveCamera(42, 1, .1, 100); cam.position.set(0, 3.2, 9.5); cam.lookAt(0, 1.2, 0);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.1));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(4, 8, 5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); scene.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0xcfd8c4, roughness: .95 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .55, metalness: .05, ...o });
+// stylised thrower: body capsule + head + throwing arm (pivot at shoulder)
+const man = new THREE.Group(); scene.add(man);
+const body = new THREE.Mesh(new THREE.CapsuleGeometry(.38, 1.1, 8, 16), M(0x3b82f6)); body.position.y = 1.2; body.castShadow = true; man.add(body);
+const head = new THREE.Mesh(new THREE.SphereGeometry(.32, 24, 16), M(0xf2c9a0)); head.position.y = 2.25; head.castShadow = true; man.add(head);
+const shoulder = new THREE.Group(); shoulder.position.set(.42, 1.75, 0); man.add(shoulder);
+const arm = new THREE.Mesh(new THREE.CapsuleGeometry(.11, .8, 6, 12), M(0x2563eb)); arm.position.y = -.5; arm.castShadow = true; shoulder.add(arm);
+const ball = new THREE.Mesh(new THREE.SphereGeometry(.2, 24, 16), M(0xef4444, { emissive: 0x330000 })); ball.castShadow = true; scene.add(ball);
+const trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineDashedMaterial({ color: 0xef4444, dashSize: .2, gapSize: .12 })); scene.add(trail);
+// props for each direction
+const wall = new THREE.Mesh(new THREE.BoxGeometry(.3, 2.6, 3), M(0x94a3b8)); wall.position.set(3.6, 1.3, 0); wall.castShadow = wall.receiveShadow = true; scene.add(wall);
+const box = new THREE.Group(); scene.add(box);
+{ const mat = M(0xb45309, { transparent: true, opacity: .55 }), t = .08, s = 1.6;
+  for (const [w, h, d, x, y, z] of [[s, t, s, 0, 0, 0], [t, s, s, -s / 2, s / 2, 0], [t, s, s, s / 2, s / 2, 0], [s, s, t, 0, s / 2, -s / 2], [s, s, t, 0, s / 2, s / 2]]) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = true; box.add(m); } }
+const shelf = new THREE.Mesh(new THREE.BoxGeometry(3.4, .16, 2), M(0x64748b)); shelf.position.set(2.6, 1.9, 0); shelf.castShadow = shelf.receiveShadow = true; scene.add(shelf);
+const giver = new THREE.Group(); scene.add(giver);
+{ const b = new THREE.Mesh(new THREE.CapsuleGeometry(.36, 1.05, 8, 16), M(0x16a34a)); b.position.y = 1.15; b.castShadow = true; giver.add(b);
+  const h = new THREE.Mesh(new THREE.SphereGeometry(.3, 24, 16), M(0xf2c9a0)); h.position.y = 2.15; giver.add(h); }
+const arrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, .05, 1.6), 3, 0x1d4ed8, .5, .3); scene.add(arrow);
+// direction -> keyframes for the ball (world points) + which props show + man x
+const P = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+const PLAN = {
+  back:     { manX: 1.2, props: ["giver"], giverX: 4.2, path: [P(3.8, 1.8), P(2.4, 2.4), P(1.62, 1.95), P(1.62, 1.95), P(3.0, 3.2), P(4.0, 2.2)], arrow: [-1] },
+  forward:  { manX: -3, props: [], path: [P(-2.58, 1.95), P(-2.58, 1.95), P(0, 3.8), P(2.6, 4.2), P(5.4, 2.6), P(7, .2)], arrow: [1] },
+  against:  { manX: -2.2, props: ["wall"], path: [P(-1.78, 1.95), P(-1.78, 1.95), P(.4, 2.6), P(2.4, 2.2), P(3.35, 1.8), P(3.0, .2)], arrow: [1] },
+  under:    { manX: -2.6, props: ["shelf"], path: [P(-2.18, 1.95), P(-2.18, 1.95), P(-.4, 1.4), P(1.4, .9), P(2.8, .7), P(4.2, .2)], arrow: [1] },
+  into:     { manX: -2.6, props: ["box"], boxX: 2.6, path: [P(-2.18, 1.95), P(-2.18, 1.95), P(-.2, 3.6), P(1.6, 3.4), P(2.6, 1.9), P(2.6, .25)], arrow: [1] },
+  out:      { manX: 2.6, props: ["box"], boxX: 2.6, path: [P(2.6, .3), P(2.6, .3), P(2.6, 2.2), P(1.2, 3.6), P(-1.2, 2.6), P(-3, .2)], arrow: [-1] },
+};
+let plan = PLAN.back, t0 = 0, anim = false, curve = null;
+function setup(dir) {
+  plan = PLAN[dir]; man.position.x = plan.manX; man.rotation.y = plan.arrow[0] < 0 ? Math.PI : 0;
+  wall.visible = plan.props.includes("wall"); shelf.visible = plan.props.includes("shelf"); box.visible = plan.props.includes("box"); giver.visible = plan.props.includes("giver");
+  if (box.visible) box.position.x = plan.boxX; if (giver.visible) { giver.position.x = plan.giverX; giver.rotation.y = Math.PI; }
+  if (dir === "out") man.visible = false; else man.visible = true;
+  curve = new THREE.CatmullRomCurve3(plan.path); const pts = curve.getPoints(80);
+  trail.geometry.setFromPoints(pts); trail.computeLineDistances(); trail.geometry.setDrawRange(0, 0);
+  arrow.setDirection(new THREE.Vector3(plan.arrow[0], 0, 0)); arrow.position.set(plan.arrow[0] > 0 ? -1.5 : 1.5, .05, 1.8);
+  ball.position.copy(plan.path[0]); shoulder.rotation.z = 0; t0 = performance.now(); anim = true;
+}
+const DUR = 2600;
+let frames = 0;
+renderer.setAnimationLoop(() => {
+  const r = cv.getBoundingClientRect(); if (r.width && (cv.width !== Math.round(r.width * renderer.getPixelRatio()))) { renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+  if (anim && curve) { const p = Math.min(1, (performance.now() - t0) / DUR);
+    // wind-up then throw: the arm swings during the first 30 %
+    const a = p < .18 ? -1.9 * (p / .18) : p < .32 ? -1.9 + 3.2 * ((p - .18) / .14) : 1.3 - .9 * Math.min(1, (p - .32) / .3);
+    shoulder.rotation.z = man.rotation.y ? -a : a;
+    const q = p < .25 ? 0 : (p - .25) / .75; ball.position.copy(curve.getPoint(Math.min(1, q)));
+    trail.geometry.setDrawRange(0, Math.floor(81 * Math.min(1, q)));
+    cam.position.x = Math.sin((performance.now() - t0) / 4000) * 1.2; cam.lookAt(0, 1.4, 0);
+    if (p >= 1) anim = false; }
+  renderer.render(scene, cam); frames++;
+});
+
+// ---------- card flow
+function show(i) {
+  k = (i + words.length) % words.length; const w = words[k]; tried = new Set();
+  $("card").classList.remove("flip"); $("meaning").textContent = ""; $("hint").textContent = "点喇叭听中文意思，再从下面同词根的词里选出它";
+  dots.forEach((d, j) => d.classList.toggle("cur", j === k)); $("pos").textContent = `${k + 1} / ${words.length}`;
+  const order = words.map(x => x.word).sort(() => Math.random() - .5);
+  $("choices").replaceChildren(...order.map(o => { const b = document.createElement("button"); b.textContent = o; b.onclick = () => pick(o, b); return b; }));
+  const split = (w.prefix ? `<b>${w.prefix}</b>.` : "") + w.root + (w.suffix?.length ? "." + w.suffix.join(".") : "");
+  $("bw").innerHTML = split; $("bipa").textContent = w.ipa || ""; $("bwhy").textContent = w.why;
+}
+async function speakFront() { const w = words[k]; $("meaning").textContent = w.zh; await say(w.zh); }
+function pick(o, b) {
+  const w = words[k]; picks++; tried.add(o);
+  if (o === w.word) { b.classList.add("yes"); if (tried.size === 1) firstTry++; result[k] = tried.size === 1; dots[k].classList.add(tried.size === 1 ? "ok" : "bad");
+    setTimeout(flip, 450); }
+  else { b.classList.add("no"); b.disabled = true; $("hint").textContent = "不对，再听一遍想想方向"; }
+}
+async function flip() { const w = words[k]; flips++; $("card").classList.add("flip"); setup(w.dir); await say(w.why);
+  if (result.filter(x => x !== undefined).length === words.length) finish(); }
+function finish() { $("done").hidden = false; $("done").textContent = `这一套 ${words.length} 张，第一次就选对 ${firstTry} 张。`; report(); }
+$("introB").onclick = () => { window.clip?.unlock(); say(INTRO); };
+$("speak").onclick = () => { window.clip?.unlock(); speakFront(); };
+$("replay").onclick = () => { setup(words[k].dir); say(words[k].why); };
+$("nextc").onclick = () => show(k + 1);
+$("prev").onclick = () => show(k - 1);
+$("flipb").onclick = () => { if ($("card").classList.contains("flip")) $("card").classList.remove("flip"); else flip(); };
+async function report() {
+  try { await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "runtime", page: "lab/rootcards",
+    timestamp: new Date().toISOString(), userAgent: navigator.userAgent, root: PILE.root,
+    container: /MicroMessenger/i.test(navigator.userAgent) ? "ipad-wechat" : /Lark|Feishu/i.test(navigator.userAgent) ? "ipad-lark" : "ipad-safari",
+    metrics: { cards: words.length, first_try: firstTry, picks, flips, fps_frames: frames }, status: "complete" }) }); } catch {}
+}
+show(0);
+window.__rc = { words: words.map(w => w.word), state: () => ({ k, firstTry, picks, flips, ball: ball.position.toArray().map(v => +v.toFixed(2)), anim }) };
+</script>
+</html>
