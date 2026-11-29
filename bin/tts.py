@@ -50,6 +50,48 @@ def write_wav(path, audio):
         w.writeframes(b"".join(int(max(-1, min(1, x)) * 32767).to_bytes(2, "little", signed=True) for x in audio.samples))
 
 
+ALI_URL = "https://token-plan.cn-beijing.maas.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer"
+ALI_MODEL, ALI_VOICE = "qwen-audio-3.0-tts-plus", "longanhuan_v3.6"
+
+
+def ali_key():
+    """the owner's Aliyun Token Plan key (owner 15:08Z 'API key saved on c16'): study/.api_key/ali.md, gitignored, 0600.
+    Never printed.  Works ONLY on the token-plan host (MEASURED 15:11Z: dashscope.aliyuncs.com -> 401)."""
+    L = [l.strip() for l in (ROOT / ".api_key/ali.md").read_text().splitlines() if l.strip()]
+    return L[L.index("key:") + 1]
+
+
+def ali_tts(text, voice=ALI_VOICE, k=None):
+    """owner 15:18Z '女声G效果最好' (G = longanhuan_v3.6, Aliyun qwen-audio-3.0-tts-plus): -> mp3 bytes.
+    MEASURED 15:11-15:14Z: 56-185 chars in 3.8-7.5 s (API + OSS download); ASR round-trip CER 0.08 on the poem
+    explanation (Kokoro 0.22).  Only text the brain authors goes here -- never student data."""
+    import urllib.request
+    body = json.dumps({"model": ALI_MODEL, "input": {"text": text, "voice": voice, "format": "mp3", "sample_rate": 24000}}).encode()
+    req = urllib.request.Request(ALI_URL, body, {"Authorization": "Bearer " + (k or ali_key()), "Content-Type": "application/json"})
+    r = json.load(urllib.request.urlopen(req, timeout=120))
+    if "output" not in r:
+        raise SystemExit(f"tts: aliyun {r.get('code')} {r.get('message')}")
+    return urllib.request.urlopen(r["output"]["audio"]["url"], timeout=60).read()   # OSS link expires -> download now
+
+
+def lines_mode_ali(lines, voice=ALI_VOICE):
+    """same lab/tts/<sha1>.m4a + index.json contract as lines_mode; engine recorded per clip"""
+    out = ROOT / "lab/tts"; out.mkdir(parents=True, exist_ok=True)
+    idx_f = out / "index.json"; idx = json.loads(idx_f.read_text()) if idx_f.exists() else {}
+    k_ali, t0, n, secs = ali_key(), time.time(), 0, 0.0
+    for line in lines:
+        k = key(line); dst = out / f"{k}.m4a"
+        if dst.exists() and idx.get(k, {}).get("engine") == f"aliyun:{ALI_MODEL}:{voice}": continue
+        tmp = out / f"{k}.mp3"; tmp.write_bytes(ali_tts(line, voice, k_ali))
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(tmp), "-c:a", "aac", "-b:a", "64k", str(dst)], check=True)
+        tmp.unlink()
+        d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(dst)],
+                                 capture_output=True, text=True).stdout.strip() or 0)
+        idx[k] = {"text": line, "engine": f"aliyun:{ALI_MODEL}:{voice}", "lang": "zh", "seconds": round(d, 2)}; n += 1; secs += d
+    idx_f.write_text(json.dumps(idx, ensure_ascii=False, indent=1) + "\n")
+    print(f"tts: {n} new aliyun clips ({secs:.1f} s audio) in {time.time() - t0:.1f} s; index {len(idx)} -> {out}")
+
+
 def lines_mode(lines, sid, speed):
     """one clip per line -> lab/tts/<key>.m4a (AAC, ~10x smaller than wav; plays in iOS WebKit) + index.json"""
     out = ROOT / "lab/tts"; out.mkdir(parents=True, exist_ok=True)
@@ -72,11 +114,15 @@ def main():
     ap.add_argument("out", type=Path, nargs="?")
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--text"); g.add_argument("--file", type=Path); g.add_argument("--lines", type=Path)
+    ap.add_argument("--engine", choices=["ali", "kokoro"], default="ali",
+                    help="ali = Aliyun qwen-audio-3.0-tts-plus longanhuan_v3.6 (owner 15:18Z pick, default); kokoro = local Kokoro v1.1-zh")
+    ap.add_argument("--voice", default=ALI_VOICE)
     ap.add_argument("--sid", type=int, default=4, help="speaker id: 3-57 zh female, 58-102 zh male (default 4 = zf_002: lowest ASR round-trip error of 10 tried, 11:58Z)")
     ap.add_argument("--speed", type=float, default=1.0)
     a = ap.parse_args()
     if a.lines:
-        return lines_mode(json.loads(a.lines.read_text(encoding="utf-8")), a.sid, a.speed)
+        L = json.loads(a.lines.read_text(encoding="utf-8"))
+        return lines_mode_ali(L, a.voice) if a.engine == "ali" else lines_mode(L, a.sid, a.speed)
     text = a.text if a.text is not None else a.file.read_text(encoding="utf-8")
     a.out.mkdir(parents=True, exist_ok=True)
     tts, man, t0 = engine(), [], time.time()

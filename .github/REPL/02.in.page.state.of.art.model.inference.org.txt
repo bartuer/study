@@ -228,6 +228,15 @@
         record RTF, first-sentence latency, model size, licence, ASR round-trip CER.  A candidate needing a GPU is
         handed to plan 03 Phase D (Spark) with the same text set -- no duplicate bench there.
     :test_tool: one row per candidate in =fix.archive/07.zh.tts.quality.md= (RTF, CER, size, licence, GPU?).
+  - [X] V.4a owner chose the provider + account: Aliyun (14:37Z "preferably Aliyun, I have an account"); Token Plan
+        key saved on c16 15:08Z (=study/.api_key/=, gitignored, 0600).  MEASURED 15:11Z (c16_yiqine_2): only the
+        token-plan host works (dashscope.aliyuncs.com -> 401); TTS = POST .../api/v1/services/audio/tts/SpeechSynthesizer,
+        qwen-audio-3.0-tts-plus, 3.8-7.5 s per 56-185 chars (API + OSS download).
+  - [X] V.5a voice picked by ear: owner 15:18Z "女声G效果最好" = Aliyun qwen-audio-3.0-tts-plus voice longanhuan_v3.6.
+        bin/tts.py =--engine ali= (default) re-rendered the 21 Chinese lines (explain.html + zhread.html samples):
+        141 s audio in 61 s; ASR round-trip CER 0.146 (Kokoro poem explanation 0.22); index.json records the engine per
+        clip.  Pages unchanged (same lab/tts/<sha1>.m4a contract); headless 6/6 explain + 5/5 zhread from clips.
+        Remaining for V.5: the blind >= 4/5 A/B on the V.2 set (owner's 15:18Z pick was not blind).
   - [ ] V.4 cloud price check + one paid sample (owner-gated): Volcano Engine (Doubao TTS) and iFlytek "hyper-realistic" voices
         official price pages -> per-1k-character price, free tier, concurrency; estimate monthly cost for our use
         (lessons + passages, est. chars/month from lab/tts/index.json growth).  Render the V.2 set ONLY after the
