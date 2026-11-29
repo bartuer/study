@@ -17,9 +17,10 @@ button, select { font: inherit; padding: .6rem 1rem; border-radius: .6rem; }
 ol { columns: 2; }
 .split { display: flex; gap: 1.2rem; align-items: flex-start; } .main { flex: 1; min-width: 0; }
 .side { width: 12rem; border-left: 1px solid #8884; padding-left: 1rem; font-size: 1rem; }
-.side h3 { margin: .2rem 0; font-size: 1.1rem; } .side ul { list-style: none; padding: 0; margin: 0 0 .8rem; }
-.side li { padding: .15rem 0; } .side li.new { animation: in .3s ease-out; }
-@keyframes in { from { opacity: 0; transform: translateX(1rem); } }
+.side h3 { margin: .2rem 0 .5rem; font-size: 1rem; } .side ol { list-style: none; padding: 0; margin: 0; columns: 1; }
+.side li { padding: .3rem .4rem; border-radius: .4rem; cursor: pointer; display: flex; justify-content: space-between; gap: .4rem; }
+.side li.cur { outline: 2px solid #6b8cff; } .side li.todo { opacity: .5; } .side li small { opacity: .8; }
+.side li.ok b { color: #16a34a; } .side li.bad b { color: #dc2626; } .side li.bad { background: #dc262614; }
 body { max-width: 52rem; } [hidden] { display: none !important; }
 </style>
 <h1>语音识别（ASR）测试</h1>
@@ -28,7 +29,7 @@ body { max-width: 52rem; } [hidden] { display: none !important; }
 <label>你现在用的是：<select id="container">
 <option value="ipad-lark">飞书（iPad）</option><option value="ipad-safari">Safari（iPad）</option>
 <option value="ipad-wechat">微信（iPad）</option></select></label>
-<label><input type="checkbox" id="specOn" checked> 显示实时声谱（证明麦克风在录音）</label>
+<label><input type="checkbox" id="specOn"> 显示实时声谱（证明麦克风在录音；iPad 上可能干扰识别，默认关）</label>
 <div class="row"><button id="start">开始测试</button></div>
 <p><small>第一次会弹出麦克风权限，请点“允许”。录音不会上传，只上传识别对错和耗时。</small></p>
 </section>
@@ -40,8 +41,8 @@ body { max-width: 52rem; } [hidden] { display: none !important; }
 <div class="row"><button id="talk">开始说</button><button id="skip">跳过</button></div>
 </div>
 <aside class="side">
-<h3 class="ok">对 <span id="okN">0</span></h3><ul id="okList"></ul>
-<h3 class="bad">错 <span id="badN">0</span></h3><ul id="badList"></ul>
+<h3><span class="ok">对 <span id="okN">0</span></span> · <span class="bad">错 <span id="badN">0</span></span> · 剩 <span id="leftN">20</span></h3>
+<ol id="wl"></ol><small>点任意一个词（特别是红色 ✗）可以回去重读</small>
 </aside></div>
 </section>
 <section id="done" hidden>
@@ -58,11 +59,34 @@ const $ = id => document.getElementById(id);
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 const ua = navigator.userAgent;
 $("container").value = /MicroMessenger/i.test(ua) ? "ipad-wechat" : /Lark|Feishu/i.test(ua) ? "ipad-lark" : "ipad-lark";
-let index = 0, samples = [];
+// u4 07:13Z: the list must show every word live (green ✓ / red ✗) and a tap goes back to re-read a wrong one.
+// results[i]: undefined = not yet, null = skipped, {actual, ok, latency, tries} = last attempt.
+let index = 0, results = [], retries = 0;
+const scored = () => results.filter(Boolean);
 const norm = s => s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 function status(t) { $("status").textContent = t; }
+function drawList() {
+  const s = scored(), ok = s.filter(x => x.ok).length;
+  $("okN").textContent = ok; $("badN").textContent = s.length - ok;
+  $("leftN").textContent = words.length - results.filter(x => x !== undefined).length;
+  $("wl").replaceChildren(...words.map((w, i) => {
+    const r = results[i], li = document.createElement("li");
+    li.className = (r ? (r.ok ? "ok" : "bad") : "todo") + (i === index && !$("play").hidden ? " cur" : "");
+    li.innerHTML = "<span></span><b></b>";
+    li.firstChild.textContent = r && !r.ok ? `${w} → ${r.actual}` : w;
+    li.lastChild.textContent = r ? (r.ok ? "✓" : "✗") : r === null ? "跳过" : "·";
+    li.onclick = () => goTo(i);
+    return li;
+  }));
+}
+function goTo(i) {                      // tap a word -> read it again (the tap is also the gesture iOS needs)
+  if ($("play").hidden) { $("done").hidden = true; $("play").hidden = false; document.querySelector(".split").append(document.querySelector(".side")); }
+  if (results[i]) retries++;
+  index = i; shownAt = performance.now(); lastText = ""; show();
+  if (!running) talk();
+}
 function show() {
-  $("progress").textContent = `第 ${index + 1} / ${words.length} 个`;
+  $("progress").textContent = `第 ${index + 1} / ${words.length} 个`; drawList();
   $("word").textContent = words[index]; $("heard").textContent = ""; $("talk").disabled = false;
 }
 // u4 06:57Z "only the first one succeeds" + 06:59Z "can't it detect voice automatically?": iOS WebKit
@@ -104,10 +128,10 @@ async function startSpectrum() {
   } catch (error) { $("level").textContent = `无法显示声谱（${error.name}），识别测试照常进行。`; spec = { error: error.name }; }
 }
 function stopSpectrum() {
-  if (!spec || spec.error) return;
+  if (!spec || spec.error || !spec.stream) return;
   cancelAnimationFrame(spec.raf); spec.stream.getTracks().forEach(t => t.stop()); spec.ctx.close();
 }
-let rec = null, running = false, shownAt = 0, lastText = "", restarts = 0;
+let rec = null, running = false, shownAt = 0, lastText = "", restarts = 0, heardAny = false, watchdog = 0;
 function score(text, final, key) {
   if (!running || index >= words.length) return;
   const t = text.trim(); if (!t) return;
@@ -116,17 +140,11 @@ function score(text, final, key) {
   const ok = norm(last) === norm(words[index]) || norm(t) === norm(words[index]);
   if (!ok && !final) return;               // wait for the final result unless the interim already matches
   if (key === lastText) return; lastText = key;   // one result slot scores once (interim match, then its final)
-  samples.push({ expected: words[index], actual: last, latency: performance.now() - shownAt, ok });
-  addLive(words[index], last, ok);
+  results[index] = { actual: last, latency: performance.now() - shownAt, ok, tries: (results[index]?.tries || 0) + 1 };
+  heardAny = true; drawList();
   $("heard").innerHTML = `听到：<span class="${ok ? "ok" : "bad"}"></span>`;
   $("heard").lastChild.textContent = last + (ok ? " ✓" : " ✗");
   setTimeout(next, 600);
-}
-function tally() { $("okN").textContent = $("okList").children.length; $("badN").textContent = $("badList").children.length; }
-function addLive(expected, heard, ok) {   // u4 07:07Z: right and wrong appended one by one in a side list
-  const li = document.createElement("li"); li.className = "new";
-  li.textContent = ok ? expected : `${expected} → ${heard}`;
-  $(ok ? "okList" : "badList").prepend(li); tally();
 }
 function startRec() {
   rec = new Recognition();
@@ -141,25 +159,36 @@ async function talk() {
   if (running) return; running = true; $("talk").disabled = true; shownAt = performance.now();
   status("正在听…直接一个接一个读出屏幕上的单词，不用再点按钮");
   await startSpectrum();
+  // u4 07:13Z "only 0 0": nothing was recognized.  If 10 s pass with no word scored, say so instead of sitting at 0.
+  clearTimeout(watchdog); heardAny = false;
+  watchdog = setTimeout(() => { if (running && !heardAny) status(spec && !spec.error
+    ? "10 秒没有识别到任何词：声谱和识别同时用麦克风可能互相干扰。请点“再测一次”，关掉声谱后重试。"
+    : "10 秒没有识别到任何词：请确认已允许麦克风，并大声读出屏幕上的单词。"); }, 10000);
   try { startRec(); } catch (error) { running = false; status(`识别出错（${error.message}），请再点“开始说”。`); $("talk").disabled = false; }
 }
-function next() { index++; shownAt = performance.now();
-  if (index < words.length) { show(); if (running) $("talk").disabled = true; } else finish(); }
+function next() {                      // the next word not yet tried (after the current one, then from the top)
+  const order = [...words.keys()].slice(index + 1).concat([...words.keys()].slice(0, index + 1));
+  const j = order.find(i => results[i] === undefined);
+  shownAt = performance.now(); lastText = "";
+  if (j === undefined) { finish(); return; }
+  index = j; show(); if (running) $("talk").disabled = true;
+}
 async function finish() {
-  running = false; try { rec && rec.stop(); } catch {}
-  stopSpectrum();
-  $("play").hidden = true; $("done").hidden = false;
+  running = false; clearTimeout(watchdog); try { rec && rec.stop(); } catch {}
+  stopSpectrum(); spec = spec && spec.error ? spec : spec && { peak: spec.peak };
+  const samples = words.map((w, i) => results[i] && { expected: w, ...results[i] }).filter(Boolean);
   const ok = samples.filter(s => s.ok).length;
   $("score").textContent = `认对 ${ok} / ${words.length} 个（跳过 ${words.length - samples.length} 个）`;
-  $("list").replaceChildren(...samples.map(s => { const li = document.createElement("li");
-    li.className = s.ok ? "ok" : "bad"; li.textContent = `${s.expected} → ${s.actual}`; return li; }));
+  $("list").replaceChildren(); $("play").hidden = true; $("done").hidden = false;
+  $("done").insertBefore(document.querySelector(".side"), $("list")); drawList();
   const lat = samples.map(s => s.latency).filter(v => v !== null).slice(1);
   // Same report shape as bench.html (kind=runtime, task=asr, runtime=native); no transcripts or audio uploaded.
   const report = { kind: "runtime", page: "lab/asr", timestamp: new Date().toISOString(), container: $("container").value,
     userAgent: ua, platform: navigator.platform, maxTouchPoints: navigator.maxTouchPoints, task: "asr", runtime: "native",
     model: "browser-en-US", device: "browser", test_set: "public-smoke", offline: !navigator.onLine, input_mode: "live",
-    latency_basis: "word-shown-to-result", session: "continuous", restarts, spectrum: $("specOn").checked ? (spec?.error ? "error:" + spec.error : "on") : "off",
+    latency_basis: "word-shown-to-result", session: "continuous", restarts, retries, spectrum: $("specOn").checked ? (spec?.error ? "error:" + spec.error : "on") : "off",
     mic_peak_db: spec && !spec.error ? Math.round(spec.peak) : null, status: "complete",
+    first_try_correct: samples.filter(s => s.ok && s.tries === 1).length,
     metrics: { samples: samples.length, skipped: words.length - samples.length, correct: ok,
       steady_samples: lat.length, p50_ms: percentile(lat, .5), p95_ms: percentile(lat, .95),
       wer: errorRate(samples.map(s => [s.expected, s.actual])) } };
@@ -169,10 +198,11 @@ async function finish() {
 }
 $("start").onclick = () => {
   if (!Recognition) { status("这个浏览器不支持语音识别（没有 SpeechRecognition）。请截图发到群里，这本身就是测试结果。"); return; }
-  index = 0; samples = []; $("okList").replaceChildren(); $("badList").replaceChildren(); tally(); $("setup").hidden = true; $("done").hidden = true; $("play").hidden = false; show();
+  index = 0; results = []; retries = 0; $("setup").hidden = true; $("done").hidden = true; $("play").hidden = false;
+  document.querySelector(".split").append(document.querySelector(".side")); show();
 };
 $("talk").onclick = talk;
-$("skip").onclick = () => next();
+$("skip").onclick = () => { if (results[index] === undefined) results[index] = null; drawList(); next(); };
 $("again").onclick = () => { $("done").hidden = true; $("setup").hidden = false; status(""); };
 </script>
 </html>
