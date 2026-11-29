@@ -260,13 +260,15 @@
     :test_tool: gen 50-word deck -> open on iPad Safari via the Lark group -> 50 cards in one session, share
       -> 50 lines in yqe; measure: swipe-to-next-card latency (performance.now) p95 < 50 ms; TTS works offline.
 
-* TODO Phase D -- next challenge loop [0/3]
+* DONE Phase D -- next challenge loop [3/3]
   :after: A
-  - [ ] D.0 =bin/next.py --summary <student> [deck]=: the < 2 KB LLM input (see LLM handling).
-  - [ ] D.1 =bin/next.py <student> <deck> [-n 20]=: duckdb over attempts: per item last result, streak, last ts;
+  - [X] D.0 =bin/next.py --summary <student> [deck]=: the < 2 KB LLM input (see LLM handling).
+  - [X] D.1 =bin/next.py <student> <deck> [-n 20]=: duckdb over attempts: per item last result, streak, last ts;
         pick missed first, then due (Leitner boxes 1/2/4/8 days), skip streak >= 3; emit data.json for gen.py.
     :test_tool: on the C.4 sample, an item answered correct 3x in a row is absent from the next set; query < 2 s.
-  - [ ] D.2 Lark one-question mode: the pool sends next.py's top item as a text question; the reply is graded
+    DONE 06:05Z (worker c15_01_b72202): study 09b3c23+e37c711, chathook fd440df.  Orchestrator re-run: test_next 7/7,
+      mastered_absent PASS, query 0.07-0.26 s; Lark grade->record push_rc=0.  Real student loop = Phase Z.
+  - [X] D.2 Lark one-question mode: the pool sends next.py's top item as a text question; the reply is graded
         by exact/normalized match and recorded (=source:"lark"=).
 
 * TODO Phase E -- dev channels [0/1]

@@ -77,11 +77,14 @@
 
 * TODO Phase A -- dev URL (devtunnel -> c16 lab server) [0/3]
   :needs: {"tier":"wsl","box":"c16","lane":"ghe"}
-  - [ ] A.1 =lab/serve.py= (COOP/COEP, POST /report) + =lab/index.html= listing the pages.
-  - [ ] A.2 devtunnel on c16: copy the dl binary + chhk-devtunnel-host.sh pattern (new tunnel =study-lab=,
+  - [X] A.1 =lab/serve.py= (COOP/COEP, POST /report) + =lab/index.html= listing the pages.
+  - [X] A.2 devtunnel on c16: copy the dl binary + chhk-devtunnel-host.sh pattern (new tunnel =study-lab=,
         anonymous read access, port 8088); systemd unit so it survives reboot.
     :test_tool: from the Mac: open https://<study-lab>.devtunnels.ms/lab/ in Chrome and Safari ->
       =self.crossOriginIsolated === true= shown on the page; a POST /report row appears on c16.
+    DONE 06:05Z (worker c16_02_d2cc6e): study 1fb1d17, fix.archive/05.study-lab-dev-url.md.  URL
+      https://2td98m2q-8088.jpe1.devtunnels.ms/lab/ (orchestrator GET 200).  Real iPad (Lark) report 06:04:21Z:
+      crossOriginIsolated=true, SharedArrayBuffer=true.  Mac browsers not yet opened (optional for A).
   - [ ] A.3 Test-page delivery (owner 2026-11-29T05:50Z): every test page URL goes to the Feishu study group
         (oc_f1e9.., chathook =bin/feishu.mjs send --chat <group> --md "<title>: <url>"=) so it opens in the iPad
         Lark in-app browser (HTML5); NOT to the Mac.  The Mac stays a manual dev loop only.
