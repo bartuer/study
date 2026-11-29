@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Serve the study lab and collect browser measurements."""
+
+import argparse
+from datetime import datetime, timezone
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import threading
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORT_LOCK = threading.Lock()
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def list_directory(self, path):
+        self.send_error(404)
+        return None
+
+    def end_headers(self):
+        self.send_header("Cross-Origin-Opener-Policy", "same-origin")
+        self.send_header("Cross-Origin-Embedder-Policy", "require-corp")
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+    def send_head(self):
+        path = unquote(urlsplit(self.path).path)
+        target = (Path(self.directory) / path.lstrip("/")).resolve()
+        root = Path(self.directory).resolve()
+        if (not target.is_relative_to(root)
+                or any(part.startswith(".") for part in Path(path).parts)
+                or target.is_relative_to(root / "lab" / "reports")):
+            self.send_error(404)
+            return None
+        return super().send_head()
+
+    def do_POST(self):
+        if urlsplit(self.path).path != "/report":
+            self.send_error(404)
+            return
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= 1024 * 1024:
+                self.send_error(413)
+                return
+            report = json.loads(self.rfile.read(length))
+            if not isinstance(report, dict):
+                raise ValueError("report must be an object")
+        except (ValueError, UnicodeDecodeError):
+            self.send_error(400)
+            return
+        now = datetime.now(timezone.utc)
+        row = {"received_at": now.isoformat(), "report": report}
+        folder = Path(self.directory) / "lab" / "reports"
+        with REPORT_LOCK:
+            folder.mkdir(parents=True, exist_ok=True)
+            with (folder / f"{now:%Y-%m-%d}.jsonl").open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps(row, ensure_ascii=True) + "\n")
+        body = b'{"ok":true}\n'
+        self.send_response(201)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=8088)
+    args = parser.parse_args()
+    server = ThreadingHTTPServer(
+        ("127.0.0.1", args.port), partial(Handler, directory=str(ROOT)))
+    print(f"Study lab: http://127.0.0.1:{args.port}/lab/", flush=True)
+    server.serve_forever()

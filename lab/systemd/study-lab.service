@@ -1,0 +1,12 @@
+[Unit]
+Description=Study browser lab
+After=network.target
+
+[Service]
+WorkingDirectory=/workspace/study
+ExecStart=/usr/bin/python3 /workspace/study/lab/serve.py
+Restart=on-failure
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

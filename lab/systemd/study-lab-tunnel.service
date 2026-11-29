@@ -1,0 +1,16 @@
+[Unit]
+Description=Study lab HTTPS dev tunnel
+Wants=network-online.target
+Requires=study-lab.service
+After=network-online.target study-lab.service
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=/workspace/study
+Environment=PATH=/usr/local/nvm/versions/node/v24.14.0/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 /workspace/study/lab/tunnel.py
+Restart=always
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

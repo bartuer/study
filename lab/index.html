@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study lab</title>
+<style>
+body { font: 18px system-ui; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+<h1>Study lab</h1>
+<p>This page automatically sends its browser capabilities to the lab server.</p>
+<pre id="status" role="status">Checking browser...</pre>
+<button id="send" type="button">Send measurement again</button>
+<h2>Test pages</h2>
+<ul>
+  <li><a href="probe.html">Foundation capability probe</a> (Phase B)</li>
+  <li><a href="bench.html">Runtime benchmark</a> (Phase C)</li>
+</ul>
+<script>
+const report = {
+  page: "lab/index",
+  userAgent: navigator.userAgent,
+  platform: navigator.platform,
+  maxTouchPoints: navigator.maxTouchPoints,
+  secureContext: self.isSecureContext,
+  crossOriginIsolated: self.crossOriginIsolated,
+  sharedArrayBuffer: typeof SharedArrayBuffer !== "undefined",
+  timestamp: new Date().toISOString()
+};
+const status = document.getElementById("status");
+async function send() {
+  status.textContent = JSON.stringify(report, null, 2) + "\nSending report...";
+  try {
+    const response = await fetch("/report", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(report)
+    });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    status.textContent = JSON.stringify(report, null, 2) + "\nReport saved on c16.";
+  } catch (error) {
+    status.textContent = JSON.stringify(report, null, 2) + "\nReport failed: " + error.message;
+  }
+}
+document.getElementById("send").addEventListener("click", send);
+send();
+</script>
+</html>
