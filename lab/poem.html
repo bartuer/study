@@ -126,7 +126,9 @@ function go() {
 function hint() {                        // reveal the next not-yet-recited line
   const { st } = align(); let k = 0;
   for (const line of poem.l) { const n = han(line).length;
-    if (st.slice(k, k + n).some(v => v !== "ok")) { for (let j = k; j < k + n; j++) if (st[j] !== "ok") state[j] = "hint"; hints++; break; }
+    // u4 07:33Z "hint works only once": a line already hinted is "hint", not "ok", so the old test re-picked it
+    // forever.  Skip lines with nothing left to reveal (every char is ok or already hinted).
+    if (st.slice(k, k + n).some(v => v !== "ok" && v !== "hint")) { for (let j = k; j < k + n; j++) if (st[j] !== "ok") state[j] = "hint"; hints++; break; }
     k += n; }
   update();
 }
