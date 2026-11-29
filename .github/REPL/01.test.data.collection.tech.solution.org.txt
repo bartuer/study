@@ -207,7 +207,7 @@
    #+end_src
    - =item= is the stable key the next-challenge loop groups on; =raw= is optional (LFS path).
 
-* TODO Phase A -- data repo + record contract [2/4]
+* DONE Phase A -- data repo + record contract [4/4]
   - [X] A.1 privacy gate for the data repo.
     :interrupt_TAKEN_AND_CLOSED:
     :USER_VERBATIM_2026-11-29T05:08Z: "private data repo can be setup to ardincubation ADO name yqe, study is system at
@@ -217,10 +217,13 @@
     DONE 2026-11-29T05:10Z: repo created via ADO REST, cloned at /workspace/yqe.
   - [X] A.2 init yqe: =.gitattributes= LFS for =raw/**= + media extensions, =attempts/=, =graded/=, README.
     DONE: yqe master 7357d3f pushed (ls-remote HEAD = 7357d3f).
-    - [ ] A.2b roll the yqe clone to all boxes that serve study (same as the study roll by c16_yiqine_2).
-  - [ ] A.3 =bin/record.py= (in study): append one validated line (schema check, ulid, ts) + =git add/commit/push=
+    - [X] A.2b roll the yqe clone to all boxes that serve study (same as the study roll by c16_yiqine_2).
+      DONE 05:33Z: 31/31 boxes /workspace/yqe HEAD 7357d3f (ADO via fleet credential helper).  Also: GitHub ssh
+      Host entry (140.82.112.3, nx.rsa) added on 30 boxes; study main pulled 31/31 = 6312645.
+  - [X] A.3 =bin/record.py= (in study): append one validated line (schema check, ulid, ts) + =git add/commit/push=
         with a retry-on-rebase loop (copy askbench ae-sync.sh 5-try pattern).
     :test_tool: =python3 bin/record.py --selftest= -> 2 lines appended, 1 bad line rejected, push rc 0.
+    DONE: 6312645 (worker c16_01_b5f67d); re-run by the orchestrator 05:31Z: appended=2 rejected=1 push_rc=0 PASS.
 
 * TODO Phase B -- PDF photo -> agentic grade -> records [0/2]
   :after: A
