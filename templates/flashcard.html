@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Study cards</title>
+<style>
+:root{color-scheme:dark;font:20px system-ui;background:#111827;color:#f9fafb}
+body{margin:0;min-height:100svh;display:grid;place-items:center}
+main{width:min(90vw,700px);padding:24px 0}button,input{font:inherit;padding:14px;border-radius:12px;border:1px solid #64748b}
+button{background:#24324a;color:inherit;cursor:pointer;min-height:48px}button:focus-visible,input:focus-visible{outline:3px solid #38bdf8}
+button:disabled{opacity:.5}header,.actions{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+#stage{position:relative;perspective:1000px;margin:24px 0}
+#scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#card{position:relative;min-height:260px;padding:32px;border-radius:24px;border:1px solid #64748b;background:#1e293bee;touch-action:pan-y;user-select:none;transform-style:preserve-3d}
+#card.revealed{animation:flip .22s ease-out}#card h1{font-size:clamp(30px,6vw,56px);overflow-wrap:anywhere}
+#choices{display:grid;gap:10px;margin-top:20px}#answer{color:#86efac}#media{max-width:100%;max-height:180px}
+#status{min-height:1.5em;color:#cbd5e1}input{width:100%;box-sizing:border-box;background:#111827;color:inherit}
+[hidden]{display:none!important}@keyframes flip{from{transform:rotateY(-12deg)}to{transform:rotateY(0)}}
+@media(prefers-reduced-motion:reduce){#card.revealed{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header><strong id="title">Study cards</strong><span id="progress"></span></header>
+<section id="play">
+<div id="stage"><canvas id="scene" aria-hidden="true"></canvas>
+<article id="card" tabindex="0" role="button" aria-label="Reveal card. Swipe right for knew, left for missed. Hold to hear.">
+<h1 id="prompt"></h1><img id="media" alt="Card illustration" hidden>
+<p id="hint"></p><p id="answer" hidden></p><p id="example" hidden></p>
+</article></div>
+<div id="choices"></div>
+<form id="typing" hidden><label for="response">Your answer</label><input id="response" autocomplete="off"><button>Check answer</button></form>
+<div class="actions"><button id="reveal">Reveal</button><button id="missed">Missed</button><button id="knew">Knew</button><button id="speak">Hear word</button><button id="mic" hidden>Speak answer</button></div>
+</section>
+<section id="finish" hidden><h1>Session complete</h1><p id="summary"></p><button id="send">Send result</button><button id="download">Download result</button></section>
+<p id="status" role="status" aria-live="polite"></p>
+</main>
+<script type="application/json" id="deck">__STUDY_DECK_JSON__</script>
+<script>
+"use strict";
+const deck = JSON.parse(document.getElementById("deck").textContent);
+const el = id => document.getElementById(id);
+const attempts = [], swipeMs = [], frameMs = [];
+let index = 0, started = 0, gesture = null, recognition = null, recognitionIndex = -1, audio = null;
+const normalize = value => value.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
+const percentile = values => values.length ? [...values].sort((a,b)=>a-b)[Math.ceil(values.length*.95)-1] : null;
+function ulid() {
+  const alphabet = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  let time = BigInt(Date.now()), random = crypto.getRandomValues(new Uint8Array(10)), number = 0n;
+  for (const byte of random) number = (number << 8n) | BigInt(byte);
+  number |= time << 80n;
+  let result = "";
+  for (let i=0;i<26;i++) { result = alphabet[Number(number & 31n)] + result; number >>= 5n; }
+  return result;
+}
+function stopAudio() {
+  if (audio) { audio.pause(); audio = null; }
+  if (window.speechSynthesis) speechSynthesis.cancel();
+}
+function hear() {
+  if (index >= deck.items.length) return;
+  stopAudio();
+  const item = deck.items[index];
+  if (item.audio) {
+    audio = new Audio(item.audio);
+    audio.play().catch(() => { el("status").textContent = "Audio unavailable. Try Hear word again."; });
+  } else if (window.speechSynthesis && window.SpeechSynthesisUtterance) {
+    const utterance = new SpeechSynthesisUtterance(item.prompt);
+    utterance.lang = deck.lang || "en";
+    const voices = speechSynthesis.getVoices();
+    const local = voices.find(v => v.localService && v.lang.toLowerCase().startsWith(utterance.lang.toLowerCase()));
+    if (local) utterance.voice = local;
+    utterance.onerror = () => { el("status").textContent = "Speech unavailable. Offline speech requires a downloaded device voice."; };
+    speechSynthesis.speak(utterance);
+  } else el("status").textContent = "Speech is unavailable in this browser.";
+}
+function reveal() {
+  if (index >= deck.items.length) return;
+  el("answer").hidden = false; el("example").hidden = false;
+  el("card").classList.add("revealed");
+}
+function render() {
+  el("progress").textContent = `${index} / ${deck.items.length}`;
+  if (index === deck.items.length) {
+    el("play").hidden = true; el("finish").hidden = false;
+    const correct = attempts.filter(a=>a.correct).length;
+    el("summary").textContent = `${correct} knew / ${attempts.length-correct} missed. ${attempts.length} answers ready to send.`;
+    el("send").focus();
+    return;
+  }
+  const item = deck.items[index];
+  el("prompt").textContent = item.prompt; el("hint").textContent = item.hint || "";
+  el("answer").textContent = item.expected; el("example").textContent = item.example || "";
+  el("answer").hidden = true; el("example").hidden = true; el("card").classList.remove("revealed");
+  el("media").hidden = !item.media;
+  if (item.media) el("media").src = item.media;
+  el("choices").replaceChildren();
+  if (deck.mode === "choice") for (const choice of item.choices) {
+    const button = document.createElement("button"); button.textContent = choice;
+    button.onclick = event => submit(choice, normalize(choice) === normalize(item.expected), event.pointerType === "pen" ? "pen" : "touch");
+    el("choices").append(button);
+  }
+  el("typing").hidden = !["spell","speak"].includes(deck.mode); el("response").value = "";
+  for (const id of ["reveal","knew","missed"]) el(id).hidden = deck.mode !== "flip";
+  started = performance.now();
+}
+function submit(answer, correct, input="touch", swipeStarted=null) {
+  if (index >= deck.items.length) return;
+  stopAudio();
+  if (recognition && recognitionIndex >= 0) { recognitionIndex = -1; recognition.abort(); }
+  const item = deck.items[index];
+  attempts.push({id:ulid(),ts:new Date().toISOString(),student:deck.student,source:"html",deck:deck.deck,
+    item:item.item,prompt:item.prompt,answer,expected:item.expected,correct,score:correct?1:0,max:1,
+    ms:Math.max(0,Math.round(performance.now()-started)),input,grader:"auto"});
+  index++; render(); animateScene();
+  if (swipeStarted !== null) requestAnimationFrame(() => swipeMs.push(performance.now()-swipeStarted));
+}
+el("title").textContent = deck.deck;
+el("reveal").onclick = reveal;
+el("knew").onclick = event => submit(deck.items[index].expected,true,event.pointerType === "pen" ? "pen" : "touch");
+el("missed").onclick = event => submit("",false,event.pointerType === "pen" ? "pen" : "touch");
+el("speak").onclick = hear;
+el("typing").onsubmit = event => { event.preventDefault(); const answer=el("response").value; submit(answer,normalize(answer)===normalize(deck.items[index].expected),"text"); };
+el("card").onkeydown = event => {
+  if (deck.mode !== "flip") return;
+  if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); submit(event.key==="ArrowRight"?deck.items[index].expected:"",event.key==="ArrowRight"); }
+  else if (event.key === " " || event.key === "Enter") { event.preventDefault(); reveal(); }
+};
+el("card").onpointerdown = event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  gesture = {id:event.pointerId,x:event.clientX,y:event.clientY,ts:performance.now(),input:event.pointerType==="pen"?"pen":"touch",index};
+  el("card").setPointerCapture(event.pointerId);
+};
+el("card").onpointercancel = () => { gesture = null; };
+el("card").onpointerup = event => {
+  if (!gesture || event.pointerId !== gesture.id) return;
+  const g=gesture; gesture=null;
+  if (g.index !== index) return;
+  const dx=event.clientX-g.x, dy=event.clientY-g.y;
+  if (Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy) && deck.mode==="flip") submit(dx>0?deck.items[index].expected:"",dx>0,g.input,performance.now());
+  else if (Math.abs(dx)<15 && Math.abs(dy)<15) {
+    if (performance.now()-g.ts>=500) hear(); else if (deck.mode==="flip") reveal();
+  }
+};
+const Recognizer = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (Recognizer && ["speak","spell"].includes(deck.mode)) {
+  el("mic").hidden=false;
+  el("mic").onclick=()=>{
+    if (recognitionIndex>=0) return;
+    recognition=new Recognizer(); recognition.lang=deck.lang || "en"; recognition.interimResults=false;
+    recognitionIndex=index; el("mic").disabled=true; el("status").textContent="Listening...";
+    recognition.onresult=event=>{
+      if (recognitionIndex!==index) return;
+      const text=event.results[0][0].transcript;
+      submit(text,normalize(text)===normalize(deck.items[index].expected),"voice");
+      el("status").textContent="";
+    };
+    recognition.onerror=event=>{ el("status").textContent=`Speech recognition unavailable (${event.error}); type your answer instead.`; };
+    recognition.onend=()=>{ recognitionIndex=-1; el("mic").disabled=false; };
+    try { recognition.start(); } catch (error) { recognitionIndex=-1; el("mic").disabled=false; el("status").textContent="Microphone unavailable; type your answer instead."; }
+  };
+}
+function resultFile() {
+  const payload={attempts,metrics:{swipe_p95_ms:percentile(swipeMs),frame_p95_ms:percentile(frameMs),renderer}};
+  return new File([JSON.stringify(payload)],deck.send?.name || "study.result.json",{type:"application/json"});
+}
+function download() {
+  const url=URL.createObjectURL(resultFile()), link=document.createElement("a");
+  link.href=url; link.download=deck.send?.name || "study.result.json"; link.click();
+  requestAnimationFrame(()=>URL.revokeObjectURL(url));
+  el("status").textContent="Upload the downloaded result file to your study chat.";
+}
+el("download").onclick=download;
+el("send").onclick=async()=>{
+  const file=resultFile();
+  if (!navigator.share || !navigator.canShare || !navigator.canShare({files:[file]})) { download(); return; }
+  try { await navigator.share({files:[file],title:"Study result"}); el("status").textContent="Shared. Your study chat will confirm recording."; }
+  catch (error) { el("status").textContent=error.name==="AbortError"?"Share cancelled. Your answers are still here.":"Share failed. Download the result and upload it to your chat."; }
+};
+let renderer="css-3d", animateScene=()=>{};
+function initScene() {
+  if (deck.fx?.webgl===false || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const canvas=el("scene"), gl=canvas.getContext("webgl2");
+  if (!gl) return;
+  function shader(type,source) {
+    const s=gl.createShader(type); gl.shaderSource(s,source); gl.compileShader(s);
+    if (!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw Error("shader");
+    return s;
+  }
+  try {
+    const program=gl.createProgram();
+    gl.attachShader(program,shader(gl.VERTEX_SHADER,`#version 300 es
+    uniform float phase;
+    const vec2 p[6]=vec2[6](vec2(-.98,-.98),vec2(.98,-.98),vec2(-.98,.98),vec2(-.98,.98),vec2(.98,-.98),vec2(.98,.98));
+    void main(){
+      vec2 v;
+      if(gl_VertexID<6){v=p[gl_VertexID];v.x*=cos(phase)*.08+.92;}
+      else{float a=float(gl_VertexID-6)*.2618;v=vec2(cos(a),sin(a))*(.3+phase*.2);gl_PointSize=5.;}
+      gl_Position=vec4(v,0,1);
+    }`));
+    gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`#version 300 es
+    precision mediump float;uniform float glow;out vec4 color;
+    void main(){color=vec4(.15,.55+glow*.3,.8,.9);}`));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error("link");
+    gl.useProgram(program);
+    const phase=gl.getUniformLocation(program,"phase"), glow=gl.getUniformLocation(program,"glow");
+    let since=null, last=null, pending=false;
+    function draw(ts) {
+      if (since===null) since=ts;
+      if (last!==null && frameMs.length<2000) frameMs.push(ts-last);
+      last=ts;
+      const width=Math.round(canvas.clientWidth*devicePixelRatio),height=Math.round(canvas.clientHeight*devicePixelRatio);
+      if(canvas.width!==width || canvas.height!==height){canvas.width=width;canvas.height=height;}
+      gl.viewport(0,0,canvas.width,canvas.height); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(phase,(ts-since)/220*Math.PI); gl.uniform1f(glow,attempts.at(-1)?.correct?1:0); gl.drawArrays(gl.TRIANGLES,0,6);
+      if(attempts.at(-1)?.correct)gl.drawArrays(gl.POINTS,6,24);
+      if (ts-since<220) requestAnimationFrame(draw); else pending=false;
+    }
+    const animate=()=>{if (!pending) {pending=true; since=null;last=null;requestAnimationFrame(draw);}};
+    animateScene=animate;
+    canvas.addEventListener("webglcontextlost",event=>{event.preventDefault();renderer="css-3d";canvas.hidden=true;});
+    el("card").addEventListener("animationstart",animate); window.addEventListener("resize",animate);
+    renderer="webgl2"; animate();
+  } catch (error) { canvas.hidden=true; }
+}
+render(); initScene();
+</script>
+</body>
+</html>

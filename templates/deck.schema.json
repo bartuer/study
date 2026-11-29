@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Study flashcard deck",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["deck", "student", "mode", "items"],
+  "properties": {
+    "deck": {"type": "string", "minLength": 1},
+    "student": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$"},
+    "mode": {"type": "string", "enum": ["flip", "choice", "spell", "speak"]},
+    "lang": {"type": "string", "minLength": 1},
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item", "prompt", "expected"],
+        "properties": {
+          "item": {"type": "string", "minLength": 1},
+          "prompt": {"type": "string", "minLength": 1},
+          "expected": {"type": "string", "minLength": 1},
+          "choices": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+          "hint": {"type": "string"},
+          "example": {"type": "string"},
+          "audio": {"type": ["string", "null"], "pattern": "^data:audio/"},
+          "media": {"type": ["string", "null"], "pattern": "^data:image/"}
+        }
+      }
+    },
+    "fx": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"webgl": {"type": "boolean"}, "sound": {"type": "boolean"}}
+    },
+    "send": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "chat": {"type": "string", "enum": ["lark", "wx"]},
+        "name": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+\\.result\\.json$"}
+      }
+    }
+  }
+}

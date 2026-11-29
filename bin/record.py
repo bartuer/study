@@ -163,12 +163,35 @@ def main(argv):
     ap.add_argument("--msg")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--live", action="store_true")
+    ap.add_argument("--result-json", action="store_true",
+                    help="read an HTML session result object; validate the entire batch before writing")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest(a.live)
     lines = []
+    result_ids = set()
     for f in a.files or ["-"]:
-        lines += (sys.stdin if f == "-" else open(f, encoding="utf-8")).read().splitlines()
+        text = (sys.stdin if f == "-" else open(f, encoding="utf-8")).read()
+        if a.result_json:
+            try:
+                batch = json.loads(text)
+                attempts = batch["attempts"]
+                if not isinstance(attempts, list) or not attempts:
+                    raise ValueError("attempts must be a nonempty array")
+                for attempt in attempts:
+                    validated, error = validate(attempt)
+                    if error:
+                        raise ValueError(error)
+                    if (validated.get("source") != "html" or validated.get("grader") != "auto"
+                            or not attempt.get("id") or attempt["id"] in result_ids):
+                        raise ValueError("HTML results need unique existing IDs and grader=auto")
+                    result_ids.add(attempt["id"])
+                    lines.append(json.dumps(validated, allow_nan=False))
+            except (ValueError, TypeError, KeyError) as error:
+                print(f"record: REJECT result: {error}", file=sys.stderr)
+                return 3
+        else:
+            lines += text.splitlines()
     good, bad, rc = record(lines, a.repo, a.msg)
     for n, err in bad:
         print(f"record: REJECT line {n}: {err}", file=sys.stderr)
