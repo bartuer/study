@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中文朗读</title>
+<!-- owner 11:01Z "generate a Chinese read-aloud page for me to try".  Device speechSynthesis (no server, no model).
+     Measured 10:56-10:57 (lab/voices reports, Lark + Safari): WebKit exposes only the compact zh voices 婷婷 zh-CN /
+     美嘉 zh-TW / 善怡 yue-HK -- the enhanced 黎溯/李牧/莉莉 downloaded in Settings are not offered to web pages.
+     So this page makes the compact voice sound as natural as it can: it speaks ONE sentence at a time (natural
+     pauses at 。！？；), highlights the sentence being read, and lets you tune rate/pitch and pick any zh voice the
+     page can see (lab/voice.js picks the best tier automatically if an enhanced one ever appears).
+     Tap a sentence to read from there.  Report: voice name/tier + rate/pitch + timings only, no text. -->
+<style>
+:root { color-scheme: light dark; }
+body { font: 20px system-ui; max-width: 46rem; margin: .5rem auto; padding: 0 1rem; line-height: 1.5; }
+h1 { font-size: 1.35rem; margin: .2rem 0; text-align: center; }
+button, select { font: inherit; padding: .5rem 1rem; border-radius: .6rem; }
+.row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; justify-content: center; margin: .5rem 0; }
+label.s { display: flex; gap: .4rem; align-items: center; font-size: 1rem; } input[type=range] { width: 8rem; }
+#text { font-size: 1.45rem; line-height: 2; padding: .6rem 1rem; border-radius: .6rem; background: #8881; }
+#text span { cursor: pointer; border-radius: .3rem; } #text span.cur { background: #fde68a; color: #111; } #text span.done { opacity: .55; }
+#edit { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.1rem; min-height: 6rem; border-radius: .6rem; padding: .5rem; }
+#voiceName, #status { text-align: center; font-size: .95rem; opacity: .8; } [hidden] { display: none !important; }
+</style>
+<h1>中文朗读</h1>
+<div class="row"><select id="pick"></select>
+<label class="s">语速 <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.95"><b id="rateV"></b></label>
+<label class="s">音调 <input type="range" id="pitch" min="0.8" max="1.2" step="0.05" value="1"><b id="pitchV"></b></label></div>
+<div id="voiceName"></div>
+<div class="row"><button id="play">▶ 朗读</button><button id="pause" hidden>⏸ 暂停</button><button id="stop">⏹ 停止</button><button id="editB">✎ 换成我的文字</button></div>
+<div id="text"></div>
+<div id="editBox" hidden><textarea id="edit" placeholder="粘贴任意中文（课文、古诗、作文……），点“用这段”"></textarea>
+<div class="row"><button id="use">用这段</button><button id="cancel">取消</button></div></div>
+<p id="status" role="status"></p>
+<script src="voice.js"></script>
+<script>
+"use strict";
+const SAMPLES = {
+  "朱自清《春》（节选）": "盼望着，盼望着，东风来了，春天的脚步近了。一切都像刚睡醒的样子，欣欣然张开了眼。山朗润起来了，水涨起来了，太阳的脸红起来了。小草偷偷地从土里钻出来，嫩嫩的，绿绿的。园子里，田野里，瞧去，一大片一大片满是的。",
+  "李白《静夜思》": "床前明月光，疑是地上霜。举头望明月，低头思故乡。",
+  "说明文：人工智能": "人工智能是研究如何让计算机模拟人类智能的一门学科。它包括机器学习、自然语言处理和计算机视觉等方向。如今，人工智能已经广泛应用于语音识别、自动驾驶和医疗诊断等领域。不过，我们也要关注它带来的隐私和安全问题。",
+};
+const $ = id => document.getElementById(id);
+let sents = [], at = 0, playing = false, paused = false, voice = null, zhVoices = [], t0 = 0, firstAudio = null;
+const status = t => { $("status").textContent = t; };
+
+// one utterance per sentence: WebKit voices sound flatter on long utterances and long ones can be cut off
+function split(text) { return (text.match(/[^。！？；!?;\n]+[。！？；!?;]*[”’」』]?/g) || []).map(s => s.trim()).filter(Boolean); }
+function render() {
+  $("text").replaceChildren(...sents.map((s, i) => { const sp = document.createElement("span"); sp.textContent = s;
+    sp.onclick = () => { stop(); at = i; play(); }; return sp; }));
+}
+function mark() { [...$("text").children].forEach((sp, i) => { sp.className = i === at && playing ? "cur" : i < at ? "done" : ""; }); }
+function load(text) { stop(); sents = split(text); at = 0; render(); mark(); }
+
+function voices() {
+  const all = window.speechSynthesis?.getVoices() || [];
+  zhVoices = all.filter(v => /^(zh|cmn|yue)/i.test(v.lang));
+  const best = window.bestVoice ? bestVoice(/^zh[-_]CN/i) || bestVoice(/^(zh|cmn)/i) : zhVoices[0];
+  $("pick").replaceChildren(...zhVoices.map((v, i) => Object.assign(document.createElement("option"),
+    { value: i, textContent: `${window.voiceLabel ? voiceLabel(v) : v.name} · ${v.lang}` })));
+  if (best) $("pick").value = zhVoices.indexOf(best);
+  voice = zhVoices[+$("pick").value] || null;
+  $("voiceName").textContent = `当前声音：${voice ? (window.voiceLabel ? voiceLabel(voice) : voice.name) : "系统默认"} · 本页可用中文声音 ${zhVoices.length} 个`;
+}
+function speakOne() {
+  if (!playing || at >= sents.length) { finish(); return; }
+  const u = new SpeechSynthesisUtterance(sents[at]);
+  u.lang = voice?.lang || "zh-CN"; if (voice) u.voice = voice; u.rate = +$("rate").value; u.pitch = +$("pitch").value;
+  u.onstart = () => { if (firstAudio === null) firstAudio = Math.round(performance.now() - t0); };
+  u.onend = () => { if (!playing) return; at++; mark(); setTimeout(speakOne, /[。！？!?]$/.test(sents[at - 1] || "") ? 180 : 80); };
+  u.onerror = e => { if (e.error !== "interrupted" && e.error !== "canceled") { status("朗读出错：" + e.error); stop(); } };
+  mark(); speechSynthesis.speak(u);
+}
+function play() {
+  if (!window.speechSynthesis) { status("这个浏览器不能朗读（没有 speechSynthesis）。"); return; }
+  if (paused) { speechSynthesis.resume(); paused = false; playing = true; btns(); return; }
+  if (at >= sents.length) at = 0;
+  speechSynthesis.cancel(); playing = true; t0 = performance.now(); firstAudio = null; btns(); status(""); speakOne();
+}
+function pause() { if (!playing) return; speechSynthesis.pause(); paused = true; playing = false; btns(); }
+function stop() { playing = false; paused = false; window.speechSynthesis?.cancel(); btns(); mark(); }
+function btns() { $("play").hidden = playing; $("pause").hidden = !playing; $("play").textContent = paused ? "▶ 继续" : "▶ 朗读"; }
+async function finish() {
+  const secs = +((performance.now() - t0) / 1000).toFixed(1); playing = false; btns(); mark();
+  status(`读完了，用时 ${secs} 秒。`);
+  const report = { kind: "runtime", page: "lab/zhread", task: "tts-zh", runtime: "native", timestamp: new Date().toISOString(),
+    userAgent: navigator.userAgent, container: /MicroMessenger/i.test(navigator.userAgent) ? "ipad-wechat" : /Lark|Feishu/i.test(navigator.userAgent) ? "ipad-lark" : "ipad-safari",
+    voice: voice ? { name: voice.name, lang: voice.lang, uri: (voice.voiceURI || "").slice(0, 80), local: voice.localService } : null,
+    zh_voices: zhVoices.length, rate: +$("rate").value, pitch: +$("pitch").value,
+    metrics: { sentences: sents.length, chars: sents.join("").length, seconds: secs, first_audio_ms: firstAudio }, status: "complete" };
+  try { await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report) }); } catch {}
+}
+for (const [id, out] of [["rate", "rateV"], ["pitch", "pitchV"]]) { const f = () => { $(out).textContent = (+$(id).value).toFixed(2); }; $(id).oninput = f; f(); }
+$("pick").onchange = () => { voice = zhVoices[+$("pick").value]; $("voiceName").textContent = "当前声音：" + (window.voiceLabel ? voiceLabel(voice) : voice.name); if (playing) { stop(); play(); } };
+$("play").onclick = play; $("pause").onclick = pause; $("stop").onclick = () => { stop(); at = 0; mark(); };
+$("editB").onclick = () => { $("editBox").hidden = false; $("edit").focus(); };
+$("cancel").onclick = () => { $("editBox").hidden = true; };
+$("use").onclick = () => { if ($("edit").value.trim()) load($("edit").value); $("editBox").hidden = true; };
+// sample selector inside the edit row
+const samp = document.createElement("select"); samp.append(...Object.keys(SAMPLES).map(k => Object.assign(document.createElement("option"), { textContent: k })));
+samp.onchange = () => load(SAMPLES[samp.value]); $("play").parentElement.prepend(samp);   // in the play-button row
+if (window.speechSynthesis) { voices(); speechSynthesis.onvoiceschanged = voices; }
+load(SAMPLES[Object.keys(SAMPLES)[0]]);
+</script>
+</html>
