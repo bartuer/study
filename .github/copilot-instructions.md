@@ -16,10 +16,13 @@ A chat question is answered in the chat (Chinese OK, conclusion first, measured 
 changes the repo also leaves an English write-up in `.github/REPL/fix.archive/NN.<slug>.md` with a
 measured-facts table, and the reply cites the commit sha.
 
-## R-STUDY-GIT -- GitHub over SSH, master only
+## R-STUDY-GIT -- GitHub over SSH, ONE branch: main
 
 origin is `git@github.com:bartuer/<repo>.git` via `~/.ssh/nx.rsa`.  No token in tserver.  See
 `fix.archive/01.github-repo-access.md`.
+study has exactly one branch, `main` (renamed from master by c16_chhk_lark at the first push, 2026-11-29T02:55Z, to
+match GitHub's default).  This is the study instance of cluster R-MASTER-ONLY ("one branch"); the name is `main`.
+The data repo yqe (ADO) keeps `master`.  Tasks target `study@main`.
 
 ---
 
