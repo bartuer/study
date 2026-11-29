@@ -7,7 +7,7 @@
 :root { color-scheme: light dark; }
 body { font: 20px system-ui; max-width: 40rem; margin: 1.5rem auto; padding: 0 1rem; }
 button, select { font: inherit; padding: .6rem 1rem; border-radius: .6rem; }
-#word { font-size: 3.2rem; font-weight: 700; text-align: center; margin: 1.5rem 0 .5rem; }
+#word { font-size: 3.2rem; font-weight: 700; text-shadow: 0 0 24px #6b8cff; text-align: center; margin: 1.5rem 0 .5rem; }
 #heard { text-align: center; min-height: 1.6em; }
 .row { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin: 1rem 0; }
 #talk { font-size: 1.3rem; padding: 1rem 2rem; }
@@ -37,6 +37,8 @@ ol { columns: 2; } [hidden] { display: none !important; }
 <p id="status" role="status"></p>
 <script type="module">
 import { errorRate, percentile } from "./bench-metrics.js";
+import { startFx } from "./fx.js";
+const fx = startFx();
 // Same 20 public words as bench.html so results compare with the native-ASR lane there.
 const words = "apple book chair dream earth flower garden happy island journey kind light music night ocean pencil quiet river school tree".split(" ");
 const $ = id => document.getElementById(id);
@@ -59,12 +61,13 @@ let rec = null, running = false, shownAt = 0, lastText = "", restarts = 0;
 function score(text, final, key) {
   if (!running || index >= words.length) return;
   const t = text.trim(); if (!t) return;
-  $("heard").textContent = "听到：" + t;
+  $("heard").textContent = "听到：" + t; fx.listen();
   const last = t.split(/\s+/).pop();
   const ok = norm(last) === norm(words[index]) || norm(t) === norm(words[index]);
   if (!ok && !final) return;               // wait for the final result unless the interim already matches
   if (key === lastText) return; lastText = key;   // one result slot scores once (interim match, then its final)
   samples.push({ expected: words[index], actual: last, latency: performance.now() - shownAt, ok });
+  ok ? fx.hit() : fx.miss(); fx.progress((index + 1) / words.length);
   $("heard").innerHTML = `听到：<span class="${ok ? "ok" : "bad"}"></span>`;
   $("heard").lastChild.textContent = last + (ok ? " ✓" : " ✗");
   setTimeout(next, 600);
@@ -100,14 +103,14 @@ async function finish() {
     latency_basis: "word-shown-to-result", session: "continuous", restarts, status: "complete",
     metrics: { samples: samples.length, skipped: words.length - samples.length, correct: ok,
       steady_samples: lat.length, p50_ms: percentile(lat, .5), p95_ms: percentile(lat, .95),
-      wer: errorRate(samples.map(s => [s.expected, s.actual])) } };
+      wer: errorRate(samples.map(s => [s.expected, s.actual])) }, fx_frames: fx.frames() };
   try { const r = await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report) });
     status(r.ok ? "结果已自动发送，谢谢！" : "结果发送失败（HTTP " + r.status + "），请截图本页发到群里。"); }
   catch { status("结果发送失败（网络），请截图本页发到群里。"); }
 }
 $("start").onclick = () => {
   if (!Recognition) { status("这个浏览器不支持语音识别（没有 SpeechRecognition）。请截图发到群里，这本身就是测试结果。"); return; }
-  index = 0; samples = []; $("setup").hidden = true; $("done").hidden = true; $("play").hidden = false; show();
+  index = 0; samples = []; fx.progress(0); $("setup").hidden = true; $("done").hidden = true; $("play").hidden = false; show();
 };
 $("talk").onclick = talk;
 $("skip").onclick = () => next();
