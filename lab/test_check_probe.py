@@ -3,7 +3,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from check_probe import collect, CONTAINERS, METRICS
+from check_probe import collect, METRICS
+from check_probe import ACCEPTED as CONTAINERS
 
 
 def report(container):

@@ -33,6 +33,7 @@
   - 01 owns: templates/flashcard.html, templates/deck.schema.json, bin/{gen,record,next}.py, yqe data.
   - 02 owns: lab/** (probe + bench pages, dev server), fix.archive/03.ipad.capabilities.md,
     fix.archive/04.in.page.runtimes.md.
+  - Containers (02 B, owner 06:40Z): measure on iPad Lark first (the student's container), then Safari/WeChat.
   - Contract: 01 ships on rung 1 (Web Speech, WebGL2/CSS-3D) without waiting for 02.  02's output is a per-task
     verdict "rung 1 enough | use runtime X + model Y" in fix.archive/04; plan 01 C adopts a rung-2 model only from
     that file.  01 C.0 (capability probe) is executed HERE as Phase B; 01 C.0 is done when 02 B is done.
@@ -97,15 +98,23 @@
     DONE 06:04Z: URL sent to the Feishu study group (om_x100b7f884c6d4cacdf2babe74d4c484); report row from iPad Lark
       06:04:21Z crossOriginIsolated=true (c16 lab/reports/2026-11-29.jsonl).
 
-* TODO Phase B -- foundation probe (= plan 01 C.0) [0/2]
+* DONE Phase B -- foundation probe (= plan 01 C.0) [2/2]
   :needs: {"tier":"wsl","box":"c16","lane":"ghe"}
   :after: A
-  - [ ] B.1 =lab/probe.html=: feature table + numbers (WebGL2 params, WebGPU adapter.limits/features incl.
+  - [X] B.1 =lab/probe.html=: feature table + numbers (WebGL2 params, WebGPU adapter.limits/features incl.
         shader-f16, navigator.ml (WebNN), WASM SIMD/threads, speechSynthesis voices zh/en, webkitSpeechRecognition,
         getUserMedia, navigator.canShare({files}), PointerEvent.pointerType pen, rAF frame time p50/p95 over 5 s).
-  - [ ] B.2 run on Mac Chrome, Mac Safari, iPad Safari, iPad Lark webview, iPad WeChat webview; write
+  - [X] B.2 run on the iPad containers (iPad Safari, iPad Lark webview, iPad WeChat webview); write
         fix.archive/03.ipad.capabilities.md (one column per container).
-    :test_tool: 5 report rows on c16, one per container; fix.archive/03 table has no blank cell.
+    :USER_VERBATIM_2026-11-29T06:40Z: (Teams meeting 51069d46 t15, relayed by cj02_teams_meeting_qa, translated from
+      Chinese) "For the missing part of B (capability probe): no need to test Mac Chrome and Mac Safari; start testing
+      the in-browser model inference capability directly."
+    :decision: gate = the 3 iPad containers; Mac rows optional (lab/check_probe.py CONTAINERS narrowed, ACCEPTED
+      keeps mac-*).
+    :test_tool: =python3 lab/check_probe.py= -> PASS 3/3 iPad container reports; fix.archive/03 table has no blank cell.
+    DONE 06:45Z: PASS 3/3 (worker c16_02_6b503f built probe 48cfd6f; orchestrator narrowed gate + write-up).
+      Key facts: WebGPU + shader-f16 in all 3; WebNN absent in all 3; WeChat hardwareConcurrency 4 (others 8);
+      frame time 60 Hz everywhere (p95 16.8-17.6 ms) -> plan 01 budget 16.7 ms, not 8 ms.
 
 * TODO Phase C -- runtime bake-off per task [0/5]
   :needs: {"tier":"wsl","lane":"ghe"}
@@ -113,7 +122,7 @@
   - [ ] C.1 =lab/bench.html= harness: loads runtime X with model Y, runs task Z on the test set, reports bytes
         downloaded, time-to-first-result, steady p50/p95, accuracy (WER for ASR, CER for OCR), second-open offline.
   - [ ] C.2 ASR: Web Speech (rung 1) vs Transformers.js Whisper-tiny/base + Moonshine (webgpu, wasm) vs Candle
-        whisper wasm.
+        whisper wasm.  (WebNN EP dropped: navigator.ml absent in all iPad containers, fix.archive/03.)
   - [ ] C.3 TTS: speechSynthesis vs Kokoro-82M (Transformers.js / onnxruntime-web).
   - [ ] C.4 OCR one handwritten word: TrOCR-small (Transformers.js) vs Candle (if a usable model exists) --
         skip and record "not needed" if plan 01 has no instant-spell-check template by then.

@@ -5,7 +5,9 @@ import argparse
 import json
 from pathlib import Path
 
-CONTAINERS = ("mac-chrome", "mac-safari", "ipad-safari", "ipad-lark", "ipad-wechat")
+# Owner 2026-11-29T06:40Z: Mac browsers dropped from the gate; the iPad containers decide (plan 02 B.2).
+CONTAINERS = ("ipad-safari", "ipad-lark", "ipad-wechat")
+ACCEPTED = CONTAINERS + ("mac-chrome", "mac-safari")   # still accepted as optional reports
 METRICS = (
     "environment", "webgl2", "webgpu", "webnn", "wasm", "tts", "asr",
     "microphone", "share_files", "pointer", "frame_time",
@@ -25,7 +27,7 @@ def collect(folder):
                 continue
             container = report.get("container")
             metrics = report.get("metrics")
-            if (container not in CONTAINERS or report.get("schema_version") != 1
+            if (container not in ACCEPTED or report.get("schema_version") != 1
                     or not isinstance(report.get("user_agent"), str)
                     or not report["user_agent"]
                     or report["user_agent"].startswith("UNIT TEST")
@@ -66,8 +68,9 @@ def main():
                      if name in reports else "NOT MEASURED")
             values.append(value.replace("|", "&#124;").replace("\n", " "))
         print("| " + metric + " | " + " | ".join(values) + " |")
-    print(f"{'PASS' if len(reports) == 5 else 'FAIL'}: {len(reports)}/5 distinct browser reports")
-    return 0 if len(reports) == 5 else 1
+    n = sum(1 for c in CONTAINERS if c in reports)
+    print(f"{'PASS' if n == len(CONTAINERS) else 'FAIL'}: {n}/{len(CONTAINERS)} distinct iPad container reports")
+    return 0 if n == len(CONTAINERS) else 1
 
 
 if __name__ == "__main__":
