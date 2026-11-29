@@ -131,20 +131,36 @@ function stopSpectrum() {
   if (!spec || spec.error || !spec.stream) return;
   cancelAnimationFrame(spec.raf); spec.stream.getTracks().forEach(t => t.stop()); spec.ctx.close();
 }
-let rec = null, running = false, shownAt = 0, lastText = "", restarts = 0, heardAny = false, watchdog = 0;
+let log = [], rec = null, running = false, shownAt = 0, lastText = "", restarts = 0, heardAny = false, watchdog = 0;
+// u4 07:15Z: "capture sometimes does not break cleanly, many words run together".  iOS keeps ONE result slot
+// growing ("apple book chair ..."), and a slot's late final repeats words already scored, so the old
+// last-word rule credited a lagging "book" to "chair".  Fix: per slot, remember how many tokens were already
+// consumed and score only the NEW tokens, in order (a fast "chair dream" scores both words).
+const used = new Map();                 // slot key -> tokens already consumed
 function score(text, final, key) {
   if (!running || index >= words.length) return;
-  const t = text.trim(); if (!t) return;
-  $("heard").textContent = "听到：" + t;
-  const last = t.split(/\s+/).pop();
-  const ok = norm(last) === norm(words[index]) || norm(t) === norm(words[index]);
-  if (!ok && !final) return;               // wait for the final result unless the interim already matches
-  if (key === lastText) return; lastText = key;   // one result slot scores once (interim match, then its final)
-  results[index] = { actual: last, latency: performance.now() - shownAt, ok, tries: (results[index]?.tries || 0) + 1 };
+  const tokens = text.trim().split(/\s+/).filter(Boolean), fresh = tokens.slice(used.get(key) || 0);
+  if (!fresh.length) return;
+  $("heard").textContent = "听到：" + fresh.join(" ");
+  // Walk the new tokens in order: each one equal to the word on screen scores it and moves on at once, so
+  // "chair dream" read fast scores chair AND dream.  Unmatched tokens are consumed only on a final (an
+  // interim may still change), and then mark the current word wrong with what was heard.
+  let n = 0, miss = null;
+  for (const w of fresh) {
+    if (index >= words.length || !running) break;
+    if (norm(w) === norm(words[index])) { mark(true, words[index], final); n++; miss = null; next(); }
+    else if (final) { miss = w; n++; }
+    else break;
+  }
+  if (miss !== null && running && index < words.length) { mark(false, miss, final); setTimeout(next, 600); }
+  used.set(key, (used.get(key) || 0) + n);
+}
+function mark(ok, actual, final) {
+  results[index] = { actual, latency: performance.now() - shownAt, ok, tries: (results[index]?.tries || 0) + 1 };
+  log.push({ i: index, final, ok, ms: Math.round(performance.now() - shownAt) });
   heardAny = true; drawList();
   $("heard").innerHTML = `听到：<span class="${ok ? "ok" : "bad"}"></span>`;
-  $("heard").lastChild.textContent = last + (ok ? " ✓" : " ✗");
-  setTimeout(next, 600);
+  $("heard").lastChild.textContent = actual + (ok ? " ✓" : " ✗");
 }
 function startRec() {
   rec = new Recognition();
@@ -189,6 +205,7 @@ async function finish() {
     latency_basis: "word-shown-to-result", session: "continuous", restarts, retries, spectrum: $("specOn").checked ? (spec?.error ? "error:" + spec.error : "on") : "off",
     mic_peak_db: spec && !spec.error ? Math.round(spec.peak) : null, status: "complete",
     first_try_correct: samples.filter(s => s.ok && s.tries === 1).length,
+    score_log: log,   // per scored result: word index, new-token count, final?, ok, ms -- no transcript text
     metrics: { samples: samples.length, skipped: words.length - samples.length, correct: ok,
       steady_samples: lat.length, p50_ms: percentile(lat, .5), p95_ms: percentile(lat, .95),
       wer: errorRate(samples.map(s => [s.expected, s.actual])) } };
@@ -198,7 +215,7 @@ async function finish() {
 }
 $("start").onclick = () => {
   if (!Recognition) { status("这个浏览器不支持语音识别（没有 SpeechRecognition）。请截图发到群里，这本身就是测试结果。"); return; }
-  index = 0; results = []; retries = 0; $("setup").hidden = true; $("done").hidden = true; $("play").hidden = false;
+  index = 0; results = []; retries = 0; log = []; used.clear(); $("setup").hidden = true; $("done").hidden = true; $("play").hidden = false;
   document.querySelector(".split").append(document.querySelector(".side")); show();
 };
 $("talk").onclick = talk;
