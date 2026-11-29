@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一个词堆 · ject（扔）</title>
+<!-- plan 04, owner 18:49Z (translated): "first make ONE example, a small pile, not a copy of the video -- let's see".
+     One root pile (lab/bank/pile-ject.json: 5 gaokao-list words + 2 transfer words) taught our own way:
+       1. the ACTION: an arm throws a stone (the root ject = throw), Chinese narration.
+       2. the DIRECTION: tap a word -> its prefix sets where the stone flies (re = back, pro = forward, ob = against,
+          sub = under, in = into, e = out); the word assembles prefix + ject (+ suffix); IPA, gloss, English voice.
+       3. a 5-question check: hear a word, pick the direction it was thrown; result -> /report (counts only).
+     Not the video's map: no cities/rails; one scene, the student sees the throw.  Voice = prerendered clips
+     (lab/clip.js: Aliyun longanhuan for Chinese, Kokoro af_heart for English), device voice only as fallback. -->
+<style>
+:root { color-scheme: light dark; --ink: #e2e8f0; }
+body { font: 19px system-ui; max-width: 60rem; margin: .6rem auto; padding: 0 .8rem; line-height: 1.5; }
+h1 { font-size: 1.35rem; margin: .2rem 0; } .dim { opacity: .7; }
+button { font: inherit; padding: .5rem 1rem; border-radius: .7rem; }
+.row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: .5rem 0; }
+#scene { width: 100%; aspect-ratio: 16 / 8; background: #0f172a; border-radius: .8rem; display: block; }
+.words button { min-width: 7.5rem; } .words button.cur { outline: 3px solid #fbbf24; } .words button.new { border-style: dashed; }
+#card { min-height: 5.5rem; padding: .5rem .8rem; border-radius: .7rem; background: #8881; }
+#card .w { font-size: 1.9rem; font-weight: 700; letter-spacing: .02em; } #card .pre { color: #38bdf8; } #card .root { color: #fbbf24; } #card .suf { color: #a78bfa; }
+#quiz { margin-top: .8rem; } #quiz .opts button { min-width: 9rem; } .ok { color: #16a34a; } .bad { color: #dc2626; }
+[hidden] { display: none !important; }
+</style>
+<h1>一个词堆：<span style="color:#fbbf24">ject</span> = 扔</h1>
+<p class="dim" id="intro"></p>
+<div class="row"><button id="act">▶ 先看动作：扔</button><span class="dim">然后点下面的词，看它往哪个方向扔</span></div>
+<svg id="scene" viewBox="0 0 800 400" aria-label="throw scene">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+  <line x1="0" y1="330" x2="800" y2="330" stroke="#334155" stroke-width="3"/>
+  <g id="wall" opacity="0"><rect x="560" y="150" width="26" height="180" fill="#475569"/><text x="573" y="140" fill="#94a3b8" font-size="18" text-anchor="middle">挡</text></g>
+  <g id="body" transform="translate(360 330)">
+    <circle cx="0" cy="-150" r="20" fill="none" stroke="#e2e8f0" stroke-width="4"/>
+    <line x1="0" y1="-130" x2="0" y2="-60" stroke="#e2e8f0" stroke-width="4"/>
+    <line x1="0" y1="-60" x2="-22" y2="0" stroke="#e2e8f0" stroke-width="4"/><line x1="0" y1="-60" x2="22" y2="0" stroke="#e2e8f0" stroke-width="4"/>
+    <g id="arm"><line x1="0" y1="-115" x2="0" y2="-55" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/></g>
+  </g>
+  <path id="trail" d="" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="7 7"/>
+  <circle id="stone" cx="360" cy="270" r="11" fill="#fbbf24"/>
+  <text id="dirlab" x="400" y="40" fill="#38bdf8" font-size="26" text-anchor="middle"></text>
+  <text id="rootlab" x="400" y="390" fill="#fbbf24" font-size="20" text-anchor="middle">ject：手臂一挥，石头脱手飞出</text>
+</svg>
+<div class="row words" id="words"></div>
+<div id="card"><span class="dim">点一个词</span></div>
+<section id="quiz"><div class="row"><button id="qstart">✍ 小测验：听词，选方向（5 题）</button><span id="qprog" class="dim"></span></div>
+  <div id="qbox" hidden><div class="row"><button id="qhear">🔊 再听一遍</button><b id="qword"></b></div>
+  <div class="row opts" id="qopts"></div><div id="qfb"></div></div></section>
+<p id="status" class="dim" role="status"></p>
+<script src="clip.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+// stone paths per prefix in the 800x400 scene; hand at (360,215); each path = [end point, control point]
+const DIR = {
+  re:  { to: [90, 330],  c: [230, 90],  zh: "往回扔 → 拒绝" },
+  pro: { to: [740, 330], c: [560, 40],  zh: "往前扔 → 计划、项目" },
+  ob:  { to: [556, 230], c: [470, 170], zh: "迎面扔、挡在前面 → 物体、反对", wall: true },
+  sub: { to: [520, 380], c: [440, 300], zh: "往下扔、压在下面 → 受支配的；学科" },
+  in:  { to: [620, 300], c: [500, 160], zh: "往里扔 → 注射" },
+  e:   { to: [790, 120], c: [600, 60],  zh: "往外扔 → 弹出" },
+};
+let P = null, busy = 0;
+const say = (t, o = {}) => window.clip ? clip.play(t, o) : Promise.resolve("none");
+function anim(ms, f) { return new Promise(r => { const t0 = performance.now(), my = ++busy;
+  (function k(n) { if (my !== busy) return r(); const p = Math.min(1, (n - t0) / ms); f(p); p < 1 ? requestAnimationFrame(k) : r(); })(t0); }); }
+const ease = p => 1 - (1 - p) ** 3;
+function setArm(a) { $("arm").setAttribute("transform", `rotate(${a} 0 -115)`); }
+async function throwTo(key) {
+  const d = DIR[key] || { to: [700, 330], c: [540, 60] }, s = [360, 215];
+  $("wall").setAttribute("opacity", d.wall ? 1 : 0); $("dirlab").textContent = key ? `${key}-：${d.zh}` : "";
+  $("trail").setAttribute("d", ""); $("stone").setAttribute("cx", 360); $("stone").setAttribute("cy", 270);
+  await anim(350, p => { setArm(-150 * ease(p)); $("stone").setAttribute("cy", 270 - 55 * p); });       // wind up
+  $("trail").setAttribute("d", `M${s} Q${d.c} ${d.to}`);
+  const len = $("trail").getTotalLength();
+  await anim(700, p => { setArm(-150 + 190 * ease(Math.min(1, p * 2)));
+    const q = $("trail").getPointAtLength(len * ease(p)); $("stone").setAttribute("cx", q.x); $("stone").setAttribute("cy", q.y); });
+}
+function word(w) {
+  const pre = `<span class="pre">${w.prefix}</span>`, root = `<span class="root">${w.root}</span>`, suf = w.suffix.map(x => `<span class="suf">${x}</span>`).join("");
+  return `<span class="w">${pre}·${root}${suf ? "·" + suf : ""}</span>`;
+}
+async function show(w, i) {
+  [...$("words").children].forEach((b, k) => b.classList.toggle("cur", k === i));
+  $("card").innerHTML = `${word(w)} <span class="dim">${w.ipa}</span><br><b>${w.gloss_zh}</b>
+    <br><span class="dim">${w.prefix}- = ${w.direction}${w.picture_zh ? "：" + w.picture_zh : ""}${w.in_list ? "" : "（课外迁移词）"}</span>`;
+  const t = throwTo(w.prefix); await say(w.word, { voice: { lang: "en-US" } }); await t; await say(w.story_en, { voice: { lang: "en-US" } });
+}
+async function load() {
+  P = await (await fetch("bank/pile-ject.json")).json();
+  $("intro").textContent = P.intro_zh; $("rootlab").textContent = `ject：${P.action_zh}`;
+  P.words.forEach((w, i) => { const b = document.createElement("button"); b.textContent = w.word; if (!w.in_list) b.className = "new"; b.onclick = () => { window.clip?.unlock(); show(w, i); }; $("words").append(b); });
+  $("act").onclick = async () => { window.clip?.unlock(); const t = throwTo(null); await say(P.action_zh); await t; await say(P.intro_zh); };
+}
+// ---- quiz: hear the word, pick the direction its stone flies
+let Q = [], qi = 0, qok = 0, t0 = 0;
+function qnext() {
+  if (qi >= Q.length) return qdone();
+  const w = Q[qi]; $("qprog").textContent = `第 ${qi + 1} / ${Q.length} 题`; $("qword").textContent = ""; $("qfb").textContent = "";
+  const keys = [...new Set(P.words.map(x => x.prefix))].sort(() => Math.random() - .5);
+  $("qopts").replaceChildren(...keys.map(k => { const b = document.createElement("button"); b.textContent = DIR[k].zh.split(" → ")[0];
+    b.onclick = async () => { if (b.disabled) return; [...$("qopts").children].forEach(x => x.disabled = true);
+      const ok = k === w.prefix; if (ok) qok++; $("qword").textContent = w.word;
+      $("qfb").innerHTML = ok ? `<span class="ok">✓ ${w.word} = ${w.prefix}·ject，${DIR[w.prefix].zh}</span>` : `<span class="bad">✗ ${w.word} = ${w.prefix}·ject，${DIR[w.prefix].zh}</span>`;
+      await throwTo(w.prefix); setTimeout(() => { qi++; qnext(); }, ok ? 600 : 1600); }; return b; }));
+  say(w.word, { voice: { lang: "en-US" } });
+}
+async function qdone() {
+  $("qbox").hidden = true; $("qprog").textContent = `答对 ${qok} / ${Q.length}`;
+  const report = { kind: "runtime", page: "lab/pile", task: "pile-quiz", pile: P.id, timestamp: new Date().toISOString(),
+    userAgent: navigator.userAgent, status: "complete", metrics: { items: Q.length, correct: qok, seconds: Math.round((performance.now() - t0) / 1000) } };
+  try { await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report) }); } catch {}
+}
+$("qstart").onclick = () => { window.clip?.unlock(); Q = [...P.words].sort(() => Math.random() - .5).slice(0, 5); qi = 0; qok = 0; t0 = performance.now(); $("qbox").hidden = false; qnext(); };
+$("qhear").onclick = () => Q[qi] && say(Q[qi].word, { voice: { lang: "en-US" } });
+load().catch(e => { $("status").textContent = "加载失败：" + e.message; });
+</script>
+</html>

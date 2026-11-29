@@ -1,0 +1,98 @@
+{
+ "id": "root:ject",
+ "root": "ject",
+ "root_meaning": "throw",
+ "root_zh": "扔、抛",
+ "action_zh": "手臂一挥，石头脱手飞出",
+ "action_en": "Swing an arm and send a stone flying.",
+ "source": "data/stem-taxonomy.json (root:ject, 5 gaokao-list words) + 2 transfer words (inject, eject) not on the list, marked in_list=false",
+ "intro_zh": "这一堆词都有同一个词根 ject，意思是“扔”。前缀决定往哪个方向扔：往回扔是拒绝，往前扔是项目，挡在面前扔是物体或反对。",
+ "words": [
+  {
+   "word": "object",
+   "prefix": "ob",
+   "root": "ject",
+   "suffix": [],
+   "direction": "against, toward",
+   "picture_zh": "挡在面前的东西",
+   "gloss_zh": "n. 物体；目标  v. 反对",
+   "ipa": "[ˈɔbdʒɪkt]",
+   "story_en": "An object is thrown in front of you; to object is to throw words against an idea.",
+   "in_list": true
+  },
+  {
+   "word": "project",
+   "prefix": "pro",
+   "root": "ject",
+   "suffix": [],
+   "direction": "forward",
+   "picture_zh": "向前抛出的计划",
+   "gloss_zh": "n. 工程；项目  v. 投射；预计",
+   "ipa": "[ˈprɔdʒekt]",
+   "story_en": "Throw an idea forward into the future: a project.",
+   "in_list": true
+  },
+  {
+   "word": "reject",
+   "prefix": "re",
+   "root": "ject",
+   "suffix": [],
+   "direction": "back",
+   "picture_zh": "扔回去",
+   "gloss_zh": "v. 拒绝",
+   "ipa": "[rɪˈdʒekt]",
+   "story_en": "Throw it back: you reject it.",
+   "in_list": true
+  },
+  {
+   "word": "subject",
+   "prefix": "sub",
+   "root": "ject",
+   "suffix": [],
+   "direction": "under",
+   "picture_zh": "被扔到下面、受支配的",
+   "gloss_zh": "n. 学科；主题  adj. 受支配的",
+   "ipa": "[ˈsʌbdʒɪkt]",
+   "story_en": "Thrown under someone's power: a subject. A school subject is what you are put under.",
+   "in_list": true
+  },
+  {
+   "word": "subjective",
+   "prefix": "sub",
+   "root": "ject",
+   "suffix": [
+    "ive"
+   ],
+   "direction": "under",
+   "picture_zh": "从自己出发的",
+   "gloss_zh": "adj. 主观的",
+   "ipa": "[səbˈdʒektɪv]",
+   "story_en": "Subject plus -ive: coming from the person, subjective.",
+   "in_list": true
+  },
+  {
+   "word": "inject",
+   "prefix": "in",
+   "root": "ject",
+   "suffix": [],
+   "direction": "into",
+   "picture_zh": "",
+   "gloss_zh": "v. 注射；注入",
+   "ipa": "[ɪnˈdʒekt]",
+   "story_en": "Throw into the body: inject.",
+   "in_list": false
+  },
+  {
+   "word": "eject",
+   "prefix": "e",
+   "root": "ject",
+   "suffix": [],
+   "direction": "out",
+   "picture_zh": "",
+   "gloss_zh": "v. 弹出；驱逐",
+   "ipa": "[iˈdʒekt]",
+   "story_en": "Throw out: eject.",
+   "in_list": false
+  }
+ ]
+}
