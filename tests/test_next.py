@@ -180,6 +180,65 @@ class NextTests(unittest.TestCase):
         print(f"c4_sample=PASS attempts=150 mastered_skipped=25 next_items=25 "
               f"cli_query_s={elapsed:.4f} gen_contract=PASS")
 
+    def test_pile_loop_on_synthetic_yqe_clone(self):
+        root = Path(self.tmp.name)
+        bare, repo = root / "origin.git", root / "yqe"
+
+        def run(*args, **kwargs):
+            return subprocess.run(args, capture_output=True, text=True, check=True, **kwargs)
+
+        run("git", "init", "--bare", "--initial-branch=master", str(bare))
+        run("git", "clone", str(bare), str(repo))
+        run("git", "-C", str(repo), "config", "user.name", "Synthetic test")
+        run("git", "-C", str(repo), "config", "user.email", "synthetic@example.invalid")
+        (repo / "README").write_text("Synthetic private data repository.\n")
+        run("git", "-C", str(repo), "add", "README")
+        run("git", "-C", str(repo), "commit", "-m", "Initialize synthetic data")
+        run("git", "-C", str(repo), "push", "origin", "master")
+        script = str(Path(sys.path[0]) / "next.py")
+        recorder = str(Path(sys.path[0]) / "record.py")
+
+        def pick():
+            started = time.perf_counter()
+            out = run(sys.executable, script, "synthetic", "gaokao3500", "--pile",
+                      "--repo", str(repo))
+            elapsed = time.perf_counter() - started
+            self.assertLess(elapsed, 2)
+            return json.loads(out.stderr), json.loads(out.stdout), elapsed
+
+        def answer(deck, wrong=()):
+            recs = []
+            for item in deck["items"]:
+                q = {k: item[k] for k in ("item", "prompt", "expected")}
+                recs.append(next_loop.grade(q, "no" if item["item"] in wrong else q["expected"],
+                                            "synthetic", "gaokao3500"))
+            run(sys.executable, recorder, "--repo", str(repo),
+                input="".join(json.dumps(r) + "\n" for r in recs))
+
+        info, deck, _ = pick()
+        self.assertEqual((info["pile"], info["reason"]), ("root:ject", "next unseen"))
+        words = [i["item"] for i in deck["items"]]
+        self.assertIn("reject", words)
+        self.assertIn("ject", deck["items"][0]["hint"])
+        study = Path(sys.path[0]).parent
+        deck_file = root / "deck.json"
+        deck_file.write_text(json.dumps(deck))
+        run(sys.executable, str(study / "bin/gen.py"), "flashcard", str(deck_file),
+            "-o", str(root / "deck.html"))
+        for _ in range(3):
+            answer({"items": deck["items"]})
+            info, nxt, _ = pick()
+        self.assertNotEqual(info["pile"], "root:ject")
+        self.assertEqual(info["pile"], "root:port")
+        answer(nxt, wrong={nxt["items"][0]["item"]})
+        missed = nxt["items"][0]["item"]
+        info, again, elapsed = pick()
+        self.assertEqual(info["pile"], "root:port")
+        self.assertEqual(info["missed"], 1)
+        self.assertEqual(again["items"][0]["item"], missed)
+        print(f"pile_mastered_moves_on=PASS (ject -> port) missed_keeps_pile=PASS "
+              f"missed_first=PASS gen_contract=PASS cli_query_s={elapsed:.4f} (<2)")
+
 
 if __name__ == "__main__":
     unittest.main()

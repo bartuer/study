@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Select missed and due challenges, summarize history, or grade one Lark reply."""
+"""Select missed and due challenges, summarize history, grade one Lark reply, or pick the next word pile."""
 
 import argparse
 import json
@@ -66,6 +66,82 @@ def next_deck(rows, student, deck, n=20):
     return {"deck": deck, "student": student, "mode": "flip", "lang": "en", "items": items[:n]}
 
 
+ROOT = Path(__file__).resolve().parents[1]
+# Root order of the reference video (plan 04 Context, bilibili BV1zXsp6aEmp); other root piles follow
+# in taxonomy order (largest first), then the semantic piles.
+VIDEO_ORDER = ("ject port fer mit duct fact struct form press ply tract tend pend vert rupt clude cept "
+               "tain pos sist gress cur spect").split()
+
+
+def load_piles(taxonomy=None, bank=None):
+    tax = json.loads(Path(taxonomy or ROOT / "data/stem-taxonomy.json").read_text(encoding="utf-8"))
+    words = json.loads(Path(bank or ROOT / "data/gaokao3500.json").read_text(encoding="utf-8"))
+    gloss = {w["word"]: w for w in words["words"]}
+    piles = tax["piles"]
+    rank = {}
+    for i, root in enumerate(VIDEO_ORDER):
+        for p in piles:
+            if p["kind"] == "root" and root in p["root"].split("/") and p["id"] not in rank:
+                rank[p["id"]] = i
+                break
+    order = sorted(range(len(piles)), key=lambda i: (
+        rank.get(piles[i]["id"], len(VIDEO_ORDER)), piles[i]["kind"] != "root", i))
+    return [piles[i] for i in order], gloss
+
+
+def pile_hint(pile, word):
+    if pile["kind"] != "root":
+        return pile.get("domain", "")
+    split = word.get("split") or {}
+    parts = " + ".join([*split.get("prefix", []), split.get("root", ""), *split.get("suffix", [])])
+    direction = word.get("direction") or {}
+    lead = f"{parts} ({direction['prefix']}: {direction['means']})" if direction else parts
+    return f"{lead}; {pile['root']} = {pile.get('root_meaning', '')}: {pile.get('action_zh', '')}"
+
+
+def pile_state(pile, rows):
+    """Per-pile counts; a word is served when missed, due, or never seen; mastered = streak >= 3."""
+    missed, due, unseen = [], [], []
+    for w in pile["words"]:
+        r = rows.get(w["word"])
+        if r is None:
+            unseen.append(w)
+        elif r["streak"] >= 3:
+            continue
+        elif not r["last_correct"]:
+            missed.append(w)
+        elif r["due"]:
+            due.append(w)
+    served = missed + due + unseen
+    started = any(w["word"] in rows for w in pile["words"])
+    mastered = all(w["word"] in rows and rows[w["word"]]["streak"] >= 3 for w in pile["words"])
+    return {"missed": len(missed), "due": len(due), "unseen": len(unseen), "served": served,
+            "started": started, "mastered": mastered}
+
+
+def next_pile(history_rows, student, deck, piles, gloss, n=20):
+    """Unfinished pile with most missed/due words first, else the next unseen pile (video order)."""
+    rows = {r["item"]: r for r in history_rows if r["deck"] == deck}
+    states = [(p, pile_state(p, rows)) for p in piles]
+    open_ = [(p, s) for p, s in states if s["started"] and not s["mastered"] and s["served"]]
+    if open_:
+        pile, st = min(open_, key=lambda ps: (-ps[1]["missed"], -(ps[1]["due"] + ps[1]["unseen"]),
+                                              states.index(ps)))
+        reason = "unfinished"
+    else:
+        fresh = [(p, s) for p, s in states if not s["started"]]
+        if not fresh:
+            return {"pile": None, "reason": "nothing due", "deck": None}
+        (pile, st), reason = fresh[0], "next unseen"
+    items = [{"item": w["word"], "prompt": w["word"],
+              "expected": gloss.get(w["word"], {}).get("gloss_zh") or w["word"],
+              "hint": pile_hint(pile, w)} for w in st["served"][:n]]
+    info = {"pile": pile["id"], "reason": reason, "words": len(pile["words"]),
+            "missed": st["missed"], "due": st["due"], "unseen": st["unseen"]}
+    return {**info, "deck": {"deck": deck, "student": student, "mode": "flip", "lang": "en",
+                             "items": items}}
+
+
 def compact(value):
     return json.dumps(value, ensure_ascii=True, separators=(",", ":"))
 
@@ -129,6 +205,8 @@ def main():
     ap.add_argument("--repo", default=os.environ.get("YQE_REPO", "/workspace/yqe"))
     modes = ap.add_mutually_exclusive_group()
     modes.add_argument("--summary", action="store_true")
+    modes.add_argument("--pile", action="store_true",
+                       help="emit the deck for the next pile (stem taxonomy); pile info on stderr")
     modes.add_argument("--grade", metavar="QUESTION_JSON",
                        help="read the reply from stdin and emit one attempt for record.py")
     args = ap.parse_args()
@@ -142,6 +220,13 @@ def main():
             out = grade(question, sys.stdin.read(), args.student, args.deck)
         else:
             rows = history(args.repo, args.student, args.deck)
+            if args.pile:
+                picked = next_pile(rows, args.student, args.deck, *load_piles(), args.n)
+                print(compact({k: v for k, v in picked.items() if k != "deck"}), file=sys.stderr)
+                if picked["deck"] is None:
+                    return 3
+                print(compact(picked["deck"]))
+                return 0
             out = summary(rows, args.student) if args.summary else next_deck(
                 rows, args.student, args.deck, args.n)
         print(compact(out))
