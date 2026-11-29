@@ -35,7 +35,9 @@ button { font: inherit; padding: .6rem 1.2rem; border-radius: .7rem; }
 <div class="row"><button id="again">错的再练一遍</button><button id="all">全部重来</button></div></section>
 <h3 style="margin:.6rem 0 .2rem;font-size:1.05rem">已听写 <span class="ok">对 <b id="okN">0</b></span> · <span class="bad">错 <b id="badN">0</b></span>（点错的词可以重听）</h3>
 <ul id="list"></ul>
+<p id="voiceName" style="text-align:center;opacity:.7;font-size:.9rem"></p>
 <p id="status" role="status" style="text-align:center;opacity:.75"></p>
+<script src="voice.js"></script>
 <script>
 "use strict";
 const DECK = [["abandon","v. 放弃；抛弃"],["ability","n. 能力；才能"],["absorb","v. 吸收；理解（信息）"],["abstract","adj. 抽象的"],
@@ -48,9 +50,9 @@ let queue = [], pos = 0, results = {}, shownAt = 0, plays = 0, voice = null;
 const status = t => { $("status").textContent = t; };
 
 // ---- voice: device en-US voice, local first (works offline once the voice is on the device)
-function pickVoice() {
-  const vs = (window.speechSynthesis?.getVoices() || []).filter(v => /^en[-_]?(US|GB)?/i.test(v.lang));
-  voice = vs.find(v => v.localService && /en[-_]US/i.test(v.lang)) || vs.find(v => v.localService) || vs[0] || null;
+function pickVoice() {   // lab/voice.js: premium > enhanced > Ava > other local en-US (owner 10:52Z: try Ava enhanced)
+  voice = window.bestVoice ? bestVoice(/^en[-_]US/i, ["Ava"]) || bestVoice(/^en/i, ["Ava"]) : null;
+  const el = document.getElementById("voiceName"); if (el) el.textContent = "朗读声音：" + voiceLabel(voice);
 }
 if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 function speak(rate = .9) {

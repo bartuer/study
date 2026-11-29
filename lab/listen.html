@@ -39,7 +39,9 @@ button { font: inherit; padding: .6rem 1rem; border-radius: .6rem; }
 </div>
 <aside class="side"><div><span class="ok">对 <b id="okN">0</b></span> · <span class="bad">错 <b id="badN">0</b></span></div>
 <small>点错的词可以重听</small><ul id="list"></ul></aside></div>
+<p id="voiceName" style="text-align:center;opacity:.7;font-size:.9rem"></p>
 <p id="status" role="status" style="text-align:center;opacity:.75"></p>
+<script src="voice.js"></script>
 <script>
 "use strict";
 const BANK = [["abandon","放弃；抛弃"],["absorb","吸收；理解"],["balance","平衡；余额"],["benefit","好处；使受益"],["blame","责备；归咎"],
@@ -65,9 +67,9 @@ const BANK = [["abandon","放弃；抛弃"],["absorb","吸收；理解"],["balan
 const $ = id => document.getElementById(id);
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 let queue = [], pos = 0, results = {}, shownAt = 0, plays = 0, voice = null, answered = false;
-function pickVoice() {
-  const vs = (window.speechSynthesis?.getVoices() || []).filter(v => /^en/i.test(v.lang));
-  voice = vs.find(v => v.localService && /en[-_]US/i.test(v.lang)) || vs.find(v => v.localService) || vs[0] || null;
+function pickVoice() {   // lab/voice.js: premium > enhanced > Ava > other local en-US (owner 10:52Z: try Ava enhanced)
+  voice = window.bestVoice ? bestVoice(/^en[-_]US/i, ["Ava"]) || bestVoice(/^en/i, ["Ava"]) : null;
+  const el = document.getElementById("voiceName"); if (el) el.textContent = "朗读声音：" + voiceLabel(voice);
 }
 if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 function speak(rate = .9) {
