@@ -15,7 +15,7 @@ button, select { font: inherit; padding: .6rem 1rem; border-radius: .6rem; }
 ol { columns: 2; } [hidden] { display: none !important; }
 </style>
 <h1>语音识别（ASR）测试</h1>
-<p>只测一件事：手机/平板能不能听懂你读的英文单词。共 20 个词，每个词：点<b>“开始说”</b>，读出屏幕上的单词，说完停一下即可。</p>
+<p>只测一件事：手机/平板能不能听懂你读的英文单词。共 20 个词：只在开始时点一次<b>“开始说”</b>，然后屏幕上出现哪个词就读哪个词，识别到后会自动跳到下一个，不用再点按钮。卡住时点“跳过”。</p>
 <section id="setup">
 <label>你现在用的是：<select id="container">
 <option value="ipad-lark">飞书（iPad）</option><option value="ipad-safari">Safari（iPad）</option>
@@ -43,45 +43,50 @@ const $ = id => document.getElementById(id);
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 const ua = navigator.userAgent;
 $("container").value = /MicroMessenger/i.test(ua) ? "ipad-wechat" : /Lark|Feishu/i.test(ua) ? "ipad-lark" : "ipad-lark";
-let index = 0, samples = [], busy = false;
+let index = 0, samples = [];
 const norm = s => s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 function status(t) { $("status").textContent = t; }
 function show() {
   $("progress").textContent = `第 ${index + 1} / ${words.length} 个`;
   $("word").textContent = words[index]; $("heard").textContent = ""; $("talk").disabled = false;
 }
-function listen() {
-  return new Promise((resolve, reject) => {
-    const r = new Recognition();
-    r.lang = "en-US"; r.interimResults = true; r.maxAlternatives = 1;
-    let ended, finalAt, text = "";
-    r.onspeechend = () => { ended = performance.now(); };
-    r.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) {
-      text = e.results[i][0].transcript; $("heard").textContent = "听到：" + text;
-      if (e.results[i].isFinal) finalAt = performance.now(); } };
-    r.onerror = e => reject(new Error(e.error));
-    r.onend = () => resolve({ text, latency: ended !== undefined && finalAt >= ended ? finalAt - ended : null });
-    r.start();
-  });
+// u4 06:57Z "only the first one succeeds" + 06:59Z "can't it detect voice automatically?": iOS WebKit
+// misbehaves when a fresh recognizer is started per word (the 2nd+ never deliver a result / onend).
+// So ONE continuous recognizer runs the whole session; each final (or matching interim) result is scored
+// against the current word and the page advances by itself.  iOS still ends a session after silence ->
+// onend restarts it while the test is running.  The button is only the user gesture the mic needs.
+let rec = null, running = false, shownAt = 0, lastText = "", restarts = 0;
+function score(text, final, key) {
+  if (!running || index >= words.length) return;
+  const t = text.trim(); if (!t) return;
+  $("heard").textContent = "听到：" + t;
+  const last = t.split(/\s+/).pop();
+  const ok = norm(last) === norm(words[index]) || norm(t) === norm(words[index]);
+  if (!ok && !final) return;               // wait for the final result unless the interim already matches
+  if (key === lastText) return; lastText = key;   // one result slot scores once (interim match, then its final)
+  samples.push({ expected: words[index], actual: last, latency: performance.now() - shownAt, ok });
+  $("heard").innerHTML = `听到：<span class="${ok ? "ok" : "bad"}"></span>`;
+  $("heard").lastChild.textContent = last + (ok ? " ✓" : " ✗");
+  setTimeout(next, 600);
+}
+function startRec() {
+  rec = new Recognition();
+  rec.lang = "en-US"; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+  rec.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) score(e.results[i][0].transcript, e.results[i].isFinal, restarts + ":" + i); };
+  rec.onerror = e => { if (e.error === "not-allowed") { running = false;
+    status("麦克风被拒绝：请在设置里允许飞书/浏览器使用麦克风后重试。"); $("talk").disabled = false; } };
+  rec.onend = () => { if (running && index < words.length) { restarts++; try { startRec(); } catch { $("talk").disabled = false; } } };
+  rec.start();
 }
 async function talk() {
-  if (busy) return; busy = true; $("talk").disabled = true; status("正在听…请读出单词");
-  try {
-    const { text, latency } = await listen();
-    if (!text) { status("没听到声音，请再点“开始说”。"); $("talk").disabled = false; return; }
-    const ok = norm(text) === norm(words[index]);
-    samples.push({ expected: words[index], actual: text, latency, ok });
-    $("heard").innerHTML = `听到：<span class="${ok ? "ok" : "bad"}"></span>`;
-    $("heard").lastChild.textContent = text + (ok ? " ✓" : " ✗");
-    status(""); setTimeout(next, 700);
-  } catch (error) {
-    status(error.message === "not-allowed" ? "麦克风被拒绝：请在设置里允许飞书/浏览器使用麦克风后重试。"
-      : `识别出错（${error.message}），请再点“开始说”。`);
-    $("talk").disabled = false;
-  } finally { busy = false; }
+  if (running) return; running = true; $("talk").disabled = true; shownAt = performance.now();
+  status("正在听…直接一个接一个读出屏幕上的单词，不用再点按钮");
+  try { startRec(); } catch (error) { running = false; status(`识别出错（${error.message}），请再点“开始说”。`); $("talk").disabled = false; }
 }
-function next() { index++; index < words.length ? show() : finish(); }
+function next() { index++; shownAt = performance.now();
+  if (index < words.length) { show(); if (running) $("talk").disabled = true; } else finish(); }
 async function finish() {
+  running = false; try { rec && rec.stop(); } catch {}
   $("play").hidden = true; $("done").hidden = false;
   const ok = samples.filter(s => s.ok).length;
   $("score").textContent = `认对 ${ok} / ${words.length} 个（跳过 ${words.length - samples.length} 个）`;
@@ -92,7 +97,7 @@ async function finish() {
   const report = { kind: "runtime", page: "lab/asr", timestamp: new Date().toISOString(), container: $("container").value,
     userAgent: ua, platform: navigator.platform, maxTouchPoints: navigator.maxTouchPoints, task: "asr", runtime: "native",
     model: "browser-en-US", device: "browser", test_set: "public-smoke", offline: !navigator.onLine, input_mode: "live",
-    latency_basis: "speechend-to-final", status: "complete",
+    latency_basis: "word-shown-to-result", session: "continuous", restarts, status: "complete",
     metrics: { samples: samples.length, skipped: words.length - samples.length, correct: ok,
       steady_samples: lat.length, p50_ms: percentile(lat, .5), p95_ms: percentile(lat, .95),
       wer: errorRate(samples.map(s => [s.expected, s.actual])) } };
@@ -105,7 +110,7 @@ $("start").onclick = () => {
   index = 0; samples = []; $("setup").hidden = true; $("done").hidden = true; $("play").hidden = false; show();
 };
 $("talk").onclick = talk;
-$("skip").onclick = () => { if (!busy) next(); };
+$("skip").onclick = () => next();
 $("again").onclick = () => { $("done").hidden = true; $("setup").hidden = false; status(""); };
 </script>
 </html>
