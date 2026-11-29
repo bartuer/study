@@ -26,6 +26,7 @@ button, select { font: inherit; padding: .5rem 1rem; border-radius: .6rem; }
 <div id="sub"></div>
 <div class="row"><label>语速 <input id="rate" type="range" min="0.6" max="1.4" step="0.1" value="1"></label><span id="voice"></span></div>
 <p id="status" role="status"></p>
+<script src="clip.js"></script>
 <script type="module">
 const $ = id => document.getElementById(id);
 const ease = p => p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
@@ -124,24 +125,31 @@ function pickVoice() {
   $("voice").textContent = voice ? `配音：${voice.name}${voice.localService ? "（本地）" : "（在线）"}` : "没有中文语音：只显示字幕";
 }
 pickVoice(); speechSynthesis.onvoiceschanged = pickVoice;
+// label: say when the natural c16 narration is available for this lesson (all lines prerendered)
+async function voiceLabel2() { if (!window.clip) return; const all = await Promise.all(L.steps.map(st => clip.has(st.say)));
+  if (all.every(Boolean)) $("voice").textContent = "配音：自然人声（c16 预先合成，Kokoro 中文）"; else pickVoice(); }
 
 // ---------- player
 const cv = $("cv"), g = cv.getContext("2d");
 let L = PHYSICS, i = 0, playing = false, raf = 0, t0 = 0, dur = 3, spoken = false, animDone = false, token = 0;
+voiceLabel2();
 const stats = { steps: [], frames: 0, t: 0 };
 function size() { const w = cv.clientWidth * devicePixelRatio, h = cv.clientHeight * devicePixelRatio; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } g.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); return [cv.clientWidth, cv.clientHeight]; }
 function frame(p) { const [W, Hc] = size(); g.clearRect(0, 0, W, Hc); L.steps[i].draw(g, clamp(p), W, Hc); }
 function estimate(s) { return Math.max(2.5, s.replace(/[^\u4e00-\u9fff0-9a-z]/gi, "").length / (4.2 * +$("rate").value)); }
 function speak(s, my) {
-  spoken = false; if (!voice) { setTimeout(() => { if (my === token) { spoken = true; maybeNext(); } }, estimate(s) * 1000); return; }
-  const u = new SpeechSynthesisUtterance(s); u.voice = voice; u.lang = voice.lang; u.rate = +$("rate").value;
-  const asked = performance.now(), rec = { step: i, first_audio_ms: null, speech_ms: null };
-  u.onstart = () => { rec.first_audio_ms = Math.round(performance.now() - asked); };
-  u.onend = u.onerror = () => { rec.speech_ms = Math.round(performance.now() - asked); stats.steps.push(rec); if (my === token) { spoken = true; maybeNext(); } };
-  speechSynthesis.speak(u);
+  // owner 11:46Z voice plan: natural c16-prerendered narration (lab/clip.js, Kokoro v1.1-zh) when the line has a clip,
+  // else the device voice; without any voice, subtitles only on a timer.
+  spoken = false;
+  if (!voice && !window.clip) { setTimeout(() => { if (my === token) { spoken = true; maybeNext(); } }, estimate(s) * 1000); return; }
+  const asked = performance.now(), rec = { step: i, first_audio_ms: null, speech_ms: null, src: null };
+  clip.play(s, { rate: +$("rate").value, voice, onstart: () => { rec.first_audio_ms = Math.round(performance.now() - asked); } })
+    .then(src => { rec.src = src; rec.speech_ms = Math.round(performance.now() - asked); stats.steps.push(rec);
+      if (src === "none") { setTimeout(() => { if (my === token) { spoken = true; maybeNext(); } }, estimate(s) * 1000); return; }
+      if (my === token) { spoken = true; maybeNext(); } });
 }
 function start(k) {
-  token++; speechSynthesis.cancel(); i = clamp(k, 0, L.steps.length - 1); const st = L.steps[i];
+  token++; window.clip ? clip.stop() : speechSynthesis.cancel(); i = clamp(k, 0, L.steps.length - 1); const st = L.steps[i];
   $("sub").textContent = st.say; $("step").textContent = `第 ${i + 1} / ${L.steps.length} 步`;
   dur = st.dur || estimate(st.say); t0 = performance.now(); animDone = false;
   if (playing) speak(st.say, token); else frame(1);
@@ -153,14 +161,14 @@ function loop() {
   raf = requestAnimationFrame(loop);
 }
 $("play").onclick = () => {                         // the tap: iOS needs the first speak() inside a user gesture
-  speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(""));
+  speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance("")); window.clip?.unlock();
   playing = true; $("play").hidden = true; $("pause").hidden = false; stats.t = performance.now(); stats.frames = 0; stats.steps = [];
   start(i >= L.steps.length - 1 && animDone ? 0 : i); cancelAnimationFrame(raf); loop();
 };
-$("pause").onclick = () => { playing = false; token++; speechSynthesis.cancel(); cancelAnimationFrame(raf); $("pause").hidden = true; $("play").hidden = false; $("play").textContent = "▶ 继续"; };
+$("pause").onclick = () => { playing = false; token++; window.clip ? clip.stop() : speechSynthesis.cancel(); cancelAnimationFrame(raf); $("pause").hidden = true; $("play").hidden = false; $("play").textContent = "▶ 继续"; };
 $("prev").onclick = () => { start(i - 1); if (playing) { cancelAnimationFrame(raf); loop(); } };
 $("next").onclick = () => { start(i + 1); if (playing) { cancelAnimationFrame(raf); loop(); } };
-$("lesson").onchange = () => { $("pause").onclick(); L = LESSONS[+$("lesson").value]; $("play").textContent = "▶ 播放"; start(0); };
+$("lesson").onchange = () => { $("pause").onclick(); L = LESSONS[+$("lesson").value]; $("play").textContent = "▶ 播放"; start(0); voiceLabel2(); };
 addEventListener("resize", () => { if (!playing) frame(1); });
 async function finish() {
   playing = false; cancelAnimationFrame(raf); $("pause").hidden = true; $("play").hidden = false; $("play").textContent = "↻ 重播"; frame(1);
@@ -168,8 +176,8 @@ async function finish() {
   const report = { kind: "runtime", page: "lab/explain", timestamp: new Date().toISOString(), lesson: L.title.split("：")[0],
     container: /MicroMessenger/i.test(navigator.userAgent) ? "ipad-wechat" : /Lark|Feishu/i.test(navigator.userAgent) ? "ipad-lark" : "ipad-safari",
     userAgent: navigator.userAgent, task: "tts", runtime: "native", voice: voice ? { name: voice.name, lang: voice.lang, local: voice.localService } : null,
-    offline: !navigator.onLine, status: "complete",
-    metrics: { steps: L.steps.length, spoken: stats.steps.length, seconds: +secs.toFixed(1), fps: Math.round(stats.frames / secs),
+    offline: !navigator.onLine, status: "complete", audio_src: stats.steps.map(s => s.src),
+    metrics: { steps: L.steps.length, spoken: stats.steps.length, clips: stats.steps.filter(s => s.src === "clip").length, seconds: +secs.toFixed(1), fps: Math.round(stats.frames / secs),
       first_audio_p50_ms: fa.length ? fa[Math.floor(fa.length / 2)] : null, first_audio_max_ms: fa.length ? fa[fa.length - 1] : null } };
   try { const r = await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report) });
     $("status").textContent = r.ok ? "播放完了，用时和帧率已自动发送。" : ""; } catch { $("status").textContent = ""; }

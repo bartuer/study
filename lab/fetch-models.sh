@@ -13,3 +13,23 @@ for m in onnx-community/whisper-tiny.en onnx-community/whisper-base.en Xenova/tr
   for f in $FILES; do get "https://huggingface.co/$m/resolve/main/$f" "models/$m/$f"; done; done
 get https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/jfk.wav models/samples/jfk.wav
 du -sh vendor models
+# owner 11:46Z voice plan: (1) English Kokoro in the page -- kokoro-js 1.2.1 (patched to load from lab/models, see
+# vendor/kokoro-js@1.2.1/kokoro.web.js header) + its onnxruntime 3.5.1 wasm + Kokoro-82M q8 + 7 voices;
+# (2) Chinese prerendered on c16 -- sherpa-onnx Kokoro v1.1-zh for bin/tts.py (python venv: /tmp/tts-venv, pip sherpa-onnx).
+K=models/onnx-community/Kokoro-82M-v1.0-ONNX
+for f in config.json tokenizer.json tokenizer_config.json onnx/model_quantized.onnx; do
+  get "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/$f" "$K/$f"; done
+for v in af_heart af_bella af_nicole am_michael am_fenrir bf_emma bm_george; do
+  get "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/$v.bin" "$K/voices/$v.bin"; done
+for f in ort-wasm-simd-threaded.jsep.mjs ort-wasm-simd-threaded.jsep.wasm; do
+  get "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1/dist/$f" "vendor/transformers@3.5.1/$f"; done
+if [ ! -s vendor/kokoro-js@1.2.1/kokoro.web.js ]; then
+  get https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js vendor/kokoro-js@1.2.1/kokoro.web.js
+  sed -i -e 's#remoteHost:"https://huggingface.co/"#remoteHost:new URL("../../models/",import.meta.url).href#' \
+    -e 's#remotePathTemplate:"{model}/resolve/{revision}/"#remotePathTemplate:"{model}/"#' \
+    -e 's#`https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/${e}.bin`#new URL(`../../models/onnx-community/Kokoro-82M-v1.0-ONNX/voices/${e}.bin`,import.meta.url).href#' \
+    vendor/kokoro-js@1.2.1/kokoro.web.js
+fi
+[ -s models/sherpa/kokoro-multi-lang-v1_1/model.onnx ] || { mkdir -p models/sherpa
+  curl -sSfL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_1.tar.bz2 | tar xj -C models/sherpa; }
+du -sh vendor models

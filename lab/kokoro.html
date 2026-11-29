@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自然英语朗读（Kokoro，本机）</title>
+<!-- owner 11:46Z "do it per this plan" = the 11:00 voice plan, part 1: English via an in-page neural voice.  iOS gives
+     web pages only the compact system voices (measured 10:56-10:57), so this page runs Kokoro-82M (q8, 92 MB) in the
+     browser via kokoro-js 1.2.1.  Everything -- library, onnxruntime wasm, model, 7 voices -- is served from c16
+     (lab/vendor, lab/models; lab/fetch-models.sh), cached after the first load (lab/dl.js shows progress + cache).
+     Sentences are generated one by one and played as soon as each is ready.  Report: timings only, no text. -->
+<style>
+:root { color-scheme: light dark; }
+body { font: 20px system-ui; max-width: 46rem; margin: .5rem auto; padding: 0 1rem; line-height: 1.5; }
+h1 { font-size: 1.35rem; margin: .2rem 0; text-align: center; }
+button, select { font: inherit; padding: .5rem 1rem; border-radius: .6rem; }
+.row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; justify-content: center; margin: .5rem 0; }
+#text { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.15rem; min-height: 7rem; border-radius: .6rem; padding: .5rem; }
+#sents span.cur { background: #fde68a; color: #111; border-radius: .3rem; } #sents span.done { opacity: .55; } #sents { font-size: 1.15rem; }
+#status { text-align: center; font-size: .95rem; opacity: .85; } [hidden] { display: none !important; }
+</style>
+<h1>自然英语朗读 · Kokoro（模型在 iPad 本机运行）</h1>
+<div class="row"><label>声音 <select id="voice">
+<option value="af_heart">Heart（美式女声，推荐）</option><option value="af_bella">Bella（美式女声）</option><option value="af_nicole">Nicole（美式女声，轻柔）</option>
+<option value="am_michael">Michael（美式男声）</option><option value="am_fenrir">Fenrir（美式男声）</option>
+<option value="bf_emma">Emma（英式女声）</option><option value="bm_george">George（英式男声）</option></select></label>
+<label>语速 <select id="speed"><option>0.8</option><option selected>1</option><option>1.1</option></select></label>
+<select id="sample"></select></div>
+<textarea id="text"></textarea>
+<div class="row"><button id="play">▶ 朗读</button><button id="stop" hidden>⏹ 停止</button><button id="sys">对比：系统声音读一遍</button></div>
+<div id="dl"></div>
+<div id="sents"></div>
+<p id="status" role="status"></p>
+<script type="module">
+import { cachedBytes, progressBox, storageInfo } from "./dl.js";
+const LIB = new URL("./vendor/kokoro-js@1.2.1/kokoro.web.js", import.meta.url).href;
+const MODEL = "onnx-community/Kokoro-82M-v1.0-ONNX";
+const SAMPLES = {
+  "Gaokao reading: a village trip": "Last summer, our class visited a small village in the mountains. We helped the farmers pick apples and taught the children some English songs. At night, we sat around a fire and listened to old stories. That trip taught me that happiness often comes from simple things.",
+  "Word list": "abandon. ability. absorb. abstract. academic. accelerate. accommodate. acknowledge.",
+  "Dialogue": "Excuse me, could you tell me how to get to the library? Sure. Go straight along this road and turn left at the second crossing. It's next to the post office. Thank you very much! You're welcome.",
+};
+const $ = id => document.getElementById(id);
+const status = t => { $("status").textContent = t; };
+$("sample").append(...Object.keys(SAMPLES).map(k => Object.assign(document.createElement("option"), { textContent: k })));
+$("sample").onchange = () => { $("text").value = SAMPLES[$("sample").value]; };
+$("text").value = SAMPLES[Object.keys(SAMPLES)[0]];
+
+let tts = null, ctx = null, stopFlag = false, playing = false, loadInfo = null;
+async function load() {
+  if (tts) return tts;
+  const kk = await import(LIB);
+  kk.env.wasmPaths = new URL("./vendor/transformers@3.5.1/", import.meta.url).href;   // ort wasm from c16
+  const before = await cachedBytes(MODEL), pb = progressBox($("dl"), "Kokoro 语音模型", before), t0 = performance.now();
+  status("正在加载语音模型…");
+  tts = await kk.KokoroTTS.from_pretrained(MODEL, { dtype: "q8", device: "wasm", progress_callback: p => pb.cb(p) });
+  const d = pb.finish(); loadInfo = { load_ms: Math.round(performance.now() - t0), bytes: d.bytes, from_cache: d.from_cache };
+  return tts;
+}
+const split = t => (t.match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g) || []).map(s => s.trim()).filter(Boolean);
+function play(buf) { return new Promise(res => { const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
+  src.onended = res; src.start(); play.cur = src; }); }
+$("play").onclick = async () => {
+  if (playing) return; playing = true; stopFlag = false; $("play").hidden = true; $("stop").hidden = false;
+  ctx ??= new (window.AudioContext || window.webkitAudioContext)(); await ctx.resume();    // unlock audio inside the tap
+  const sents = split($("text").value); $("sents").replaceChildren(...sents.map(s => Object.assign(document.createElement("span"), { textContent: s + " " })));
+  const gen = [], t0 = performance.now(); let first = null;
+  try {
+    await load(); status("正在合成…（第一句出来就开始播放）");
+    let next = null;
+    const synth = i => tts.generate(sents[i], { voice: $("voice").value, speed: +$("speed").value });
+    next = synth(0);
+    for (let i = 0; i < sents.length && !stopFlag; i++) {
+      const g0 = performance.now(), audio = await next; gen.push(Math.round(performance.now() - g0));
+      if (i + 1 < sents.length) next = synth(i + 1);                       // synthesize the next while this one plays
+      const buf = ctx.createBuffer(1, audio.audio.length, audio.sampling_rate); buf.copyToChannel(audio.audio, 0);
+      if (first === null) first = Math.round(performance.now() - t0);
+      [...$("sents").children].forEach((s, j) => { s.className = j === i ? "cur" : j < i ? "done" : ""; });
+      status(`朗读中 ${i + 1}/${sents.length}`); await play(buf);
+    }
+    status(stopFlag ? "已停止。" : `读完了。第一句等待 ${(first / 1000).toFixed(1)} 秒。`);
+  } catch (e) { status("出错：" + (e.message || e)); }
+  [...$("sents").children].forEach(s => { s.className = ""; });
+  playing = false; $("play").hidden = false; $("stop").hidden = true;
+  try { await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+    kind: "runtime", page: "lab/kokoro", task: "tts", runtime: "kokoro-js", model: MODEL + ":q8", voice: $("voice").value, device: "wasm",
+    timestamp: new Date().toISOString(), userAgent: navigator.userAgent, status: stopFlag ? "stopped" : "complete",
+    container: /MicroMessenger/i.test(navigator.userAgent) ? "ipad-wechat" : /Lark|Feishu/i.test(navigator.userAgent) ? "ipad-lark" : "ipad-safari",
+    load: loadInfo, storage: await storageInfo(), metrics: { sentences: sents.length, first_audio_ms: first, gen_ms: gen } }) }); } catch {}
+};
+$("stop").onclick = () => { stopFlag = true; try { play.cur?.stop(); } catch {} };
+$("sys").onclick = () => { if (!window.speechSynthesis) return; speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance($("text").value); u.lang = "en-US"; speechSynthesis.speak(u); status("正在用系统声音朗读（对比用）。"); };
+</script>
+</html>

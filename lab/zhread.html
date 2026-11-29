@@ -26,6 +26,7 @@ label.s { display: flex; gap: .4rem; align-items: center; font-size: 1rem; } inp
 <div class="row"><select id="pick"></select>
 <label class="s">语速 <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.95"><b id="rateV"></b></label>
 <label class="s">音调 <input type="range" id="pitch" min="0.8" max="1.2" step="0.05" value="1"><b id="pitchV"></b></label></div>
+<div class="row"><label class="s"><input type="checkbox" id="natural" checked> 自然人声（c16 预先合成；示例课文可用，自己粘贴的文字用系统声音）</label></div>
 <div id="voiceName"></div>
 <div class="row"><button id="play">▶ 朗读</button><button id="pause" hidden>⏸ 暂停</button><button id="stop">⏹ 停止</button><button id="editB">✎ 换成我的文字</button></div>
 <div id="text"></div>
@@ -33,6 +34,7 @@ label.s { display: flex; gap: .4rem; align-items: center; font-size: 1rem; } inp
 <div class="row"><button id="use">用这段</button><button id="cancel">取消</button></div></div>
 <p id="status" role="status"></p>
 <script src="voice.js"></script>
+<script src="clip.js"></script>
 <script>
 "use strict";
 const SAMPLES = {
@@ -63,23 +65,31 @@ function voices() {
   voice = zhVoices[+$("pick").value] || null;
   $("voiceName").textContent = `当前声音：${voice ? (window.voiceLabel ? voiceLabel(voice) : voice.name) : "系统默认"} · 本页可用中文声音 ${zhVoices.length} 个`;
 }
-function speakOne() {
+// owner 11:46Z voice plan: "自然人声" = sentences prerendered on c16 (bin/tts.py, Kokoro v1.1-zh) via lab/clip.js;
+// a sentence without a clip (your own pasted text) is read by the device voice.
+const srcs = [];
+async function speakOne() {
   if (!playing || at >= sents.length) { finish(); return; }
+  mark(); const my = at;
+  if ($("natural").checked && window.clip && await clip.has(sents[at])) {
+    const src = await clip.play(sents[at], { rate: +$("rate").value, onstart: () => { if (firstAudio === null) firstAudio = Math.round(performance.now() - t0); } });
+    srcs.push(src); if (!playing || my !== at) return; at++; mark(); setTimeout(speakOne, 120); return;
+  }
   const u = new SpeechSynthesisUtterance(sents[at]);
   u.lang = voice?.lang || "zh-CN"; if (voice) u.voice = voice; u.rate = +$("rate").value; u.pitch = +$("pitch").value;
   u.onstart = () => { if (firstAudio === null) firstAudio = Math.round(performance.now() - t0); };
-  u.onend = () => { if (!playing) return; at++; mark(); setTimeout(speakOne, /[。！？!?]$/.test(sents[at - 1] || "") ? 180 : 80); };
+  u.onend = () => { srcs.push("tts"); if (!playing) return; at++; mark(); setTimeout(speakOne, /[。！？!?]$/.test(sents[at - 1] || "") ? 180 : 80); };
   u.onerror = e => { if (e.error !== "interrupted" && e.error !== "canceled") { status("朗读出错：" + e.error); stop(); } };
-  mark(); speechSynthesis.speak(u);
+  speechSynthesis.speak(u);
 }
 function play() {
   if (!window.speechSynthesis) { status("这个浏览器不能朗读（没有 speechSynthesis）。"); return; }
-  if (paused) { speechSynthesis.resume(); paused = false; playing = true; btns(); return; }
+  if (paused) { paused = false; playing = true; btns(); speakOne(); return; }
   if (at >= sents.length) at = 0;
-  speechSynthesis.cancel(); playing = true; t0 = performance.now(); firstAudio = null; btns(); status(""); speakOne();
+  speechSynthesis.cancel(); window.clip?.unlock(); srcs.length = 0; playing = true; t0 = performance.now(); firstAudio = null; btns(); status(""); speakOne();
 }
-function pause() { if (!playing) return; speechSynthesis.pause(); paused = true; playing = false; btns(); }
-function stop() { playing = false; paused = false; window.speechSynthesis?.cancel(); btns(); mark(); }
+function pause() { if (!playing) return; playing = false; window.clip?.stop(); speechSynthesis.cancel(); paused = true; btns(); }   // resume = re-read the current sentence
+function stop() { playing = false; paused = false; window.clip?.stop(); window.speechSynthesis?.cancel(); btns(); mark(); }
 function btns() { $("play").hidden = playing; $("pause").hidden = !playing; $("play").textContent = paused ? "▶ 继续" : "▶ 朗读"; }
 async function finish() {
   const secs = +((performance.now() - t0) / 1000).toFixed(1); playing = false; btns(); mark();
@@ -87,7 +97,8 @@ async function finish() {
   const report = { kind: "runtime", page: "lab/zhread", task: "tts-zh", runtime: "native", timestamp: new Date().toISOString(),
     userAgent: navigator.userAgent, container: /MicroMessenger/i.test(navigator.userAgent) ? "ipad-wechat" : /Lark|Feishu/i.test(navigator.userAgent) ? "ipad-lark" : "ipad-safari",
     voice: voice ? { name: voice.name, lang: voice.lang, uri: (voice.voiceURI || "").slice(0, 80), local: voice.localService } : null,
-    zh_voices: zhVoices.length, rate: +$("rate").value, pitch: +$("pitch").value,
+    zh_voices: zhVoices.length, rate: +$("rate").value, pitch: +$("pitch").value, natural: $("natural").checked,
+    clips: srcs.filter(s => s === "clip").length, tts: srcs.filter(s => s === "tts").length,
     metrics: { sentences: sents.length, chars: sents.join("").length, seconds: secs, first_audio_ms: firstAudio }, status: "complete" };
   try { await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report) }); } catch {}
 }
