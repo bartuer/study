@@ -35,3 +35,5 @@ fi
 du -sh vendor models
 # owner 13:22Z question bank page (lab/problem.html): MathJax 3.2.2 tex-svg, served same-origin.
 get https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js vendor/mathjax@3.2.2/tex-svg.js
+# owner 13:26Z step 4 (handwritten formula -> LaTeX, lab/hw2tex.html): texify q8 (encoder 79 MB + decoder 240 MB).
+for f in $FILES; do get "https://huggingface.co/Xenova/texify/resolve/main/$f" "models/Xenova/texify/$f"; done
