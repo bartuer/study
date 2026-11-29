@@ -44,7 +44,7 @@
   - Dev page loop: 02 A's devtunnel URL serves templates/ too; each generated test page's URL is POSTED to the
     Feishu study group so it opens in iPad Lark (owner 11-29T05:50Z, 02 A.3), not on the Mac.
 
-* Goal [0/5]
+* Goal [1/5]
   :USER_VERBATIM_2026-11-29T05:00Z: (abridged) "we want a student study score system with 2 scenarios: (1) a test PDF,
     he writes answers on paper or with the iPad pen on the PDF, uploads the picture, an agentic grader finds his
     errors and where he is stuck; (2) quick-choice like word/phrase flash cards: no agentic grader, a generated HTML5
@@ -62,7 +62,7 @@
         commits in the data repo within 2 min of his last action.
   - [ ] G3 =bin/next.py <student> <deck>= reads all attempts with duckdb and emits the next challenge set
         (missed + due items first, mastered items skipped); the second session measurably drops mastered items.
-  - [ ] G4 =bin/gen.py <template> <data.json>= turns a template + any item list into one self-contained .html
+  - [X] G4 (Phase C, 7d74f93: generation 0.054 s, test_flashcard 3/3) =bin/gen.py <template> <data.json>= turns a template + any item list into one self-contained .html
         in < 1 s; a new learning task needs only a new data.json.
   - [ ] G5 feel: on the M4 iPad Air the page holds frame time p95 <= 16.7 ms (60 Hz, measured plan 02 B) during play, card-to-card < 50 ms, works
         with the network off after load; the student makes exactly one chat round trip per session.
@@ -240,7 +240,7 @@
       routing), yqe fc8b384: synthetic 3-question page -> 3 lines in attempts/_pdf_smoke, reply in 34.4 s.
       Verified by orchestrator: 3 jsonl lines, raw in LFS.  Real student page still pending (Phase Z).
 
-* TODO Phase C -- flash card HTML5 template + generator [1/6]
+* DONE Phase C -- flash card HTML5 template + generator [6/6]
   :after: A
   - [X] C.0 (executed by plan 02 Phase B; done when 02 B is done -- DONE 06:45Z, fix.archive/03) capability probe =lab/probe.html=: reports WebGL2/WebGPU, frame time at 120 Hz, speechSynthesis
         voices (zh/en), webkitSpeechRecognition (on-device?), getUserMedia mic, navigator.share(files), pointerType
@@ -251,18 +251,24 @@
     (verified by plan 02 B/C, not here): a 4-column capability table + the rung-1 vs rung-2 latency/accuracy numbers in
       fix.archive/03.ipad.capabilities.md; each AI task's rung is chosen from those numbers against the thresholds
       in "Front-end AI"; C.1-C.4 use only APIs marked yes in the container the student will use.
-  - [ ] C.1 =templates/flashcard.html=: one file; WebGL2 card scene + CSS-3D fallback; data injected as
+  - [X] C.1 =templates/flashcard.html=: one file; WebGL2 card scene + CSS-3D fallback; data injected as
         =<script type="application/json" id="deck">=;
         tap = reveal, swipe right = knew, left = missed, long-press = speak (speechSynthesis); optional mic button
         (SpeechRecognition) compares spoken word to =expected=; timing per card (=ms=).
-  - [ ] C.2 finish screen: summary + "Send result" -> navigator.share(json file) with download fallback.
-  - [ ] C.2b =templates/deck.schema.json= (JSON Schema of deck.json above); gen.py refuses an invalid deck.
-  - [ ] C.3 =bin/gen.py <template> <data.json> [--student u4] -o out.html= (string substitution only).  The brain
+  - [X] C.2 finish screen: summary + "Send result" -> navigator.share(json file) with download fallback.
+  - [X] C.2b =templates/deck.schema.json= (JSON Schema of deck.json above); gen.py refuses an invalid deck.
+  - [X] C.3 =bin/gen.py <template> <data.json> [--student u4] -o out.html= (string substitution only).  The brain
         (a room session) writes data.json -- words, example sentences, hints, distractors -- from the request or from
         bin/next.py; gen.py is the only step between brain and page.
-  - [ ] C.4 Lark handler: a =*.result.json= arriving in the group inbox -> bin/record.py (pool doc rule).
+  - [X] C.4 Lark handler: a =*.result.json= arriving in the group inbox -> bin/record.py (pool doc rule).
     :test_tool: gen 50-word deck -> open on the iPad from the Lark group (Lark webview) -> 50 cards in one session, share
       -> 50 lines in yqe; measure: swipe-to-next-card latency (performance.now) p95 < 50 ms; TTS works offline.
+    :MEASURED_DONE: code study 7d74f93 + chathook 5936841 (c14_01_5e1377, room core df99af); re-run 06:46Z on origin/main
+      by c06_teams_meeting_qa: python3 bin/test_flashcard.py 3/3 OK -- 50 unique attempts, 0 rejected, generation 0.054 s.
+      Device gate: vocab20 deck delivered to the Lark study group (dev URL /lab/play/vocab20.html, orch 06:31Z).
+    :USER_VERBATIM_2026-11-29T06:4xZ: (Teams meeting, spoken, translated from Chinese) "the flash card displays fine on the
+      Apple iPad, no problem"; then (typed) "study works" ... "mark plan 01 C DONE".  Owner ruling closes the device gate;
+      NOT separately measured here: swipe p95 < 50 ms on the device, TTS offline, the 50-card share -> 50 yqe lines from iPad.
 
 * DONE Phase D -- next challenge loop [3/3]
   :after: A
