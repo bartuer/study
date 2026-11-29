@@ -24,7 +24,10 @@ h1 { font-size: 1.15rem; margin: 0; } #intro { font-size: .95rem; opacity: .8; }
 .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1.1rem; background: var(--card); color: var(--ink);
   box-shadow: 0 6px 24px #0003; padding: 1rem; box-sizing: border-box; display: flex; flex-direction: column; gap: .7rem; }
 .back { transform: rotateY(180deg); padding: 0; overflow: hidden; }
-.speak { align-self: center; font-size: 2.4rem; width: 6rem; height: 6rem; border-radius: 50%; border: 0; background: #3b82f6; color: #fff; }
+.speak { align-self: center; font-size: 1.3rem; width: 3rem; height: 3rem; border-radius: 50%; border: 0; background: #3b82f622; color: inherit; }
+.swipehint { text-align: center; font-size: .95rem; opacity: .7; } .scene3d { touch-action: pan-y; }
+@keyframes inL { from { transform: translateX(40%); opacity: 0; } } @keyframes inR { from { transform: translateX(-40%); opacity: 0; } }
+.scene3d.inL { animation: inL .28s ease-out; } .scene3d.inR { animation: inR .28s ease-out; }
 .meaning { text-align: center; font-size: 1.5rem; font-weight: 600; min-height: 2rem; }
 .hintline { text-align: center; opacity: .7; font-size: .95rem; }
 .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .55rem; margin-top: auto; }
@@ -46,7 +49,7 @@ h1 { font-size: 1.15rem; margin: 0; } #intro { font-size: .95rem; opacity: .8; }
 <div class="dots" id="dots"></div>
 <div class="scene3d"><div class="card" id="card">
   <div class="face front">
-    <button class="speak" id="speak" aria-label="听意思">🔊</button>
+    <button class="speak" id="speak" aria-label="再听一遍">🔊</button>
     <div class="meaning" id="meaning"></div>
     <div class="hintline" id="hint">点喇叭听中文意思，再从下面同词根的词里选出它</div>
     <div class="choices" id="choices"></div>
@@ -57,6 +60,7 @@ h1 { font-size: 1.15rem; margin: 0; } #intro { font-size: .95rem; opacity: .8; }
     <div class="bar"><button id="replay">↻ 再看一遍</button><button id="nextc">下一张 ▶</button></div>
   </div>
 </div></div>
+<div class="swipehint" id="swipehint">← 向左滑：下一张（自动读出中文意思）　→ 向右滑：上一张</div>
 <div class="nav"><button id="prev">◀ 上一张</button><span id="pos"></span><button id="flipb">翻面</button></div>
 <div id="done" hidden></div>
 </div>
@@ -150,7 +154,7 @@ renderer.setAnimationLoop(() => {
 // ---------- card flow
 function show(i) {
   k = (i + words.length) % words.length; const w = words[k]; tried = new Set();
-  $("card").classList.remove("flip"); $("meaning").textContent = ""; $("hint").textContent = "点喇叭听中文意思，再从下面同词根的词里选出它";
+  $("card").classList.remove("flip"); $("meaning").textContent = ""; $("hint").textContent = "听中文意思，从下面同词根的词里选出它";
   dots.forEach((d, j) => d.classList.toggle("cur", j === k)); $("pos").textContent = `${k + 1} / ${words.length}`;
   const order = words.map(x => x.word).sort(() => Math.random() - .5);
   $("choices").replaceChildren(...order.map(o => { const b = document.createElement("button"); b.textContent = o; b.onclick = () => pick(o, b); return b; }));
@@ -158,6 +162,26 @@ function show(i) {
   $("bw").innerHTML = split; $("bipa").textContent = w.ipa || ""; $("bwhy").textContent = w.why;
 }
 async function speakFront() { const w = words[k]; $("meaning").textContent = w.zh; await say(w.zh); }
+// owner 23:47Z (translated): "no need for the user to press play -- swiping left starts playback".  A horizontal swipe on
+// the card area changes card (left = next, right = previous) and immediately plays the new card's Chinese meaning;
+// the swipe itself is the user gesture iOS needs to unlock audio.  On the first card, the first swipe or tap of the card
+// plays it.  The 🔊 button stays only as "say it again".
+let gesture = null, started = false;
+function go(step) {
+  window.clip?.unlock(); started = true;
+  const sc = document.querySelector(".scene3d"); sc.classList.remove("inL", "inR"); void sc.offsetWidth; sc.classList.add(step > 0 ? "inL" : "inR");
+  show(k + step); speakFront();
+}
+const sc3 = document.querySelector(".scene3d");
+sc3.addEventListener("pointerdown", e => { if (e.isPrimary) gesture = { x: e.clientX, y: e.clientY, t: performance.now(), onGl: e.target.id === "gl" }; });
+sc3.addEventListener("pointerup", e => {
+  if (!gesture) return; const g = gesture; gesture = null;
+  const dx = e.clientX - g.x, dy = e.clientY - g.y;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy) && performance.now() - g.t < 800) { go(dx < 0 ? 1 : -1); return; }
+  // first-ever tap on the front (not on a choice) also starts: iOS needs one gesture before any sound
+  if (!started && Math.abs(dx) < 10 && Math.abs(dy) < 10 && !e.target.closest(".choices") && !$("card").classList.contains("flip")) { started = true; window.clip?.unlock(); speakFront(); }
+});
+sc3.addEventListener("pointercancel", () => { gesture = null; });
 function pick(o, b) {
   const w = words[k]; picks++; tried.add(o);
   if (o === w.word) { b.classList.add("yes"); if (tried.size === 1) firstTry++; result[k] = tried.size === 1; dots[k].classList.add(tried.size === 1 ? "ok" : "bad");
@@ -168,10 +192,10 @@ async function flip() { const w = words[k]; flips++; $("card").classList.add("fl
   if (result.filter(x => x !== undefined).length === words.length) finish(); }
 function finish() { $("done").hidden = false; $("done").textContent = `这一套 ${words.length} 张，第一次就选对 ${firstTry} 张。`; report(); }
 $("introB").onclick = () => { window.clip?.unlock(); say(INTRO); };
-$("speak").onclick = () => { window.clip?.unlock(); speakFront(); };
+$("speak").onclick = () => { window.clip?.unlock(); started = true; speakFront(); };
 $("replay").onclick = () => { setup(words[k].dir); say(words[k].why); };
-$("nextc").onclick = () => show(k + 1);
-$("prev").onclick = () => show(k - 1);
+$("nextc").onclick = () => go(1);
+$("prev").onclick = () => go(-1);
 $("flipb").onclick = () => { if ($("card").classList.contains("flip")) $("card").classList.remove("flip"); else flip(); };
 async function report() {
   try { await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "runtime", page: "lab/rootcards",
