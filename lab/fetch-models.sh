@@ -39,3 +39,6 @@ get https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js vendor/mathjax@3.2
 for f in $FILES; do get "https://huggingface.co/Xenova/texify/resolve/main/$f" "models/Xenova/texify/$f"; done
 # owner 14:35Z: English narration clips are rendered by bin/tts-en.cjs (kokoro-js + the Kokoro-82M files above, voice
 # af_heart) -- no extra download.  (The sherpa kokoro-multi-lang-v1_0 lexicon path drops OOV words; not used.)
+# owner 15:41Z interactive solid geometry (lab/solid.html): three.js 0.170 vendored (WebGL, no CDN)
+for f in build/three.module.min.js examples/jsm/controls/OrbitControls.js; do
+  get "https://cdn.jsdelivr.net/npm/three@0.170.0/$f" "vendor/three@0.170.0/$(basename $f)"; done

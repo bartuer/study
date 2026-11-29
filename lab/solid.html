@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>立体几何 · 交互讲解</title>
+<!-- owner 15:41Z (translated): "make an example of a solid-geometry explanation with an interactive model".  Problem 3 of
+     the li5 bank (四棱锥 P-ABCD, PA ⊥ base, PA = AD = 4, AB = 2; sphere on diameter BD meets PD at M).  three.js 0.170
+     WebGL (vendored on c16, no CDN): drag to rotate, pinch/scroll to zoom; 7 steps build the figure (sphere, M, BM ⊥ PD,
+     AB ⊥ plane PAD, plane ABM, PC + its angle, O's distance) with the owner's chosen voice (Aliyun longanhuan,
+     prerendered on c16, lab/clip.js).  Coordinates: A origin, x = AB, y = AD, z = AP -- the solution's own frame. -->
+<style>
+:root { color-scheme: light dark; }
+html, body { margin: 0; height: 100%; font: 18px system-ui; }
+#wrap { display: grid; grid-template-rows: auto 1fr auto; height: 100%; max-width: 64rem; margin: 0 auto; }
+header { padding: .4rem .8rem; } h1 { font-size: 1.15rem; margin: .1rem 0; } #stem { font-size: .95rem; opacity: .85; }
+#view { position: relative; min-height: 0; } canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.lbl { position: absolute; font: italic 600 18px "Times New Roman", serif; pointer-events: none; transform: translate(-50%, -120%); text-shadow: 0 0 4px #fff, 0 0 4px #fff; color: #111; }
+footer { padding: .4rem .8rem .7rem; } #sub { min-height: 3.2em; font-size: 1.05rem; line-height: 1.5; }
+.row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; } button { font: inherit; padding: .45rem .9rem; border-radius: .6rem; }
+#step { opacity: .7; font-size: .9rem; } #hint { font-size: .85rem; opacity: .65; } [hidden] { display: none !important; }
+</style>
+<div id="wrap">
+<header><h1>立体几何 · 四棱锥（例5 第3题）· 可旋转模型</h1>
+<div id="stem">四棱锥 P-ABCD 中，底面 ABCD 是矩形，PA ⊥ 平面 ABCD，PA = AD = 4，AB = 2；以 BD 中点 O 为球心、BD 为直径的球面交 PD 于 M。</div></header>
+<div id="view"><canvas id="cv"></canvas></div>
+<footer>
+<div id="sub"></div>
+<div class="row"><button id="prev">◀ 上一步</button><button id="play">▶ 播放讲解</button><button id="pause" hidden>⏸ 暂停</button><button id="next">下一步 ▶</button>
+<button id="reset">视角复位</button><button id="spin">自动旋转</button><span id="step"></span></div>
+<div id="hint">单指拖动旋转 · 双指缩放 · 每一步会把相关的线、面高亮</div>
+</footer></div>
+<script src="clip.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "./vendor/three@0.170.0/OrbitControls.js";
+const $ = id => document.getElementById(id);
+const STEPS = ["这是一个四棱锥 P-ABCD。底面 ABCD 是矩形，AB 等于 2，AD 等于 4；侧棱 PA 垂直于底面，长度也是 4。你可以用手指转动这个模型，从各个角度看。", "O 是对角线 BD 的中点。以 BD 为直径作一个球，它和侧棱 PD 相交于点 M。算一下就会发现，M 正好是 PD 的中点。", "第一问，证明平面 ABM 垂直于平面 PCD。因为 M 在以 BD 为直径的球面上，所以角 BMD 是直角，也就是 BM 垂直于 PD。", "再看 AB：它既垂直于 AD，又垂直于 PA，所以 AB 垂直于整个平面 PAD，当然也垂直于 PD。", "PD 同时垂直于平面 ABM 里两条相交直线 AB 和 BM，所以 PD 垂直于平面 ABM。而 PD 在平面 PCD 里，所以两个平面互相垂直。", "第二问，求直线 PC 与平面 ABM 所成角的正弦值。建立坐标系，平面 ABM 的法向量就是 PD 的方向，零、一、负一。PC 等于二、四、负四。正弦值等于三分之二倍根号二。", "第三问，求点 O 到平面 ABM 的距离。O 的坐标是一、二、零，向量 AO 在法向量上的投影长度，就是距离，等于根号二。"];
+// ---- geometry in the solution's frame (A origin; x = AB, y = AD, z = AP).  three.js is y-up, so map (x, y, z) -> (x, z, -y).
+const P3 = (x, y, z) => new THREE.Vector3(x, z, -y);
+const PT = { A: P3(0,0,0), B: P3(2,0,0), C: P3(2,4,0), D: P3(0,4,0), P: P3(0,0,4), O: P3(1,2,0), M: P3(0,2,2) };   // M = midpoint of PD (checked: BM.DM = 0)
+const cv = $("cv"), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+const HOME = new THREE.Vector3(9, 7, 6), TARGET = P3(1, 2, 1.4);
+cam.position.copy(HOME); const ctl = new OrbitControls(cam, cv); ctl.target.copy(TARGET); ctl.enableDamping = true; ctl.update();
+scene.add(new THREE.AmbientLight(0xffffff, 1.6)); const dl = new THREE.DirectionalLight(0xffffff, 1.6); dl.position.set(5, 10, 7); scene.add(dl);
+const mat = (c, o = 1, extra = {}) => new THREE.MeshPhongMaterial({ color: c, transparent: o < 1, opacity: o, side: THREE.DoubleSide, depthWrite: o >= 1, ...extra });
+function seg(a, b, c = 0x334155, w = 0.025) {        // a cylinder, so lines are thick on iPad (WebGL lineWidth is always 1)
+  const d = new THREE.Vector3().subVectors(PT[b] || b, PT[a] || a), m = new THREE.Mesh(new THREE.CylinderGeometry(w, w, d.length(), 10), mat(c));
+  m.position.copy((PT[a] || a).clone().add(d.clone().multiplyScalar(.5))); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); scene.add(m); return m;
+}
+function dashed(a, b, c = 0x64748b) { const g = new THREE.BufferGeometry().setFromPoints([PT[a] || a, PT[b] || b]);
+  const l = new THREE.Line(g, new THREE.LineDashedMaterial({ color: c, dashSize: .15, gapSize: .1 })); l.computeLineDistances(); scene.add(l); return l; }
+function face(names, c, o) { const v = names.map(n => PT[n]); const g = new THREE.BufferGeometry().setFromPoints(v.length === 3 ? v : [v[0], v[1], v[2], v[0], v[2], v[3]]);
+  g.computeVertexNormals(); const m = new THREE.Mesh(g, mat(c, o)); scene.add(m); return m; }
+function dot(n, c = 0x111827, r = .07) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), mat(c)); m.position.copy(PT[n]); scene.add(m); return m; }
+// base figure
+const base = [seg("A","B"), seg("B","C"), seg("C","D"), seg("D","A"), seg("P","A"), seg("P","B"), seg("P","C"), seg("P","D")];
+face(["A","B","C","D"], 0x93c5fd, .18);
+const labels = {}; for (const n of ["A","B","C","D","P"]) { dot(n); labels[n] = n; }
+// step objects (hidden until their step)
+const G = {};
+G.bd = dashed("B","D"); G.O = dot("O", 0xdc2626); G.sphere = new THREE.Mesh(new THREE.SphereGeometry(Math.sqrt(5), 48, 32), mat(0xf59e0b, .12));
+G.sphere.position.copy(PT.O); scene.add(G.sphere); G.M = dot("M", 0x16a34a, .09);
+G.BM = seg("B","M", 0x16a34a, .03); G.PDh = seg("P","D", 0xdc2626, .035);
+G.ABh = seg("A","B", 0x7c3aed, .035); G.PAD = face(["P","A","D"], 0xc4b5fd, .35);
+G.ABM = face(["A","B","M"], 0x86efac, .45); G.PCD = face(["P","C","D"], 0xfca5a5, .30);
+G.PC = seg("P","C", 0x2563eb, .035); G.AO = seg("A","O", 0xdc2626, .03);
+// the foot of the perpendicular from O to plane ABM: n = (0,1,-1)/sqrt2, O=(1,2,0) -> foot = O - (n.AO) n = (1,1,1)
+PT.F = P3(1,1,1); G.OF = seg("O","F", 0xdc2626, .03); G.F = dot("F", 0xdc2626, .06);
+const SHOW = [[], ["bd","O","sphere","M"], ["bd","O","sphere","M","BM","PDh"], ["M","ABh","PAD","PDh"], ["M","BM","ABh","ABM","PCD","PDh"],
+              ["M","ABM","PC","PDh"], ["M","ABM","O","OF","F","AO"]];
+const all = Object.values(G);
+// HTML labels projected each frame
+const view = $("view"), tags = {};
+for (const n of ["A","B","C","D","P","O","M","F"]) { const d = document.createElement("div"); d.className = "lbl"; d.textContent = n; view.append(d); tags[n] = d; }
+let i = 0;
+function apply() {
+  all.forEach(o => o.visible = false); SHOW[i].forEach(k => G[k].visible = true);
+  for (const n in tags) tags[n].hidden = !(["A","B","C","D","P"].includes(n) || (G[n] && G[n].visible));   // O, M, F: with their dot
+  $("sub").textContent = STEPS[i]; $("step").textContent = `第 ${i + 1} / ${STEPS.length} 步`;
+}
+function size() { const r = view.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / Math.max(1, r.height); cam.updateProjectionMatrix(); }
+addEventListener("resize", size); size();
+let spin = false, frames = 0, t0 = performance.now();
+renderer.setAnimationLoop(() => {
+  if (spin) { const a = 0.006, p = cam.position.clone().sub(ctl.target); p.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); cam.position.copy(ctl.target).add(p); }
+  ctl.update(); renderer.render(scene, cam); frames++;
+  const r = view.getBoundingClientRect();
+  for (const n in tags) { if (tags[n].hidden) continue; const v = PT[n].clone().project(cam);
+    tags[n].style.left = ((v.x + 1) / 2 * r.width) + "px"; tags[n].style.top = ((1 - v.y) / 2 * r.height) + "px"; }
+});
+// ---- narration: prerendered Aliyun clips (lab/clip.js), steps advance when a line ends
+let playing = false, token = 0; const spoken = [];
+async function say(k) { const my = ++token; const src = window.clip ? await clip.play(STEPS[k], { rate: 1 }) : "none"; spoken.push(src);
+  if (!playing || my !== token) return; if (i + 1 < STEPS.length) { i++; apply(); say(i); } else stop(true); }
+function go(k) { i = Math.max(0, Math.min(STEPS.length - 1, k)); apply(); if (playing) say(i); }
+function stop(done) { playing = false; token++; window.clip?.stop(); $("pause").hidden = true; $("play").hidden = false; $("play").textContent = done ? "↻ 重播" : "▶ 继续"; if (done) report(); }
+$("play").onclick = () => { window.clip?.unlock(); playing = true; $("play").hidden = true; $("pause").hidden = false; if ($("play").textContent.startsWith("↻")) i = 0; apply(); say(i); };
+$("pause").onclick = () => stop(false);
+$("prev").onclick = () => go(i - 1); $("next").onclick = () => go(i + 1);
+$("reset").onclick = () => { cam.position.copy(HOME); ctl.target.copy(TARGET); ctl.update(); };
+$("spin").onclick = () => { spin = !spin; $("spin").textContent = spin ? "停止旋转" : "自动旋转"; };
+async function report() {
+  const secs = (performance.now() - t0) / 1000;
+  try { await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+    kind: "runtime", page: "lab/solid", timestamp: new Date().toISOString(), userAgent: navigator.userAgent, renderer: "three.js webgl",
+    container: /MicroMessenger/i.test(navigator.userAgent) ? "ipad-wechat" : /Lark|Feishu/i.test(navigator.userAgent) ? "ipad-lark" : "ipad-safari",
+    metrics: { steps: STEPS.length, spoken: spoken.length, clips: spoken.filter(s => s === "clip").length, fps: Math.round(frames / secs) }, status: "complete" }) }); } catch {}
+}
+apply();
+window.__ready = { webgl: renderer.capabilities.isWebGL2 ? 2 : 1, steps: STEPS.length };
+</script>
+</html>
