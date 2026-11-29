@@ -232,7 +232,7 @@
         key saved on c16 15:08Z (=study/.api_key/=, gitignored, 0600).  MEASURED 15:11Z (c16_yiqine_2): only the
         token-plan host works (dashscope.aliyuncs.com -> 401); TTS = POST .../api/v1/services/audio/tts/SpeechSynthesizer,
         qwen-audio-3.0-tts-plus, 3.8-7.5 s per 56-185 chars (API + OSS download).
-  - [X] V.5a voice picked by ear: owner 15:18Z "女声G效果最好" = Aliyun qwen-audio-3.0-tts-plus voice longanhuan_v3.6.
+  - [X] V.5a voice picked by ear: owner 15:18Z (translated from Chinese) "female voice G sounds best" = Aliyun qwen-audio-3.0-tts-plus voice longanhuan_v3.6.
         bin/tts.py =--engine ali= (default) re-rendered the 21 Chinese lines (explain.html + zhread.html samples):
         141 s audio in 61 s; ASR round-trip CER 0.146 (Kokoro poem explanation 0.22); index.json records the engine per
         clip.  Pages unchanged (same lab/tts/<sha1>.m4a contract); headless 6/6 explain + 5/5 zhread from clips.
