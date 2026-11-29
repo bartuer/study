@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>语音识别测试</title>
+<style>
+:root { color-scheme: light dark; }
+body { font: 20px system-ui; max-width: 40rem; margin: 1.5rem auto; padding: 0 1rem; }
+button, select { font: inherit; padding: .6rem 1rem; border-radius: .6rem; }
+#word { font-size: 3.2rem; font-weight: 700; text-align: center; margin: 1.5rem 0 .5rem; }
+#heard { text-align: center; min-height: 1.6em; }
+.row { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin: 1rem 0; }
+#talk { font-size: 1.3rem; padding: 1rem 2rem; }
+.ok { color: #16a34a; } .bad { color: #dc2626; }
+ol { columns: 2; } [hidden] { display: none !important; }
+</style>
+<h1>语音识别（ASR）测试</h1>
+<p>只测一件事：手机/平板能不能听懂你读的英文单词。共 20 个词，每个词：点<b>“开始说”</b>，读出屏幕上的单词，说完停一下即可。</p>
+<section id="setup">
+<label>你现在用的是：<select id="container">
+<option value="ipad-lark">飞书（iPad）</option><option value="ipad-safari">Safari（iPad）</option>
+<option value="ipad-wechat">微信（iPad）</option></select></label>
+<div class="row"><button id="start">开始测试</button></div>
+<p><small>第一次会弹出麦克风权限，请点“允许”。录音不会上传，只上传识别对错和耗时。</small></p>
+</section>
+<section id="play" hidden>
+<div id="progress"></div>
+<div id="word"></div>
+<div id="heard"></div>
+<div class="row"><button id="talk">开始说</button><button id="skip">跳过</button></div>
+</section>
+<section id="done" hidden>
+<h2 id="score"></h2>
+<ol id="list"></ol>
+<div class="row"><button id="again">再测一次</button></div>
+</section>
+<p id="status" role="status"></p>
+<script type="module">
+import { errorRate, percentile } from "./bench-metrics.js";
+// Same 20 public words as bench.html so results compare with the native-ASR lane there.
+const words = "apple book chair dream earth flower garden happy island journey kind light music night ocean pencil quiet river school tree".split(" ");
+const $ = id => document.getElementById(id);
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const ua = navigator.userAgent;
+$("container").value = /MicroMessenger/i.test(ua) ? "ipad-wechat" : /Lark|Feishu/i.test(ua) ? "ipad-lark" : "ipad-lark";
+let index = 0, samples = [], busy = false;
+const norm = s => s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+function status(t) { $("status").textContent = t; }
+function show() {
+  $("progress").textContent = `第 ${index + 1} / ${words.length} 个`;
+  $("word").textContent = words[index]; $("heard").textContent = ""; $("talk").disabled = false;
+}
+function listen() {
+  return new Promise((resolve, reject) => {
+    const r = new Recognition();
+    r.lang = "en-US"; r.interimResults = true; r.maxAlternatives = 1;
+    let ended, finalAt, text = "";
+    r.onspeechend = () => { ended = performance.now(); };
+    r.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) {
+      text = e.results[i][0].transcript; $("heard").textContent = "听到：" + text;
+      if (e.results[i].isFinal) finalAt = performance.now(); } };
+    r.onerror = e => reject(new Error(e.error));
+    r.onend = () => resolve({ text, latency: ended !== undefined && finalAt >= ended ? finalAt - ended : null });
+    r.start();
+  });
+}
+async function talk() {
+  if (busy) return; busy = true; $("talk").disabled = true; status("正在听…请读出单词");
+  try {
+    const { text, latency } = await listen();
+    if (!text) { status("没听到声音，请再点“开始说”。"); $("talk").disabled = false; return; }
+    const ok = norm(text) === norm(words[index]);
+    samples.push({ expected: words[index], actual: text, latency, ok });
+    $("heard").innerHTML = `听到：<span class="${ok ? "ok" : "bad"}"></span>`;
+    $("heard").lastChild.textContent = text + (ok ? " ✓" : " ✗");
+    status(""); setTimeout(next, 700);
+  } catch (error) {
+    status(error.message === "not-allowed" ? "麦克风被拒绝：请在设置里允许飞书/浏览器使用麦克风后重试。"
+      : `识别出错（${error.message}），请再点“开始说”。`);
+    $("talk").disabled = false;
+  } finally { busy = false; }
+}
+function next() { index++; index < words.length ? show() : finish(); }
+async function finish() {
+  $("play").hidden = true; $("done").hidden = false;
+  const ok = samples.filter(s => s.ok).length;
+  $("score").textContent = `认对 ${ok} / ${words.length} 个（跳过 ${words.length - samples.length} 个）`;
+  $("list").replaceChildren(...samples.map(s => { const li = document.createElement("li");
+    li.className = s.ok ? "ok" : "bad"; li.textContent = `${s.expected} → ${s.actual}`; return li; }));
+  const lat = samples.map(s => s.latency).filter(v => v !== null).slice(1);
+  // Same report shape as bench.html (kind=runtime, task=asr, runtime=native); no transcripts or audio uploaded.
+  const report = { kind: "runtime", page: "lab/asr", timestamp: new Date().toISOString(), container: $("container").value,
+    userAgent: ua, platform: navigator.platform, maxTouchPoints: navigator.maxTouchPoints, task: "asr", runtime: "native",
+    model: "browser-en-US", device: "browser", test_set: "public-smoke", offline: !navigator.onLine, input_mode: "live",
+    latency_basis: "speechend-to-final", status: "complete",
+    metrics: { samples: samples.length, skipped: words.length - samples.length, correct: ok,
+      steady_samples: lat.length, p50_ms: percentile(lat, .5), p95_ms: percentile(lat, .95),
+      wer: errorRate(samples.map(s => [s.expected, s.actual])) } };
+  try { const r = await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report) });
+    status(r.ok ? "结果已自动发送，谢谢！" : "结果发送失败（HTTP " + r.status + "），请截图本页发到群里。"); }
+  catch { status("结果发送失败（网络），请截图本页发到群里。"); }
+}
+$("start").onclick = () => {
+  if (!Recognition) { status("这个浏览器不支持语音识别（没有 SpeechRecognition）。请截图发到群里，这本身就是测试结果。"); return; }
+  index = 0; samples = []; $("setup").hidden = true; $("done").hidden = true; $("play").hidden = false; show();
+};
+$("talk").onclick = talk;
+$("skip").onclick = () => { if (!busy) next(); };
+$("again").onclick = () => { $("done").hidden = true; $("setup").hidden = false; status(""); };
+</script>
+</html>
