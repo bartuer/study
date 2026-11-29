@@ -5,3 +5,4 @@ lab/models/
 lab/vendor/
 lab/tts/
 lab/hwsrv/node_modules/
+.api_key/
