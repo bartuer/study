@@ -56,6 +56,8 @@
         (missed + due items first, mastered items skipped); the second session measurably drops mastered items.
   - [ ] G4 =bin/gen.py <template> <data.json>= turns a template + any item list into one self-contained .html
         in < 1 s; a new learning task needs only a new data.json.
+  - [ ] G5 feel: on the M4 iPad Air the page holds frame time p95 < 8 ms during play, card-to-card < 50 ms, works
+        with the network off after load; the student makes exactly one chat round trip per session.
 
 * Dependencies
   - Repos: study (templates + code, public), study-data (raw answers, PRIVATE, see A.1).
@@ -114,6 +116,45 @@
   :decision: backup to Huawei/Apple cloud = NOT in v1; GitHub + 31 clones are already 32 copies.
     # kiss: upgrade when the owner asks for an off-Microsoft/off-GitHub copy.
 
+** UX loop (what the student sees, front vs brain per step)
+   | step | student on the iPad                                   | FRONT (page / native iPadOS)                     | BRAIN (room session)                                  |
+   |------+-------------------------------------------------------+--------------------------------------------------+-------------------------------------------------------|
+   | 1    | asks in Lark/WeChat: "50 gaokao words I keep missing" | --                                               | next.py -> picks items; LLM writes deck.json; gen.py  |
+   | 2    | taps the link in the chat                             | opens in Safari / Home Screen app, offline-ready | posts the .html link (or file) as the chat reply      |
+   | 3    | flips / swipes / speaks / writes with Pencil          | render, gesture, TTS, ASR, timing, local scoring | -- (no round trip during play)                        |
+   | 4    | finish screen, taps "Send result"                     | summary + share sheet -> result.json into chat   | ingest -> record.py -> commit                         |
+   | 5    | gets a short reply: what improved, what is next       | --                                               | LLM reads the summary, writes feedback + next deck    |
+   | P1   | writes on the PDF with Pencil (native Markup/Notes)   | iPadOS Markup; screenshot/share into the chat    | grader brief: per-question score, where stuck         |
+   | P2   | gets the marked-up page + score table                 | --                                               | PIL marks the image; record.py per question; next set |
+   - Play (step 3) never waits on the network: one round trip per session (steps 1-2 out, 4-5 back).
+   - PDF writing stays in the native iPadOS Markup (best Pencil latency, zero code); the page does not
+     re-implement ink.
+     # kiss: upgrade to in-page ink (canvas + pointer pen events) only when a template needs per-stroke timing.
+
+** LLM handling (brain side)
+   - Who: the room sessions that already serve the chat (c16_yiqine_N for the Lark group; cj03_chhk_u4 for
+     WeChat u4).  No new service; a study request is a room task like any other chat line.
+   - What the LLM does, and only this: (1) author content -- deck.json items, distractors, hints, example
+     sentences, PDF questions; (2) grade handwriting/free answers from images; (3) diagnose weak points from the
+     duckdb summary; (4) write the reply text.  Deterministic work stays in code: item selection (next.py),
+     packaging (gen.py), recording (record.py), quick-choice scoring (the page).
+   - Input to the LLM is always a small, measured summary, never raw history: =next.py --summary= prints per
+     deck seen / correct % / mastered / due / top-5 missed with the student's wrong answers (< 2 KB).
+   - Output from the LLM is validated JSON: deck.json against =templates/deck.schema.json= before gen.py;
+     grader lines against the attempt schema in record.py.  Invalid -> the session retries once, then replies
+     with the error instead of a broken page.
+   - Chat language: Chinese to the student; repo files, schemas and code English (R-STUDY-ENGLISH).
+
+** deck.json (brain -> page contract)
+   #+begin_src json
+   {"deck":"gaokao-vocab-3500","student":"u4","mode":"flip|choice|spell|speak","lang":"en",
+    "items":[{"item":"abandon","prompt":"abandon","expected":"v. to give up","choices":["...","..."],
+              "hint":"a-BAN-don","example":"They abandoned the plan.","audio":null,"media":null}],
+    "fx":{"webgl":true,"sound":true},"send":{"chat":"lark|wx","name":"u4-2026-11-29.result.json"}}
+   #+end_src
+   - =mode= picks the interaction; the page scores =choice/spell/speak= locally against =expected=; =flip= is
+     self-rated (knew / missed).  The page copies =item/prompt/expected= into each result line.
+
 ** Record schema (attempt.jsonl, one line per question answered)
    #+begin_src json
    {"id":"<ulid>","ts":"2026-11-29T05:00:00Z","student":"u4","source":"lark|pdf|html",
@@ -154,6 +195,7 @@
         tap = reveal, swipe right = knew, left = missed, long-press = speak (speechSynthesis); optional mic button
         (SpeechRecognition) compares spoken word to =expected=; timing per card (=ms=).
   - [ ] C.2 finish screen: summary + "Send result" -> navigator.share(json file) with download fallback.
+  - [ ] C.2b =templates/deck.schema.json= (JSON Schema of deck.json above); gen.py refuses an invalid deck.
   - [ ] C.3 =bin/gen.py <template> <data.json> [--student u4] -o out.html= (string substitution only).  The brain
         (a room session) writes data.json -- words, example sentences, hints, distractors -- from the request or from
         bin/next.py; gen.py is the only step between brain and page.
@@ -163,6 +205,7 @@
 
 * TODO Phase D -- next challenge loop
   :after: A
+  - [ ] D.0 =bin/next.py --summary <student> [deck]=: the < 2 KB LLM input (see LLM handling).
   - [ ] D.1 =bin/next.py <student> <deck> [-n 20]=: duckdb over attempts: per item last result, streak, last ts;
         pick missed first, then due (Leitner boxes 1/2/4/8 days), skip streak >= 3; emit data.json for gen.py.
     :test_tool: on the C.4 sample, an item answered correct 3x in a row is absent from the next set; query < 2 s.
