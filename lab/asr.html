@@ -58,6 +58,7 @@ body { max-width: 60rem; } .side > small { font-size: 1rem; } [hidden] { display
 </section>
 <p id="status" role="status"></p>
 <script type="module">
+import { startMicViz, primeAudio } from "./micviz.js";
 import { errorRate, percentile } from "./bench-metrics.js";
 // Same 20 public words as bench.html so results compare with the native-ASR lane there.
 const words = "apple book chair dream earth flower garden happy island journey kind light music night ocean pencil quiet river school tree".split(" ");
@@ -107,56 +108,19 @@ function show() {
 // own getUserMedia stream + AnalyserNode (FFT 2048, bars 80 Hz-8 kHz, log-spaced).  A second mic
 // stream MAY break iOS SpeechRecognition -- unmeasured, so it is a checkbox (default on) and the report records
 // spectrum on/off + restarts: compare one run each way on the iPad.  Audio never leaves the device.
-let spec = null, recErrors = [];
+let spec = null, viz = null, recErrors = [];
+// The bars live in lab/micviz.js (shared with poem.html).  u4 07:42Z "on the second run the Fourier wave is gone":
+// each run made a new AudioContext after an await (outside the tap) -> iOS left it suspended.  micviz keeps ONE
+// context per page, primed synchronously in the tap (primeAudio in talk()), and re-acquires only the mic.
 async function startSpectrum() {
   if (!$("specOn").checked || !navigator.mediaDevices?.getUserMedia) return;
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } });
-    const ctx = new AudioContext(); await ctx.resume();
-    // u4 07:20Z: "a thin curve that refreshes fast, so the user SEES the voice being recorded".  Measured 07:15:
-    // iPad peak only -42 dBFS, so the fixed -100..-30 dB byte scale left the old bars nearly flat.  Now: float dB
-    // per bin, a per-bin noise floor that tracks down fast / up slowly, and auto-gain on (dB - floor), drawn as
-    // one 2-px line every animation frame with light smoothing (0.25) -> it jumps the moment you speak.
-    const an = ctx.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = .25;
-    an.minDecibels = -110; an.maxDecibels = -10;
-    ctx.createMediaStreamSource(stream).connect(an);
-    const fd = new Float32Array(an.frequencyBinCount), wave = new Float32Array(an.fftSize);
-    const cv = $("spec"), g = cv.getContext("2d"); cv.hidden = false;
-    const hz = ctx.sampleRate / an.fftSize, N = 64, lo = Math.log(80), hi = Math.log(8000);
-    const band = [...Array(N + 1)].map((_, i) => Math.min(fd.length - 1, Math.round(Math.exp(lo + (hi - lo) * i / N) / hz)));
-    const floor = new Float32Array(N).fill(-90), ys = new Float32Array(N);
-    let gain = 25;
-    spec = { stream, ctx, raf: 0, peak: -100, frames: 0, t0: performance.now() };
-    (function draw() {
-      const w = cv.clientWidth * devicePixelRatio, ht = cv.clientHeight * devicePixelRatio;
-      if (cv.width !== w || cv.height !== ht) { cv.width = w; cv.height = ht; }
-      an.getFloatFrequencyData(fd); an.getFloatTimeDomainData(wave);
-      let rms = 0; for (const v of wave) rms += v * v; rms = Math.sqrt(rms / wave.length);
-      const db = rms > 0 ? 20 * Math.log10(rms) : -100; spec.peak = Math.max(spec.peak, db); spec.frames++;
-      let top = 0;
-      for (let i = 0; i < N; i++) {
-        let m = -200; for (let k = band[i]; k <= Math.max(band[i], band[i + 1] - 1); k++) m = Math.max(m, fd[k]);
-        if (!isFinite(m)) m = -120;
-        floor[i] = m < floor[i] ? m : floor[i] + .02 * (m - floor[i]);      // fast down, slow up
-        ys[i] = Math.max(0, m - floor[i]); top = Math.max(top, ys[i]);
-      }
-      gain = Math.max(20, top > gain ? top : gain * .985);                // auto-gain, never below 20 dB full-scale (silence stays flat)
-      const loud = db > -55;
-      // owner 07:27Z: "the thin curve is worse than the original -- use the original Fourier animation": the
-      // 64 coloured bars are back; the auto-gain above stays, so the bars move even at the iPad's -42 dBFS.
-      g.clearRect(0, 0, w, ht); const bw = w / N;
-      for (let i = 0; i < N; i++) {
-        const v = Math.min(1, ys[i] / gain), bh = Math.max(2, v * ht);
-        g.fillStyle = `hsl(${220 - 180 * v},90%,${45 + 20 * v}%)`; g.fillRect(i * bw + 1, ht - bh, bw - 2, bh);
-      }
-      $("level").textContent = loud ? `🎙️ 正在录音 · ${db.toFixed(0)} dB` : `🎙️ 麦克风已打开 · 安静（${db.toFixed(0)} dB）`;
-      spec.raf = requestAnimationFrame(draw);
-    })();
-  } catch (error) { $("level").textContent = `无法显示声谱（${error.name}），识别测试照常进行。`; spec = { error: error.name }; }
+  viz?.stop(); viz = await startMicViz($("spec"), $("level"));
+  spec = viz.error ? { error: viz.error } : { live: true };
 }
 function stopSpectrum() {
-  if (!spec || spec.error || !spec.stream) return;
-  cancelAnimationFrame(spec.raf); spec.stream.getTracks().forEach(t => t.stop()); spec.ctx.close();
+  if (!viz) return;
+  const peak = viz.peak(), fps = viz.fps(); viz.stop(); viz = null;
+  if (spec && !spec.error) spec = { peak, fps };
 }
 let log = [], rec = null, running = false, shownAt = 0, lastText = "", restarts = 0, heardAny = false, watchdog = 0;
 // u4 07:15Z: "capture sometimes does not break cleanly, many words run together".  iOS keeps ONE result slot
@@ -206,7 +170,7 @@ function startRec() {
   rec.start();
 }
 async function talk() {
-  if (running) return; running = true; $("talk").disabled = true; shownAt = performance.now(); mic(false);
+  if (running) return; if ($("specOn").checked) primeAudio(); running = true; $("talk").disabled = true; shownAt = performance.now(); mic(false);
   status("绿点闪动时就可以读了，一个接一个读出屏幕上的单词，不用再点按钮");
   await startSpectrum();
   // u4 07:13Z "only 0 0": nothing was recognized.  If 10 s pass with no word scored, say so instead of sitting at 0.
@@ -225,8 +189,7 @@ function next() {                      // the next word not yet tried (after the
 }
 async function finish() {
   running = false; mic(false); clearTimeout(watchdog); try { rec && rec.stop(); } catch {}
-  const fps = spec?.frames && spec.t0 ? Math.round(spec.frames / ((performance.now() - spec.t0) / 1000)) : null;
-  stopSpectrum(); spec = spec && spec.error ? spec : spec && { peak: spec.peak, fps };
+  stopSpectrum();
   const samples = words.map((w, i) => results[i] && { expected: w, ...results[i] }).filter(Boolean);
   const ok = samples.filter(s => s.ok).length;
   $("score").textContent = `认对 ${ok} / ${words.length} 个（跳过 ${words.length - samples.length} 个）`;
