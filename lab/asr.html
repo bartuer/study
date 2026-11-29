@@ -107,7 +107,7 @@ function show() {
 // own getUserMedia stream + AnalyserNode (FFT 2048, bars 80 Hz-8 kHz, log-spaced).  A second mic
 // stream MAY break iOS SpeechRecognition -- unmeasured, so it is a checkbox (default on) and the report records
 // spectrum on/off + restarts: compare one run each way on the iPad.  Audio never leaves the device.
-let spec = null;
+let spec = null, recErrors = [];
 async function startSpectrum() {
   if (!$("specOn").checked || !navigator.mediaDevices?.getUserMedia) return;
   try {
@@ -194,8 +194,14 @@ function startRec() {
   rec.lang = "en-US"; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
   rec.onstart = rec.onaudiostart = () => mic(true);
   rec.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) score(e.results[i][0].transcript, e.results[i].isFinal, restarts + ":" + i); };
-  rec.onerror = e => { if (e.error === "not-allowed") { running = false; mic(false);
-    status("麦克风被拒绝：请在设置里允许飞书/浏览器使用麦克风后重试。"); $("talk").disabled = false; } };
+  // u4 07:28Z: airplane mode also kills Lark, so the offline check is: open this page, THEN go offline, then start.
+  // Apple's recognizer reports "network" when it needs its server -> show it and stop (onend would restart forever).
+  rec.onerror = e => { recErrors.push(e.error + (navigator.onLine ? "" : "@offline"));
+    if (e.error === "no-speech" || e.error === "aborted") return;
+    running = false; mic(false); $("talk").disabled = false;
+    status(e.error === "not-allowed" ? "麦克风被拒绝：请在设置里允许飞书/浏览器使用麦克风后重试。"
+      : e.error === "network" ? `识别需要联网（error=network${navigator.onLine ? "" : "，当前离线"}）：说明 iPad 的语音识别走苹果服务器，不是本地。`
+      : `识别出错（${e.error}），请再点“开始说”。`); };
   rec.onend = () => { mic(false); if (running && index < words.length) { restarts++; try { startRec(); } catch { $("talk").disabled = false; } } };
   rec.start();
 }
@@ -238,10 +244,23 @@ async function finish() {
     metrics: { samples: samples.length, skipped: words.length - samples.length, correct: ok,
       steady_samples: lat.length, p50_ms: percentile(lat, .5), p95_ms: percentile(lat, .95),
       wer: errorRate(samples.map(s => [s.expected, s.actual])) } };
-  try { const r = await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report) });
+  report.rec_errors = recErrors;
+  const q = JSON.parse(localStorage.getItem("asr-queue") || "[]"); q.push(report); localStorage.setItem("asr-queue", JSON.stringify(q));
+  try { const r = await sendQueue();
     status(r.ok ? "结果已自动发送，谢谢！" : "结果发送失败（HTTP " + r.status + "），请截图本页发到群里。"); }
-  catch { status("结果发送失败（网络），请截图本页发到群里。"); }
+  catch { status("现在离线：结果已存在本机，恢复联网后再打开本页会自动补发。"); }
 }
+// Offline runs are kept in localStorage and sent (oldest first) when the page is next online.
+async function sendQueue() {
+  let q = JSON.parse(localStorage.getItem("asr-queue") || "[]"), r = { ok: true };
+  while (q.length) {
+    r = await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(q[0]) });
+    if (!r.ok) break; q.shift(); localStorage.setItem("asr-queue", JSON.stringify(q));
+  }
+  return r;
+}
+addEventListener("online", () => sendQueue().catch(() => {}));
+if (navigator.onLine) sendQueue().catch(() => {});
 $("start").onclick = () => {
   if (!Recognition) { status("这个浏览器不支持语音识别（没有 SpeechRecognition）。请截图发到群里，这本身就是测试结果。"); return; }
   index = 0; results = []; retries = 0; log = []; used.clear(); $("setup").hidden = true; $("done").hidden = true; $("play").hidden = false;
