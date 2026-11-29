@@ -29,7 +29,7 @@
   function fallback(text, rate, onstart, voice) {
     if (!window.speechSynthesis) return Promise.resolve("none");
     return new Promise(res => {
-      const u = new SpeechSynthesisUtterance(text); u.lang = voice?.lang || "zh-CN"; if (voice) u.voice = voice; u.rate = rate;
+      const u = new SpeechSynthesisUtterance(text); u.lang = voice?.lang || "zh-CN"; if (voice && voice.voiceURI) try { u.voice = voice; } catch {}   // {lang} alone = language hint u.rate = rate;
       u.onstart = () => onstart?.(); u.onend = () => res("tts"); u.onerror = () => res("tts"); speechSynthesis.speak(u);
     });
   }
