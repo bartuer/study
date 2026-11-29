@@ -290,6 +290,9 @@
         meeting_qa sessions relay study feedback into room =study= as tasks (one line in their brief).
     :test_tool: one owner line in Teams "study: ..." appears as a room study task and is answered.
 
+    HELD 2026-11-29T10:16Z (orch): relay shipped (chathook 3cb15ec); the live check needs the owner's one 'study:' line in
+      the Teams coding meeting chat (hitl 20261129T053939Z-7b26ff, no answer in 4.5 h).  Room task closed as held; repost
+      E and Z when the owner types it.  F is held on the OBS bucket + AK/SK (F.1 interrupt).
 * TODO Phase F -- Huawei Cloud backup of yqe [0/2]
   :after: A
   - [ ] F.1 OBS bucket + access key from the owner (AK/SK stored 0600 outside /workspace, never in a repo).
