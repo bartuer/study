@@ -1,0 +1,15 @@
+{
+  "name": "study-hw2tex",
+  "version": "1.0.0",
+  "description": "handwritten formula -> LaTeX on CPU (lab/hwsrv/server.mjs)",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "setup": "npm ci --ignore-scripts"
+  },
+  "type": "module",
+  "dependencies": {
+    "@huggingface/transformers": "^3.8.1"
+  },
+  "private": true
+}

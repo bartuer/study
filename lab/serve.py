@@ -6,12 +6,19 @@ from datetime import datetime, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
+import urllib.error
+import urllib.request
 from pathlib import Path
 import threading
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT_LOCK = threading.Lock()
+# owner 11-29T13:39Z: handwritten formula -> LaTeX runs on the c16 CPU (lab/hwsrv/server.mjs on 127.0.0.1:8089);
+# POST /hw2tex is proxied there so the page reaches it through the same devtunnel origin.
+HW2TEX_URL = os.environ.get("HW2TEX_URL", "http://127.0.0.1:8089/hw2tex")
+HW2TEX_MAX = 8 * 1024 * 1024
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -37,6 +44,9 @@ class Handler(SimpleHTTPRequestHandler):
         return super().send_head()
 
     def do_POST(self):
+        if urlsplit(self.path).path == "/hw2tex":
+            self.proxy_hw2tex()
+            return
         if urlsplit(self.path).path != "/report":
             self.send_error(404)
             return
@@ -60,6 +70,27 @@ class Handler(SimpleHTTPRequestHandler):
                 stream.write(json.dumps(row, ensure_ascii=True) + "\n")
         body = b'{"ok":true}\n'
         self.send_response(201)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def proxy_hw2tex(self):
+        length = int(self.headers.get("Content-Length", "0") or 0)
+        if not 0 < length <= HW2TEX_MAX:
+            self.send_error(413 if length else 400)
+            return
+        data = self.rfile.read(length)
+        request = urllib.request.Request(HW2TEX_URL, data=data, method="POST",
+                                         headers={"Content-Type": "application/octet-stream"})
+        try:
+            with urllib.request.urlopen(request, timeout=120) as upstream:
+                status, body = upstream.status, upstream.read()
+        except urllib.error.HTTPError as error:
+            status, body = error.code, error.read()
+        except OSError:
+            status, body = 503, b'{"error":"hw2tex backend not running"}'
+        self.send_response(status)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()

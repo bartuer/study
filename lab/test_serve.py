@@ -67,6 +67,43 @@ class ServerTest(unittest.TestCase):
         finally:
             outside.unlink()
 
+    def test_hw2tex_proxy(self):
+        import serve
+        from http.server import BaseHTTPRequestHandler
+        seen = {}
+
+        class Fake(BaseHTTPRequestHandler):
+            def do_POST(self):
+                seen["path"], seen["body"] = self.path, self.rfile.read(int(self.headers["Content-Length"]))
+                body = b'{"latex":"x^{2}","ms":1}'
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, *args):
+                pass
+
+        backend = ThreadingHTTPServer(("127.0.0.1", 0), Fake)
+        thread = threading.Thread(target=backend.serve_forever)
+        thread.start()
+        old = serve.HW2TEX_URL
+        serve.HW2TEX_URL = "http://127.0.0.1:%d/hw2tex" % backend.server_address[1]
+        try:
+            status, content = self.request("POST", "/hw2tex", b"PNGBYTES")
+            self.assertEqual(status, 200)
+            self.assertEqual(json.loads(content)["latex"], "x^{2}")
+            self.assertEqual((seen["path"], seen["body"]), ("/hw2tex", b"PNGBYTES"))
+            backend.shutdown()
+            backend.server_close()
+            status, content = self.request("POST", "/hw2tex", b"PNGBYTES")
+            self.assertEqual(status, 503)
+            status, _ = self.request("POST", "/hw2tex", b"")
+            self.assertEqual(status, 400)
+        finally:
+            serve.HW2TEX_URL = old
+            thread.join()
+
 
 if __name__ == "__main__":
     unittest.main()

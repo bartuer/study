@@ -1,0 +1,16 @@
+[Unit]
+StartLimitIntervalSec=0
+Description=Study lab handwritten formula -> LaTeX (texify on CPU, 127.0.0.1:8089)
+After=network.target
+
+[Service]
+WorkingDirectory=/workspace/study/lab/hwsrv
+Environment=PATH=/usr/local/nvm/versions/node/v24.14.0/bin:/usr/local/bin:/usr/bin:/bin
+Environment=HW2TEX_THREADS=4
+ExecStart=/usr/local/nvm/versions/node/v24.14.0/bin/node /workspace/study/lab/hwsrv/server.mjs
+Restart=always
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

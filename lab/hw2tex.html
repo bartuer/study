@@ -21,11 +21,11 @@ textarea { width: 100%; font: 16px ui-monospace, monospace; }
 #status { opacity: .85; } [hidden] { display: none !important; }
 </style>
 <h1>手写公式 → LaTeX（在 iPad 本地识别）</h1>
-<p>用 Apple Pencil 在白框里写一个公式（或点“选图片”用截图/照片），点“识别”。第一次要下载约 320 MB 模型（从 c16），之后走缓存。</p>
+<p>用 Apple Pencil 在白框里写一个公式（或点“选图片”用截图/照片），点“识别”。默认在 <b>c16 后台 CPU</b> 上识别（不用下载模型，约 1 秒）；也可以切到“本机”在 iPad 里跑（第一次要下载约 320 MB）。</p>
 <canvas id="pad"></canvas>
 <div class="row"><button id="clear">清空</button><button id="undo">撤销一笔</button>
 <label><button id="pickB" type="button">选图片</button><input id="pick" type="file" accept="image/*" hidden></label>
-<button id="go">识别</button><span id="status"></span></div>
+<label><select id="where"><option value="c16">c16 后台识别</option><option value="local">本机（iPad）识别</option></select></label><button id="go">识别</button><span id="status"></span></div>
 <div id="dl"></div>
 <h2 style="font-size:1.1rem;margin:.6rem 0 .2rem">识别结果（LaTeX，可修改）</h2>
 <textarea id="tex" rows="3" placeholder="识别出的 LaTeX 会出现在这里"></textarea>
@@ -93,18 +93,29 @@ $("go").onclick = async () => {
   const crop = inkCrop(); if (!crop) { status("白框里还没有内容"); return; }
   $("go").disabled = true;
   try {
-    const p = await model(); status("识别中…"); const t1 = performance.now();
-    const out = await p(crop.toDataURL("image/png"), { max_new_tokens: 384 });
-    const infer_ms = Math.round(performance.now() - t1), raw = out[0]?.generated_text ?? "";
+    const where = $("where").value; let raw, infer_ms, rtt_ms = null; const t1 = performance.now();
+    if (where === "c16") {           // owner 13:39Z: run it on the c16 CPU (lab/hwsrv/server.mjs via serve.py POST /hw2tex)
+      status("已发送到 c16 识别中…");
+      const blob = await new Promise(r => crop.toBlob(r, "image/png"));
+      const res = await fetch("/hw2tex", { method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: blob });
+      const j = await res.json().catch(() => ({ error: "HTTP " + res.status }));
+      if (!res.ok || j.error) throw new Error(j.error || "HTTP " + res.status);
+      raw = j.raw ?? j.latex; infer_ms = j.ms; rtt_ms = Math.round(performance.now() - t1);
+    } else {
+      const p = await model(); status("识别中…");
+      const out = await p(crop.toDataURL("image/png"), { max_new_tokens: 384 });
+      infer_ms = Math.round(performance.now() - t1); raw = out[0]?.generated_text ?? "";
+    }
     $("tex").value = unwrap(raw); const r = await render();
-    status(`识别用时 ${(infer_ms / 1000).toFixed(1)} 秒` + (r.ok ? "" : "（LaTeX 有语法错误，可以在上面改了再渲染）"));
-    report({ infer_ms, tex_len: raw.length, renders: r.ok, input: picked ? "image" : "pen", pen: penSeen, crop: [crop.width, crop.height] });
-  } catch (e) { status("出错：" + (e.message || e)); report({ error: String(e.message || e).slice(0, 160) }); }
+    status((where === "c16" ? `c16 识别 ${(infer_ms / 1000).toFixed(1)} 秒，往返共 ${(rtt_ms / 1000).toFixed(1)} 秒` : `本机识别 ${(infer_ms / 1000).toFixed(1)} 秒`) +
+      (r.ok ? "" : "（LaTeX 有语法错误，可以在上面改了再渲染）"));
+    report({ where, infer_ms, rtt_ms, tex_len: raw.length, renders: r.ok, input: picked ? "image" : "pen", pen: penSeen, crop: [crop.width, crop.height] });
+  } catch (e) { status("出错：" + (e.message || e) + ($("where").value === "c16" ? "（可以切到“本机”试）" : "")); report({ where: $("where").value, error: String(e.message || e).slice(0, 160) }); }
   finally { $("go").disabled = false; }
 };
 function report(x) {
   fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "runtime", page: "lab/hw2tex",
-    timestamp: new Date().toISOString(), userAgent: navigator.userAgent, task: "math-ocr", runtime: "transformers", model: MODEL, dtype: "q8", device: "wasm",
+    timestamp: new Date().toISOString(), userAgent: navigator.userAgent, task: "math-ocr", runtime: "transformers", model: MODEL, dtype: "q8",
     container: /MicroMessenger/i.test(navigator.userAgent) ? "ipad-wechat" : /Lark|Feishu/i.test(navigator.userAgent) ? "ipad-lark" : "ipad-safari",
     load: loadInfo, ...x }) }).catch(() => {});
 }
