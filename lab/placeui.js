@@ -51,11 +51,13 @@ export function placeUI({ THREE, renderer, scene, cam, ctl, root, words, intro, 
     else { quiz.miss = true; $("hint").textContent = "不对，再听一遍"; sayEn(target.word); }
   });
   // quiz (owner 11-30 07:58Z, translated: "the logic is wrong -- it should SAY ENGLISH and let me point at the object,
-  // not say Chinese"): the English word is spoken, nothing is written until it is found; tap the word line to hear again
+  // not say Chinese"): the English word is shown and spoken, the Chinese appears when it is found; tap the word to hear again
   async function nextQ() {
     quiz.i++; quiz.miss = false;
     if (quiz.i >= quiz.list.length) { $("hint").textContent = `小测完成：一次答对 ${quiz.ok}/${quiz.list.length}`; $("w").textContent = ""; $("zh").textContent = ""; quiz = null; return; }
-    const w = quiz.list[quiz.i]; $("w").textContent = "🔊"; $("zh").textContent = ""; $("show").textContent = `第 ${quiz.i + 1}/${quiz.list.length} 题：听英文，在场景里点出来（点 🔊 再听）`;
+    // owner 08:27Z (translated): "only a sound icon shows, no information -- better show the English word": the word is
+    // written AND spoken; the Chinese stays hidden until the object is found
+    const w = quiz.list[quiz.i]; $("w").textContent = w.word + " 🔊"; $("zh").textContent = ""; $("show").textContent = `第 ${quiz.i + 1}/${quiz.list.length} 题：在场景里点出这个东西（点单词再听）`;
     ring.visible = false; await sayEn(w.word);
   }
   $("w").style.pointerEvents = "auto"; $("w").style.cursor = "pointer";
