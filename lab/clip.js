@@ -26,11 +26,22 @@
     }
     return fallback(text, rate, onstart, voice);
   }
+  // owner 11-30 04:04Z (translated): "the generated voice of the English example sentences is too quiet" -- MEASURED: the
+  // prerendered clips are -22.6 LUFS like every other clip; the quiet voice was the DEVICE fallback for texts that had
+  // no clip yet.  So the fallback speaks at full volume and reports itself (kind=tts_fallback, once per text per page)
+  // so a missing clip shows up in lab/reports instead of as "quiet audio" on the iPad.
+  const reported = new Set();
+  function report(text, lang) {
+    if (reported.has(text)) return; reported.add(text);
+    try { const body = JSON.stringify({ kind: "tts_fallback", page: location.pathname, text: text.slice(0, 120), lang, timestamp: new Date().toISOString() });
+      navigator.sendBeacon ? navigator.sendBeacon("/report", new Blob([body], { type: "application/json" })) : fetch("/report", { method: "POST", body, headers: { "Content-Type": "application/json" } }); } catch {}
+  }
   function fallback(text, rate, onstart, voice) {
+    report(text, voice?.lang || "zh-CN");
     if (!window.speechSynthesis) return Promise.resolve("none");
     return new Promise(res => {
       const u = new SpeechSynthesisUtterance(text); u.lang = voice?.lang || "zh-CN"; if (voice && voice.voiceURI) try { u.voice = voice; } catch {}   // {lang} alone = language hint
-      u.rate = rate;
+      u.rate = rate; u.volume = 1;
       u.onstart = () => onstart?.(); u.onend = () => res("tts"); u.onerror = () => res("tts"); speechSynthesis.speak(u);
     });
   }
