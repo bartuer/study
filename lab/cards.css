@@ -57,3 +57,6 @@ h1 { font-size: .95rem; font-weight: 600; margin: 0; letter-spacing: .02em; } h1
 .face .lk, .nav .lk, header .lk { --lk: var(--accent); --lk-dark: var(--accent); }
 .bar .lk { --lk: #1d4ed8; --lk-dark: #1d4ed8; }
 .nav .lk .i { font-size: 1.5em; } .front .lk .i { font-size: 1.6em; }
+/* many cards (generated sets have up to 32): the dots shrink and wrap instead of pushing the page wider */
+.dots { flex-wrap: wrap; justify-content: flex-end; min-width: 0; flex: 1 1 auto; row-gap: .2rem; }
+header { min-width: 0; } header h1 { flex: none; }

@@ -58,9 +58,9 @@ def cmd_pick(a):
     print(json.dumps({"run": run, "sets": len(pick), "root_sets": min(a.roots, len(roots)), "concept_sets": min(a.concepts, len(concepts)), "words": n}))
 
 
-def ssh_job(box, set_file, out_file):
-    """cardgen.py + its input over ONE ssh stdin; the box runs it with its own python and lserver."""
-    gen = (ROOT / "bin/cardgen.py").read_text()
+def ssh_job(box, set_file, out_file, gen_name="cardgen.py"):
+    """bin/<gen_name> + its input over ONE ssh stdin; the box runs it with its own python and lserver."""
+    gen = (ROOT / "bin" / gen_name).read_text()
     script = f"""cat > /tmp/cardgen.py <<'PYEOF'
 {gen}
 PYEOF
@@ -72,7 +72,7 @@ echo "__TIME__ $(cat /tmp/cardtime.$$)" >&2; rm -f /tmp/cardset.$$.json /tmp/car
 """
     t0 = time.time()
     p = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ControlPath=none", f"{box}wsl", "bash", "-s"],
-                       input=script, capture_output=True, text=True, timeout=1800)
+                       input=script, capture_output=True, text=True, timeout=2400)
     wall = time.time() - t0
     out = {"set": set_file.name, "box": box, "rc": p.returncode, "wall_s": round(wall, 1), "stderr": p.stderr[-600:]}
     tl = [l for l in p.stderr.splitlines() if l.startswith("__TIME__")]
@@ -136,14 +136,43 @@ def cmd_report(a):
     print(json.dumps(rep, ensure_ascii=False, indent=1))
 
 
+def cmd_scenes(a):
+    """owner 03:19Z 'sample quality': bin/scenegen.py per concept set of lab/bank/trial -> lab/bank/trial/<file>.scenes.json"""
+    trial = ROOT / "lab/bank/trial"
+    sets = sorted(f for f in trial.glob("t_*.json") if not f.name.endswith(".scenes.json"))
+    todo = [f for f in sets if not (trial / (f.stem + ".scenes.json")).exists()]
+    queue, t0, res = list(todo), time.time(), []
+
+    def worker(box):
+        while queue:
+            try:
+                f = queue.pop(0)
+            except IndexError:
+                break
+            r = ssh_job(box, f, trial / (f.stem + ".scenes.json"), "scenegen.py"); res.append(r)
+            print(json.dumps({k: r[k] for k in ("set", "box", "rc", "wall_s")}), flush=True)
+
+    boxes = a.boxes.split(",")
+    with ThreadPoolExecutor(len(boxes)) as ex:
+        list(ex.map(worker, boxes))
+    for f in trial.glob("*.scenes.json"):                     # keep only what the page needs: scenes + run metrics
+        d = json.loads(f.read_text()); d.pop("_run", None); f.write_text(json.dumps(d, ensure_ascii=False))
+    m = [json.loads(f.read_text())["_meta"] for f in trial.glob("t_*.scenes.json")]
+    print(json.dumps({"sets": len(m), "cards": sum(x["cards"] for x in m), "scenes": sum(x["scenes"] for x in m),
+                      "llm_calls": sum(x["llm_calls"] for x in m), "tokens_in": sum(x["tokens_in"] for x in m),
+                      "tokens_out": sum(x["tokens_out"] for x in m), "set_s_max": max(x["seconds"] for x in m) if m else 0,
+                      "wall_s": round(time.time() - t0, 1), "jobs": len(res), "fail": sum(r["rc"] != 0 for r in res)}))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("pick"); p.add_argument("--roots", type=int, default=20); p.add_argument("--concepts", type=int, default=20); p.add_argument("--seed", type=int, default=7)
     r = sub.add_parser("run"); r.add_argument("run"); r.add_argument("--boxes", default=ODSP)
     q = sub.add_parser("report"); q.add_argument("run")
+    sc = sub.add_parser("scenes"); sc.add_argument("--boxes", default=ODSP)
     a = ap.parse_args()
-    return {"pick": cmd_pick, "run": cmd_run, "report": cmd_report}[a.cmd](a)
+    return {"pick": cmd_pick, "run": cmd_run, "report": cmd_report, "scenes": cmd_scenes}[a.cmd](a)
 
 
 if __name__ == "__main__":
