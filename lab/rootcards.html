@@ -42,6 +42,23 @@ h1 { font-size: 1.15rem; margin: 0; } #intro { font-size: .95rem; opacity: .8; }
 .bar button, .nav button { font: inherit; padding: .5rem 1rem; border-radius: .7rem; }
 .nav { display: flex; gap: .5rem; justify-content: space-between; align-items: center; }
 #done { text-align: center; font-size: 1.2rem; } [hidden] { display: none !important; }
+/* owner 11-30 00:51Z (translated): "look, the buttons cover the words" -- on a phone the one-column choices spilled
+   out of the card over the nav row.  Same fix as nouncards: one-screen card, 2-column light pill choices, ghost buttons,
+   small captions; the face scrolls inside itself as a last resort instead of spilling. */
+#app { height: 100dvh; min-height: 0; padding-top: max(.6rem, env(safe-area-inset-top)); padding-bottom: max(.6rem, env(safe-area-inset-bottom)); }
+#intro { font-size: .75rem; opacity: .65; } #introB { font-size: .8rem !important; padding: .2rem .5rem !important; background: none; border: 1px solid #8884; color: inherit; }
+.scene3d, .card { min-height: 0; } .scene3d { flex: 1 1 0; }
+.front { overflow-y: auto; }
+.meaning { font-size: clamp(1.8rem, 9vw, 2.6rem); font-weight: 700; }
+.hintline { font-size: .72rem; }
+.speak { width: 2.2rem; height: 2.2rem; font-size: 1rem; background: none; border: 1px solid #8884; }
+.choices { grid-template-columns: 1fr 1fr; gap: .45rem; }
+.choices button { font: 500 1.05rem/1.1 system-ui; padding: .6rem .3rem; border: 1px solid #8884; border-radius: 999px; }
+.choices button.no { border-color: transparent; text-decoration: line-through; opacity: .5; }
+.bar button, .nav button { font-size: .85rem; padding: .35rem .7rem; background: none; border: 1px solid #8884; border-radius: 999px; color: inherit; }
+.bar button { background: #ffffffb3; color: #333; }
+@media (max-height: 720px) { #intro, .swipehint { display: none; } #app { gap: .4rem; } }   /* short phone / in-app webview: 🔊 still speaks the intro */
+.swipehint { font-size: .7rem; } .overlay .why { font-size: .8rem; } .overlay .ipa { font-size: .8rem; }
 </style>
 <div id="app">
 <h1>词根卡片 · <span id="root"></span>（<span id="rootzh"></span>）</h1><div id="sets" style="display:flex;gap:.4rem;flex-wrap:wrap"></div>
