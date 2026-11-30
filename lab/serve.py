@@ -27,13 +27,29 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_error(404)
         return None
 
+    # owner 11-30T03:43Z (translated): "it did not render; pages must be simple and load fast".  MEASURED before: every
+    # response no-store + uncompressed, so each visit re-downloaded ~1.4 MB (three.js 675 KB, tts/index.json 605 KB)
+    # through the devtunnel.  Now: versioned/immutable files (vendor/, tts/*.m4a, icons, models) are cached for a day,
+    # everything else must revalidate (no-cache + Last-Modified -> 304); text is gzipped when the client accepts it.
+    CACHE_LONG = ("/lab/vendor/", "/lab/tts/", "/lab/icon/", "/lab/models/", "/lab/video/")
+    GZIP_TYPES = ("text/", "application/javascript", "application/json", "image/svg+xml")
+
     def end_headers(self):
         self.send_header("Cross-Origin-Opener-Policy", "same-origin")
         self.send_header("Cross-Origin-Embedder-Policy", "require-corp")
-        self.send_header("Cache-Control", "no-store")
+        path = urlsplit(self.path).path
+        long = path.startswith(self.CACHE_LONG) and not path.endswith("index.json")
+        self.send_header("Cache-Control", "public, max-age=86400" if long else "no-cache")
         super().end_headers()
 
     def send_head(self):
+        f = self._send_head()
+        return f
+
+    def _gzip_ok(self, ctype):
+        return "gzip" in (self.headers.get("Accept-Encoding") or "") and ctype.startswith(self.GZIP_TYPES)
+
+    def _send_head(self):
         path = unquote(urlsplit(self.path).path)
         target = (Path(self.directory) / path.lstrip("/")).resolve()
         root = Path(self.directory).resolve()
@@ -45,6 +61,27 @@ class Handler(SimpleHTTPRequestHandler):
         rng = self.headers.get("Range")
         if rng and target.is_file():
             return self.send_range(target, rng)
+        if target.is_file():
+            ctype = self.guess_type(str(target))
+            st = target.stat()
+            lm = self.date_time_string(st.st_mtime)
+            if self.headers.get("If-Modified-Since") == lm:
+                self.send_response(304)
+                self.send_header("Last-Modified", lm)
+                self.end_headers()
+                return None
+            if self._gzip_ok(ctype) and st.st_size > 1024:
+                import gzip
+                import io
+                body = gzip.compress(target.read_bytes(), 6)
+                self.send_response(200)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Content-Encoding", "gzip")
+                self.send_header("Vary", "Accept-Encoding")
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Last-Modified", lm)
+                self.end_headers()
+                return io.BytesIO(body)
         return super().send_head()
 
     # iOS Safari plays <video> only from servers that answer byte ranges (206); the grenade clip on explain.html

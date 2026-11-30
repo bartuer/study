@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="boot.js"></script>
 <title>卡片组 · 目录</title>
 <!-- owner 11-30 03:15Z (translated): "these cards have no links, so I can't jump straight to a card set and use it".
      The index of generated sets (lab/bank/trial/index.json): one tap opens deck.html?set=<file>; a search box filters
@@ -17,38 +18,80 @@ a.set { display: block; text-decoration: none; color: inherit; background: var(-
   box-shadow: 0 1px 2px #0000000d, 0 4px 14px #00000010; }
 a.set:active { transform: scale(.99); }
 a.set .n { font-weight: 700; font-size: 1.05rem; } a.set .c { color: var(--mute); font-size: .78rem; margin-left: .4rem; }
-a.set .w { color: var(--mute); font-size: .78rem; margin-top: .15rem; } a.set .w b { color: var(--accent); font-weight: 600; }
+a.set .w { color: var(--mute); font-size: .78rem; margin-top: .15rem; } a.set .w b { color: var(--accent); font-weight: 600; } a.set[hidden], h2[hidden] { display: none; }
 #none { color: var(--mute); font-size: .85rem; }
 </style>
 <div id="wrap">
-<header><h1>卡片组 <span class="sub" id="sub"></span></h1></header>
+<header><h1>卡片组 <span class="sub">· 40 套 · 875 词</span></h1><a class="lk" href="index.html" aria-label="全部页面"><i class="i i-list"></i></a></header>
 <input id="q" type="search" placeholder="搜单词、中文或词根" autocomplete="off" autocapitalize="off">
-<div id="list"></div><p id="none" hidden>没有找到</p>
+<div id="list">
+<!-- list:begin (bin/decksindex.py) -->
+<h2>词根组</h2>
+<a class="set" href="deck.html?set=r_1" data-f="r_1"><span class="n">发送投掷</span><span class="c">23 词</span><div class="w">admission · admit · commit · commitment　词根 ger/gest / ject / mail</div></a>
+<a class="set" href="deck.html?set=r_11" data-f="r_11"><span class="n">言语交流</span><span class="c">26 词</span><div class="w">addicted · contradict · contradictory · predict　词根 agree / dic/dict / dict</div></a>
+<a class="set" href="deck.html?set=r_13" data-f="r_13"><span class="n">认知探究</span><span class="c">22 词</span><div class="w">conscience · science · scientific · scientist　词根 leg/lig/lect / memor / per/peri/pert</div></a>
+<a class="set" href="deck.html?set=r_16" data-f="r_16"><span class="n">分合组织</span><span class="c">26 词</span><div class="w">preparation · prepare · repair · repairs　词根 clud/clus / organ / par/pair</div></a>
+<a class="set" href="deck.html?set=r_17" data-f="r_17"><span class="n">时间终点</span><span class="c">27 词</span><div class="w">birthday · daily · everyday · holiday　词根 dai/day / end / ever</div></a>
+<a class="set" href="deck.html?set=r_18" data-f="r_18"><span class="n">路径方位</span><span class="c">30 词</span><div class="w">alongside · aside · beside · besides　词根 line / out / side</div></a>
+<a class="set" href="deck.html?set=r_2" data-f="r_2"><span class="n">拿取持有</span><span class="c">28 词</span><div class="w">accept · caption · concept · except　词根 cap/cip/cup/capt/ceiv/cept / pris/prend/prehend/prehens / sum/sumpt</div></a>
+<a class="set" href="deck.html?set=r_20" data-f="r_20"><span class="n">房屋容器</span><span class="c">21 词</span><div class="w">bathroom · bedroom · classroom · dining-room　词根 bag / booth / box</div></a>
+<a class="set" href="deck.html?set=r_21" data-f="r_21"><span class="n">人物身份</span><span class="c">21 词</span><div class="w">businessman · chairman · fisherman · Frenchman　词根 man / person / woman</div></a>
+<a class="set" href="deck.html?set=r_25" data-f="r_25"><span class="n">数字数量</span><span class="c">25 词</span><div class="w">sixth · sixty · sixteen · sixteenth　词根 count / eigh/eight / equ</div></a>
+<a class="set" href="deck.html?set=r_26" data-f="r_26"><span class="n">能力力量</span><span class="c">18 词</span><div class="w">impossible · possibility · possible · possibly　词根 abl/abil/able / courage / fort</div></a>
+<a class="set" href="deck.html?set=r_3" data-f="r_3"><span class="n">行动制造</span><span class="c">21 词</span><div class="w">action · active · activity · actor　词根 ag/act / fac/fic/fact/fect</div></a>
+<a class="set" href="deck.html?set=r_30" data-f="r_30"><span class="n">科学能量</span><span class="c">18 词</span><div class="w">electric · electrical · electricity · electronic　词根 chem / electr/electron / light</div></a>
+<a class="set" href="deck.html?set=r_32" data-f="r_32"><span class="n">商业服务</span><span class="c">13 词</span><div class="w">deserve · servant · serve · service　词根 custom / serv / shop/shopp</div></a>
+<a class="set" href="deck.html?set=r_33" data-f="r_33"><span class="n">冲突防护</span><span class="c">12 词</span><div class="w">defence · defend · offence · detective　词根 fenc/fend/fens / liber / teg/tect</div></a>
+<a class="set" href="deck.html?set=r_35" data-f="r_35"><span class="n">意愿追求</span><span class="c">15 词</span><div class="w">enquiry · question · request · require　词根 pet/peat/petit / quer/ques/quir/quis/quest / will</div></a>
+<a class="set" href="deck.html?set=r_4" data-f="r_4"><span class="n">工作使用</span><span class="c">25 词</span><div class="w">co-worker · firework · framework · hardworking　词根 oper / ply/plic / us/use/usu</div></a>
+<a class="set" href="deck.html?set=r_6" data-f="r_6"><span class="n">站立存续</span><span class="c">19 词</span><div class="w">circumstance · constant · constitution · distance　词根 ist/sist / st/sta/sist/stat/stit/stitut</div></a>
+<a class="set" href="deck.html?set=r_7" data-f="r_7"><span class="n">坐放悬置</span><span class="c">24 词</span><div class="w">component · composition · deposit · expose　词根 pend/pens / place / pon/pos/posit</div></a>
+<a class="set" href="deck.html?set=r_9" data-f="r_9"><span class="n">到来变化</span><span class="c">14 词</span><div class="w">adventure · convenience · convenient · conventional　词根 come / ven/vent</div></a>
+<h2>主题组</h2>
+<a class="set" href="scenes.html?set=t_abstract_0" data-f="t_abstract_0"><span class="n">思考认知</span><span class="c">24 词</span><div class="w">analysis · belief · believe · caution</div></a>
+<a class="set" href="scenes.html?set=t_abstract_1" data-f="t_abstract_1"><span class="n">结构组织</span><span class="c">28 词</span><div class="w">balance · basis · cassettle · category</div></a>
+<a class="set" href="scenes.html?set=t_abstract_2" data-f="t_abstract_2"><span class="n">可能事态</span><span class="c">26 词</span><div class="w">affair · against · almost · also</div></a>
+<a class="set" href="scenes.html?set=t_art_0" data-f="t_art_0"><span class="n">视觉与文学</span><span class="c">20 词</span><div class="w">album · architecture · cartoon · decorate</div></a>
+<a class="set" href="scenes.html?set=t_art_1" data-f="t_art_1"><span class="n">音乐与表演</span><span class="c">21 词</span><div class="w">ballet · band · choir · chorus</div></a>
+<a class="set" href="scenes.html?set=t_communication_0" data-f="t_communication_0"><span class="n">语言基础</span><span class="c">22 词</span><div class="w">accent · alphabet · ambiguous · comma</div></a>
+<a class="set" href="scenes.html?set=t_communication_1" data-f="t_communication_1"><span class="n">口头表达</span><span class="c">24 词</span><div class="w">aloud · anecdote · chant · convey</div></a>
+<a class="set" href="scenes.html?set=t_communication_3" data-f="t_communication_3"><span class="n">社交回应</span><span class="c">20 词</span><div class="w">apologize · apology · blame · bye</div></a>
+<a class="set" href="scenes.html?set=t_communication_4" data-f="t_communication_4"><span class="n">影响他人</span><span class="c">14 词</span><div class="w">address · advice · advocate · appeal</div></a>
+<a class="set" href="scenes.html?set=t_feeling_0" data-f="t_feeling_0"><span class="n">喜悦安心</span><span class="c">19 词</span><div class="w">astonish · calm · Cheer up · confident</div></a>
+<a class="set" href="scenes.html?set=t_feeling_1" data-f="t_feeling_1"><span class="n">痛苦不安</span><span class="c">32 词</span><div class="w">afraid · alarm · anger · angry</div></a>
+<a class="set" href="scenes.html?set=t_feeling_2" data-f="t_feeling_2"><span class="n">喜爱厌恶</span><span class="c">25 词</span><div class="w">adore · concern · dear · desire</div></a>
+<a class="set" href="scenes.html?set=t_health_1" data-f="t_health_1"><span class="n">医疗与习惯</span><span class="c">20 词</span><div class="w">abortion · ambulance · bandage · bath</div></a>
+<a class="set" href="scenes.html?set=t_money_0" data-f="t_money_0"><span class="n">钱财与财富</span><span class="c">29 词</span><div class="w">bank · bank account · bonus · cash</div></a>
+<a class="set" href="scenes.html?set=t_school_0" data-f="t_school_0"><span class="n">求学之路</span><span class="c">16 词</span><div class="w">academic · academy · certificate · college</div></a>
+<a class="set" href="scenes.html?set=t_science_0" data-f="t_science_0"><span class="n">物质与材料</span><span class="c">21 词</span><div class="w">acid · aluminium · atom · carbon</div></a>
+<a class="set" href="scenes.html?set=t_science_1" data-f="t_science_1"><span class="n">物理与科技</span><span class="c">22 词</span><div class="w">digital · friction · gravity · heat</div></a>
+<a class="set" href="scenes.html?set=t_science_2" data-f="t_science_2"><span class="n">研究与测量</span><span class="c">27 词</span><div class="w">angle · bacterium · biochemistry · botany</div></a>
+<a class="set" href="scenes.html?set=t_society_0" data-f="t_society_0"><span class="n">政府机构</span><span class="c">20 词</span><div class="w">authority · bureaucratic · citizen · Dynasty</div></a>
+<a class="set" href="scenes.html?set=t_work_1" data-f="t_work_1"><span class="n">工作与经营</span><span class="c">17 词</span><div class="w">administration · brand · business · company</div></a>
+<!-- list:end -->
+</div><p id="none" hidden>没有找到</p>
 </div>
-<script type="module">
-const $ = id => document.getElementById(id);
-const IX = (await (await fetch("bank/trial/index.json")).json()).sets;
-const full = await Promise.all(IX.map(s => fetch(`bank/trial/${s.file}.json`).then(r => r.json())));
-const words = full.map(d => d.cards.map(c => ({ w: c.word.toLowerCase(), zh: c.zh, root: (c.root || c.split?.root || "").toLowerCase() })));
-$("sub").textContent = `· ${IX.length} 套 · ${words.flat().length} 词`;
-function render(q) {
-  q = q.trim().toLowerCase(); const out = []; let last = "";
-  IX.forEach((s, i) => {
-    let hit = [];
-    if (q) { hit = words[i].filter(x => x.w.startsWith(q) || x.zh.includes(q) || x.root.split("/").some(r => r && r.startsWith(q))).map(x => x.w);
-      if (!hit.length && !(s.name_zh || "").includes(q) && !s.name.toLowerCase().includes(q)) return; }
-    const grp = s.kind === "root" ? "词根组" : "主题组";
-    if (grp !== last) { const h = document.createElement("h2"); h.textContent = grp; out.push(h); last = grp; }
-    const a = document.createElement("a"); a.className = "set"; a.href = `deck.html?set=${s.file}`;
-    a.innerHTML = `<span class="n"></span><span class="c"></span><div class="w"></div>`;
-    a.querySelector(".n").textContent = s.name_zh || s.name; a.querySelector(".c").textContent = `${s.n} 词`;
-    const sample = hit.length ? hit.slice(0, 6) : s.first; const wEl = a.querySelector(".w");
-    wEl.append(...sample.flatMap((w, j) => { const e = document.createElement(hit.length ? "b" : "span"); e.textContent = w; return j ? [" · ", e] : [e]; }));
-    if (s.root.length && !hit.length) wEl.append(`　词根 ${s.root.join(" / ")}`);
-    out.push(a);
-  });
-  $("list").replaceChildren(...out); $("none").hidden = out.length > 0;
-}
-$("q").addEventListener("input", e => render(e.target.value)); render("");
-window.__decks = { sets: IX.length, words: words.flat().length };
+<script>
+// owner 03:43Z: the list above is plain HTML (bin/decksindex.py) -- it shows before any script runs.  Search loads one
+// small file (bank/trial/search.json) on the first keystroke and only hides/shows the links already on the page.
+(function () {
+  var q = document.getElementById("q"), list = document.getElementById("list"), none = document.getElementById("none"), S = null, loading = null;
+  var links = [].slice.call(list.querySelectorAll("a.set")), heads = [].slice.call(list.querySelectorAll("h2"));
+  function load() { return loading || (loading = fetch("bank/trial/search.json").then(function (r) { return r.json(); }).then(function (d) { S = d; }).catch(function () { S = []; loading = null; })); }
+  function apply() {
+    var v = q.value.trim().toLowerCase(), hits = {}, shown = 0;
+    if (v && S) S.forEach(function (x) { if (x[0].indexOf(v) === 0 || x[1].indexOf(v) >= 0 || x[2].split("/").some(function (r) { return r && r.indexOf(v) === 0; })) (hits[x[3]] = hits[x[3]] || []).push(x[0]); });
+    links.forEach(function (a) {
+      var name = a.querySelector(".n").textContent, h = hits[a.dataset.f], ok = !v || !!h || name.indexOf(v) >= 0 || (!S || !S.length) && a.textContent.toLowerCase().indexOf(v) >= 0;
+      a.hidden = !ok; if (ok) shown++;
+      var w = a.querySelector(".w"); if (!w.dataset.orig) w.dataset.orig = w.innerHTML;
+      if (h) { w.textContent = ""; h.slice(0, 6).forEach(function (t, j) { if (j) w.append(" \u00b7 "); var b = document.createElement("b"); b.textContent = t; w.append(b); }); } else w.innerHTML = w.dataset.orig;
+    });
+    heads.forEach(function (h) { var n = h.nextElementSibling, any = false; while (n && n.tagName === "A") { if (!n.hidden) any = true; n = n.nextElementSibling; } h.hidden = !any; });
+    none.hidden = shown > 0;
+  }
+  q.addEventListener("focus", load, { once: true });
+  q.addEventListener("input", function () { if (S) apply(); else load().then(apply); });
+  window.__decks = { sets: links.length };
+})();
 </script>
