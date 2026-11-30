@@ -1,0 +1,203 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 05 highschool.word.flashcard
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey
+  the rules defined in this project's per-repo instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  Both auto-load into every GHCP CLI session.  Read the current
+  rules there and follow them.  This plan intentionally does
+  not restate any rule -- the per-repo instructions are the
+  single source of truth.
+
+* Execution environment
+  This plan runs on a multi-machine environment described in:
+
+    - ${FLEET_HOME:-$HOME/.fleet}/cluster.md
+
+  Read it before executing.  Where it defines parallelism, it
+  outranks subagent fan-out.  This plan does not restate it.
+
+* MEASURED 2026-11-30T10:55Z
+  - =cli -r= header: "ASK 0 HITL 5 PERM 0 ERR 0 STALL 52 IDLE 3 DEAD 0 GONE 4|186 live/33 box".  No live session's
+    WORK names plan 05 or these files.
+  - Group to JOIN (do not create one): room =study= on hub c16wsl; joined c16_yiqine_1, c16_yiqine_2, c16_yiqine_3
+    (the pool of the owner's Lark group yiqine).  Waves below are sized to these 3 workers; model-heavy generation runs one
+    job per odsp box (c00-c08, c17) through bin/cardrun.py, as the 40-set trial did (R-BENCHPLACE).
+  - Assets already built (plan 04 Phase F, fix.archive/08-21):
+    - word list =data/gaokao3500.json= 3849 words; root/topic tree =data/stem-tree.json= 8 branches, 75 topics,
+      178 leaf sets of 12-32 words (median 22), every word in exactly one leaf.
+    - places =data/places.json= + =data/places-words.json=: 42 places, 2539 words placed (66 %).
+    - kinds =data/word-kinds.json=: abstract 1043, quality 708, object 501, action 495, person 287, function 239,
+      place 203, plant/food 135, name 86, animal 65, body 53, vehicle 34; single modelable objects 1207.
+    - trial: 40 sets / 875 words in =lab/bank/trial/= (20 root r_*, 20 topic t_*) with 3D scenes; deck.html,
+      decks.html, rootcards.html, nouncards.html, scenes.html, kscenes.html.
+    - renderers: block figures =lab/scene3d.js= / =lab/rootscene.js=; Kenney CC0 =lab/kscene.js= + =lab/props/=
+      (430 models); LEGO =bin/legoscene.py= -> =lab/lego/*.mpd= (LDraw, CC BY); 2D =bin/illus.py= (qwen-image-3.0-pro +
+      qwen4-max boxes + blind check) -> =bin/sam-outline.cjs= (SlimSAM outlines) -> =bin/vectorize.py= -> =lab/picture2d.js=
+      (kitchen2d.html, bank2d.html), =lab/flat.html=; 3D places =lab/placeui.js= (farm, kitchen, bank).
+    - audio: =bin/tts.py= (Aliyun qwen-audio-3.0-tts-plus, zh, --jobs 6 ~90 clips/min) and =bin/tts-en.cjs= (Kokoro,
+      ~10-20/min), clips keyed by sha1(text) in =lab/tts/= (index 9031 rows); =lab/check_audio.cjs= audits a page
+      (rule R-STUDY-AUDIO); =TTS_OUT= stages a render away from the single index writer.
+    - logging: =lab/serve.py= POST /report -> =lab/reports/<day>.jsonl= (load, tts_fallback, page_error, load_stall);
+      =bin/record.py= appends schema-checked attempts to the private data repo =yqe= (plan 01 "Record schema").
+
+* Goal
+  :USER_VERBATIM_2026-11-30T10:51Z: (translated from Chinese) "I think the stage of technology accumulation and
+    exploration is now over.  Speech synthesis and recordings, 3D rendering, 2D object recognition and the overall
+    interaction have all stabilised.  We now have these forms: block figures for abstract concepts and root
+    animations, Kenney models for simple scenes, LEGO for 3D scenes; for noun scenes with very many, very scattered
+    objects, use a 2D picture, then do object recognition and vectorisation on the picture and finally compose the
+    interaction.  We require the highest-quality audio, the fastest rendering, and an immediate response to the
+    user's taps.  On the basis of the classification system we have explored, build the FULL set of word card decks
+    as the basis for memorising words for the gaokao English exam.  Note: grouping the target cards must have a way --
+    a very simple way -- to record which user is using these cards, and record in detail the wrong answers, the
+    stuck ones, the slow ones, the missed ones, durations and so on; in the backend we build DuckDB to analyse the
+    users' usage data, which is the basis for generating cards again according to the user's real mastery.
+    /org_plan 05.highschool.word.flashcard.org.txt"
+  - [ ] G1 FULL COVERAGE: every one of the 3849 list words is in exactly one primary deck, and every deck opens as a
+        card page in one of the four forms (block figure, Kenney, LEGO, 2D picture).
+    :test_tool: =python3 bin/decks.py check= -> words 3849/3849 in a deck, 0 duplicates, 0 decks without a page.
+  - [ ] G2 AUDIO: every line any deck page speaks has a prerendered clip (no device-voice fallback anywhere).
+    :test_tool: =node lab/check_audio.cjs --all-decks= -> 0 missing; =lab/reports= has 0 tts_fallback rows from
+      deck pages over a day of real use.
+  - [ ] G3 SPEED + RESPONSE: on the owner's iPad (Lark webview) every deck page is usable in <= 2 s on a warm cache
+        and <= 4 s cold; a tap is answered (highlight / sound start) in <= 100 ms.
+    :test_tool: =node lab/check_speed.cjs= (headless, 4 Mbit/s 80 ms throttle, iPad viewport) -> every deck
+      ready <= 4 s, tap-to-feedback p95 <= 100 ms; =lab/reports= load rows from Lark iPad p95 <= 4000 ms.
+  - [ ] G4 WHO + WHAT: every card interaction is logged with the user, the deck, the card, the outcome (right /
+        wrong / stuck / slow / skipped / missed) and durations, without the user doing anything beyond one name
+        entry per device.
+    :test_tool: =python3 bin/attempts.py selftest= -> a scripted session on 2 decks produces the expected event
+        rows; =duckdb= query in G5 sees them within 1 min.
+  - [ ] G5 ANALYSIS: a DuckDB database over all events answers "per user: which words are weak" and feeds the next
+        deck.
+    :test_tool: =python3 bin/mastery.py report --user U= -> per-word mastery table; =python3 bin/mastery.py next
+        --user U= -> a review deck JSON that opens in deck.html.
+
+* Dependencies
+  - Python venv =/tmp/tts-venv= (PIL, opencv, vtracer, svgelements); add =duckdb= (pip) in Phase E.
+  - Playwright core =/tmp/node_modules/playwright-core= + Chromium headless 1228 (=PLAYWRIGHT_CORE=, =CHROMIUM=).
+  - Owner's Aliyun Token Plan key =.api_key/ali.md= (gitignored; on 30/30 boxes): image (qwen-image-3.0-pro,
+    wan2.7-image), vision (qwen4-max), TTS (qwen-audio-3.0-tts-plus).
+  - Fleet LLM per odsp box (lserver :11434, gpt-6.1-sol) for card text generation via bin/cardrun.py.
+  - Private data repo =/workspace/yqe= (ADO ardincubation/Succinct/_git/yqe), =bin/record.py= contract.
+
+* Context
+** Form per word (the four forms, owner 10:51Z)
+   | form         | renderer                         | words it serves (data/word-kinds.json)          |
+   |--------------+----------------------------------+-------------------------------------------------|
+   | block figure | scene3d.js / rootscene.js        | abstract, quality, action, function, roots      |
+   | Kenney       | kscene.js + lab/props            | single objects / simple scenes with a model     |
+   | LEGO         | legoscene.py -> lego/*.mpd       | animals, people at work, scenes LEGO has parts for |
+   | 2D picture   | illus.py -> sam-outline -> picture2d.js | dense noun places (kitchen, bank, supermarket, classroom ...) |
+   - A deck has ONE form (one page type, one load budget).  The form is chosen per deck by its dominant word kind,
+     not per card.
+** Deck = the unit of grouping
+   - Two axes already exist: the stem tree (178 leaves, every word once) and the places (42, 66 % of words).
+   - Rule: a word's PRIMARY deck is its place deck when it is a single object placed in a place with >= 12 such
+     objects (2D or LEGO/Kenney place); otherwise its stem-tree leaf.  So every word is in exactly one primary deck;
+     a place word can still appear as a secondary card in its stem leaf (G1 counts primary only).
+** User identity (very simple, owner 10:51Z)
+   - The link carries the user: =.../deck.html?set=t_money_0&u=yiqine=.  First visit without =u= asks one question
+     "who are you?" (shown in Chinese; name, letters/digits) and stores it in localStorage; every later page on that device reuses it.
+     No account, no password; a "switch user" link in the (i) sheet.
+** Event schema (one row per event, extends plan 01 "Record schema")
+   #+begin_src json
+   {"id":"<ulid>","ts":"2026-11-30T11:00:00.123Z","user":"yiqine","device":"<random id in localStorage>",
+    "session":"<ulid per page visit>","deck":"t_money_0","form":"2d|lego|kenney|block","card":"cheque",
+    "mode":"learn|quiz","event":"show|play|tap|answer|reveal|skip|leave","outcome":"right|wrong|timeout|skipped|null",
+    "tries":1,"ms_to_first_tap":2300,"ms_to_answer":4100,"ms_on_card":5200,"replays":1,"tapped":"pen",
+    "ua":"...Lark/8.7.17"}
+   #+end_src
+   - Derived per card per attempt (in DuckDB, not on the device): wrong = a wrong tap; stuck = no tap for >= 9 s
+     (the quiz timeout); slow = right but ms_to_answer > the user's own p75; missed = timeout or skipped.
+** Data path
+   - Page -> =POST /attempt= (lab/serve.py, batched with navigator.sendBeacon on every answer and on pagehide) ->
+     =lab/attempts/<day>.jsonl= on c16 (append, lock) -> hourly =bin/attempts.py sync= -> yqe
+     =attempts/<user>/<yyyy-mm>.jsonl= (git, private) -> =bin/mastery.py= loads all jsonl into =yqe/mastery.duckdb=.
+   - The study repo is public: no event row is ever committed to study (lab/attempts is gitignored).
+
+* TODO Phase A -- deck manifest: every word in exactly one deck, with its form [0/4]
+  - [ ] A.1 =bin/decks.py build= -> =data/decks.json=: {deck id, title zh/en, form, words[], source (stem leaf /
+        place), page URL}.  Inputs: stem-tree.json, places-words.json, word-kinds.json; rule in Context "Deck".
+  - [ ] A.2 =bin/decks.py check= (the G1 test tool): every word once as primary, deck sizes 12-32 (split or merge
+        outside that), every deck has a form and a page URL, the 40 trial sets map onto their decks.
+    :test_tool: =python3 bin/decks.py check= -> 3849/3849, 0 duplicates, sizes in range.
+  - [ ] A.3 decks.html lists data/decks.json (search, per-form icon), replacing the trial index.
+  - [ ] A.4 :interrupt: owner rules on the deck ORDER a student follows (stem-tree path vs places first vs
+        frequency in past papers) and on the deck size target (22 now).
+
+* TODO Phase B -- user + event logging (G4) [0/4]
+  - [ ] B.1 =lab/who.js= (classic script, include after boot.js on every deck page): user from =?u= or
+        localStorage, one-question name sheet on first visit, device id, session id; =who.log(event)= queues an event
+        and flushes with sendBeacon to =/attempt= on answer and on pagehide.
+  - [ ] B.2 =lab/serve.py= =POST /attempt=: validate (schema in Context), append to =lab/attempts/<day>.jsonl=
+        (gitignored); 64 KB per request cap; same lock as /report.
+  - [ ] B.3 hook the shared quiz code: =lab/placeui.js=, =lab/picture2d.js=, deck.html, rootcards.html,
+        nouncards.html log show / play / tap / answer / reveal / leave with durations (timer starts when the card's
+        word finishes playing).
+  - [ ] B.4 =bin/attempts.py sync= (hourly, cron on c16): new rows -> yqe via =bin/record.py= (extend its schema
+        with the event fields, keep old rows valid); =bin/attempts.py selftest= = the G4 test tool.
+    :test_tool: =python3 bin/attempts.py selftest= -> scripted headless session (2 decks, 1 right, 1 wrong, 1
+      timeout, 1 replay) -> exactly those rows in lab/attempts and, after sync, in yqe.
+
+* TODO Phase C -- generate all decks (G1, G2) [0/5]
+  :after: A,B
+  After B so every generated page already logs through the shared quiz code (no second pass over 200 decks).
+  Wave sizes: 3 pool workers (C.1 / C.2 / C.3 in parallel); generation jobs one per odsp box.
+  - [ ] C.1 block-figure decks (abstract / quality / action / function / root leaves): extend bin/cardgen.py +
+        bin/scenegen.py from the 40 trial sets to every block deck in data/decks.json; bin/cardrun.py on 10 odsp
+        boxes.  :parallel_group: gen
+  - [ ] C.2 Kenney + LEGO decks (objects, animals, people, vehicles): scenes from lab/props manifest (Kenney) or
+        bin/legoscene.py (LEGO); place pages through lab/placeui.js.  :parallel_group: gen
+  - [ ] C.3 2D picture decks (dense noun places): per place bin/illus.py (draw + locate + blind check) ->
+        bin/sam-outline.cjs -> page through lab/picture2d.js (generalise kitchen2d/bank2d to =place2d.html?p=<id>=
+        plus one file per place, since Lark drops the query).  ~2 min + 15 s per place.  :parallel_group: gen
+  - [ ] C.4 intros + glosses: bin/setintro.py for every deck; Chinese meanings through placeui.js glossMap
+        (SENSE overrides for the deck's sense).
+  - [ ] C.5 audio for every deck: collect each page's spoken lines (learn all cards + intro + quiz prompts, as
+        /tmp/k2dlines.cjs did), render missing zh (tts.py --jobs 6) and en (tts-en.cjs) through =TTS_OUT= staging,
+        merge with the single index writer.
+    :test_tool: =node lab/check_audio.cjs --all-decks= -> 0 missing (G2).
+
+* TODO Phase D -- speed and response (G3) [0/2]
+  :after: C
+  - [ ] D.1 =lab/check_speed.cjs=: for every deck page, throttled iPad load -> ready ms; synthetic taps -> time to
+        highlight and to audio play() call; table per deck.
+  - [ ] D.2 fix the slow ones (budget: 2D picture <= 150 KB webp, LEGO mpd parse with smoothNormals off, GLB models
+        preloaded in parallel, clip.preload of the deck's first cards).
+    :test_tool: =node lab/check_speed.cjs= all rows within budget; check_mobile 0 failing rows.  (The owner's iPad
+      check is F.1.)
+
+* TODO Phase E -- DuckDB analysis + next deck (G5) [0/4]
+  :after: B
+  - [ ] E.1 =bin/mastery.py load=: read yqe attempts/**/*.jsonl into =yqe/mastery.duckdb= (table events; views
+        card_attempts, word_mastery per user: tries, right first time, wrong, stuck, slow vs own p75, missed, mean
+        ms, last seen).
+  - [ ] E.2 =bin/mastery.py report --user U= (table) and a page =lab/progress.html?u=U= (per deck bars, weak words)
+        served from a JSON export (no DuckDB in the browser).
+  - [ ] E.3 =bin/mastery.py next --user U=: a review deck of the user's weakest N words (keeps each word's form;
+        mixed-form decks open in deck.html with per-card fallback to its primary deck page) -> =lab/bank/review/U-<date>.json=.
+    :test_tool: =python3 bin/mastery.py next --user _selftest= after B.4's selftest -> deck JSON whose words are the
+      selftest's wrong / timeout cards.
+  - [ ] E.4 :interrupt: owner rules on the scheduling rule for re-showing words (fixed intervals vs. per-word
+        mastery score) before E.3 is used with the real student.
+
+* TODO Phase F -- integrate (E2E) [0/2]
+  :after: A,B,C,D,E
+  - [ ] F.1 One real session on the owner's iPad in Lark: pick a deck from decks.html, learn + quiz, leave; within
+        an hour the rows are in yqe and =bin/mastery.py report= shows them; =bin/mastery.py next= builds a review
+        deck that opens.
+  - [ ] F.2 Goal G1-G5 test tools all green; fix.archive note with the measured numbers.
+
+* References
+  - (link ".github/REPL/04.English.word.in.high.school.semantic.stem.taxtonomy.org.txt") plan 04, Phase F (card sets).
+  - (link ".github/REPL/01.test.data.collection.tech.solution.org.txt") plan 01, record schema + yqe.
+  - (link ".github/REPL/fix.archive/18.places.lego.md") places, word kinds, LEGO, example places.
+  - (link ".github/REPL/fix.archive/21.image.gen.illustrations.md") 2D pictures, outlines, vectorisation.
+  - DuckDB: https://duckdb.org/docs/data/json/overview (read_json_auto over jsonl).
