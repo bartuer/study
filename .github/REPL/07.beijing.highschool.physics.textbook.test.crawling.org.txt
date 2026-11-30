@@ -52,7 +52,7 @@
   - [ ] G1 KNOWLEDGE: the Physics knowledge tree (curriculum standard 2017 ed., 2020 rev.) is in =kb/physics/knowledge.jsonl=;
         every textbook section of the Beijing editions maps to >= 1 knowledge id; 0 orphan ids.
     :test_tool: =python3 bin/kb.py check physics --knowledge= -> PASS, N points, M sections, 0 orphans.
-  - [ ] G2 SOURCES: every source in =kb/physics/sources.jsonl= (textbooks, Beijing gaokao 2015-2025, 5-3 volumes the
+  - [ ] G2 SOURCES: every source in =kb/physics/sources.jsonl= (textbooks, Beijing gaokao 2016-2025 (10 years), 5-3 volumes the
         owner supplies, open data) is fetched into LFS with sha256, or marked =unavailable= with a reason.
     :test_tool: =python3 bin/kb.py check physics --sources= -> 0 rows without (sha256 and lfs path) or reason.
   - [ ] G3 ITEMS: every question in a fetched source is an item with the MINIMAL schema (id, knowledge[], time,
@@ -79,12 +79,15 @@
    | what                                   | repo                     | why                                         |
    |----------------------------------------+--------------------------+---------------------------------------------|
    | code: bin/kb.py, bin/mastery.py, pages | study (public)           | "study is system" (owner, plan 01 A.1)      |
-   | content: PDFs, page images, items      | kb (PRIVATE ADO, git-lfs)| textbooks / 5-3 / exam scans are copyrighted |
+   | content: PDFs, page images, items      | hskb (github, git-lfs)   | owner ruling 16:13Z                         |
    | student attempts                       | yqe (PRIVATE ADO)        | plan 01 / 05 data path, unchanged           |
-   - =study/kb= becomes a clone of the private kb repo and is gitignored in study (the 6 dirs move into it).
-   :decision: kb = NEW private ADO repo ardincubation/Succinct/_git/kb with git-lfs, cloned at study/kb (reversible:
-     the same tree can be pushed elsewhere).  Taken by the author while the owner was away; owner reviews it.
-   :rejected: kb inside public study -- would publish copyrighted textbooks and 5-3 scans.
+   - =study/kb= becomes a clone of hskb and is gitignored in study (the 6 dirs move into it).
+   :decision: kb = github bartuer/hskb (git@github.com:bartuer/hskb.git) with git-lfs, cloned at study/kb.
+     :USER_VERBATIM_2026-11-30T16:13Z: "1: https://github.com/bartuer/hskb.git  2: 10 years"
+   :note: MEASURED 16:14Z: hskb is PUBLIC (api.github.com 200 unauthenticated, private=false) and empty.  Textbook,
+     5-3 and exam PDFs pushed there are world-readable; making it private is a one-click owner setting and changes
+     nothing in this plan.  GitHub LFS has a storage + monthly bandwidth quota -- A.1 records the account's quota.
+   :rejected: new private ADO repo -- superseded by the owner's ruling.
    :rejected: kb inside yqe -- mixes static content (large LFS, shared by every student) with per-student data.
 ** Layout per subject (=kb/physics/=)
    #+begin_src text
@@ -115,7 +118,7 @@
    - Answers: official keys; numeric answers re-checked by a units-aware sympy evaluation; experiment questions keep the official rubric.
    - Paper: Beijing gaokao Physics, 90 min / 100 pts.
 ** Sources (order = cheapest first)
-   1. Beijing gaokao papers + official answers 2015-2025 (web PDFs, see MEASURED).
+   1. Beijing gaokao papers + official answers 2016-2025 (10 years) (web PDFs, see MEASURED).
    2. Textbooks: the national smart-education platform (basic.smartedu.cn) publishes official e-textbook PDFs;
       the Beijing editions above.
    3. 5-3 ("Five Years of Gaokao, Three Years of Mock", translated from Chinese): the owner supplies the digital PDFs
@@ -137,7 +140,7 @@
     :test_tool: =python3 bin/kb.py check physics --knowledge= -> PASS, 0 orphan ids, every section mapped.
 
 * TODO Phase C -- fetch sources into LFS (Physics) [0/3]
-  - [ ] C.1 Beijing gaokao Physics papers + official answers 2015-2025: download the PDFs, sha256, =sources.jsonl= row
+  - [ ] C.1 Beijing gaokao Physics papers + official answers 2016-2025 (10 years): download the PDFs, sha256, =sources.jsonl= row
         each (url, license note "personal study, private repo", status).  Missing years -> =unavailable= + reason.
   - [ ] C.2 Textbook PDFs of the Beijing editions (basic.smartedu.cn first).
   - [ ] C.3 5-3 volumes: register whatever the owner dropped into =kb/physics/raw/inbox/= (none = a row
@@ -180,8 +183,10 @@
   - [ ] R.1 :interrupt: owner reviews plans 06-11 (owner 16:00Z: "I will check the plan before kick start the parallel
         download, answer finding and OCR scan").  After the ruling: =room -c topic plan .github/REPL/07.*.org.txt=
         for 06 first; once 06 Phase A is DONE, 07-11 together (5 trees in parallel, one per subject).
-    :recommend: also rule on (1) kb location (Context :decision:), (2) gaokao year range (2015-2025), (3) whether
-      LLM-checked answers may be shown to the student before an official key exists.
+    :USER_VERBATIM_2026-11-30T16:13Z: "1: https://github.com/bartuer/hskb.git  2: 10 years" -- (1) kb location and
+      (2) year range are settled (Context :decision:, years 2016-2025 (10 years)).  Still open: the go to post, and
+      (3) whether LLM-checked answers may be shown to the student before an official key exists.
+    :recommend: (3) yes, labelled "AI answer, checked" in the item page; reversible per item via =answer_src=.
 
 * References
   - (link ".github/REPL/05.highschool.word.flashcard.org.txt") plan 05: who.js, /attempt, attempts.py, mastery.py.
