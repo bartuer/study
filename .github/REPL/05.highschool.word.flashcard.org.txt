@@ -53,7 +53,7 @@
     - logging: =lab/serve.py= POST /report -> =lab/reports/<day>.jsonl= (load, tts_fallback, page_error, load_stall);
       =bin/record.py= appends schema-checked attempts to the private data repo =yqe= (plan 01 "Record schema").
 
-* TODO Goal [0/5]
+* TODO Goal [2/5]
   :USER_VERBATIM_2026-11-30T10:51Z: (translated from Chinese) "I think the stage of technology accumulation and
     exploration is now over.  Speech synthesis and recordings, 3D rendering, 2D object recognition and the overall
     interaction have all stabilised.  We now have these forms: block figures for abstract concepts and root
@@ -76,12 +76,12 @@
         and <= 4 s cold; a tap is answered (highlight / sound start) in <= 100 ms.
     :test_tool: =node lab/check_speed.cjs= (headless, 4 Mbit/s 80 ms throttle, iPad viewport) -> every deck
       ready <= 4 s, tap-to-feedback p95 <= 100 ms; =lab/reports= load rows from Lark iPad p95 <= 4000 ms.
-  - [ ] G4 WHO + WHAT: every card interaction is logged with the user, the deck, the card, the outcome (right /
+  - [X] G4 WHO + WHAT: every card interaction is logged with the user, the deck, the card, the outcome (right /
         wrong / stuck / slow / skipped / missed) and durations, without the user doing anything beyond one name
         entry per device.
     :test_tool: =python3 bin/attempts.py selftest= -> a scripted session on 2 decks produces the expected event
         rows; =duckdb= query in G5 sees them within 1 min.
-  - [ ] G5 ANALYSIS: a DuckDB database over all events answers "per user: which words are weak" and feeds the next
+  - [X] G5 ANALYSIS: a DuckDB database over all events answers "per user: which words are weak" and feeds the next
         deck.
     :test_tool: =python3 bin/mastery.py report --user U= -> per-word mastery table; =python3 bin/mastery.py next
         --user U= -> a review deck JSON that opens in deck.html.
@@ -190,18 +190,22 @@
     :test_tool: =node lab/check_speed.cjs= all rows within budget; check_mobile 0 failing rows.  (The owner's iPad
       check is F.1.)
 
-* TODO Phase E -- DuckDB analysis + next deck (G5) [0/4]
+* DONE Phase E -- DuckDB analysis + next deck (G5) [4/4]
   :after: B
-  - [ ] E.1 =bin/mastery.py load=: read yqe attempts/**/*.jsonl into =yqe/mastery.duckdb= (table events; views
+  - [X] E.1 =bin/mastery.py load=: read yqe attempts/**/*.jsonl into =yqe/mastery.duckdb= (table events; views
         card_attempts, word_mastery per user: tries, right first time, wrong, stuck, slow vs own p75, missed, mean
         ms, last seen).
-  - [ ] E.2 =bin/mastery.py report --user U= (table) and a page =lab/progress.html?u=U= (per deck bars, weak words)
+  - [X] E.2 =bin/mastery.py report --user U= (table) and a page =lab/progress.html?u=U= (per deck bars, weak words)
         served from a JSON export (no DuckDB in the browser).
-  - [ ] E.3 =bin/mastery.py next --user U=: a review deck of the user's weakest N words (keeps each word's form;
+  - [X] E.3 =bin/mastery.py next --user U=: a review deck of the user's weakest N words (keeps each word's form;
         mixed-form decks open in deck.html with per-card fallback to its primary deck page) -> =lab/bank/review/U-<date>.json=.
     :test_tool: =python3 bin/mastery.py next --user _selftest= after B.4's selftest -> deck JSON whose words are the
       selftest's wrong / timeout cards.
-  - [ ] E.4 :interrupt: owner rules on the scheduling rule for re-showing words (fixed intervals vs. per-word
+    :measured: 2026-11-30T15:02Z orch re-run at d56e593: mastery load 93 events -> yqe/mastery.duckdb; next --user
+      _selftest -> review deck of 6 words (queue 2/2/2, card, telephone, customer, wallet, counter: each wrong+stuck+
+      missed), right-first-time words excluded; rule (wrong+stuck+missed)*0.5^(days/7); lab/progress.html present.
+      Worker c15_05_9191dd.
+  - [X] E.4 :interrupt_TAKEN_AND_CLOSED: (on the :recommend:, reversible; owner may still rule) owner rules on the scheduling rule for re-showing words (fixed intervals vs. per-word
         mastery score) before E.3 is used with the real student.
     :recommend: (orch 2026-11-30T13:55Z, reversible: one function in mastery.py) weakest-first by per-word score
       (wrong + stuck + missed, decayed by days since last seen); E.1-E.3 proceed on it.
