@@ -53,9 +53,12 @@
 <script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
 <script type="module">
 const $ = id => document.getElementById(id);
-const SET = new URLSearchParams(location.search).get("set") || "r_1";
-if (!/^[a-z0-9_]+$/.test(SET)) location.replace("decks.html");
-const r = await fetch(`bank/trial/${SET}.json`); if (!r.ok) location.replace("decks.html");
+// plan 05 E.3: ?review=<user>-<date> opens a review deck from bin/mastery.py next (lab/bank/review, gitignored).  Its cards
+// keep their own primary deck + form; here every card is quizzed in this text form, and its back links to its deck page.
+const QS = new URLSearchParams(location.search), REVIEW = QS.get("review");
+const SET = REVIEW ? null : QS.get("set") || "r_1";
+if (REVIEW ? !/^[A-Za-z0-9_][A-Za-z0-9_.-]{0,80}$/.test(REVIEW) : !/^[a-z0-9_]+$/.test(SET)) location.replace("decks.html");
+const r = await fetch(REVIEW ? `bank/review/${REVIEW}.json` : `bank/trial/${SET}.json`); if (!r.ok) location.replace("decks.html");
 const D = await r.json(), W = D.cards;
 $("intro").textContent = D.intro || ""; $("introB").hidden = !D.intro;   // owner 03:55Z: the set's overall description + the info button
 $("title").textContent = D.name_zh || D.name; $("sub").textContent = `· ${W.length} 词`; document.title = `卡片组 · ${D.name_zh || D.name}`;
@@ -82,13 +85,13 @@ function split(w) {
 function show(i) {
   if (rec && !rec.done) rec.skip();
   k = (i + W.length) % W.length; const w = W[k]; tried = new Set();
-  rec = window.who?.card(SET, "block", w.word, "quiz");   // SET = file id (t_money_0), as data/decks.json "file"
+  rec = window.who?.card(REVIEW ? (w.deck || "review") : SET, REVIEW ? (w.form || "block") : "block", w.word, "quiz");   // deck = data/decks.json "file" (t_money_0); a review card logs under its own deck
   $("card").classList.remove("flip"); $("meaning").textContent = ""; $("hint").textContent = "点卡片听中文意思 · 左滑下一张，选出对应的英文";
   dots.forEach((d, j) => d.classList.toggle("cur", j === k)); $("pos").textContent = `${k + 1} / ${W.length}`;
   const others = shuffle(W.filter(x => x.word !== w.word).map(x => x.word)).slice(0, 5);
   $("choices").replaceChildren(...shuffle([w.word, ...others]).map(o => { const b = document.createElement("button"); b.textContent = o; if (o.length > 13) b.className = "long"; b.onclick = () => pick(o, b); return b; })); window.fitChoices?.();
   $("bw").innerHTML = wordHtml(w); $("bipa").textContent = w.ipa || ""; $("bzh").textContent = w.zh; $("bwhy").textContent = w.why || "";
-  $("bsp").innerHTML = split(w);
+  $("bsp").innerHTML = split(w) + (REVIEW && w.page ? `${w.split ? " · " : ""}<a href="${esc(w.page)}" style="pointer-events:auto;color:var(--accent)">${esc(w.deck)}</a>` : "");
 }
 // owner 03:55Z "the root is not highlighted": the big word itself shows prefix . ROOT . suffix, the root in the accent
 // colour (as rootcards); topic sets without a split keep the plain word.

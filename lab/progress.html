@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<script src="boot.js"></script>
+<title>学习进度</title>
+<!-- plan 05 E.2 (owner 11-30 10:51Z, translated: "analyse the users' usage data ... the basis for generating cards again
+     according to the user's real mastery").  ?u=<user> reads lab/bank/progress/<user>.json, written by
+     `python3 bin/mastery.py report --user U` / `next` (DuckDB on the server, plain JSON here; gitignored -- user data).
+     Per deck: a bar of right-first-time / tries.  Weak words: wrong + stuck + missed, decayed by days since last seen.
+     The newest review deck (bin/mastery.py next) opens in deck.html?review=. -->
+<link rel="icon" type="image/png" href="icon/rootcards-180.png">
+<link rel="stylesheet" href="icons.css">
+<link rel="stylesheet" href="cards.css">
+<style>
+#app { overflow-y: auto; height: auto; min-height: 100dvh; }
+.sec { font-size: .8rem; color: var(--mute); margin: .8rem 0 .3rem; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 6rem 3.2rem; gap: .5rem; align-items: center; font-size: .85rem; padding: .25rem 0; border-bottom: 1px solid var(--line); }
+.row a { color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar { height: .45rem; border-radius: .25rem; background: var(--line); overflow: hidden; } .bar i { display: block; height: 100%; background: var(--ok); }
+.n { text-align: right; color: var(--mute); font-variant-numeric: tabular-nums; }
+.w { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .6rem; padding: .35rem 0; border-bottom: 1px solid var(--line); }
+.w b { font-size: 1.05rem; } .w .zh { color: var(--mute); font-size: .8rem; } .w .tags { font-size: .72rem; color: var(--bad); text-align: right; }
+.go { display: block; text-align: center; margin: 1rem 0; padding: .7rem; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; text-decoration: none; font-weight: 600; }
+.empty { color: var(--mute); font-size: .9rem; text-align: center; margin-top: 3rem; }
+</style>
+<div id="app">
+<header><a class="lk" href="decks.html" aria-label="全部卡片组"><i class="i i-list"></i></a><h1>学习进度 <span class="sub" id="sub"></span></h1></header>
+<div id="body"></div>
+</div>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id), esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  let u = new URLSearchParams(location.search).get("u"); try { u = u || localStorage.getItem("who.user"); } catch {}
+  if (!u || !/^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$/.test(u)) { $("body").innerHTML = '<p class="empty">链接里加上 ?u=你的名字</p>'; return; }
+  $("sub").textContent = "· " + u;
+  const r = await fetch(`bank/progress/${u}.json`, { cache: "no-store" });
+  if (!r.ok) { $("body").innerHTML = '<p class="empty">还没有记录。做完一组卡片后再来看。</p>'; return; }
+  const P = await r.json(), weak = P.words.filter(w => w.score > 0);
+  let h = "";
+  if (P.review) h += `<a class="go" href="deck.html?review=${encodeURIComponent(P.review)}&u=${encodeURIComponent(u)}">复习最弱的词 →</a>`;
+  h += `<div class="sec">卡片组 · 第一次就选对 / 做过</div>`;
+  h += P.decks.map(d => `<div class="row"><a href="deck.html?set=${esc(d.deck)}">${esc(d.deck)}</a><div class="bar"><i style="width:${Math.round(100 * d.right_first / Math.max(1, d.tries))}%"></i></div><span class="n">${d.right_first}/${d.tries}</span></div>`).join("");
+  h += `<div class="sec">要多练的词 (${weak.length})</div>`;
+  h += weak.length ? weak.map(w => { const t = [w.wrong && `错 ${w.wrong}`, w.stuck && `卡住 ${w.stuck}`, w.missed && `错过 ${w.missed}`, w.slow && `慢 ${w.slow}`].filter(Boolean).join(" · ");
+    return `<div class="w"><b>${esc(w.word)}</b><span class="tags">${t}</span><span class="zh">${esc(w.deck)} · ${w.tries} 次 · 平均 ${((w.mean_ms || 0) / 1000).toFixed(1)} 秒</span></div>`; }).join("")
+    : '<p class="empty">没有弱词，继续保持！</p>';
+  $("body").innerHTML = h;
+})();
+</script>
