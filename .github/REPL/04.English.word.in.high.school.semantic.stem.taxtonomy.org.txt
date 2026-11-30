@@ -159,7 +159,7 @@
     :test_tool: on a synthetic yqe clone: finishing pile "ject" with all correct x3 -> the next call returns a different
       pile; a missed word keeps its pile first; query < 2 s; test_next.py still passes.
 
-* TODO Phase F -- word CARD SETS replace the map (owner rulings 11-29 18:49Z .. 11-30 04:02Z) [9/14]
+* TODO Phase F -- word CARD SETS replace the map (owner rulings 11-29 18:49Z .. 11-30 04:02Z) [9/15]
   :after: C
   Owner ruled in the Yiqine group, step by step, that the unit the student uses is a CARD SET, not the root map.
   Every ruling is recorded verbatim (translated from Chinese) under the item it decides; the item's status is the
@@ -210,6 +210,22 @@
       ~250 KB with 30 clips); 75-model subset in lab/props; lab/kscene.js draws the generated scenes with real models
       and animated characters; side-by-side page lab/kscenes.html sent to the owner.  Open: owner verdict, then
       scenegen picks manifest models and the card pages switch to kscene.
+
+  - [ ] F.15 LEGO wherever it can show the word; words organised by human-activity SCENES (picture-dictionary style:
+        pharmacy, library, bank) so one scene model teaches many words (c16_yiqine_2, 3cc809: data/places.json,
+        lab/place.html).  LEGO = LDraw.org parts (CC BY 4.0, attribution on the page) via bin/legoscene.py +
+        bin/ldraw-pack.mjs (129d9f2); cost measured in fix.archive/17 (band scene ~34x Kenney vertices, frame p50
+        150 ms on CPU swiftshader) -- the owner ruled that acceptable.
+    :USER_VERBATIM_2026-11-30T04:30Z: (translated from Chinese) "A whole LEGO model set is acceptable too, but it must fit."
+    :USER_VERBATIM_2026-11-30T06:06Z: (translated from Chinese) "Can the concrete scenes in the word cards be made with Lego?"
+    :USER_VERBATIM_2026-11-30T06:31Z: (translated from Chinese) "I remember a dictionary that organised nouns by scene,
+      e.g. a pharmacy or a library; we can organise the vocabulary by human-activity scenes the same way, so one set of
+      scene models demonstrates many words, e.g. a bank, which can use LEGO.  The basic principle: wherever LEGO can be
+      used, use LEGO."
+    :USER_VERBATIM_2026-11-30T06:31:40Z: (translated from Chinese) "Because even 150 ms seems completely fine on the iPad."
+    :decision: LEGO is the default for concrete scenes; Kenney (lab/props, kscene.js) only where no fitting LEGO parts
+      exist; abstract words keep generated scenes.  Keep the load-fast rule: one packed .mpd per scene, gzipped.
+    :rejected: Kenney as the default for concrete scenes -- owner 06:31Z "wherever LEGO can be used, use LEGO".
 
 ** Coverage and structure
   - [X] F.7 coverage counts: 165 root piles / 794 words (21 %); suffix families + compounds raise combination coverage
