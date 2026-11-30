@@ -9,52 +9,70 @@
      (built from primitives, no downloads), turning on a turntable; the user rotates / zooms it (OrbitControls, owner
      00:31Z "3D should be rotatable"), hears the English word (Kokoro clip) and the Chinese narration (Aliyun clip). -->
 <style>
-:root { color-scheme: light dark; --card: #fff; --ink: #111; }
-@media (prefers-color-scheme: dark) { :root { --card: #1b2030; --ink: #eee; } }
-html, body { margin: 0; height: 100%; font: 19px system-ui; }
-#app { max-width: 46rem; margin: 0 auto; padding: .6rem .8rem; display: flex; flex-direction: column; gap: .6rem; min-height: 100%; box-sizing: border-box; }
-h1 { font-size: 1.15rem; margin: 0; } #intro { font-size: .95rem; opacity: .8; }
-.dots { display: flex; gap: .35rem; } .dots i { width: .7rem; height: .7rem; border-radius: 50%; background: #8885; } .dots i.cur { background: #3b82f6; } .dots i.ok { background: #16a34a; } .dots i.bad { background: #dc2626; }
-.scene3d { perspective: 1400px; flex: 1; min-height: 27rem; touch-action: pan-y; }
-.card { position: relative; width: 100%; height: 100%; min-height: 27rem; transition: transform .7s cubic-bezier(.3,.7,.2,1); transform-style: preserve-3d; }
+/* owner 11-30 00:49Z (translated): "beautify the cards; must look good on a narrow iPhone; buttons very lightweight --
+   just show the thing is pressable; explanation text can be small, only the card's MEANING should stand out". */
+:root { color-scheme: light dark; --bg: #f6f4ef; --card: #fffdf9; --ink: #1d1d1f; --mute: #86868b; --line: #0000001a; --accent: #e8590c; --ok: #2f9e44; --bad: #e03131; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111214; --card: #1c1d21; --ink: #f2f2f4; --mute: #8e8e93; --line: #ffffff1f; } }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 16px -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif; }
+#app { max-width: 30rem; margin: 0 auto; height: 100dvh; display: flex; flex-direction: column; gap: .5rem;
+  padding: max(.6rem, env(safe-area-inset-top)) .9rem max(.6rem, env(safe-area-inset-bottom)); }
+header { display: flex; align-items: center; gap: .5rem; }
+h1 { font-size: .95rem; font-weight: 600; margin: 0; letter-spacing: .02em; } h1 .sub { color: var(--mute); font-weight: 400; }
+#intro { font-size: .75rem; color: var(--mute); line-height: 1.45; margin: 0; }
+.ghost { font: inherit; color: var(--mute); background: none; border: 0; padding: .3rem .45rem; border-radius: .5rem; cursor: pointer; line-height: 1; }
+.ghost:active { background: var(--line); color: var(--ink); }
+.ico { width: 2.1rem; height: 2.1rem; border: 1px solid var(--line); border-radius: 50%; display: inline-grid; place-items: center; font-size: .95rem; padding: 0; }
+.dots { display: flex; gap: .3rem; margin-left: auto; } .dots i { width: .38rem; height: .38rem; border-radius: 50%; background: var(--line); transition: .2s; }
+.dots i.cur { background: var(--ink); width: .9rem; border-radius: .2rem; } .dots i.ok { background: var(--ok); } .dots i.bad { background: var(--bad); }
+.scene3d { perspective: 1400px; flex: 1; min-height: 0; touch-action: pan-y; }
+.card { position: relative; width: 100%; height: 100%; transition: transform .6s cubic-bezier(.3,.7,.2,1); transform-style: preserve-3d; }
 .card.flip { transform: rotateY(180deg); }
-.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1.1rem; background: var(--card); color: var(--ink);
-  box-shadow: 0 6px 24px #0003; padding: 1rem; box-sizing: border-box; display: flex; flex-direction: column; gap: .7rem; }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1.4rem; background: var(--card);
+  box-shadow: 0 1px 2px #0000000d, 0 12px 32px #0000001a; padding: 1.1rem; display: flex; flex-direction: column; }
 .back { transform: rotateY(180deg); padding: 0; overflow: hidden; }
-.speak { align-self: center; font-size: 1.3rem; width: 3rem; height: 3rem; border-radius: 50%; border: 0; background: #3b82f622; color: inherit; }
-.meaning { text-align: center; font-size: 1.6rem; font-weight: 600; min-height: 2rem; }
-.hintline { text-align: center; opacity: .7; font-size: .95rem; }
-.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .55rem; margin-top: auto; }
-.choices button { font: 600 1.25rem/1.2 system-ui; padding: .8rem .4rem; border-radius: .8rem; border: 2px solid #8886; background: transparent; color: inherit; }
-.choices button.no { border-color: #dc2626; color: #dc2626; opacity: .55; } .choices button.yes { border-color: #16a34a; background: #16a34a22; }
+.front .top { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; min-height: 7rem; }
+.meaning { text-align: center; font-size: clamp(2.2rem, 11vw, 3rem); font-weight: 700; letter-spacing: .04em; min-height: 1.2em; }
+.meaning:empty::before { content: "·  ·  ·"; color: var(--line); }
+.hintline { text-align: center; color: var(--mute); font-size: .72rem; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; }
+.choices button { font: 500 1.05rem/1.1 inherit; font-family: inherit; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 999px; padding: .62rem .3rem; cursor: pointer; transition: .15s; }
+.choices button:active { background: var(--line); }
+.choices button.no { border-color: transparent; color: var(--bad); text-decoration: line-through; opacity: .5; } .choices button.yes { border-color: var(--ok); color: var(--ok); background: #2f9e4414; }
 #gl { width: 100%; height: 100%; display: block; touch-action: none; }
-.overlay { position: absolute; left: .7rem; right: .7rem; top: .7rem; padding: .5rem .8rem; border-radius: .8rem; background: rgba(255,255,255,.7); color: #111;
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); pointer-events: none; }
-.overlay .w { font-size: 1.8rem; font-weight: 700; } .overlay .ipa { opacity: .7; margin-left: .5rem; font-size: 1rem; } .overlay .zh { margin-left: .5rem; font-size: 1.1rem; }
-.overlay .why { font-size: 1rem; margin-top: .2rem; }
-.bar { position: absolute; left: .7rem; right: .7rem; bottom: .7rem; display: flex; gap: .5rem; justify-content: space-between; align-items: center; }
-.bar button, .nav button { font: inherit; padding: .5rem 1rem; border-radius: .7rem; }
-.nav { display: flex; gap: .5rem; justify-content: space-between; align-items: center; }
-#done { text-align: center; font-size: 1.2rem; } [hidden] { display: none !important; }
+.overlay { position: absolute; left: 0; right: 0; top: 0; padding: 1rem 1.1rem 2.2rem; pointer-events: none; color: #1d1d1f;
+  background: linear-gradient(#fffdf9f2 55%, #fffdf900); }
+.overlay .w { font-size: clamp(1.9rem, 9vw, 2.4rem); font-weight: 700; letter-spacing: .01em; line-height: 1.1; }
+.overlay .zh { font-size: 1.15rem; font-weight: 600; margin-left: .45rem; color: var(--accent); }
+.overlay .ipa { display: block; font-size: .78rem; color: #86868b; margin-top: .15rem; }
+.overlay .why { font-size: .76rem; line-height: 1.5; color: #555; margin-top: .4rem; max-width: 34em; }
+.bar { position: absolute; left: .6rem; right: .6rem; bottom: .6rem; display: flex; align-items: center; justify-content: space-between; }
+.bar .ico { background: #ffffffb3; color: #333; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-color: #0000001a; }
+.bar .tip { font-size: .68rem; color: #86868b; }
+.nav { display: flex; align-items: center; justify-content: space-between; font-size: .85rem; }
+.nav #pos { color: var(--mute); font-size: .75rem; font-variant-numeric: tabular-nums; }
+#done { text-align: center; font-size: .85rem; color: var(--ok); } [hidden] { display: none !important; }
+@media (min-height: 760px) { .choices button { padding: .75rem .3rem; } }
 </style>
 <div id="app">
-<h1>名词卡片 · <span id="title"></span></h1>
-<div id="intro"></div><button id="introB" style="align-self:flex-start;font:inherit;padding:.35rem .8rem;border-radius:.6rem">🔊 听这一套的说明</button>
-<div class="dots" id="dots"></div>
+<header><h1>名词卡片 <span class="sub">· <span id="title"></span></span></h1><button class="ghost" id="introB" aria-label="听说明">🔈</button><div class="dots" id="dots"></div></header>
+<p id="intro"></p>
 <div class="scene3d"><div class="card" id="card">
   <div class="face front">
-    <button class="speak" id="speak" aria-label="再听一遍">🔊</button>
-    <div class="meaning" id="meaning"></div>
-    <div class="hintline" id="hint">点喇叭听中文意思，再从下面选出对应的英文单词</div>
+    <div class="top">
+      <div class="meaning" id="meaning"></div>
+      <button class="ghost ico" id="speak" aria-label="听中文意思">🔈</button>
+      <div class="hintline" id="hint">点 🔈 听中文意思，选出对应的英文</div>
+    </div>
     <div class="choices" id="choices"></div>
   </div>
   <div class="face back">
     <canvas id="gl"></canvas>
-    <div class="overlay"><div><span class="w" id="bw"></span><span class="ipa" id="bipa"></span><span class="zh" id="bzh"></span></div><div class="why" id="bwhy"></div></div>
-    <div class="bar"><button id="replay">🔊 再听</button><span style="font-size:.8rem;opacity:.75">拖动旋转 · 双指缩放</span><button id="nextc">下一张 ▶</button></div>
+    <div class="overlay"><div><span class="w" id="bw"></span><span class="zh" id="bzh"></span></div><span class="ipa" id="bipa"></span><div class="why" id="bwhy"></div></div>
+    <div class="bar"><button class="ghost ico" id="replay" aria-label="再听">🔈</button><span class="tip">拖动旋转 · 双指缩放</span><button class="ghost ico" id="nextc" aria-label="下一张">→</button></div>
   </div>
 </div></div>
-<div class="nav"><button id="prev">◀ 上一张</button><span id="pos"></span><button id="flipb">翻面</button></div>
+<div class="nav"><button class="ghost" id="prev">‹ 上一张</button><span id="pos"></span><button class="ghost" id="flipb">翻面 ↻</button></div>
 <div id="done" hidden></div>
 </div>
 <script src="clip.js"></script>
@@ -168,7 +186,9 @@ const MODELS = {
 let cur = null, spinT = 0;
 function setModel(name) { if (cur) turn.remove(cur); cur = MODELS[name](); turn.add(cur); turn.rotation.y = -.5; cur.scale.setScalar(.01); spinT = performance.now(); }
 renderer.setAnimationLoop(t => {
-  const r = cv.getBoundingClientRect(); if (r.width && cv.width !== Math.round(r.width * renderer.getPixelRatio())) { renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+  const r = cv.getBoundingClientRect(); if (r.width && cv.width !== Math.round(r.width * renderer.getPixelRatio())) { renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height;
+    // narrow iPhone portrait: widen the vertical FOV so the horizontal view still holds the whole plate (~36 deg)
+    cam.fov = Math.max(38, 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(18)) / cam.aspect))); cam.updateProjectionMatrix(); }
   if (cur) { const p = Math.min(1, (t - spinT) / 600); cur.scale.setScalar(.01 + .99 * (1 - (1 - p) ** 3));
     cur.traverse(o => { if (o.userData.flame) o.scale.set(1 + .1 * Math.sin(t / 60), 1.8 + .25 * Math.sin(t / 47), 1); }); }
   if (spin) turn.rotation.y += .006;
@@ -178,7 +198,7 @@ renderer.setAnimationLoop(t => {
 // ---------- card flow
 function show(i) {
   k = (i + W.length) % W.length; const w = W[k]; tried = new Set();
-  $("card").classList.remove("flip"); $("meaning").textContent = ""; $("hint").textContent = "点喇叭听中文意思，再从下面选出对应的英文单词";
+  $("card").classList.remove("flip"); $("meaning").textContent = ""; $("hint").textContent = "点 🔈 听中文意思，选出对应的英文";
   dots.forEach((d, j) => d.classList.toggle("cur", j === k)); $("pos").textContent = `${k + 1} / ${W.length}`;
   const order = W.map(x => x.word).sort(() => Math.random() - .5);
   $("choices").replaceChildren(...order.map(o => { const b = document.createElement("button"); b.textContent = o; b.onclick = () => pick(o, b); return b; }));
