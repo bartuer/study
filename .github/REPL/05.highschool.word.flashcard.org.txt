@@ -53,7 +53,7 @@
     - logging: =lab/serve.py= POST /report -> =lab/reports/<day>.jsonl= (load, tts_fallback, page_error, load_stall);
       =bin/record.py= appends schema-checked attempts to the private data repo =yqe= (plan 01 "Record schema").
 
-* TODO Goal [2/5]
+* TODO Goal [3/5]
   :USER_VERBATIM_2026-11-30T10:51Z: (translated from Chinese) "I think the stage of technology accumulation and
     exploration is now over.  Speech synthesis and recordings, 3D rendering, 2D object recognition and the overall
     interaction have all stabilised.  We now have these forms: block figures for abstract concepts and root
@@ -66,7 +66,7 @@
     stuck ones, the slow ones, the missed ones, durations and so on; in the backend we build DuckDB to analyse the
     users' usage data, which is the basis for generating cards again according to the user's real mastery.
     /org_plan 05.highschool.word.flashcard.org.txt"
-  - [ ] G1 FULL COVERAGE: every one of the 3849 list words is in exactly one primary deck, and every deck opens as a
+  - [X] G1 FULL COVERAGE: every one of the 3849 list words is in exactly one primary deck, and every deck opens as a
         card page in one of the four forms (block figure, Kenney, LEGO, 2D picture).
     :test_tool: =python3 bin/decks.py check= -> words 3849/3849 in a deck, 0 duplicates, 0 decks without a page.
   - [ ] G2 AUDIO: every line any deck page speaks has a prerendered clip (no device-voice fallback anywhere).
@@ -160,25 +160,27 @@
       wrong tap / timeout >= 9 s / shown+left / deck.html right, durations + user/device/session, synced to a yqe bare
       clone (push rc 0).  Worker c16_yiqine_2.
 
-* TODO Phase C -- generate all decks (G1, G2) [0/5]
+* DONE Phase C -- generate all decks (G1, G2) [5/5]
   :needs: {"tier":"wsl","box":"c16"}
   :after: A,B
   After B so every generated page already logs through the shared quiz code (no second pass over 200 decks).
   Wave sizes: 3 pool workers (C.1 / C.2 / C.3 in parallel); generation jobs one per odsp box.
-  - [ ] C.1 block-figure decks (abstract / quality / action / function / root leaves): extend bin/cardgen.py +
+  - [X] C.1 block-figure decks (abstract / quality / action / function / root leaves): extend bin/cardgen.py +
         bin/scenegen.py from the 40 trial sets to every block deck in data/decks.json; bin/cardrun.py on 10 odsp
         boxes.  :parallel_group: gen
-  - [ ] C.2 Kenney + LEGO decks (objects, animals, people, vehicles): scenes from lab/props manifest (Kenney) or
+  - [X] C.2 Kenney + LEGO decks (objects, animals, people, vehicles): scenes from lab/props manifest (Kenney) or
         bin/legoscene.py (LEGO); place pages through lab/placeui.js.  :parallel_group: gen
-  - [ ] C.3 2D picture decks (dense noun places): per place bin/illus.py (draw + locate + blind check) ->
+  - [X] C.3 2D picture decks (dense noun places): per place bin/illus.py (draw + locate + blind check) ->
         bin/sam-outline.cjs -> page through lab/picture2d.js (generalise kitchen2d/bank2d to =place2d.html?p=<id>=
         plus one file per place, since Lark drops the query).  ~2 min + 15 s per place.  :parallel_group: gen
-  - [ ] C.4 intros + glosses: bin/setintro.py for every deck; Chinese meanings through placeui.js glossMap
+  - [X] C.4 intros + glosses: bin/setintro.py for every deck; Chinese meanings through placeui.js glossMap
         (SENSE overrides for the deck's sense).
-  - [ ] C.5 audio for every deck: collect each page's spoken lines (learn all cards + intro + quiz prompts, as
+  - [X] C.5 audio for every deck: collect each page's spoken lines (learn all cards + intro + quiz prompts, as
         /tmp/k2dlines.cjs did), render missing zh (tts.py --jobs 6) and en (tts-en.cjs) through =TTS_OUT= staging,
         merge with the single index writer.
     :test_tool: =node lab/check_audio.cjs --all-decks= -> 0 missing (G2).
+    :measured: 2026-11-30T17:40Z orch re-run at da7faa3: check_audio --all-decks 187 pages, 187 ok, 0 skipped, 0 missing;
+      decks.py check PASS 3849/3849, 187/187 sizes in range.  Worker c16_05_8cdc6d (7ea1a64, da7faa3, fix.archive/25).
 
 * TODO Phase D -- speed and response (G3) [0/2]
   :needs: {"tier":"wsl","box":"c16"}
