@@ -70,7 +70,7 @@ function show(i) {
   k = (i + W.length) % W.length; const w = W[k], s = SC.scenes[w.word]; tried = new Set();
   $("card").classList.remove("flip"); $("meaning").textContent = "";
   dots.forEach((d, j) => d.classList.toggle("cur", j === k)); $("pos").textContent = `${k + 1} / ${W.length}`;
-  $("choices").replaceChildren(...choices().map(o => { const b = document.createElement("button"); b.textContent = o; b.onclick = () => pick(o, b); return b; }));
+  $("choices").replaceChildren(...choices().map(o => { const b = document.createElement("button"); b.textContent = o; if (o.length > 13) b.className = "long"; b.onclick = () => pick(o, b); return b; })); window.fitChoices?.();
   $("bw").textContent = w.word; $("bzh").textContent = w.zh; $("bipa").textContent = w.ipa || ""; $("bwhy").textContent = w.why;
   $("bex").innerHTML = ""; if (s.example_en) { $("bex").textContent = s.example_en; const z = document.createElement("span"); z.textContent = s.example_zh || ""; $("bex").append(z); }
 }

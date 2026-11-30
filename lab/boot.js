@@ -36,3 +36,15 @@
       if (!failed || sessionStorage.getItem(KEY) !== "1") sessionStorage.removeItem(KEY); }, 1500);
   });
 })();
+// fitChoices (owner 11-30 07:03Z, translated: "the English choice font is too small"): choice buttons now use a large
+// font (cards.css .choices button); a button whose longest word still does not fit is shrunk in steps of 1px down to
+// 14px, so a word is never split mid-word.  Pages call window.fitChoices() after building the choices.
+window.fitChoices = function (root) {
+  requestAnimationFrame(function () {
+    (root || document).querySelectorAll(".choices button").forEach(function (b) {
+      b.style.fontSize = "";
+      var px = parseFloat(getComputedStyle(b).fontSize);
+      while (b.scrollWidth > b.clientWidth + 1 && px > 14) { px -= 1; b.style.fontSize = px + "px"; }
+    });
+  });
+};

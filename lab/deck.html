@@ -81,7 +81,7 @@ function show(i) {
   $("card").classList.remove("flip"); $("meaning").textContent = ""; $("hint").textContent = "点卡片听中文意思 · 左滑下一张，选出对应的英文";
   dots.forEach((d, j) => d.classList.toggle("cur", j === k)); $("pos").textContent = `${k + 1} / ${W.length}`;
   const others = shuffle(W.filter(x => x.word !== w.word).map(x => x.word)).slice(0, 5);
-  $("choices").replaceChildren(...shuffle([w.word, ...others]).map(o => { const b = document.createElement("button"); b.textContent = o; b.onclick = () => pick(o, b); return b; }));
+  $("choices").replaceChildren(...shuffle([w.word, ...others]).map(o => { const b = document.createElement("button"); b.textContent = o; if (o.length > 13) b.className = "long"; b.onclick = () => pick(o, b); return b; })); window.fitChoices?.();
   $("bw").innerHTML = wordHtml(w); $("bipa").textContent = w.ipa || ""; $("bzh").textContent = w.zh; $("bwhy").textContent = w.why || "";
   $("bsp").innerHTML = split(w);
 }

@@ -188,7 +188,7 @@ function show(i) {
   $("card").classList.remove("flip"); $("meaning").textContent = ""; $("hint").textContent = "点卡片听中文意思 · 左滑下一张，从同词根的词里选出它";
   dots.forEach((d, j) => d.classList.toggle("cur", j === k)); $("pos").textContent = `${k + 1} / ${words.length}`;
   const order = words.map(x => x.word).sort(() => Math.random() - .5);
-  $("choices").replaceChildren(...order.map(o => { const b = document.createElement("button"); b.textContent = o; b.onclick = () => pick(o, b); return b; }));
+  $("choices").replaceChildren(...order.map(o => { const b = document.createElement("button"); b.textContent = o; if (o.length > 13) b.className = "long"; b.onclick = () => pick(o, b); return b; })); window.fitChoices?.();
   const split = (w.prefix ? `<b>${w.prefix}</b>.` : "") + w.root + (w.suffix?.length ? ".<b>" + w.suffix.join(".") + "</b>" : "");
   $("bw").innerHTML = split; $("bipa").textContent = w.ipa || ""; $("bwhy").textContent = w.why;
 }

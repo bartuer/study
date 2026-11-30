@@ -27,8 +27,9 @@ h1 { font-size: .95rem; font-weight: 600; margin: 0; letter-spacing: .02em; } h1
 .meaning:empty::before { content: "·  ·  ·"; color: var(--line); }
 .hintline { text-align: center; color: var(--mute); font-size: .72rem; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; }
-.choices button { font: 500 1.05rem/1.1 inherit; font-family: inherit; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 999px; padding: .62rem .3rem; cursor: pointer; transition: .15s; }
+.choices button { font-family: inherit; font-weight: 600; font-size: clamp(1.3rem, 5.6vw, 1.6rem); line-height: 1.15; overflow-wrap: normal; min-width: 0; min-height: 3rem; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 999px; padding: .62rem .3rem; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
 .choices button:active { background: var(--line); }
+.choices button.long { font-size: clamp(1.15rem, 5vw, 1.45rem); }   /* owner 11-30 07:03Z (translated): "English choice font too small"; options over 13 chars get .long, boot.js fitChoices() shrinks a word that still overflows */
 .choices button.no { border-color: transparent; color: var(--bad); text-decoration: line-through; opacity: .5; } .choices button.yes { border-color: var(--ok); color: var(--ok); background: #2f9e4414; }
 #gl { width: 100%; height: 100%; display: block; touch-action: none; }
 .overlay { position: absolute; left: 0; right: 0; top: 0; padding: 1rem 1.1rem 2.2rem; pointer-events: none; color: #1d1d1f;
