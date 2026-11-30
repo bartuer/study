@@ -8,30 +8,55 @@
      the owner's chosen voice (Aliyun qwen-audio-3.0-tts-plus longanhuan, 15:18Z) by bin/tts.py and played via
      lab/clip.js; the device voice only for a sentence without a clip.  Tap a sentence to start there; tap an
      underlined word for its note; 跟读 mode pauses after each sentence so the student can repeat it. -->
+<link rel="stylesheet" href="icons.css">
 <style>
-:root { color-scheme: light dark; }
-body { font: 20px "Songti SC", "STSong", serif; max-width: 44rem; margin: .6rem auto; padding: 0 1rem 3rem; line-height: 2.05; }
-h1 { font-size: 1.6rem; text-align: center; margin: .3rem 0 0; letter-spacing: .2em; } .by { text-align: center; opacity: .7; margin-bottom: .6rem; font-size: 1rem; }
-.bar { position: sticky; top: 0; display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; align-items: center; padding: .4rem 0; background: Canvas; z-index: 2; font: 16px system-ui; }
-button, select { font: inherit; padding: .4rem .9rem; border-radius: .6rem; }
-p.para { text-indent: 2em; margin: .7rem 0; } .s { cursor: pointer; border-radius: .25rem; transition: background .2s; }
-.s.cur { background: #fde68a; color: #111; } .s.done { opacity: .6; }
-u.n { text-decoration: underline dotted #b45309; text-underline-offset: .25em; cursor: help; }
-#note { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); max-width: 90vw; padding: .5rem .9rem; border-radius: .6rem;
-  background: #111827ee; color: #fff; font: 16px system-ui; z-index: 3; } #status, .src { text-align: center; font: 14px system-ui; opacity: .7; }
+/* owner 11-30 01:45Z (translated): "the style should be fine now; has the classical example 过秦论 been updated too?"
+   R-STUDY-STYLE: the text is the core content (big serif), captions small grey, buttons = one icon glyph (.lk), the
+   text itself is the control (tap a sentence = read from there; swipe left/right = next/previous sentence), warm paper
+   palette shared with lab/cards.css, one-hand bar at the bottom within thumb reach. */
+:root { color-scheme: light dark; --bg: #f6f4ef; --ink: #1d1d1f; --mute: #86868b; --line: #0000001a; --accent: #e8590c; --hl: #fde68a; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111214; --ink: #f2f2f4; --mute: #8e8e93; --line: #ffffff1f; --hl: #6b5a1e; } }
+html { background: var(--bg); color: var(--ink); -webkit-tap-highlight-color: transparent; }
+/* the text scrolls in its own region; the control bar is a normal row below it, so it never covers a word */
+html, body { height: 100%; margin: 0; }
+body { font: 20px "Songti SC", "STSong", "Noto Serif CJK SC", serif; line-height: 2.05; display: flex; flex-direction: column; height: 100dvh; }
+#page { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+#inner { max-width: 40rem; margin: 0 auto; padding: max(.6rem, env(safe-area-inset-top)) 1.1rem 1.2rem; }
+@media (max-width: 500px) { body { font-size: 19px; line-height: 1.95; } }
+h1 { font-size: 1.55rem; text-align: center; margin: .4rem 0 0; letter-spacing: .2em; font-weight: 700; }
+.by { text-align: center; color: var(--mute); margin-bottom: .4rem; font: .75rem system-ui; letter-spacing: .1em; }
+.hint, #status, .src { text-align: center; font: .7rem/1.5 system-ui; color: var(--mute); margin: .2rem 0; }
+#text { touch-action: pan-y; }
+p.para { text-indent: 2em; margin: .6rem 0; } .s { cursor: pointer; border-radius: .25rem; transition: background .2s, opacity .2s; }
+.s.cur { background: var(--hl); } .s.done { opacity: .55; }
+u.n { text-decoration: underline dotted var(--accent); text-underline-offset: .25em; cursor: help; }
+.bar { flex: none; display: flex; justify-content: center; align-items: center; gap: .3rem;
+  padding: .25rem .5rem calc(.25rem + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); font: 15px system-ui; }
+.bar .lk { --lk: var(--ink); --lk-dark: var(--ink); } .bar .lk.on { --lk: var(--accent); --lk-dark: var(--accent); }
+.bar #play, .bar #pause { --lk: var(--accent); --lk-dark: var(--accent); } .bar #play .i, .bar #pause .i { font-size: 1.9em; }
+.bar .val { font-size: .7rem; color: var(--mute); margin-left: .1rem; font-variant-numeric: tabular-nums; }
+#note { position: fixed; left: 50%; bottom: calc(4rem + env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: 90vw; padding: .45rem .8rem;
+  border-radius: .6rem; background: #1d1d1fee; color: #fff; font: 15px/1.5 system-ui; z-index: 3; }
 [hidden] { display: none !important; }
 </style>
+<div id="page"><div id="inner">
 <h1 id="title"></h1><div class="by" id="by"></div>
-<div class="bar"><button id="play">▶ 朗读全文</button><button id="pause" hidden>⏸ 暂停</button><button id="stop">⏹</button>
-<label><input type="checkbox" id="follow"> 跟读（每句后停顿）</label>
-<label>语速 <select id="rate"><option>0.8</option><option>0.9</option><option selected>1</option><option>1.1</option></select></label></div>
+<div class="hint">点句子从那里读 · 左右滑 换句 · 点下划线词看注释</div>
 <div id="text"></div>
 <p class="src" id="src"></p><p id="status" role="status"></p>
+</div></div>
 <div id="note" hidden></div>
+<div class="bar">
+  <button class="lk" id="stop" aria-label="从头开始"><i class="i i-list-restart"></i></button>
+  <button class="lk" id="follow" aria-label="跟读（每句后停顿）" aria-pressed="false"><i class="i i-mic"></i></button>
+  <button class="lk" id="play" aria-label="朗读"><i class="i i-play"></i></button><button class="lk" id="pause" hidden aria-label="暂停"><i class="i i-pause"></i></button>
+  <button class="lk" id="rate" aria-label="语速"><i class="i i-gauge"></i><span class="val" id="rateV">1.0×</span></button>
+</div>
 <script src="clip.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
+let FOLLOWING = false, RATE = 1, swiped = -1e9; const FOLLOW = () => FOLLOWING;
 let D, S = [], at = 0, playing = false, token = 0, t0 = 0, srcs = [];
 const status = t => { $("status").textContent = t; };
 function noteHtml(s, notes) {                          // underline note words (longest first), escape the rest
@@ -49,22 +74,22 @@ async function load() {
   $("text").replaceChildren(...D.paras.map(p => { const el = document.createElement("p"); el.className = "para";
     for (const s of p) { const sp = document.createElement("span"); sp.className = "s"; sp.dataset.i = S.length; S.push(s);
       sp.innerHTML = noteHtml(s, D.notes || {}); el.append(sp); } return el; }));
-  document.querySelectorAll(".s").forEach(sp => sp.onclick = e => { if (e.target.classList.contains("n")) return; stop(); at = +sp.dataset.i; play(); });
+  document.querySelectorAll(".s").forEach(sp => sp.onclick = e => { if (e.target.classList.contains("n") || performance.now() - swiped < 400) return; stop(); at = +sp.dataset.i; play(); });
   document.querySelectorAll("u.n").forEach(u => u.onclick = e => { e.stopPropagation(); const n = $("note"); n.textContent = `${u.dataset.k}：${D.notes[u.dataset.k]}`;
     n.hidden = false; clearTimeout(n.t); n.t = setTimeout(() => n.hidden = true, 4000); });
   const have = (await Promise.all(S.map(s => window.clip ? clip.has(s) : false))).filter(Boolean).length;
   status(`共 ${S.length - 1} 句；${have === S.length ? "全部" : have + "/" + S.length + " 句"}为自然人声（阿里云 longanhuan，c16 预先合成）`);
   window.__ready = { sentences: S.length, clips: have };
 }
-function mark() { document.querySelectorAll(".s").forEach(sp => { const i = +sp.dataset.i; sp.classList.toggle("cur", i === at && playing); sp.classList.toggle("done", i < at); });
+function mark(show) { document.querySelectorAll(".s").forEach(sp => { const i = +sp.dataset.i; sp.classList.toggle("cur", i === at && (playing || show)); sp.classList.toggle("done", i < at); });
   const c = document.querySelector(".s.cur"); if (c) c.scrollIntoView({ block: "center", behavior: "smooth" }); }
 async function speakFrom() {
   const my = ++token;
   while (playing && my === token && at < S.length) {
-    mark(); const src = await clip.play(S[at], { rate: +$("rate").value }); srcs.push(src);
+    mark(); const src = await clip.play(S[at], { rate: RATE }); srcs.push(src);
     if (!playing || my !== token) return;
     // 跟读: pause about as long as the sentence took, so the student can repeat it
-    if ($("follow").checked && at > 0) { status("请跟读这一句……"); await new Promise(r => setTimeout(r, Math.min(12000, 1200 + S[at].length * 260))); status(""); if (!playing || my !== token) return; }
+    if (FOLLOW() && at > 0) { status("请跟读这一句……"); await new Promise(r => setTimeout(r, Math.min(12000, 1200 + S[at].length * 260))); status(""); if (!playing || my !== token) return; }
     else await new Promise(r => setTimeout(r, /[。！？]$/.test(S[at]) ? 350 : 150));
     at++;
   }
@@ -73,17 +98,28 @@ async function speakFrom() {
 function play() { window.clip?.unlock(); if (at >= S.length) at = 0; playing = true; t0 = t0 || performance.now(); $("play").hidden = true; $("pause").hidden = false; speakFrom(); }
 function stop() { playing = false; token++; window.clip?.stop(); $("pause").hidden = true; $("play").hidden = false; mark(); }
 async function finish() {
-  playing = false; $("pause").hidden = true; $("play").hidden = false; $("play").textContent = "↻ 再读一遍"; at = 0; mark();
+  playing = false; $("pause").hidden = true; $("play").hidden = false; $("play").innerHTML = '<i class="i i-repeat"></i>'; at = 0; mark();
   const secs = Math.round((performance.now() - t0) / 1000); t0 = 0; status(`读完了，用时 ${secs} 秒。`);
   try { await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "runtime", page: "lab/guwen",
-    timestamp: new Date().toISOString(), userAgent: navigator.userAgent, text: D.title, follow: $("follow").checked, rate: +$("rate").value,
+    timestamp: new Date().toISOString(), userAgent: navigator.userAgent, text: D.title, follow: FOLLOW(), rate: RATE,
     container: /MicroMessenger/i.test(navigator.userAgent) ? "ipad-wechat" : /Lark|Feishu/i.test(navigator.userAgent) ? "ipad-lark" : "ipad-safari",
     metrics: { sentences: S.length, clips: srcs.filter(s => s === "clip").length, tts: srcs.filter(s => s === "tts").length, seconds: secs }, status: "complete" }) }); } catch {}
   srcs = [];
 }
-$("play").onclick = () => { if ($("play").textContent.startsWith("↻")) $("play").textContent = "▶ 朗读全文"; play(); };
-$("pause").onclick = () => { stop(); $("play").textContent = "▶ 继续"; };
-$("stop").onclick = () => { stop(); at = 0; $("play").textContent = "▶ 朗读全文"; mark(); };
+$("play").onclick = () => { $("play").innerHTML = '<i class="i i-play"></i>'; play(); };
+$("pause").onclick = () => stop();
+$("stop").onclick = () => { const was = playing; stop(); at = 0; mark(); $("page").scrollTo({ top: 0, behavior: "smooth" }); if (was) play(); };
+$("follow").onclick = () => { FOLLOWING = !FOLLOWING; $("follow").classList.toggle("on", FOLLOWING); $("follow").setAttribute("aria-pressed", FOLLOWING);
+  status(FOLLOWING ? "跟读：每句读完停一下，请跟着读" : ""); };
+const RATES = [0.8, 0.9, 1, 1.1];
+$("rate").onclick = () => { RATE = RATES[(RATES.indexOf(RATE) + 1) % RATES.length]; $("rateV").textContent = RATE.toFixed(1) + "×"; };
+// one hand: swipe the text left = next sentence, right = previous (keeps playing if it was)
+{ let g = null; const T = $("text");
+  T.addEventListener("pointerdown", e => { if (e.isPrimary) g = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+  T.addEventListener("pointercancel", () => { g = null; });
+  T.addEventListener("pointerup", e => { if (!g) return; const dx = e.clientX - g.x, dy = e.clientY - g.y, dt = performance.now() - g.t; g = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy) && dt < 800) { swiped = performance.now(); const was = playing; stop();
+      at = Math.max(1, Math.min(S.length - 1, at + (dx < 0 ? 1 : -1))); mark(true); if (was) play(); } }); }
 load().catch(e => { status("加载失败：" + e.message); window.__ready = { error: e.message }; });
 </script>
 </html>

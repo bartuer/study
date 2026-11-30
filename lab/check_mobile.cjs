@@ -40,11 +40,17 @@ const VIEWS = [[375, 667, true], [390, 844, true], [375, 560, true], [820, 1180,
       const btns = all.filter(e => e.matches('button,a,[role=button],select,input'));
       const texts = all.filter(e => !e.matches('button,a,input,select,canvas,svg,svg *') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
       const overlap = [];
+      // the part of an element actually on screen: its box cut by every ancestor that clips overflow (a scrolled-away
+      // sentence inside a scroll region is not "under" a toolbar below that region)
+      const visRect = e => { let r = e.getBoundingClientRect(), L = r.left, T = r.top, R = r.right, B = r.bottom;
+        for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const o = getComputedStyle(a);
+          if (/(hidden|auto|scroll|clip)/.test(o.overflow + o.overflowY + o.overflowX)) { const q = a.getBoundingClientRect(); L = Math.max(L, q.left); T = Math.max(T, q.top); R = Math.min(R, q.right); B = Math.min(B, q.bottom); } }
+        return R - L > 1 && B - T > 1 ? { left: L, top: T, right: R, bottom: B } : null; };
       const inter = (a, c) => Math.min(a.right, c.right) - Math.max(a.left, c.left) > 3 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 3;
       const onTop = (e, r) => { const x = (Math.max(r.left, 0) + Math.min(r.right, W)) / 2, y = (r.top + r.bottom) / 2; const t = document.elementFromPoint(x, y); return t && (t === e || e.contains(t)); };
       for (const bt of btns) { const a = bt.getBoundingClientRect(); if (a.bottom < 0 || a.top > innerHeight) continue;
         for (const t of btns.concat(texts)) { if (t === bt || t.contains(bt) || bt.contains(t)) continue;
-          const c = t.getBoundingClientRect(); if (!inter(a, c)) continue;
+          const c = visRect(t); if (!c || !inter(a, c)) continue;
           // a real cover: the button wins the hit test at the centre of the shared area
           const x = (Math.max(a.left, c.left) + Math.min(a.right, c.right)) / 2, y = (Math.max(a.top, c.top) + Math.min(a.bottom, c.bottom)) / 2;
           const top = document.elementFromPoint(x, y); if (top && (top === bt || bt.contains(top)) && !(t.contains(top))) overlap.push(name(bt) + ' over ' + name(t)); }

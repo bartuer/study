@@ -28,3 +28,5 @@
 .i-move-3d::before { content: "\e2e5"; }
 .i-info::before { content: "\e0f9"; }
 .i-repeat::before { content: "\e146"; }
+.i-mic::before { content: "\e118"; }
+.i-list-restart::before { content: "\e452"; }
