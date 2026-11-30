@@ -11,7 +11,7 @@ listening items) is synthesized HERE with Kokoro v1.1-zh (sherpa-onnx, 103 speak
 Writes OUT_DIR/NN.wav per sentence + OUT_DIR/manifest.json [{i, text, file, seconds}].  The model lives in the
 gitignored lab/models/sherpa/kokoro-multi-lang-v1_1 (lab/fetch-models.sh); runs in /tmp/tts-venv (pip sherpa-onnx).
 """
-import argparse, hashlib, json, re, subprocess, sys, time, wave
+import argparse, hashlib, json, os, re, subprocess, sys, time, wave
 from pathlib import Path
 import sherpa_onnx
 
@@ -81,7 +81,7 @@ def lines_mode_ali(lines, voice=ALI_VOICE, jobs=1):
     once (MEASURED 02:31Z: 1 -> 18 clips/min, 6 -> 90 clips/min, p50 3.5 s per clip either way); the index is re-read and
     written once at the end, so run one tts.py at a time (two writers lose entries -- seen 00:40Z)."""
     from concurrent.futures import ThreadPoolExecutor
-    out = ROOT / "lab/tts"; out.mkdir(parents=True, exist_ok=True)
+    out = Path(os.environ.get("TTS_OUT") or ROOT / "lab/tts"); out.mkdir(parents=True, exist_ok=True)   # TTS_OUT = staging dir
     idx_f = out / "index.json"; idx = json.loads(idx_f.read_text()) if idx_f.exists() else {}
     k_ali, t0, eng = ali_key(), time.time(), f"aliyun:{ALI_MODEL}:{voice}"
     todo = list(dict.fromkeys(l for l in lines if not ((out / f"{key(l)}.m4a").exists() and idx.get(key(l), {}).get("engine") == eng)))
@@ -113,7 +113,7 @@ def lines_mode_ali(lines, voice=ALI_VOICE, jobs=1):
 
 def lines_mode(lines, sid, speed):
     """one clip per line -> lab/tts/<key>.m4a (AAC, ~10x smaller than wav; plays in iOS WebKit) + index.json"""
-    out = ROOT / "lab/tts"; out.mkdir(parents=True, exist_ok=True)
+    out = Path(os.environ.get("TTS_OUT") or ROOT / "lab/tts"); out.mkdir(parents=True, exist_ok=True)   # TTS_OUT = staging dir
     idx_f = out / "index.json"; idx = json.loads(idx_f.read_text()) if idx_f.exists() else {}
     tts, t0, n, secs = None, time.time(), 0, 0.0
     for line in lines:

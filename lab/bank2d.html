@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<script src="boot.js"></script>
+<title>场景词典 · 银行（手绘）</title>
+<!-- share:begin (bin/pageicons.py; owner 11-30 02:02Z: a one-character icon per page for WeChat link cards) -->
+<meta property="og:title" content="场景词典 · 银行（手绘）">
+<meta property="og:description" content="场景词典·银行手绘版：一张插图学 22 个词，听英文点物体">
+<meta property="og:image" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/icon/bank2d.png">
+<meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
+<meta property="og:url" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/bank2d.html">
+<meta property="og:type" content="website">
+<meta name="description" content="场景词典·银行手绘版：一张插图学 22 个词，听英文点物体">
+<link rel="icon" type="image/png" href="icon/bank2d-180.png">
+<link rel="apple-touch-icon" href="icon/bank2d-180.png">
+<!-- share:end -->
+<!-- owner 11-30 07:53Z (translated): "redo the kitchen example as a hand-drawn illustration instead of the 3D model, run
+     the experiment"; 07:58Z "the logic is wrong: it should SAY ENGLISH and let me point at the object".  Picture: Aliyun
+     qwen-image-3.0-pro (bin/illus.py); hotspot boxes: qwen4-max vision, each box re-checked blind (lab/illus/*.json).
+     Plain <img> + absolutely placed boxes: no WebGL, one ~120 KB picture. -->
+<link rel="stylesheet" href="icons.css">
+<link rel="stylesheet" href="cards.css">
+<style>
+#app { gap: .4rem; max-width: min(100vw, 62rem); }   /* the picture is the lesson: let it use the iPad width */
+.pic { position: relative; flex: 1 1 0; min-height: 0; display: grid; place-items: center; }
+.frame { position: relative; border-radius: 1.2rem; overflow: hidden;
+  box-shadow: 0 1px 2px #0000000d, 0 12px 32px #0000001a; background: #f3efe6; }
+.frame img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+.ov { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.spot polygon { fill: transparent; stroke: transparent; stroke-width: 5; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill .2s, stroke .2s; }
+.spot.on polygon { stroke: var(--accent); fill: #e8590c2e; animation: pulse 1s ease-in-out 2; }
+.spot.ok polygon { stroke: var(--ok); fill: #2f9e4433; } .spot.no polygon { stroke: var(--bad); fill: #e0313133; }
+@keyframes pulse { 50% { stroke-width: 9; } }
+.cap { text-align: center; min-height: 2.6rem; }
+.cap .w { font-size: clamp(1.7rem, 7vw, 2.3rem); font-weight: 700; } .cap .zh { color: var(--accent); font-weight: 600; margin-left: .45rem; font-size: 1.15rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; max-height: 8.4rem; overflow-y: auto; justify-content: center; }
+.chips button { font: 600 clamp(1.05rem, 4.4vw, 1.25rem) system-ui; padding: .4rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); }
+.chips button.cur { border-color: var(--accent); color: var(--accent); }
+.mode { font-size: .8rem; color: var(--mute); display: flex; gap: .5rem; align-items: center; justify-content: space-between; }
+.src { font-size: .7rem; color: var(--mute); text-align: center; }
+</style>
+<div id="app">
+<header><a class="lk" href="index.html" aria-label="全部页面"><i class="i i-list"></i></a><h1><span id="pname">银行</span> <span class="sub">· 手绘 · <span id="n"></span> 词</span></h1>
+  <a class="lk" href="kitchen.html" aria-label="3D 版">3D</a><button class="lk" id="introB" aria-label="说明"><i class="i i-info"></i></button></header>
+<div class="cap"><span class="w" id="w"></span><span class="zh" id="zh"></span></div>
+<div class="pic"><div class="frame" id="frame"><img id="img" alt="厨房插图"></div></div>
+<div class="mode"><span id="hint">学：点单词 → 图上框出来，读英文和中文</span><button class="lk" id="quizB" aria-label="开始小测"><i class="i i-play"></i> 小测</button></div>
+<div class="chips" id="chips"></div>
+<div class="src" id="src"></div>
+</div>
+<script src="clip.js"></script>
+<script type="module" src="picture2d.js"></script>

@@ -9,7 +9,7 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto'), { 
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
 (async () => {
   const lines = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), voice = arg('--voice', 'af_heart'), base = arg('--base', 'http://127.0.0.1:8088');
-  const out = path.join(__dirname, '..', 'lab', 'tts'); fs.mkdirSync(out, { recursive: true });
+  const out = process.env.TTS_OUT || path.join(__dirname, '..', 'lab', 'tts'); fs.mkdirSync(out, { recursive: true });   // TTS_OUT = staging dir
   const idxF = path.join(out, 'index.json'), idx = fs.existsSync(idxF) ? JSON.parse(fs.readFileSync(idxF, 'utf8')) : {};
   const key = t => crypto.createHash('sha1').update(t, 'utf8').digest('hex').slice(0, 16);
   const todo = lines.filter(t => !(idx[key(t)]?.voice === voice && fs.existsSync(path.join(out, key(t) + '.m4a'))));
