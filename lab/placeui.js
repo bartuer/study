@@ -34,7 +34,7 @@ export function placeUI({ THREE, renderer, scene, cam, ctl, root, words, intro, 
   });
   let quiz = null;
   async function learn(i, b) {
-    window.clip?.unlock(); document.querySelectorAll(".chips button").forEach(x => x.classList.toggle("cur", x === b));
+    window.clip?.unlock(); if (quiz) { quiz = null; clearTimeout(timer); } document.querySelectorAll(".chips button").forEach(x => x.classList.toggle("cur", x === b));
     const w = words[i]; $("w").textContent = w.word; $("zh").textContent = w.zh; $("show").textContent = w.show || ""; focus(w);
     await sayEn(w.word); await say(w.zh);
   }
@@ -46,22 +46,31 @@ export function placeUI({ THREE, renderer, scene, cam, ctl, root, words, intro, 
     const r = cv.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, cam);
     const hit = ray.intersectObjects(root.children, true).find(h => h.object.isMesh); if (!hit) return;
     const target = quiz.list[quiz.i], hitW = words.find(w => { let o = hit.object; while (o) { if (o === w.obj) return true; o = o.parent; } return false; });
-    if (hitW && hitW.obj === target.obj) { quiz.ok += quiz.miss ? 0 : 1; $("hint").textContent = "对！"; $("w").textContent = target.word; $("zh").textContent = target.zh;
+    if (quiz.done) return;
+    if (hitW && hitW.obj === target.obj) { clearTimeout(timer); quiz.done = true; quiz.ok += quiz.miss ? 0 : 1; $("hint").textContent = "对！"; $("w").textContent = target.word; $("zh").textContent = target.zh;
       focus(target); say(target.zh).then(() => setTimeout(nextQ, 400)); }
-    else { quiz.miss = true; $("hint").textContent = "不对，再听一遍"; sayEn(target.word); }
+    else { quiz.miss = true; arm(); $("hint").textContent = "不对，再听一遍"; sayEn(target.word); }
   });
   // quiz (owner 11-30 07:58Z, translated: "the logic is wrong -- it should SAY ENGLISH and let me point at the object,
   // not say Chinese"): the English word is shown and spoken, the Chinese appears when it is found; tap the word to hear again
+  // owner 09:58Z (translated): "the sound should start as soon as the quiz starts, and move on by itself if I don't tap":
+  // spoken at once, again after 4 s; no correct tap within WAIT -> show where it is (ring + Chinese) and go on
+  const WAIT = 9000; let timer = null;
+  const arm = () => { clearTimeout(timer); timer = setTimeout(timeUp, WAIT); };
+  function timeUp() {
+    if (!quiz || quiz.done) return; quiz.done = true; quiz.miss = true; const t = quiz.list[quiz.i];
+    $("w").textContent = t.word; $("zh").textContent = t.zh; $("hint").textContent = "在这里 →"; focus(t); say(t.zh).then(() => setTimeout(nextQ, 900));
+  }
   async function nextQ() {
-    quiz.i++; quiz.miss = false;
+    clearTimeout(timer); quiz.i++; quiz.miss = false; quiz.done = false;
     if (quiz.i >= quiz.list.length) { $("hint").textContent = `小测完成：一次答对 ${quiz.ok}/${quiz.list.length}`; $("w").textContent = ""; $("zh").textContent = ""; quiz = null; return; }
     // owner 08:27Z (translated): "only a sound icon shows, no information -- better show the English word": the word is
     // written AND spoken; the Chinese stays hidden until the object is found
-    const w = quiz.list[quiz.i]; $("w").textContent = w.word + " 🔊"; $("zh").textContent = ""; $("show").textContent = `第 ${quiz.i + 1}/${quiz.list.length} 题：在场景里点出这个东西（点单词再听）`;
-    ring.visible = false; await sayEn(w.word);
+    const w = quiz.list[quiz.i], my = quiz.i; $("w").textContent = w.word + " 🔊"; $("zh").textContent = ""; $("show").textContent = `第 ${quiz.i + 1}/${quiz.list.length} 题：在场景里点出这个东西（点单词再听）`;
+    $("hint").textContent = "小测：听英文，在场景里点出那个东西"; ring.visible = false; arm(); setTimeout(() => { if (quiz && quiz.i === my && !quiz.done) sayEn(w.word); }, 4000); await sayEn(w.word);
   }
   $("w").style.pointerEvents = "auto"; $("w").style.cursor = "pointer";
-  $("w").addEventListener("click", () => { if (quiz && quiz.i >= 0 && quiz.i < quiz.list.length) sayEn(quiz.list[quiz.i].word); });
+  $("w").addEventListener("click", () => { if (quiz && quiz.i >= 0 && quiz.i < quiz.list.length) { sayEn(quiz.list[quiz.i].word); arm(); } });
   $("quizB").onclick = () => { window.clip?.unlock(); const uniq = [...new Map(words.map(w => [w.obj, w])).values()].sort(() => Math.random() - .5).slice(0, 8);
     quiz = { list: uniq, i: -1, ok: 0 }; $("hint").textContent = "小测：听英文，在场景里点出那个东西"; nextQ(); };
   $("introB").onclick = () => { window.clip?.unlock(); let sh = document.getElementById("introSheet");

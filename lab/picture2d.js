@@ -35,7 +35,7 @@ const spots = W.map((w, i) => { const g = document.createElementNS(NS, "g"); g.c
 const clear = () => spots.forEach(s => s.setAttribute("class", "spot"));
 let quiz = null;
 async function learn(i, b) {
-  window.clip?.unlock(); quiz = null; document.querySelectorAll(".chips button").forEach(x => x.classList.toggle("cur", x === b));
+  window.clip?.unlock(); quiz = null; clearTimeout(timer); document.querySelectorAll(".chips button").forEach(x => x.classList.toggle("cur", x === b));
   clear(); spots[i].setAttribute("class", "spot on"); $("w").textContent = W[i].word; $("zh").textContent = W[i].zh;
   await sayEn(W[i].word); await say(W[i].zh);
 }
@@ -54,17 +54,32 @@ $("frame").addEventListener("click", e => {
   const hits = hitsAt(e);
   if (!quiz) { if (hits.length) learn(hits[0], document.querySelectorAll(".chips button")[hits[0]]); return; }   // learn: tap the picture too
   const t = quiz.list[quiz.i], ok = hits.some(k => W[k] === t), i = hits.length ? hits[0] : -1;   // right if the target's box is anywhere under the finger
+  if (quiz.done) return;
   clear();
-  if (ok) { quiz.ok += quiz.miss ? 0 : 1; spots[W.indexOf(t)].setAttribute("class", "spot ok"); $("w").textContent = t.word; $("zh").textContent = t.zh; $("hint").textContent = "对！";
+  if (ok) { clearTimeout(timer); quiz.done = true; quiz.ok += quiz.miss ? 0 : 1; spots[W.indexOf(t)].setAttribute("class", "spot ok"); $("w").textContent = t.word; $("zh").textContent = t.zh; $("hint").textContent = "对！";
     say(t.zh).then(() => setTimeout(next, 500)); }
-  else { quiz.miss = true; if (i >= 0) spots[i].setAttribute("class", "spot no"); $("hint").textContent = "不对，再听一遍"; sayEn(t.word); }
+  else { quiz.miss = true; arm(); if (i >= 0) spots[i].setAttribute("class", "spot no"); $("hint").textContent = "不对，再听一遍"; sayEn(t.word); }
 });
-function next() {
-  quiz.i++; quiz.miss = false; clear();
-  if (quiz.i >= quiz.list.length) { $("hint").textContent = `小测完成：一次答对 ${quiz.ok}/${quiz.list.length}`; $("w").textContent = ""; $("zh").textContent = ""; quiz = null; return; }
-  const t = quiz.list[quiz.i]; $("w").textContent = t.word + " 🔊"; $("zh").textContent = ""; $("hint").textContent = `第 ${quiz.i + 1}/${quiz.list.length} 题：在图上点出这个东西（点单词再听）`;   // owner 08:27Z: show the English word, not just a speaker sayEn(t.word);
+// owner 09:58Z (translated): "after starting the quiz the sound did not play at once -- it should play immediately, and
+// if I do not tap, move on to the next word by itself".  (The speak call had been commented out by the 08:27Z edit.)
+// Each question: the word is shown and spoken at once, repeated once after 4 s; with no correct tap after WAIT ms the
+// answer is shown (outline + Chinese) and the quiz moves on; any tap restarts the wait.
+const WAIT = 9000;
+let timer = null;
+const arm = () => { clearTimeout(timer); timer = setTimeout(timeUp, WAIT); };
+function timeUp() {
+  if (!quiz || quiz.done) return; quiz.done = true; const t = quiz.list[quiz.i]; quiz.miss = true; clear();
+  spots[W.indexOf(t)].setAttribute("class", "spot on"); $("w").textContent = t.word; $("zh").textContent = t.zh; $("hint").textContent = "在这里 →";
+  say(t.zh).then(() => setTimeout(next, 900));
 }
-$("w").addEventListener("click", () => { if (quiz && quiz.i < quiz.list.length) sayEn(quiz.list[quiz.i].word); });
+function next() {
+  clearTimeout(timer); quiz.i++; quiz.miss = false; quiz.done = false; clear();
+  if (quiz.i >= quiz.list.length) { $("hint").textContent = `小测完成：一次答对 ${quiz.ok}/${quiz.list.length}`; $("w").textContent = ""; $("zh").textContent = ""; quiz = null; return; }
+  const t = quiz.list[quiz.i], my = quiz.i;
+  $("w").textContent = t.word + " 🔊"; $("zh").textContent = ""; $("hint").textContent = `第 ${quiz.i + 1}/${quiz.list.length} 题：在图上点出这个东西（点单词再听）`;   // owner 08:27Z: show the word
+  sayEn(t.word); arm();
+  setTimeout(() => { if (quiz && quiz.i === my && !quiz.done) sayEn(t.word); }, 4000);
+}
 $("quizB").onclick = () => { window.clip?.unlock(); quiz = { list: [...W].sort(() => Math.random() - .5).slice(0, 8), i: -1, ok: 0 }; next(); };
 $("introB").onclick = () => { window.clip?.unlock(); let sh = $("introSheet");
   if (!sh) { sh = document.createElement("div"); sh.id = "introSheet"; sh.innerHTML = '<div class="box"><b>这个场景</b><span></span></div>'; sh.onclick = () => { sh.hidden = true; window.clip?.stop(); }; document.body.append(sh); }
