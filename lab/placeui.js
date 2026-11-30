@@ -93,7 +93,12 @@ const SENSE = { bank: "银行", cook: "厨师", dollar: "美元", toast: "烤面
   gold: "黄金", guard: "保安", plant: "盆栽", telephone: "电话", computer: "电脑", queue: "排队", counter: "柜台", wallet: "钱包" };
 export const cleanGloss = s => (s || "").replace(/^\s*\([^)]*\)\s*/, "").replace(/^[\/\s]*(?:(?:n|v|vt|vi|adj|adv|prep|conj|pron|int|num|art|aux|modal)\.\s*\/?\s*)+/i, "")
   .replace(/^\([^)]*\)/, "").split(/[;；,，]/)[0].trim();
+// plan 05 D.2: the cleaned map is precomputed (bin/glossmap.cjs -> lab/gloss.json, 36 KB gz) instead of fetching the
+// whole word list (97 KB gz) and cleaning it on every page load; same text, so the same prerendered clips.
 export async function glossMap() {
+  const r = await fetch("gloss.json").catch(() => null);
+  if (r?.ok) return await r.json();
   const g = (await (await fetch("../data/gaokao3500.json")).json()).words;
   return { ...Object.fromEntries(g.map(w => [w.word, cleanGloss(w.gloss_zh)])), ...SENSE };
 }
+export const glossSource = () => ({ SENSE, cleanGloss });

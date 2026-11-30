@@ -39,7 +39,9 @@ let out = `0 FILE ${path.basename(inFile)}\n${cfg.join('\n')}\n${scene.trim()}\n
 for (const [k, text] of seen) if (text != null) {
   let ty = 'Part'; if (k.startsWith('s/')) ty = 'Subpart'; else if (!index.get(k).includes('/parts/')) ty = 'Primitive';
   const fname = k.startsWith('s/') ? 'parts/' + k : /^48\//.test(k) ? 'p/' + k : k;   // LDrawLoader rewrites s/ -> parts/s/, 48/ -> p/48/; 8/ stays 8/ (MEASURED plan 05 C.2: p/8/ -> 'Subobject 8/1-4edge.dat could not be loaded')
-  out += `\n0 FILE ${fname}\n0 !LDRAW_ORG ${ty}\n` + text.split(/\r?\n/).filter(l => !/^0 !LDRAW_ORG/.test(l)).join('\n').trim() + '\n';
+  // type-5 lines (optional/conditional edges) are dropped: ~half the bytes of a packed scene, ~1/3 of the parse
+  // (plan 05 D.2, MEASURED p_family_home_0: 1.79 -> 0.90 MB, parse 884 -> 561 ms, render PSNR 34.4 dB, 0.6 % pixels)
+  out += `\n0 FILE ${fname}\n0 !LDRAW_ORG ${ty}\n` + text.split(/\r?\n/).filter(l => !/^0 !LDRAW_ORG/.test(l) && !/^\s*5\s/.test(l)).join('\n').trim() + '\n';
 }
 fs.writeFileSync(outFile, out);
 console.error(`${outFile}: ${seen.size - missing.size} files, ${(out.length / 1024).toFixed(0)} KB${missing.size ? ', MISSING ' + [...missing].join(' ') : ''}`);
