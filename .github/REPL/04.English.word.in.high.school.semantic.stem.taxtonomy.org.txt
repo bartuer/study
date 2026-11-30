@@ -159,7 +159,7 @@
     :test_tool: on a synthetic yqe clone: finishing pile "ject" with all correct x3 -> the next call returns a different
       pile; a missed word keeps its pile first; query < 2 s; test_next.py still passes.
 
-* TODO Phase F -- word CARD SETS replace the map (owner rulings 11-29 18:49Z .. 11-30 04:02Z) [8/14]
+* TODO Phase F -- word CARD SETS replace the map (owner rulings 11-29 18:49Z .. 11-30 04:02Z) [9/14]
   :after: C
   Owner ruled in the Yiqine group, step by step, that the unit the student uses is a CARD SET, not the root map.
   Every ruling is recorded verbatim (translated from Chinese) under the item it decides; the item's status is the
