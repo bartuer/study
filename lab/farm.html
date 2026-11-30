@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<script src="boot.js"></script>
+<title>场景词典 · 农场</title>
+<!-- share:begin (bin/pageicons.py; owner 11-30 02:02Z: a one-character icon per page for WeChat link cards) -->
+<meta property="og:title" content="场景词典 · 农场">
+<meta property="og:description" content="场景词典·农场：乐高零件搭的农场和家畜，一个场景学 28 个词">
+<meta property="og:image" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/icon/farm.png">
+<meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
+<meta property="og:url" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/farm.html">
+<meta property="og:type" content="website">
+<meta name="description" content="场景词典·农场：乐高零件搭的农场和家畜，一个场景学 28 个词">
+<link rel="icon" type="image/png" href="icon/farm-180.png">
+<link rel="apple-touch-icon" href="icon/farm-180.png">
+<!-- share:end -->
+<!-- owner 11-30 06:53Z (translated): "make two examples, a kitchen scene and farm livestock". This is the farm place: real LEGO parts (LDraw.org) incl. the official livestock moulds; see the module script below. -->
+<link rel="stylesheet" href="icons.css">
+<link rel="stylesheet" href="cards.css">
+<style>
+#app { gap: .4rem; }
+.stage { position: relative; flex: 1 1 0; min-height: 0; border-radius: 1.2rem; overflow: hidden; background: #dfe9f3; box-shadow: 0 1px 2px #0000000d, 0 12px 32px #0000001a; }
+#gl { width: 100%; height: 100%; display: block; touch-action: none; }
+.cap { position: absolute; left: .7rem; right: .7rem; top: .6rem; pointer-events: none; color: #1d1d1f; }
+.cap .w { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 700; } .cap .zh { color: var(--accent); font-weight: 600; margin-left: .4rem; font-size: 1.05rem; }
+.cap .show { font-size: .74rem; color: #555; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; max-height: 7.2rem; overflow-y: auto; }
+.chips button { font: 500 .9rem system-ui; padding: .35rem .65rem; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); }
+.chips button.cur { border-color: var(--accent); color: var(--accent); } .chips button.ok { border-color: var(--ok); color: var(--ok); }
+.mode { font-size: .75rem; color: var(--mute); display: flex; gap: .5rem; align-items: center; justify-content: space-between; }
+</style>
+<div id="app">
+<header><a class="lk" href="index.html" aria-label="全部页面"><i class="i i-list"></i></a><h1>场景词典 <span class="sub">· <span id="title">农场</span> · <span id="n"></span> 词</span></h1>
+  <button class="lk" id="introB" aria-label="听这个场景的说明"><i class="i i-info"></i></button></header>
+<div class="stage"><canvas id="gl"></canvas><div class="cap"><span class="w" id="w"></span><span class="zh" id="zh"></span><div class="show" id="show">点下面的词，看它在农场里的哪里 · 拖动旋转</div></div></div>
+<div class="mode"><span id="hint">学：点词 → 看位置、听读音</span><button class="lk" id="quizB" aria-label="开始小测"><i class="i i-play"></i> 小测</button></div>
+<div class="chips" id="chips"></div>
+</div>
+<script src="clip.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
+<script type="module">
+// owner 11-30 06:53Z (translated): "make two examples, a kitchen scene and farm livestock, to see how the models look".
+// Farm = real LEGO parts from the LDraw.org library (CC BY 4.0): baseplate, brick barn, lattice fences, the official
+// animal moulds (cow, horse, pig, lamb, goat, chicken, chick, duckling, frog, bunny, puppy), plants, a minifig farmer.
+// bin/legoscene.py farm -> lego/farm.mpd (one fetch) + lego/farm.spots.json (which parts stand for which word).
+import * as THREE from "three";
+import { OrbitControls } from "./vendor/three@0.170.0/OrbitControls.js";
+import { LDrawLoader } from "./vendor/three@0.170.0/loaders/LDrawLoader.js";
+import { LDrawConditionalLineMaterial } from "./vendor/three@0.170.0/materials/LDrawConditionalLineMaterial.js";
+import { placeUI, glossMap } from "./placeui.js";
+const INTRO = "这是一个乐高农场。后面是红色的谷仓和干草，左边的围栏里有奶牛、牛和马，前面有小羊、山羊、泥坑里的猪，谷仓前有母鸡、公鸡和小鸡，右边池塘里有小鸭和青蛙，前面是庄稼地、南瓜和铁锹，农民拿着草叉，旁边是狗。点单词看它在哪里；点小测，听中文，在农场里找出来。";
+const cv = document.getElementById("gl"), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xdcecf7);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 2.2));
+const sun = new THREE.DirectionalLight(0xffffff, 2.0); sun.position.set(-1.5, 3, -2.5); scene.add(sun);
+const U = 100;                                                     // LDU per "metre" for ring/glide sizes (1 stud = 20 LDU)
+const cam = new THREE.PerspectiveCamera(40, 1, 5, 20000);
+const ctl = new OrbitControls(cam, cv); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI / 2 - .05;
+document.getElementById("show").textContent = "加载乐高零件…";
+// smoothNormals: measured true = 10.6 s of an 11.4 s parse (2.7 MB mpd), false = 0.8 s -> off
+const loader = new LDrawLoader(); loader.smoothNormals = false; loader.setConditionalLineMaterial(LDrawConditionalLineMaterial);
+const [g, spots] = await Promise.all([loader.loadAsync("lego/farm.mpd"), fetch("lego/farm.spots.json").then(r => r.json())]);
+g.rotation.x = Math.PI;                                            // LDraw: -y is up
+const root = new THREE.Group(); root.add(g); scene.add(root);
+// camera looks from the front (LDraw -z, which is +z after the flip)
+const box = new THREE.Box3().setFromObject(root), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
+ctl.target.set(c.x, 0, c.z); cam.position.set(c.x - r * .25, r * .85, c.z + r * 1.25); ctl.minDistance = r * .15; ctl.maxDistance = r * 3; ctl.update();
+// group each spot's parts under one Object3D so ring/raycast treat them as one thing
+const parts = g.children.slice(), P = {};
+for (const [name, idx] of Object.entries(spots)) { const s = new THREE.Group(); s.name = name; g.add(s); for (const i of idx) if (parts[i]) s.attach(parts[i]); P[name] = s; }
+const SPOT = { cow: "cow", cattle: "cattle", ox: "cattle", horse: "horse", lamb: "lamb", sheep: "sheep", goat: "goat", pig: "pig",
+  mud: "mud", hen: "hen", chicken: "hen", cock: "rooster", rooster: "rooster", chick: "chick", duck: "duck", frog: "frog",
+  rabbit: "rabbit", fence: "fence", hay: "hay", farm: "barn", soil: "soil", crop: "crop", spade: "spade", farmer: "farmer",
+  peasant: "farmer", feed: "farmer" };
+const EXTRA = [{ word: "dog", show: "farm dog beside the farmer", spot: "dog" }, { word: "pumpkin", show: "pumpkin in the field", spot: "pumpkin" },
+  { word: "pond", show: "duck pond", spot: "pond" }, { word: "barn", show: "red barn", spot: "barn" }];
+const PW = (await (await fetch("../data/places-words.json")).json()).places.farm, gl = await glossMap();
+const words = [...PW.words.filter(w => SPOT[w.word] && P[SPOT[w.word]]).map(w => ({ ...w, obj: P[SPOT[w.word]] })),
+  ...EXTRA.filter(e => gl[e.word] && P[e.spot]).map(e => ({ ...e, obj: P[e.spot] }))].map(w => ({ ...w, zh: gl[w.word] || "" }));
+document.getElementById("show").textContent = "点下面的词，看它在农场里的哪里 · 拖动旋转";
+const ui = placeUI({ THREE, renderer, scene, cam, ctl, root, words, intro: INTRO, unit: U });
+window.__place = { words: words.length, spots: new Set(words.map(w => w.obj)).size, parts: parts.length, learn: ui.learn, objs: P };
+</script>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<script src="boot.js"></script>
+<title>场景词典 · 厨房</title>
+<!-- share:begin (bin/pageicons.py; owner 11-30 02:02Z: a one-character icon per page for WeChat link cards) -->
+<meta property="og:title" content="场景词典 · 厨房">
+<meta property="og:description" content="场景词典·厨房：真实模型搭的厨房，一个场景学 28 个词">
+<meta property="og:image" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/icon/kitchen.png">
+<meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
+<meta property="og:url" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/kitchen.html">
+<meta property="og:type" content="website">
+<meta name="description" content="场景词典·厨房：真实模型搭的厨房，一个场景学 28 个词">
+<link rel="icon" type="image/png" href="icon/kitchen-180.png">
+<link rel="apple-touch-icon" href="icon/kitchen-180.png">
+<!-- share:end -->
+<!-- owner 11-30 06:53Z (translated): "make two examples, a kitchen scene and farm livestock". This is the kitchen place: Kenney CC0 furniture and food models on a LEGO-brick room; see the module script below. -->
+<link rel="stylesheet" href="icons.css">
+<link rel="stylesheet" href="cards.css">
+<style>
+#app { gap: .4rem; }
+.stage { position: relative; flex: 1 1 0; min-height: 0; border-radius: 1.2rem; overflow: hidden; background: #dfe9f3; box-shadow: 0 1px 2px #0000000d, 0 12px 32px #0000001a; }
+#gl { width: 100%; height: 100%; display: block; touch-action: none; }
+.cap { position: absolute; left: .7rem; right: .7rem; top: .6rem; pointer-events: none; color: #1d1d1f; }
+.cap .w { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 700; } .cap .zh { color: var(--accent); font-weight: 600; margin-left: .4rem; font-size: 1.05rem; }
+.cap .show { font-size: .74rem; color: #555; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; max-height: 7.2rem; overflow-y: auto; }
+.chips button { font: 500 .9rem system-ui; padding: .35rem .65rem; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); }
+.chips button.cur { border-color: var(--accent); color: var(--accent); } .chips button.ok { border-color: var(--ok); color: var(--ok); }
+.mode { font-size: .75rem; color: var(--mute); display: flex; gap: .5rem; align-items: center; justify-content: space-between; }
+</style>
+<div id="app">
+<header><a class="lk" href="index.html" aria-label="全部页面"><i class="i i-list"></i></a><h1>场景词典 <span class="sub">· <span id="title">厨房</span> · <span id="n"></span> 词</span></h1>
+  <button class="lk" id="introB" aria-label="听这个场景的说明"><i class="i i-info"></i></button></header>
+<div class="stage"><canvas id="gl"></canvas><div class="cap"><span class="w" id="w"></span><span class="zh" id="zh"></span><div class="show" id="show">点下面的词，看它在厨房里的哪里 · 拖动旋转</div></div></div>
+<div class="mode"><span id="hint">学：点词 → 看位置、听读音</span><button class="lk" id="quizB" aria-label="开始小测"><i class="i i-play"></i> 小测</button></div>
+<div class="chips" id="chips"></div>
+</div>
+<script src="clip.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
+<script type="module">
+// owner 11-30 06:53Z (translated): "make two examples, a kitchen scene and farm livestock, to see how the models look".
+// Kitchen = Kenney CC0 furniture + food models (lab/props) on a LEGO brick floor/walls (lab/brickset.js); words from
+// data/places-words.json "kitchen" that have a model (data/word-kinds.json), one hotspot each.
+import * as THREE from "three";
+import { OrbitControls } from "./vendor/three@0.170.0/OrbitControls.js";
+import { GLTFLoader } from "./vendor/three@0.170.0/loaders/GLTFLoader.js";
+import { clone as skClone } from "./vendor/three@0.170.0/utils/SkeletonUtils.js";
+import { Bricks, STUD, H } from "./brickset.js";
+import { placeUI, glossMap } from "./placeui.js";
+const INTRO = "这是一个厨房。冰箱、炉灶、水槽、橱柜靠墙放，台面上有锅、平底锅、刀、砧板、调料瓶，桌上摆着鸡蛋、面包、馅饼和饼干。点单词看它在哪里；点小测，听中文，在厨房里找出来。";
+const cv = document.getElementById("gl"), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.shadowMap.enabled = true; renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf3efe6);
+const cam = new THREE.PerspectiveCamera(40, 1, .05, 80); cam.position.set(2.6, 3.4, 4.6);
+const ctl = new OrbitControls(cam, cv); ctl.target.set(0, .6, -.4); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI / 2 - .05; ctl.minDistance = 1; ctl.maxDistance = 9; ctl.update();
+scene.add(new THREE.HemisphereLight(0xffffff, 0xa89f91, 1.5));
+const sun = new THREE.DirectionalLight(0xffffff, 2.0); sun.position.set(3, 7, 5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); scene.add(sun);
+const B = new Bricks(); await B.ready;
+const room = new THREE.Group(); scene.add(room);
+room.add(B.floor(24, 16, "white"));
+room.add(B.wall(24, 9, "yellow", 0, -7.5, 0, { windows: [[9, 15, 4, 7]] }));       // back wall, window over the sink
+room.add(B.wall(15, 9, "yellow", -11.5, .5, Math.PI / 2));                          // left wall
+// ---- models: x, z in metres from the room centre (1 stud = 0.2 m); back wall face at z = -1.4
+const man = await (await fetch("props/manifest.json")).json(), L = new GLTFLoader(), cache = {}, mixers = [];
+async function prop(name, h, x, z, rot = 0, y = 0, byWidth = false) {
+  const path = man.models[name] || man.types[name]; if (!path) return null;
+  cache[path] ??= L.loadAsync("props/" + path);
+  const g = await cache[path], o = /character/.test(name) ? skClone(g.scene) : g.scene.clone(true);
+  o.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
+  const sz = new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()); o.scale.multiplyScalar(h / Math.max(byWidth ? Math.max(sz.x, sz.z) : sz.y, .001));
+  o.rotation.y = rot; const b2 = new THREE.Box3().setFromObject(o), c2 = b2.getCenter(new THREE.Vector3());
+  if (/character/.test(name)) o.position.set(x, y - b2.min.y, z); else o.position.set(x - c2.x, y - b2.min.y, z - c2.z);
+  const holder = new THREE.Group(); holder.add(o); room.add(holder);
+  if (g.animations?.length) { const mx = new THREE.AnimationMixer(o); mx.clipAction(g.animations.find(a => a.name === "idle") || g.animations[0]).play(); mixers.push(mx); }
+  return holder;
+}
+const P = {}, CT = .78, back = -1.08, X = [-1.02, -.28, .46, 1.2, 1.94];                // counter top height, counter centre z, unit x
+// counter run along the back wall: fridge | cupboard | stove | cabinet | sink | drawer (each unit ~0.76 m wide)
+P.fridge = await prop("kitchenFridge", 1.7, -1.8, back - .04);
+P.cupboard = await prop("kitchenCabinet", CT, X[0], back);
+P.stove = await prop("kitchenStove", CT, X[1], back);
+await prop("kitchenCabinet", CT, X[2], back);
+P.sink = await prop("kitchenSink", CT, X[3], back);
+await prop("kitchenCabinetDrawer", CT, X[4], back);
+P.upper = await prop("kitchenCabinetUpper", .62, X[0], -1.28, 0, 1.5); await prop("kitchenCabinetUpper", .62, X[2], -1.28, 0, 1.5);
+// on the stove and the counter
+P.pot = await prop("pot", .34, X[1] - .17, back, 0, CT, true); P.lid = await prop("pot-lid", .32, X[1] - .17, back, 0, CT + .16, true);
+P.pan = await prop("frying-pan", .42, X[1] + .2, back + .06, -.6, CT, true);
+P.knifeblock = await prop("knife-block", .26, X[2] + .25, back - .12, 0, CT);
+P.board = await prop("cutting-board", .42, X[2] - .08, back + .04, Math.PI / 2, CT, true);
+P.knife = await prop("cooking-knife", .34, X[2] - .08, back + .1, .3, CT + .03, true);
+P.onion = await prop("onion", .09, X[2] + .08, back + .0, 0, CT + .03);
+P.oil = await prop("bottle-oil", .28, X[0] - .25, back - .12, 0, CT);
+P.salt = await prop("shaker-salt", .13, X[0] - .03, back - .08, 0, CT);
+P.honey = await prop("honey", .16, X[0] + .2, back - .1, 0, CT);
+P.toaster = await prop("toaster", .2, X[4], back, 0, CT);
+P.bread = await prop("bread", .18, X[4], back + .02, Math.PI / 2, CT + .2, true);
+// kitchen table with food, two chairs; bin by the door
+P.table = await prop("table", .75, .3, .45, 0, 0);
+const TT = .75;
+P.egg = await prop("bowl", .3, -.15, .4, 0, TT, true); for (const [dx, dz] of [[-.04, 0], [.04, .02], [0, -.04]]) await prop("egg", .07, -.15 + dx, .4 + dz, 0, TT + .04);
+P.pie = await prop("pie", .32, .3, .45, 0, TT, true);
+P.cookie = await prop("plate", .26, .72, .35, 0, TT, true); for (const dx of [-.04, .04]) await prop("cookie", .09, .72 + dx, .35, dx * 9, TT + .02, true);
+P.bacon = await prop("bacon", .2, .65, .62, 1.2, TT, true);
+P.cream = await prop("whipped-cream", .12, .05, .65, 0, TT);
+P.milk = await prop("carton", .26, .55, .15, 0, TT);
+await prop("chair", .9, -1.0, .45, Math.PI / 2); await prop("chair", .9, 1.6, .45, -Math.PI / 2);
+P.bin = await prop("trashcan", .6, -2.0, 1.0, 0);
+P.cook = await prop("character-female-a", 1.6, X[2], -.45, 0);
+// ---- words -> hotspots (data/places-words.json "kitchen"; only words a model can show)
+const SPOT = { fridge: "fridge", refrigerator: "fridge", cupboard: "upper", stove: "stove", cooker: "stove", sink: "sink", pot: "pot",
+  lid: "lid", cover: "lid", pan: "pan", handle: "pan", knife: "knife", onion: "onion", oil: "oil", salt: "salt", jar: "honey",
+  toast: "toaster", slice: "bread", egg: "egg", pie: "pie", cookie: "cookie", bacon: "bacon", cream: "cream", milk: "milk",
+  "a garbage can": "bin", cook: "cook", container: "milk", kitchen: "fridge" };
+const PW = (await (await fetch("../data/places-words.json")).json()).places.kitchen, gl = await glossMap();
+const words = PW.words.filter(w => SPOT[w.word] && P[SPOT[w.word]]).map(w => ({ ...w, zh: gl[w.word] || "", obj: P[SPOT[w.word]] }));
+const ui = placeUI({ THREE, renderer, scene, cam, ctl, root: room, words, intro: INTRO, mixers });
+window.__place = { words: words.length, spots: new Set(words.map(w => w.obj)).size, models: Object.keys(cache).length, learn: ui.learn, objs: P };
+</script>

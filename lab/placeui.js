@@ -1,0 +1,68 @@
+// lab/placeui.js -- the learn/quiz UI shared by the place scenes (kitchen.html, farm.html; place.html = the bank keeps
+// its own copy).  The page builds the 3D stage and a list of hotspots; this module adds the word chips, the camera
+// glide + pulsing ring on a word, and the quiz (hear the Chinese, tap the object in the scene).
+//
+//   import { placeUI } from "./placeui.js";
+//   placeUI({ THREE, renderer, scene, cam, ctl, root, words: [{ word, zh, obj }], intro, unit })
+//     root  = the group the raycaster searches; obj = the Object3D that stands for the word
+//     unit  = scene units per "metre" (ring size, glide distance); 1 for the GLB scenes, ~LDU*k for LDraw
+const $ = id => document.getElementById(id);
+const say = (t, o) => window.clip ? clip.play(t, o) : Promise.resolve("none");
+const sayEn = t => say(t, { voice: { lang: "en-US" } });
+
+export function placeUI({ THREE, renderer, scene, cam, ctl, root, words, intro, unit = 1, mixers = [] }) {
+  const cv = renderer.domElement;
+  $("n").textContent = words.length;
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.45 * unit, .05 * unit, 10, 40), new THREE.MeshBasicMaterial({ color: 0xe8590c }));
+  ring.rotation.x = Math.PI / 2; ring.visible = false; scene.add(ring);
+  let glide = null;
+  function focus(w) {
+    const b = new THREE.Box3().setFromObject(w.obj), c = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3());
+    ring.position.set(c.x, b.min.y + .03 * unit, c.z); ring.scale.setScalar(Math.max(.6, Math.max(sz.x, sz.z) / unit * 1.3)); ring.visible = true;
+    const dir = cam.position.clone().sub(ctl.target).normalize(), dist = Math.max(2.4 * unit, sz.length() * 2.2);
+    glide = { t0: performance.now(), fromT: ctl.target.clone(), toT: c.clone(), fromP: cam.position.clone(),
+      toP: c.clone().add(dir.multiplyScalar(dist)).setY(Math.max(c.y + 1.2 * unit, c.y + dist * .55)) };
+  }
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(t => {
+    const r = cv.getBoundingClientRect();
+    if (r.width && cv.width !== Math.round(r.width * renderer.getPixelRatio())) { renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+    const dt = clock.getDelta(); mixers.forEach(m => m.update(dt));
+    if (ring.visible) ring.scale.multiplyScalar(1 + Math.sin(t / 160) * .004);
+    if (glide) { const p = Math.min(1, (t - glide.t0) / 900), e = p * p * (3 - 2 * p); ctl.target.lerpVectors(glide.fromT, glide.toT, e); cam.position.lerpVectors(glide.fromP, glide.toP, e); if (p >= 1) glide = null; }
+    ctl.update(); renderer.render(scene, cam);
+  });
+  let quiz = null;
+  async function learn(i, b) {
+    window.clip?.unlock(); document.querySelectorAll(".chips button").forEach(x => x.classList.toggle("cur", x === b));
+    const w = words[i]; $("w").textContent = w.word; $("zh").textContent = w.zh; $("show").textContent = w.show || ""; focus(w);
+    await sayEn(w.word); await say(w.zh);
+  }
+  $("chips").replaceChildren(...words.map((w, i) => { const b = document.createElement("button"); b.textContent = w.word; b.onclick = () => learn(i, b); return b; }));
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let down = null;
+  cv.addEventListener("pointerdown", e => { down = { x: e.clientX, y: e.clientY }; });
+  cv.addEventListener("pointerup", e => {
+    if (!quiz || !down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) return;
+    const r = cv.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, cam);
+    const hit = ray.intersectObjects(root.children, true).find(h => h.object.isMesh); if (!hit) return;
+    const target = quiz.list[quiz.i], hitW = words.find(w => { let o = hit.object; while (o) { if (o === w.obj) return true; o = o.parent; } return false; });
+    if (hitW && hitW.obj === target.obj) { quiz.ok++; $("hint").textContent = `对！${target.word}`; focus(target); sayEn(target.word).then(nextQ); }
+    else { $("hint").textContent = "不对，再找找"; say("不对，再找找"); }
+  });
+  async function nextQ() {
+    quiz.i++; if (quiz.i >= quiz.list.length) { $("hint").textContent = `小测完成：${quiz.ok}/${quiz.list.length}`; quiz = null; return; }
+    const w = quiz.list[quiz.i]; $("w").textContent = "？"; $("zh").textContent = w.zh; $("show").textContent = "在场景里点出它"; ring.visible = false; await say(w.zh);
+  }
+  $("quizB").onclick = () => { window.clip?.unlock(); const uniq = [...new Map(words.map(w => [w.obj, w])).values()].sort(() => Math.random() - .5).slice(0, 6);
+    quiz = { list: uniq, i: -1, ok: 0 }; $("hint").textContent = "小测：听中文，在场景里点出那个东西"; nextQ(); };
+  $("introB").onclick = () => { window.clip?.unlock(); let sh = document.getElementById("introSheet");
+    if (!sh) { sh = document.createElement("div"); sh.id = "introSheet"; sh.innerHTML = '<div class="box"><b>这个场景</b><span></span></div>'; sh.onclick = () => { sh.hidden = true; window.clip?.stop(); }; document.body.append(sh); }
+    sh.querySelector("span").textContent = intro; sh.hidden = false; say(intro); };
+  return { learn: i => learn(i, document.querySelectorAll(".chips button")[i]), focus };
+}
+
+// gloss_zh "n. 母牛,奶牛" -> "母牛"
+export async function glossMap() {
+  const g = (await (await fetch("../data/gaokao3500.json")).json()).words;
+  return Object.fromEntries(g.map(w => [w.word, (w.gloss_zh || "").replace(/^\(?[a-z./ ]+\)?\s*/i, "").replace(/^\([^)]*\)/, "").split(/[;；,，]/)[0].trim()]));
+}
