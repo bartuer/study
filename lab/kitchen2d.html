@@ -51,6 +51,7 @@
 </div>
 <script src="clip.js"></script>
 <script type="module">
+import { glossMap } from "./placeui.js";
 const $ = id => document.getElementById(id);
 const say = (t, o) => window.clip ? clip.play(t, o) : Promise.resolve("none");
 const sayEn = t => say(t, { voice: { lang: "en-US" } });
@@ -61,7 +62,7 @@ const INTRO = `这是一张手绘的${NAME}插图。学习时点下面的英文�
 document.getElementById("pname").textContent = NAME; document.title = `场景词典 · ${NAME}（手绘）`; document.getElementById("img").alt = NAME + "插图";
 document.querySelector('a[href="kitchen.html"]').href = PLACE === "bank" ? "place.html" : "kitchen.html";
 const [meta, gl, sam] = await Promise.all([fetch(`illus/${P}.json`).then(r => r.json()),
-  fetch("../data/gaokao3500.json").then(r => r.json()).then(j => Object.fromEntries(j.words.map(w => [w.word, (w.gloss_zh || "").replace(/^\(?[a-z./ ]+\)?\s*/i, "").replace(/^\([^)]*\)/, "").split(/[;；,，]/)[0].trim()]))),
+  glossMap(),
   fetch(`illus/${P}.spots.json`).then(r => r.ok ? r.json() : null).catch(() => null)]);   // SlimSAM outlines (bin/sam-outline.cjs), if made
 const W = meta.words.map(w => ({ ...w, zh: gl[w.word] || "" }));
 $("n").textContent = W.length;

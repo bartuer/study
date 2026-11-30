@@ -72,7 +72,8 @@ export function placeUI({ THREE, renderer, scene, cam, ctl, root, words, intro, 
 
 // gloss_zh "n. 母牛,奶牛" -> "母牛"; "(美check) n. 支票" -> "支票"; "v. / n. 订金,..." -> "订金".  SENSE overrides the first
 // sense where the place means another one (bank: "(河海湖的)岸" -> 银行).
-const SENSE = { bank: "银行", cook: "厨师", dollar: "美元", toast: "烤面包", hay: "干草", sheep: "绵羊", safe: "保险柜" };
+const SENSE = { bank: "银行", cook: "厨师", dollar: "美元", toast: "烤面包", hay: "干草", sheep: "绵羊", safe: "保险柜", clerk: "职员",
+  gold: "黄金", guard: "保安", plant: "盆栽", telephone: "电话", computer: "电脑", queue: "排队", counter: "柜台", wallet: "钱包" };
 export const cleanGloss = s => (s || "").replace(/^\s*\([^)]*\)\s*/, "").replace(/^[\/\s]*(?:(?:n|v|vt|vi|adj|adv|prep|conj|pron|int|num|art|aux|modal)\.\s*\/?\s*)+/i, "")
   .replace(/^\([^)]*\)/, "").split(/[;；,，]/)[0].trim();
 export async function glossMap() {
