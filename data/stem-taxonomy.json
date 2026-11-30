@@ -3,7 +3,8 @@
   "bank": "data/gaokao3500.json",
   "splits": "data/stem-splits.json",
   "model": "gpt-6.1-sol",
-  "rule": "root pile = >= 3 list words share a root (variants unioned); parts spell the word; rest -> semantic pile by domain"
+  "rule": "root pile = >= 3 list words share a root (variants unioned); parts spell the word; rest -> semantic pile by domain",
+  "rule_family": "family pile = a base word + its LLM-verified suffix derivations (both in the list), not in a root pile; compound pile = >= 2 LLM-verified compounds sharing a whole-word part"
  },
  "prefix_directions": {
   "re": "back, again",
@@ -96,11 +97,17 @@
   "abstract"
  ],
  "count": {
-  "piles": 195,
+  "piles": 458,
   "root_piles": 165,
   "semantic_piles": 30,
   "words": 3849,
-  "root_pile_words": 794
+  "root_pile_words": 794,
+  "family_piles": 237,
+  "compound_piles": 26,
+  "family_words": 495,
+  "compound_words": 60,
+  "combination_words": 1349,
+  "combination_coverage": 0.35
  },
  "piles": [
   {
@@ -11748,6 +11755,4067 @@
    "action_en": "Move a pen across white paper, leaving a line of words."
   },
   {
+   "id": "fam:care",
+   "kind": "family",
+   "root": "care",
+   "words": [
+    {
+     "word": "care",
+     "base": "care"
+    },
+    {
+     "word": "careful",
+     "base": "care"
+    },
+    {
+     "word": "careless",
+     "base": "care"
+    }
+   ]
+  },
+  {
+   "id": "fam:cheer",
+   "kind": "family",
+   "root": "cheer",
+   "words": [
+    {
+     "word": "cheer",
+     "base": "cheer"
+    },
+    {
+     "word": "cheerful",
+     "base": "cheer"
+    },
+    {
+     "word": "cheers",
+     "base": "cheer"
+    }
+   ]
+  },
+  {
+   "id": "fam:cloth",
+   "kind": "family",
+   "root": "cloth",
+   "words": [
+    {
+     "word": "cloth",
+     "base": "cloth"
+    },
+    {
+     "word": "clothes",
+     "base": "cloth"
+    },
+    {
+     "word": "clothing",
+     "base": "cloth"
+    }
+   ]
+  },
+  {
+   "id": "fam:harm",
+   "kind": "family",
+   "root": "harm",
+   "words": [
+    {
+     "word": "harm",
+     "base": "harm"
+    },
+    {
+     "word": "harmful",
+     "base": "harm"
+    },
+    {
+     "word": "harmless",
+     "base": "harm"
+    }
+   ]
+  },
+  {
+   "id": "fam:hope",
+   "kind": "family",
+   "root": "hope",
+   "words": [
+    {
+     "word": "hope",
+     "base": "hope"
+    },
+    {
+     "word": "hopeful",
+     "base": "hope"
+    },
+    {
+     "word": "hopeless",
+     "base": "hope"
+    }
+   ]
+  },
+  {
+   "id": "fam:lead",
+   "kind": "family",
+   "root": "lead",
+   "words": [
+    {
+     "word": "lead",
+     "base": "lead"
+    },
+    {
+     "word": "leader",
+     "base": "lead"
+    },
+    {
+     "word": "leading",
+     "base": "lead"
+    }
+   ]
+  },
+  {
+   "id": "fam:mean",
+   "kind": "family",
+   "root": "mean",
+   "words": [
+    {
+     "word": "mean",
+     "base": "mean"
+    },
+    {
+     "word": "meaning",
+     "base": "mean"
+    },
+    {
+     "word": "means",
+     "base": "mean"
+    }
+   ]
+  },
+  {
+   "id": "fam:office",
+   "kind": "family",
+   "root": "office",
+   "words": [
+    {
+     "word": "office",
+     "base": "office"
+    },
+    {
+     "word": "officer",
+     "base": "office"
+    },
+    {
+     "word": "official",
+     "base": "office"
+    }
+   ]
+  },
+  {
+   "id": "fam:open",
+   "kind": "family",
+   "root": "open",
+   "words": [
+    {
+     "word": "open",
+     "base": "open"
+    },
+    {
+     "word": "opener",
+     "base": "open"
+    },
+    {
+     "word": "opening",
+     "base": "open"
+    }
+   ]
+  },
+  {
+   "id": "fam:paint",
+   "kind": "family",
+   "root": "paint",
+   "words": [
+    {
+     "word": "paint",
+     "base": "paint"
+    },
+    {
+     "word": "painter",
+     "base": "paint"
+    },
+    {
+     "word": "painting",
+     "base": "paint"
+    }
+   ]
+  },
+  {
+   "id": "fam:perform",
+   "kind": "family",
+   "root": "perform",
+   "words": [
+    {
+     "word": "perform",
+     "base": "perform"
+    },
+    {
+     "word": "performance",
+     "base": "perform"
+    },
+    {
+     "word": "performer",
+     "base": "perform"
+    }
+   ]
+  },
+  {
+   "id": "fam:print",
+   "kind": "family",
+   "root": "print",
+   "words": [
+    {
+     "word": "print",
+     "base": "print"
+    },
+    {
+     "word": "printer",
+     "base": "print"
+    },
+    {
+     "word": "printing",
+     "base": "print"
+    }
+   ]
+  },
+  {
+   "id": "fam:run",
+   "kind": "family",
+   "root": "run",
+   "words": [
+    {
+     "word": "run",
+     "base": "run"
+    },
+    {
+     "word": "runner",
+     "base": "run"
+    },
+    {
+     "word": "running",
+     "base": "run"
+    }
+   ]
+  },
+  {
+   "id": "fam:sail",
+   "kind": "family",
+   "root": "sail",
+   "words": [
+    {
+     "word": "sail",
+     "base": "sail"
+    },
+    {
+     "word": "sailing",
+     "base": "sail"
+    },
+    {
+     "word": "sailor",
+     "base": "sail"
+    }
+   ]
+  },
+  {
+   "id": "fam:settle",
+   "kind": "family",
+   "root": "settle",
+   "words": [
+    {
+     "word": "settle",
+     "base": "settle"
+    },
+    {
+     "word": "settlement",
+     "base": "settle"
+    },
+    {
+     "word": "settler",
+     "base": "settle"
+    }
+   ]
+  },
+  {
+   "id": "fam:short",
+   "kind": "family",
+   "root": "short",
+   "words": [
+    {
+     "word": "short",
+     "base": "short"
+    },
+    {
+     "word": "shortly",
+     "base": "short"
+    },
+    {
+     "word": "shorts",
+     "base": "short"
+    }
+   ]
+  },
+  {
+   "id": "fam:smoke",
+   "kind": "family",
+   "root": "smoke",
+   "words": [
+    {
+     "word": "smoke",
+     "base": "smoke"
+    },
+    {
+     "word": "smoker",
+     "base": "smoke"
+    },
+    {
+     "word": "smoking",
+     "base": "smoke"
+    }
+   ]
+  },
+  {
+   "id": "fam:taste",
+   "kind": "family",
+   "root": "taste",
+   "words": [
+    {
+     "word": "taste",
+     "base": "taste"
+    },
+    {
+     "word": "tasteless",
+     "base": "taste"
+    },
+    {
+     "word": "tasty",
+     "base": "taste"
+    }
+   ]
+  },
+  {
+   "id": "fam:tour",
+   "kind": "family",
+   "root": "tour",
+   "words": [
+    {
+     "word": "tour",
+     "base": "tour"
+    },
+    {
+     "word": "tourism",
+     "base": "tour"
+    },
+    {
+     "word": "tourist",
+     "base": "tour"
+    }
+   ]
+  },
+  {
+   "id": "fam:train",
+   "kind": "family",
+   "root": "train",
+   "words": [
+    {
+     "word": "train",
+     "base": "train"
+    },
+    {
+     "word": "trainer",
+     "base": "train"
+    },
+    {
+     "word": "training",
+     "base": "train"
+    }
+   ]
+  },
+  {
+   "id": "fam:worth",
+   "kind": "family",
+   "root": "worth",
+   "words": [
+    {
+     "word": "worth",
+     "base": "worth"
+    },
+    {
+     "word": "worthless",
+     "base": "worth"
+    },
+    {
+     "word": "worthy",
+     "base": "worth"
+    }
+   ]
+  },
+  {
+   "id": "fam:Arab",
+   "kind": "family",
+   "root": "Arab",
+   "words": [
+    {
+     "word": "Arab",
+     "base": "Arab"
+    },
+    {
+     "word": "Arabic",
+     "base": "Arab"
+    }
+   ]
+  },
+  {
+   "id": "fam:Mom",
+   "kind": "family",
+   "root": "Mom",
+   "words": [
+    {
+     "word": "Mom",
+     "base": "Mom"
+    },
+    {
+     "word": "mommy",
+     "base": "Mom"
+    }
+   ]
+  },
+  {
+   "id": "fam:achieve",
+   "kind": "family",
+   "root": "achieve",
+   "words": [
+    {
+     "word": "achieve",
+     "base": "achieve"
+    },
+    {
+     "word": "achievement",
+     "base": "achieve"
+    }
+   ]
+  },
+  {
+   "id": "fam:adapt",
+   "kind": "family",
+   "root": "adapt",
+   "words": [
+    {
+     "word": "adapt",
+     "base": "adapt"
+    },
+    {
+     "word": "adaptation",
+     "base": "adapt"
+    }
+   ]
+  },
+  {
+   "id": "fam:add",
+   "kind": "family",
+   "root": "add",
+   "words": [
+    {
+     "word": "add",
+     "base": "add"
+    },
+    {
+     "word": "addition",
+     "base": "add"
+    }
+   ]
+  },
+  {
+   "id": "fam:adjust",
+   "kind": "family",
+   "root": "adjust",
+   "words": [
+    {
+     "word": "adjust",
+     "base": "adjust"
+    },
+    {
+     "word": "adjustment",
+     "base": "adjust"
+    }
+   ]
+  },
+  {
+   "id": "fam:admire",
+   "kind": "family",
+   "root": "admire",
+   "words": [
+    {
+     "word": "admire",
+     "base": "admire"
+    },
+    {
+     "word": "admirable",
+     "base": "admire"
+    }
+   ]
+  },
+  {
+   "id": "fam:alcohol",
+   "kind": "family",
+   "root": "alcohol",
+   "words": [
+    {
+     "word": "alcohol",
+     "base": "alcohol"
+    },
+    {
+     "word": "alcoholic",
+     "base": "alcohol"
+    }
+   ]
+  },
+  {
+   "id": "fam:allow",
+   "kind": "family",
+   "root": "allow",
+   "words": [
+    {
+     "word": "allow",
+     "base": "allow"
+    },
+    {
+     "word": "allowance",
+     "base": "allow"
+    }
+   ]
+  },
+  {
+   "id": "fam:amaze",
+   "kind": "family",
+   "root": "amaze",
+   "words": [
+    {
+     "word": "amaze",
+     "base": "amaze"
+    },
+    {
+     "word": "amazing",
+     "base": "amaze"
+    }
+   ]
+  },
+  {
+   "id": "fam:amuse",
+   "kind": "family",
+   "root": "amuse",
+   "words": [
+    {
+     "word": "amuse",
+     "base": "amuse"
+    },
+    {
+     "word": "amusement",
+     "base": "amuse"
+    }
+   ]
+  },
+  {
+   "id": "fam:announce",
+   "kind": "family",
+   "root": "announce",
+   "words": [
+    {
+     "word": "announce",
+     "base": "announce"
+    },
+    {
+     "word": "announcement",
+     "base": "announce"
+    }
+   ]
+  },
+  {
+   "id": "fam:appear",
+   "kind": "family",
+   "root": "appear",
+   "words": [
+    {
+     "word": "appear",
+     "base": "appear"
+    },
+    {
+     "word": "appearance",
+     "base": "appear"
+    }
+   ]
+  },
+  {
+   "id": "fam:argue",
+   "kind": "family",
+   "root": "argue",
+   "words": [
+    {
+     "word": "argue",
+     "base": "argue"
+    },
+    {
+     "word": "argument",
+     "base": "argue"
+    }
+   ]
+  },
+  {
+   "id": "fam:arrange",
+   "kind": "family",
+   "root": "arrange",
+   "words": [
+    {
+     "word": "arrange",
+     "base": "arrange"
+    },
+    {
+     "word": "arrangement",
+     "base": "arrange"
+    }
+   ]
+  },
+  {
+   "id": "fam:arrive",
+   "kind": "family",
+   "root": "arrive",
+   "words": [
+    {
+     "word": "arrive",
+     "base": "arrive"
+    },
+    {
+     "word": "arrival",
+     "base": "arrive"
+    }
+   ]
+  },
+  {
+   "id": "fam:art",
+   "kind": "family",
+   "root": "art",
+   "words": [
+    {
+     "word": "art",
+     "base": "art"
+    },
+    {
+     "word": "artist",
+     "base": "art"
+    }
+   ]
+  },
+  {
+   "id": "fam:athlete",
+   "kind": "family",
+   "root": "athlete",
+   "words": [
+    {
+     "word": "athlete",
+     "base": "athlete"
+    },
+    {
+     "word": "athletic",
+     "base": "athlete"
+    }
+   ]
+  },
+  {
+   "id": "fam:bad",
+   "kind": "family",
+   "root": "bad",
+   "words": [
+    {
+     "word": "bad",
+     "base": "bad"
+    },
+    {
+     "word": "badly",
+     "base": "bad"
+    }
+   ]
+  },
+  {
+   "id": "fam:beauty",
+   "kind": "family",
+   "root": "beauty",
+   "words": [
+    {
+     "word": "beauty",
+     "base": "beauty"
+    },
+    {
+     "word": "beautiful",
+     "base": "beauty"
+    }
+   ]
+  },
+  {
+   "id": "fam:begin",
+   "kind": "family",
+   "root": "begin",
+   "words": [
+    {
+     "word": "begin",
+     "base": "begin"
+    },
+    {
+     "word": "beginning",
+     "base": "begin"
+    }
+   ]
+  },
+  {
+   "id": "fam:boat",
+   "kind": "family",
+   "root": "boat",
+   "words": [
+    {
+     "word": "boat",
+     "base": "boat"
+    },
+    {
+     "word": "boating",
+     "base": "boat"
+    }
+   ]
+  },
+  {
+   "id": "fam:bowl",
+   "kind": "family",
+   "root": "bowl",
+   "words": [
+    {
+     "word": "bowl",
+     "base": "bowl"
+    },
+    {
+     "word": "bowling",
+     "base": "bowl"
+    }
+   ]
+  },
+  {
+   "id": "fam:box",
+   "kind": "family",
+   "root": "box",
+   "words": [
+    {
+     "word": "box",
+     "base": "box"
+    },
+    {
+     "word": "boxing",
+     "base": "box"
+    }
+   ]
+  },
+  {
+   "id": "fam:breath",
+   "kind": "family",
+   "root": "breath",
+   "words": [
+    {
+     "word": "breath",
+     "base": "breath"
+    },
+    {
+     "word": "breathless",
+     "base": "breath"
+    }
+   ]
+  },
+  {
+   "id": "fam:brother",
+   "kind": "family",
+   "root": "brother",
+   "words": [
+    {
+     "word": "brother",
+     "base": "brother"
+    },
+    {
+     "word": "brotherhood",
+     "base": "brother"
+    }
+   ]
+  },
+  {
+   "id": "fam:bury",
+   "kind": "family",
+   "root": "bury",
+   "words": [
+    {
+     "word": "bury",
+     "base": "bury"
+    },
+    {
+     "word": "burial",
+     "base": "bury"
+    }
+   ]
+  },
+  {
+   "id": "fam:carry",
+   "kind": "family",
+   "root": "carry",
+   "words": [
+    {
+     "word": "carry",
+     "base": "carry"
+    },
+    {
+     "word": "carrier",
+     "base": "carry"
+    }
+   ]
+  },
+  {
+   "id": "fam:centre",
+   "kind": "family",
+   "root": "centre",
+   "words": [
+    {
+     "word": "centre",
+     "base": "centre"
+    },
+    {
+     "word": "central",
+     "base": "centre"
+    }
+   ]
+  },
+  {
+   "id": "fam:certain",
+   "kind": "family",
+   "root": "certain",
+   "words": [
+    {
+     "word": "certain",
+     "base": "certain"
+    },
+    {
+     "word": "certainly",
+     "base": "certain"
+    }
+   ]
+  },
+  {
+   "id": "fam:challenge",
+   "kind": "family",
+   "root": "challenge",
+   "words": [
+    {
+     "word": "challenge",
+     "base": "challenge"
+    },
+    {
+     "word": "challenging",
+     "base": "challenge"
+    }
+   ]
+  },
+  {
+   "id": "fam:change",
+   "kind": "family",
+   "root": "change",
+   "words": [
+    {
+     "word": "change",
+     "base": "change"
+    },
+    {
+     "word": "changeable",
+     "base": "change"
+    }
+   ]
+  },
+  {
+   "id": "fam:child",
+   "kind": "family",
+   "root": "child",
+   "words": [
+    {
+     "word": "child",
+     "base": "child"
+    },
+    {
+     "word": "childhood",
+     "base": "child"
+    }
+   ]
+  },
+  {
+   "id": "fam:clean",
+   "kind": "family",
+   "root": "clean",
+   "words": [
+    {
+     "word": "clean",
+     "base": "clean"
+    },
+    {
+     "word": "cleaner",
+     "base": "clean"
+    }
+   ]
+  },
+  {
+   "id": "fam:clear",
+   "kind": "family",
+   "root": "clear",
+   "words": [
+    {
+     "word": "clear",
+     "base": "clear"
+    },
+    {
+     "word": "clearly",
+     "base": "clear"
+    }
+   ]
+  },
+  {
+   "id": "fam:cloud",
+   "kind": "family",
+   "root": "cloud",
+   "words": [
+    {
+     "word": "cloud",
+     "base": "cloud"
+    },
+    {
+     "word": "cloudy",
+     "base": "cloud"
+    }
+   ]
+  },
+  {
+   "id": "fam:consider",
+   "kind": "family",
+   "root": "consider",
+   "words": [
+    {
+     "word": "consider",
+     "base": "consider"
+    },
+    {
+     "word": "consideration",
+     "base": "consider"
+    }
+   ]
+  },
+  {
+   "id": "fam:consult",
+   "kind": "family",
+   "root": "consult",
+   "words": [
+    {
+     "word": "consult",
+     "base": "consult"
+    },
+    {
+     "word": "consultant",
+     "base": "consult"
+    }
+   ]
+  },
+  {
+   "id": "fam:cook",
+   "kind": "family",
+   "root": "cook",
+   "words": [
+    {
+     "word": "cook",
+     "base": "cook"
+    },
+    {
+     "word": "cooker",
+     "base": "cook"
+    }
+   ]
+  },
+  {
+   "id": "fam:count",
+   "kind": "family",
+   "root": "count",
+   "words": [
+    {
+     "word": "count",
+     "base": "count"
+    },
+    {
+     "word": "counter",
+     "base": "count"
+    }
+   ]
+  },
+  {
+   "id": "fam:cross",
+   "kind": "family",
+   "root": "cross",
+   "words": [
+    {
+     "word": "cross",
+     "base": "cross"
+    },
+    {
+     "word": "crossing",
+     "base": "cross"
+    }
+   ]
+  },
+  {
+   "id": "fam:crowd",
+   "kind": "family",
+   "root": "crowd",
+   "words": [
+    {
+     "word": "crowd",
+     "base": "crowd"
+    },
+    {
+     "word": "crowded",
+     "base": "crowd"
+    }
+   ]
+  },
+  {
+   "id": "fam:cube",
+   "kind": "family",
+   "root": "cube",
+   "words": [
+    {
+     "word": "cube",
+     "base": "cube"
+    },
+    {
+     "word": "cubic",
+     "base": "cube"
+    }
+   ]
+  },
+  {
+   "id": "fam:danger",
+   "kind": "family",
+   "root": "danger",
+   "words": [
+    {
+     "word": "danger",
+     "base": "danger"
+    },
+    {
+     "word": "dangerous",
+     "base": "danger"
+    }
+   ]
+  },
+  {
+   "id": "fam:dark",
+   "kind": "family",
+   "root": "dark",
+   "words": [
+    {
+     "word": "dark",
+     "base": "dark"
+    },
+    {
+     "word": "darkness",
+     "base": "dark"
+    }
+   ]
+  },
+  {
+   "id": "fam:deep",
+   "kind": "family",
+   "root": "deep",
+   "words": [
+    {
+     "word": "deep",
+     "base": "deep"
+    },
+    {
+     "word": "deeply",
+     "base": "deep"
+    }
+   ]
+  },
+  {
+   "id": "fam:delight",
+   "kind": "family",
+   "root": "delight",
+   "words": [
+    {
+     "word": "delight",
+     "base": "delight"
+    },
+    {
+     "word": "delighted",
+     "base": "delight"
+    }
+   ]
+  },
+  {
+   "id": "fam:develop",
+   "kind": "family",
+   "root": "develop",
+   "words": [
+    {
+     "word": "develop",
+     "base": "develop"
+    },
+    {
+     "word": "development",
+     "base": "develop"
+    }
+   ]
+  },
+  {
+   "id": "fam:difficult",
+   "kind": "family",
+   "root": "difficult",
+   "words": [
+    {
+     "word": "difficult",
+     "base": "difficult"
+    },
+    {
+     "word": "difficulty",
+     "base": "difficult"
+    }
+   ]
+  },
+  {
+   "id": "fam:dirt",
+   "kind": "family",
+   "root": "dirt",
+   "words": [
+    {
+     "word": "dirt",
+     "base": "dirt"
+    },
+    {
+     "word": "dirty",
+     "base": "dirt"
+    }
+   ]
+  },
+  {
+   "id": "fam:disappoint",
+   "kind": "family",
+   "root": "disappoint",
+   "words": [
+    {
+     "word": "disappoint",
+     "base": "disappoint"
+    },
+    {
+     "word": "disappointment",
+     "base": "disappoint"
+    }
+   ]
+  },
+  {
+   "id": "fam:discover",
+   "kind": "family",
+   "root": "discover",
+   "words": [
+    {
+     "word": "discover",
+     "base": "discover"
+    },
+    {
+     "word": "discovery",
+     "base": "discover"
+    }
+   ]
+  },
+  {
+   "id": "fam:disturb",
+   "kind": "family",
+   "root": "disturb",
+   "words": [
+    {
+     "word": "disturb",
+     "base": "disturb"
+    },
+    {
+     "word": "disturbing",
+     "base": "disturb"
+    }
+   ]
+  },
+  {
+   "id": "fam:drive",
+   "kind": "family",
+   "root": "drive",
+   "words": [
+    {
+     "word": "drive",
+     "base": "drive"
+    },
+    {
+     "word": "driver",
+     "base": "drive"
+    }
+   ]
+  },
+  {
+   "id": "fam:dry",
+   "kind": "family",
+   "root": "dry",
+   "words": [
+    {
+     "word": "dry",
+     "base": "dry"
+    },
+    {
+     "word": "drier",
+     "base": "dry"
+    }
+   ]
+  },
+  {
+   "id": "fam:dust",
+   "kind": "family",
+   "root": "dust",
+   "words": [
+    {
+     "word": "dust",
+     "base": "dust"
+    },
+    {
+     "word": "dusty",
+     "base": "dust"
+    }
+   ]
+  },
+  {
+   "id": "fam:engine",
+   "kind": "family",
+   "root": "engine",
+   "words": [
+    {
+     "word": "engine",
+     "base": "engine"
+    },
+    {
+     "word": "engineer",
+     "base": "engine"
+    }
+   ]
+  },
+  {
+   "id": "fam:enjoy",
+   "kind": "family",
+   "root": "enjoy",
+   "words": [
+    {
+     "word": "enjoy",
+     "base": "enjoy"
+    },
+    {
+     "word": "enjoyable",
+     "base": "enjoy"
+    }
+   ]
+  },
+  {
+   "id": "fam:equip",
+   "kind": "family",
+   "root": "equip",
+   "words": [
+    {
+     "word": "equip",
+     "base": "equip"
+    },
+    {
+     "word": "equipment",
+     "base": "equip"
+    }
+   ]
+  },
+  {
+   "id": "fam:expense",
+   "kind": "family",
+   "root": "expense",
+   "words": [
+    {
+     "word": "expense",
+     "base": "expense"
+    },
+    {
+     "word": "expensive",
+     "base": "expense"
+    }
+   ]
+  },
+  {
+   "id": "fam:explore",
+   "kind": "family",
+   "root": "explore",
+   "words": [
+    {
+     "word": "explore",
+     "base": "explore"
+    },
+    {
+     "word": "explorer",
+     "base": "explore"
+    }
+   ]
+  },
+  {
+   "id": "fam:extreme",
+   "kind": "family",
+   "root": "extreme",
+   "words": [
+    {
+     "word": "extreme",
+     "base": "extreme"
+    },
+    {
+     "word": "extremely",
+     "base": "extreme"
+    }
+   ]
+  },
+  {
+   "id": "fam:face",
+   "kind": "family",
+   "root": "face",
+   "words": [
+    {
+     "word": "face",
+     "base": "face"
+    },
+    {
+     "word": "facial",
+     "base": "face"
+    }
+   ]
+  },
+  {
+   "id": "fam:farm",
+   "kind": "family",
+   "root": "farm",
+   "words": [
+    {
+     "word": "farm",
+     "base": "farm"
+    },
+    {
+     "word": "farmer",
+     "base": "farm"
+    }
+   ]
+  },
+  {
+   "id": "fam:fast",
+   "kind": "family",
+   "root": "fast",
+   "words": [
+    {
+     "word": "fast",
+     "base": "fast"
+    },
+    {
+     "word": "fasten",
+     "base": "fast"
+    }
+   ]
+  },
+  {
+   "id": "fam:feel",
+   "kind": "family",
+   "root": "feel",
+   "words": [
+    {
+     "word": "feel",
+     "base": "feel"
+    },
+    {
+     "word": "feeling",
+     "base": "feel"
+    }
+   ]
+  },
+  {
+   "id": "fam:fight",
+   "kind": "family",
+   "root": "fight",
+   "words": [
+    {
+     "word": "fight",
+     "base": "fight"
+    },
+    {
+     "word": "fighter",
+     "base": "fight"
+    }
+   ]
+  },
+  {
+   "id": "fam:firm",
+   "kind": "family",
+   "root": "firm",
+   "words": [
+    {
+     "word": "firm",
+     "base": "firm"
+    },
+    {
+     "word": "firmly",
+     "base": "firm"
+    }
+   ]
+  },
+  {
+   "id": "fam:flame",
+   "kind": "family",
+   "root": "flame",
+   "words": [
+    {
+     "word": "flame",
+     "base": "flame"
+    },
+    {
+     "word": "flaming",
+     "base": "flame"
+    }
+   ]
+  },
+  {
+   "id": "fam:fog",
+   "kind": "family",
+   "root": "fog",
+   "words": [
+    {
+     "word": "fog",
+     "base": "fog"
+    },
+    {
+     "word": "foggy",
+     "base": "fog"
+    }
+   ]
+  },
+  {
+   "id": "fam:follow",
+   "kind": "family",
+   "root": "follow",
+   "words": [
+    {
+     "word": "follow",
+     "base": "follow"
+    },
+    {
+     "word": "following",
+     "base": "follow"
+    }
+   ]
+  },
+  {
+   "id": "fam:fool",
+   "kind": "family",
+   "root": "fool",
+   "words": [
+    {
+     "word": "fool",
+     "base": "fool"
+    },
+    {
+     "word": "foolish",
+     "base": "fool"
+    }
+   ]
+  },
+  {
+   "id": "fam:foreign",
+   "kind": "family",
+   "root": "foreign",
+   "words": [
+    {
+     "word": "foreign",
+     "base": "foreign"
+    },
+    {
+     "word": "foreigner",
+     "base": "foreign"
+    }
+   ]
+  },
+  {
+   "id": "fam:forget",
+   "kind": "family",
+   "root": "forget",
+   "words": [
+    {
+     "word": "forget",
+     "base": "forget"
+    },
+    {
+     "word": "forgetful",
+     "base": "forget"
+    }
+   ]
+  },
+  {
+   "id": "fam:found",
+   "kind": "family",
+   "root": "found",
+   "words": [
+    {
+     "word": "found",
+     "base": "found"
+    },
+    {
+     "word": "founding",
+     "base": "found"
+    }
+   ]
+  },
+  {
+   "id": "fam:free",
+   "kind": "family",
+   "root": "free",
+   "words": [
+    {
+     "word": "free",
+     "base": "free"
+    },
+    {
+     "word": "freedom",
+     "base": "free"
+    }
+   ]
+  },
+  {
+   "id": "fam:freeze",
+   "kind": "family",
+   "root": "freeze",
+   "words": [
+    {
+     "word": "freeze",
+     "base": "freeze"
+    },
+    {
+     "word": "freezing",
+     "base": "freeze"
+    }
+   ]
+  },
+  {
+   "id": "fam:fright",
+   "kind": "family",
+   "root": "fright",
+   "words": [
+    {
+     "word": "fright",
+     "base": "fright"
+    },
+    {
+     "word": "frighten",
+     "base": "fright"
+    }
+   ]
+  },
+  {
+   "id": "fam:fry",
+   "kind": "family",
+   "root": "fry",
+   "words": [
+    {
+     "word": "fry",
+     "base": "fry"
+    },
+    {
+     "word": "fried",
+     "base": "fry"
+    }
+   ]
+  },
+  {
+   "id": "fam:fun",
+   "kind": "family",
+   "root": "fun",
+   "words": [
+    {
+     "word": "fun",
+     "base": "fun"
+    },
+    {
+     "word": "funny",
+     "base": "fun"
+    }
+   ]
+  },
+  {
+   "id": "fam:garden",
+   "kind": "family",
+   "root": "garden",
+   "words": [
+    {
+     "word": "garden",
+     "base": "garden"
+    },
+    {
+     "word": "gardening",
+     "base": "garden"
+    }
+   ]
+  },
+  {
+   "id": "fam:gift",
+   "kind": "family",
+   "root": "gift",
+   "words": [
+    {
+     "word": "gift",
+     "base": "gift"
+    },
+    {
+     "word": "gifted",
+     "base": "gift"
+    }
+   ]
+  },
+  {
+   "id": "fam:gold",
+   "kind": "family",
+   "root": "gold",
+   "words": [
+    {
+     "word": "gold",
+     "base": "gold"
+    },
+    {
+     "word": "golden",
+     "base": "gold"
+    }
+   ]
+  },
+  {
+   "id": "fam:good",
+   "kind": "family",
+   "root": "good",
+   "words": [
+    {
+     "word": "good",
+     "base": "good"
+    },
+    {
+     "word": "goodness",
+     "base": "good"
+    }
+   ]
+  },
+  {
+   "id": "fam:govern",
+   "kind": "family",
+   "root": "govern",
+   "words": [
+    {
+     "word": "govern",
+     "base": "govern"
+    },
+    {
+     "word": "government",
+     "base": "govern"
+    }
+   ]
+  },
+  {
+   "id": "fam:greet",
+   "kind": "family",
+   "root": "greet",
+   "words": [
+    {
+     "word": "greet",
+     "base": "greet"
+    },
+    {
+     "word": "greeting",
+     "base": "greet"
+    }
+   ]
+  },
+  {
+   "id": "fam:guide",
+   "kind": "family",
+   "root": "guide",
+   "words": [
+    {
+     "word": "guide",
+     "base": "guide"
+    },
+    {
+     "word": "guidance",
+     "base": "guide"
+    }
+   ]
+  },
+  {
+   "id": "fam:hard",
+   "kind": "family",
+   "root": "hard",
+   "words": [
+    {
+     "word": "hard",
+     "base": "hard"
+    },
+    {
+     "word": "hardship",
+     "base": "hard"
+    }
+   ]
+  },
+  {
+   "id": "fam:health",
+   "kind": "family",
+   "root": "health",
+   "words": [
+    {
+     "word": "health",
+     "base": "health"
+    },
+    {
+     "word": "healthy",
+     "base": "health"
+    }
+   ]
+  },
+  {
+   "id": "fam:hear",
+   "kind": "family",
+   "root": "hear",
+   "words": [
+    {
+     "word": "hear",
+     "base": "hear"
+    },
+    {
+     "word": "hearing",
+     "base": "hear"
+    }
+   ]
+  },
+  {
+   "id": "fam:heavy",
+   "kind": "family",
+   "root": "heavy",
+   "words": [
+    {
+     "word": "heavy",
+     "base": "heavy"
+    },
+    {
+     "word": "heavily",
+     "base": "heavy"
+    }
+   ]
+  },
+  {
+   "id": "fam:help",
+   "kind": "family",
+   "root": "help",
+   "words": [
+    {
+     "word": "help",
+     "base": "help"
+    },
+    {
+     "word": "helpful",
+     "base": "help"
+    }
+   ]
+  },
+  {
+   "id": "fam:her",
+   "kind": "family",
+   "root": "her",
+   "words": [
+    {
+     "word": "her",
+     "base": "her"
+    },
+    {
+     "word": "hers",
+     "base": "her"
+    }
+   ]
+  },
+  {
+   "id": "fam:hill",
+   "kind": "family",
+   "root": "hill",
+   "words": [
+    {
+     "word": "hill",
+     "base": "hill"
+    },
+    {
+     "word": "hilly",
+     "base": "hill"
+    }
+   ]
+  },
+  {
+   "id": "fam:hunt",
+   "kind": "family",
+   "root": "hunt",
+   "words": [
+    {
+     "word": "hunt",
+     "base": "hunt"
+    },
+    {
+     "word": "hunter",
+     "base": "hunt"
+    }
+   ]
+  },
+  {
+   "id": "fam:ill",
+   "kind": "family",
+   "root": "ill",
+   "words": [
+    {
+     "word": "ill",
+     "base": "ill"
+    },
+    {
+     "word": "illness",
+     "base": "ill"
+    }
+   ]
+  },
+  {
+   "id": "fam:immediate",
+   "kind": "family",
+   "root": "immediate",
+   "words": [
+    {
+     "word": "immediate",
+     "base": "immediate"
+    },
+    {
+     "word": "immediately",
+     "base": "immediate"
+    }
+   ]
+  },
+  {
+   "id": "fam:injure",
+   "kind": "family",
+   "root": "injure",
+   "words": [
+    {
+     "word": "injure",
+     "base": "injure"
+    },
+    {
+     "word": "injury",
+     "base": "injure"
+    }
+   ]
+  },
+  {
+   "id": "fam:insure",
+   "kind": "family",
+   "root": "insure",
+   "words": [
+    {
+     "word": "insure",
+     "base": "insure"
+    },
+    {
+     "word": "insurance",
+     "base": "insure"
+    }
+   ]
+  },
+  {
+   "id": "fam:interest",
+   "kind": "family",
+   "root": "interest",
+   "words": [
+    {
+     "word": "interest",
+     "base": "interest"
+    },
+    {
+     "word": "interesting",
+     "base": "interest"
+    }
+   ]
+  },
+  {
+   "id": "fam:invite",
+   "kind": "family",
+   "root": "invite",
+   "words": [
+    {
+     "word": "invite",
+     "base": "invite"
+    },
+    {
+     "word": "invitation",
+     "base": "invite"
+    }
+   ]
+  },
+  {
+   "id": "fam:judge",
+   "kind": "family",
+   "root": "judge",
+   "words": [
+    {
+     "word": "judge",
+     "base": "judge"
+    },
+    {
+     "word": "judgement",
+     "base": "judge"
+    }
+   ]
+  },
+  {
+   "id": "fam:juice",
+   "kind": "family",
+   "root": "juice",
+   "words": [
+    {
+     "word": "juice",
+     "base": "juice"
+    },
+    {
+     "word": "juicy",
+     "base": "juice"
+    }
+   ]
+  },
+  {
+   "id": "fam:keep",
+   "kind": "family",
+   "root": "keep",
+   "words": [
+    {
+     "word": "keep",
+     "base": "keep"
+    },
+    {
+     "word": "keeper",
+     "base": "keep"
+    }
+   ]
+  },
+  {
+   "id": "fam:kind",
+   "kind": "family",
+   "root": "kind",
+   "words": [
+    {
+     "word": "kind",
+     "base": "kind"
+    },
+    {
+     "word": "kindness",
+     "base": "kind"
+    }
+   ]
+  },
+  {
+   "id": "fam:king",
+   "kind": "family",
+   "root": "king",
+   "words": [
+    {
+     "word": "king",
+     "base": "king"
+    },
+    {
+     "word": "kingdom",
+     "base": "king"
+    }
+   ]
+  },
+  {
+   "id": "fam:labour",
+   "kind": "family",
+   "root": "labour",
+   "words": [
+    {
+     "word": "labour",
+     "base": "labour"
+    },
+    {
+     "word": "labourer",
+     "base": "labour"
+    }
+   ]
+  },
+  {
+   "id": "fam:learn",
+   "kind": "family",
+   "root": "learn",
+   "words": [
+    {
+     "word": "learn",
+     "base": "learn"
+    },
+    {
+     "word": "learned",
+     "base": "learn"
+    }
+   ]
+  },
+  {
+   "id": "fam:lose",
+   "kind": "family",
+   "root": "lose",
+   "words": [
+    {
+     "word": "lose",
+     "base": "lose"
+    },
+    {
+     "word": "loss",
+     "base": "lose"
+    }
+   ]
+  },
+  {
+   "id": "fam:loud",
+   "kind": "family",
+   "root": "loud",
+   "words": [
+    {
+     "word": "loud",
+     "base": "loud"
+    },
+    {
+     "word": "loudly",
+     "base": "loud"
+    }
+   ]
+  },
+  {
+   "id": "fam:love",
+   "kind": "family",
+   "root": "love",
+   "words": [
+    {
+     "word": "love",
+     "base": "love"
+    },
+    {
+     "word": "lovely",
+     "base": "love"
+    }
+   ]
+  },
+  {
+   "id": "fam:luck",
+   "kind": "family",
+   "root": "luck",
+   "words": [
+    {
+     "word": "luck",
+     "base": "luck"
+    },
+    {
+     "word": "lucky",
+     "base": "luck"
+    }
+   ]
+  },
+  {
+   "id": "fam:major",
+   "kind": "family",
+   "root": "major",
+   "words": [
+    {
+     "word": "major",
+     "base": "major"
+    },
+    {
+     "word": "majority",
+     "base": "major"
+    }
+   ]
+  },
+  {
+   "id": "fam:manage",
+   "kind": "family",
+   "root": "manage",
+   "words": [
+    {
+     "word": "manage",
+     "base": "manage"
+    },
+    {
+     "word": "manager",
+     "base": "manage"
+    }
+   ]
+  },
+  {
+   "id": "fam:meet",
+   "kind": "family",
+   "root": "meet",
+   "words": [
+    {
+     "word": "meet",
+     "base": "meet"
+    },
+    {
+     "word": "meeting",
+     "base": "meet"
+    }
+   ]
+  },
+  {
+   "id": "fam:mental",
+   "kind": "family",
+   "root": "mental",
+   "words": [
+    {
+     "word": "mental",
+     "base": "mental"
+    },
+    {
+     "word": "mentally",
+     "base": "mental"
+    }
+   ]
+  },
+  {
+   "id": "fam:mercy",
+   "kind": "family",
+   "root": "mercy",
+   "words": [
+    {
+     "word": "mercy",
+     "base": "mercy"
+    },
+    {
+     "word": "merciful",
+     "base": "mercy"
+    }
+   ]
+  },
+  {
+   "id": "fam:mess",
+   "kind": "family",
+   "root": "mess",
+   "words": [
+    {
+     "word": "mess",
+     "base": "mess"
+    },
+    {
+     "word": "messy",
+     "base": "mess"
+    }
+   ]
+  },
+  {
+   "id": "fam:mountain",
+   "kind": "family",
+   "root": "mountain",
+   "words": [
+    {
+     "word": "mountain",
+     "base": "mountain"
+    },
+    {
+     "word": "mountainous",
+     "base": "mountain"
+    }
+   ]
+  },
+  {
+   "id": "fam:mouth",
+   "kind": "family",
+   "root": "mouth",
+   "words": [
+    {
+     "word": "mouth",
+     "base": "mouth"
+    },
+    {
+     "word": "mouthful",
+     "base": "mouth"
+    }
+   ]
+  },
+  {
+   "id": "fam:mud",
+   "kind": "family",
+   "root": "mud",
+   "words": [
+    {
+     "word": "mud",
+     "base": "mud"
+    },
+    {
+     "word": "muddy",
+     "base": "mud"
+    }
+   ]
+  },
+  {
+   "id": "fam:music",
+   "kind": "family",
+   "root": "music",
+   "words": [
+    {
+     "word": "music",
+     "base": "music"
+    },
+    {
+     "word": "musical",
+     "base": "music"
+    }
+   ]
+  },
+  {
+   "id": "fam:near",
+   "kind": "family",
+   "root": "near",
+   "words": [
+    {
+     "word": "near",
+     "base": "near"
+    },
+    {
+     "word": "nearly",
+     "base": "near"
+    }
+   ]
+  },
+  {
+   "id": "fam:neighbour",
+   "kind": "family",
+   "root": "neighbour",
+   "words": [
+    {
+     "word": "neighbour",
+     "base": "neighbour"
+    },
+    {
+     "word": "neighbourhood",
+     "base": "neighbour"
+    }
+   ]
+  },
+  {
+   "id": "fam:new",
+   "kind": "family",
+   "root": "new",
+   "words": [
+    {
+     "word": "new",
+     "base": "new"
+    },
+    {
+     "word": "news",
+     "base": "new"
+    }
+   ]
+  },
+  {
+   "id": "fam:noise",
+   "kind": "family",
+   "root": "noise",
+   "words": [
+    {
+     "word": "noise",
+     "base": "noise"
+    },
+    {
+     "word": "noisy",
+     "base": "noise"
+    }
+   ]
+  },
+  {
+   "id": "fam:novel",
+   "kind": "family",
+   "root": "novel",
+   "words": [
+    {
+     "word": "novel",
+     "base": "novel"
+    },
+    {
+     "word": "novelist",
+     "base": "novel"
+    }
+   ]
+  },
+  {
+   "id": "fam:nurse",
+   "kind": "family",
+   "root": "nurse",
+   "words": [
+    {
+     "word": "nurse",
+     "base": "nurse"
+    },
+    {
+     "word": "nursing",
+     "base": "nurse"
+    }
+   ]
+  },
+  {
+   "id": "fam:our",
+   "kind": "family",
+   "root": "our",
+   "words": [
+    {
+     "word": "our",
+     "base": "our"
+    },
+    {
+     "word": "ours",
+     "base": "our"
+    }
+   ]
+  },
+  {
+   "id": "fam:own",
+   "kind": "family",
+   "root": "own",
+   "words": [
+    {
+     "word": "own",
+     "base": "own"
+    },
+    {
+     "word": "owner",
+     "base": "own"
+    }
+   ]
+  },
+  {
+   "id": "fam:pain",
+   "kind": "family",
+   "root": "pain",
+   "words": [
+    {
+     "word": "pain",
+     "base": "pain"
+    },
+    {
+     "word": "painful",
+     "base": "pain"
+    }
+   ]
+  },
+  {
+   "id": "fam:park",
+   "kind": "family",
+   "root": "park",
+   "words": [
+    {
+     "word": "park",
+     "base": "park"
+    },
+    {
+     "word": "parking",
+     "base": "park"
+    }
+   ]
+  },
+  {
+   "id": "fam:peace",
+   "kind": "family",
+   "root": "peace",
+   "words": [
+    {
+     "word": "peace",
+     "base": "peace"
+    },
+    {
+     "word": "peaceful",
+     "base": "peace"
+    }
+   ]
+  },
+  {
+   "id": "fam:play",
+   "kind": "family",
+   "root": "play",
+   "words": [
+    {
+     "word": "play",
+     "base": "play"
+    },
+    {
+     "word": "player",
+     "base": "play"
+    }
+   ]
+  },
+  {
+   "id": "fam:poison",
+   "kind": "family",
+   "root": "poison",
+   "words": [
+    {
+     "word": "poison",
+     "base": "poison"
+    },
+    {
+     "word": "poisonous",
+     "base": "poison"
+    }
+   ]
+  },
+  {
+   "id": "fam:post",
+   "kind": "family",
+   "root": "post",
+   "words": [
+    {
+     "word": "post",
+     "base": "post"
+    },
+    {
+     "word": "poster",
+     "base": "post"
+    }
+   ]
+  },
+  {
+   "id": "fam:power",
+   "kind": "family",
+   "root": "power",
+   "words": [
+    {
+     "word": "power",
+     "base": "power"
+    },
+    {
+     "word": "powerful",
+     "base": "power"
+    }
+   ]
+  },
+  {
+   "id": "fam:practice",
+   "kind": "family",
+   "root": "practice",
+   "words": [
+    {
+     "word": "practice",
+     "base": "practice"
+    },
+    {
+     "word": "practical",
+     "base": "practice"
+    }
+   ]
+  },
+  {
+   "id": "fam:pray",
+   "kind": "family",
+   "root": "pray",
+   "words": [
+    {
+     "word": "pray",
+     "base": "pray"
+    },
+    {
+     "word": "prayer",
+     "base": "pray"
+    }
+   ]
+  },
+  {
+   "id": "fam:prison",
+   "kind": "family",
+   "root": "prison",
+   "words": [
+    {
+     "word": "prison",
+     "base": "prison"
+    },
+    {
+     "word": "prisoner",
+     "base": "prison"
+    }
+   ]
+  },
+  {
+   "id": "fam:proper",
+   "kind": "family",
+   "root": "proper",
+   "words": [
+    {
+     "word": "proper",
+     "base": "proper"
+    },
+    {
+     "word": "properly",
+     "base": "proper"
+    }
+   ]
+  },
+  {
+   "id": "fam:punish",
+   "kind": "family",
+   "root": "punish",
+   "words": [
+    {
+     "word": "punish",
+     "base": "punish"
+    },
+    {
+     "word": "punishment",
+     "base": "punish"
+    }
+   ]
+  },
+  {
+   "id": "fam:puzzle",
+   "kind": "family",
+   "root": "puzzle",
+   "words": [
+    {
+     "word": "puzzle",
+     "base": "puzzle"
+    },
+    {
+     "word": "puzzled",
+     "base": "puzzle"
+    }
+   ]
+  },
+  {
+   "id": "fam:race",
+   "kind": "family",
+   "root": "race",
+   "words": [
+    {
+     "word": "race",
+     "base": "race"
+    },
+    {
+     "word": "racial",
+     "base": "race"
+    }
+   ]
+  },
+  {
+   "id": "fam:rain",
+   "kind": "family",
+   "root": "rain",
+   "words": [
+    {
+     "word": "rain",
+     "base": "rain"
+    },
+    {
+     "word": "rainy",
+     "base": "rain"
+    }
+   ]
+  },
+  {
+   "id": "fam:read",
+   "kind": "family",
+   "root": "read",
+   "words": [
+    {
+     "word": "read",
+     "base": "read"
+    },
+    {
+     "word": "reading",
+     "base": "read"
+    }
+   ]
+  },
+  {
+   "id": "fam:reason",
+   "kind": "family",
+   "root": "reason",
+   "words": [
+    {
+     "word": "reason",
+     "base": "reason"
+    },
+    {
+     "word": "reasonable",
+     "base": "reason"
+    }
+   ]
+  },
+  {
+   "id": "fam:record",
+   "kind": "family",
+   "root": "record",
+   "words": [
+    {
+     "word": "record",
+     "base": "record"
+    },
+    {
+     "word": "recorder",
+     "base": "record"
+    }
+   ]
+  },
+  {
+   "id": "fam:refuse",
+   "kind": "family",
+   "root": "refuse",
+   "words": [
+    {
+     "word": "refuse",
+     "base": "refuse"
+    },
+    {
+     "word": "refusal",
+     "base": "refuse"
+    }
+   ]
+  },
+  {
+   "id": "fam:rely",
+   "kind": "family",
+   "root": "rely",
+   "words": [
+    {
+     "word": "rely",
+     "base": "rely"
+    },
+    {
+     "word": "reliable",
+     "base": "rely"
+    }
+   ]
+  },
+  {
+   "id": "fam:reserve",
+   "kind": "family",
+   "root": "reserve",
+   "words": [
+    {
+     "word": "reserve",
+     "base": "reserve"
+    },
+    {
+     "word": "reservation",
+     "base": "reserve"
+    }
+   ]
+  },
+  {
+   "id": "fam:ripe",
+   "kind": "family",
+   "root": "ripe",
+   "words": [
+    {
+     "word": "ripe",
+     "base": "ripe"
+    },
+    {
+     "word": "ripen",
+     "base": "ripe"
+    }
+   ]
+  },
+  {
+   "id": "fam:roll",
+   "kind": "family",
+   "root": "roll",
+   "words": [
+    {
+     "word": "roll",
+     "base": "roll"
+    },
+    {
+     "word": "roller",
+     "base": "roll"
+    }
+   ]
+  },
+  {
+   "id": "fam:rule",
+   "kind": "family",
+   "root": "rule",
+   "words": [
+    {
+     "word": "rule",
+     "base": "rule"
+    },
+    {
+     "word": "ruler",
+     "base": "rule"
+    }
+   ]
+  },
+  {
+   "id": "fam:sad",
+   "kind": "family",
+   "root": "sad",
+   "words": [
+    {
+     "word": "sad",
+     "base": "sad"
+    },
+    {
+     "word": "sadness",
+     "base": "sad"
+    }
+   ]
+  },
+  {
+   "id": "fam:safe",
+   "kind": "family",
+   "root": "safe",
+   "words": [
+    {
+     "word": "safe",
+     "base": "safe"
+    },
+    {
+     "word": "safety",
+     "base": "safe"
+    }
+   ]
+  },
+  {
+   "id": "fam:say",
+   "kind": "family",
+   "root": "say",
+   "words": [
+    {
+     "word": "say",
+     "base": "say"
+    },
+    {
+     "word": "saying",
+     "base": "say"
+    }
+   ]
+  },
+  {
+   "id": "fam:scholar",
+   "kind": "family",
+   "root": "scholar",
+   "words": [
+    {
+     "word": "scholar",
+     "base": "scholar"
+    },
+    {
+     "word": "scholarship",
+     "base": "scholar"
+    }
+   ]
+  },
+  {
+   "id": "fam:score",
+   "kind": "family",
+   "root": "score",
+   "words": [
+    {
+     "word": "score",
+     "base": "score"
+    },
+    {
+     "word": "scores",
+     "base": "score"
+    }
+   ]
+  },
+  {
+   "id": "fam:secure",
+   "kind": "family",
+   "root": "secure",
+   "words": [
+    {
+     "word": "secure",
+     "base": "secure"
+    },
+    {
+     "word": "security",
+     "base": "secure"
+    }
+   ]
+  },
+  {
+   "id": "fam:sharp",
+   "kind": "family",
+   "root": "sharp",
+   "words": [
+    {
+     "word": "sharp",
+     "base": "sharp"
+    },
+    {
+     "word": "sharpen",
+     "base": "sharp"
+    }
+   ]
+  },
+  {
+   "id": "fam:shave",
+   "kind": "family",
+   "root": "shave",
+   "words": [
+    {
+     "word": "shave",
+     "base": "shave"
+    },
+    {
+     "word": "shaver",
+     "base": "shave"
+    }
+   ]
+  },
+  {
+   "id": "fam:shoot",
+   "kind": "family",
+   "root": "shoot",
+   "words": [
+    {
+     "word": "shoot",
+     "base": "shoot"
+    },
+    {
+     "word": "shooting",
+     "base": "shoot"
+    }
+   ]
+  },
+  {
+   "id": "fam:sick",
+   "kind": "family",
+   "root": "sick",
+   "words": [
+    {
+     "word": "sick",
+     "base": "sick"
+    },
+    {
+     "word": "sickness",
+     "base": "sick"
+    }
+   ]
+  },
+  {
+   "id": "fam:simple",
+   "kind": "family",
+   "root": "simple",
+   "words": [
+    {
+     "word": "simple",
+     "base": "simple"
+    },
+    {
+     "word": "simply",
+     "base": "simple"
+    }
+   ]
+  },
+  {
+   "id": "fam:sing",
+   "kind": "family",
+   "root": "sing",
+   "words": [
+    {
+     "word": "sing",
+     "base": "sing"
+    },
+    {
+     "word": "singer",
+     "base": "sing"
+    }
+   ]
+  },
+  {
+   "id": "fam:skip",
+   "kind": "family",
+   "root": "skip",
+   "words": [
+    {
+     "word": "skip",
+     "base": "skip"
+    },
+    {
+     "word": "skipping",
+     "base": "skip"
+    }
+   ]
+  },
+  {
+   "id": "fam:sleep",
+   "kind": "family",
+   "root": "sleep",
+   "words": [
+    {
+     "word": "sleep",
+     "base": "sleep"
+    },
+    {
+     "word": "sleepy",
+     "base": "sleep"
+    }
+   ]
+  },
+  {
+   "id": "fam:smell",
+   "kind": "family",
+   "root": "smell",
+   "words": [
+    {
+     "word": "smell",
+     "base": "smell"
+    },
+    {
+     "word": "smelly",
+     "base": "smell"
+    }
+   ]
+  },
+  {
+   "id": "fam:snow",
+   "kind": "family",
+   "root": "snow",
+   "words": [
+    {
+     "word": "snow",
+     "base": "snow"
+    },
+    {
+     "word": "snowy",
+     "base": "snow"
+    }
+   ]
+  },
+  {
+   "id": "fam:space",
+   "kind": "family",
+   "root": "space",
+   "words": [
+    {
+     "word": "space",
+     "base": "space"
+    },
+    {
+     "word": "spaceship",
+     "base": "space"
+    }
+   ]
+  },
+  {
+   "id": "fam:spell",
+   "kind": "family",
+   "root": "spell",
+   "words": [
+    {
+     "word": "spell",
+     "base": "spell"
+    },
+    {
+     "word": "spelling",
+     "base": "spell"
+    }
+   ]
+  },
+  {
+   "id": "fam:spoon",
+   "kind": "family",
+   "root": "spoon",
+   "words": [
+    {
+     "word": "spoon",
+     "base": "spoon"
+    },
+    {
+     "word": "spoonful",
+     "base": "spoon"
+    }
+   ]
+  },
+  {
+   "id": "fam:stain",
+   "kind": "family",
+   "root": "stain",
+   "words": [
+    {
+     "word": "stain",
+     "base": "stain"
+    },
+    {
+     "word": "stainless",
+     "base": "stain"
+    }
+   ]
+  },
+  {
+   "id": "fam:starve",
+   "kind": "family",
+   "root": "starve",
+   "words": [
+    {
+     "word": "starve",
+     "base": "starve"
+    },
+    {
+     "word": "starvation",
+     "base": "starve"
+    }
+   ]
+  },
+  {
+   "id": "fam:state",
+   "kind": "family",
+   "root": "state",
+   "words": [
+    {
+     "word": "state",
+     "base": "state"
+    },
+    {
+     "word": "statement",
+     "base": "state"
+    }
+   ]
+  },
+  {
+   "id": "fam:strange",
+   "kind": "family",
+   "root": "strange",
+   "words": [
+    {
+     "word": "strange",
+     "base": "strange"
+    },
+    {
+     "word": "stranger",
+     "base": "strange"
+    }
+   ]
+  },
+  {
+   "id": "fam:strength",
+   "kind": "family",
+   "root": "strength",
+   "words": [
+    {
+     "word": "strength",
+     "base": "strength"
+    },
+    {
+     "word": "strengthen",
+     "base": "strength"
+    }
+   ]
+  },
+  {
+   "id": "fam:suit",
+   "kind": "family",
+   "root": "suit",
+   "words": [
+    {
+     "word": "suit",
+     "base": "suit"
+    },
+    {
+     "word": "suitable",
+     "base": "suit"
+    }
+   ]
+  },
+  {
+   "id": "fam:sun",
+   "kind": "family",
+   "root": "sun",
+   "words": [
+    {
+     "word": "sun",
+     "base": "sun"
+    },
+    {
+     "word": "sunny",
+     "base": "sun"
+    }
+   ]
+  },
+  {
+   "id": "fam:surround",
+   "kind": "family",
+   "root": "surround",
+   "words": [
+    {
+     "word": "surround",
+     "base": "surround"
+    },
+    {
+     "word": "surrounding",
+     "base": "surround"
+    }
+   ]
+  },
+  {
+   "id": "fam:sweat",
+   "kind": "family",
+   "root": "sweat",
+   "words": [
+    {
+     "word": "sweat",
+     "base": "sweat"
+    },
+    {
+     "word": "sweater",
+     "base": "sweat"
+    }
+   ]
+  },
+  {
+   "id": "fam:swim",
+   "kind": "family",
+   "root": "swim",
+   "words": [
+    {
+     "word": "swim",
+     "base": "swim"
+    },
+    {
+     "word": "swimming",
+     "base": "swim"
+    }
+   ]
+  },
+  {
+   "id": "fam:tank",
+   "kind": "family",
+   "root": "tank",
+   "words": [
+    {
+     "word": "tank",
+     "base": "tank"
+    },
+    {
+     "word": "tanker",
+     "base": "tank"
+    }
+   ]
+  },
+  {
+   "id": "fam:teach",
+   "kind": "family",
+   "root": "teach",
+   "words": [
+    {
+     "word": "teach",
+     "base": "teach"
+    },
+    {
+     "word": "teacher",
+     "base": "teach"
+    }
+   ]
+  },
+  {
+   "id": "fam:thank",
+   "kind": "family",
+   "root": "thank",
+   "words": [
+    {
+     "word": "thank",
+     "base": "thank"
+    },
+    {
+     "word": "thankful",
+     "base": "thank"
+    }
+   ]
+  },
+  {
+   "id": "fam:their",
+   "kind": "family",
+   "root": "their",
+   "words": [
+    {
+     "word": "their",
+     "base": "their"
+    },
+    {
+     "word": "theirs",
+     "base": "their"
+    }
+   ]
+  },
+  {
+   "id": "fam:think",
+   "kind": "family",
+   "root": "think",
+   "words": [
+    {
+     "word": "think",
+     "base": "think"
+    },
+    {
+     "word": "thinking",
+     "base": "think"
+    }
+   ]
+  },
+  {
+   "id": "fam:thirst",
+   "kind": "family",
+   "root": "thirst",
+   "words": [
+    {
+     "word": "thirst",
+     "base": "thirst"
+    },
+    {
+     "word": "thirsty",
+     "base": "thirst"
+    }
+   ]
+  },
+  {
+   "id": "fam:thrill",
+   "kind": "family",
+   "root": "thrill",
+   "words": [
+    {
+     "word": "thrill",
+     "base": "thrill"
+    },
+    {
+     "word": "thriller",
+     "base": "thrill"
+    }
+   ]
+  },
+  {
+   "id": "fam:tire",
+   "kind": "family",
+   "root": "tire",
+   "words": [
+    {
+     "word": "tire",
+     "base": "tire"
+    },
+    {
+     "word": "tired",
+     "base": "tire"
+    }
+   ]
+  },
+  {
+   "id": "fam:total",
+   "kind": "family",
+   "root": "total",
+   "words": [
+    {
+     "word": "total",
+     "base": "total"
+    },
+    {
+     "word": "totally",
+     "base": "total"
+    }
+   ]
+  },
+  {
+   "id": "fam:tradition",
+   "kind": "family",
+   "root": "tradition",
+   "words": [
+    {
+     "word": "tradition",
+     "base": "tradition"
+    },
+    {
+     "word": "traditional",
+     "base": "tradition"
+    }
+   ]
+  },
+  {
+   "id": "fam:travel",
+   "kind": "family",
+   "root": "travel",
+   "words": [
+    {
+     "word": "travel",
+     "base": "travel"
+    },
+    {
+     "word": "traveler",
+     "base": "travel"
+    }
+   ]
+  },
+  {
+   "id": "fam:treat",
+   "kind": "family",
+   "root": "treat",
+   "words": [
+    {
+     "word": "treat",
+     "base": "treat"
+    },
+    {
+     "word": "treatment",
+     "base": "treat"
+    }
+   ]
+  },
+  {
+   "id": "fam:troop",
+   "kind": "family",
+   "root": "troop",
+   "words": [
+    {
+     "word": "troop",
+     "base": "troop"
+    },
+    {
+     "word": "trooping",
+     "base": "troop"
+    }
+   ]
+  },
+  {
+   "id": "fam:try",
+   "kind": "family",
+   "root": "try",
+   "words": [
+    {
+     "word": "try",
+     "base": "try"
+    },
+    {
+     "word": "trial",
+     "base": "try"
+    }
+   ]
+  },
+  {
+   "id": "fam:turn",
+   "kind": "family",
+   "root": "turn",
+   "words": [
+    {
+     "word": "turn",
+     "base": "turn"
+    },
+    {
+     "word": "turning",
+     "base": "turn"
+    }
+   ]
+  },
+  {
+   "id": "fam:type",
+   "kind": "family",
+   "root": "type",
+   "words": [
+    {
+     "word": "type",
+     "base": "type"
+    },
+    {
+     "word": "typist",
+     "base": "type"
+    }
+   ]
+  },
+  {
+   "id": "fam:understand",
+   "kind": "family",
+   "root": "understand",
+   "words": [
+    {
+     "word": "understand",
+     "base": "understand"
+    },
+    {
+     "word": "understanding",
+     "base": "understand"
+    }
+   ]
+  },
+  {
+   "id": "fam:value",
+   "kind": "family",
+   "root": "value",
+   "words": [
+    {
+     "word": "value",
+     "base": "value"
+    },
+    {
+     "word": "valuable",
+     "base": "value"
+    }
+   ]
+  },
+  {
+   "id": "fam:village",
+   "kind": "family",
+   "root": "village",
+   "words": [
+    {
+     "word": "village",
+     "base": "village"
+    },
+    {
+     "word": "villager",
+     "base": "village"
+    }
+   ]
+  },
+  {
+   "id": "fam:violin",
+   "kind": "family",
+   "root": "violin",
+   "words": [
+    {
+     "word": "violin",
+     "base": "violin"
+    },
+    {
+     "word": "violinist",
+     "base": "violin"
+    }
+   ]
+  },
+  {
+   "id": "fam:wait",
+   "kind": "family",
+   "root": "wait",
+   "words": [
+    {
+     "word": "wait",
+     "base": "wait"
+    },
+    {
+     "word": "waiter",
+     "base": "wait"
+    }
+   ]
+  },
+  {
+   "id": "fam:weak",
+   "kind": "family",
+   "root": "weak",
+   "words": [
+    {
+     "word": "weak",
+     "base": "weak"
+    },
+    {
+     "word": "weakness",
+     "base": "weak"
+    }
+   ]
+  },
+  {
+   "id": "fam:wealth",
+   "kind": "family",
+   "root": "wealth",
+   "words": [
+    {
+     "word": "wealth",
+     "base": "wealth"
+    },
+    {
+     "word": "wealthy",
+     "base": "wealth"
+    }
+   ]
+  },
+  {
+   "id": "fam:week",
+   "kind": "family",
+   "root": "week",
+   "words": [
+    {
+     "word": "week",
+     "base": "week"
+    },
+    {
+     "word": "weekly",
+     "base": "week"
+    }
+   ]
+  },
+  {
+   "id": "fam:win",
+   "kind": "family",
+   "root": "win",
+   "words": [
+    {
+     "word": "win",
+     "base": "win"
+    },
+    {
+     "word": "winner",
+     "base": "win"
+    }
+   ]
+  },
+  {
+   "id": "fam:wind",
+   "kind": "family",
+   "root": "wind",
+   "words": [
+    {
+     "word": "wind",
+     "base": "wind"
+    },
+    {
+     "word": "windy",
+     "base": "wind"
+    }
+   ]
+  },
+  {
+   "id": "fam:wise",
+   "kind": "family",
+   "root": "wise",
+   "words": [
+    {
+     "word": "wise",
+     "base": "wise"
+    },
+    {
+     "word": "wisdom",
+     "base": "wise"
+    }
+   ]
+  },
+  {
+   "id": "fam:wonder",
+   "kind": "family",
+   "root": "wonder",
+   "words": [
+    {
+     "word": "wonder",
+     "base": "wonder"
+    },
+    {
+     "word": "wonderful",
+     "base": "wonder"
+    }
+   ]
+  },
+  {
+   "id": "fam:wood",
+   "kind": "family",
+   "root": "wood",
+   "words": [
+    {
+     "word": "wood",
+     "base": "wood"
+    },
+    {
+     "word": "wooden",
+     "base": "wood"
+    }
+   ]
+  },
+  {
+   "id": "fam:worry",
+   "kind": "family",
+   "root": "worry",
+   "words": [
+    {
+     "word": "worry",
+     "base": "worry"
+    },
+    {
+     "word": "worried",
+     "base": "worry"
+    }
+   ]
+  },
+  {
+   "id": "fam:wound",
+   "kind": "family",
+   "root": "wound",
+   "words": [
+    {
+     "word": "wound",
+     "base": "wound"
+    },
+    {
+     "word": "wounded",
+     "base": "wound"
+    }
+   ]
+  },
+  {
+   "id": "fam:your",
+   "kind": "family",
+   "root": "your",
+   "words": [
+    {
+     "word": "your",
+     "base": "your"
+    },
+    {
+     "word": "yours",
+     "base": "your"
+    }
+   ]
+  },
+  {
+   "id": "fam:zip",
+   "kind": "family",
+   "root": "zip",
+   "words": [
+    {
+     "word": "zip",
+     "base": "zip"
+    },
+    {
+     "word": "zipper",
+     "base": "zip"
+    }
+   ]
+  },
+  {
+   "id": "cmp:book",
+   "kind": "compound",
+   "root": "book",
+   "words": [
+    {
+     "word": "bookcase",
+     "part": "book"
+    },
+    {
+     "word": "bookmark",
+     "part": "book"
+    },
+    {
+     "word": "bookshelf",
+     "part": "book"
+    },
+    {
+     "word": "notebook",
+     "part": "book"
+    },
+    {
+     "word": "textbook",
+     "part": "book"
+    }
+   ]
+  },
+  {
+   "id": "cmp:head",
+   "kind": "compound",
+   "root": "head",
+   "words": [
+    {
+     "word": "headmaster",
+     "part": "head"
+    },
+    {
+     "word": "headteacher",
+     "part": "head"
+    }
+   ]
+  },
+  {
+   "id": "cmp:over",
+   "kind": "compound",
+   "root": "over",
+   "words": [
+    {
+     "word": "leftover",
+     "part": "over"
+    },
+    {
+     "word": "overcoat",
+     "part": "over"
+    },
+    {
+     "word": "overlook",
+     "part": "over"
+    },
+    {
+     "word": "overweight",
+     "part": "over"
+    }
+   ]
+  },
+  {
+   "id": "cmp:air",
+   "kind": "compound",
+   "root": "air",
+   "words": [
+    {
+     "word": "airplane",
+     "part": "air"
+    },
+    {
+     "word": "airport",
+     "part": "air"
+    },
+    {
+     "word": "airspace",
+     "part": "air"
+    }
+   ]
+  },
+  {
+   "id": "cmp:fire",
+   "kind": "compound",
+   "root": "fire",
+   "words": [
+    {
+     "word": "firefighter",
+     "part": "fire"
+    },
+    {
+     "word": "firewood",
+     "part": "fire"
+    }
+   ]
+  },
+  {
+   "id": "cmp:hand",
+   "kind": "compound",
+   "root": "hand",
+   "words": [
+    {
+     "word": "handtruck",
+     "part": "hand"
+    },
+    {
+     "word": "handwriting",
+     "part": "hand"
+    }
+   ]
+  },
+  {
+   "id": "cmp:shop",
+   "kind": "compound",
+   "root": "shop",
+   "words": [
+    {
+     "word": "shop assistant",
+     "part": "shop"
+    },
+    {
+     "word": "shopkeeper",
+     "part": "shop"
+    }
+   ]
+  },
+  {
+   "id": "cmp:sun",
+   "kind": "compound",
+   "root": "sun",
+   "words": [
+    {
+     "word": "sunrise",
+     "part": "sun"
+    },
+    {
+     "word": "sunset",
+     "part": "sun"
+    },
+    {
+     "word": "sunshine",
+     "part": "sun"
+    }
+   ]
+  },
+  {
+   "id": "cmp:free",
+   "kind": "compound",
+   "root": "free",
+   "words": [
+    {
+     "word": "smoke-free",
+     "part": "free"
+    },
+    {
+     "word": "tax-free",
+     "part": "free"
+    }
+   ]
+  },
+  {
+   "id": "cmp:phone",
+   "kind": "compound",
+   "root": "phone",
+   "words": [
+    {
+     "word": "mobile phone",
+     "part": "phone"
+    },
+    {
+     "word": "videophone",
+     "part": "phone"
+    }
+   ]
+  },
+  {
+   "id": "cmp:rain",
+   "kind": "compound",
+   "root": "rain",
+   "words": [
+    {
+     "word": "rainbow",
+     "part": "rain"
+    },
+    {
+     "word": "raincoat",
+     "part": "rain"
+    },
+    {
+     "word": "rainfall",
+     "part": "rain"
+    }
+   ]
+  },
+  {
+   "id": "cmp:Christmas",
+   "kind": "compound",
+   "root": "Christmas",
+   "words": [
+    {
+     "word": "Christmas card",
+     "part": "Christmas"
+    },
+    {
+     "word": "Christmas tree",
+     "part": "Christmas"
+    }
+   ]
+  },
+  {
+   "id": "cmp:break",
+   "kind": "compound",
+   "root": "break",
+   "words": [
+    {
+     "word": "breakfast",
+     "part": "break"
+    },
+    {
+     "word": "breakthrough",
+     "part": "break"
+    }
+   ]
+  },
+  {
+   "id": "cmp:cake",
+   "kind": "compound",
+   "root": "cake",
+   "words": [
+    {
+     "word": "moon cake",
+     "part": "cake"
+    },
+    {
+     "word": "pancake",
+     "part": "cake"
+    }
+   ]
+  },
+  {
+   "id": "cmp:down",
+   "kind": "compound",
+   "root": "down",
+   "words": [
+    {
+     "word": "download",
+     "part": "down"
+    },
+    {
+     "word": "downtown",
+     "part": "down"
+    }
+   ]
+  },
+  {
+   "id": "cmp:eye",
+   "kind": "compound",
+   "root": "eye",
+   "words": [
+    {
+     "word": "eyesight",
+     "part": "eye"
+    },
+    {
+     "word": "eyewitness",
+     "part": "eye"
+    }
+   ]
+  },
+  {
+   "id": "cmp:gold",
+   "kind": "compound",
+   "root": "gold",
+   "words": [
+    {
+     "word": "gold medal",
+     "part": "gold"
+    },
+    {
+     "word": "goldfish",
+     "part": "gold"
+    }
+   ]
+  },
+  {
+   "id": "cmp:melon",
+   "kind": "compound",
+   "root": "melon",
+   "words": [
+    {
+     "word": "melon seed",
+     "part": "melon"
+    },
+    {
+     "word": "watermelon",
+     "part": "melon"
+    }
+   ]
+  },
+  {
+   "id": "cmp:night",
+   "kind": "compound",
+   "root": "night",
+   "words": [
+    {
+     "word": "night-club",
+     "part": "night"
+    },
+    {
+     "word": "tonight",
+     "part": "night"
+    }
+   ]
+  },
+  {
+   "id": "cmp:round",
+   "kind": "compound",
+   "root": "round",
+   "words": [
+    {
+     "word": "around",
+     "part": "round"
+    },
+    {
+     "word": "roundabout",
+     "part": "round"
+    }
+   ]
+  },
+  {
+   "id": "cmp:service",
+   "kind": "compound",
+   "root": "service",
+   "words": [
+    {
+     "word": "self-service",
+     "part": "service"
+    },
+    {
+     "word": "service-charge",
+     "part": "service"
+    }
+   ]
+  },
+  {
+   "id": "cmp:stop",
+   "kind": "compound",
+   "root": "stop",
+   "words": [
+    {
+     "word": "bus stop",
+     "part": "stop"
+    },
+    {
+     "word": "stopwatch",
+     "part": "stop"
+    }
+   ]
+  },
+  {
+   "id": "cmp:table",
+   "kind": "compound",
+   "root": "table",
+   "words": [
+    {
+     "word": "table tennis",
+     "part": "table"
+    },
+    {
+     "word": "timetable",
+     "part": "table"
+    }
+   ]
+  },
+  {
+   "id": "cmp:while",
+   "kind": "compound",
+   "root": "while",
+   "words": [
+    {
+     "word": "meanwhile",
+     "part": "while"
+    },
+    {
+     "word": "worthwhile",
+     "part": "while"
+    }
+   ]
+  },
+  {
+   "id": "cmp:wide",
+   "kind": "compound",
+   "root": "wide",
+   "words": [
+    {
+     "word": "widespread",
+     "part": "wide"
+    },
+    {
+     "word": "worldwide",
+     "part": "wide"
+    }
+   ]
+  },
+  {
+   "id": "cmp:wing",
+   "kind": "compound",
+   "root": "wing",
+   "words": [
+    {
+     "word": "left-wing",
+     "part": "wing"
+    },
+    {
+     "word": "right-wing",
+     "part": "wing"
+    }
+   ]
+  },
+  {
    "id": "sem:body",
    "kind": "semantic",
    "domain": "body",
@@ -11796,25 +15864,12 @@
      "word": "breast"
     },
     {
-     "word": "breath"
-    },
-    {
      "word": "breathe",
      "split": {
       "prefix": [],
       "root": "breath",
       "suffix": [
        "e"
-      ]
-     }
-    },
-    {
-     "word": "breathless",
-     "split": {
-      "prefix": [],
-      "root": "breath",
-      "suffix": [
-       "less"
       ]
      }
     },
@@ -11829,29 +15884,6 @@
     },
     {
      "word": "eye"
-    },
-    {
-     "word": "eyesight",
-     "split": {
-      "prefix": [
-       "eye"
-      ],
-      "root": "sight",
-      "suffix": []
-     }
-    },
-    {
-     "word": "face"
-    },
-    {
-     "word": "facial",
-     "split": {
-      "prefix": [],
-      "root": "fac",
-      "suffix": [
-       "ial"
-      ]
-     }
     },
     {
      "word": "fat"
@@ -11898,19 +15930,6 @@
      "word": "head"
     },
     {
-     "word": "hear"
-    },
-    {
-     "word": "hearing",
-     "split": {
-      "prefix": [],
-      "root": "hear",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
      "word": "heart"
     },
     {
@@ -11949,9 +15968,6 @@
     },
     {
      "word": "moustache"
-    },
-    {
-     "word": "mouth"
     },
     {
      "word": "nail"
@@ -12002,9 +16018,6 @@
      "word": "slim"
     },
     {
-     "word": "smell"
-    },
-    {
      "word": "sneeze"
     },
     {
@@ -12020,36 +16033,10 @@
      "word": "stout"
     },
     {
-     "word": "sweat"
-    },
-    {
      "word": "tear"
     },
     {
-     "word": "thirst"
-    },
-    {
-     "word": "thirsty",
-     "split": {
-      "prefix": [],
-      "root": "thirst",
-      "suffix": [
-       "y"
-      ]
-     }
-    },
-    {
      "word": "throat"
-    },
-    {
-     "word": "tired",
-     "split": {
-      "prefix": [],
-      "root": "tir",
-      "suffix": [
-       "ed"
-      ]
-     }
     },
     {
      "word": "tissue"
@@ -12093,16 +16080,6 @@
     },
     {
      "word": "AIDS"
-    },
-    {
-     "word": "alcoholic",
-     "split": {
-      "prefix": [],
-      "root": "alcohol",
-      "suffix": [
-       "ic"
-      ]
-     }
     },
     {
      "word": "allergic",
@@ -12210,29 +16187,6 @@
      "word": "flu"
     },
     {
-     "word": "harm"
-    },
-    {
-     "word": "health",
-     "split": {
-      "prefix": [],
-      "root": "heal",
-      "suffix": [
-       "th"
-      ]
-     }
-    },
-    {
-     "word": "healthy",
-     "split": {
-      "prefix": [],
-      "root": "health",
-      "suffix": [
-       "y"
-      ]
-     }
-    },
-    {
      "word": "hospital",
      "split": {
       "prefix": [],
@@ -12244,43 +16198,6 @@
     },
     {
      "word": "hurt"
-    },
-    {
-     "word": "ill"
-    },
-    {
-     "word": "illness",
-     "split": {
-      "prefix": [],
-      "root": "ill",
-      "suffix": [
-       "ness"
-      ]
-     }
-    },
-    {
-     "word": "injure",
-     "split": {
-      "prefix": [
-       "in"
-      ],
-      "root": "jur",
-      "suffix": [
-       "e"
-      ]
-     }
-    },
-    {
-     "word": "injury",
-     "split": {
-      "prefix": [
-       "in"
-      ],
-      "root": "jur",
-      "suffix": [
-       "y"
-      ]
-     }
     },
     {
      "word": "lame"
@@ -12306,19 +16223,6 @@
      }
     },
     {
-     "word": "nurse"
-    },
-    {
-     "word": "nursing",
-     "split": {
-      "prefix": [],
-      "root": "nurs",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
      "word": "nutrition",
      "split": {
       "prefix": [],
@@ -12329,43 +16233,7 @@
      }
     },
     {
-     "word": "overweight",
-     "split": {
-      "prefix": [
-       "over"
-      ],
-      "root": "weight",
-      "suffix": []
-     }
-    },
-    {
-     "word": "pain"
-    },
-    {
-     "word": "painful",
-     "split": {
-      "prefix": [],
-      "root": "pain",
-      "suffix": [
-       "ful"
-      ]
-     }
-    },
-    {
      "word": "pill"
-    },
-    {
-     "word": "poison"
-    },
-    {
-     "word": "poisonous",
-     "split": {
-      "prefix": [],
-      "root": "poison",
-      "suffix": [
-       "ous"
-      ]
-     }
     },
     {
      "word": "pregnant"
@@ -12382,65 +16250,6 @@
     },
     {
      "word": "rest"
-    },
-    {
-     "word": "safety",
-     "split": {
-      "prefix": [],
-      "root": "safe",
-      "suffix": [
-       "ty"
-      ]
-     }
-    },
-    {
-     "word": "sick"
-    },
-    {
-     "word": "sickness",
-     "split": {
-      "prefix": [],
-      "root": "sick",
-      "suffix": [
-       "ness"
-      ]
-     }
-    },
-    {
-     "word": "sleep"
-    },
-    {
-     "word": "smoke-free",
-     "split": {
-      "prefix": [
-       "smoke"
-      ],
-      "root": "free",
-      "suffix": []
-     }
-    },
-    {
-     "word": "smoking",
-     "split": {
-      "prefix": [],
-      "root": "smok",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
-     "word": "starvation",
-     "split": {
-      "prefix": [],
-      "root": "starv",
-      "suffix": [
-       "ation"
-      ]
-     }
-    },
-    {
-     "word": "starve"
     },
     {
      "word": "sunburnt",
@@ -12476,16 +16285,6 @@
      }
     },
     {
-     "word": "treatment",
-     "split": {
-      "prefix": [],
-      "root": "treat",
-      "suffix": [
-       "ment"
-      ]
-     }
-    },
-    {
      "word": "unhealthy",
      "split": {
       "prefix": [
@@ -12499,19 +16298,6 @@
     },
     {
      "word": "virus"
-    },
-    {
-     "word": "wound"
-    },
-    {
-     "word": "wounded",
-     "split": {
-      "prefix": [],
-      "root": "wound",
-      "suffix": [
-       "ed"
-      ]
-     }
     }
    ]
   },
@@ -12531,9 +16317,6 @@
     },
     {
      "word": "born"
-    },
-    {
-     "word": "brother"
     },
     {
      "word": "cousin"
@@ -12652,19 +16435,6 @@
      "word": "marry"
     },
     {
-     "word": "Mom"
-    },
-    {
-     "word": "mommy",
-     "split": {
-      "prefix": [],
-      "root": "mom",
-      "suffix": [
-       "my"
-      ]
-     }
-    },
-    {
      "word": "mother"
     },
     {
@@ -12755,19 +16525,6 @@
      }
     },
     {
-     "word": "Arab"
-    },
-    {
-     "word": "artist",
-     "split": {
-      "prefix": [],
-      "root": "art",
-      "suffix": [
-       "ist"
-      ]
-     }
-    },
-    {
      "word": "astronaut",
      "split": {
       "prefix": [
@@ -12776,9 +16533,6 @@
       "root": "naut",
       "suffix": []
      }
-    },
-    {
-     "word": "athlete"
     },
     {
      "word": "audience",
@@ -12836,16 +16590,6 @@
      }
     },
     {
-     "word": "brotherhood",
-     "split": {
-      "prefix": [],
-      "root": "brother",
-      "suffix": [
-       "hood"
-      ]
-     }
-    },
-    {
      "word": "Buddhist",
      "split": {
       "prefix": [],
@@ -12888,9 +16632,6 @@
      "word": "chief"
     },
     {
-     "word": "child"
-    },
-    {
      "word": "Chinese",
      "split": {
       "prefix": [],
@@ -12916,16 +16657,6 @@
      "word": "comrade"
     },
     {
-     "word": "consultant",
-     "split": {
-      "prefix": [],
-      "root": "consult",
-      "suffix": [
-       "ant"
-      ]
-     }
-    },
-    {
      "word": "couple"
     },
     {
@@ -12942,9 +16673,6 @@
      "word": "crew"
     },
     {
-     "word": "crowd"
-    },
-    {
      "word": "dentist",
      "split": {
       "prefix": [],
@@ -12956,16 +16684,6 @@
     },
     {
      "word": "Dr"
-    },
-    {
-     "word": "driver",
-     "split": {
-      "prefix": [],
-      "root": "driv",
-      "suffix": [
-       "er"
-      ]
-     }
     },
     {
      "word": "Egyptian",
@@ -13004,58 +16722,13 @@
      }
     },
     {
-     "word": "explorer",
-     "split": {
-      "prefix": [
-       "ex"
-      ],
-      "root": "plor",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
-     "word": "eyewitness",
-     "split": {
-      "prefix": [
-       "eye"
-      ],
-      "root": "witness",
-      "suffix": []
-     }
-    },
-    {
      "word": "fellow"
     },
     {
      "word": "female"
     },
     {
-     "word": "fighter",
-     "split": {
-      "prefix": [],
-      "root": "fight",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
      "word": "folk"
-    },
-    {
-     "word": "fool"
-    },
-    {
-     "word": "foreigner",
-     "split": {
-      "prefix": [],
-      "root": "foreign",
-      "suffix": [
-       "er"
-      ]
-     }
     },
     {
      "word": "friend"
@@ -13124,16 +16797,6 @@
      }
     },
     {
-     "word": "hunter",
-     "split": {
-      "prefix": [],
-      "root": "hunt",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
      "word": "I"
     },
     {
@@ -13197,33 +16860,10 @@
      }
     },
     {
-     "word": "keeper",
-     "split": {
-      "prefix": [],
-      "root": "keep",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
      "word": "kid"
     },
     {
-     "word": "king"
-    },
-    {
      "word": "lady"
-    },
-    {
-     "word": "leader",
-     "split": {
-      "prefix": [],
-      "root": "lead",
-      "suffix": [
-       "er"
-      ]
-     }
     },
     {
      "word": "madam"
@@ -13292,53 +16932,10 @@
      }
     },
     {
-     "word": "neighbour"
-    },
-    {
      "word": "New Zealander",
      "split": {
       "prefix": [],
       "root": "newzealand",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
-     "word": "novelist",
-     "split": {
-      "prefix": [],
-      "root": "novel",
-      "suffix": [
-       "ist"
-      ]
-     }
-    },
-    {
-     "word": "officer",
-     "split": {
-      "prefix": [],
-      "root": "office",
-      "suffix": [
-       "r"
-      ]
-     }
-    },
-    {
-     "word": "owner",
-     "split": {
-      "prefix": [],
-      "root": "own",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
-     "word": "painter",
-     "split": {
-      "prefix": [],
-      "root": "paint",
       "suffix": [
        "er"
       ]
@@ -13357,16 +16954,6 @@
      "word": "people"
     },
     {
-     "word": "performer",
-     "split": {
-      "prefix": [],
-      "root": "perform",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
      "word": "person"
     },
     {
@@ -13383,27 +16970,7 @@
      "word": "pioneer"
     },
     {
-     "word": "player",
-     "split": {
-      "prefix": [],
-      "root": "play",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
      "word": "poet"
-    },
-    {
-     "word": "prisoner",
-     "split": {
-      "prefix": [],
-      "root": "prison",
-      "suffix": [
-       "er"
-      ]
-     }
     },
     {
      "word": "queen"
@@ -13422,16 +16989,6 @@
      }
     },
     {
-     "word": "scholar",
-     "split": {
-      "prefix": [],
-      "root": "schol",
-      "suffix": [
-       "ar"
-      ]
-     }
-    },
-    {
      "word": "self"
     },
     {
@@ -13445,43 +17002,13 @@
      }
     },
     {
-     "word": "settler",
-     "split": {
-      "prefix": [],
-      "root": "settl",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
      "word": "she"
-    },
-    {
-     "word": "singer",
-     "split": {
-      "prefix": [],
-      "root": "sing",
-      "suffix": [
-       "er"
-      ]
-     }
     },
     {
      "word": "sir"
     },
     {
      "word": "slave"
-    },
-    {
-     "word": "smoker",
-     "split": {
-      "prefix": [],
-      "root": "smok",
-      "suffix": [
-       "er"
-      ]
-     }
     },
     {
      "word": "soldier"
@@ -13491,16 +17018,6 @@
     },
     {
      "word": "staff"
-    },
-    {
-     "word": "stranger",
-     "split": {
-      "prefix": [],
-      "root": "strang",
-      "suffix": [
-       "er"
-      ]
-     }
     },
     {
      "word": "Swiss"
@@ -13524,50 +17041,7 @@
      "word": "thief"
     },
     {
-     "word": "trainer",
-     "split": {
-      "prefix": [],
-      "root": "train",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
-     "word": "traveler",
-     "split": {
-      "prefix": [],
-      "root": "travel",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
-     "word": "troop"
-    },
-    {
      "word": "victim"
-    },
-    {
-     "word": "villager",
-     "split": {
-      "prefix": [],
-      "root": "villag",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
-     "word": "violinist",
-     "split": {
-      "prefix": [],
-      "root": "violin",
-      "suffix": [
-       "ist"
-      ]
-     }
     },
     {
      "word": "volunteer",
@@ -13587,16 +17061,6 @@
     },
     {
      "word": "whom"
-    },
-    {
-     "word": "winner",
-     "split": {
-      "prefix": [],
-      "root": "winn",
-      "suffix": [
-       "er"
-      ]
-     }
     },
     {
      "word": "witness",
@@ -13621,9 +17085,6 @@
    "kind": "semantic",
    "domain": "food",
    "words": [
-    {
-     "word": "alcohol"
-    },
     {
      "word": "apple"
     },
@@ -13663,16 +17124,6 @@
     },
     {
      "word": "bread"
-    },
-    {
-     "word": "breakfast",
-     "split": {
-      "prefix": [
-       "break"
-      ],
-      "root": "fast",
-      "suffix": []
-     }
     },
     {
      "word": "brunch"
@@ -13728,9 +17179,6 @@
     },
     {
      "word": "coke"
-    },
-    {
-     "word": "cook"
     },
     {
      "word": "cookie"
@@ -13797,16 +17245,6 @@
      "word": "food"
     },
     {
-     "word": "fried",
-     "split": {
-      "prefix": [],
-      "root": "fri",
-      "suffix": [
-       "ed"
-      ]
-     }
-    },
-    {
      "word": "fruit"
     },
     {
@@ -13818,9 +17256,6 @@
       "root": "juice",
       "suffix": []
      }
-    },
-    {
-     "word": "fry"
     },
     {
      "word": "garlic"
@@ -13880,35 +17315,12 @@
      "word": "jam"
     },
     {
-     "word": "juice"
-    },
-    {
-     "word": "juicy",
-     "split": {
-      "prefix": [],
-      "root": "juic",
-      "suffix": [
-       "y"
-      ]
-     }
-    },
-    {
      "word": "junk food",
      "split": {
       "prefix": [
        "junk"
       ],
       "root": "food",
-      "suffix": []
-     }
-    },
-    {
-     "word": "leftover",
-     "split": {
-      "prefix": [
-       "left"
-      ],
-      "root": "over",
       "suffix": []
      }
     },
@@ -13947,26 +17359,6 @@
      "word": "milk"
     },
     {
-     "word": "moon cake",
-     "split": {
-      "prefix": [
-       "moon"
-      ],
-      "root": "cake",
-      "suffix": []
-     }
-    },
-    {
-     "word": "mouthful",
-     "split": {
-      "prefix": [],
-      "root": "mouth",
-      "suffix": [
-       "ful"
-      ]
-     }
-    },
-    {
      "word": "mushroom"
     },
     {
@@ -13989,16 +17381,6 @@
     },
     {
      "word": "orange"
-    },
-    {
-     "word": "pancake",
-     "split": {
-      "prefix": [
-       "pan"
-      ],
-      "root": "cake",
-      "suffix": []
-     }
     },
     {
      "word": "pea"
@@ -14067,9 +17449,6 @@
      "word": "rice"
     },
     {
-     "word": "ripe"
-    },
-    {
      "word": "roast"
     },
     {
@@ -14098,16 +17477,6 @@
      "word": "sausage"
     },
     {
-     "word": "melon seed",
-     "split": {
-      "prefix": [
-       "melon"
-      ],
-      "root": "seed",
-      "suffix": []
-     }
-    },
-    {
      "word": "slice"
     },
     {
@@ -14133,16 +17502,6 @@
      "word": "spaghetti"
     },
     {
-     "word": "spoonful",
-     "split": {
-      "prefix": [],
-      "root": "spoon",
-      "suffix": [
-       "ful"
-      ]
-     }
-    },
-    {
      "word": "steak"
     },
     {
@@ -14160,19 +17519,6 @@
     },
     {
      "word": "supper"
-    },
-    {
-     "word": "taste"
-    },
-    {
-     "word": "tasty",
-     "split": {
-      "prefix": [],
-      "root": "tast",
-      "suffix": [
-       "y"
-      ]
-     }
     },
     {
      "word": "tea"
@@ -14204,16 +17550,6 @@
     },
     {
      "word": "walnut"
-    },
-    {
-     "word": "watermelon",
-     "split": {
-      "prefix": [
-       "water"
-      ],
-      "root": "melon",
-      "suffix": []
-     }
     },
     {
      "word": "wine"
@@ -14265,29 +17601,6 @@
     },
     {
      "word": "cap"
-    },
-    {
-     "word": "cloth"
-    },
-    {
-     "word": "clothes",
-     "split": {
-      "prefix": [],
-      "root": "cloth",
-      "suffix": [
-       "es"
-      ]
-     }
-    },
-    {
-     "word": "clothing",
-     "split": {
-      "prefix": [],
-      "root": "cloth",
-      "suffix": [
-       "ing"
-      ]
-     }
     },
     {
      "word": "coat"
@@ -14396,30 +17709,10 @@
      "word": "nylon"
     },
     {
-     "word": "overcoat",
-     "split": {
-      "prefix": [
-       "over"
-      ],
-      "root": "coat",
-      "suffix": []
-     }
-    },
-    {
      "word": "pocket"
     },
     {
      "word": "purse"
-    },
-    {
-     "word": "raincoat",
-     "split": {
-      "prefix": [
-       "rain"
-      ],
-      "root": "coat",
-      "suffix": []
-     }
     },
     {
      "word": "ring"
@@ -14432,16 +17725,6 @@
     },
     {
      "word": "shoe"
-    },
-    {
-     "word": "shorts",
-     "split": {
-      "prefix": [],
-      "root": "short",
-      "suffix": [
-       "s"
-      ]
-     }
     },
     {
      "word": "silk"
@@ -14469,9 +17752,6 @@
      "word": "stocking"
     },
     {
-     "word": "suit"
-    },
-    {
      "word": "sunglasses",
      "split": {
       "prefix": [
@@ -14479,16 +17759,6 @@
       ],
       "root": "glasses",
       "suffix": []
-     }
-    },
-    {
-     "word": "sweater",
-     "split": {
-      "prefix": [],
-      "root": "sweat",
-      "suffix": [
-       "er"
-      ]
      }
     },
     {
@@ -14540,16 +17810,6 @@
       "root": "wooll",
       "suffix": [
        "en"
-      ]
-     }
-    },
-    {
-     "word": "zipper",
-     "split": {
-      "prefix": [],
-      "root": "zipp",
-      "suffix": [
-       "er"
       ]
      }
     }
@@ -14633,26 +17893,6 @@
      "word": "blanket"
     },
     {
-     "word": "bookcase",
-     "split": {
-      "prefix": [
-       "book"
-      ],
-      "root": "case",
-      "suffix": []
-     }
-    },
-    {
-     "word": "bookshelf",
-     "split": {
-      "prefix": [
-       "book"
-      ],
-      "root": "shelf",
-      "suffix": []
-     }
-    },
-    {
      "word": "bottle"
     },
     {
@@ -14694,9 +17934,6 @@
     },
     {
      "word": "cottage"
-    },
-    {
-     "word": "counter"
     },
     {
      "word": "courtyard",
@@ -14757,16 +17994,6 @@
     },
     {
      "word": "fence"
-    },
-    {
-     "word": "firewood",
-     "split": {
-      "prefix": [
-       "fire"
-      ],
-      "root": "wood",
-      "suffix": []
-     }
     },
     {
      "word": "floor"
@@ -15041,27 +18268,7 @@
      }
     },
     {
-     "word": "beginning",
-     "split": {
-      "prefix": [],
-      "root": "beginn",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
      "word": "century"
-    },
-    {
-     "word": "childhood",
-     "split": {
-      "prefix": [],
-      "root": "child",
-      "suffix": [
-       "hood"
-      ]
-     }
     },
     {
      "word": "Christmas"
@@ -15168,16 +18375,6 @@
      }
     },
     {
-     "word": "following",
-     "split": {
-      "prefix": [],
-      "root": "follow",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
      "word": "former"
     },
     {
@@ -15197,31 +18394,6 @@
     },
     {
      "word": "hour"
-    },
-    {
-     "word": "immediate",
-     "split": {
-      "prefix": [
-       "im"
-      ],
-      "root": "med",
-      "suffix": [
-       "iate"
-      ]
-     }
-    },
-    {
-     "word": "immediately",
-     "split": {
-      "prefix": [
-       "im"
-      ],
-      "root": "med",
-      "suffix": [
-       "iate",
-       "ly"
-      ]
-     }
     },
     {
      "word": "initial",
@@ -15263,16 +18435,6 @@
     },
     {
      "word": "May"
-    },
-    {
-     "word": "meanwhile",
-     "split": {
-      "prefix": [
-       "mean"
-      ],
-      "root": "while",
-      "suffix": []
-     }
     },
     {
      "word": "mid-autumn",
@@ -15389,16 +18551,6 @@
      "word": "September"
     },
     {
-     "word": "shortly",
-     "split": {
-      "prefix": [],
-      "root": "short",
-      "suffix": [
-       "ly"
-      ]
-     }
-    },
-    {
      "word": "since"
     },
     {
@@ -15409,26 +18561,6 @@
     },
     {
      "word": "summer"
-    },
-    {
-     "word": "sunrise",
-     "split": {
-      "prefix": [
-       "sun"
-      ],
-      "root": "rise",
-      "suffix": []
-     }
-    },
-    {
-     "word": "sunset",
-     "split": {
-      "prefix": [
-       "sun"
-      ],
-      "root": "set",
-      "suffix": []
-     }
     },
     {
      "word": "temporary",
@@ -15450,32 +18582,12 @@
      "word": "time"
     },
     {
-     "word": "timetable",
-     "split": {
-      "prefix": [
-       "time"
-      ],
-      "root": "table",
-      "suffix": []
-     }
-    },
-    {
      "word": "tomorrow",
      "split": {
       "prefix": [
        "to"
       ],
       "root": "morrow",
-      "suffix": []
-     }
-    },
-    {
-     "word": "tonight",
-     "split": {
-      "prefix": [
-       "to"
-      ],
-      "root": "night",
       "suffix": []
      }
     },
@@ -15494,19 +18606,6 @@
     },
     {
      "word": "Wednesday"
-    },
-    {
-     "word": "week"
-    },
-    {
-     "word": "weekly",
-     "split": {
-      "prefix": [],
-      "root": "week",
-      "suffix": [
-       "ly"
-      ]
-     }
     },
     {
      "word": "when"
@@ -15552,21 +18651,6 @@
       "root": "und",
       "suffix": [
        "ant"
-      ]
-     }
-    },
-    {
-     "word": "add"
-    },
-    {
-     "word": "addition",
-     "split": {
-      "prefix": [
-       "ad"
-      ],
-      "root": "dit",
-      "suffix": [
-       "ion"
       ]
      }
     },
@@ -15630,9 +18714,6 @@
        "ate"
       ]
      }
-    },
-    {
-     "word": "count"
     },
     {
      "word": "division",
@@ -15714,16 +18795,6 @@
     },
     {
      "word": "lot"
-    },
-    {
-     "word": "majority",
-     "split": {
-      "prefix": [],
-      "root": "major",
-      "suffix": [
-       "ity"
-      ]
-     }
     },
     {
      "word": "many"
@@ -15819,19 +18890,6 @@
      "word": "rate"
     },
     {
-     "word": "score"
-    },
-    {
-     "word": "scores",
-     "split": {
-      "prefix": [],
-      "root": "score",
-      "suffix": [
-       "s"
-      ]
-     }
-    },
-    {
      "word": "second"
     },
     {
@@ -15890,9 +18948,6 @@
     },
     {
      "word": "ton"
-    },
-    {
-     "word": "total"
     },
     {
      "word": "twelfth",
@@ -15979,16 +19034,6 @@
      }
     },
     {
-     "word": "airspace",
-     "split": {
-      "prefix": [
-       "air"
-      ],
-      "root": "space",
-      "suffix": []
-     }
-    },
-    {
      "word": "alley"
     },
     {
@@ -16012,16 +19057,6 @@
     },
     {
      "word": "area"
-    },
-    {
-     "word": "around",
-     "split": {
-      "prefix": [
-       "a"
-      ],
-      "root": "round",
-      "suffix": []
-     }
     },
     {
      "word": "Asia"
@@ -16162,16 +19197,6 @@
      "word": "Britain"
     },
     {
-     "word": "bus stop",
-     "split": {
-      "prefix": [
-       "bus"
-      ],
-      "root": "stop",
-      "suffix": []
-     }
-    },
-    {
      "word": "café"
     },
     {
@@ -16197,19 +19222,6 @@
      }
     },
     {
-     "word": "central",
-     "split": {
-      "prefix": [],
-      "root": "centr",
-      "suffix": [
-       "al"
-      ]
-     }
-    },
-    {
-     "word": "centre"
-    },
-    {
      "word": "China"
     },
     {
@@ -16223,16 +19235,6 @@
     },
     {
      "word": "country"
-    },
-    {
-     "word": "crossing",
-     "split": {
-      "prefix": [],
-      "root": "cross",
-      "suffix": [
-       "ing"
-      ]
-     }
     },
     {
      "word": "crossroads",
@@ -16258,16 +19260,6 @@
     },
     {
      "word": "down"
-    },
-    {
-     "word": "downtown",
-     "split": {
-      "prefix": [
-       "down"
-      ],
-      "root": "town",
-      "suffix": []
-     }
     },
     {
      "word": "downward",
@@ -16308,13 +19300,7 @@
      "word": "far"
     },
     {
-     "word": "farm"
-    },
-    {
      "word": "field"
-    },
-    {
-     "word": "foreign"
     },
     {
      "word": "forward",
@@ -16344,9 +19330,6 @@
        "ier"
       ]
      }
-    },
-    {
-     "word": "garden"
     },
     {
      "word": "Germany",
@@ -16450,9 +19433,6 @@
      }
     },
     {
-     "word": "near"
-    },
-    {
      "word": "nearby",
      "split": {
       "prefix": [
@@ -16463,30 +19443,10 @@
      }
     },
     {
-     "word": "neighbourhood",
-     "split": {
-      "prefix": [],
-      "root": "neighbour",
-      "suffix": [
-       "hood"
-      ]
-     }
-    },
-    {
      "word": "New York"
     },
     {
      "word": "New Zealand"
-    },
-    {
-     "word": "night-club",
-     "split": {
-      "prefix": [
-       "night"
-      ],
-      "root": "club",
-      "suffix": []
-     }
     },
     {
      "word": "north"
@@ -16587,9 +19547,6 @@
      "word": "Paris"
     },
     {
-     "word": "park"
-    },
-    {
      "word": "passage",
      "split": {
       "prefix": [],
@@ -16610,9 +19567,6 @@
     },
     {
      "word": "pool"
-    },
-    {
-     "word": "prison"
     },
     {
      "word": "province"
@@ -16674,9 +19628,6 @@
      }
     },
     {
-     "word": "space"
-    },
-    {
      "word": "Spain"
     },
     {
@@ -16706,16 +19657,6 @@
       ],
       "root": "face",
       "suffix": []
-     }
-    },
-    {
-     "word": "surrounding",
-     "split": {
-      "prefix": [],
-      "root": "surround",
-      "suffix": [
-       "ing"
-      ]
      }
     },
     {
@@ -16797,16 +19738,6 @@
      "word": "USA"
     },
     {
-     "word": "village",
-     "split": {
-      "prefix": [],
-      "root": "vill",
-      "suffix": [
-       "age"
-      ]
-     }
-    },
-    {
      "word": "ward"
     },
     {
@@ -16830,16 +19761,6 @@
     },
     {
      "word": "world"
-    },
-    {
-     "word": "worldwide",
-     "split": {
-      "prefix": [
-       "world"
-      ],
-      "root": "wide",
-      "suffix": []
-     }
     },
     {
      "word": "yard"
@@ -16901,12 +19822,6 @@
      "word": "diamond"
     },
     {
-     "word": "dirt"
-    },
-    {
-     "word": "dust"
-    },
-    {
      "word": "earth"
     },
     {
@@ -16933,42 +19848,13 @@
      "word": "fire"
     },
     {
-     "word": "flame"
-    },
-    {
-     "word": "flaming",
-     "split": {
-      "prefix": [],
-      "root": "flam",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
      "word": "flood"
     },
     {
      "word": "forest"
     },
     {
-     "word": "gold"
-    },
-    {
      "word": "ground"
-    },
-    {
-     "word": "hill"
-    },
-    {
-     "word": "hilly",
-     "split": {
-      "prefix": [],
-      "root": "hill",
-      "suffix": [
-       "y"
-      ]
-     }
     },
     {
      "word": "ice"
@@ -17003,22 +19889,6 @@
     },
     {
      "word": "moon"
-    },
-    {
-     "word": "mountain"
-    },
-    {
-     "word": "mountainous",
-     "split": {
-      "prefix": [],
-      "root": "mountain",
-      "suffix": [
-       "ous"
-      ]
-     }
-    },
-    {
-     "word": "mud"
     },
     {
      "word": "natural",
@@ -17114,9 +19984,6 @@
      "word": "sky"
     },
     {
-     "word": "smoke"
-    },
-    {
      "word": "soil"
     },
     {
@@ -17133,9 +20000,6 @@
     },
     {
      "word": "stream"
-    },
-    {
-     "word": "sun"
     },
     {
      "word": "valley"
@@ -17164,9 +20028,6 @@
       "root": "life",
       "suffix": []
      }
-    },
-    {
-     "word": "wood"
     }
    ]
   },
@@ -17327,16 +20188,6 @@
     },
     {
      "word": "goat"
-    },
-    {
-     "word": "goldfish",
-     "split": {
-      "prefix": [
-       "gold"
-      ],
-      "root": "fish",
-      "suffix": []
-     }
     },
     {
      "word": "goose"
@@ -17533,16 +20384,6 @@
      "word": "bush"
     },
     {
-     "word": "Christmas tree",
-     "split": {
-      "prefix": [
-       "Christmas"
-      ],
-      "root": "tree",
-      "suffix": []
-     }
-    },
-    {
      "word": "cotton"
     },
     {
@@ -17583,16 +20424,6 @@
     },
     {
      "word": "plant"
-    },
-    {
-     "word": "ripen",
-     "split": {
-      "prefix": [],
-      "root": "rip",
-      "suffix": [
-       "en"
-      ]
-     }
     },
     {
      "word": "root"
@@ -17639,32 +20470,6 @@
      "word": "climate"
     },
     {
-     "word": "cloud"
-    },
-    {
-     "word": "cloudy",
-     "split": {
-      "prefix": [],
-      "root": "cloud",
-      "suffix": [
-       "y"
-      ]
-     }
-    },
-    {
-     "word": "fog"
-    },
-    {
-     "word": "foggy",
-     "split": {
-      "prefix": [],
-      "root": "fogg",
-      "suffix": [
-       "y"
-      ]
-     }
-    },
-    {
      "word": "forecast",
      "split": {
       "prefix": [
@@ -17672,16 +20477,6 @@
       ],
       "root": "cast",
       "suffix": []
-     }
-    },
-    {
-     "word": "freezing",
-     "split": {
-      "prefix": [],
-      "root": "freez",
-      "suffix": [
-       "ing"
-      ]
      }
     },
     {
@@ -17707,79 +20502,13 @@
      "word": "mist"
     },
     {
-     "word": "rain"
-    },
-    {
-     "word": "rainbow",
-     "split": {
-      "prefix": [
-       "rain"
-      ],
-      "root": "bow",
-      "suffix": []
-     }
-    },
-    {
-     "word": "rainfall",
-     "split": {
-      "prefix": [
-       "rain"
-      ],
-      "root": "fall",
-      "suffix": []
-     }
-    },
-    {
-     "word": "rainy",
-     "split": {
-      "prefix": [],
-      "root": "rain",
-      "suffix": [
-       "y"
-      ]
-     }
-    },
-    {
      "word": "shower"
     },
     {
      "word": "smog"
     },
     {
-     "word": "snow"
-    },
-    {
-     "word": "snowy",
-     "split": {
-      "prefix": [],
-      "root": "snow",
-      "suffix": [
-       "y"
-      ]
-     }
-    },
-    {
      "word": "storm"
-    },
-    {
-     "word": "sunny",
-     "split": {
-      "prefix": [],
-      "root": "sunn",
-      "suffix": [
-       "y"
-      ]
-     }
-    },
-    {
-     "word": "sunshine",
-     "split": {
-      "prefix": [
-       "sun"
-      ],
-      "root": "shine",
-      "suffix": []
-     }
     },
     {
      "word": "thunder"
@@ -17799,19 +20528,6 @@
     },
     {
      "word": "weather"
-    },
-    {
-     "word": "wind"
-    },
-    {
-     "word": "windy",
-     "split": {
-      "prefix": [],
-      "root": "wind",
-      "suffix": [
-       "y"
-      ]
-     }
     }
    ]
   },
@@ -17820,18 +20536,6 @@
    "kind": "semantic",
    "domain": "feeling",
    "words": [
-    {
-     "word": "admire",
-     "split": {
-      "prefix": [
-       "ad"
-      ],
-      "root": "mir",
-      "suffix": [
-       "e"
-      ]
-     }
-    },
     {
      "word": "adore",
      "split": {
@@ -17849,32 +20553,6 @@
     },
     {
      "word": "alarm"
-    },
-    {
-     "word": "amaze"
-    },
-    {
-     "word": "amazing",
-     "split": {
-      "prefix": [],
-      "root": "amaz",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
-     "word": "amuse"
-    },
-    {
-     "word": "amusement",
-     "split": {
-      "prefix": [],
-      "root": "amuse",
-      "suffix": [
-       "ment"
-      ]
-     }
     },
     {
      "word": "anger"
@@ -17951,23 +20629,7 @@
      "word": "calm"
     },
     {
-     "word": "care"
-    },
-    {
-     "word": "cheer"
-    },
-    {
      "word": "Cheer up"
-    },
-    {
-     "word": "cheerful",
-     "split": {
-      "prefix": [],
-      "root": "cheer",
-      "suffix": [
-       "ful"
-      ]
-     }
     },
     {
      "word": "concern",
@@ -17993,19 +20655,6 @@
     },
     {
      "word": "dear"
-    },
-    {
-     "word": "delight"
-    },
-    {
-     "word": "delighted",
-     "split": {
-      "prefix": [],
-      "root": "delight",
-      "suffix": [
-       "ed"
-      ]
-     }
     },
     {
      "word": "desire"
@@ -18035,28 +20684,6 @@
      }
     },
     {
-     "word": "disappoint",
-     "split": {
-      "prefix": [
-       "dis"
-      ],
-      "root": "appoint",
-      "suffix": []
-     }
-    },
-    {
-     "word": "disappointment",
-     "split": {
-      "prefix": [
-       "dis"
-      ],
-      "root": "appoint",
-      "suffix": [
-       "ment"
-      ]
-     }
-    },
-    {
      "word": "disgusting",
      "split": {
       "prefix": [
@@ -18079,18 +20706,6 @@
      }
     },
     {
-     "word": "disturbing",
-     "split": {
-      "prefix": [
-       "dis"
-      ],
-      "root": "turb",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
      "word": "doubt"
     },
     {
@@ -18104,16 +20719,6 @@
     },
     {
      "word": "embarrass"
-    },
-    {
-     "word": "enjoy",
-     "split": {
-      "prefix": [
-       "en"
-      ],
-      "root": "joy",
-      "suffix": []
-     }
     },
     {
      "word": "enthusiastic",
@@ -18163,19 +20768,6 @@
      "word": "fear"
     },
     {
-     "word": "feel"
-    },
-    {
-     "word": "feeling",
-     "split": {
-      "prefix": [],
-      "root": "feel",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
      "word": "fond"
     },
     {
@@ -18187,22 +20779,6 @@
       "root": "give",
       "suffix": []
      }
-    },
-    {
-     "word": "fright"
-    },
-    {
-     "word": "frighten",
-     "split": {
-      "prefix": [],
-      "root": "fright",
-      "suffix": [
-       "en"
-      ]
-     }
-    },
-    {
-     "word": "fun"
     },
     {
      "word": "glad"
@@ -18231,33 +20807,7 @@
      "word": "hate"
     },
     {
-     "word": "hope"
-    },
-    {
-     "word": "hopeful",
-     "split": {
-      "prefix": [],
-      "root": "hope",
-      "suffix": [
-       "ful"
-      ]
-     }
-    },
-    {
-     "word": "hopeless",
-     "split": {
-      "prefix": [],
-      "root": "hope",
-      "suffix": [
-       "less"
-      ]
-     }
-    },
-    {
      "word": "humour"
-    },
-    {
-     "word": "interest"
     },
     {
      "word": "joy"
@@ -18286,13 +20836,7 @@
      }
     },
     {
-     "word": "love"
-    },
-    {
      "word": "mad"
-    },
-    {
-     "word": "mercy"
     },
     {
      "word": "merry"
@@ -18335,16 +20879,6 @@
      "word": "proud"
     },
     {
-     "word": "puzzled",
-     "split": {
-      "prefix": [],
-      "root": "puzzl",
-      "suffix": [
-       "ed"
-      ]
-     }
-    },
-    {
      "word": "regret"
     },
     {
@@ -18359,19 +20893,6 @@
     },
     {
      "word": "relief"
-    },
-    {
-     "word": "sad"
-    },
-    {
-     "word": "sadness",
-     "split": {
-      "prefix": [],
-      "root": "sad",
-      "suffix": [
-       "ness"
-      ]
-     }
     },
     {
      "word": "satisfy",
@@ -18391,16 +20912,6 @@
     },
     {
      "word": "shock"
-    },
-    {
-     "word": "sleepy",
-     "split": {
-      "prefix": [],
-      "root": "sleep",
-      "suffix": [
-       "y"
-      ]
-     }
     },
     {
      "word": "smile"
@@ -18438,19 +20949,6 @@
        "ation"
       ]
      }
-    },
-    {
-     "word": "thankful",
-     "split": {
-      "prefix": [],
-      "root": "thank",
-      "suffix": [
-       "ful"
-      ]
-     }
-    },
-    {
-     "word": "thrill"
     },
     {
      "word": "trust"
@@ -18495,22 +20993,6 @@
     },
     {
      "word": "wish"
-    },
-    {
-     "word": "wonder"
-    },
-    {
-     "word": "worried",
-     "split": {
-      "prefix": [],
-      "root": "worri",
-      "suffix": [
-       "ed"
-      ]
-     }
-    },
-    {
-     "word": "worry"
     }
    ]
   },
@@ -18519,18 +21001,6 @@
    "kind": "semantic",
    "domain": "character",
    "words": [
-    {
-     "word": "admirable",
-     "split": {
-      "prefix": [
-       "ad"
-      ],
-      "root": "mir",
-      "suffix": [
-       "able"
-      ]
-     }
-    },
     {
      "word": "attitude"
     },
@@ -18544,26 +21014,6 @@
       "root": "brav",
       "suffix": [
        "ery"
-      ]
-     }
-    },
-    {
-     "word": "careful",
-     "split": {
-      "prefix": [],
-      "root": "care",
-      "suffix": [
-       "ful"
-      ]
-     }
-    },
-    {
-     "word": "careless",
-     "split": {
-      "prefix": [],
-      "root": "care",
-      "suffix": [
-       "less"
       ]
      }
     },
@@ -18641,28 +21091,6 @@
      }
     },
     {
-     "word": "foolish",
-     "split": {
-      "prefix": [],
-      "root": "fool",
-      "suffix": [
-       "ish"
-      ]
-     }
-    },
-    {
-     "word": "forgetful",
-     "split": {
-      "prefix": [
-       "for"
-      ],
-      "root": "get",
-      "suffix": [
-       "ful"
-      ]
-     }
-    },
-    {
      "word": "gentle"
     },
     {
@@ -18677,16 +21105,6 @@
     },
     {
      "word": "habit"
-    },
-    {
-     "word": "helpful",
-     "split": {
-      "prefix": [],
-      "root": "help",
-      "suffix": [
-       "ful"
-      ]
-     }
     },
     {
      "word": "honest"
@@ -18714,9 +21132,6 @@
      }
     },
     {
-     "word": "kind"
-    },
-    {
      "word": "kind-hearted",
      "split": {
       "prefix": [
@@ -18729,30 +21144,10 @@
      }
     },
     {
-     "word": "kindness",
-     "split": {
-      "prefix": [],
-      "root": "kind",
-      "suffix": [
-       "ness"
-      ]
-     }
-    },
-    {
      "word": "lazy"
     },
     {
      "word": "manner"
-    },
-    {
-     "word": "merciful",
-     "split": {
-      "prefix": [],
-      "root": "merci",
-      "suffix": [
-       "ful"
-      ]
-     }
     },
     {
      "word": "modest"
@@ -18788,16 +21183,6 @@
     },
     {
      "word": "polite"
-    },
-    {
-     "word": "reliable",
-     "split": {
-      "prefix": [],
-      "root": "reli",
-      "suffix": [
-       "able"
-      ]
-     }
     },
     {
      "word": "rude"
@@ -18867,9 +21252,6 @@
        "ed"
       ]
      }
-    },
-    {
-     "word": "wise"
     }
    ]
   },
@@ -18896,16 +21278,6 @@
     },
     {
      "word": "book"
-    },
-    {
-     "word": "bookmark",
-     "split": {
-      "prefix": [
-       "book"
-      ],
-      "root": "mark",
-      "suffix": []
-     }
     },
     {
      "word": "certificate",
@@ -18974,16 +21346,6 @@
      "word": "grammar"
     },
     {
-     "word": "headmaster",
-     "split": {
-      "prefix": [
-       "head"
-      ],
-      "root": "master",
-      "suffix": []
-     }
-    },
-    {
      "word": "headmistress",
      "split": {
       "prefix": [
@@ -18994,30 +21356,7 @@
      }
     },
     {
-     "word": "headteacher",
-     "split": {
-      "prefix": [
-       "head"
-      ],
-      "root": "teacher",
-      "suffix": []
-     }
-    },
-    {
      "word": "kindergarten"
-    },
-    {
-     "word": "learn"
-    },
-    {
-     "word": "learned",
-     "split": {
-      "prefix": [],
-      "root": "learn",
-      "suffix": [
-       "ed"
-      ]
-     }
     },
     {
      "word": "lesson"
@@ -19040,16 +21379,6 @@
       "suffix": [
        "ics"
       ]
-     }
-    },
-    {
-     "word": "notebook",
-     "split": {
-      "prefix": [
-       "note"
-      ],
-      "root": "book",
-      "suffix": []
      }
     },
     {
@@ -19090,30 +21419,7 @@
      "word": "quiz"
     },
     {
-     "word": "read"
-    },
-    {
-     "word": "reading",
-     "split": {
-      "prefix": [],
-      "root": "read",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
      "word": "school"
-    },
-    {
-     "word": "scholarship",
-     "split": {
-      "prefix": [],
-      "root": "scholar",
-      "suffix": [
-       "ship"
-      ]
-     }
     },
     {
      "word": "school-leaver",
@@ -19123,16 +21429,6 @@
       ],
       "root": "leaver",
       "suffix": []
-     }
-    },
-    {
-     "word": "spelling",
-     "split": {
-      "prefix": [],
-      "root": "spell",
-      "suffix": [
-       "ing"
-      ]
      }
     },
     {
@@ -19149,40 +21445,7 @@
      "word": "study"
     },
     {
-     "word": "teach"
-    },
-    {
-     "word": "teacher",
-     "split": {
-      "prefix": [],
-      "root": "teach",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
      "word": "test"
-    },
-    {
-     "word": "textbook",
-     "split": {
-      "prefix": [
-       "text"
-      ],
-      "root": "book",
-      "suffix": []
-     }
-    },
-    {
-     "word": "training",
-     "split": {
-      "prefix": [],
-      "root": "train",
-      "suffix": [
-       "ing"
-      ]
-     }
     },
     {
      "word": "tutor",
@@ -19256,16 +21519,6 @@
      "word": "carpenter"
     },
     {
-     "word": "cleaner",
-     "split": {
-      "prefix": [],
-      "root": "clean",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
      "word": "clerk"
     },
     {
@@ -19304,36 +21557,6 @@
      }
     },
     {
-     "word": "engineer",
-     "split": {
-      "prefix": [],
-      "root": "engine",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
-     "word": "farmer",
-     "split": {
-      "prefix": [],
-      "root": "farm",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
-     "word": "firefighter",
-     "split": {
-      "prefix": [
-       "fire"
-      ],
-      "root": "fighter",
-      "suffix": []
-     }
-    },
-    {
      "word": "greengrocer",
      "split": {
       "prefix": [
@@ -19366,19 +21589,6 @@
      }
     },
     {
-     "word": "labour"
-    },
-    {
-     "word": "labourer",
-     "split": {
-      "prefix": [],
-      "root": "labour",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
      "word": "lawyer",
      "split": {
       "prefix": [],
@@ -19399,20 +21609,7 @@
      }
     },
     {
-     "word": "manager",
-     "split": {
-      "prefix": [],
-      "root": "manag",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
      "word": "merchant"
-    },
-    {
-     "word": "office"
     },
     {
      "word": "output",
@@ -19464,16 +21661,6 @@
      "word": "retire"
     },
     {
-     "word": "sailor",
-     "split": {
-      "prefix": [],
-      "root": "sail",
-      "suffix": [
-       "or"
-      ]
-     }
-    },
-    {
      "word": "salesgirl",
      "split": {
       "prefix": [
@@ -19491,26 +21678,6 @@
       "suffix": [
        "ary"
       ]
-     }
-    },
-    {
-     "word": "shop assistant",
-     "split": {
-      "prefix": [
-       "shop"
-      ],
-      "root": "assistant",
-      "suffix": []
-     }
-    },
-    {
-     "word": "shopkeeper",
-     "split": {
-      "prefix": [
-       "shop"
-      ],
-      "root": "keeper",
-      "suffix": []
      }
     },
     {
@@ -19533,16 +21700,6 @@
      "word": "task"
     },
     {
-     "word": "typist",
-     "split": {
-      "prefix": [],
-      "root": "typ",
-      "suffix": [
-       "ist"
-      ]
-     }
-    },
-    {
      "word": "unemployment",
      "split": {
       "prefix": [
@@ -19551,16 +21708,6 @@
       "root": "employ",
       "suffix": [
        "ment"
-      ]
-     }
-    },
-    {
-     "word": "waiter",
-     "split": {
-      "prefix": [],
-      "root": "wait",
-      "suffix": [
-       "er"
       ]
      }
     },
@@ -19595,16 +21742,6 @@
    "domain": "sport",
    "words": [
     {
-     "word": "athletic",
-     "split": {
-      "prefix": [],
-      "root": "athlet",
-      "suffix": [
-       "ic"
-      ]
-     }
-    },
-    {
      "word": "athletics",
      "split": {
       "prefix": [],
@@ -19629,36 +21766,6 @@
       ],
       "root": "race",
       "suffix": []
-     }
-    },
-    {
-     "word": "boating",
-     "split": {
-      "prefix": [],
-      "root": "boat",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
-     "word": "bowling",
-     "split": {
-      "prefix": [],
-      "root": "bowl",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
-     "word": "boxing",
-     "split": {
-      "prefix": [],
-      "root": "box",
-      "suffix": [
-       "ing"
-      ]
      }
     },
     {
@@ -19749,16 +21856,6 @@
      "word": "medal"
     },
     {
-     "word": "gold medal",
-     "split": {
-      "prefix": [
-       "gold"
-      ],
-      "root": "medal",
-      "suffix": []
-     }
-    },
-    {
      "word": "Olympic"
     },
     {
@@ -19766,9 +21863,6 @@
     },
     {
      "word": "ping-pong"
-    },
-    {
-     "word": "race"
     },
     {
      "word": "record holder",
@@ -19797,46 +21891,6 @@
      "word": "rugby"
     },
     {
-     "word": "runner",
-     "split": {
-      "prefix": [],
-      "root": "runn",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
-     "word": "running",
-     "split": {
-      "prefix": [],
-      "root": "runn",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
-     "word": "sailing",
-     "split": {
-      "prefix": [],
-      "root": "sail",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
-     "word": "shooting",
-     "split": {
-      "prefix": [],
-      "root": "shoot",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
      "word": "skate"
     },
     {
@@ -19852,35 +21906,12 @@
      "word": "stadium"
     },
     {
-     "word": "swim"
-    },
-    {
-     "word": "swimming",
-     "split": {
-      "prefix": [],
-      "root": "swimm",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
      "word": "swimming pool",
      "split": {
       "prefix": [
        "swimming"
       ],
       "root": "pool",
-      "suffix": []
-     }
-    },
-    {
-     "word": "table tennis",
-     "split": {
-      "prefix": [
-       "table"
-      ],
-      "root": "tennis",
       "suffix": []
      }
     },
@@ -19931,54 +21962,7 @@
      }
     },
     {
-     "word": "airplane",
-     "split": {
-      "prefix": [
-       "air"
-      ],
-      "root": "plane",
-      "suffix": []
-     }
-    },
-    {
-     "word": "airport",
-     "split": {
-      "prefix": [
-       "air"
-      ],
-      "root": "port",
-      "suffix": []
-     }
-    },
-    {
-     "word": "arrival",
-     "split": {
-      "prefix": [
-       "ar"
-      ],
-      "root": "riv",
-      "suffix": [
-       "al"
-      ]
-     }
-    },
-    {
-     "word": "arrive",
-     "split": {
-      "prefix": [
-       "ar"
-      ],
-      "root": "riv",
-      "suffix": [
-       "e"
-      ]
-     }
-    },
-    {
      "word": "bike"
-    },
-    {
-     "word": "boat"
     },
     {
      "word": "bus"
@@ -20000,16 +21984,6 @@
      }
     },
     {
-     "word": "carrier",
-     "split": {
-      "prefix": [],
-      "root": "carri",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
      "word": "destination",
      "split": {
       "prefix": [],
@@ -20020,28 +21994,10 @@
      }
     },
     {
-     "word": "drive"
-    },
-    {
-     "word": "explore",
-     "split": {
-      "prefix": [
-       "ex"
-      ],
-      "root": "plor",
-      "suffix": [
-       "e"
-      ]
-     }
-    },
-    {
      "word": "ferry"
     },
     {
      "word": "flight"
-    },
-    {
-     "word": "guide"
     },
     {
      "word": "harbour"
@@ -20111,16 +22067,6 @@
      }
     },
     {
-     "word": "parking",
-     "split": {
-      "prefix": [],
-      "root": "park",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
      "word": "passenger"
     },
     {
@@ -20156,18 +22102,6 @@
      "word": "rail"
     },
     {
-     "word": "reservation",
-     "split": {
-      "prefix": [
-       "re"
-      ],
-      "root": "serv",
-      "suffix": [
-       "ation"
-      ]
-     }
-    },
-    {
      "word": "ride"
     },
     {
@@ -20182,19 +22116,6 @@
     },
     {
      "word": "road"
-    },
-    {
-     "word": "roundabout",
-     "split": {
-      "prefix": [
-       "round"
-      ],
-      "root": "about",
-      "suffix": []
-     }
-    },
-    {
-     "word": "sail"
     },
     {
      "word": "ship"
@@ -20223,16 +22144,6 @@
      }
     },
     {
-     "word": "spaceship",
-     "split": {
-      "prefix": [
-       "space"
-      ],
-      "root": "ship",
-      "suffix": []
-     }
-    },
-    {
      "word": "suitcase",
      "split": {
       "prefix": [
@@ -20240,16 +22151,6 @@
       ],
       "root": "case",
       "suffix": []
-     }
-    },
-    {
-     "word": "tanker",
-     "split": {
-      "prefix": [],
-      "root": "tank",
-      "suffix": [
-       "er"
-      ]
      }
     },
     {
@@ -20262,39 +22163,10 @@
      "word": "ticket"
     },
     {
-     "word": "tour"
-    },
-    {
-     "word": "tourism",
-     "split": {
-      "prefix": [],
-      "root": "tour",
-      "suffix": [
-       "ism"
-      ]
-     }
-    },
-    {
-     "word": "tourist",
-     "split": {
-      "prefix": [],
-      "root": "tour",
-      "suffix": [
-       "ist"
-      ]
-     }
-    },
-    {
      "word": "traffic"
     },
     {
-     "word": "train"
-    },
-    {
      "word": "tram"
-    },
-    {
-     "word": "travel"
     },
     {
      "word": "trip"
@@ -20350,16 +22222,6 @@
    "words": [
     {
      "word": "afford"
-    },
-    {
-     "word": "allowance",
-     "split": {
-      "prefix": [],
-      "root": "allow",
-      "suffix": [
-       "ance"
-      ]
-     }
     },
     {
      "word": "bank"
@@ -20470,30 +22332,6 @@
      "word": "earn"
     },
     {
-     "word": "expense",
-     "split": {
-      "prefix": [
-       "ex"
-      ],
-      "root": "pens",
-      "suffix": [
-       "e"
-      ]
-     }
-    },
-    {
-     "word": "expensive",
-     "split": {
-      "prefix": [
-       "ex"
-      ],
-      "root": "pens",
-      "suffix": [
-       "ive"
-      ]
-     }
-    },
-    {
      "word": "fare"
     },
     {
@@ -20517,19 +22355,6 @@
        "s"
       ]
      }
-    },
-    {
-     "word": "insurance",
-     "split": {
-      "prefix": [],
-      "root": "insur",
-      "suffix": [
-       "ance"
-      ]
-     }
-    },
-    {
-     "word": "insure"
     },
     {
      "word": "market"
@@ -20607,30 +22432,10 @@
      "word": "sell"
     },
     {
-     "word": "service-charge",
-     "split": {
-      "prefix": [
-       "service"
-      ],
-      "root": "charge",
-      "suffix": []
-     }
-    },
-    {
      "word": "spend"
     },
     {
      "word": "tax"
-    },
-    {
-     "word": "tax-free",
-     "split": {
-      "prefix": [
-       "tax"
-      ],
-      "root": "free",
-      "suffix": []
-     }
     },
     {
      "word": "taxpayer",
@@ -20649,26 +22454,10 @@
      "word": "treasure"
     },
     {
-     "word": "value"
-    },
-    {
      "word": "wage"
     },
     {
      "word": "wallet"
-    },
-    {
-     "word": "wealth"
-    },
-    {
-     "word": "wealthy",
-     "split": {
-      "prefix": [],
-      "root": "wealth",
-      "suffix": [
-       "y"
-      ]
-     }
     }
    ]
   },
@@ -20741,16 +22530,6 @@
       "root": "bureaucrat",
       "suffix": [
        "ic"
-      ]
-     }
-    },
-    {
-     "word": "burial",
-     "split": {
-      "prefix": [],
-      "root": "buri",
-      "suffix": [
-       "al"
       ]
      }
     },
@@ -20900,16 +22679,6 @@
      "word": "flag"
     },
     {
-     "word": "freedom",
-     "split": {
-      "prefix": [],
-      "root": "free",
-      "suffix": [
-       "dom"
-      ]
-     }
-    },
-    {
      "word": "funeral",
      "split": {
       "prefix": [],
@@ -20930,23 +22699,7 @@
      }
     },
     {
-     "word": "gift"
-    },
-    {
      "word": "god"
-    },
-    {
-     "word": "govern"
-    },
-    {
-     "word": "government",
-     "split": {
-      "prefix": [],
-      "root": "govern",
-      "suffix": [
-       "ment"
-      ]
-     }
     },
     {
      "word": "heaven"
@@ -21018,9 +22771,6 @@
      }
     },
     {
-     "word": "judge"
-    },
-    {
      "word": "justice",
      "split": {
       "prefix": [],
@@ -21031,30 +22781,10 @@
      }
     },
     {
-     "word": "kingdom",
-     "split": {
-      "prefix": [],
-      "root": "king",
-      "suffix": [
-       "dom"
-      ]
-     }
-    },
-    {
      "word": "law"
     },
     {
      "word": "league"
-    },
-    {
-     "word": "left-wing",
-     "split": {
-      "prefix": [
-       "left"
-      ],
-      "root": "wing",
-      "suffix": []
-     }
     },
     {
      "word": "legal",
@@ -21078,16 +22808,6 @@
       "root": "manner",
       "suffix": [
        "s"
-      ]
-     }
-    },
-    {
-     "word": "meeting",
-     "split": {
-      "prefix": [],
-      "root": "meet",
-      "suffix": [
-       "ing"
       ]
      }
     },
@@ -21121,16 +22841,6 @@
      "word": "navy"
     },
     {
-     "word": "official",
-     "split": {
-      "prefix": [],
-      "root": "offic",
-      "suffix": [
-       "ial"
-      ]
-     }
-    },
-    {
      "word": "ownership",
      "split": {
       "prefix": [],
@@ -21155,9 +22865,6 @@
      }
     },
     {
-     "word": "peace"
-    },
-    {
      "word": "police"
     },
     {
@@ -21168,26 +22875,6 @@
     },
     {
      "word": "privilege"
-    },
-    {
-     "word": "punishment",
-     "split": {
-      "prefix": [],
-      "root": "punish",
-      "suffix": [
-       "ment"
-      ]
-     }
-    },
-    {
-     "word": "racial",
-     "split": {
-      "prefix": [],
-      "root": "rac",
-      "suffix": [
-       "ial"
-      ]
-     }
     },
     {
      "word": "rank"
@@ -21243,16 +22930,6 @@
      }
     },
     {
-     "word": "right-wing",
-     "split": {
-      "prefix": [
-       "right"
-      ],
-      "root": "wing",
-      "suffix": []
-     }
-    },
-    {
      "word": "royal",
      "split": {
       "prefix": [],
@@ -21261,9 +22938,6 @@
        "al"
       ]
      }
-    },
-    {
-     "word": "rule"
     },
     {
      "word": "sacred",
@@ -21286,26 +22960,6 @@
      }
     },
     {
-     "word": "security",
-     "split": {
-      "prefix": [],
-      "root": "secur",
-      "suffix": [
-       "ity"
-      ]
-     }
-    },
-    {
-     "word": "settlement",
-     "split": {
-      "prefix": [],
-      "root": "settle",
-      "suffix": [
-       "ment"
-      ]
-     }
-    },
-    {
      "word": "slavery",
      "split": {
       "prefix": [],
@@ -21316,31 +22970,7 @@
      }
     },
     {
-     "word": "state"
-    },
-    {
      "word": "theft"
-    },
-    {
-     "word": "tradition",
-     "split": {
-      "prefix": [],
-      "root": "tradit",
-      "suffix": [
-       "ion"
-      ]
-     }
-    },
-    {
-     "word": "traditional",
-     "split": {
-      "prefix": [],
-      "root": "tradit",
-      "suffix": [
-       "ion",
-       "al"
-      ]
-     }
     },
     {
      "word": "trend"
@@ -21461,31 +23091,6 @@
      }
     },
     {
-     "word": "announce",
-     "split": {
-      "prefix": [
-       "an"
-      ],
-      "root": "nounc",
-      "suffix": [
-       "e"
-      ]
-     }
-    },
-    {
-     "word": "announcement",
-     "split": {
-      "prefix": [
-       "an"
-      ],
-      "root": "nounc",
-      "suffix": [
-       "e",
-       "ment"
-      ]
-     }
-    },
-    {
      "word": "answer"
     },
     {
@@ -21514,36 +23119,6 @@
     },
     {
      "word": "appeal"
-    },
-    {
-     "word": "Arabic",
-     "split": {
-      "prefix": [],
-      "root": "Arab",
-      "suffix": [
-       "ic"
-      ]
-     }
-    },
-    {
-     "word": "argue",
-     "split": {
-      "prefix": [],
-      "root": "argu",
-      "suffix": [
-       "e"
-      ]
-     }
-    },
-    {
-     "word": "argument",
-     "split": {
-      "prefix": [],
-      "root": "argu",
-      "suffix": [
-       "ment"
-      ]
-     }
     },
     {
      "word": "article"
@@ -21597,26 +23172,6 @@
     },
     {
      "word": "chat"
-    },
-    {
-     "word": "cheers",
-     "split": {
-      "prefix": [],
-      "root": "cheer",
-      "suffix": [
-       "s"
-      ]
-     }
-    },
-    {
-     "word": "Christmas card",
-     "split": {
-      "prefix": [
-       "Christmas"
-      ],
-      "root": "card",
-      "suffix": []
-     }
     },
     {
      "word": "clarify",
@@ -21685,9 +23240,6 @@
        "ion"
       ]
      }
-    },
-    {
-     "word": "consult"
     },
     {
      "word": "convey"
@@ -21877,43 +23429,10 @@
      "word": "good-bye"
     },
     {
-     "word": "greet"
-    },
-    {
-     "word": "greeting",
-     "split": {
-      "prefix": [],
-      "root": "greet",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
      "word": "guarantee"
     },
     {
-     "word": "guidance",
-     "split": {
-      "prefix": [],
-      "root": "guid",
-      "suffix": [
-       "ance"
-      ]
-     }
-    },
-    {
      "word": "ha"
-    },
-    {
-     "word": "handwriting",
-     "split": {
-      "prefix": [
-       "hand"
-      ],
-      "root": "writing",
-      "suffix": []
-     }
     },
     {
      "word": "hello"
@@ -21941,19 +23460,6 @@
      }
     },
     {
-     "word": "invitation",
-     "split": {
-      "prefix": [],
-      "root": "invit",
-      "suffix": [
-       "ation"
-      ]
-     }
-    },
-    {
-     "word": "invite"
-    },
-    {
      "word": "joke"
     },
     {
@@ -21973,19 +23479,6 @@
     },
     {
      "word": "mark"
-    },
-    {
-     "word": "mean"
-    },
-    {
-     "word": "meaning",
-     "split": {
-      "prefix": [],
-      "root": "mean",
-      "suffix": [
-       "ing"
-      ]
-     }
     },
     {
      "word": "media",
@@ -22024,16 +23517,6 @@
      }
     },
     {
-     "word": "mobile phone",
-     "split": {
-      "prefix": [
-       "mobile"
-      ],
-      "root": "phone",
-      "suffix": []
-     }
-    },
-    {
      "word": "motto"
     },
     {
@@ -22046,16 +23529,6 @@
      "word": "negotiate"
     },
     {
-     "word": "news",
-     "split": {
-      "prefix": [],
-      "root": "new",
-      "suffix": [
-       "s"
-      ]
-     }
-    },
-    {
      "word": "newspaper",
      "split": {
       "prefix": [
@@ -22064,9 +23537,6 @@
       "root": "paper",
       "suffix": []
      }
-    },
-    {
-     "word": "noise"
     },
     {
      "word": "note"
@@ -22118,9 +23588,6 @@
      "word": "phrase"
     },
     {
-     "word": "post"
-    },
-    {
      "word": "postcard",
      "split": {
       "prefix": [
@@ -22141,40 +23608,7 @@
      }
     },
     {
-     "word": "poster",
-     "split": {
-      "prefix": [],
-      "root": "post",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
      "word": "praise"
-    },
-    {
-     "word": "prayer",
-     "split": {
-      "prefix": [],
-      "root": "pray",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
-     "word": "print"
-    },
-    {
-     "word": "printing",
-     "split": {
-      "prefix": [],
-      "root": "print",
-      "suffix": [
-       "ing"
-      ]
-     }
     },
     {
      "word": "pronounce",
@@ -22232,26 +23666,6 @@
      }
     },
     {
-     "word": "record",
-     "split": {
-      "prefix": [
-       "re"
-      ],
-      "root": "cord",
-      "suffix": []
-     }
-    },
-    {
-     "word": "refusal",
-     "split": {
-      "prefix": [],
-      "root": "refus",
-      "suffix": [
-       "al"
-      ]
-     }
-    },
-    {
      "word": "register"
     },
     {
@@ -22291,19 +23705,6 @@
      "word": "salute"
     },
     {
-     "word": "say"
-    },
-    {
-     "word": "saying",
-     "split": {
-      "prefix": [],
-      "root": "say",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
      "word": "scold"
     },
     {
@@ -22335,20 +23736,7 @@
      "word": "speech"
     },
     {
-     "word": "spell"
-    },
-    {
      "word": "stamp"
-    },
-    {
-     "word": "statement",
-     "split": {
-      "prefix": [],
-      "root": "state",
-      "suffix": [
-       "ment"
-      ]
-     }
     },
     {
      "word": "story"
@@ -22401,9 +23789,6 @@
      "word": "text"
     },
     {
-     "word": "thank"
-    },
-    {
      "word": "title"
     },
     {
@@ -22421,16 +23806,6 @@
     },
     {
      "word": "video"
-    },
-    {
-     "word": "videophone",
-     "split": {
-      "prefix": [
-       "video"
-      ],
-      "root": "phone",
-      "suffix": []
-     }
     },
     {
      "word": "vocabulary",
@@ -22518,9 +23893,6 @@
        "ure"
       ]
      }
-    },
-    {
-     "word": "art"
     },
     {
      "word": "ballet"
@@ -22646,46 +24018,7 @@
      "word": "museum"
     },
     {
-     "word": "music"
-    },
-    {
-     "word": "musical",
-     "split": {
-      "prefix": [],
-      "root": "music",
-      "suffix": [
-       "al"
-      ]
-     }
-    },
-    {
-     "word": "novel"
-    },
-    {
      "word": "opera"
-    },
-    {
-     "word": "paint"
-    },
-    {
-     "word": "painting",
-     "split": {
-      "prefix": [],
-      "root": "paint",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
-     "word": "performance",
-     "split": {
-      "prefix": [],
-      "root": "perform",
-      "suffix": [
-       "ance"
-      ]
-     }
     },
     {
      "word": "photo"
@@ -22720,9 +24053,6 @@
      }
     },
     {
-     "word": "sing"
-    },
-    {
      "word": "song"
     },
     {
@@ -22753,20 +24083,7 @@
      "word": "theatre"
     },
     {
-     "word": "thriller",
-     "split": {
-      "prefix": [],
-      "root": "thrill",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
      "word": "tune"
-    },
-    {
-     "word": "violin"
     }
    ]
   },
@@ -22856,19 +24173,6 @@
      "word": "clone"
     },
     {
-     "word": "cube"
-    },
-    {
-     "word": "cubic",
-     "split": {
-      "prefix": [],
-      "root": "cub",
-      "suffix": [
-       "ic"
-      ]
-     }
-    },
-    {
      "word": "data"
     },
     {
@@ -22903,28 +24207,6 @@
       "suffix": [
        "ide"
       ]
-     }
-    },
-    {
-     "word": "discovery",
-     "split": {
-      "prefix": [
-       "dis"
-      ],
-      "root": "cover",
-      "suffix": [
-       "y"
-      ]
-     }
-    },
-    {
-     "word": "download",
-     "split": {
-      "prefix": [
-       "down"
-      ],
-      "root": "load",
-      "suffix": []
      }
     },
     {
@@ -23318,12 +24600,6 @@
      "word": "bomb"
     },
     {
-     "word": "bowl"
-    },
-    {
-     "word": "box"
-    },
-    {
      "word": "brake"
     },
     {
@@ -23394,16 +24670,6 @@
      }
     },
     {
-     "word": "cooker",
-     "split": {
-      "prefix": [],
-      "root": "cook",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
      "word": "cordless",
      "split": {
       "prefix": [],
@@ -23435,19 +24701,6 @@
      "word": "DVD"
     },
     {
-     "word": "engine"
-    },
-    {
-     "word": "equipment",
-     "split": {
-      "prefix": [],
-      "root": "equip",
-      "suffix": [
-       "ment"
-      ]
-     }
-    },
-    {
      "word": "fan"
     },
     {
@@ -23470,16 +24723,6 @@
     },
     {
      "word": "handle"
-    },
-    {
-     "word": "handtruck",
-     "split": {
-      "prefix": [
-       "hand"
-      ],
-      "root": "truck",
-      "suffix": []
-     }
     },
     {
      "word": "hook"
@@ -23550,16 +24793,6 @@
      "word": "net"
     },
     {
-     "word": "opener",
-     "split": {
-      "prefix": [],
-      "root": "open",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
      "word": "package",
      "split": {
       "prefix": [],
@@ -23607,16 +24840,6 @@
      "word": "pole"
     },
     {
-     "word": "printer",
-     "split": {
-      "prefix": [],
-      "root": "print",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
      "word": "pump"
     },
     {
@@ -23630,29 +24853,7 @@
      }
     },
     {
-     "word": "recorder",
-     "split": {
-      "prefix": [
-       "re"
-      ],
-      "root": "cord",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
      "word": "robot"
-    },
-    {
-     "word": "roller",
-     "split": {
-      "prefix": [],
-      "root": "roll",
-      "suffix": [
-       "er"
-      ]
-     }
     },
     {
      "word": "rope"
@@ -23662,16 +24863,6 @@
      "split": {
       "prefix": [],
       "root": "rubb",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
-     "word": "ruler",
-     "split": {
-      "prefix": [],
-      "root": "rul",
       "suffix": [
        "er"
       ]
@@ -23708,16 +24899,6 @@
      }
     },
     {
-     "word": "shaver",
-     "split": {
-      "prefix": [],
-      "root": "shav",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
      "word": "socket"
     },
     {
@@ -23727,20 +24908,7 @@
      "word": "spear"
     },
     {
-     "word": "spoon"
-    },
-    {
      "word": "stick"
-    },
-    {
-     "word": "stopwatch",
-     "split": {
-      "prefix": [
-       "stop"
-      ],
-      "root": "watch",
-      "suffix": []
-     }
     },
     {
      "word": "string"
@@ -23760,9 +24928,6 @@
        "et"
       ]
      }
-    },
-    {
-     "word": "tank"
     },
     {
      "word": "tap"
@@ -23926,18 +25091,6 @@
      }
     },
     {
-     "word": "appearance",
-     "split": {
-      "prefix": [
-       "ap"
-      ],
-      "root": "pear",
-      "suffix": [
-       "ance"
-      ]
-     }
-    },
-    {
      "word": "appropriate",
      "split": {
       "prefix": [
@@ -24020,33 +25173,7 @@
      }
     },
     {
-     "word": "bad"
-    },
-    {
-     "word": "badly",
-     "split": {
-      "prefix": [],
-      "root": "bad",
-      "suffix": [
-       "ly"
-      ]
-     }
-    },
-    {
      "word": "bare"
-    },
-    {
-     "word": "beautiful",
-     "split": {
-      "prefix": [],
-      "root": "beauti",
-      "suffix": [
-       "ful"
-      ]
-     }
-    },
-    {
-     "word": "beauty"
     },
     {
      "word": "bent"
@@ -24101,51 +25228,12 @@
      "word": "busy"
     },
     {
-     "word": "certain"
-    },
-    {
-     "word": "challenging",
-     "split": {
-      "prefix": [],
-      "root": "challeng",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
-     "word": "changeable",
-     "split": {
-      "prefix": [],
-      "root": "change",
-      "suffix": [
-       "able"
-      ]
-     }
-    },
-    {
      "word": "characteristic",
      "split": {
       "prefix": [],
       "root": "character",
       "suffix": [
        "istic"
-      ]
-     }
-    },
-    {
-     "word": "clean"
-    },
-    {
-     "word": "clear"
-    },
-    {
-     "word": "clearly",
-     "split": {
-      "prefix": [],
-      "root": "clear",
-      "suffix": [
-       "ly"
       ]
      }
     },
@@ -24260,53 +25348,7 @@
      }
     },
     {
-     "word": "crowded",
-     "split": {
-      "prefix": [],
-      "root": "crowd",
-      "suffix": [
-       "ed"
-      ]
-     }
-    },
-    {
      "word": "damp"
-    },
-    {
-     "word": "dangerous",
-     "split": {
-      "prefix": [],
-      "root": "danger",
-      "suffix": [
-       "ous"
-      ]
-     }
-    },
-    {
-     "word": "dark"
-    },
-    {
-     "word": "darkness",
-     "split": {
-      "prefix": [],
-      "root": "dark",
-      "suffix": [
-       "ness"
-      ]
-     }
-    },
-    {
-     "word": "deep"
-    },
-    {
-     "word": "deeply",
-     "split": {
-      "prefix": [],
-      "root": "deep",
-      "suffix": [
-       "ly"
-      ]
-     }
     },
     {
      "word": "delicate"
@@ -24322,9 +25364,6 @@
      }
     },
     {
-     "word": "difficult"
-    },
-    {
      "word": "dignity",
      "split": {
       "prefix": [],
@@ -24335,43 +25374,10 @@
      }
     },
     {
-     "word": "dirty",
-     "split": {
-      "prefix": [],
-      "root": "dirt",
-      "suffix": [
-       "y"
-      ]
-     }
-    },
-    {
      "word": "dot"
     },
     {
-     "word": "drier",
-     "split": {
-      "prefix": [],
-      "root": "dri",
-      "suffix": [
-       "er"
-      ]
-     }
-    },
-    {
-     "word": "dry"
-    },
-    {
      "word": "dull"
-    },
-    {
-     "word": "dusty",
-     "split": {
-      "prefix": [],
-      "root": "dust",
-      "suffix": [
-       "y"
-      ]
-     }
     },
     {
      "word": "Dynamic",
@@ -24395,18 +25401,6 @@
       "root": "erg",
       "suffix": [
        "etic"
-      ]
-     }
-    },
-    {
-     "word": "enjoyable",
-     "split": {
-      "prefix": [
-       "en"
-      ],
-      "root": "joy",
-      "suffix": [
-       "able"
       ]
      }
     },
@@ -24454,19 +25448,6 @@
      }
     },
     {
-     "word": "extreme"
-    },
-    {
-     "word": "extremely",
-     "split": {
-      "prefix": [],
-      "root": "extreme",
-      "suffix": [
-       "ly"
-      ]
-     }
-    },
-    {
      "word": "fair"
     },
     {
@@ -24503,26 +25484,10 @@
      }
     },
     {
-     "word": "fast"
-    },
-    {
      "word": "fierce"
     },
     {
      "word": "fine"
-    },
-    {
-     "word": "firm"
-    },
-    {
-     "word": "firmly",
-     "split": {
-      "prefix": [],
-      "root": "firm",
-      "suffix": [
-       "ly"
-      ]
-     }
     },
     {
      "word": "fit"
@@ -24561,9 +25526,6 @@
      }
     },
     {
-     "word": "free"
-    },
-    {
      "word": "fresh"
     },
     {
@@ -24580,49 +25542,6 @@
      }
     },
     {
-     "word": "funny",
-     "split": {
-      "prefix": [],
-      "root": "funn",
-      "suffix": [
-       "y"
-      ]
-     }
-    },
-    {
-     "word": "gifted",
-     "split": {
-      "prefix": [],
-      "root": "gift",
-      "suffix": [
-       "ed"
-      ]
-     }
-    },
-    {
-     "word": "golden",
-     "split": {
-      "prefix": [],
-      "root": "gold",
-      "suffix": [
-       "en"
-      ]
-     }
-    },
-    {
-     "word": "good"
-    },
-    {
-     "word": "goodness",
-     "split": {
-      "prefix": [],
-      "root": "good",
-      "suffix": [
-       "ness"
-      ]
-     }
-    },
-    {
      "word": "grand"
     },
     {
@@ -24633,42 +25552,6 @@
     },
     {
      "word": "grey"
-    },
-    {
-     "word": "hard"
-    },
-    {
-     "word": "harmful",
-     "split": {
-      "prefix": [],
-      "root": "harm",
-      "suffix": [
-       "ful"
-      ]
-     }
-    },
-    {
-     "word": "harmless",
-     "split": {
-      "prefix": [],
-      "root": "harm",
-      "suffix": [
-       "less"
-      ]
-     }
-    },
-    {
-     "word": "heavy"
-    },
-    {
-     "word": "heavily",
-     "split": {
-      "prefix": [],
-      "root": "heav",
-      "suffix": [
-       "ily"
-      ]
-     }
     },
     {
      "word": "high"
@@ -24700,16 +25583,6 @@
      }
     },
     {
-     "word": "interesting",
-     "split": {
-      "prefix": [],
-      "root": "interest",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
      "word": "junk"
     },
     {
@@ -24717,16 +25590,6 @@
     },
     {
      "word": "large"
-    },
-    {
-     "word": "leading",
-     "split": {
-      "prefix": [],
-      "root": "lead",
-      "suffix": [
-       "ing"
-      ]
-     }
     },
     {
      "word": "length",
@@ -24751,46 +25614,10 @@
      "word": "loose"
     },
     {
-     "word": "loud"
-    },
-    {
-     "word": "loudly",
-     "split": {
-      "prefix": [],
-      "root": "loud",
-      "suffix": [
-       "ly"
-      ]
-     }
-    },
-    {
-     "word": "lovely",
-     "split": {
-      "prefix": [],
-      "root": "love",
-      "suffix": [
-       "ly"
-      ]
-     }
-    },
-    {
      "word": "low"
     },
     {
-     "word": "lucky",
-     "split": {
-      "prefix": [],
-      "root": "luck",
-      "suffix": [
-       "y"
-      ]
-     }
-    },
-    {
      "word": "main"
-    },
-    {
-     "word": "major"
     },
     {
      "word": "man-made",
@@ -24806,30 +25633,7 @@
      "word": "mature"
     },
     {
-     "word": "mess"
-    },
-    {
-     "word": "messy",
-     "split": {
-      "prefix": [],
-      "root": "mess",
-      "suffix": [
-       "y"
-      ]
-     }
-    },
-    {
      "word": "mild"
-    },
-    {
-     "word": "muddy",
-     "split": {
-      "prefix": [],
-      "root": "mudd",
-      "suffix": [
-       "y"
-      ]
-     }
     },
     {
      "word": "narrow"
@@ -24839,9 +25643,6 @@
     },
     {
      "word": "necessary"
-    },
-    {
-     "word": "new"
     },
     {
      "word": "nice"
@@ -24854,16 +25655,6 @@
       "suffix": [
        "i",
        "ly"
-      ]
-     }
-    },
-    {
-     "word": "noisy",
-     "split": {
-      "prefix": [],
-      "root": "nois",
-      "suffix": [
-       "y"
       ]
      }
     },
@@ -24955,41 +25746,10 @@
      "word": "particular"
     },
     {
-     "word": "peaceful",
-     "split": {
-      "prefix": [],
-      "root": "peace",
-      "suffix": [
-       "ful"
-      ]
-     }
-    },
-    {
      "word": "pink"
     },
     {
      "word": "plain"
-    },
-    {
-     "word": "powerful",
-     "split": {
-      "prefix": [],
-      "root": "power",
-      "suffix": [
-       "ful"
-      ]
-     }
-    },
-    {
-     "word": "practical",
-     "split": {
-      "prefix": [],
-      "root": "pract",
-      "suffix": [
-       "ic",
-       "al"
-      ]
-     }
     },
     {
      "word": "precise",
@@ -25033,19 +25793,6 @@
       "root": "priv",
       "suffix": [
        "ate"
-      ]
-     }
-    },
-    {
-     "word": "proper"
-    },
-    {
-     "word": "properly",
-     "split": {
-      "prefix": [],
-      "root": "proper",
-      "suffix": [
-       "ly"
       ]
      }
     },
@@ -25098,16 +25845,6 @@
     },
     {
      "word": "real"
-    },
-    {
-     "word": "reasonable",
-     "split": {
-      "prefix": [],
-      "root": "reason",
-      "suffix": [
-       "able"
-      ]
-     }
     },
     {
      "word": "red"
@@ -25176,20 +25913,7 @@
      "word": "round"
     },
     {
-     "word": "safe"
-    },
-    {
      "word": "same"
-    },
-    {
-     "word": "secure",
-     "split": {
-      "prefix": [],
-      "root": "secur",
-      "suffix": [
-       "e"
-      ]
-     }
     },
     {
      "word": "severe"
@@ -25202,12 +25926,6 @@
     },
     {
      "word": "shape"
-    },
-    {
-     "word": "sharp"
-    },
-    {
-     "word": "short"
     },
     {
      "word": "shortcoming",
@@ -25233,19 +25951,6 @@
      "word": "similar"
     },
     {
-     "word": "simple"
-    },
-    {
-     "word": "simply",
-     "split": {
-      "prefix": [],
-      "root": "simpl",
-      "suffix": [
-       "y"
-      ]
-     }
-    },
-    {
      "word": "size"
     },
     {
@@ -25262,16 +25967,6 @@
     },
     {
      "word": "smart"
-    },
-    {
-     "word": "smelly",
-     "split": {
-      "prefix": [],
-      "root": "smell",
-      "suffix": [
-       "y"
-      ]
-     }
     },
     {
      "word": "smooth"
@@ -25292,19 +25987,6 @@
       "root": "splend",
       "suffix": [
        "id"
-      ]
-     }
-    },
-    {
-     "word": "stain"
-    },
-    {
-     "word": "stainless",
-     "split": {
-      "prefix": [],
-      "root": "stain",
-      "suffix": [
-       "less"
       ]
      }
     },
@@ -25334,19 +26016,6 @@
      }
     },
     {
-     "word": "strange"
-    },
-    {
-     "word": "strength",
-     "split": {
-      "prefix": [],
-      "root": "streng",
-      "suffix": [
-       "th"
-      ]
-     }
-    },
-    {
      "word": "strict"
     },
     {
@@ -25364,16 +26033,6 @@
     },
     {
      "word": "sudden"
-    },
-    {
-     "word": "suitable",
-     "split": {
-      "prefix": [],
-      "root": "suit",
-      "suffix": [
-       "able"
-      ]
-     }
     },
     {
      "word": "super"
@@ -25420,16 +26079,6 @@
      "word": "tall"
     },
     {
-     "word": "tasteless",
-     "split": {
-      "prefix": [],
-      "root": "taste",
-      "suffix": [
-       "less"
-      ]
-     }
-    },
-    {
      "word": "tentative",
      "split": {
       "prefix": [],
@@ -25464,16 +26113,6 @@
       "root": "tire",
       "suffix": [
        "some"
-      ]
-     }
-    },
-    {
-     "word": "totally",
-     "split": {
-      "prefix": [],
-      "root": "total",
-      "suffix": [
-       "ly"
       ]
      }
     },
@@ -25674,16 +26313,6 @@
      }
     },
     {
-     "word": "valuable",
-     "split": {
-      "prefix": [],
-      "root": "valu",
-      "suffix": [
-       "able"
-      ]
-     }
-    },
-    {
      "word": "various",
      "split": {
       "prefix": [],
@@ -25720,19 +26349,6 @@
      }
     },
     {
-     "word": "weak"
-    },
-    {
-     "word": "weakness",
-     "split": {
-      "prefix": [],
-      "root": "weak",
-      "suffix": [
-       "ness"
-      ]
-     }
-    },
-    {
      "word": "well"
     },
     {
@@ -25758,46 +26374,6 @@
      "word": "wide"
     },
     {
-     "word": "widespread",
-     "split": {
-      "prefix": [
-       "wide"
-      ],
-      "root": "spread",
-      "suffix": []
-     }
-    },
-    {
-     "word": "wisdom",
-     "split": {
-      "prefix": [],
-      "root": "wis",
-      "suffix": [
-       "dom"
-      ]
-     }
-    },
-    {
-     "word": "wonderful",
-     "split": {
-      "prefix": [],
-      "root": "wonder",
-      "suffix": [
-       "ful"
-      ]
-     }
-    },
-    {
-     "word": "wooden",
-     "split": {
-      "prefix": [],
-      "root": "wood",
-      "suffix": [
-       "en"
-      ]
-     }
-    },
-    {
      "word": "world-famous",
      "split": {
       "prefix": [
@@ -25815,39 +26391,6 @@
     },
     {
      "word": "worst"
-    },
-    {
-     "word": "worth"
-    },
-    {
-     "word": "worthless",
-     "split": {
-      "prefix": [],
-      "root": "worth",
-      "suffix": [
-       "less"
-      ]
-     }
-    },
-    {
-     "word": "worthwhile",
-     "split": {
-      "prefix": [
-       "worth"
-      ],
-      "root": "while",
-      "suffix": []
-     }
-    },
-    {
-     "word": "worthy",
-     "split": {
-      "prefix": [],
-      "root": "worth",
-      "suffix": [
-       "y"
-      ]
-     }
     },
     {
      "word": "wrinkle"
@@ -25934,19 +26477,6 @@
      }
     },
     {
-     "word": "achieve"
-    },
-    {
-     "word": "achievement",
-     "split": {
-      "prefix": [],
-      "root": "achieve",
-      "suffix": [
-       "ment"
-      ]
-     }
-    },
-    {
      "word": "acquire",
      "split": {
       "prefix": [
@@ -25972,50 +26502,6 @@
     },
     {
      "word": "act"
-    },
-    {
-     "word": "adapt",
-     "split": {
-      "prefix": [
-       "ad"
-      ],
-      "root": "apt",
-      "suffix": []
-     }
-    },
-    {
-     "word": "adaptation",
-     "split": {
-      "prefix": [
-       "ad"
-      ],
-      "root": "apt",
-      "suffix": [
-       "ation"
-      ]
-     }
-    },
-    {
-     "word": "adjust",
-     "split": {
-      "prefix": [
-       "ad"
-      ],
-      "root": "just",
-      "suffix": []
-     }
-    },
-    {
-     "word": "adjustment",
-     "split": {
-      "prefix": [
-       "ad"
-      ],
-      "root": "just",
-      "suffix": [
-       "ment"
-      ]
-     }
     },
     {
      "word": "adopt",
@@ -26049,9 +26535,6 @@
      }
     },
     {
-     "word": "allow"
-    },
-    {
      "word": "analyze",
      "split": {
       "prefix": [
@@ -26061,16 +26544,6 @@
       "suffix": [
        "e"
       ]
-     }
-    },
-    {
-     "word": "appear",
-     "split": {
-      "prefix": [
-       "ap"
-      ],
-      "root": "pear",
-      "suffix": []
      }
     },
     {
@@ -26101,28 +26574,6 @@
       ],
       "root": "rise",
       "suffix": []
-     }
-    },
-    {
-     "word": "arrange",
-     "split": {
-      "prefix": [
-       "ar"
-      ],
-      "root": "range",
-      "suffix": []
-     }
-    },
-    {
-     "word": "arrangement",
-     "split": {
-      "prefix": [
-       "ar"
-      ],
-      "root": "range",
-      "suffix": [
-       "ment"
-      ]
      }
     },
     {
@@ -26179,9 +26630,6 @@
     },
     {
      "word": "beat"
-    },
-    {
-     "word": "begin"
     },
     {
      "word": "behave",
@@ -26260,13 +26708,7 @@
      "word": "burst"
     },
     {
-     "word": "bury"
-    },
-    {
      "word": "cancel"
-    },
-    {
-     "word": "carry"
     },
     {
      "word": "carve"
@@ -26286,12 +26728,6 @@
        "ate"
       ]
      }
-    },
-    {
-     "word": "challenge"
-    },
-    {
-     "word": "change"
     },
     {
      "word": "cheat"
@@ -26404,9 +26840,6 @@
      }
     },
     {
-     "word": "consider"
-    },
-    {
      "word": "contribute",
      "split": {
       "prefix": [
@@ -26463,9 +26896,6 @@
        "ate"
       ]
      }
-    },
-    {
-     "word": "cross"
     },
     {
      "word": "cry"
@@ -26544,9 +26974,6 @@
      "word": "deliver"
     },
     {
-     "word": "develop"
-    },
-    {
      "word": "devote",
      "split": {
       "prefix": [
@@ -26571,16 +26998,6 @@
        "dis"
       ],
       "root": "appear",
-      "suffix": []
-     }
-    },
-    {
-     "word": "discover",
-     "split": {
-      "prefix": [
-       "dis"
-      ],
-      "root": "cover",
       "suffix": []
      }
     },
@@ -26616,16 +27033,6 @@
       "suffix": [
        "e"
       ]
-     }
-    },
-    {
-     "word": "disturb",
-     "split": {
-      "prefix": [
-       "dis"
-      ],
-      "root": "turb",
-      "suffix": []
      }
     },
     {
@@ -26681,9 +27088,6 @@
        "y"
       ]
      }
-    },
-    {
-     "word": "equip"
     },
     {
      "word": "escape"
@@ -26748,20 +27152,7 @@
      "word": "fall"
     },
     {
-     "word": "fasten",
-     "split": {
-      "prefix": [],
-      "root": "fast",
-      "suffix": [
-       "en"
-      ]
-     }
-    },
-    {
      "word": "fetch"
-    },
-    {
-     "word": "fight"
     },
     {
      "word": "fill"
@@ -26801,39 +27192,10 @@
      "word": "fold"
     },
     {
-     "word": "follow"
-    },
-    {
      "word": "force"
     },
     {
-     "word": "found"
-    },
-    {
-     "word": "founding",
-     "split": {
-      "prefix": [],
-      "root": "found",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
-     "word": "freeze"
-    },
-    {
      "word": "gain"
-    },
-    {
-     "word": "gardening",
-     "split": {
-      "prefix": [],
-      "root": "garden",
-      "suffix": [
-       "ing"
-      ]
-     }
     },
     {
      "word": "gather"
@@ -26869,9 +27231,6 @@
      "word": "hang"
     },
     {
-     "word": "help"
-    },
-    {
      "word": "hide"
     },
     {
@@ -26888,9 +27247,6 @@
     },
     {
      "word": "hug"
-    },
-    {
-     "word": "hunt"
     },
     {
      "word": "hurry"
@@ -26985,9 +27341,6 @@
      "word": "jump"
     },
     {
-     "word": "keep"
-    },
-    {
      "word": "kick"
     },
     {
@@ -27004,9 +27357,6 @@
     },
     {
      "word": "lay"
-    },
-    {
-     "word": "lead"
     },
     {
      "word": "leak"
@@ -27039,19 +27389,10 @@
      "word": "look"
     },
     {
-     "word": "lose"
-    },
-    {
      "word": "make"
     },
     {
-     "word": "manage"
-    },
-    {
      "word": "march"
-    },
-    {
-     "word": "meet"
     },
     {
      "word": "mend"
@@ -27104,32 +27445,6 @@
      }
     },
     {
-     "word": "open"
-    },
-    {
-     "word": "opening",
-     "split": {
-      "prefix": [],
-      "root": "open",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
-     "word": "overlook",
-     "split": {
-      "prefix": [
-       "over"
-      ],
-      "root": "look",
-      "suffix": []
-     }
-    },
-    {
-     "word": "own"
-    },
-    {
      "word": "pace"
     },
     {
@@ -27142,13 +27457,7 @@
      "word": "pause"
     },
     {
-     "word": "perform"
-    },
-    {
      "word": "pick"
-    },
-    {
-     "word": "play"
     },
     {
      "word": "polish"
@@ -27158,12 +27467,6 @@
     },
     {
      "word": "pour"
-    },
-    {
-     "word": "practice"
-    },
-    {
-     "word": "pray"
     },
     {
      "word": "preserve",
@@ -27192,9 +27495,6 @@
     },
     {
      "word": "pull"
-    },
-    {
-     "word": "punish"
     },
     {
      "word": "push"
@@ -27267,9 +27567,6 @@
      }
     },
     {
-     "word": "refuse"
-    },
-    {
      "word": "remain",
      "split": {
       "prefix": [
@@ -27281,18 +27578,6 @@
     },
     {
      "word": "rescue"
-    },
-    {
-     "word": "reserve",
-     "split": {
-      "prefix": [
-       "re"
-      ],
-      "root": "serv",
-      "suffix": [
-       "e"
-      ]
-     }
     },
     {
      "word": "return",
@@ -27324,9 +27609,6 @@
      "word": "rob"
     },
     {
-     "word": "roll"
-    },
-    {
      "word": "rot"
     },
     {
@@ -27344,9 +27626,6 @@
     },
     {
      "word": "ruin"
-    },
-    {
-     "word": "run"
     },
     {
      "word": "rush"
@@ -27382,9 +27661,6 @@
      "word": "set"
     },
     {
-     "word": "settle"
-    },
-    {
      "word": "sew"
     },
     {
@@ -27394,23 +27670,7 @@
      "word": "share"
     },
     {
-     "word": "sharpen",
-     "split": {
-      "prefix": [],
-      "root": "sharp",
-      "suffix": [
-       "en"
-      ]
-     }
-    },
-    {
-     "word": "shave"
-    },
-    {
      "word": "shine"
-    },
-    {
-     "word": "shoot"
     },
     {
      "word": "shot"
@@ -27442,19 +27702,6 @@
     },
     {
      "word": "sit"
-    },
-    {
-     "word": "skip"
-    },
-    {
-     "word": "skipping",
-     "split": {
-      "prefix": [],
-      "root": "skipp",
-      "suffix": [
-       "ing"
-      ]
-     }
     },
     {
      "word": "slide"
@@ -27505,17 +27752,6 @@
      "word": "stop"
     },
     {
-     "word": "strengthen",
-     "split": {
-      "prefix": [],
-      "root": "streng",
-      "suffix": [
-       "th",
-       "en"
-      ]
-     }
-    },
-    {
      "word": "strike"
     },
     {
@@ -27533,9 +27769,6 @@
       "root": "ply",
       "suffix": []
      }
-    },
-    {
-     "word": "surround"
     },
     {
      "word": "swallow"
@@ -27572,16 +27805,10 @@
      "word": "tend"
     },
     {
-     "word": "think"
-    },
-    {
      "word": "throw"
     },
     {
      "word": "tick"
-    },
-    {
-     "word": "tire"
     },
     {
      "word": "tolerate",
@@ -27597,55 +27824,13 @@
      "word": "touch"
     },
     {
-     "word": "treat"
-    },
-    {
      "word": "tremble"
-    },
-    {
-     "word": "trial",
-     "split": {
-      "prefix": [],
-      "root": "tri",
-      "suffix": [
-       "al"
-      ]
-     }
     },
     {
      "word": "trick"
     },
     {
-     "word": "trooping",
-     "split": {
-      "prefix": [],
-      "root": "troop",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
-     "word": "try"
-    },
-    {
-     "word": "turn"
-    },
-    {
-     "word": "turning",
-     "split": {
-      "prefix": [],
-      "root": "turn",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
      "word": "twist"
-    },
-    {
-     "word": "understand"
     },
     {
      "word": "undo",
@@ -27694,9 +27879,6 @@
      "word": "wag"
     },
     {
-     "word": "wait"
-    },
-    {
      "word": "wake"
     },
     {
@@ -27718,9 +27900,6 @@
      "word": "weigh"
     },
     {
-     "word": "win"
-    },
-    {
      "word": "wipe"
     },
     {
@@ -27728,9 +27907,6 @@
     },
     {
      "word": "yawn"
-    },
-    {
-     "word": "zip"
     },
     {
      "word": "zoom"
@@ -27850,19 +28026,6 @@
      "word": "he"
     },
     {
-     "word": "her"
-    },
-    {
-     "word": "hers",
-     "split": {
-      "prefix": [],
-      "root": "her",
-      "suffix": [
-       "s"
-      ]
-     }
-    },
-    {
      "word": "how"
     },
     {
@@ -27973,19 +28136,6 @@
      "word": "ought"
     },
     {
-     "word": "our"
-    },
-    {
-     "word": "ours",
-     "split": {
-      "prefix": [],
-      "root": "our",
-      "suffix": [
-       "s"
-      ]
-     }
-    },
-    {
      "word": "over"
     },
     {
@@ -27993,16 +28143,6 @@
     },
     {
      "word": "role"
-    },
-    {
-     "word": "self-service",
-     "split": {
-      "prefix": [
-       "self"
-      ],
-      "root": "service",
-      "suffix": []
-     }
     },
     {
      "word": "shall"
@@ -28037,19 +28177,6 @@
     },
     {
      "word": "the"
-    },
-    {
-     "word": "their"
-    },
-    {
-     "word": "theirs",
-     "split": {
-      "prefix": [],
-      "root": "their",
-      "suffix": [
-       "s"
-      ]
-     }
     },
     {
      "word": "them"
@@ -28178,19 +28305,6 @@
     },
     {
      "word": "would"
-    },
-    {
-     "word": "your"
-    },
-    {
-     "word": "yours",
-     "split": {
-      "prefix": [],
-      "root": "your",
-      "suffix": [
-       "s"
-      ]
-     }
     }
    ]
   },
@@ -28282,16 +28396,6 @@
      "word": "bond"
     },
     {
-     "word": "breakthrough",
-     "split": {
-      "prefix": [
-       "break"
-      ],
-      "root": "through",
-      "suffix": []
-     }
-    },
-    {
      "word": "burden"
     },
     {
@@ -28316,16 +28420,6 @@
       "root": "caut",
       "suffix": [
        "ion"
-      ]
-     }
-    },
-    {
-     "word": "certainly",
-     "split": {
-      "prefix": [],
-      "root": "certain",
-      "suffix": [
-       "ly"
       ]
      }
     },
@@ -28363,23 +28457,10 @@
      }
     },
     {
-     "word": "consideration",
-     "split": {
-      "prefix": [],
-      "root": "consider",
-      "suffix": [
-       "ation"
-      ]
-     }
-    },
-    {
      "word": "criterion"
     },
     {
      "word": "cycle"
-    },
-    {
-     "word": "danger"
     },
     {
      "word": "decision",
@@ -28390,26 +28471,6 @@
       "root": "cis",
       "suffix": [
        "ion"
-      ]
-     }
-    },
-    {
-     "word": "development",
-     "split": {
-      "prefix": [],
-      "root": "develop",
-      "suffix": [
-       "ment"
-      ]
-     }
-    },
-    {
-     "word": "difficulty",
-     "split": {
-      "prefix": [],
-      "root": "difficult",
-      "suffix": [
-       "y"
       ]
      }
     },
@@ -28532,16 +28593,6 @@
      }
     },
     {
-     "word": "forget",
-     "split": {
-      "prefix": [
-       "for"
-      ],
-      "root": "get",
-      "suffix": []
-     }
-    },
-    {
      "word": "form"
     },
     {
@@ -28557,16 +28608,6 @@
       "root": "grow",
       "suffix": [
        "th"
-      ]
-     }
-    },
-    {
-     "word": "hardship",
-     "split": {
-      "prefix": [],
-      "root": "hard",
-      "suffix": [
-       "ship"
       ]
      }
     },
@@ -28595,16 +28636,6 @@
      }
     },
     {
-     "word": "judgement",
-     "split": {
-      "prefix": [],
-      "root": "judge",
-      "suffix": [
-       "ment"
-      ]
-     }
-    },
-    {
      "word": "know"
     },
     {
@@ -28629,44 +28660,7 @@
      "word": "link"
     },
     {
-     "word": "loss"
-    },
-    {
-     "word": "luck"
-    },
-    {
      "word": "magic"
-    },
-    {
-     "word": "means",
-     "split": {
-      "prefix": [],
-      "root": "mean",
-      "suffix": [
-       "s"
-      ]
-     }
-    },
-    {
-     "word": "mental",
-     "split": {
-      "prefix": [],
-      "root": "ment",
-      "suffix": [
-       "al"
-      ]
-     }
-    },
-    {
-     "word": "mentally",
-     "split": {
-      "prefix": [],
-      "root": "ment",
-      "suffix": [
-       "al",
-       "ly"
-      ]
-     }
     },
     {
      "word": "merely",
@@ -28686,16 +28680,6 @@
     },
     {
      "word": "model"
-    },
-    {
-     "word": "nearly",
-     "split": {
-      "prefix": [],
-      "root": "near",
-      "suffix": [
-       "ly"
-      ]
-     }
     },
     {
      "word": "need"
@@ -28741,9 +28725,6 @@
      "word": "point"
     },
     {
-     "word": "power"
-    },
-    {
      "word": "principle"
     },
     {
@@ -28765,16 +28746,10 @@
      }
     },
     {
-     "word": "puzzle"
-    },
-    {
      "word": "range"
     },
     {
      "word": "rather"
-    },
-    {
-     "word": "reason"
     },
     {
      "word": "recognise",
@@ -28787,9 +28762,6 @@
        "ise"
       ]
      }
-    },
-    {
-     "word": "rely"
     },
     {
      "word": "remember"
@@ -28899,16 +28871,6 @@
      "word": "thing"
     },
     {
-     "word": "thinking",
-     "split": {
-      "prefix": [],
-      "root": "think",
-      "suffix": [
-       "ing"
-      ]
-     }
-    },
-    {
      "word": "thought"
     },
     {
@@ -28916,19 +28878,6 @@
     },
     {
      "word": "trouble"
-    },
-    {
-     "word": "type"
-    },
-    {
-     "word": "understanding",
-     "split": {
-      "prefix": [],
-      "root": "understand",
-      "suffix": [
-       "ing"
-      ]
-     }
     },
     {
      "word": "variety",

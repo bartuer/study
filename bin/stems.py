@@ -591,6 +591,128 @@ def cmd_piles(a):
     return 0
 
 
+# ---- owner 2026-11-30T00:12Z: raise root-combination coverage from ~21 % toward ~50 %.
+# Measured on the 3849-word bank: root piles (>= 3) 794 (20.6 %); root families >= 2 -> 1188 (30.9 %); adding
+# DERIVATIONAL families (a base word + its suffix forms, both in the list: care/careful/careless) -> ~44 %; adding
+# COMPOUNDS that share a part (airport/passport, blackboard/keyboard) -> ~47 %.  The suffix rule over-matches
+# (measured sample: can>canal, car>carry, dig>digest, statue>status, off>offer, let>letter, corn>corner, fine>finance),
+# so every candidate pair is VERIFIED by the LLM (same partition check as C.2) and cached in stem-splits.json under
+# "_family" = {base: verdict}.  Output: extra piles kind "family" (base + suffix forms) and "compound" (shared part),
+# appended to data/stem-taxonomy.json after the root piles; their words leave the semantic piles.  Root piles and
+# their consumers (rootmap, next.py --pile filter kind == "root") are unchanged.
+SUFFIXES = ["ation", "ition", "tion", "sion", "ment", "ness", "less", "ship", "hood", "able", "ible", "ance", "ence", "ful",
+            "ous", "ive", "ist", "ism", "ity", "ize", "ise", "ish", "dom", "ial", "al", "ic", "ly", "er", "or", "en", "ty",
+            "y", "ant", "ent", "ing", "ed", "est", "s", "es"]
+FAMILY_PROMPT = """Each line is BASE -> CANDIDATE derived words (English, Chinese gaokao list).  Keep a candidate only if it is a
+real derivation of the BASE word in today's English and keeps its meaning (care -> careful YES; can -> canal NO; car -> carry
+NO; dig -> digest NO; let -> letter NO; statue -> status NO; fine -> finance NO).
+Return one JSON object per line: {{"base": "...", "keep": ["..."], "drop": ["..."]}} -- keep + drop = exactly the candidates.
+{rows}"""
+COMPOUND_PROMPT = """Each line is a PART followed by English compound words that contain it as a whole word.  Keep a compound only
+if the part keeps its everyday meaning inside it (air -> airport YES; pass -> passport YES; man -> manner NO; car -> career NO).
+Return one JSON object per line: {{"part": "...", "keep": ["..."], "drop": ["..."]}} -- keep + drop = exactly the words.
+{rows}"""
+
+
+def derive_candidates(words):
+    """base -> sorted derived words, both in the list (suffix rule incl. e-drop, doubled consonant, y->i)."""
+    ws = {w.lower(): w for w in words if w.isalpha()}
+    out = {}
+    for lw, w in ws.items():
+        for suf in SUFFIXES:
+            if not lw.endswith(suf) or len(lw) - len(suf) < 3:
+                continue
+            b = lw[:-len(suf)]
+            for cand in (b, b + "e", b[:-1] if len(b) > 3 and b[-1] == b[-2] else None, b[:-1] + "y" if b.endswith("i") else None):
+                if cand and cand in ws and cand != lw:
+                    out.setdefault(ws[cand], set()).add(w)
+                    break
+            else:
+                continue
+            break
+    return {b: sorted(v) for b, v in out.items()}
+
+
+def compound_candidates(cache, words):
+    ws = {w.lower(): w for w in words}
+    out = {}
+    for w in words:
+        sp = cache.get(w) or {}
+        parts = (sp.get("prefix") or []) + [sp.get("root") or ""]
+        if len(parts) == 2 and all(p.lower() in ws for p in parts) and norm("".join(parts)) == norm(w):
+            for p in parts:
+                out.setdefault(ws[p.lower()], set()).add(w)
+    return {p: sorted(v) for p, v in out.items() if len(v) >= 2}
+
+
+def _verify(cands, key, prompt, cache_key, cache):
+    """LLM keep/drop per candidate group; cached in cache["_meta"][cache_key][key] so reruns are free."""
+    meta = cache.setdefault("_meta", {}).setdefault(cache_key, {})
+    todo = [(b, ws) for b, ws in cands.items() if meta.get(b, {}).get("cands") != ws]
+    def run(chunk):
+        rows = "\n".join(f"{b} -> {', '.join(ws)}" for b, ws in chunk)
+        try:
+            return jsonl(llm(prompt.format(rows=rows), "low"))
+        except Exception as e:                               # noqa: BLE001 -- unverified groups retried next run
+            print(f"{cache_key}: {e}", file=sys.stderr)
+            return []
+    chunks = [todo[i:i + 40] for i in range(0, len(todo), 40)]
+    with ThreadPoolExecutor(4) as ex:
+        for chunk, res in zip(chunks, ex.map(run, chunks)):
+            got = {o.get(key): o for o in res if isinstance(o, dict)}
+            for b, ws in chunk:
+                o = got.get(b)
+                if not o:
+                    continue
+                keep, drop = set(map(str, o.get("keep") or [])), set(map(str, o.get("drop") or []))
+                if keep | drop == set(ws) and not keep & drop:  # must partition, else retry later
+                    meta[b] = {"cands": ws, "keep": sorted(keep)}
+    return {b: meta[b]["keep"] for b in cands if b in meta and meta[b].get("cands") == cands[b]}
+
+
+def cmd_families(a):
+    """kind family/compound piles from the words NOT in a root pile; rewrites data/stem-taxonomy.json."""
+    doc = json.loads(TAXO.read_text(encoding="utf-8"))
+    cache = json.loads(SPLITS.read_text(encoding="utf-8"))
+    root_piles = [p for p in doc["piles"] if p["kind"] == "root"]
+    in_root = {w["word"] for p in root_piles for w in p["words"]}
+    bank = [r["word"] for r in json.loads(BANK.read_text(encoding="utf-8"))["words"]]
+    free = [w for w in bank if w not in in_root]
+    fam = _verify({b: ws for b, ws in derive_candidates(bank).items() if b not in in_root or any(x not in in_root for x in ws)},
+                  "base", FAMILY_PROMPT, "family", cache)
+    SPLITS.write_text(json.dumps(cache, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    taken, fam_piles = set(in_root), []
+    for b in sorted(fam, key=lambda b: (-len(fam[b]), b)):
+        ws = [w for w in [b] + fam[b] if w not in taken]
+        if len(ws) < 2:
+            continue
+        rows = [{"word": w, "base": b} for w in ws]
+        fam_piles.append({"id": "fam:" + b, "kind": "family", "root": b, "words": rows})
+        taken.update(ws)
+    comp = _verify(compound_candidates(cache, [w for w in bank if w not in taken] + [w for w in bank]), "part", COMPOUND_PROMPT, "compound", cache)
+    SPLITS.write_text(json.dumps(cache, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    comp_piles = []
+    for p in sorted(comp, key=lambda p: (-len(comp[p]), p)):
+        ws = [w for w in comp[p] if w not in taken]
+        if len(ws) < 2:
+            continue
+        comp_piles.append({"id": "cmp:" + p, "kind": "compound", "root": p, "words": [{"word": w, "part": p} for w in ws]})
+        taken.update(ws)
+    sem = [dict(p, words=[w for w in p["words"] if w["word"] not in taken]) for p in doc["piles"] if p["kind"] == "semantic"]
+    sem = [p for p in sem if p["words"]]
+    doc["piles"] = root_piles + fam_piles + comp_piles + sem
+    n = len(bank); c = doc["count"]
+    c.update({"piles": len(doc["piles"]), "family_piles": len(fam_piles), "compound_piles": len(comp_piles),
+              "family_words": sum(len(p["words"]) for p in fam_piles), "compound_words": sum(len(p["words"]) for p in comp_piles),
+              "semantic_piles": len(sem), "words": sum(len(p["words"]) for p in doc["piles"])})
+    c["combination_words"] = c["root_pile_words"] + c["family_words"] + c["compound_words"]
+    c["combination_coverage"] = round(c["combination_words"] / n, 3)
+    doc["source"]["rule_family"] = "family pile = a base word + its LLM-verified suffix derivations (both in the list), not in a root pile; compound pile = >= 2 LLM-verified compounds sharing a whole-word part"
+    TAXO.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps({k: c[k] for k in ("root_pile_words", "family_words", "compound_words", "combination_words", "combination_coverage", "piles")}))
+    return 0
+
+
 def review_error(path=REVIEW):
     """Read the C.3 review table: rows '| n | word | split | pile | ok|wrong | ...'."""
     if not Path(path).exists():
@@ -705,6 +827,7 @@ def main():
     sp.add_argument("--effort", default="medium")
     sp.add_argument("--only", help="comma list: redo just these words")
     sub.add_parser("piles", help="C.2 splits -> data/stem-taxonomy.json")
+    sub.add_parser("families", help="owner 11-30 00:12Z: + verified derivational-family and compound piles (coverage toward 50 pct)")
     ck = sub.add_parser("check", help="C gate")
     ck.add_argument("path", nargs="?", default=str(TAXO))
     sm = sub.add_parser("sample", help="C.3 review sample rows")
@@ -714,7 +837,7 @@ def main():
     rm.add_argument("--out", default=str(ROOT / "lab" / "rootmap.html"))
     a = ap.parse_args()
     if a.cmd != "bank":
-        return {"split": cmd_split, "piles": cmd_piles, "check": cmd_check, "sample": cmd_sample,
+        return {"split": cmd_split, "piles": cmd_piles, "families": cmd_families, "check": cmd_check, "sample": cmd_sample,
                 "rootmap": cmd_rootmap}[a.cmd](a)
     src = read_src(a.src or fetch_src())
     if a.check:

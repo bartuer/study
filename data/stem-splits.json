@@ -44023,5 +44023,4118 @@
 "root_meaning": "village",
 "domain": "people",
 "_try": 2
+},
+"_meta": {
+"family": {
+"achieve": {
+"cands": [
+"achievement"
+],
+"keep": [
+"achievement"
+]
+},
+"act": {
+"cands": [
+"active",
+"actor"
+],
+"keep": [
+"active",
+"actor"
+]
+},
+"adapt": {
+"cands": [
+"adaptation"
+],
+"keep": [
+"adaptation"
+]
+},
+"add": {
+"cands": [
+"addition"
+],
+"keep": [
+"addition"
+]
+},
+"adjust": {
+"cands": [
+"adjustment"
+],
+"keep": [
+"adjustment"
+]
+},
+"admire": {
+"cands": [
+"admirable"
+],
+"keep": [
+"admirable"
+]
+},
+"agree": {
+"cands": [
+"agreement"
+],
+"keep": [
+"agreement"
+]
+},
+"aid": {
+"cands": [
+"AIDS"
+],
+"keep": []
+},
+"alcohol": {
+"cands": [
+"alcoholic"
+],
+"keep": [
+"alcoholic"
+]
+},
+"allow": {
+"cands": [
+"allowance"
+],
+"keep": [
+"allowance"
+]
+},
+"amaze": {
+"cands": [
+"amazing"
+],
+"keep": [
+"amazing"
+]
+},
+"amuse": {
+"cands": [
+"amusement"
+],
+"keep": [
+"amusement"
+]
+},
+"announce": {
+"cands": [
+"announcement"
+],
+"keep": [
+"announcement"
+]
+},
+"appear": {
+"cands": [
+"appearance"
+],
+"keep": [
+"appearance"
+]
+},
+"apple": {
+"cands": [
+"apply"
+],
+"keep": []
+},
+"Arab": {
+"cands": [
+"Arabic"
+],
+"keep": [
+"Arabic"
+]
+},
+"argue": {
+"cands": [
+"argument"
+],
+"keep": [
+"argument"
+]
+},
+"arm": {
+"cands": [
+"army"
+],
+"keep": []
+},
+"arrange": {
+"cands": [
+"arrangement"
+],
+"keep": [
+"arrangement"
+]
+},
+"arrive": {
+"cands": [
+"arrival"
+],
+"keep": [
+"arrival"
+]
+},
+"art": {
+"cands": [
+"artist"
+],
+"keep": [
+"artist"
+]
+},
+"athlete": {
+"cands": [
+"athletic"
+],
+"keep": [
+"athletic"
+]
+},
+"athletic": {
+"cands": [
+"athletics"
+],
+"keep": [
+"athletics"
+]
+},
+"author": {
+"cands": [
+"authority"
+],
+"keep": []
+},
+"bad": {
+"cands": [
+"badly"
+],
+"keep": [
+"badly"
+]
+},
+"base": {
+"cands": [
+"basement",
+"basic"
+],
+"keep": [
+"basement",
+"basic"
+]
+},
+"beauty": {
+"cands": [
+"beautiful"
+],
+"keep": [
+"beautiful"
+]
+},
+"begin": {
+"cands": [
+"beginning"
+],
+"keep": [
+"beginning"
+]
+},
+"bell": {
+"cands": [
+"belly"
+],
+"keep": []
+},
+"bit": {
+"cands": [
+"bitter"
+],
+"keep": []
+},
+"boat": {
+"cands": [
+"boating"
+],
+"keep": [
+"boating"
+]
+},
+"bowl": {
+"cands": [
+"bowling"
+],
+"keep": [
+"bowling"
+]
+},
+"box": {
+"cands": [
+"boxing"
+],
+"keep": [
+"boxing"
+]
+},
+"breath": {
+"cands": [
+"breathless"
+],
+"keep": [
+"breathless"
+]
+},
+"brother": {
+"cands": [
+"brotherhood"
+],
+"keep": [
+"brotherhood"
+]
+},
+"build": {
+"cands": [
+"building"
+],
+"keep": [
+"building"
+]
+},
+"bury": {
+"cands": [
+"burial"
+],
+"keep": [
+"burial"
+]
+},
+"busy": {
+"cands": [
+"business"
+],
+"keep": []
+},
+"bus": {
+"cands": [
+"busy"
+],
+"keep": []
+},
+"but": {
+"cands": [
+"butter"
+],
+"keep": []
+},
+"can": {
+"cands": [
+"canal"
+],
+"keep": []
+},
+"cap": {
+"cands": [
+"caption"
+],
+"keep": []
+},
+"care": {
+"cands": [
+"careful",
+"careless"
+],
+"keep": [
+"careful",
+"careless"
+]
+},
+"carry": {
+"cands": [
+"carrier"
+],
+"keep": [
+"carrier"
+]
+},
+"car": {
+"cands": [
+"carry"
+],
+"keep": []
+},
+"cat": {
+"cands": [
+"cater"
+],
+"keep": []
+},
+"centre": {
+"cands": [
+"central"
+],
+"keep": [
+"central"
+]
+},
+"certain": {
+"cands": [
+"certainly"
+],
+"keep": [
+"certainly"
+]
+},
+"challenge": {
+"cands": [
+"challenging"
+],
+"keep": [
+"challenging"
+]
+},
+"change": {
+"cands": [
+"changeable"
+],
+"keep": [
+"changeable"
+]
+},
+"cheer": {
+"cands": [
+"cheerful",
+"cheers"
+],
+"keep": [
+"cheerful",
+"cheers"
+]
+},
+"chick": {
+"cands": [
+"chicken"
+],
+"keep": []
+},
+"child": {
+"cands": [
+"childhood"
+],
+"keep": [
+"childhood"
+]
+},
+"class": {
+"cands": [
+"classic"
+],
+"keep": []
+},
+"clean": {
+"cands": [
+"cleaner"
+],
+"keep": [
+"cleaner"
+]
+},
+"clear": {
+"cands": [
+"clearly"
+],
+"keep": [
+"clearly"
+]
+},
+"cloth": {
+"cands": [
+"clothes",
+"clothing"
+],
+"keep": [
+"clothes",
+"clothing"
+]
+},
+"cloud": {
+"cands": [
+"cloudy"
+],
+"keep": [
+"cloudy"
+]
+},
+"come": {
+"cands": [
+"comment"
+],
+"keep": []
+},
+"confident": {
+"cands": [
+"confidential"
+],
+"keep": []
+},
+"consider": {
+"cands": [
+"consideration"
+],
+"keep": [
+"consideration"
+]
+},
+"consult": {
+"cands": [
+"consultant"
+],
+"keep": [
+"consultant"
+]
+},
+"cook": {
+"cands": [
+"cooker"
+],
+"keep": [
+"cooker"
+]
+},
+"corn": {
+"cands": [
+"corner"
+],
+"keep": []
+},
+"count": {
+"cands": [
+"counter"
+],
+"keep": [
+"counter"
+]
+},
+"cross": {
+"cands": [
+"crossing"
+],
+"keep": [
+"crossing"
+]
+},
+"crowd": {
+"cands": [
+"crowded"
+],
+"keep": [
+"crowded"
+]
+},
+"cube": {
+"cands": [
+"cubic"
+],
+"keep": [
+"cubic"
+]
+},
+"custom": {
+"cands": [
+"customer",
+"customs"
+],
+"keep": [
+"customer",
+"customs"
+]
+},
+"cycle": {
+"cands": [
+"cyclist"
+],
+"keep": [
+"cyclist"
+]
+},
+"day": {
+"cands": [
+"daily"
+],
+"keep": [
+"daily"
+]
+},
+"danger": {
+"cands": [
+"dangerous"
+],
+"keep": [
+"dangerous"
+]
+},
+"dark": {
+"cands": [
+"darkness"
+],
+"keep": [
+"darkness"
+]
+},
+"deep": {
+"cands": [
+"deeply"
+],
+"keep": [
+"deeply"
+]
+},
+"delight": {
+"cands": [
+"delighted"
+],
+"keep": [
+"delighted"
+]
+},
+"develop": {
+"cands": [
+"development"
+],
+"keep": [
+"development"
+]
+},
+"difficult": {
+"cands": [
+"difficulty"
+],
+"keep": [
+"difficulty"
+]
+},
+"dig": {
+"cands": [
+"digest"
+],
+"keep": []
+},
+"dirt": {
+"cands": [
+"dirty"
+],
+"keep": [
+"dirty"
+]
+},
+"disappoint": {
+"cands": [
+"disappointment"
+],
+"keep": [
+"disappointment"
+]
+},
+"discover": {
+"cands": [
+"discovery"
+],
+"keep": [
+"discovery"
+]
+},
+"disturb": {
+"cands": [
+"disturbing"
+],
+"keep": [
+"disturbing"
+]
+},
+"draw": {
+"cands": [
+"drawer",
+"drawing"
+],
+"keep": [
+"drawer",
+"drawing"
+]
+},
+"dry": {
+"cands": [
+"drier"
+],
+"keep": [
+"drier"
+]
+},
+"drive": {
+"cands": [
+"driver"
+],
+"keep": [
+"driver"
+]
+},
+"dust": {
+"cands": [
+"dusty"
+],
+"keep": [
+"dusty"
+]
+},
+"ear": {
+"cands": [
+"early"
+],
+"keep": []
+},
+"east": {
+"cands": [
+"Easter"
+],
+"keep": []
+},
+"ease": {
+"cands": [
+"easy"
+],
+"keep": [
+"easy"
+]
+},
+"eight": {
+"cands": [
+"eighty"
+],
+"keep": [
+"eighty"
+]
+},
+"end": {
+"cands": [
+"ending",
+"endless"
+],
+"keep": [
+"ending",
+"endless"
+]
+},
+"engine": {
+"cands": [
+"engineer"
+],
+"keep": [
+"engineer"
+]
+},
+"enjoy": {
+"cands": [
+"enjoyable"
+],
+"keep": [
+"enjoyable"
+]
+},
+"equip": {
+"cands": [
+"equipment"
+],
+"keep": [
+"equipment"
+]
+},
+"even": {
+"cands": [
+"evening"
+],
+"keep": []
+},
+"ever": {
+"cands": [
+"every"
+],
+"keep": []
+},
+"expense": {
+"cands": [
+"expensive"
+],
+"keep": [
+"expensive"
+]
+},
+"explore": {
+"cands": [
+"explorer"
+],
+"keep": [
+"explorer"
+]
+},
+"extreme": {
+"cands": [
+"extremely"
+],
+"keep": [
+"extremely"
+]
+},
+"face": {
+"cands": [
+"facial"
+],
+"keep": [
+"facial"
+]
+},
+"fair": {
+"cands": [
+"fairly",
+"fairness"
+],
+"keep": [
+"fairly",
+"fairness"
+]
+},
+"farm": {
+"cands": [
+"farmer"
+],
+"keep": [
+"farmer"
+]
+},
+"fast": {
+"cands": [
+"fasten"
+],
+"keep": [
+"fasten"
+]
+},
+"feel": {
+"cands": [
+"feeling"
+],
+"keep": [
+"feeling"
+]
+},
+"fight": {
+"cands": [
+"fighter"
+],
+"keep": [
+"fighter"
+]
+},
+"fine": {
+"cands": [
+"final",
+"finance",
+"finish"
+],
+"keep": []
+},
+"firm": {
+"cands": [
+"firmly"
+],
+"keep": [
+"firmly"
+]
+},
+"flame": {
+"cands": [
+"flaming"
+],
+"keep": [
+"flaming"
+]
+},
+"flow": {
+"cands": [
+"flower"
+],
+"keep": []
+},
+"flu": {
+"cands": [
+"fluent"
+],
+"keep": []
+},
+"fog": {
+"cands": [
+"foggy"
+],
+"keep": [
+"foggy"
+]
+},
+"follow": {
+"cands": [
+"following"
+],
+"keep": [
+"following"
+]
+},
+"fool": {
+"cands": [
+"foolish"
+],
+"keep": [
+"foolish"
+]
+},
+"foreign": {
+"cands": [
+"foreigner"
+],
+"keep": [
+"foreigner"
+]
+},
+"for": {
+"cands": [
+"forest",
+"forty"
+],
+"keep": []
+},
+"forget": {
+"cands": [
+"forgetful"
+],
+"keep": [
+"forgetful"
+]
+},
+"form": {
+"cands": [
+"former"
+],
+"keep": []
+},
+"found": {
+"cands": [
+"founding"
+],
+"keep": [
+"founding"
+]
+},
+"free": {
+"cands": [
+"freedom"
+],
+"keep": [
+"freedom"
+]
+},
+"freeze": {
+"cands": [
+"freezing"
+],
+"keep": [
+"freezing"
+]
+},
+"fry": {
+"cands": [
+"fried"
+],
+"keep": [
+"fried"
+]
+},
+"friend": {
+"cands": [
+"friendly",
+"friendship"
+],
+"keep": [
+"friendly",
+"friendship"
+]
+},
+"fright": {
+"cands": [
+"frighten"
+],
+"keep": [
+"frighten"
+]
+},
+"fun": {
+"cands": [
+"funny"
+],
+"keep": [
+"funny"
+]
+},
+"garden": {
+"cands": [
+"gardening"
+],
+"keep": [
+"gardening"
+]
+},
+"German": {
+"cands": [
+"Germany"
+],
+"keep": []
+},
+"gift": {
+"cands": [
+"gifted"
+],
+"keep": [
+"gifted"
+]
+},
+"gold": {
+"cands": [
+"golden"
+],
+"keep": [
+"golden"
+]
+},
+"good": {
+"cands": [
+"goodness",
+"goods"
+],
+"keep": [
+"goodness"
+]
+},
+"govern": {
+"cands": [
+"government"
+],
+"keep": [
+"government"
+]
+},
+"greet": {
+"cands": [
+"greeting"
+],
+"keep": [
+"greeting"
+]
+},
+"guide": {
+"cands": [
+"guidance"
+],
+"keep": [
+"guidance"
+]
+},
+"ham": {
+"cands": [
+"hammer"
+],
+"keep": []
+},
+"hand": {
+"cands": [
+"handful",
+"handy"
+],
+"keep": [
+"handful",
+"handy"
+]
+},
+"hard": {
+"cands": [
+"hardly",
+"hardship"
+],
+"keep": [
+"hardship"
+]
+},
+"harm": {
+"cands": [
+"harmful",
+"harmless"
+],
+"keep": [
+"harmful",
+"harmless"
+]
+},
+"health": {
+"cands": [
+"healthy"
+],
+"keep": [
+"healthy"
+]
+},
+"hear": {
+"cands": [
+"hearing"
+],
+"keep": [
+"hearing"
+]
+},
+"heavy": {
+"cands": [
+"heavily"
+],
+"keep": [
+"heavily"
+]
+},
+"help": {
+"cands": [
+"helpful"
+],
+"keep": [
+"helpful"
+]
+},
+"her": {
+"cands": [
+"hers"
+],
+"keep": [
+"hers"
+]
+},
+"hill": {
+"cands": [
+"hilly"
+],
+"keep": [
+"hilly"
+]
+},
+"hole": {
+"cands": [
+"holy"
+],
+"keep": []
+},
+"hope": {
+"cands": [
+"hopeful",
+"hopeless"
+],
+"keep": [
+"hopeful",
+"hopeless"
+]
+},
+"hunt": {
+"cands": [
+"hunter"
+],
+"keep": [
+"hunter"
+]
+},
+"ill": {
+"cands": [
+"illness"
+],
+"keep": [
+"illness"
+]
+},
+"immediate": {
+"cands": [
+"immediately"
+],
+"keep": [
+"immediately"
+]
+},
+"injure": {
+"cands": [
+"injury"
+],
+"keep": [
+"injury"
+]
+},
+"insure": {
+"cands": [
+"insurance"
+],
+"keep": [
+"insurance"
+]
+},
+"interest": {
+"cands": [
+"interesting"
+],
+"keep": [
+"interesting"
+]
+},
+"invite": {
+"cands": [
+"invitation"
+],
+"keep": [
+"invitation"
+]
+},
+"judge": {
+"cands": [
+"judgement"
+],
+"keep": [
+"judgement"
+]
+},
+"juice": {
+"cands": [
+"juicy"
+],
+"keep": [
+"juicy"
+]
+},
+"keep": {
+"cands": [
+"keeper"
+],
+"keep": [
+"keeper"
+]
+},
+"kind": {
+"cands": [
+"kindness"
+],
+"keep": [
+"kindness"
+]
+},
+"king": {
+"cands": [
+"kingdom"
+],
+"keep": [
+"kingdom"
+]
+},
+"labour": {
+"cands": [
+"labourer"
+],
+"keep": [
+"labourer"
+]
+},
+"late": {
+"cands": [
+"lately",
+"later",
+"latest"
+],
+"keep": [
+"lately",
+"later",
+"latest"
+]
+},
+"lead": {
+"cands": [
+"leader",
+"leading"
+],
+"keep": [
+"leader",
+"leading"
+]
+},
+"learn": {
+"cands": [
+"learned"
+],
+"keep": [
+"learned"
+]
+},
+"leg": {
+"cands": [
+"legal"
+],
+"keep": []
+},
+"let": {
+"cands": [
+"letter"
+],
+"keep": []
+},
+"like": {
+"cands": [
+"likely"
+],
+"keep": [
+"likely"
+]
+},
+"list": {
+"cands": [
+"listen"
+],
+"keep": []
+},
+"live": {
+"cands": [
+"lively",
+"living"
+],
+"keep": [
+"lively",
+"living"
+]
+},
+"lose": {
+"cands": [
+"loss"
+],
+"keep": [
+"loss"
+]
+},
+"loud": {
+"cands": [
+"loudly"
+],
+"keep": [
+"loudly"
+]
+},
+"love": {
+"cands": [
+"lovely"
+],
+"keep": [
+"lovely"
+]
+},
+"luck": {
+"cands": [
+"lucky"
+],
+"keep": [
+"lucky"
+]
+},
+"major": {
+"cands": [
+"majority"
+],
+"keep": [
+"majority"
+]
+},
+"manage": {
+"cands": [
+"manager"
+],
+"keep": [
+"manager"
+]
+},
+"man": {
+"cands": [
+"manner",
+"many"
+],
+"keep": []
+},
+"marry": {
+"cands": [
+"married"
+],
+"keep": [
+"married"
+]
+},
+"mat": {
+"cands": [
+"matter"
+],
+"keep": []
+},
+"mean": {
+"cands": [
+"meaning",
+"means"
+],
+"keep": [
+"meaning",
+"means"
+]
+},
+"meet": {
+"cands": [
+"meeting"
+],
+"keep": [
+"meeting"
+]
+},
+"mental": {
+"cands": [
+"mentally"
+],
+"keep": [
+"mentally"
+]
+},
+"mercy": {
+"cands": [
+"merciful"
+],
+"keep": [
+"merciful"
+]
+},
+"mess": {
+"cands": [
+"messy"
+],
+"keep": [
+"messy"
+]
+},
+"Mom": {
+"cands": [
+"moment",
+"mommy"
+],
+"keep": [
+"mommy"
+]
+},
+"more": {
+"cands": [
+"moral"
+],
+"keep": []
+},
+"mountain": {
+"cands": [
+"mountainous"
+],
+"keep": [
+"mountainous"
+]
+},
+"mouth": {
+"cands": [
+"mouthful"
+],
+"keep": [
+"mouthful"
+]
+},
+"mud": {
+"cands": [
+"muddy"
+],
+"keep": [
+"muddy"
+]
+},
+"music": {
+"cands": [
+"musical"
+],
+"keep": [
+"musical"
+]
+},
+"nature": {
+"cands": [
+"natural"
+],
+"keep": [
+"natural"
+]
+},
+"near": {
+"cands": [
+"nearly"
+],
+"keep": [
+"nearly"
+]
+},
+"neighbour": {
+"cands": [
+"neighbourhood"
+],
+"keep": [
+"neighbourhood"
+]
+},
+"new": {
+"cands": [
+"news"
+],
+"keep": [
+"news"
+]
+},
+"nine": {
+"cands": [
+"ninety"
+],
+"keep": [
+"ninety"
+]
+},
+"noisy": {
+"cands": [
+"noisily"
+],
+"keep": [
+"noisily"
+]
+},
+"noise": {
+"cands": [
+"noisy"
+],
+"keep": [
+"noisy"
+]
+},
+"novel": {
+"cands": [
+"novelist"
+],
+"keep": [
+"novelist"
+]
+},
+"numb": {
+"cands": [
+"number"
+],
+"keep": []
+},
+"nurse": {
+"cands": [
+"nursing"
+],
+"keep": [
+"nursing"
+]
+},
+"off": {
+"cands": [
+"offence",
+"offer"
+],
+"keep": []
+},
+"office": {
+"cands": [
+"officer",
+"official"
+],
+"keep": [
+"officer",
+"official"
+]
+},
+"open": {
+"cands": [
+"opener",
+"opening"
+],
+"keep": [
+"opener",
+"opening"
+]
+},
+"opera": {
+"cands": [
+"operation"
+],
+"keep": []
+},
+"organ": {
+"cands": [
+"organise"
+],
+"keep": []
+},
+"our": {
+"cands": [
+"ours"
+],
+"keep": [
+"ours"
+]
+},
+"out": {
+"cands": [
+"outer",
+"outing"
+],
+"keep": [
+"outer",
+"outing"
+]
+},
+"own": {
+"cands": [
+"owner"
+],
+"keep": [
+"owner"
+]
+},
+"owner": {
+"cands": [
+"ownership"
+],
+"keep": [
+"ownership"
+]
+},
+"pain": {
+"cands": [
+"painful"
+],
+"keep": [
+"painful"
+]
+},
+"paint": {
+"cands": [
+"painter",
+"painting"
+],
+"keep": [
+"painter",
+"painting"
+]
+},
+"pan": {
+"cands": [
+"panic"
+],
+"keep": []
+},
+"park": {
+"cands": [
+"parking"
+],
+"keep": [
+"parking"
+]
+},
+"part": {
+"cands": [
+"partly",
+"party"
+],
+"keep": [
+"partly"
+]
+},
+"pass": {
+"cands": [
+"passive"
+],
+"keep": []
+},
+"peace": {
+"cands": [
+"peaceful"
+],
+"keep": [
+"peaceful"
+]
+},
+"pen": {
+"cands": [
+"penny",
+"pension"
+],
+"keep": []
+},
+"perform": {
+"cands": [
+"performance",
+"performer"
+],
+"keep": [
+"performance",
+"performer"
+]
+},
+"person": {
+"cands": [
+"personal"
+],
+"keep": [
+"personal"
+]
+},
+"play": {
+"cands": [
+"player"
+],
+"keep": [
+"player"
+]
+},
+"poison": {
+"cands": [
+"poisonous"
+],
+"keep": [
+"poisonous"
+]
+},
+"police": {
+"cands": [
+"policy"
+],
+"keep": []
+},
+"pole": {
+"cands": [
+"polish"
+],
+"keep": []
+},
+"port": {
+"cands": [
+"portable",
+"porter"
+],
+"keep": []
+},
+"post": {
+"cands": [
+"poster"
+],
+"keep": [
+"poster"
+]
+},
+"power": {
+"cands": [
+"powerful"
+],
+"keep": [
+"powerful"
+]
+},
+"practice": {
+"cands": [
+"practical"
+],
+"keep": [
+"practical"
+]
+},
+"pray": {
+"cands": [
+"prayer"
+],
+"keep": [
+"prayer"
+]
+},
+"present": {
+"cands": [
+"presentation"
+],
+"keep": [
+"presentation"
+]
+},
+"print": {
+"cands": [
+"printer",
+"printing"
+],
+"keep": [
+"printer",
+"printing"
+]
+},
+"prison": {
+"cands": [
+"prisoner"
+],
+"keep": [
+"prisoner"
+]
+},
+"proper": {
+"cands": [
+"properly"
+],
+"keep": [
+"properly"
+]
+},
+"punish": {
+"cands": [
+"punishment"
+],
+"keep": [
+"punishment"
+]
+},
+"puzzle": {
+"cands": [
+"puzzled"
+],
+"keep": [
+"puzzled"
+]
+},
+"race": {
+"cands": [
+"racial"
+],
+"keep": [
+"racial"
+]
+},
+"rain": {
+"cands": [
+"rainy"
+],
+"keep": [
+"rainy"
+]
+},
+"read": {
+"cands": [
+"reading",
+"ready"
+],
+"keep": [
+"reading"
+]
+},
+"real": {
+"cands": [
+"realise",
+"reality",
+"really"
+],
+"keep": [
+"realise",
+"reality",
+"really"
+]
+},
+"reason": {
+"cands": [
+"reasonable"
+],
+"keep": [
+"reasonable"
+]
+},
+"record": {
+"cands": [
+"recorder"
+],
+"keep": [
+"recorder"
+]
+},
+"refuse": {
+"cands": [
+"refusal"
+],
+"keep": [
+"refusal"
+]
+},
+"rely": {
+"cands": [
+"reliable"
+],
+"keep": [
+"reliable"
+]
+},
+"reserve": {
+"cands": [
+"reservation"
+],
+"keep": [
+"reservation"
+]
+},
+"ripe": {
+"cands": [
+"ripen"
+],
+"keep": [
+"ripen"
+]
+},
+"roll": {
+"cands": [
+"roller"
+],
+"keep": [
+"roller"
+]
+},
+"rule": {
+"cands": [
+"ruler"
+],
+"keep": [
+"ruler"
+]
+},
+"run": {
+"cands": [
+"runner",
+"running"
+],
+"keep": [
+"runner",
+"running"
+]
+},
+"sad": {
+"cands": [
+"sadness"
+],
+"keep": [
+"sadness"
+]
+},
+"safe": {
+"cands": [
+"safety"
+],
+"keep": [
+"safety"
+]
+},
+"sail": {
+"cands": [
+"sailing",
+"sailor"
+],
+"keep": [
+"sailing",
+"sailor"
+]
+},
+"sale": {
+"cands": [
+"salty"
+],
+"keep": []
+},
+"sauce": {
+"cands": [
+"saucer"
+],
+"keep": []
+},
+"say": {
+"cands": [
+"saying"
+],
+"keep": [
+"saying"
+]
+},
+"scholar": {
+"cands": [
+"scholarship"
+],
+"keep": [
+"scholarship"
+]
+},
+"score": {
+"cands": [
+"scores"
+],
+"keep": [
+"scores"
+]
+},
+"secure": {
+"cands": [
+"security"
+],
+"keep": [
+"security"
+]
+},
+"self": {
+"cands": [
+"selfish"
+],
+"keep": [
+"selfish"
+]
+},
+"settle": {
+"cands": [
+"settlement",
+"settler"
+],
+"keep": [
+"settlement",
+"settler"
+]
+},
+"seven": {
+"cands": [
+"seventy"
+],
+"keep": [
+"seventy"
+]
+},
+"severe": {
+"cands": [
+"several"
+],
+"keep": []
+},
+"sharp": {
+"cands": [
+"sharpen"
+],
+"keep": [
+"sharpen"
+]
+},
+"sharpen": {
+"cands": [
+"sharpener"
+],
+"keep": [
+"sharpener"
+]
+},
+"shave": {
+"cands": [
+"shaver"
+],
+"keep": [
+"shaver"
+]
+},
+"shoot": {
+"cands": [
+"shooting"
+],
+"keep": [
+"shooting"
+]
+},
+"shop": {
+"cands": [
+"shopping"
+],
+"keep": [
+"shopping"
+]
+},
+"short": {
+"cands": [
+"shortly",
+"shorts"
+],
+"keep": [
+"shortly",
+"shorts"
+]
+},
+"should": {
+"cands": [
+"shoulder"
+],
+"keep": []
+},
+"show": {
+"cands": [
+"shower"
+],
+"keep": []
+},
+"sick": {
+"cands": [
+"sickness"
+],
+"keep": [
+"sickness"
+]
+},
+"sign": {
+"cands": [
+"signal"
+],
+"keep": [
+"signal"
+]
+},
+"simple": {
+"cands": [
+"simply"
+],
+"keep": [
+"simply"
+]
+},
+"sing": {
+"cands": [
+"singer"
+],
+"keep": [
+"singer"
+]
+},
+"six": {
+"cands": [
+"sixty"
+],
+"keep": [
+"sixty"
+]
+},
+"skill": {
+"cands": [
+"skilled",
+"skillful"
+],
+"keep": [
+"skilled",
+"skillful"
+]
+},
+"skip": {
+"cands": [
+"skipping"
+],
+"keep": [
+"skipping"
+]
+},
+"sleep": {
+"cands": [
+"sleepy"
+],
+"keep": [
+"sleepy"
+]
+},
+"smell": {
+"cands": [
+"smelly"
+],
+"keep": [
+"smelly"
+]
+},
+"smoke": {
+"cands": [
+"smoker",
+"smoking"
+],
+"keep": [
+"smoker",
+"smoking"
+]
+},
+"snow": {
+"cands": [
+"snowy"
+],
+"keep": [
+"snowy"
+]
+},
+"space": {
+"cands": [
+"spaceship"
+],
+"keep": [
+"spaceship"
+]
+},
+"speak": {
+"cands": [
+"speaker"
+],
+"keep": [
+"speaker"
+]
+},
+"spell": {
+"cands": [
+"spelling"
+],
+"keep": [
+"spelling"
+]
+},
+"spoon": {
+"cands": [
+"spoonful"
+],
+"keep": [
+"spoonful"
+]
+},
+"stain": {
+"cands": [
+"stainless"
+],
+"keep": [
+"stainless"
+]
+},
+"starve": {
+"cands": [
+"starvation"
+],
+"keep": [
+"starvation"
+]
+},
+"state": {
+"cands": [
+"statement"
+],
+"keep": [
+"statement"
+]
+},
+"statue": {
+"cands": [
+"status"
+],
+"keep": []
+},
+"store": {
+"cands": [
+"story"
+],
+"keep": []
+},
+"strange": {
+"cands": [
+"stranger"
+],
+"keep": [
+"stranger"
+]
+},
+"strength": {
+"cands": [
+"strengthen"
+],
+"keep": [
+"strengthen"
+]
+},
+"suit": {
+"cands": [
+"suitable"
+],
+"keep": [
+"suitable"
+]
+},
+"sun": {
+"cands": [
+"sunny"
+],
+"keep": [
+"sunny"
+]
+},
+"surround": {
+"cands": [
+"surrounding"
+],
+"keep": [
+"surrounding"
+]
+},
+"sweat": {
+"cands": [
+"sweater"
+],
+"keep": [
+"sweater"
+]
+},
+"swim": {
+"cands": [
+"swimming"
+],
+"keep": [
+"swimming"
+]
+},
+"tail": {
+"cands": [
+"tailor"
+],
+"keep": []
+},
+"tale": {
+"cands": [
+"talent"
+],
+"keep": []
+},
+"tank": {
+"cands": [
+"tanker"
+],
+"keep": [
+"tanker"
+]
+},
+"taste": {
+"cands": [
+"tasteless",
+"tasty"
+],
+"keep": [
+"tasteless",
+"tasty"
+]
+},
+"teach": {
+"cands": [
+"teacher"
+],
+"keep": [
+"teacher"
+]
+},
+"ten": {
+"cands": [
+"tension"
+],
+"keep": []
+},
+"thank": {
+"cands": [
+"thankful"
+],
+"keep": [
+"thankful"
+]
+},
+"their": {
+"cands": [
+"theirs"
+],
+"keep": [
+"theirs"
+]
+},
+"the": {
+"cands": [
+"they"
+],
+"keep": []
+},
+"think": {
+"cands": [
+"thinking"
+],
+"keep": [
+"thinking"
+]
+},
+"thirst": {
+"cands": [
+"thirsty"
+],
+"keep": [
+"thirsty"
+]
+},
+"thrill": {
+"cands": [
+"thriller"
+],
+"keep": [
+"thriller"
+]
+},
+"tin": {
+"cands": [
+"tiny"
+],
+"keep": []
+},
+"tire": {
+"cands": [
+"tired"
+],
+"keep": [
+"tired"
+]
+},
+"top": {
+"cands": [
+"topic"
+],
+"keep": []
+},
+"total": {
+"cands": [
+"totally"
+],
+"keep": [
+"totally"
+]
+},
+"tour": {
+"cands": [
+"tourism",
+"tourist"
+],
+"keep": [
+"tourism",
+"tourist"
+]
+},
+"trade": {
+"cands": [
+"tradition"
+],
+"keep": []
+},
+"tradition": {
+"cands": [
+"traditional"
+],
+"keep": [
+"traditional"
+]
+},
+"train": {
+"cands": [
+"trainer",
+"training"
+],
+"keep": [
+"trainer",
+"training"
+]
+},
+"travel": {
+"cands": [
+"traveler"
+],
+"keep": [
+"traveler"
+]
+},
+"treat": {
+"cands": [
+"treatment"
+],
+"keep": [
+"treatment"
+]
+},
+"try": {
+"cands": [
+"trial"
+],
+"keep": [
+"trial"
+]
+},
+"troop": {
+"cands": [
+"trooping"
+],
+"keep": [
+"trooping"
+]
+},
+"true": {
+"cands": [
+"truly"
+],
+"keep": [
+"truly"
+]
+},
+"turn": {
+"cands": [
+"turning"
+],
+"keep": [
+"turning"
+]
+},
+"type": {
+"cands": [
+"typist"
+],
+"keep": [
+"typist"
+]
+},
+"understand": {
+"cands": [
+"understanding"
+],
+"keep": [
+"understanding"
+]
+},
+"urge": {
+"cands": [
+"urgent"
+],
+"keep": []
+},
+"use": {
+"cands": [
+"useful",
+"useless"
+],
+"keep": [
+"useful",
+"useless"
+]
+},
+"value": {
+"cands": [
+"valuable"
+],
+"keep": [
+"valuable"
+]
+},
+"view": {
+"cands": [
+"viewer"
+],
+"keep": [
+"viewer"
+]
+},
+"village": {
+"cands": [
+"villager"
+],
+"keep": [
+"villager"
+]
+},
+"violin": {
+"cands": [
+"violinist"
+],
+"keep": [
+"violinist"
+]
+},
+"wait": {
+"cands": [
+"waiter"
+],
+"keep": [
+"waiter"
+]
+},
+"weak": {
+"cands": [
+"weakness"
+],
+"keep": [
+"weakness"
+]
+},
+"wealth": {
+"cands": [
+"wealthy"
+],
+"keep": [
+"wealthy"
+]
+},
+"week": {
+"cands": [
+"weekly"
+],
+"keep": [
+"weekly"
+]
+},
+"will": {
+"cands": [
+"willing"
+],
+"keep": [
+"willing"
+]
+},
+"wind": {
+"cands": [
+"windy"
+],
+"keep": [
+"windy"
+]
+},
+"win": {
+"cands": [
+"winner"
+],
+"keep": [
+"winner"
+]
+},
+"wise": {
+"cands": [
+"wisdom"
+],
+"keep": [
+"wisdom"
+]
+},
+"wonder": {
+"cands": [
+"wonderful"
+],
+"keep": [
+"wonderful"
+]
+},
+"wood": {
+"cands": [
+"wooden"
+],
+"keep": [
+"wooden"
+]
+},
+"work": {
+"cands": [
+"worker",
+"works"
+],
+"keep": [
+"worker",
+"works"
+]
+},
+"worry": {
+"cands": [
+"worried"
+],
+"keep": [
+"worried"
+]
+},
+"worth": {
+"cands": [
+"worthless",
+"worthy"
+],
+"keep": [
+"worthless",
+"worthy"
+]
+},
+"wound": {
+"cands": [
+"wounded"
+],
+"keep": [
+"wounded"
+]
+},
+"write": {
+"cands": [
+"writing"
+],
+"keep": [
+"writing"
+]
+},
+"your": {
+"cands": [
+"yours"
+],
+"keep": [
+"yours"
+]
+},
+"zip": {
+"cands": [
+"zipper"
+],
+"keep": [
+"zipper"
+]
+}
+},
+"compound": {
+"a": {
+"cands": [
+"aboard",
+"abroad",
+"across",
+"ahead",
+"alike",
+"alive",
+"aloud",
+"apart",
+"arise",
+"around",
+"aside",
+"asleep",
+"awake",
+"award",
+"away"
+],
+"keep": []
+},
+"broad": {
+"cands": [
+"abroad",
+"broadcast"
+],
+"keep": [
+"broadcast"
+]
+},
+"ad": {
+"cands": [
+"address",
+"adjust"
+],
+"keep": []
+},
+"air": {
+"cands": [
+"airline",
+"airmail",
+"airplane",
+"airport",
+"airspace"
+],
+"keep": [
+"airline",
+"airmail",
+"airplane",
+"airport",
+"airspace"
+]
+},
+"port": {
+"cands": [
+"airport",
+"passport"
+],
+"keep": [
+"airport"
+]
+},
+"space": {
+"cands": [
+"airspace",
+"spaceship"
+],
+"keep": [
+"airspace",
+"spaceship"
+]
+},
+"any": {
+"cands": [
+"anyhow",
+"anyone",
+"anything",
+"anyway",
+"anywhere"
+],
+"keep": [
+"anyhow",
+"anyone",
+"anything",
+"anyway",
+"anywhere"
+]
+},
+"how": {
+"cands": [
+"anyhow",
+"however"
+],
+"keep": [
+"anyhow",
+"however"
+]
+},
+"rise": {
+"cands": [
+"arise",
+"sunrise"
+],
+"keep": [
+"arise",
+"sunrise"
+]
+},
+"chair": {
+"cands": [
+"armchair",
+"chairman",
+"chairwoman"
+],
+"keep": [
+"armchair",
+"chairman",
+"chairwoman"
+]
+},
+"round": {
+"cands": [
+"around",
+"roundabout"
+],
+"keep": [
+"around",
+"roundabout"
+]
+},
+"bed": {
+"cands": [
+"bedclothes",
+"bedroom"
+],
+"keep": [
+"bedclothes",
+"bedroom"
+]
+},
+"be": {
+"cands": [
+"become",
+"behave",
+"below",
+"beside",
+"maybe"
+],
+"keep": [
+"maybe"
+]
+},
+"book": {
+"cands": [
+"bookcase",
+"bookmark",
+"bookshelf",
+"bookshop",
+"bookstore",
+"notebook",
+"textbook"
+],
+"keep": [
+"bookcase",
+"bookmark",
+"bookshelf",
+"bookshop",
+"bookstore",
+"notebook",
+"textbook"
+]
+},
+"case": {
+"cands": [
+"bookcase",
+"suitcase"
+],
+"keep": [
+"bookcase",
+"suitcase"
+]
+},
+"break": {
+"cands": [
+"breakfast",
+"breakthrough"
+],
+"keep": [
+"breakfast",
+"breakthrough"
+]
+},
+"through": {
+"cands": [
+"breakthrough",
+"throughout"
+],
+"keep": [
+"breakthrough",
+"throughout"
+]
+},
+"stop": {
+"cands": [
+"bus stop",
+"stopwatch"
+],
+"keep": [
+"bus stop",
+"stopwatch"
+]
+},
+"Christmas": {
+"cands": [
+"Christmas card",
+"Christmas tree"
+],
+"keep": [
+"Christmas card",
+"Christmas tree"
+]
+},
+"card": {
+"cands": [
+"Christmas card",
+"postcard"
+],
+"keep": [
+"Christmas card",
+"postcard"
+]
+},
+"down": {
+"cands": [
+"download",
+"downtown"
+],
+"keep": [
+"download",
+"downtown"
+]
+},
+"town": {
+"cands": [
+"downtown",
+"hometown"
+],
+"keep": [
+"downtown",
+"hometown"
+]
+},
+"draw": {
+"cands": [
+"drawback",
+"withdraw"
+],
+"keep": [
+"drawback",
+"withdraw"
+]
+},
+"back": {
+"cands": [
+"backache",
+"background",
+"drawback"
+],
+"keep": [
+"backache",
+"background",
+"drawback"
+]
+},
+"eye": {
+"cands": [
+"eyesight",
+"eyewitness"
+],
+"keep": [
+"eyesight",
+"eyewitness"
+]
+},
+"fire": {
+"cands": [
+"firefighter",
+"fireplace",
+"firewood",
+"firework"
+],
+"keep": [
+"firefighter",
+"fireplace",
+"firewood",
+"firework"
+]
+},
+"for": {
+"cands": [
+"forbid",
+"forever",
+"forget",
+"forgive"
+],
+"keep": [
+"forever"
+]
+},
+"get": {
+"cands": [
+"forget",
+"get--together"
+],
+"keep": [
+"get--together"
+]
+},
+"gold": {
+"cands": [
+"gold medal",
+"goldfish"
+],
+"keep": [
+"gold medal",
+"goldfish"
+]
+},
+"grand": {
+"cands": [
+"grandchild",
+"granddaughter",
+"grandson"
+],
+"keep": []
+},
+"hand": {
+"cands": [
+"handbag",
+"handtruck",
+"handwriting",
+"secondhand"
+],
+"keep": [
+"handbag",
+"handtruck",
+"handwriting",
+"secondhand"
+]
+},
+"head": {
+"cands": [
+"ahead",
+"headache",
+"headline",
+"headmaster",
+"headteacher",
+"overhead"
+],
+"keep": [
+"ahead",
+"headache",
+"headline",
+"headmaster",
+"headteacher",
+"overhead"
+]
+},
+"home": {
+"cands": [
+"homeland",
+"hometown",
+"homework"
+],
+"keep": [
+"homeland",
+"hometown",
+"homework"
+]
+},
+"house": {
+"cands": [
+"glasshouse",
+"housewife",
+"housework",
+"opera house"
+],
+"keep": [
+"glasshouse",
+"housewife",
+"housework",
+"opera house"
+]
+},
+"ice": {
+"cands": [
+"Iceland",
+"ice--cream"
+],
+"keep": [
+"Iceland",
+"ice--cream"
+]
+},
+"in": {
+"cands": [
+"income",
+"incorrect",
+"indeed",
+"inform",
+"inland",
+"inside",
+"intend",
+"into",
+"within"
+],
+"keep": [
+"income",
+"inland",
+"inside",
+"into",
+"within"
+]
+},
+"junk": {
+"cands": [
+"junk food",
+"junk mail"
+],
+"keep": [
+"junk food",
+"junk mail"
+]
+},
+"left": {
+"cands": [
+"left-wing",
+"leftover"
+],
+"keep": [
+"left-wing",
+"leftover"
+]
+},
+"over": {
+"cands": [
+"leftover",
+"overcoat",
+"overcome",
+"overhead",
+"overlook",
+"overweight"
+],
+"keep": [
+"leftover",
+"overcoat",
+"overcome",
+"overhead",
+"overlook",
+"overweight"
+]
+},
+"wing": {
+"cands": [
+"left-wing",
+"right-wing"
+],
+"keep": [
+"left-wing",
+"right-wing"
+]
+},
+"man": {
+"cands": [
+"Frenchman",
+"businessman",
+"chairman",
+"gentleman",
+"mankind",
+"policeman",
+"postman",
+"seaman",
+"snowman",
+"superman",
+"walkman",
+"weatherman"
+],
+"keep": [
+"Frenchman",
+"businessman",
+"chairman",
+"gentleman",
+"mankind",
+"policeman",
+"postman",
+"seaman",
+"snowman",
+"superman",
+"weatherman"
+]
+},
+"while": {
+"cands": [
+"meanwhile",
+"worthwhile"
+],
+"keep": [
+"meanwhile",
+"worthwhile"
+]
+},
+"phone": {
+"cands": [
+"mobile phone",
+"phone-booth",
+"videophone"
+],
+"keep": [
+"mobile phone",
+"phone-booth",
+"videophone"
+]
+},
+"cake": {
+"cands": [
+"moon cake",
+"pancake"
+],
+"keep": [
+"moon cake",
+"pancake"
+]
+},
+"motor": {
+"cands": [
+"motorbike",
+"motorcycle"
+],
+"keep": [
+"motorbike",
+"motorcycle"
+]
+},
+"paper": {
+"cands": [
+"newspaper",
+"paperwork"
+],
+"keep": [
+"newspaper",
+"paperwork"
+]
+},
+"night": {
+"cands": [
+"night-club",
+"tonight"
+],
+"keep": [
+"night-club",
+"tonight"
+]
+},
+"out": {
+"cands": [
+"outcome",
+"outline",
+"output",
+"outside",
+"throughout",
+"without"
+],
+"keep": [
+"outcome",
+"outline",
+"output",
+"outside"
+]
+},
+"coat": {
+"cands": [
+"overcoat",
+"raincoat"
+],
+"keep": [
+"overcoat",
+"raincoat"
+]
+},
+"post": {
+"cands": [
+"postbox",
+"postcard",
+"postman"
+],
+"keep": [
+"postbox",
+"postcard",
+"postman"
+]
+},
+"school": {
+"cands": [
+"primary school",
+"schoolbag"
+],
+"keep": [
+"primary school",
+"schoolbag"
+]
+},
+"rain": {
+"cands": [
+"rainbow",
+"raincoat",
+"rainfall"
+],
+"keep": [
+"rainbow",
+"raincoat",
+"rainfall"
+]
+},
+"sea": {
+"cands": [
+"seaman",
+"seaside",
+"seaweed"
+],
+"keep": [
+"seaman",
+"seaside",
+"seaweed"
+]
+},
+"melon": {
+"cands": [
+"melon seed",
+"watermelon"
+],
+"keep": [
+"melon seed",
+"watermelon"
+]
+},
+"self": {
+"cands": [
+"herself",
+"himself",
+"itself",
+"myself",
+"oneself",
+"self-service",
+"yourself"
+],
+"keep": [
+"herself",
+"himself",
+"itself",
+"myself",
+"oneself",
+"self-service",
+"yourself"
+]
+},
+"service": {
+"cands": [
+"self-service",
+"service-charge"
+],
+"keep": [
+"self-service",
+"service-charge"
+]
+},
+"pencil": {
+"cands": [
+"pencil-box",
+"pencil-sharpener"
+],
+"keep": [
+"pencil-box",
+"pencil-sharpener"
+]
+},
+"shop": {
+"cands": [
+"barbershop",
+"bookshop",
+"shop assistant",
+"shopkeeper"
+],
+"keep": [
+"barbershop",
+"bookshop",
+"shop assistant",
+"shopkeeper"
+]
+},
+"free": {
+"cands": [
+"freeway",
+"smoke-free",
+"tax-free"
+],
+"keep": [
+"freeway",
+"smoke-free",
+"tax-free"
+]
+},
+"mother": {
+"cands": [
+"motherland",
+"step-mother"
+],
+"keep": [
+"motherland",
+"step-mother"
+]
+},
+"sun": {
+"cands": [
+"Sunday",
+"sunlight",
+"sunrise",
+"sunset",
+"sunshine"
+],
+"keep": [
+"sunlight",
+"sunrise",
+"sunset",
+"sunshine"
+]
+},
+"set": {
+"cands": [
+"sunset",
+"upset"
+],
+"keep": [
+"sunset"
+]
+},
+"super": {
+"cands": [
+"superman",
+"supermarket"
+],
+"keep": [
+"superman",
+"supermarket"
+]
+},
+"table": {
+"cands": [
+"table tennis",
+"timetable"
+],
+"keep": [
+"table tennis",
+"timetable"
+]
+},
+"time": {
+"cands": [
+"lifetime",
+"part-time",
+"timetable"
+],
+"keep": [
+"lifetime",
+"part-time",
+"timetable"
+]
+},
+"to": {
+"cands": [
+"into",
+"onto",
+"today",
+"tonight"
+],
+"keep": [
+"into",
+"onto"
+]
+},
+"tooth": {
+"cands": [
+"toothache",
+"toothbrush"
+],
+"keep": [
+"toothache",
+"toothbrush"
+]
+},
+"twenty": {
+"cands": [
+"twenty-first",
+"twenty-one"
+],
+"keep": [
+"twenty-first",
+"twenty-one"
+]
+},
+"UN": {
+"cands": [
+"unable",
+"uncertain",
+"undo",
+"unfair",
+"unfit",
+"unfold",
+"unhappy",
+"unlike",
+"unrest",
+"unsafe",
+"untrue"
+],
+"keep": []
+},
+"under": {
+"cands": [
+"underground",
+"underline",
+"undertake",
+"underwear"
+],
+"keep": [
+"underground",
+"underline",
+"underwear"
+]
+},
+"up": {
+"cands": [
+"upon",
+"upset"
+],
+"keep": []
+},
+"on": {
+"cands": [
+"onto",
+"upon"
+],
+"keep": [
+"onto",
+"upon"
+]
+},
+"wide": {
+"cands": [
+"widespread",
+"worldwide"
+],
+"keep": [
+"widespread",
+"worldwide"
+]
+},
+"life": {
+"cands": [
+"lifetime",
+"wildlife"
+],
+"keep": [
+"lifetime",
+"wildlife"
+]
+},
+"with": {
+"cands": [
+"withdraw",
+"within",
+"without"
+],
+"keep": []
+},
+"work": {
+"cands": [
+"firework",
+"homework",
+"housework",
+"network",
+"paperwork",
+"teamwork",
+"workday",
+"workforce",
+"workplace"
+],
+"keep": [
+"firework",
+"homework",
+"housework",
+"network",
+"paperwork",
+"teamwork",
+"workday",
+"workforce",
+"workplace"
+]
+},
+"world": {
+"cands": [
+"world-famous",
+"worldwide"
+],
+"keep": [
+"world-famous",
+"worldwide"
+]
+},
+"board": {
+"cands": [
+"aboard",
+"blackboard",
+"cupboard",
+"keyboard",
+"skateboard"
+],
+"keep": [
+"aboard",
+"blackboard",
+"keyboard",
+"skateboard"
+]
+},
+"line": {
+"cands": [
+"airline",
+"deadline",
+"headline",
+"outline",
+"underline"
+],
+"keep": [
+"airline",
+"headline",
+"outline",
+"underline"
+]
+},
+"mail": {
+"cands": [
+"airmail",
+"junk mail",
+"mailbox"
+],
+"keep": [
+"airmail",
+"junk mail",
+"mailbox"
+]
+},
+"like": {
+"cands": [
+"alike",
+"unlike"
+],
+"keep": [
+"alike",
+"unlike"
+]
+},
+"side": {
+"cands": [
+"alongside",
+"aside",
+"beside",
+"countryside",
+"hillside",
+"inside",
+"outside",
+"seaside",
+"sideway",
+"wayside"
+],
+"keep": [
+"alongside",
+"aside",
+"beside",
+"countryside",
+"hillside",
+"inside",
+"outside",
+"seaside",
+"sideway",
+"wayside"
+]
+},
+"one": {
+"cands": [
+"anyone",
+"everyone",
+"oneself",
+"someone",
+"twenty-one"
+],
+"keep": [
+"anyone",
+"everyone",
+"oneself",
+"someone",
+"twenty-one"
+]
+},
+"thing": {
+"cands": [
+"anything",
+"everything",
+"nothing",
+"something"
+],
+"keep": [
+"anything",
+"everything",
+"nothing",
+"something"
+]
+},
+"way": {
+"cands": [
+"anyway",
+"away",
+"freeway",
+"highway",
+"railway",
+"sideway",
+"wayside"
+],
+"keep": [
+"anyway",
+"freeway",
+"highway",
+"railway",
+"sideway",
+"wayside"
+]
+},
+"where": {
+"cands": [
+"anywhere",
+"everywhere",
+"nowhere",
+"somewhere"
+],
+"keep": [
+"anywhere",
+"everywhere",
+"nowhere",
+"somewhere"
+]
+},
+"part": {
+"cands": [
+"apart",
+"part-time"
+],
+"keep": [
+"part-time"
+]
+},
+"tend": {
+"cands": [
+"attend",
+"intend"
+],
+"keep": []
+},
+"ache": {
+"cands": [
+"backache",
+"headache",
+"stomachache",
+"toothache"
+],
+"keep": [
+"backache",
+"headache",
+"stomachache",
+"toothache"
+]
+},
+"ground": {
+"cands": [
+"background",
+"battleground",
+"playground",
+"underground"
+],
+"keep": [
+"background",
+"battleground",
+"playground",
+"underground"
+]
+},
+"ball": {
+"cands": [
+"ballpoint",
+"baseball",
+"basketball",
+"football",
+"snowball"
+],
+"keep": [
+"ballpoint",
+"baseball",
+"basketball",
+"football",
+"snowball"
+]
+},
+"base": {
+"cands": [
+"baseball",
+"database"
+],
+"keep": [
+"baseball",
+"database"
+]
+},
+"room": {
+"cands": [
+"bathroom",
+"bedroom",
+"classroom",
+"playroom",
+"washroom"
+],
+"keep": [
+"bathroom",
+"bedroom",
+"classroom",
+"playroom",
+"washroom"
+]
+},
+"come": {
+"cands": [
+"become",
+"income",
+"outcome",
+"overcome"
+],
+"keep": []
+},
+"birth": {
+"cands": [
+"birthday",
+"birthplace"
+],
+"keep": [
+"birthday",
+"birthplace"
+]
+},
+"day": {
+"cands": [
+"Sunday",
+"birthday",
+"daylight",
+"everyday",
+"today",
+"weekday",
+"workday"
+],
+"keep": [
+"Sunday",
+"birthday",
+"daylight",
+"everyday",
+"today",
+"weekday",
+"workday"
+]
+},
+"place": {
+"cands": [
+"birthplace",
+"fireplace",
+"workplace"
+],
+"keep": [
+"birthplace",
+"fireplace",
+"workplace"
+]
+},
+"store": {
+"cands": [
+"bookstore",
+"chain store",
+"department-store"
+],
+"keep": [
+"bookstore",
+"chain store",
+"department-store"
+]
+},
+"telephone": {
+"cands": [
+"telephone booth",
+"telephone-booth"
+],
+"keep": [
+"telephone booth",
+"telephone-booth"
+]
+},
+"booth": {
+"cands": [
+"phone-booth",
+"telephone booth",
+"telephone-booth"
+],
+"keep": [
+"phone-booth",
+"telephone booth",
+"telephone-booth"
+]
+},
+"business": {
+"cands": [
+"businessman",
+"businesswoman"
+],
+"keep": [
+"businessman",
+"businesswoman"
+]
+},
+"woman": {
+"cands": [
+"businesswoman",
+"chairwoman"
+],
+"keep": [
+"businesswoman",
+"chairwoman"
+]
+},
+"light": {
+"cands": [
+"daylight",
+"flashlight",
+"sunlight"
+],
+"keep": [
+"daylight",
+"flashlight",
+"sunlight"
+]
+},
+"every": {
+"cands": [
+"everyday",
+"everyone",
+"everything",
+"everywhere"
+],
+"keep": [
+"everyday",
+"everyone",
+"everything",
+"everywhere"
+]
+},
+"ever": {
+"cands": [
+"forever",
+"however"
+],
+"keep": [
+"forever"
+]
+},
+"bag": {
+"cands": [
+"handbag",
+"schoolbag"
+],
+"keep": [
+"handbag",
+"schoolbag"
+]
+},
+"land": {
+"cands": [
+"Iceland",
+"homeland",
+"inland",
+"mainland",
+"motherland"
+],
+"keep": [
+"Iceland",
+"homeland",
+"inland",
+"mainland",
+"motherland"
+]
+},
+"box": {
+"cands": [
+"letter-box",
+"mailbox",
+"pencil-box",
+"postbox"
+],
+"keep": [
+"letter-box",
+"mailbox",
+"pencil-box",
+"postbox"
+]
+},
+"north": {
+"cands": [
+"northeast",
+"northwest"
+],
+"keep": [
+"northeast",
+"northwest"
+]
+},
+"east": {
+"cands": [
+"northeast",
+"southeast"
+],
+"keep": [
+"northeast",
+"southeast"
+]
+},
+"west": {
+"cands": [
+"northwest",
+"southwest"
+],
+"keep": [
+"northwest",
+"southwest"
+]
+},
+"no": {
+"cands": [
+"nothing",
+"nowhere"
+],
+"keep": [
+"nothing",
+"nowhere"
+]
+},
+"play": {
+"cands": [
+"playground",
+"playroom"
+],
+"keep": [
+"playground",
+"playroom"
+]
+},
+"snow": {
+"cands": [
+"snowball",
+"snowman"
+],
+"keep": [
+"snowball",
+"snowman"
+]
+},
+"some": {
+"cands": [
+"someone",
+"something",
+"somewhere"
+],
+"keep": [
+"someone",
+"something",
+"somewhere"
+]
+},
+"south": {
+"cands": [
+"southeast",
+"southwest"
+],
+"keep": [
+"southeast",
+"southwest"
+]
+},
+"week": {
+"cands": [
+"weekday",
+"weekend"
+],
+"keep": [
+"weekday",
+"weekend"
+]
+}
+}
 }
 }
