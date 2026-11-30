@@ -59,7 +59,8 @@
         answer) plus stem, source, figure paths; ids unique across all of kb; duplicates (5-3 reprints real papers)
         linked by =same_as=.
     :test_tool: =python3 bin/kb.py check english --items= -> 0 schema errors, 0 duplicate ids, render check 0 errors.
-  - [ ] G4 ANSWERS: every item has an answer with provenance (official | book | llm-checked); writing items carry a rubric.
+  - [ ] G4 ANSWERS: every item has an answer and >= 2 solutions where possible (official / book first, plus checked AI
+        solutions by a different method, shown side by side); writing items carry a rubric.
     :test_tool: =python3 bin/kb.py check english --answers= -> 0 items without answer, 0 llm answers without a check.
   - [ ] G5 LOOP: a student's attempts on english items land in yqe, and one command reports the weakest knowledge
         points and emits the next practice set (the hill-climb iteration).
@@ -102,12 +103,16 @@
    #+begin_src json
    {"id":"english.bjgk.2024.q18.2", "knowledge":["english.K.3.2.1"], "time_s":240, "answer":"...",
     "stem":"... LaTeX ...", "type":"choice|blank|open|essay|listening", "choices":["A ..","B .."],
-    "solution":"...", "answer_src":"official|book|llm-checked", "score":13, "difficulty":0.42,
+    "solutions":[{"src":"official","text":"..."}, {"src":"llm-checked","model":"...","method":"vector","text":"..."}],
+    "answer_src":"official|book|llm-checked", "score":13, "difficulty":0.42,
     "score_dist":{"mean":7.1,"p_full":0.18}, "source":"bjgk-2024", "page":5, "figures":["raw/bjgk-2024/p5-f1.png"],
     "passage":null, "same_as":null, "year":2024, "region":"beijing", "tags":["proof"]}
    #+end_src
    - =id= = <subject>.<source short>.<year>.<q>[.<sub>]; textbook exercises <subject>.tb-<edition>-<book>.<chapter>.<section>.<ex>.
      Never reused; a corrected item keeps its id.  =same_as= points a reprint (5-3 copy of a real paper) at the original.
+   - =solutions[]= = SEVERAL solutions shown side by side, official first (owner 16:14Z, see R.1); each carries
+     =src= (official | book | llm-checked), and AI ones a =method= so different approaches are kept, not deduplicated.
+     =answer= stays the single final answer used for grading.
    - =time_s= = suggested solving time: paper minutes x item score / paper total (120 min / 150 pts (incl. 30 pts listening/speaking taken separately)), editable.
    - =difficulty= = 1 - mean/score when a score distribution is published, else null (never invented).
    - Knowledge id = <subject>.K.<module>.<unit>.<point> from the national curriculum standard (2017 ed., 2020 rev.);
@@ -158,14 +163,16 @@
 
 * TODO Phase E -- answers, knowledge tags, time, difficulty (English) [0/3]
   :after: B,D
-  - [ ] E.1 Answers: attach the official key / book solution by question number; items still without an answer get
-        an LLM solution that must pass the check (writing items carry a rubric.) -> =answer_src: llm-checked=, else
-        =needs_review=.
+  - [ ] E.1 Answers + solutions: attach the official key / book solution by question number; then ask the LLM for
+        up to 2 more solutions by DIFFERENT methods (e.g. algebraic vs geometric) for every item, official key or not.
+        Each AI solution must reach the official answer (or, with no key, pass the check: writing items carry a rubric.) -> kept in
+        =solutions[]= as =llm-checked=, else dropped and the item flagged =needs_review=.
   - [ ] E.2 Knowledge: LLM tags each item with 1-3 knowledge ids from B (prompt carries the tree); 30 random items
         re-tagged by a second model, agreement recorded; =time_s= from the paper rule; =difficulty= only from a
         published score distribution.
   - [ ] E.3 Dedup: normalised-stem hash across all sources; reprints get =same_as=.
-    :test_tool: =python3 bin/kb.py check english --answers= -> 0 items without answer, 0 llm answers without a check,
+    :test_tool: =python3 bin/kb.py check english --answers= -> 0 items without answer, 0 llm solutions without a check,
+      share of items with >= 2 solutions printed,
       every item >= 1 knowledge id, tag agreement printed.
 
 * TODO Phase F -- integrate (E2E): student loop on English [0/2]
@@ -184,9 +191,10 @@
         download, answer finding and OCR scan").  After the ruling: =room -c topic plan .github/REPL/11.*.org.txt=
         for 06 first; once 06 Phase A is DONE, 07-11 together (5 trees in parallel, one per subject).
     :USER_VERBATIM_2026-11-30T16:13Z: "1: https://github.com/bartuer/hskb.git  2: 10 years" -- (1) kb location and
-      (2) year range are settled (Context :decision:, years 2016-2025 (10 years)).  Still open: the go to post, and
-      (3) whether LLM-checked answers may be shown to the student before an official key exists.
-    :recommend: (3) yes, labelled "AI answer, checked" in the item page; reversible per item via =answer_src=.
+      (2) year range are settled (Context :decision:, years 2016-2025 (10 years)).
+    :USER_VERBATIM_2026-11-30T16:14Z: "3. official answer as AI written answer pairwise, we encourage multiple solution"
+      -- (3) settled: the item page shows the official solution and checked AI solutions side by side, several
+      methods encouraged (=solutions[]=, E.1).  Only the go to post remains open.
 
 * References
   - (link ".github/REPL/05.highschool.word.flashcard.org.txt") plan 05: who.js, /attempt, attempts.py, mastery.py.
