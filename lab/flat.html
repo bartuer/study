@@ -35,7 +35,7 @@
 <header><a class="lk" href="index.html" aria-label="全部页面"><i class="i i-list"></i></a><h1>场景词典 <span class="sub">· 厨房 2.5D · <span id="n"></span> 词</span></h1>
   <a class="lk" href="kitchen.html" aria-label="3D 厨房"><i class="i i-move-3d"></i></a></header>
 <div class="stage"><canvas id="gl"></canvas><div class="cap"><span class="w" id="w"></span><span class="zh" id="zh"></span><div class="show" id="show">点图里的东西听单词 · 点下面的词看它在哪 · 拖动转一点角度</div></div></div>
-<div class="mode"><span><a id="srcImg" href="?src=img">插图（图像模型）</a> · <a id="srcSvg" href="?src=svg">矢量图（大模型画）</a></span><button class="lk" id="quizB" aria-label="小测"><i class="i i-check"></i></button></div>
+<div class="mode"><span><a id="srcImg" href="?src=img">插图（图像模型）</a> · <a id="srcVec" href="?src=vec">插图转矢量</a> · <a id="srcSvg" href="?src=svg">矢量图（大模型画）</a></span><button class="lk" id="quizB" aria-label="小测"><i class="i i-check"></i></button></div>
 <div class="chips" id="chips"></div>
 </div>
 <script src="clip.js"></script>
@@ -45,8 +45,8 @@ import * as THREE from "three";
 const $ = id => document.getElementById(id);
 const say = (t, o) => window.clip ? clip.play(t, o) : Promise.resolve("none");
 const sayEn = t => say(t, { voice: { lang: "en-US" } });
-const SRC = new URLSearchParams(location.search).get("src") === "svg" ? "svg" : "img";
-$(SRC === "svg" ? "srcSvg" : "srcImg").classList.add("cur");
+const SRC = ["svg", "vec"].includes(new URLSearchParams(location.search).get("src")) ? new URLSearchParams(location.search).get("src") : "img";
+$({ svg: "srcSvg", vec: "srcVec", img: "srcImg" }[SRC]).classList.add("cur");
 const gloss = Object.fromEntries((await (await fetch("../data/gaokao3500.json")).json()).words.map(w => [w.word,
   (w.gloss_zh || "").replace(/^\(?[a-z./ ]+\)?\s*/i, "").replace(/^\([^)]*\)/, "").split(/[;；,，]/)[0].trim()]));
 // picture words the list glosses poorly or not at all (e.g. tap -> "龙头" after the first-sense cut)
@@ -64,12 +64,16 @@ if (SRC === "img") {
     const poly = S.polys?.[w]?.[i];                // traced outline (bin/sam-outline.cjs, SlimSAM), else the box
     return { box: [a * sx, b * sy, c * sx, d * sy], poly: poly ? poly.map(([x, y]) => [x * sx, y * sy]) : null }; });
 } else {
-  const txt = await (await fetch("illus/kitchen-qwen4-max.svg")).text();
+  // svg = LLM-drawn; vec = the option-3 picture traced to vector patches (vtracer) and grouped per word by the SAM
+  // outlines (bin/vec-group.cjs, owner 08:49Z "generate a picture first, then convert it to SVG")
+  const txt = await (await fetch(SRC === "vec" ? "illus/kitchen-qwen-image-3.0-pro.vec.svg" : "illus/kitchen-qwen4-max.svg")).text();
   const host = document.createElement("div"); host.style.cssText = "position:absolute;left:-9999px;top:0;width:1600px;height:900px"; host.innerHTML = txt;
   document.body.append(host); const svg = host.querySelector("svg"); const vb = svg.viewBox.baseVal;
-  W = vb.width || 1600; H = vb.height || 900;
+  W = vb.width || +svg.getAttribute("width") || 1600; H = vb.height || +svg.getAttribute("height") || 900;
   for (const g of svg.querySelectorAll("[data-word]")) { const b = g.getBBox(), w = g.dataset.word.toLowerCase().replace(/_/g, " ");
-    (spots[w] ||= []).push({ box: [b.x - vb.x, b.y - vb.y, b.x - vb.x + b.width, b.y - vb.y + b.height], poly: null }); }
+    // vec: the group's own paths ARE the object, so keep them for exact hit tests (isPointInFill) and the outline
+    const paths = SRC === "vec" ? [...g.querySelectorAll("path")].map(e => new Path2D(e.getAttribute("d"))) : null;
+    (spots[w] ||= []).push({ box: [b.x - vb.x, b.y - vb.y, b.x - vb.x + b.width, b.y - vb.y + b.height], poly: null, paths }); }
   host.remove();
   const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(txt); await im.decode();
   const k = 2; canvas.width = W * k; canvas.height = H * k; canvas.getContext("2d").drawImage(im, 0, 0, W * k, H * k);   // crisp at 2x
@@ -93,7 +97,16 @@ const toScene = (x, y) => new THREE.Vector3((x / W - .5) * PW, (.5 - y / H) * PH
 const hl = new THREE.Group(); scene.add(hl);
 function outline(w) {
   hl.clear(); if (!w) return;
-  for (const { box: [a, b, c, d], poly } of w.boxes) {
+  for (const { box: [a, b, c, d], poly, paths } of w.boxes) {
+    if (paths) {   // exact highlight: rasterise the object's own vector paths into a texture laid over the picture
+      const k = 2, cw = Math.ceil((c - a) * k) + 8, ch = Math.ceil((d - b) * k) + 8, cv2 = document.createElement("canvas"); cv2.width = cw; cv2.height = ch;
+      const x2 = cv2.getContext("2d"); x2.setTransform(k, 0, 0, k, -a * k + 4, -b * k + 4);
+      x2.fillStyle = "rgba(232,89,12,.28)"; x2.strokeStyle = "#e8590c"; x2.lineWidth = 2.5 / k; for (const pp of paths) { x2.fill(pp); x2.stroke(pp); }
+      const t = new THREE.CanvasTexture(cv2); t.colorSpace = THREE.SRGBColorSpace;
+      const p0 = toScene(a - 4 / k, b - 4 / k), p1 = toScene(a - 4 / k + cw / k, b - 4 / k + ch / k);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(p1.x - p0.x, p0.y - p1.y), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+      m.position.set((p0.x + p1.x) / 2, (p0.y + p1.y) / 2, .02); hl.add(m); continue;
+    }
     const P = poly || [[a, b], [c, b], [c, d], [a, d]], v = P.map(([x, y]) => toScene(x, y).setZ(.02));
     hl.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([...v, v[0]]), new THREE.LineBasicMaterial({ color: 0xe8590c })));
     const sh = new THREE.Shape(v.map(p => new THREE.Vector2(p.x, p.y)));
@@ -123,6 +136,7 @@ const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!
 cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", e => { pts.delete(e.pointerId); drag = pinch = null; });
 cv.addEventListener("wheel", e => { e.preventDefault(); goal.zoom = clamp(goal.zoom * Math.exp(-e.deltaY * .0015), 1, 3); }, { passive: false });
 const ray = new THREE.Raycaster();
+const hitCtx = document.createElement("canvas").getContext("2d");
 const inPoly = (P, x, y) => { let k = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
   const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) k = !k; } return k; };
 function pick(e) {   // screen -> picture pixel -> the SMALLEST box that contains it (small things sit on big ones)
@@ -130,19 +144,21 @@ function pick(e) {   // screen -> picture pixel -> the SMALLEST box that contain
   const hit = ray.intersectObject(plane)[0]; if (!hit) return null;
   const x = (hit.point.x / PW + .5) * W, y = (.5 - hit.point.y / PH) * H; let best = null, area = Infinity;
   const polyArea = P => Math.abs(P.reduce((s, [x, y], i) => { const [u, v] = P[(i + 1) % P.length]; return s + x * v - u * y; }, 0)) / 2;
-  for (const w of words) for (const { box: [a, b, c, d], poly } of w.boxes) {
+  for (const w of words) for (const { box: [a, b, c, d], poly, paths } of w.boxes) {
     if (x < a || x > c || y < b || y > d) continue;
     if (poly && !inPoly(poly, x, y)) continue;
+    if (paths && !paths.some(pp => hitCtx.isPointInPath(pp, x, y))) continue;
     const ar = poly ? polyArea(poly) : (c - a) * (d - b); if (ar < area) { area = ar; best = w; } }
   return best;
 }
 function focus(w) {
-  outline(w); const { box: [a, b, c, d], poly } = w.boxes[0];
+  outline(w); const { box: [a, b, c, d], poly, paths } = w.boxes[0];
   // aim at a point INSIDE the shape (thin things like a tap or a lid have an empty box centre): polygon vertex mean,
   // pulled to the nearest inside sample on a 9x9 grid when the mean falls outside
   let [mx, my] = poly ? [poly.reduce((s, q) => s + q[0], 0) / poly.length, poly.reduce((s, q) => s + q[1], 0) / poly.length] : [(a + c) / 2, (b + d) / 2];
-  if (poly && !inPoly(poly, mx, my)) { let bd = Infinity; for (let i = 1; i < 10; i++) for (let j = 1; j < 10; j++) { const x = a + (c - a) * i / 10, y = b + (d - b) * j / 10;
-    if (inPoly(poly, x, y)) { const dd = (x - mx) ** 2 + (y - my) ** 2; if (dd < bd) { bd = dd; [mx, my] = [x, y]; } } } }
+  const inside = (x, y) => poly ? inPoly(poly, x, y) : paths ? paths.some(pp => hitCtx.isPointInPath(pp, x, y)) : true;
+  if ((poly || paths) && !inside(mx, my)) { let bd = Infinity; for (let i = 1; i < 10; i++) for (let j = 1; j < 10; j++) { const x = a + (c - a) * i / 10, y = b + (d - b) * j / 10;
+    if (inside(x, y)) { const dd = (x - mx) ** 2 + (y - my) ** 2; if (dd < bd) { bd = dd; [mx, my] = [x, y]; } } } }
   const m = toScene(mx, my), sz = Math.max((c - a) / W, (d - b) / H);
   goal.zoom = clamp(.42 / Math.max(sz, .08), 1, 2.6); goal.cx = m.x; goal.cy = m.y;   // look AT the object, then zoom in
 }
@@ -172,5 +188,5 @@ renderer.setAnimationLoop(() => {
   for (const k of ["yaw", "pitch", "zoom", "cx", "cy"]) view[k] += (goal[k] - view[k]) * .12;
   place(); renderer.render(scene, cam);
 });
-window.__flat = { src: SRC, words: words.length, boxes: words.reduce((s, w) => s + w.boxes.length, 0), polys: words.reduce((s, w) => s + w.boxes.filter(b => b.poly).length, 0), pick: (x, y) => pick({ clientX: x, clientY: y })?.word, learn: i => learn(words[i]) };
+window.__flat = { src: SRC, words: words.length, boxes: words.reduce((s, w) => s + w.boxes.length, 0), polys: words.reduce((s, w) => s + w.boxes.filter(b => b.poly || b.paths).length, 0), pick: (x, y) => pick({ clientX: x, clientY: y })?.word, learn: i => learn(words[i]) };
 </script>
