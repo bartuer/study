@@ -31,6 +31,26 @@ Observable: `node lab/check_mobile.cjs --only <page>.html` exits 0 (375x667, 390
 sideways scroll, no element past the edge, no button over text, inputs >= 16px, no page errors) before a lab page is
 pushed.  See `fix.archive/08.mobile.fit.md`.
 
+## R-STUDY-STYLE -- one look for every card page: lab/cards.css (HARD RULE)
+
+:USER_VERBATIM_2026-11-30 (translated): 00:49Z "Beautify the card; it should display well on a narrow iPhone.  Buttons
+can be very lightweight -- they only need to show the thing is pressable.  The explanation text can be small; only the
+card's meaning part should stand out."  01:12Z "Has it been unified to the noun (real-object) card style?  We recently
+have style unification requirements; add them to the study repo's dev process."  01:15Z "Noun and verb cards should
+share one style; this one is good."
+The style, in five points:
+1. Meaning first: the card's meaning (front: Chinese meaning; back: the English word) is the only large, bold text
+   (`.meaning` clamp 2.2-3rem, `.overlay .w` 1.9-2.4rem); the Chinese gloss on the back uses `--accent`.
+2. Captions small and grey: intro, hints, IPA, narration text 0.68-0.78rem in `--mute`.
+3. Ghost buttons: no fill, a 1px `--line` hairline at most (`.ghost`, `.ghost.ico` round icon, `.choices button` pill);
+   they only show "pressable".  No coloured filled buttons.
+4. One screen: `#app` is 100dvh with safe-area padding; the card flexes; nothing scrolls the page.
+5. Warm paper palette (`--bg/--card/--ink/--mute/--line/--accent/--ok/--bad`), dark mode via prefers-color-scheme;
+   3D scenes use the same paper background (0xf3efe6).
+Observable: a card page links `lab/cards.css` and has no own `<style>` block that redefines these classes; the
+computed-style parity check in `fix.archive/09.card.style.md` shows 0 differences against nouncards; and
+`lab/check_mobile.cjs --only <page>` exits 0 (R-STUDY-MOBILE).
+
 ---
 
 # cluster — 31 dev boxes, 3 regions, one ssh fleet. Repo contract.

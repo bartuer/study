@@ -8,52 +8,7 @@
      why, model}]}.  Front: hear the Chinese meaning, pick the word among the 8.  Back: a three.js model of the thing
      (built from primitives, no downloads), turning on a turntable; the user rotates / zooms it (OrbitControls, owner
      00:31Z "3D should be rotatable"), hears the English word (Kokoro clip) and the Chinese narration (Aliyun clip). -->
-<style>
-/* owner 11-30 00:49Z (translated): "beautify the cards; must look good on a narrow iPhone; buttons very lightweight --
-   just show the thing is pressable; explanation text can be small, only the card's MEANING should stand out". */
-:root { color-scheme: light dark; --bg: #f6f4ef; --card: #fffdf9; --ink: #1d1d1f; --mute: #86868b; --line: #0000001a; --accent: #e8590c; --ok: #2f9e44; --bad: #e03131; }
-@media (prefers-color-scheme: dark) { :root { --bg: #111214; --card: #1c1d21; --ink: #f2f2f4; --mute: #8e8e93; --line: #ffffff1f; } }
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 16px -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif; }
-#app { max-width: 30rem; margin: 0 auto; height: 100dvh; display: flex; flex-direction: column; gap: .5rem;
-  padding: max(.6rem, env(safe-area-inset-top)) .9rem max(.6rem, env(safe-area-inset-bottom)); }
-header { display: flex; align-items: center; gap: .5rem; }
-h1 { font-size: .95rem; font-weight: 600; margin: 0; letter-spacing: .02em; } h1 .sub { color: var(--mute); font-weight: 400; }
-#intro { font-size: .75rem; color: var(--mute); line-height: 1.45; margin: 0; }
-.ghost { font: inherit; color: var(--mute); background: none; border: 0; padding: .3rem .45rem; border-radius: .5rem; cursor: pointer; line-height: 1; }
-.ghost:active { background: var(--line); color: var(--ink); }
-.ico { width: 2.1rem; height: 2.1rem; border: 1px solid var(--line); border-radius: 50%; display: inline-grid; place-items: center; font-size: .95rem; padding: 0; }
-.dots { display: flex; gap: .3rem; margin-left: auto; } .dots i { width: .38rem; height: .38rem; border-radius: 50%; background: var(--line); transition: .2s; }
-.dots i.cur { background: var(--ink); width: .9rem; border-radius: .2rem; } .dots i.ok { background: var(--ok); } .dots i.bad { background: var(--bad); }
-.scene3d { perspective: 1400px; flex: 1; min-height: 0; touch-action: pan-y; }
-.card { position: relative; width: 100%; height: 100%; transition: transform .6s cubic-bezier(.3,.7,.2,1); transform-style: preserve-3d; }
-.card.flip { transform: rotateY(180deg); }
-.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1.4rem; background: var(--card);
-  box-shadow: 0 1px 2px #0000000d, 0 12px 32px #0000001a; padding: 1.1rem; display: flex; flex-direction: column; }
-.back { transform: rotateY(180deg); padding: 0; overflow: hidden; }
-.front .top { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; min-height: 7rem; }
-.meaning { text-align: center; font-size: clamp(2.2rem, 11vw, 3rem); font-weight: 700; letter-spacing: .04em; min-height: 1.2em; }
-.meaning:empty::before { content: "·  ·  ·"; color: var(--line); }
-.hintline { text-align: center; color: var(--mute); font-size: .72rem; }
-.choices { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; }
-.choices button { font: 500 1.05rem/1.1 inherit; font-family: inherit; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 999px; padding: .62rem .3rem; cursor: pointer; transition: .15s; }
-.choices button:active { background: var(--line); }
-.choices button.no { border-color: transparent; color: var(--bad); text-decoration: line-through; opacity: .5; } .choices button.yes { border-color: var(--ok); color: var(--ok); background: #2f9e4414; }
-#gl { width: 100%; height: 100%; display: block; touch-action: none; }
-.overlay { position: absolute; left: 0; right: 0; top: 0; padding: 1rem 1.1rem 2.2rem; pointer-events: none; color: #1d1d1f;
-  background: linear-gradient(#fffdf9f2 55%, #fffdf900); }
-.overlay .w { font-size: clamp(1.9rem, 9vw, 2.4rem); font-weight: 700; letter-spacing: .01em; line-height: 1.1; }
-.overlay .zh { font-size: 1.15rem; font-weight: 600; margin-left: .45rem; color: var(--accent); }
-.overlay .ipa { display: block; font-size: .78rem; color: #86868b; margin-top: .15rem; }
-.overlay .why { font-size: .76rem; line-height: 1.5; color: #555; margin-top: .4rem; max-width: 34em; }
-.bar { position: absolute; left: .6rem; right: .6rem; bottom: .6rem; display: flex; align-items: center; justify-content: space-between; }
-.bar .ico { background: #ffffffb3; color: #333; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-color: #0000001a; }
-.bar .tip { font-size: .68rem; color: #86868b; }
-.nav { display: flex; align-items: center; justify-content: space-between; font-size: .85rem; }
-.nav #pos { color: var(--mute); font-size: .75rem; font-variant-numeric: tabular-nums; }
-#done { text-align: center; font-size: .85rem; color: var(--ok); } [hidden] { display: none !important; }
-@media (min-height: 760px) { .choices button { padding: .75rem .3rem; } }
-</style>
+<link rel="stylesheet" href="cards.css">
 <div id="app">
 <header><h1>名词卡片 <span class="sub">· <span id="title"></span></span></h1><button class="ghost" id="introB" aria-label="听说明">🔈</button><div class="dots" id="dots"></div></header>
 <p id="intro"></p>

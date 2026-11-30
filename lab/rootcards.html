@@ -11,74 +11,29 @@
      throws a ball) and the PREFIX's DIRECTION (back / forward / against a wall / under / into a box / out of a box), split
      re.ject + IPA, Chinese narration of why.  Clips prerendered on c16 (bin/tts.py --lines, Aliyun longanhuan).
      Report = counts only (first-try right, picks, flips). -->
-<style>
-:root { color-scheme: light dark; --card: #fff; --ink: #111; }
-@media (prefers-color-scheme: dark) { :root { --card: #1b2030; --ink: #eee; } }
-html, body { margin: 0; height: 100%; font: 19px system-ui; }
-#app { max-width: 46rem; margin: 0 auto; padding: .6rem .8rem; display: flex; flex-direction: column; gap: .6rem; min-height: 100%; box-sizing: border-box; }
-h1 { font-size: 1.15rem; margin: 0; } #intro { font-size: .95rem; opacity: .8; }
-.dots { display: flex; gap: .35rem; } .dots i { width: .7rem; height: .7rem; border-radius: 50%; background: #8885; } .dots i.cur { background: #3b82f6; } .dots i.ok { background: #16a34a; } .dots i.bad { background: #dc2626; }
-.scene3d { perspective: 1400px; flex: 1; min-height: 26rem; }
-.card { position: relative; width: 100%; height: 100%; min-height: 26rem; transition: transform .7s cubic-bezier(.3,.7,.2,1); transform-style: preserve-3d; }
-.card.flip { transform: rotateY(180deg); }
-.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1.1rem; background: var(--card); color: var(--ink);
-  box-shadow: 0 6px 24px #0003; padding: 1rem; box-sizing: border-box; display: flex; flex-direction: column; gap: .7rem; }
-.back { transform: rotateY(180deg); padding: 0; overflow: hidden; }
-.speak { align-self: center; font-size: 1.3rem; width: 3rem; height: 3rem; border-radius: 50%; border: 0; background: #3b82f622; color: inherit; }
-.swipehint { text-align: center; font-size: .95rem; opacity: .7; } .scene3d { touch-action: pan-y; }
-@keyframes inL { from { transform: translateX(40%); opacity: 0; } } @keyframes inR { from { transform: translateX(-40%); opacity: 0; } }
-.scene3d.inL { animation: inL .28s ease-out; } .scene3d.inR { animation: inR .28s ease-out; }
-.meaning { text-align: center; font-size: 1.5rem; font-weight: 600; min-height: 2rem; }
-.hintline { text-align: center; opacity: .7; font-size: .95rem; }
-.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .55rem; margin-top: auto; }
-.choices button { font: 600 1.25rem/1.2 system-ui; padding: .8rem .4rem; border-radius: .8rem; border: 2px solid #8886; background: transparent; color: inherit; }
-.choices button.no { border-color: #dc2626; color: #dc2626; opacity: .55; } .choices button.yes { border-color: #16a34a; background: #16a34a22; }
-#gl { width: 100%; height: 100%; display: block; touch-action: none; }
-.overlay { position: absolute; left: .7rem; right: .7rem; top: .7rem; padding: .5rem .8rem; border-radius: .8rem; background: rgba(255,255,255,.66); color: #111;
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); pointer-events: none; }
-.overlay .w { font-size: 1.7rem; font-weight: 700; } .overlay .w b { color: #dc2626; } .overlay .ipa { opacity: .7; margin-left: .5rem; font-size: 1rem; }
-.overlay .why { font-size: 1rem; margin-top: .2rem; }
-.bar { position: absolute; left: .7rem; right: .7rem; bottom: .7rem; display: flex; gap: .5rem; justify-content: space-between; }
-.bar button, .nav button { font: inherit; padding: .5rem 1rem; border-radius: .7rem; }
-.nav { display: flex; gap: .5rem; justify-content: space-between; align-items: center; }
-#done { text-align: center; font-size: 1.2rem; } [hidden] { display: none !important; }
-/* owner 11-30 00:51Z (translated): "look, the buttons cover the words" -- on a phone the one-column choices spilled
-   out of the card over the nav row.  Same fix as nouncards: one-screen card, 2-column light pill choices, ghost buttons,
-   small captions; the face scrolls inside itself as a last resort instead of spilling. */
-#app { height: 100dvh; min-height: 0; padding-top: max(.6rem, env(safe-area-inset-top)); padding-bottom: max(.6rem, env(safe-area-inset-bottom)); }
-#intro { font-size: .75rem; opacity: .65; } #introB { font-size: .8rem !important; padding: .2rem .5rem !important; background: none; border: 1px solid #8884; color: inherit; }
-.scene3d, .card { min-height: 0; } .scene3d { flex: 1 1 0; }
-.front { overflow-y: auto; }
-.meaning { font-size: clamp(1.8rem, 9vw, 2.6rem); font-weight: 700; }
-.hintline { font-size: .72rem; }
-.speak { width: 2.2rem; height: 2.2rem; font-size: 1rem; background: none; border: 1px solid #8884; }
-.choices { grid-template-columns: 1fr 1fr; gap: .45rem; }
-.choices button { font: 500 1.05rem/1.1 system-ui; padding: .6rem .3rem; border: 1px solid #8884; border-radius: 999px; }
-.choices button.no { border-color: transparent; text-decoration: line-through; opacity: .5; }
-.bar button, .nav button { font-size: .85rem; padding: .35rem .7rem; background: none; border: 1px solid #8884; border-radius: 999px; color: inherit; }
-.bar button { background: #ffffffb3; color: #333; }
-@media (max-height: 720px) { #intro, .swipehint { display: none; } #app { gap: .4rem; } }   /* short phone / in-app webview: 🔊 still speaks the intro */
-.swipehint { font-size: .7rem; } .overlay .why { font-size: .8rem; } .overlay .ipa { font-size: .8rem; }
-</style>
+<link rel="stylesheet" href="cards.css">
+<!-- owner 11-30 01:12Z / 01:15Z (translated): "unify the style like the noun cards ... noun and verb cards should share
+     one style, this one is good".  Look = lab/cards.css (shared with nouncards.html); rule R-STUDY-STYLE. -->
 <div id="app">
-<h1>词根卡片 · <span id="root"></span>（<span id="rootzh"></span>）</h1><div id="sets" style="display:flex;gap:.4rem;flex-wrap:wrap"></div>
-<div id="intro"></div><button id="introB" style="align-self:flex-start;font:inherit;padding:.35rem .8rem;border-radius:.6rem">🔊 听这一套的说明</button>
-<div class="dots" id="dots"></div>
+<header><h1>词根卡片 <span class="sub">· <span id="root"></span> <span id="rootzh"></span></span></h1><button class="ghost" id="introB" aria-label="听这一套的说明">🔈</button><div class="dots" id="dots"></div></header>
+<div class="sets" id="sets"></div>
+<p id="intro"></p>
 <div class="scene3d"><div class="card" id="card">
   <div class="face front">
-    <button class="speak" id="speak" aria-label="再听一遍">🔊</button>
-    <div class="meaning" id="meaning"></div>
-    <div class="hintline" id="hint">点喇叭听中文意思，再从下面同词根的词里选出它</div>
+    <div class="top">
+      <div class="meaning" id="meaning"></div>
+      <button class="ghost ico" id="speak" aria-label="听中文意思">🔈</button>
+      <div class="hintline" id="hint">点 🔈 听中文意思，从同词根的词里选出它</div>
+    </div>
     <div class="choices" id="choices"></div>
   </div>
   <div class="face back">
     <canvas id="gl"></canvas>
-    <div class="overlay"><div><span class="w" id="bw"></span><span class="ipa" id="bipa"></span></div><div class="why" id="bwhy"></div></div>
-    <div class="bar"><button id="replay">↻ 再看一遍</button><button id="view" hidden>⟲ 复位视角</button><span class="dim" style="font-size:.8rem;opacity:.75">拖动旋转 · 双指缩放</span><button id="nextc">下一张 ▶</button></div>
+    <div class="overlay"><div><span class="w" id="bw"></span></div><span class="ipa" id="bipa"></span><div class="why" id="bwhy"></div></div>
+    <div class="bar"><button class="ghost ico" id="replay" aria-label="再看一遍">↻</button><button class="ghost ico" id="view" hidden aria-label="复位视角">⟲</button><span class="tip">拖动旋转 · 双指缩放</span><button class="ghost ico" id="nextc" aria-label="下一张">→</button></div>
   </div>
 </div></div>
-<div class="swipehint" id="swipehint">← 向左滑：下一张（自动读出中文意思）　→ 向右滑：上一张</div>
-<div class="nav"><button id="prev">◀ 上一张</button><span id="pos"></span><button id="flipb">翻面</button></div>
+<div class="nav"><button class="ghost" id="prev">‹ 上一张</button><span id="pos"></span><button class="ghost" id="flipb">翻面 ↻</button></div>
 <div id="done" hidden></div>
 </div>
 <script src="clip.js"></script>
@@ -95,7 +50,7 @@ const PILE = await (await fetch(`bank/cards-${SETS.includes(SET) ? SET : "ject"}
 const INTRO = PILE.intro;
 $("root").textContent = PILE.root; $("rootzh").textContent = PILE.root_zh; document.title = `词根卡片 · ${PILE.root}（${PILE.root_zh}）`;
 $("sets").replaceChildren(...SETS.map(id => { const a = document.createElement("a"); a.href = `?set=${id}`; a.textContent = id === "ject" ? "ject 扔" : "port 搬运";
-  a.style.cssText = "padding:.2rem .6rem;border-radius:.5rem;border:1px solid #8886;text-decoration:none;color:inherit" + (id === PILE.id ? ";background:#3b82f622;font-weight:700" : ""); return a; }));
+  if (id === PILE.id) a.className = "cur"; return a; }));
 const words = PILE.cards.map(c => ({ ...c, prefix: c.split[0], root: c.split[1], suffix: c.split[2] ? [c.split[2]] : [] }));
 $("intro").textContent = INTRO;
 const say = t => window.clip ? clip.play(t) : Promise.resolve("none");
@@ -105,7 +60,7 @@ const dots = words.map(() => { const i = document.createElement("i"); $("dots").
 // ---------- three.js back side: a figure throws a ball; the prefix sets where it goes
 const cv = $("gl"), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: false });
 renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.shadowMap.enabled = true;
-const scene = new THREE.Scene(); scene.background = new THREE.Color(0xdfe8f5); scene.fog = new THREE.Fog(0xdfe8f5, 14, 30);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf3efe6); scene.fog = new THREE.Fog(0xf3efe6, 14, 30);   // cards.css warm paper, same as nouncards
 const cam = new THREE.PerspectiveCamera(42, 1, .1, 100); cam.position.set(0, 3.2, 9.5); cam.lookAt(0, 1.2, 0);
 // owner 11-30 00:31Z (translated): "if our WebGL is 3D, the user should be able to rotate and operate it".
 // One finger / mouse drag = orbit, pinch / wheel = zoom, two-finger drag = pan; the gentle auto camera sway stops
@@ -116,7 +71,7 @@ let userView = false; ctl.addEventListener("start", () => { userView = true; $("
 $("view").onclick = () => { userView = false; $("view").hidden = true; cam.position.set(0, 3.2, 9.5); ctl.target.set(0, 1.4, 0); ctl.update(); };
 scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.1));
 const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(4, 8, 5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); scene.add(sun);
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0xcfd8c4, roughness: .95 }));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0xe4dccb, roughness: .95 }));
 ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .55, metalness: .05, ...o });
 // stylised thrower: body capsule + head + throwing arm (pivot at shoulder)
@@ -217,7 +172,7 @@ renderer.setAnimationLoop(() => {
 // ---------- card flow
 function show(i) {
   k = (i + words.length) % words.length; const w = words[k]; tried = new Set();
-  $("card").classList.remove("flip"); $("meaning").textContent = ""; $("hint").textContent = "听中文意思，从下面同词根的词里选出它";
+  $("card").classList.remove("flip"); $("meaning").textContent = ""; $("hint").textContent = "点 🔈 听中文意思，从同词根的词里选出它";
   dots.forEach((d, j) => d.classList.toggle("cur", j === k)); $("pos").textContent = `${k + 1} / ${words.length}`;
   const order = words.map(x => x.word).sort(() => Math.random() - .5);
   $("choices").replaceChildren(...order.map(o => { const b = document.createElement("button"); b.textContent = o; b.onclick = () => pick(o, b); return b; }));
