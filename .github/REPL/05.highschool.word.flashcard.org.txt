@@ -22,6 +22,13 @@
   Read it before executing.  Where it defines parallelism, it
   outranks subagent fan-out.  This plan does not restate it.
 
+* MEASURED 2026-11-30T13:53Z (orch c16_yiqine_1, posting the tree)
+  - =cli -r= header: "ASK 0 HITL 5 PERM 0 ERR 0 STALL 54 IDLE 3 DEAD 0 GONE 0|190 live/33 box".  No live session's WORK
+    names plan 05 except this orchestrator.
+  - Owner 13:49Z: execute plan 05 "in room topic" -> the tree is posted to room =topic= (55 joined, all islands),
+    not =study=.  fleet-ssh: study + yqe cloned on 31/31 reachable boxes; data inputs are tracked in git, so A, B, E
+    run on any wsl box.  C, D, F need c16 (lab/tts index + served lab + the owner's tunnel): =:needs: box c16=.
+
 * MEASURED 2026-11-30T10:55Z
   - =cli -r= header: "ASK 0 HITL 5 PERM 0 ERR 0 STALL 52 IDLE 3 DEAD 0 GONE 4|186 live/33 box".  No live session's
     WORK names plan 05 or these files.
@@ -46,7 +53,7 @@
     - logging: =lab/serve.py= POST /report -> =lab/reports/<day>.jsonl= (load, tts_fallback, page_error, load_stall);
       =bin/record.py= appends schema-checked attempts to the private data repo =yqe= (plan 01 "Record schema").
 
-* Goal
+* TODO Goal [0/5]
   :USER_VERBATIM_2026-11-30T10:51Z: (translated from Chinese) "I think the stage of technology accumulation and
     exploration is now over.  Speech synthesis and recordings, 3D rendering, 2D object recognition and the overall
     interaction have all stabilised.  We now have these forms: block figures for abstract concepts and root
@@ -131,6 +138,8 @@
   - [ ] A.3 decks.html lists data/decks.json (search, per-form icon), replacing the trial index.
   - [ ] A.4 :interrupt: owner rules on the deck ORDER a student follows (stem-tree path vs places first vs
         frequency in past papers) and on the deck size target (22 now).
+    :recommend: (orch 2026-11-30T13:55Z, reversible: one sort key in decks.json) stem-tree path order, size target 22
+      (12-32); A.1-A.3 proceed on it, the owner's ruling only re-sorts.
 
 * TODO Phase B -- user + event logging (G4) [0/4]
   - [ ] B.1 =lab/who.js= (classic script, include after boot.js on every deck page): user from =?u= or
@@ -147,6 +156,7 @@
       timeout, 1 replay) -> exactly those rows in lab/attempts and, after sync, in yqe.
 
 * TODO Phase C -- generate all decks (G1, G2) [0/5]
+  :needs: {"tier":"wsl","box":"c16"}
   :after: A,B
   After B so every generated page already logs through the shared quiz code (no second pass over 200 decks).
   Wave sizes: 3 pool workers (C.1 / C.2 / C.3 in parallel); generation jobs one per odsp box.
@@ -166,6 +176,7 @@
     :test_tool: =node lab/check_audio.cjs --all-decks= -> 0 missing (G2).
 
 * TODO Phase D -- speed and response (G3) [0/2]
+  :needs: {"tier":"wsl","box":"c16"}
   :after: C
   - [ ] D.1 =lab/check_speed.cjs=: for every deck page, throttled iPad load -> ready ms; synthetic taps -> time to
         highlight and to audio play() call; table per deck.
@@ -187,8 +198,11 @@
       selftest's wrong / timeout cards.
   - [ ] E.4 :interrupt: owner rules on the scheduling rule for re-showing words (fixed intervals vs. per-word
         mastery score) before E.3 is used with the real student.
+    :recommend: (orch 2026-11-30T13:55Z, reversible: one function in mastery.py) weakest-first by per-word score
+      (wrong + stuck + missed, decayed by days since last seen); E.1-E.3 proceed on it.
 
 * TODO Phase F -- integrate (E2E) [0/2]
+  :needs: {"tier":"wsl","box":"c16"}
   :after: A,B,C,D,E
   - [ ] F.1 One real session on the owner's iPad in Lark: pick a deck from decks.html, learn + quiz, leave; within
         an hour the rows are in yqe and =bin/mastery.py report= shows them; =bin/mastery.py next= builds a review
