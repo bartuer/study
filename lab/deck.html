@@ -8,7 +8,7 @@
      split?, root?} from bin/cardrun.py, trial run 20261130T022630Z).  Same look and gestures as nouncards/rootcards
      (lab/cards.css, R-STUDY-STYLE): front = hear the Chinese meaning, pick the word among 6 from the same set; back =
      the word, IPA, prefix.root.suffix split, Chinese meaning and the one-line "why", read aloud (prerendered clips).
-     No 3D yet: the 3D back is a later step per set.  Index of all sets: decks.html. -->
+     Root sets (kind=root) get a generated 3D back from lab/rootscene.js + bank/trial/scenes-root.json (owner 03:19Z/03:20Z).  Index of all sets: decks.html. -->
 <link rel="icon" type="image/png" href="icon/rootcards-180.png">
 <link rel="stylesheet" href="icons.css">
 <link rel="stylesheet" href="cards.css">
@@ -19,6 +19,9 @@
 .back.text .why { margin: .6rem auto 0; font-size: .85rem; }
 .sp { font-size: .8rem; color: var(--mute); margin-top: .3rem; } .sp b { color: var(--accent); }
 .back.text .bar { position: static; margin-top: auto; }
+/* root sets: the 3D scene fills the back, the overlay sits on top (same as rootcards) */
+.back.gl { padding: 0; } .back.gl .overlay { position: absolute; text-align: left; padding: 1rem 1.1rem 2.2rem; background: linear-gradient(#fffdf9f2 55%, #fffdf900); }
+.back.gl .why { margin: .4rem 0 0; font-size: .76rem; } .back.gl .bar { position: absolute; } .back.gl .sp { color: #86868b; }
 </style>
 <div id="app">
 <header><a class="lk" href="decks.html" aria-label="全部卡片组"><i class="i i-list"></i></a><h1><span id="title"></span> <span class="sub" id="sub"></span></h1><div class="dots" id="dots"></div></header>
@@ -31,16 +34,18 @@
     </div>
     <div class="choices" id="choices"></div>
   </div>
-  <div class="face back text">
+  <div class="face back text" id="backf">
+    <canvas id="gl" hidden></canvas>
     <div class="overlay"><div><span class="w" id="bw"></span><span class="zh" id="bzh"></span></div><span class="ipa" id="bipa"></span>
       <div class="sp" id="bsp"></div><div class="why" id="bwhy"></div></div>
-    <div class="bar"><button class="lk" id="replay" aria-label="再听"><i class="i i-volume-2"></i></button><span class="tip">左滑下一张</span><button class="lk" id="nextc" aria-label="下一张"><i class="i i-chevron-right"></i></button></div>
+    <div class="bar"><button class="lk" id="replay" aria-label="再听"><i class="i i-volume-2"></i></button><span class="tip" id="tip">左滑下一张</span><button class="lk" id="nextc" aria-label="下一张"><i class="i i-chevron-right"></i></button></div>
   </div>
 </div></div>
 <div class="nav"><button class="lk" id="prev" aria-label="上一张"><i class="i i-chevron-left"></i></button><span id="pos"></span><button class="lk" id="flipb" aria-label="翻面"><i class="i i-refresh-cw"></i></button></div>
 <div id="done" hidden></div>
 </div>
 <script src="clip.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
 <script type="module">
 const $ = id => document.getElementById(id);
 const SET = new URLSearchParams(location.search).get("set") || "r_1";
@@ -48,6 +53,14 @@ if (!/^[a-z0-9_]+$/.test(SET)) location.replace("decks.html");
 const r = await fetch(`bank/trial/${SET}.json`); if (!r.ok) location.replace("decks.html");
 const D = await r.json(), W = D.cards;
 $("title").textContent = D.name_zh || D.name; $("sub").textContent = `· ${W.length} 词`; document.title = `卡片组 · ${D.name_zh || D.name}`;
+// root sets: a generated 3D back (lab/rootscene.js: root = action, prefix = direction; owner 03:19Z/03:20Z "sample
+// quality, not an empty shell").  Topic sets keep the text back until lab/scene3d.js (c16_yiqine_2) is wired in.
+let S3 = null;
+if (D.kind === "root") {
+  const [{ mountRootScene }, ROOTS] = await Promise.all([import("./rootscene.js"), fetch("bank/trial/scenes-root.json").then(r => r.json())]);
+  $("backf").classList.replace("text", "gl"); $("gl").hidden = false; $("tip").textContent = "拖动旋转 · 双指缩放";
+  S3 = mountRootScene($("gl"), ROOTS);
+}
 const say = (t, o) => window.clip ? clip.play(t, o) : Promise.resolve("none");
 const sayEn = t => say(t, { voice: { lang: "en-US" } });
 let k = 0, firstTry = 0, tried = new Set(), result = [];
@@ -75,7 +88,7 @@ function pick(o, b) {
   else { b.classList.add("no"); b.disabled = true; $("hint").textContent = "不对，再听一遍想一想"; }
 }
 async function flip() {
-  const w = W[k]; $("card").classList.add("flip");
+  const w = W[k]; $("card").classList.add("flip"); S3?.play(w);
   const n = result.filter(x => x !== undefined).length;
   if (n === W.length) { $("done").hidden = false; $("done").textContent = `这一套 ${W.length} 张，第一次就选对 ${firstTry} 张。`; report(); }
   await sayEn(w.word); if (w.why) await say(w.why);
@@ -85,15 +98,15 @@ function report() {
     cards: W.length, first_try: firstTry, items: W.map((w, i) => ({ word: w.word, first_try: !!result[i] })) }) }).catch(() => {});
 }
 let gesture = null; const sc3 = document.querySelector(".scene3d");
-sc3.addEventListener("pointerdown", e => { if (e.isPrimary) gesture = { x: e.clientX, y: e.clientY, t: performance.now() }; });
-sc3.addEventListener("pointerup", e => { if (!gesture) return; const g = gesture; gesture = null;
+sc3.addEventListener("pointerdown", e => { if (e.isPrimary) gesture = { x: e.clientX, y: e.clientY, t: performance.now(), onGl: e.target.id === "gl" }; });
+sc3.addEventListener("pointerup", e => { if (!gesture) return; const g = gesture; gesture = null; if (g.onGl) return;   // drags on the 3D scene rotate it
   const dx = e.clientX - g.x, dy = e.clientY - g.y;
   if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy) && performance.now() - g.t < 800) go(dx < 0 ? 1 : -1);
   else if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && !e.target.closest(".choices,button") && !$("card").classList.contains("flip")) { window.clip?.unlock(); speakFront(); } });
 $("speak").onclick = () => { window.clip?.unlock(); speakFront(); };
-$("replay").onclick = async () => { await sayEn(W[k].word); if (W[k].why) say(W[k].why); };
+$("replay").onclick = async () => { S3?.play(W[k]); await sayEn(W[k].word); if (W[k].why) say(W[k].why); };
 $("nextc").onclick = () => go(1); $("prev").onclick = () => go(-1);
 $("flipb").onclick = () => { if ($("card").classList.contains("flip")) $("card").classList.remove("flip"); else flip(); };
 show(0);
-window.__deck = { set: D.id, cards: W.length };
+window.__deck = { set: D.id, cards: W.length, gl: !!S3, scene: () => S3?.state() };
 </script>
