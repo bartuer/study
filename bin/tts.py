@@ -56,7 +56,9 @@ ALI_MODEL, ALI_VOICE = "qwen-audio-3.0-tts-plus", "longanhuan_v3.6"
 
 def ali_key():
     """the owner's Aliyun Token Plan key (owner 15:08Z 'API key saved on c16'): study/.api_key/ali.md, gitignored, 0600.
-    Never printed.  Works ONLY on the token-plan host (MEASURED 15:11Z: dashscope.aliyuncs.com -> 401)."""
+    Never printed.  Works only against the token-plan endpoint (MEASURED 15:11Z: dashscope.aliyuncs.com -> 401), but from
+    ANY box: owner 11-30 04:02Z "the key is gitignored and safe, copy it to all machines" -> copied over ssh stdin to the
+    30 reachable boxes' study clones (0600, ignored, sha-checked); MEASURED 04:15Z c00/cj05/c14 synth in 1.9-2.4 s."""
     L = [l.strip() for l in (ROOT / ".api_key/ali.md").read_text().splitlines() if l.strip()]
     return L[L.index("key:") + 1]
 
