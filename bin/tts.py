@@ -74,22 +74,32 @@ def ali_tts(text, voice=ALI_VOICE, k=None):
     return urllib.request.urlopen(r["output"]["audio"]["url"], timeout=60).read()   # OSS link expires -> download now
 
 
-def lines_mode_ali(lines, voice=ALI_VOICE):
-    """same lab/tts/<sha1>.m4a + index.json contract as lines_mode; engine recorded per clip"""
+def lines_mode_ali(lines, voice=ALI_VOICE, jobs=1):
+    """same lab/tts/<sha1>.m4a + index.json contract as lines_mode; engine recorded per clip.  --jobs N renders N clips at
+    once (MEASURED 02:31Z: 1 -> 18 clips/min, 6 -> 90 clips/min, p50 3.5 s per clip either way); the index is re-read and
+    written once at the end, so run one tts.py at a time (two writers lose entries -- seen 00:40Z)."""
+    from concurrent.futures import ThreadPoolExecutor
     out = ROOT / "lab/tts"; out.mkdir(parents=True, exist_ok=True)
     idx_f = out / "index.json"; idx = json.loads(idx_f.read_text()) if idx_f.exists() else {}
-    k_ali, t0, n, secs = ali_key(), time.time(), 0, 0.0
-    for line in lines:
-        k = key(line); dst = out / f"{k}.m4a"
-        if dst.exists() and idx.get(k, {}).get("engine") == f"aliyun:{ALI_MODEL}:{voice}": continue
-        tmp = out / f"{k}.mp3"; tmp.write_bytes(ali_tts(line, voice, k_ali))
+    k_ali, t0, eng = ali_key(), time.time(), f"aliyun:{ALI_MODEL}:{voice}"
+    todo = list(dict.fromkeys(l for l in lines if not ((out / f"{key(l)}.m4a").exists() and idx.get(key(l), {}).get("engine") == eng)))
+
+    def one(line):
+        k = key(line); dst = out / f"{k}.m4a"; tmp = out / f"{k}.mp3"
+        tmp.write_bytes(ali_tts(line, voice, k_ali))
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(tmp), "-c:a", "aac", "-b:a", "64k", str(dst)], check=True)
         tmp.unlink()
         d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(dst)],
                                  capture_output=True, text=True).stdout.strip() or 0)
-        idx[k] = {"text": line, "engine": f"aliyun:{ALI_MODEL}:{voice}", "lang": "zh", "seconds": round(d, 2)}; n += 1; secs += d
+        return k, {"text": line, "engine": eng, "lang": "zh", "seconds": round(d, 2)}
+
+    with ThreadPoolExecutor(max(1, jobs)) as ex:
+        res = list(ex.map(one, todo))
+    idx = json.loads(idx_f.read_text()) if idx_f.exists() else {}
+    idx.update(res)
     idx_f.write_text(json.dumps(idx, ensure_ascii=False, indent=1) + "\n")
-    print(f"tts: {n} new aliyun clips ({secs:.1f} s audio) in {time.time() - t0:.1f} s; index {len(idx)} -> {out}")
+    secs = sum(v["seconds"] for _, v in res)
+    print(f"tts: {len(res)} new aliyun clips ({secs:.1f} s audio) in {time.time() - t0:.1f} s, jobs {jobs}; index {len(idx)} -> {out}")
 
 
 def lines_mode(lines, sid, speed):
@@ -114,6 +124,7 @@ def main():
     ap.add_argument("out", type=Path, nargs="?")
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--text"); g.add_argument("--file", type=Path); g.add_argument("--lines", type=Path)
+    ap.add_argument("--jobs", type=int, default=1, help="ali: clips rendered at once (6 -> ~90 clips/min)")
     ap.add_argument("--engine", choices=["ali", "kokoro"], default="ali",
                     help="ali = Aliyun qwen-audio-3.0-tts-plus longanhuan_v3.6 (owner 15:18Z pick, default); kokoro = local Kokoro v1.1-zh")
     ap.add_argument("--voice", default=ALI_VOICE)
@@ -122,7 +133,7 @@ def main():
     a = ap.parse_args()
     if a.lines:
         L = json.loads(a.lines.read_text(encoding="utf-8"))
-        return lines_mode_ali(L, a.voice) if a.engine == "ali" else lines_mode(L, a.sid, a.speed)
+        return lines_mode_ali(L, a.voice, a.jobs) if a.engine == "ali" else lines_mode(L, a.sid, a.speed)
     text = a.text if a.text is not None else a.file.read_text(encoding="utf-8")
     a.out.mkdir(parents=True, exist_ok=True)
     tts, man, t0 = engine(), [], time.time()
