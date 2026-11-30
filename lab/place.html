@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<script src="boot.js"></script>
+<title>场景词典 · 银行</title>
+<!-- share:begin (bin/pageicons.py; owner 11-30 02:02Z: a one-character icon per page for WeChat link cards) -->
+<meta property="og:title" content="场景词典 · 银行">
+<meta property="og:description" content="场景词典·银行：乐高积木搭的银行，一个场景学 18 个词">
+<meta property="og:image" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/icon/place.png">
+<meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
+<meta property="og:url" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/place.html">
+<meta property="og:type" content="website">
+<meta name="description" content="场景词典·银行：乐高积木搭的银行，一个场景学 18 个词">
+<link rel="icon" type="image/png" href="icon/place-180.png">
+<link rel="apple-touch-icon" href="icon/place-180.png">
+<!-- share:end -->
+<!-- owner 11-30 06:31Z (translated): "a dictionary organised nouns by scene -- a pharmacy, a library ... organise the
+     vocabulary by scenes of human activity, so ONE scene model demonstrates many words, e.g. a bank.  Use LEGO wherever
+     LEGO can be used."  data/places-words.json (bin/places.py) put 2539/3849 words into 42 places; this page is the
+     prototype place: a bank built from LEGO-style bricks (lab/brickset.js, Kenney Brick Kit CC0) + Kenney props/
+     characters (lab/props), with one HOTSPOT per word.  Tap a word chip: the camera turns to its spot, the spot pulses,
+     the word and its Chinese are spoken.  Quiz: hear the Chinese, tap the right spot in the scene. -->
+<link rel="stylesheet" href="icons.css">
+<link rel="stylesheet" href="cards.css">
+<style>
+#app { gap: .4rem; }
+.stage { position: relative; flex: 1 1 0; min-height: 0; border-radius: 1.2rem; overflow: hidden; background: #dfe9f3; box-shadow: 0 1px 2px #0000000d, 0 12px 32px #0000001a; }
+#gl { width: 100%; height: 100%; display: block; touch-action: none; }
+.cap { position: absolute; left: .7rem; right: .7rem; top: .6rem; pointer-events: none; color: #1d1d1f; }
+.cap .w { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 700; } .cap .zh { color: var(--accent); font-weight: 600; margin-left: .4rem; font-size: 1.05rem; }
+.cap .show { font-size: .74rem; color: #555; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; max-height: 7.2rem; overflow-y: auto; }
+.chips button { font: 500 .9rem system-ui; padding: .35rem .65rem; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); }
+.chips button.cur { border-color: var(--accent); color: var(--accent); } .chips button.ok { border-color: var(--ok); color: var(--ok); }
+.mode { font-size: .75rem; color: var(--mute); display: flex; gap: .5rem; align-items: center; justify-content: space-between; }
+</style>
+<div id="app">
+<header><a class="lk" href="index.html" aria-label="全部页面"><i class="i i-list"></i></a><h1>场景词典 <span class="sub">· <span id="title">银行</span> · <span id="n"></span> 词</span></h1>
+  <button class="lk" id="introB" aria-label="听这个场景的说明"><i class="i i-info"></i></button></header>
+<div class="stage"><canvas id="gl"></canvas><div class="cap"><span class="w" id="w"></span><span class="zh" id="zh"></span><div class="show" id="show">点下面的词，看它在银行里的哪里 · 拖动旋转</div></div></div>
+<div class="mode"><span id="hint">学：点词 → 看位置、听读音</span><button class="lk" id="quizB" aria-label="开始小测"><i class="i i-play"></i> 小测</button></div>
+<div class="chips" id="chips"></div>
+</div>
+<script src="clip.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "./vendor/three@0.170.0/OrbitControls.js";
+import { GLTFLoader } from "./vendor/three@0.170.0/loaders/GLTFLoader.js";
+import { clone as skClone } from "./vendor/three@0.170.0/utils/SkeletonUtils.js";
+import { Bricks, STUD, H } from "./brickset.js";
+const $ = id => document.getElementById(id);
+const say = (t, o) => window.clip ? clip.play(t, o) : Promise.resolve("none");
+const sayEn = t => say(t, { voice: { lang: "en-US" } });
+const INTRO = "这是一个银行场景。存钱、取钱、换外币、签字、填表，都在这里发生。点下面的单词，看它在银行的哪个位置；点小测，听中文，在场景里找出对应的东西。";
+
+// ---- stage
+const cv = $("gl"), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.shadowMap.enabled = true; renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xdfe9f3);
+const cam = new THREE.PerspectiveCamera(40, 1, .05, 80); cam.position.set(4.2, 5.2, 7.2);
+const ctl = new OrbitControls(cam, cv); ctl.target.set(0, .6, 0); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI / 2 - .05; ctl.minDistance = 2.5; ctl.maxDistance = 14; ctl.update();
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa5b1, 1.4));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(4, 9, 6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 }); scene.add(sun);
+
+// ---- the bank, built from bricks: a 24 x 16 stud floor, back wall with windows, side walls, counter with 3 windows
+const B = new Bricks(); await B.ready;
+const bank = new THREE.Group(); scene.add(bank);
+const S = STUD, W = 24, D = 16;
+bank.add(B.floor(W, D, "tan"));
+bank.add(B.wall(W, 7, "white", 0, -D / 2 + .5, 0, { windows: [[3, 7, 2, 4], [17, 21, 2, 4]] }));               // back wall
+bank.add(B.wall(D - 1, 7, "white", -W / 2 + .5, .5, Math.PI / 2, { windows: [[5, 9, 2, 4]] }));                  // left wall
+bank.add(B.wall(D - 1, 3, "white", W / 2 - .5, .5, Math.PI / 2));                                                 // right low wall
+for (let i = 0; i < 3; i++) bank.add(B.brick("2x8", "darkblue", -6 + 0, i, -2.5 + 0, 0));                         // counter base, 3 layers
+for (let i = 0; i < 3; i++) bank.add(B.brick("2x8", "darkblue", 2, i, -2.5, 0));
+bank.add(B.plate("2x8", "tan", -6, 3 * H.BRICK, -2.5)); bank.add(B.plate("2x8", "tan", 2, 3 * H.BRICK, -2.5));    // counter top
+for (const x of [-9, -2, 5]) { const gl = new THREE.Mesh(new THREE.BoxGeometry(1.2, .55, .02), B.mat("transparent")); gl.position.set(x * S + .9, 3 * H.BRICK + .4, -2.5 * S - .18); bank.add(gl); }
+// vault: a grey brick box in the back-left corner with a round "door"
+for (let r = 0; r < 5; r++) for (const [x, z, rot] of [[-9, -6, 0], [-9, -3.5, 0], [-11, -4.75, Math.PI / 2]]) bank.add(B.brick("1x4", "darkgrey", x, r, z, rot));
+const vaultDoor = new THREE.Mesh(new THREE.CylinderGeometry(.38, .38, .06, 28), new THREE.MeshStandardMaterial({ color: 0xb0b3b6, metalness: .7, roughness: .3 }));
+vaultDoor.rotation.z = Math.PI / 2; vaultDoor.position.set(-7.95 * S + .02, .75, -4.75 * S); bank.add(vaultDoor);
+// sign over the entrance
+const signC = document.createElement("canvas"); signC.width = 512; signC.height = 128; const sx = signC.getContext("2d");
+sx.fillStyle = "#0a3463"; sx.fillRect(0, 0, 512, 128); sx.fillStyle = "#f2cd37"; sx.font = "bold 72px system-ui"; sx.textAlign = "center"; sx.textBaseline = "middle"; sx.fillText("BANK  银行", 256, 66);
+const signT = new THREE.CanvasTexture(signC); signT.colorSpace = THREE.SRGBColorSpace;
+const sign = new THREE.Mesh(new THREE.BoxGeometry(2.4, .6, .06), [0, 0, 0, 0, new THREE.MeshStandardMaterial({ map: signT }), 0].map(m => m || B.mat("darkblue")));
+sign.position.set(0, 7 * H.BRICK + .55, -D / 2 * S + .2); bank.add(sign);
+
+// ---- props + people (Kenney CC0), loaded through the shared manifest
+const man = await (await fetch("props/manifest.json")).json(), L = new GLTFLoader(), cache = {};
+async function prop(name, h, x, z, rot = 0, y = 0) {
+  const path = man.models[name] || man.types[name]; if (!path) return null;
+  cache[path] ??= L.loadAsync("props/" + path);
+  const g = await cache[path], o = /character/.test(name) ? skClone(g.scene) : g.scene.clone(true);
+  o.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
+  const b = new THREE.Box3().setFromObject(o), s = h / Math.max(b.getSize(new THREE.Vector3()).y, .001); o.scale.multiplyScalar(s);
+  const b2 = new THREE.Box3().setFromObject(o); o.position.set(x * S, y - b2.min.y, z * S); o.rotation.y = rot;
+  const holder = new THREE.Group(); holder.add(o); bank.add(holder);
+  if (g.animations?.length) { const mx = new THREE.AnimationMixer(o); const c = g.animations.find(a => a.name === "idle") || g.animations[0]; mx.clipAction(c).play(); mixers.push(mx); }
+  return holder;
+}
+const mixers = [], top = 3 * H.BRICK + H.PLATE;
+const P = {};
+P.clerk = await prop("character-female-a", 1.25, -5, -5, 0);
+P.clerk2 = await prop("character-male-c", 1.25, 3, -5, 0);
+P.customer = await prop("character-male-a", 1.25, -5, .5, Math.PI);
+P.customer2 = await prop("character-female-d", 1.25, 3, .8, Math.PI);
+P.customer3 = await prop("character-g", 1.2, 9, 3, -Math.PI / 2);
+P.cash = await prop("cash-register", .3, -7.5, -2.5, 0, top);
+P.coins = await prop("coin-gold", .18, -4.2, -2.3, 0, top);
+P.coins2 = await prop("coin-silver", .18, -3.6, -2.6, 0, top);
+P.safe = await prop("chest", .55, -10, -1, Math.PI / 2);
+P.gold = await prop("jewel", .25, -9.6, -4.6, 0, .02);
+P.screen = await prop("computerScreen", .35, 4.2, -2.6, 0, top);
+P.atm = await prop("cash-register-self", 1.0, 11, -5, -Math.PI / 2);
+P.plant = await prop("pottedPlant", .9, 10.5, 6, 0);
+P.bench = await prop("bench", .45, -2, 5.5, 0);
+P.desk = await prop("desk", .6, 8, -1.5, -Math.PI / 2);
+P.books = await prop("books", .2, 8, -1.2, 0, .62);
+// paper props made of plates: a white 1x2 plate = a form / cheque / signature card
+P.form = B.plate("1x2", "white", 7.6, .62, -2.2); bank.add(P.form);
+P.cheque = B.plate("1x2", "azure", 4.9, top, -2.2, .3); bank.add(P.cheque);
+P.notes = B.plate("2x2", "green", -5, top, -2.0); bank.add(P.notes);
+P.notes2 = B.plate("1x2", "orange", -2.6, top, -2.0); bank.add(P.notes2);
+P.card = B.plate("1x1", "blue", 10.6, .95, -4.3); bank.add(P.card);
+P.door = await prop("door-open", 1.6, 0, 7.6, 0);
+P.vault = vaultDoor;
+
+// ---- words -> hotspots (data/places-words.json, place "bank"; spot = which object stands for the word)
+const SPOT = { bank: "door", "bank account": "screen", cash: "notes", cheque: "cheque", clerk: "clerk", currency: "notes2", deal: "customer2",
+  deposit: "customer", dollar: "notes", exchange: "notes2", form: "form", franc: "notes2", gold: "gold", insert: "card", money: "notes",
+  pound: "notes2", safe: "safe", signature: "form" };
+const PW = (await (await fetch("../data/places-words.json")).json()).places.bank;
+const gloss = Object.fromEntries((await (await fetch("../data/gaokao3500.json")).json()).words.map(w => [w.word, w.gloss_zh]));
+const WORDS = PW.words.filter(w => SPOT[w.word] && P[SPOT[w.word]]).map(w => ({ ...w, zh: (gloss[w.word] || "").replace(/^[a-z.]+\s*/i, "").split(/[;；,，]/)[0], obj: P[SPOT[w.word]] }));
+$("n").textContent = WORDS.length;
+
+// ---- highlight: a pulsing ring under the object + camera glides to frame it
+const ring = new THREE.Mesh(new THREE.TorusGeometry(.45, .05, 10, 40), new THREE.MeshBasicMaterial({ color: 0xe8590c })); ring.rotation.x = Math.PI / 2; ring.visible = false; scene.add(ring);
+let glide = null;
+function focus(w) {
+  const b = new THREE.Box3().setFromObject(w.obj), c = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3());
+  ring.position.set(c.x, b.min.y + .03, c.z); ring.scale.setScalar(Math.max(.6, Math.max(sz.x, sz.z) * 1.4)); ring.visible = true;
+  const dir = cam.position.clone().sub(ctl.target).normalize(), dist = 3.2;
+  glide = { t0: performance.now(), fromT: ctl.target.clone(), toT: c.clone(), fromP: cam.position.clone(), toP: c.clone().add(dir.multiplyScalar(dist)).setY(Math.max(1.6, c.y + 1.8)) };
+}
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(t => {
+  const r = cv.getBoundingClientRect(); if (r.width && cv.width !== Math.round(r.width * renderer.getPixelRatio())) { renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+  const dt = clock.getDelta(); mixers.forEach(m => m.update(dt));
+  if (ring.visible) ring.material.opacity = 1, ring.scale.multiplyScalar(1 + Math.sin(t / 160) * .004);
+  if (glide) { const p = Math.min(1, (t - glide.t0) / 900), e = p * p * (3 - 2 * p); ctl.target.lerpVectors(glide.fromT, glide.toT, e); cam.position.lerpVectors(glide.fromP, glide.toP, e); if (p >= 1) glide = null; }
+  ctl.update(); renderer.render(scene, cam);
+});
+
+// ---- learn mode: chips; quiz mode: hear Chinese, tap the object
+let quiz = null;
+function chips() {
+  $("chips").replaceChildren(...WORDS.map((w, i) => { const b = document.createElement("button"); b.textContent = w.word; b.onclick = () => learn(i, b); return b; }));
+}
+async function learn(i, b) {
+  window.clip?.unlock(); document.querySelectorAll(".chips button").forEach(x => x.classList.toggle("cur", x === b));
+  const w = WORDS[i]; $("w").textContent = w.word; $("zh").textContent = w.zh; $("show").textContent = w.show; focus(w);
+  await sayEn(w.word); await say(w.zh);
+}
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let down = null;
+cv.addEventListener("pointerdown", e => { down = { x: e.clientX, y: e.clientY }; });
+cv.addEventListener("pointerup", e => {
+  if (!quiz || !down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) return;
+  const r = cv.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, cam);
+  const hit = ray.intersectObjects(bank.children, true)[0]; if (!hit) return;
+  const target = quiz.list[quiz.i], hitObj = WORDS.find(w => { let o = hit.object; while (o) { if (o === w.obj) return true; o = o.parent; } return false; });
+  if (hitObj && hitObj.obj === target.obj) { quiz.ok++; $("hint").textContent = `对！${target.word}`; focus(target); sayEn(target.word).then(nextQ); }
+  else { $("hint").textContent = "不对，再找找"; say("不对，再找找"); }
+});
+async function nextQ() {
+  quiz.i++; if (quiz.i >= quiz.list.length) { $("hint").textContent = `小测完成：${quiz.ok}/${quiz.list.length}`; quiz = null; return; }
+  const w = quiz.list[quiz.i]; $("w").textContent = "？"; $("zh").textContent = w.zh; $("show").textContent = "在场景里点出它"; ring.visible = false; await say(w.zh);
+}
+$("quizB").onclick = () => { window.clip?.unlock(); const uniq = [...new Map(WORDS.map(w => [w.obj, w])).values()].sort(() => Math.random() - .5).slice(0, 6);
+  quiz = { list: uniq, i: -1, ok: 0 }; $("hint").textContent = "小测：听中文，在场景里点出那个东西"; nextQ(); };
+$("introB").onclick = () => { window.clip?.unlock(); let sh = document.getElementById("introSheet");
+  if (!sh) { sh = document.createElement("div"); sh.id = "introSheet"; sh.innerHTML = '<div class="box"><b>这个场景</b><span></span></div>'; sh.onclick = () => { sh.hidden = true; window.clip?.stop(); }; document.body.append(sh); }
+  sh.querySelector("span").textContent = INTRO; sh.hidden = false; say(INTRO); };
+chips();
+window.__place = { words: WORDS.length, spots: new Set(WORDS.map(w => w.obj)).size, bricks: (() => { let n = 0; bank.traverse(o => { if (o.isMesh && B.mats && Object.values(B.mats).includes(o.material)) n++; }); return n; })(),
+  learn: i => learn(i, document.querySelectorAll(".chips button")[i]) };
+</script>

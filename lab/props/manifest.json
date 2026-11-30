@@ -116,6 +116,7 @@
   "carrot": "food-kit/carrot.glb",
   "carton": "food-kit/carton.glb",
   "cash-register": "mini-shop/cash-register.glb",
+  "cash-register-self": "mini-shop/cash-register-self.glb",
   "castle": "minigolf-kit/castle.glb",
   "cauliflower": "food-kit/cauliflower.glb",
   "ceilingFan": "furniture-kit/ceilingFan.glb",
@@ -880,6 +881,7 @@
   "wine-white": "wine white",
   "workbench": "workbench",
   "wreath": "wreath",
-  "wreath-decorated": "wreath decorated"
+  "wreath-decorated": "wreath decorated",
+  "cash-register-self": "cash register self"
  }
 }
