@@ -139,7 +139,11 @@ def cmd_report(a):
 def cmd_scenes(a):
     """owner 03:19Z 'sample quality': bin/scenegen.py per concept set of lab/bank/trial -> lab/bank/trial/<file>.scenes.json"""
     trial = ROOT / "lab/bank/trial"
+    MODELS = sorted(json.loads((ROOT / "lab/props/manifest.json").read_text())["models"])
     sets = sorted(f for f in trial.glob("t_*.json") if not f.name.endswith(".scenes.json"))
+    if a.redo:
+        for f in trial.glob("t_*.scenes.json"):
+            f.rename(f.with_suffix(".prev"))
     todo = [f for f in sets if not (trial / (f.stem + ".scenes.json")).exists()]
     queue, t0, res = list(todo), time.time(), []
 
@@ -149,7 +153,9 @@ def cmd_scenes(a):
                 f = queue.pop(0)
             except IndexError:
                 break
-            r = ssh_job(box, f, trial / (f.stem + ".scenes.json"), "scenegen.py"); res.append(r)
+            tmp = Path(f"/tmp/scn-{f.name}"); d = json.loads(f.read_text()); d["_models"] = MODELS
+            tmp.write_text(json.dumps(d, ensure_ascii=False))
+            r = ssh_job(box, tmp, trial / (f.stem + ".scenes.json"), "scenegen.py"); r["set"] = f.name; res.append(r)
             print(json.dumps({k: r[k] for k in ("set", "box", "rc", "wall_s")}), flush=True)
 
     boxes = a.boxes.split(",")
@@ -170,7 +176,7 @@ def main():
     p = sub.add_parser("pick"); p.add_argument("--roots", type=int, default=20); p.add_argument("--concepts", type=int, default=20); p.add_argument("--seed", type=int, default=7)
     r = sub.add_parser("run"); r.add_argument("run"); r.add_argument("--boxes", default=ODSP)
     q = sub.add_parser("report"); q.add_argument("run")
-    sc = sub.add_parser("scenes"); sc.add_argument("--boxes", default=ODSP)
+    sc = sub.add_parser("scenes"); sc.add_argument("--boxes", default=ODSP); sc.add_argument("--redo", action="store_true")
     a = ap.parse_args()
     return {"pick": cmd_pick, "run": cmd_run, "report": cmd_report, "scenes": cmd_scenes}[a.cmd](a)
 

@@ -50,7 +50,7 @@
 <script src="clip.js"></script>
 <script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
 <script type="module">
-import { createStage } from "./scene3d.js";
+import { createKStage as createStage } from "./kscene.js";   // owner 04:12Z "models too simple": real CC0 Kenney models (lab/props), primitives only as fallback
 const $ = id => document.getElementById(id);
 const SET = (new URLSearchParams(location.search).get("set") || "t_feeling_1").replace(/[^\w-]/g, "");
 const [D, SC] = await Promise.all([fetch(`bank/trial/${SET}.json`).then(r => r.json()), fetch(`bank/trial/${SET}.scenes.json`).then(r => r.ok ? r.json() : { scenes: {} })]);

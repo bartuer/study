@@ -25,6 +25,7 @@ TYPES = ["person", "box", "ball", "cylinder", "cone", "ring", "heart", "star", "
 POSES = ["stand", "walk", "run", "sit", "arms_up", "wave", "point", "hug", "bow", "cry", "think", "lie", "jump", "kneel", "shrug"]
 ANIMS = ["bob", "spin", "pulse", "shake", "float", "fall", "grow", "move", "blink"]
 COLORS = ["red", "orange", "yellow", "green", "blue", "purple", "pink", "brown", "grey", "black", "white", "gold", "teal", "navy"]
+MODELS = []   # filled from lab/props/manifest.json (passed in the set file as "_models" when run on a fleet box)
 PROMPT = """You design tiny animated 3D scenes that SHOW the meaning of English words for Chinese students (theme: {theme}).
 A renderer draws the scene from JSON objects; it has ONLY these building blocks:
   types: {types}
@@ -34,8 +35,13 @@ A renderer draws the scene from JSON objects; it has ONLY these building blocks:
 Stage: x from -3 to 3 (left/right), z from -2 to 2 (back/front), y up (0 = ground; sun/moon/cloud/star float at y 2-3).
 "label" puts a short tag over an object (use it sparingly, max 1 per scene, Chinese or English, <= 6 chars); "sign",
 "bubble" (speech bubble) and "text" show their label as content.
-Rules: 2-7 objects; the scene must make THIS word's meaning recognisable without reading (people's poses + objects +
-motion), and differ from the other words of the set; never just write the word itself as the only content.
+REAL 3D MODELS (owner: "the models are far too simple, boring" -> use these, not primitives): an object may be
+{{"model": "<name>", "at": [...], "anim": ..., "size": ...}} with a name from this list (CC0 Kenney models):
+{models}
+Rules: 2-7 objects; AT LEAST TWO objects must be real models from the list; a person only when a human is really
+needed (at most 2 people), pick props, animals, food, vehicles, buildings, nature instead of more figures; the scene
+must make THIS word's meaning recognisable without reading (objects + poses + motion), and differ from the other
+words of the set; never just write the word itself as the only content.
 Also give a natural short English example sentence (6-12 words, gaokao level) with its Chinese translation.
 For EVERY word return one JSON object per line, nothing else:
 {{"word": "...", "scene": {{"objects": [{{"type": "person", "at": [-1, 0, 0], "pose": "cry", "color": "blue"}}, ...]}}, "example_en": "...", "example_zh": "..."}}
@@ -79,7 +85,11 @@ def clamp(v, lo, hi):
 def clean(scene):
     objs = []
     for o in (scene or {}).get("objects", [])[:8]:
-        if not isinstance(o, dict) or o.get("type") not in TYPES:
+        if not isinstance(o, dict):
+            continue
+        if o.get("model") in MODELS:
+            o.setdefault("type", "box")                        # kscene.js draws the model; type is the primitive fallback
+        elif o.get("type") not in TYPES:
             continue
         at = o.get("at") or [0, 0, 0]
         at = [at[0], 0, at[1]] if len(at) == 2 else (list(at) + [0, 0, 0])[:3]
@@ -103,6 +113,8 @@ def clean(scene):
             c["size"] = clamp(o["size"], .4, 2)
         if o.get("rot") is not None:
             c["rot"] = clamp(o["rot"], -180, 180)
+        if o.get("model") in MODELS:
+            c["model"] = o["model"]
         objs.append(c)
     labels = [o for o in objs if o.get("label") and o["type"] not in ("sign", "bubble", "text")]
     for o in labels[1:]:
@@ -114,19 +126,19 @@ def make(S):
     t0, calls, tin, tout = time.time(), 0, 0, 0
     rows_all = {c["word"]: f'{c["word"]} | {c["zh"]} | {c["why"]}' for c in S["cards"]}
     out = {}
-    for _ in range(2):
+    for _ in range(3):
         todo = [w for w in rows_all if w not in out]
         if not todo:
             break
         p = PROMPT.format(theme=f'{S.get("name_zh", "")} {S.get("name", "")}'.strip(), types=", ".join(TYPES), poses=", ".join(POSES),
-                          anims=", ".join(ANIMS), colors=", ".join(COLORS), rows="\n".join(rows_all[w] for w in todo))
+                          anims=", ".join(ANIMS), colors=", ".join(COLORS), models=", ".join(MODELS), rows="\n".join(rows_all[w] for w in todo))
         r = llm(p); calls += 1
         u = r.get("usage") or {}; tin += u.get("prompt_tokens", 0); tout += u.get("completion_tokens", 0)
         for o in jsonl(r["choices"][0]["message"]["content"]):
             w = o.get("word")
             if w in rows_all and w not in out:
                 sc = clean(o.get("scene"))
-                if len(sc["objects"]) >= 2 and o.get("example_en"):
+                if len(sc["objects"]) >= 2 and sum(1 for x in sc["objects"] if x.get("model")) >= 2 and o.get("example_en"):
                     out[w] = {"scene": sc, "example_en": str(o["example_en"])[:160], "example_zh": str(o.get("example_zh", ""))[:120]}
     return {"id": S["id"], "scenes": out,
             "_meta": {"box": socket.gethostname(), "model": MODEL, "seconds": round(time.time() - t0, 1), "llm_calls": calls,
@@ -135,4 +147,9 @@ def make(S):
 
 if __name__ == "__main__":
     S = json.load(open(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] != "-" else sys.stdin)
+    MODELS[:] = S.get("_models") or []
+    if not MODELS:
+        mf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lab", "props", "manifest.json")
+        if os.path.exists(mf):
+            MODELS[:] = sorted(json.load(open(mf))["models"])
     print(json.dumps(make(S), ensure_ascii=False))
