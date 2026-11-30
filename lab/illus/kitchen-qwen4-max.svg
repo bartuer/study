@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="7" dy="9" stdDeviation="4" flood-color="#8b6f7e" flood-opacity=".18"/>
+    </filter>
+    <style>
+      .outline{stroke:#3f3544;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+      .thin{stroke:#3f3544;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+      .shine{fill:none;stroke:#fffdf5;stroke-width:5;stroke-linecap:round;opacity:.75}
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#fff4dc"/>
+  <path d="M0 0H1600V565L1320 690H0Z" fill="#dff3ed"/>
+  <path d="M0 565H1320L1600 690V900H0Z" fill="#f8d9bd"/>
+  <path d="M0 565H1320L1600 690" fill="none" stroke="#3f3544" stroke-width="5"/>
+  <g opacity=".45" stroke="#b9ded7" stroke-width="3">
+    <path d="M80 0V565M240 0V565M400 0V565M560 0V565M720 0V565M880 0V565M1040 0V565M1200 0V565M1360 0V610"/>
+    <path d="M0 110H1600M0 220H1600M0 330H1600M0 440H1600"/>
+  </g>
+  <g opacity=".42" stroke="#e8b99f" stroke-width="3">
+    <path d="M0 660H1450M0 760H1600M0 860H1600"/>
+    <path d="M160 565L0 700M360 565L110 900M560 565L370 900M760 565L630 900M960 565L890 900M1160 565L1150 900M1320 565L1410 900"/>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <path d="M95 205L155 165H330L270 205Z" fill="#c6eaf4" class="outline"/>
+    <path d="M270 205L330 165V610L270 650Z" fill="#8fc9dc" class="outline"/>
+    <rect x="95" y="205" width="175" height="445" rx="18" fill="#aee0ef" class="outline"/>
+    <path d="M105 355H260" class="thin"/>
+    <rect x="122" y="255" width="18" height="70" rx="9" fill="#fff7df" class="thin"/>
+    <rect x="122" y="390" width="18" height="95" rx="9" fill="#fff7df" class="thin"/>
+    <circle cx="225" cy="275" r="12" fill="#ffb3ba" class="thin"/>
+    <path d="M205 305h38v28h-38z" fill="#fff1a8" class="thin"/>
+    <path d="M112 620h140" class="shine"/>
+  </g>
+
+  <g id="FRIDGE" data-word="FRIDGE" filter="url(#softShadow)">
+    <path d="M95 205L155 165H330L270 205Z" fill="#c6eaf4" class="outline"/>
+    <path d="M270 205L330 165V610L270 650Z" fill="#8fc9dc" class="outline"/>
+    <rect x="95" y="205" width="175" height="445" rx="18" fill="#aee0ef" class="outline"/>
+    <path d="M105 355H260" class="thin"/>
+    <rect x="122" y="255" width="18" height="70" rx="9" fill="#fff7df" class="thin"/>
+    <rect x="122" y="390" width="18" height="95" rx="9" fill="#fff7df" class="thin"/>
+    <circle cx="225" cy="275" r="12" fill="#ffb3ba" class="thin"/>
+    <path d="M205 305h38v28h-38z" fill="#fff1a8" class="thin"/>
+    <path d="M112 620h140" class="shine"/>
+  </g>
+
+  <g id="CUPBOARD" data-word="CUPBOARD" filter="url(#softShadow)">
+    <path d="M350 105L405 70H650L595 105Z" fill="#ffe6a8" class="outline"/>
+    <path d="M595 105L650 70V270L595 305Z" fill="#e9b978" class="outline"/>
+    <rect x="350" y="105" width="245" height="200" rx="12" fill="#ffd990" class="outline"/>
+    <path d="M472 112V298" class="thin"/>
+    <rect x="370" y="128" width="82" height="150" rx="10" fill="#fff0bd" class="thin"/>
+    <rect x="492" y="128" width="82" height="150" rx="10" fill="#fff0bd" class="thin"/>
+    <circle cx="455" cy="205" r="8" fill="#ff9fa8" class="thin"/>
+    <circle cx="490" cy="205" r="8" fill="#ff9fa8" class="thin"/>
+  </g>
+
+  <g id="SINK" data-word="SINK" filter="url(#softShadow)">
+    <path d="M345 470L415 425H640L570 470Z" fill="#e9fbff" class="outline"/>
+    <path d="M570 470L640 425V555L570 600Z" fill="#a9d6e5" class="outline"/>
+    <path d="M345 470H570V600H345Z" fill="#c7ecf4" class="outline"/>
+    <ellipse cx="455" cy="480" rx="82" ry="30" fill="#7db9cf" class="outline"/>
+    <ellipse cx="455" cy="475" rx="58" ry="18" fill="#dff8ff" class="thin"/>
+    <circle cx="455" cy="478" r="8" fill="#3f3544"/>
+    <path d="M365 535H550M365 570H550" class="thin" opacity=".55"/>
+  </g>
+
+  <g id="TAP" data-word="TAP" filter="url(#softShadow)">
+    <path d="M520 448V390C520 350 585 350 585 390V425" fill="none" stroke="#3f3544" stroke-width="18" stroke-linecap="round"/>
+    <path d="M520 448V390C520 350 585 350 585 390V425" fill="none" stroke="#b8e7f0" stroke-width="10" stroke-linecap="round"/>
+    <path d="M570 425H600" stroke="#3f3544" stroke-width="14" stroke-linecap="round"/>
+    <path d="M570 425H600" stroke="#b8e7f0" stroke-width="7" stroke-linecap="round"/>
+    <path d="M500 448H540" class="outline" fill="#d8f6ff"/>
+    <path d="M594 443c10 15 10 25 0 32c-10-7-10-17 0-32z" fill="#8fd7f2" class="thin"/>
+    <circle cx="500" cy="410" r="10" fill="#ffb3ba" class="thin"/>
+    <circle cx="545" cy="410" r="10" fill="#a8d8ff" class="thin"/>
+  </g>
+
+  <g id="STOVE" data-word="STOVE" filter="url(#softShadow)">
+    <path d="M690 455L755 410H975L910 455Z" fill="#fff0bf" class="outline"/>
+    <path d="M910 455L975 410V650L910 695Z" fill="#e9b27f" class="outline"/>
+    <rect x="690" y="455" width="220" height="240" rx="14" fill="#ffd49b" class="outline"/>
+    <rect x="720" y="535" width="160" height="120" rx="12" fill="#7b6a78" class="outline"/>
+    <rect x="738" y="553" width="124" height="75" rx="8" fill="#bde8ef" class="thin"/>
+    <path d="M730 505H870" class="thin"/>
+    <circle cx="735" cy="490" r="10" fill="#ff9fa8" class="thin"/>
+    <circle cx="775" cy="490" r="10" fill="#ff9fa8" class="thin"/>
+    <circle cx="815" cy="490" r="10" fill="#ff9fa8" class="thin"/>
+    <circle cx="855" cy="490" r="10" fill="#ff9fa8" class="thin"/>
+    <ellipse cx="760" cy="440" rx="42" ry="16" fill="#5f5665" class="thin"/>
+    <ellipse cx="850" cy="435" rx="42" ry="16" fill="#5f5665" class="thin"/>
+    <path d="M735 438c10-25 20-25 28 0c8-22 18-22 25 0" fill="#ff9a62" class="thin"/>
+    <path d="M825 434c10-25 20-25 28 0c8-22 18-22 25 0" fill="#ff9a62" class="thin"/>
+    <path d="M720 675h160" class="shine"/>
+  </g>
+
+  <g id="POT" data-word="POT" filter="url(#softShadow)">
+    <path d="M725 365H855L840 440H740Z" fill="#b8d8ff" class="outline"/>
+    <ellipse cx="790" cy="365" rx="65" ry="22" fill="#e8f4ff" class="outline"/>
+    <ellipse cx="790" cy="365" rx="45" ry="12" fill="#ffb3ba" class="thin"/>
+    <path d="M725 385H695M855 385H885" stroke="#3f3544" stroke-width="12" stroke-linecap="round"/>
+    <path d="M725 385H695M855 385H885" stroke="#9fc5f2" stroke-width="6" stroke-linecap="round"/>
+    <path d="M755 405h70" class="shine"/>
+  </g>
+
+  <g id="STEAM" data-word="STEAM" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity=".9">
+    <path d="M755 335c-25-25 25-38 0-65c-20-22 15-35 5-55"/>
+    <path d="M795 330c-25-28 25-40 0-70c-18-22 15-35 5-58"/>
+    <path d="M835 335c-22-25 22-38 0-62c-18-22 12-35 4-52"/>
+  </g>
+
+  <g id="FRYING_PAN" data-word="FRYING_PAN" filter="url(#softShadow)">
+    <ellipse cx="1035" cy="455" rx="78" ry="32" fill="#6d6575" class="outline"/>
+    <ellipse cx="1035" cy="448" rx="58" ry="20" fill="#9a91a2" class="thin"/>
+    <path d="M1105 445L1215 405" stroke="#3f3544" stroke-width="22" stroke-linecap="round"/>
+    <path d="M1105 445L1215 405" stroke="#ffb3ba" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="1215" cy="405" r="8" fill="#fff4dc" class="thin"/>
+  </g>
+
+  <g id="EGG" data-word="EGG" filter="url(#softShadow)">
+    <path d="M1010 440c18-25 62-22 78 2c18 28-15 45-48 38c-35 5-55-18-30-40z" fill="#fffdf4" class="outline"/>
+    <circle cx="1048" cy="452" r="18" fill="#ffd36e" class="thin"/>
+    <circle cx="1042" cy="446" r="5" fill="#fff6b8"/>
+  </g>
+
+  <g id="KETTLE" data-word="KETTLE" filter="url(#softShadow)">
+    <path d="M1110 335c0-55 90-55 90 0" fill="none" stroke="#3f3544" stroke-width="16" stroke-linecap="round"/>
+    <path d="M1110 335c0-55 90-55 90 0" fill="none" stroke="#ffc2cc" stroke-width="8" stroke-linecap="round"/>
+    <path d="M1090 355H1215L1200 445H1105Z" fill="#ffc2cc" class="outline"/>
+    <ellipse cx="1152" cy="355" rx="62" ry="20" fill="#ffe1e7" class="outline"/>
+    <path d="M1210 375l55-25l-35 55" fill="#ffc2cc" class="outline"/>
+    <path d="M1125 330h55" class="thin"/>
+    <circle cx="1152" cy="322" r="10" fill="#fff1a8" class="thin"/>
+    <path d="M1120 400h60" class="shine"/>
+  </g>
+
+  <g id="TOASTER" data-word="TOASTER" filter="url(#softShadow)">
+    <path d="M1260 365L1310 330H1450L1400 365Z" fill="#ffe6a8" class="outline"/>
+    <path d="M1400 365L1450 330V455L1400 490Z" fill="#eab879" class="outline"/>
+    <rect x="1260" y="365" width="140" height="125" rx="20" fill="#ffd990" class="outline"/>
+    <path d="M1285 382h85" stroke="#3f3544" stroke-width="10" stroke-linecap="round"/>
+    <path d="M1285 382h85" stroke="#7b6a78" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="1365" cy="440" r="12" fill="#ff9fa8" class="thin"/>
+    <path d="M1418 405v45" class="thin"/>
+    <circle cx="1418" cy="455" r="8" fill="#b8e7f0" class="thin"/>
+  </g>
+
+  <g id="TOAST" data-word="TOAST" filter="url(#softShadow)">
+    <path d="M1300 330v-55c0-30 70-30 70 0v55z" fill="#f4bd75" class="outline"/>
+    <path d="M1315 320v-42c0-16 40-16 40 0v42z" fill="#ffe3a8" class="thin"/>
+    <circle cx="1330" cy="292" r="4" fill="#d99b5f"/>
+    <circle cx="1348" cy="305" r="4" fill="#d99b5f"/>
+  </g>
+
+  <g id="LID" data-word="LID" filter="url(#softShadow)">
+    <ellipse cx="1245" cy="540" rx="70" ry="25" fill="#c7ecf4" class="outline"/>
+    <ellipse cx="1245" cy="532" rx="50" ry="15" fill="#e9fbff" class="thin"/>
+    <path d="M1228 515h34v-18h-34z" fill="#ffb3ba" class="outline"/>
+    <path d="M1205 540h80" class="shine"/>
+  </g>
+
+  <g id="RAG" data-word="RAG" filter="url(#softShadow)">
+    <path d="M1320 535l95-25l45 45l-95 35z" fill="#b8f0d2" class="outline"/>
+    <path d="M1340 540l75-20M1360 565l75-25M1385 580l45-18" stroke="#7bc9a5" stroke-width="4" stroke-linecap="round"/>
+    <path d="M1320 535l20 20l-15 20" fill="#9fe0bd" class="thin"/>
+  </g>
+
+  <g id="GARBAGE_CAN" data-word="GARBAGE_CAN" filter="url(#softShadow)">
+    <path d="M1430 610H1545L1530 780H1445Z" fill="#b8d8ff" class="outline"/>
+    <ellipse cx="1488" cy="610" rx="58" ry="20" fill="#e8f4ff" class="outline"/>
+    <path d="M1420 590H1555V615H1420Z" fill="#9fc5f2" class="outline"/>
+    <path d="M1465 570h45v20h-45z" fill="#ffb3ba" class="outline"/>
+    <path d="M1460 650v95M1488 650v105M1516 650v95" class="thin" opacity=".55"/>
+    <path d="M1450 760h75" class="shine"/>
+  </g>
+
+  <g id="COOK" data-word="COOK" filter="url(#softShadow)">
+    <path d="M600 315c-35 10-55 45-45 85l25 115h120l20-115c8-45-25-80-65-85z" fill="#ffb3ba" class="outline"/>
+    <path d="M585 405l-75 45" stroke="#3f3544" stroke-width="22" stroke-linecap="round"/>
+    <path d="M585 405l-75 45" stroke="#ffd1b8" stroke-width="13" stroke-linecap="round"/>
+    <path d="M685 405l75-45" stroke="#3f3544" stroke-width="22" stroke-linecap="round"/>
+    <path d="M685 405l75-45" stroke="#ffd1b8" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="760" cy="360" r="13" fill="#ffd1b8" class="thin"/>
+    <path d="M760 360l45-80" stroke="#3f3544" stroke-width="8" stroke-linecap="round"/>
+    <path d="M805 280l20-35" stroke="#b98255" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="640" cy="275" r="55" fill="#ffd1b8" class="outline"/>
+    <path d="M590 260c5-60 100-65 105 0c-25-18-75-18-105 0z" fill="#7b4f3a" class="outline"/>
+    <path d="M585 225c-20-35 25-65 50-35c10-45 75-40 75 5c40-20 65 30 25 55z" fill="#fffdf4" class="outline"/>
+    <circle cx="620" cy="275" r="5" fill="#3f3544"/>
+    <circle cx="660" cy="275" r="5" fill="#3f3544"/>
+    <path d="M625 300c15 15 30 15 45 0" fill="none" stroke="#3f3544" stroke-width="4" stroke-linecap="round"/>
+    <path d="M590 430h100v95H590z" fill="#fffdf4" class="thin"/>
+    <path d="M610 430v95M670 430v95" stroke="#e7d7c5" stroke-width="3"/>
+    <path d="M590 515l-20 95M690 515l25 95" stroke="#3f3544" stroke-width="24" stroke-linecap="round"/>
+    <path d="M590 515l-20 95M690 515l25 95" stroke="#8fc9dc" stroke-width="14" stroke-linecap="round"/>
+    <path d="M545 610h55M690 610h55" stroke="#3f3544" stroke-width="20" stroke-linecap="round"/>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <path d="M120 705L220 650H1370L1270 705Z" fill="#ffe6a8" class="outline"/>
+    <path d="M1270 705L1370 650V760L1270 815Z" fill="#e9b978" class="outline"/>
+    <path d="M120 705H1270V815H120Z" fill="#ffd990" class="outline"/>
+    <path d="M160 760H1230" class="thin" opacity=".45"/>
+    <path d="M200 815v55M1180 815v55" stroke="#3f3544" stroke-width="18" stroke-linecap="round"/>
+  </g>
+
+  <g id="CUTTING_BOARD" data-word="CUTTING_BOARD" filter="url(#softShadow)">
+    <path d="M170 690l95-45h210l-95 45z" fill="#f4bd75" class="outline"/>
+    <path d="M170 690h210v35H170z" fill="#e0a35f" class="outline"/>
+    <path d="M380 690l95-45v35l-95 45z" fill="#c98d52" class="outline"/>
+    <circle cx="420" cy="665" r="10" fill="#fff4dc" class="thin"/>
+    <path d="M210 685h120M240 670h110" stroke="#d49758" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <g id="KNIFE" data-word="KNIFE" filter="url(#softShadow)">
+    <path d="M245 650l150-55l25 18l-145 65z" fill="#e9fbff" class="outline"/>
+    <path d="M395 595l75-28l20 22l-70 24z" fill="#ffb3ba" class="outline"/>
+    <circle cx="455" cy="585" r="5" fill="#fff4dc"/>
+    <path d="M270 648l115-42" class="shine"/>
+  </g>
+
+  <g id="ONION" data-word="ONION" filter="url(#softShadow)">
+    <path d="M505 650c-45 20-55 75-5 95c55 20 100-20 75-70c-12-25-35-35-45-55c-5 15-12 22-25 30z" fill="#d8b8ff" class="outline"/>
+    <path d="M530 620c-5-25 10-40 25-55M530 620c15-25 35-25 50-20" fill="none" stroke="#7bc9a5" stroke-width="7" stroke-linecap="round"/>
+    <path d="M515 675c-15 25-10 45 5 60M540 670c10 25 8 45-5 65" fill="none" stroke="#b28be0" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g id="GARLIC" data-word="GARLIC" filter="url(#softShadow)">
+    <path d="M620 675c-35 15-45 60-5 78c45 20 95-5 80-50c-8-25-35-30-45-55c-5 15-15 20-30 27z" fill="#fffdf4" class="outline"/>
+    <path d="M650 648v-35" stroke="#7bc9a5" stroke-width="8" stroke-linecap="round"/>
+    <path d="M630 690c-10 25-5 45 10 58M655 685c8 25 5 45-5 62M675 695c12 20 8 35-5 48" fill="none" stroke="#d8cbb8" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <g id="JAR" data-word="JAR" filter="url(#softShadow)">
+    <path d="M735 635h85v115h-85z" fill="#c7ecf4" class="outline"/>
+    <ellipse cx="777" cy="635" rx="43" ry="14" fill="#e9fbff" class="outline"/>
+    <path d="M730 615h95v25h-95z" fill="#ffb3ba" class="outline"/>
+    <path d="M748 680h60v45h-60z" fill="#fff1a8" class="thin"/>
+    <circle cx="760" cy="700" r="6" fill="#ff9fa8"/>
+    <circle cx="785" cy="710" r="6" fill="#ff9fa8"/>
+    <path d="M748 655v65" class="shine"/>
+  </g>
+
+  <g id="SALT" data-word="SALT" filter="url(#softShadow)">
+    <path d="M855 650h55l10 95h-75z" fill="#fffdf4" class="outline"/>
+    <path d="M850 630h65v25h-65z" fill="#b8d8ff" class="outline"/>
+    <circle cx="867" cy="642" r="3" fill="#3f3544"/>
+    <circle cx="883" cy="642" r="3" fill="#3f3544"/>
+    <circle cx="899" cy="642" r="3" fill="#3f3544"/>
+    <path d="M865 690h35v30h-35z" fill="#e8f4ff" class="thin"/>
+    <path d="M875 700l15 15M890 700l-15 15" stroke="#8fc9dc" stroke-width="3"/>
+  </g>
+
+  <g id="PEPPER" data-word="PEPPER" filter="url(#softShadow)">
+    <path d="M945 650h55l10 95h-75z" fill="#7b6a78" class="outline"/>
+    <path d="M940 630h65v25h-65z" fill="#ffb3ba" class="outline"/>
+    <circle cx="957" cy="642" r="3" fill="#3f3544"/>
+    <circle cx="973" cy="642" r="3" fill="#3f3544"/>
+    <circle cx="989" cy="642" r="3" fill="#3f3544"/>
+    <circle cx="965" cy="695" r="6" fill="#3f3544"/>
+    <circle cx="985" cy="710" r="6" fill="#3f3544"/>
+    <circle cx="970" cy="725" r="6" fill="#3f3544"/>
+  </g>
+
+  <g id="OIL" data-word="OIL" filter="url(#softShadow)">
+    <path d="M1040 620h45v35l25 35v65h-95v-65l25-35z" fill="#ffe6a8" class="outline"/>
+    <path d="M1040 600h45v25h-45z" fill="#7bc9a5" class="outline"/>
+    <path d="M1030 690h65v45h-65z" fill="#fffdf4" class="thin"/>
+    <path d="M1062 700c-18 20-12 32 0 32c12 0 18-12 0-32z" fill="#ffd36e" class="thin"/>
+    <path d="M1030 675v55" class="shine"/>
+  </g>
+
+  <g id="VINEGAR" data-word="VINEGAR" filter="url(#softShadow)">
+    <path d="M1140 620h45v35l25 35v65h-95v-65l25-35z" fill="#ffc2cc" class="outline"/>
+    <path d="M1140 600h45v25h-45z" fill="#b28be0" class="outline"/>
+    <path d="M1130 690h65v45h-65z" fill="#fffdf4" class="thin"/>
+    <path d="M1162 700c-18 20-12 32 0 32c12 0 18-12 0-32z" fill="#b28be0" class="thin"/>
+    <path d="M1130 675v55" class="shine"/>
+  </g>
+
+  <g id="FLOUR" data-word="FLOUR" filter="url(#softShadow)">
+    <path d="M1230 635h105l15 120h-135z" fill="#fffdf4" class="outline"/>
+    <path d="M1230 635l20-25h65l20 25z" fill="#e8f4ff" class="outline"/>
+    <path d="M1245 680h75v50h-75z" fill="#b8d8ff" class="thin"/>
+    <path d="M1282 690v30M1265 700h35M1268 715h28" stroke="#fffdf4" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1240 650h85" class="thin" opacity=".45"/>
+  </g>
+
+  <g id="BOWL" data-word="BOWL" filter="url(#softShadow)">
+    <path d="M180 785h170c-10 65-150 65-170 0z" fill="#b8f0d2" class="outline"/>
+    <ellipse cx="265" cy="785" rx="85" ry="25" fill="#e4fff0" class="outline"/>
+    <ellipse cx="265" cy="785" rx="55" ry="13" fill="#fff1a8" class="thin"/>
+    <path d="M210 815h110" class="shine"/>
+  </g>
+
+  <g id="PIE" data-word="PIE" filter="url(#softShadow)">
+    <path d="M390 790h180l-20 55H410z" fill="#c7ecf4" class="outline"/>
+    <ellipse cx="480" cy="790" rx="90" ry="30" fill="#f4bd75" class="outline"/>
+    <ellipse cx="480" cy="785" rx="68" ry="20" fill="#ff9fa8" class="thin"/>
+    <path d="M425 780l110 20M445 765l95 35M470 760l70 45M535 765l-95 35M510 760l-70 45" stroke="#f4bd75" stroke-width="8" stroke-linecap="round"/>
+    <path d="M400 790c20 18 140 18 160 0" fill="none" stroke="#d49758" stroke-width="5"/>
+  </g>
+
+  <g id="COOKIE" data-word="COOKIE" filter="url(#softShadow)">
+    <circle cx="650" cy="805" r="48" fill="#f4bd75" class="outline"/>
+    <circle cx="632" cy="790" r="7" fill="#7b4f3a"/>
+    <circle cx="665" cy="785" r="7" fill="#7b4f3a"/>
+    <circle cx="650" cy="820" r="7" fill="#7b4f3a"/>
+    <circle cx="675" cy="815" r="6" fill="#7b4f3a"/>
+    <path d="M615 805c8-25 35-38 60-25" class="shine"/>
+  </g>
+
+  <g id="MILK" data-word="MILK" filter="url(#softShadow)">
+    <path d="M760 735h85v120h-85z" fill="#e8f4ff" class="outline"/>
+    <path d="M760 735l25-35h60v35z" fill="#b8d8ff" class="outline"/>
+    <path d="M785 700l20-25h40l-20 25z" fill="#fffdf4" class="outline"/>
+    <path d="M775 775h55v50h-55z" fill="#fffdf4" class="thin"/>
+    <path d="M802 785c-18 20-12 32 0 32c12 0 18-12 0-32z" fill="#8fc9dc" class="thin"/>
+    <path d="M775 750v85" class="shine"/>
+  </g>
+</svg>

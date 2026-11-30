@@ -88,7 +88,14 @@ def lines_mode_ali(lines, voice=ALI_VOICE, jobs=1):
 
     def one(line):
         k = key(line); dst = out / f"{k}.m4a"; tmp = out / f"{k}.mp3"
-        tmp.write_bytes(ali_tts(line, voice, k_ali))
+        if dst.exists():   # a crashed earlier run may have left the clip without its index row: index it, do not re-synthesise
+            d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(dst)],
+                                     capture_output=True, text=True).stdout.strip() or 0)
+            return k, {"text": line, "engine": eng, "lang": "zh", "seconds": round(d, 2)}
+        try:
+            tmp.write_bytes(ali_tts(line, voice, k_ali))
+        except Exception as e:   # MEASURED 11-30 08:05Z: one bad line ("]") -> HTTP 400 killed a 2046-line run and its index write
+            print(f"tts: skip {line[:40]!r}: {str(e)[:80]}", file=sys.stderr); return None
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(tmp), "-c:a", "aac", "-b:a", "64k", str(dst)], check=True)
         tmp.unlink()
         d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(dst)],
@@ -96,7 +103,7 @@ def lines_mode_ali(lines, voice=ALI_VOICE, jobs=1):
         return k, {"text": line, "engine": eng, "lang": "zh", "seconds": round(d, 2)}
 
     with ThreadPoolExecutor(max(1, jobs)) as ex:
-        res = list(ex.map(one, todo))
+        res = [r for r in ex.map(one, todo) if r]
     idx = json.loads(idx_f.read_text()) if idx_f.exists() else {}
     idx.update(res)
     idx_f.write_text(json.dumps(idx, ensure_ascii=False, indent=1) + "\n")

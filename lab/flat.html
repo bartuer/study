@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<script src="boot.js"></script>
+<title>场景词典 · 厨房 · 2.5D 插图</title>
+<!-- owner 11-30 08:15Z (translated): "Option 3 is better.  Can we generate a VECTOR image, so object boundaries are known
+     and can be labelled and clicked?  Render it with WebGL too, so it stays interactive and the viewing angle can change,
+     but it is not 3D -- let's experiment."  08:18Z: "farm objects are big, easy to click in 3D; the kitchen is full of
+     small scattered objects, so it suits a 2.5D vector picture."
+     Two sources, same page (?src=):
+       svg   -- the scene drawn as SVG by an LLM (qwen4-max, thinking off), one <g data-word> group per object, so the
+                bounds come from the vector groups themselves (getBBox);
+       img   -- the qwen-image-3.0-pro illustration (option 3) + boxes located by the vision model qwen4-max
+                (illus/*.spots.json).
+     The picture is a texture on a plane in a WebGL scene: drag tilts the plane a little (2.5D, never a full 3D orbit),
+     pinch zooms, tap an object -> its word + voice; tap a word chip -> the object is outlined and the view glides to it;
+     quiz = hear the Chinese, tap the object. -->
+<link rel="stylesheet" href="icons.css">
+<link rel="stylesheet" href="cards.css">
+<style>
+#app { gap: .4rem; }
+.stage { position: relative; flex: 1 1 0; min-height: 0; border-radius: 1.2rem; overflow: hidden; background: #e9e4da; box-shadow: 0 1px 2px #0000000d, 0 12px 32px #0000001a; }
+#gl { width: 100%; height: 100%; display: block; touch-action: none; }
+.cap { position: absolute; left: .7rem; right: .7rem; top: .6rem; pointer-events: none; color: #1d1d1f; text-shadow: 0 1px 0 #fff8; }
+.cap .w { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 700; } .cap .zh { color: var(--accent); font-weight: 600; margin-left: .4rem; font-size: 1.05rem; }
+.cap .show { font-size: .74rem; color: #555; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; max-height: 7.2rem; overflow-y: auto; }
+.chips button { font: 500 1.05rem system-ui; padding: .4rem .7rem; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); }
+.chips button.cur { border-color: var(--accent); color: var(--accent); } .chips button.ok { border-color: var(--ok); color: var(--ok); }
+.mode { font-size: .75rem; color: var(--mute); display: flex; gap: .5rem; align-items: center; justify-content: space-between; }
+.mode a { color: var(--mute); } .mode a.cur { color: var(--ink); font-weight: 600; text-decoration: none; }
+</style>
+<div id="app">
+<header><a class="lk" href="index.html" aria-label="全部页面"><i class="i i-list"></i></a><h1>场景词典 <span class="sub">· 厨房 2.5D · <span id="n"></span> 词</span></h1>
+  <a class="lk" href="kitchen.html" aria-label="3D 厨房"><i class="i i-move-3d"></i></a></header>
+<div class="stage"><canvas id="gl"></canvas><div class="cap"><span class="w" id="w"></span><span class="zh" id="zh"></span><div class="show" id="show">点图里的东西听单词 · 点下面的词看它在哪 · 拖动转一点角度</div></div></div>
+<div class="mode"><span><a id="srcImg" href="?src=img">插图（图像模型）</a> · <a id="srcSvg" href="?src=svg">矢量图（大模型画）</a></span><button class="lk" id="quizB" aria-label="小测"><i class="i i-check"></i></button></div>
+<div class="chips" id="chips"></div>
+</div>
+<script src="clip.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
+<script type="module">
+import * as THREE from "three";
+const $ = id => document.getElementById(id);
+const say = (t, o) => window.clip ? clip.play(t, o) : Promise.resolve("none");
+const sayEn = t => say(t, { voice: { lang: "en-US" } });
+const SRC = new URLSearchParams(location.search).get("src") === "svg" ? "svg" : "img";
+$(SRC === "svg" ? "srcSvg" : "srcImg").classList.add("cur");
+const gloss = Object.fromEntries((await (await fetch("../data/gaokao3500.json")).json()).words.map(w => [w.word,
+  (w.gloss_zh || "").replace(/^\(?[a-z./ ]+\)?\s*/i, "").replace(/^\([^)]*\)/, "").split(/[;；,，]/)[0].trim()]));
+// picture words the list glosses poorly or not at all (e.g. tap -> "龙头" after the first-sense cut)
+Object.assign(gloss, { cook: "厨师", tap: "水龙头", "cutting board": "砧板", "frying pan": "平底锅", toaster: "烤面包机",
+  "garbage can": "垃圾桶", steam: "蒸汽", bowl: "碗", pepper: "胡椒" });
+
+// ---- the picture -> a canvas texture + hotspot boxes in picture pixels
+let W, H, spots = {}, canvas = document.createElement("canvas");
+if (SRC === "img") {
+  const S = await (await fetch("illus/kitchen-qwen-image-3.0-pro.spots.json")).json();
+  const im = new Image(); im.src = "illus/" + S.image; await im.decode();
+  W = im.naturalWidth; H = im.naturalHeight; canvas.width = W; canvas.height = H; canvas.getContext("2d").drawImage(im, 0, 0);
+  const sx = W / S.w, sy = H / S.h;
+  for (const [w, bs] of Object.entries(S.spots)) spots[w] = bs.map(([a, b, c, d]) => [a * sx, b * sy, c * sx, d * sy]);
+} else {
+  const txt = await (await fetch("illus/kitchen-qwen4-max.svg")).text();
+  const host = document.createElement("div"); host.style.cssText = "position:absolute;left:-9999px;top:0;width:1600px;height:900px"; host.innerHTML = txt;
+  document.body.append(host); const svg = host.querySelector("svg"); const vb = svg.viewBox.baseVal;
+  W = vb.width || 1600; H = vb.height || 900;
+  for (const g of svg.querySelectorAll("[data-word]")) { const b = g.getBBox(), w = g.dataset.word.toLowerCase().replace(/_/g, " ");
+    (spots[w] ||= []).push([b.x - vb.x, b.y - vb.y, b.x - vb.x + b.width, b.y - vb.y + b.height]); }
+  host.remove();
+  const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(txt); await im.decode();
+  const k = 2; canvas.width = W * k; canvas.height = H * k; canvas.getContext("2d").drawImage(im, 0, 0, W * k, H * k);   // crisp at 2x
+}
+const words = Object.keys(spots).filter(w => gloss[w] || w === "cook").map(w => ({ word: w, zh: gloss[w] || "", boxes: spots[w] }));
+$("n").textContent = words.length;
+
+// ---- WebGL: the picture on a plane; the camera tilts a little around it (2.5D)
+const cv = $("gl"), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xe9e4da);
+const aspect = W / H, PW = 10, PH = PW / aspect;                         // plane size in scene units
+const tex = new THREE.CanvasTexture(canvas); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+const plane = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshBasicMaterial({ map: tex })); scene.add(plane);
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(PW * 1.02, PH * 1.03), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .12 }));
+shadow.position.set(.12, -.16, -.05); scene.add(shadow);
+const cam = new THREE.PerspectiveCamera(35, 1, .1, 100);
+const toScene = (x, y) => new THREE.Vector3((x / W - .5) * PW, (.5 - y / H) * PH, 0);
+// outline for the current word (one line loop per box) + a soft fill
+const hl = new THREE.Group(); scene.add(hl);
+function outline(w) {
+  hl.clear(); if (!w) return;
+  for (const [a, b, c, d] of w.boxes) {
+    const p = [toScene(a, b), toScene(c, b), toScene(c, d), toScene(a, d)].map(v => v.setZ(.02));
+    const g = new THREE.BufferGeometry().setFromPoints([...p, p[0]]);
+    hl.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0xe8590c })));
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(p[1].x - p[0].x, p[0].y - p[3].y), new THREE.MeshBasicMaterial({ color: 0xe8590c, transparent: true, opacity: .16 }));
+    f.position.set((p[0].x + p[1].x) / 2, (p[0].y + p[3].y) / 2, .015); hl.add(f);
+  }
+}
+// view: yaw/pitch limited to +-14 deg (it is a picture, not a model), zoom 1..3x, pan follows the focus
+const view = { yaw: -.12, pitch: .1, zoom: 1, cx: 0, cy: 0 }, goal = { ...view };
+function fitDist() { const vf = THREE.MathUtils.degToRad(cam.fov), hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect);
+  return Math.max((PH / 2) / Math.tan(vf / 2), (PW / 2) / Math.tan(hf / 2)) * 1.06; }
+function place() {
+  const d = fitDist() / view.zoom, t = new THREE.Vector3(view.cx, view.cy, 0);
+  cam.position.set(t.x + d * Math.sin(view.yaw) * Math.cos(view.pitch), t.y + d * Math.sin(view.pitch), d * Math.cos(view.yaw) * Math.cos(view.pitch));
+  cam.lookAt(t);
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), LIM = THREE.MathUtils.degToRad(14);
+let drag = null, pinch = null, moved = false; const pts = new Map();
+cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); moved = false;
+  if (pts.size === 1) drag = { x: e.clientX, y: e.clientY, yaw: goal.yaw, pitch: goal.pitch };
+  if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: goal.zoom }; drag = null; } });
+cv.addEventListener("pointermove", e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; goal.zoom = clamp(pinch.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d, 1, 3); moved = true; }
+  else if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.hypot(dx, dy) > 6) moved = true;
+    goal.yaw = clamp(drag.yaw - dx * .004, -LIM, LIM); goal.pitch = clamp(drag.pitch + dy * .004, -LIM, LIM); } });
+const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) { if (!moved) tap(e); drag = null; } };
+cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", e => { pts.delete(e.pointerId); drag = pinch = null; });
+cv.addEventListener("wheel", e => { e.preventDefault(); goal.zoom = clamp(goal.zoom * Math.exp(-e.deltaY * .0015), 1, 3); }, { passive: false });
+const ray = new THREE.Raycaster();
+function pick(e) {   // screen -> picture pixel -> the SMALLEST box that contains it (small things sit on big ones)
+  const r = cv.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), cam);
+  const hit = ray.intersectObject(plane)[0]; if (!hit) return null;
+  const x = (hit.point.x / PW + .5) * W, y = (.5 - hit.point.y / PH) * H; let best = null, area = Infinity;
+  for (const w of words) for (const [a, b, c, d] of w.boxes) if (x >= a && x <= c && y >= b && y <= d && (c - a) * (d - b) < area) { area = (c - a) * (d - b); best = w; }
+  return best;
+}
+function focus(w) {
+  outline(w); const [a, b, c, d] = w.boxes[0], m = toScene((a + c) / 2, (b + d) / 2), sz = Math.max((c - a) / W, (d - b) / H);
+  goal.zoom = clamp(.42 / Math.max(sz, .08), 1, 2.6); goal.cx = m.x; goal.cy = m.y;   // look AT the object, then zoom in
+}
+async function learn(w) {
+  window.clip?.unlock(); document.querySelectorAll(".chips button").forEach(b => b.classList.toggle("cur", b.textContent === w.word));
+  $("w").textContent = w.word; $("zh").textContent = w.zh; $("show").textContent = ""; focus(w);
+  await sayEn(w.word); if (w.zh) await say(w.zh);
+}
+let quiz = null;
+async function tap(e) {
+  const w = pick(e); if (!w) { outline(null); goal.zoom = 1; goal.cx = goal.cy = 0; return; }
+  if (!quiz) return learn(w);
+  const t = quiz.list[quiz.i];
+  if (w === t) { quiz.ok++; $("show").textContent = `对！${t.word}`; focus(t); await sayEn(t.word); quiz.i++; nextQ(); }
+  else { $("show").textContent = "不对，再找找"; say("不对，再找找"); }
+}
+async function nextQ() {
+  if (quiz.i >= quiz.list.length) { $("w").textContent = `${quiz.ok}/${quiz.list.length}`; $("zh").textContent = ""; $("show").textContent = "小测完成"; quiz = null; return; }
+  const t = quiz.list[quiz.i]; outline(null); goal.zoom = 1; goal.cx = goal.cy = 0;
+  $("w").textContent = "？"; $("zh").textContent = t.zh; $("show").textContent = "在图里点出它"; await say(t.zh);
+}
+$("quizB").onclick = () => { window.clip?.unlock(); quiz = { list: [...words].filter(w => w.zh).sort(() => Math.random() - .5).slice(0, 6), i: 0, ok: 0 }; nextQ(); };
+$("chips").replaceChildren(...words.map(w => { const b = document.createElement("button"); b.textContent = w.word; b.onclick = () => { quiz = null; learn(w); }; return b; }));
+renderer.setAnimationLoop(() => {
+  const r = cv.getBoundingClientRect();
+  if (r.width && cv.width !== Math.round(r.width * renderer.getPixelRatio())) { renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+  for (const k of ["yaw", "pitch", "zoom", "cx", "cy"]) view[k] += (goal[k] - view[k]) * .12;
+  place(); renderer.render(scene, cam);
+});
+window.__flat = { src: SRC, words: words.length, boxes: words.reduce((s, w) => s + w.boxes.length, 0), pick: (x, y) => pick({ clientX: x, clientY: y })?.word, learn: i => learn(words[i]) };
+</script>
