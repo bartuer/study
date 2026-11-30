@@ -11,29 +11,30 @@
      throws a ball) and the PREFIX's DIRECTION (back / forward / against a wall / under / into a box / out of a box), split
      re.ject + IPA, Chinese narration of why.  Clips prerendered on c16 (bin/tts.py --lines, Aliyun longanhuan).
      Report = counts only (first-try right, picks, flips). -->
+<link rel="stylesheet" href="icons.css">
 <link rel="stylesheet" href="cards.css">
 <!-- owner 11-30 01:12Z / 01:15Z (translated): "unify the style like the noun cards ... noun and verb cards should share
      one style, this one is good".  Look = lab/cards.css (shared with nouncards.html); rule R-STUDY-STYLE. -->
 <div id="app">
-<header><h1>词根卡片 <span class="sub">· <span id="root"></span> <span id="rootzh"></span></span></h1><button class="ghost" id="introB" aria-label="听这一套的说明">🔈</button><div class="dots" id="dots"></div></header>
+<header><h1>词根卡片 <span class="sub">· <span id="root"></span> <span id="rootzh"></span></span></h1><button class="lk" id="introB" aria-label="听这一套的说明"><i class="i i-info"></i></button><div class="dots" id="dots"></div></header>
 <div class="sets" id="sets"></div>
 <p id="intro"></p>
 <div class="scene3d"><div class="card" id="card">
   <div class="face front">
     <div class="top">
       <div class="meaning" id="meaning"></div>
-      <button class="ghost ico" id="speak" aria-label="听中文意思">🔈</button>
-      <div class="hintline" id="hint">点 🔈 听中文意思，从同词根的词里选出它</div>
+      <button class="lk" id="speak" aria-label="听中文意思"><i class="i i-volume-2"></i></button>
+      <div class="hintline" id="hint">点卡片听中文意思 · 左滑下一张，从同词根的词里选出它</div>
     </div>
     <div class="choices" id="choices"></div>
   </div>
   <div class="face back">
     <canvas id="gl"></canvas>
     <div class="overlay"><div><span class="w" id="bw"></span></div><span class="ipa" id="bipa"></span><div class="why" id="bwhy"></div></div>
-    <div class="bar"><button class="ghost ico" id="replay" aria-label="再看一遍">↻</button><button class="ghost ico" id="view" hidden aria-label="复位视角">⟲</button><span class="tip">拖动旋转 · 双指缩放</span><button class="ghost ico" id="nextc" aria-label="下一张">→</button></div>
+    <div class="bar"><button class="lk" id="replay" aria-label="再看一遍"><i class="i i-rotate-ccw"></i></button><button class="lk" id="view" hidden aria-label="复位视角"><i class="i i-locate"></i></button><span class="tip">拖动旋转 · 双指缩放</span><button class="lk" id="nextc" aria-label="下一张"><i class="i i-chevron-right"></i></button></div>
   </div>
 </div></div>
-<div class="nav"><button class="ghost" id="prev">‹ 上一张</button><span id="pos"></span><button class="ghost" id="flipb">翻面 ↻</button></div>
+<div class="nav"><button class="lk" id="prev" aria-label="上一张"><i class="i i-chevron-left"></i></button><span id="pos"></span><button class="lk" id="flipb" aria-label="翻面"><i class="i i-refresh-cw"></i></button></div>
 <div id="done" hidden></div>
 </div>
 <script src="clip.js"></script>
@@ -172,7 +173,7 @@ renderer.setAnimationLoop(() => {
 // ---------- card flow
 function show(i) {
   k = (i + words.length) % words.length; const w = words[k]; tried = new Set();
-  $("card").classList.remove("flip"); $("meaning").textContent = ""; $("hint").textContent = "点 🔈 听中文意思，从同词根的词里选出它";
+  $("card").classList.remove("flip"); $("meaning").textContent = ""; $("hint").textContent = "点卡片听中文意思 · 左滑下一张，从同词根的词里选出它";
   dots.forEach((d, j) => d.classList.toggle("cur", j === k)); $("pos").textContent = `${k + 1} / ${words.length}`;
   const order = words.map(x => x.word).sort(() => Math.random() - .5);
   $("choices").replaceChildren(...order.map(o => { const b = document.createElement("button"); b.textContent = o; b.onclick = () => pick(o, b); return b; }));
@@ -198,7 +199,7 @@ sc3.addEventListener("pointerup", e => {
   if (g.onGl) return;                                   // drags on the 3D view rotate it, never change card
   if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy) && performance.now() - g.t < 800) { go(dx < 0 ? 1 : -1); return; }
   // first-ever tap on the front (not on a choice) also starts: iOS needs one gesture before any sound
-  if (!started && Math.abs(dx) < 10 && Math.abs(dy) < 10 && !e.target.closest(".choices") && !$("card").classList.contains("flip")) { started = true; window.clip?.unlock(); speakFront(); }
+  if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && !e.target.closest(".choices,button") && !$("card").classList.contains("flip")) { started = true; window.clip?.unlock(); speakFront(); }
 });
 sc3.addEventListener("pointercancel", () => { gesture = null; });
 function pick(o, b) {

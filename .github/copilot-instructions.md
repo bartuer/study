@@ -47,6 +47,17 @@ The style, in five points:
 4. One screen: `#app` is 100dvh with safe-area padding; the card flexes; nothing scrolls the page.
 5. Warm paper palette (`--bg/--card/--ink/--mute/--line/--accent/--ok/--bad`), dark mode via prefers-color-scheme;
    3D scenes use the same paper background (0xf3efe6).
+6. Buttons are links made of ONE icon-font glyph (owner 01:02Z, below): `<button class="lk"><i class="i i-NAME"></i></button>`
+   from `lab/icons.css` (Lucide subset built by `bin/icons.py`; add a name there and rerun).  No text labels, no
+   emoji, no boxes; `aria-label` carries the Chinese name.  This applies to every lab page, not only cards.
+7. No extra taps, one hand, gestures first: the main content itself is the control -- tap it = play/pause or speak,
+   horizontal swipe = next/previous; buttons stay only as a visible fallback.  Hints name the gesture in one short
+   grey line.
+:USER_VERBATIM_2026-11-30T01:02Z (translated): "Our buttons should be very simple -- all buttons, including the earlier
+projectile-physics and solid-geometry demos.  Roughly like a link on a web page: the user just knows it can be tapped.
+Best to use an icon font directly, one character rendered, looks good, easy to lay out and colour.  The basic layout
+principle is to make the core content stand out.  The core control principle is no extra taps for the user; ideally
+one-handed, operated by gestures."
 Observable: a card page links `lab/cards.css` and has no own `<style>` block that redefines these classes; the
 computed-style parity check in `fix.archive/09.card.style.md` shows 0 differences against nouncards; and
 `lab/check_mobile.cjs --only <page>` exits 0 (R-STUDY-MOBILE).

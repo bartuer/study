@@ -9,31 +9,37 @@
      the browser's speechSynthesis (on-device voice, no server), the animation is canvas 2D driven by p = 0..1 over
      the step.  A step ends when BOTH its speech has ended and its animation finished, so voice and picture stay in
      sync whatever the voice speed.  Report = timings only (kind=runtime page=lab/explain). -->
+<link rel="stylesheet" href="icons.css">
 <style>
 :root { color-scheme: light dark; }
 body { font: 19px system-ui; max-width: 56rem; margin: .8rem auto; padding: 0 .8rem; line-height: 1.45; }
 h1 { font-size: 1.4rem; margin: .2rem 0 .4rem; }
 .row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin: .5rem 0; }
-button, select { font: inherit; padding: .5rem 1rem; border-radius: .6rem; }
+select { font: inherit; font-size: 16px; padding: .3rem .5rem; border-radius: .5rem; border: 1px solid #8884; background: none; color: inherit; max-width: 100%; }
+/* owner 01:02Z (translated): buttons like a web link, icon-font glyphs; the core content stands out; no extra taps,
+   one hand, gestures: tap the animation = play / pause, swipe it left / right = next / previous step. */
+.ctl { justify-content: center; gap: .2rem; } .ctl #step { margin-left: .4rem; } .row.opt { font-size: .8rem; opacity: .75; } #cv { touch-action: pan-y; cursor: pointer; }
+#gest { text-align: center; font-size: .72rem; opacity: .55; margin: .2rem 0; }
 #cv { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0f172a; border-radius: .8rem; }
-#sub { min-height: 3.2em; font-size: 1.25rem; margin: .5rem 0; text-align: center; }
+#sub { min-height: 3.2em; font-size: 1.3rem; font-weight: 500; margin: .5rem 0; text-align: center; }
 #step { opacity: .7; font-size: .95rem; } [hidden] { display: none !important; }
 #ex { display: flex; gap: .8rem; align-items: center; margin: .6rem 0; padding: .5rem; border-radius: .7rem; background: #8881; cursor: pointer; }
 #ex img { width: 9rem; border-radius: .5rem; } #ex b { display: block; } #ex small { opacity: .7; }
 #vbox { position: fixed; inset: 0; background: #000; z-index: 10; display: flex; align-items: center; justify-content: center; }
-#vbox video { width: 100%; height: 100%; object-fit: contain; } #vclose { position: absolute; top: 1rem; right: 1rem; z-index: 11; }
+#vbox video { width: 100%; height: 100%; object-fit: contain; } #vclose { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: 1rem; z-index: 11; --lk: #fff; font-size: 1.4rem; }
 
 </style>
 <h1>讲解动画 + 本地配音</h1>
-<div class="row"><select id="lesson"></select><button id="play">▶ 播放</button><button id="pause" hidden>⏸ 暂停</button>
-<button id="prev">上一步</button><button id="next">下一步</button><span id="step"></span></div>
+<div class="row"><select id="lesson"></select></div>
 <canvas id="cv"></canvas>
 <div id="sub"></div>
+<div class="row ctl"><button class="lk" id="prev" aria-label="上一步"><i class="i i-chevron-left"></i></button><button class="lk" id="play" aria-label="播放"><i class="i i-play"></i></button><button class="lk" id="pause" hidden aria-label="暂停"><i class="i i-pause"></i></button><button class="lk" id="next" aria-label="下一步"><i class="i i-chevron-right"></i></button><span id="step"></span></div>
+<div id="gest">点画面 播放/暂停 · 左右滑 换步</div>
 <div id="ex" hidden role="button" tabindex="0"><img src="video/grenade-hh.jpg" alt=""><div><b>▶ 实例：巷战中从屋顶投出手雷（全屏播放）</b>
 <small>手雷离手后也是平抛运动：水平方向匀速，竖直方向自由落体。AI 生成的视频只用来引入情境，物理过程请看上面的动画。</small></div></div>
 <div id="vbox" hidden><video id="vid" playsinline controls preload="none" src="video/grenade-hh.mp4" poster="video/grenade-hh.jpg"></video>
-<button id="vclose">✕ 返回讲解</button></div>
-<div class="row"><label>语速 <input id="rate" type="range" min="0.6" max="1.4" step="0.1" value="1"></label><label><input type="checkbox" id="en"> English 讲解（练听力）</label><span id="voice"></span></div>
+<button class="lk" id="vclose" aria-label="返回讲解"><i class="i i-x"></i></button></div>
+<div class="row opt"><label>语速 <input id="rate" type="range" min="0.6" max="1.4" step="0.1" value="1"></label><label><input type="checkbox" id="en"> English 讲解（练听力）</label><span id="voice"></span></div>
 <p id="status" role="status"></p>
 <script src="clip.js"></script>
 <script src="voice.js"></script>
@@ -189,11 +195,11 @@ $("play").onclick = () => {                         // the tap: iOS needs the fi
   playing = true; $("play").hidden = true; $("pause").hidden = false; stats.t = performance.now(); stats.frames = 0; stats.steps = [];
   start(i >= L.steps.length - 1 && animDone ? 0 : i); cancelAnimationFrame(raf); loop();
 };
-$("pause").onclick = () => { playing = false; token++; window.clip ? clip.stop() : speechSynthesis.cancel(); cancelAnimationFrame(raf); $("pause").hidden = true; $("play").hidden = false; $("play").textContent = "▶ 继续"; };
+$("pause").onclick = () => { playing = false; token++; window.clip ? clip.stop() : speechSynthesis.cancel(); cancelAnimationFrame(raf); $("pause").hidden = true; $("play").hidden = false; $("play").innerHTML = '<i class="i i-play"></i>'; };
 $("prev").onclick = () => { start(i - 1); if (playing) { cancelAnimationFrame(raf); loop(); } };
 $("next").onclick = () => { start(i + 1); if (playing) { cancelAnimationFrame(raf); loop(); } };
-$("lesson").onchange = () => { $("pause").onclick(); L = LESSONS[+$("lesson").value]; $("play").textContent = "▶ 播放"; start(0); voiceLabel2(); exShow(); };
-$("en").onchange = () => { $("pause").onclick(); $("play").textContent = "▶ 播放"; start(i); voiceLabel2(); };
+$("lesson").onchange = () => { $("pause").onclick(); L = LESSONS[+$("lesson").value]; $("play").innerHTML = '<i class="i i-play"></i>'; start(0); voiceLabel2(); exShow(); };
+$("en").onchange = () => { $("pause").onclick(); $("play").innerHTML = '<i class="i i-play"></i>'; start(i); voiceLabel2(); };
 // owner 15:44Z (translated): "splice the grenade video into the projectile lesson page; tap an example and it plays the
 // grenade throw full screen".  Shown only on the physics lesson; the tap pauses the lesson, then plays the clip full
 // screen (iPad: webkitEnterFullscreen on the <video>; elsewhere requestFullscreen on the overlay).  Ending, ✕ or
@@ -214,9 +220,16 @@ $("vclose").onclick = exClose; vid.onended = exClose;
 vid.addEventListener("webkitendfullscreen", exClose);
 document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && !vbox.hidden) exClose(); });
 exShow();
+// one-hand gestures on the animation: tap = play / pause, horizontal swipe = next (left) / previous (right) step
+{ let g0 = null; const cv = $("cv");
+  cv.addEventListener("pointerdown", e => { if (e.isPrimary) g0 = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+  cv.addEventListener("pointercancel", () => { g0 = null; });
+  cv.addEventListener("pointerup", e => { if (!g0) return; const dx = e.clientX - g0.x, dy = e.clientY - g0.y, dt = performance.now() - g0.t; g0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy) && dt < 800) (dx < 0 ? $("next") : $("prev")).onclick();
+    else if (Math.abs(dx) < 10 && Math.abs(dy) < 10) (playing ? $("pause") : $("play")).onclick(); }); }
 addEventListener("resize", () => { if (!playing) frame(1); });
 async function finish() {
-  playing = false; cancelAnimationFrame(raf); $("pause").hidden = true; $("play").hidden = false; $("play").textContent = "↻ 重播"; frame(1);
+  playing = false; cancelAnimationFrame(raf); $("pause").hidden = true; $("play").hidden = false; $("play").innerHTML = '<i class="i i-repeat"></i>'; frame(1);
   const secs = (performance.now() - stats.t) / 1000, fa = stats.steps.map(s => s.first_audio_ms).filter(v => v != null).sort((a, b) => a - b);
   const report = { kind: "runtime", page: "lab/explain", narration: EN() ? "en" : "zh", timestamp: new Date().toISOString(), lesson: L.title.split("：")[0],
     container: /MicroMessenger/i.test(navigator.userAgent) ? "ipad-wechat" : /Lark|Feishu/i.test(navigator.userAgent) ? "ipad-lark" : "ipad-safari",

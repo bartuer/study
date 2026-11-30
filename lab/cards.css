@@ -52,3 +52,8 @@ h1 { font-size: .95rem; font-weight: 600; margin: 0; letter-spacing: .02em; } h1
 @keyframes inL { from { transform: translateX(40%); opacity: 0; } } @keyframes inR { from { transform: translateX(-40%); opacity: 0; } }
 .scene3d.inL { animation: inL .28s ease-out; } .scene3d.inR { animation: inR .28s ease-out; }
 @media (max-height: 720px) { #intro { display: none; } #app { gap: .4rem; } }   /* short phone / in-app webview: the header speaker still reads the intro */
+/* owner 01:02Z: buttons are link-like icon glyphs (lab/icons.css .lk); on cards they take the accent colour, and on the
+   3D back (always light paper) a fixed dark-blue link colour */
+.face .lk, .nav .lk, header .lk { --lk: var(--accent); --lk-dark: var(--accent); }
+.bar .lk { --lk: #1d4ed8; --lk-dark: #1d4ed8; }
+.nav .lk .i { font-size: 1.5em; } .front .lk .i { font-size: 1.6em; }

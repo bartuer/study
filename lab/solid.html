@@ -8,6 +8,7 @@
      WebGL (vendored on c16, no CDN): drag to rotate, pinch/scroll to zoom; 7 steps build the figure (sphere, M, BM ⊥ PD,
      AB ⊥ plane PAD, plane ABM, PC + its angle, O's distance) with the owner's chosen voice (Aliyun longanhuan,
      prerendered on c16, lab/clip.js).  Coordinates: A origin, x = AB, y = AD, z = AP -- the solution's own frame. -->
+<link rel="stylesheet" href="icons.css">
 <style>
 :root { color-scheme: light dark; }
 html, body { margin: 0; height: 100%; font: 18px system-ui; }
@@ -16,25 +17,29 @@ header { padding: .4rem .8rem; } h1 { font-size: 1.15rem; margin: .1rem 0; } #st
 #view { position: relative; min-height: 0; } canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .lbl { position: absolute; font: italic 600 18px "Times New Roman", serif; pointer-events: none; transform: translate(-50%, -120%); text-shadow: 0 0 4px #fff, 0 0 4px #fff; color: #111; }
 footer { padding: .4rem .8rem .7rem; } #sub { min-height: 3.2em; font-size: 1.05rem; line-height: 1.5; }
-.row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; } button { font: inherit; padding: .45rem .9rem; border-radius: .6rem; }
+.row { display: flex; gap: .1rem; flex-wrap: wrap; align-items: center; justify-content: center; }
+/* owner 01:02Z (translated): link-like icon buttons, core content stands out, no extra taps, one hand + gestures:
+   tap the model (no drag) = play / pause; swipe the subtitle left / right = next / previous step; drag = rotate. */
+#sub { touch-action: pan-y; text-align: center; font-weight: 500; } #step { font-size: .75rem; opacity: .6; margin-left: .3rem; }
+#spin.on { --lk: #e8590c; }
 /* owner 15:49Z: formulas in LaTeX, in a semi-transparent pane over the WebGL model */
 #pane { position: absolute; top: .6rem; right: .6rem; max-width: min(46%, 26rem); max-height: calc(100% - 1.2rem); overflow: auto;
   padding: .55rem .8rem; border-radius: .8rem; background: rgba(255,255,255,.62); color: #111; font-size: 1rem; line-height: 1.45;
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 2px 14px #0002; transition: opacity .25s; }
 #pane .hd { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 0 0 .3rem; } #pane h3 { margin: 0; font-size: .95rem; opacity: .75; } #pane .ln { margin: .15rem 0; } #pane mjx-container { margin: .1rem 0 !important; }
-#pane.min .body { display: none; } #pane .tog { font-size: .8rem; padding: .1rem .5rem; flex: none; }
+#pane.min .body { display: none; } #pane .tog { min-width: 2rem; min-height: 2rem; padding: 0; flex: none; }
 @media (prefers-color-scheme: dark) { #pane { background: rgba(20,24,36,.58); color: #eee; } }
-#step { opacity: .7; font-size: .9rem; } #hint { font-size: .85rem; opacity: .65; } [hidden] { display: none !important; }
+#step { opacity: .7; font-size: .9rem; } #hint { font-size: .7rem; opacity: .55; text-align: center; } [hidden] { display: none !important; }
 </style>
 <div id="wrap">
 <header><h1>立体几何 · 四棱锥（例5 第3题）· 可旋转模型</h1>
 <div id="stem">四棱锥 P-ABCD 中，底面 ABCD 是矩形，PA ⊥ 平面 ABCD，PA = AD = 4，AB = 2；以 BD 中点 O 为球心、BD 为直径的球面交 PD 于 M。</div></header>
-<div id="view"><canvas id="cv"></canvas><div id="pane"><div class="hd"><h3 id="ptitle">解题</h3><button class="tog" id="tog">收起</button></div><div class="body" id="pbody"></div></div></div>
+<div id="view"><canvas id="cv"></canvas><div id="pane"><div class="hd"><h3 id="ptitle">解题</h3><button class="lk tog" id="tog" aria-label="收起"><i class="i i-panel-top-close"></i></button></div><div class="body" id="pbody"></div></div></div>
 <footer>
 <div id="sub"></div>
-<div class="row"><button id="prev">◀ 上一步</button><button id="play">▶ 播放讲解</button><button id="pause" hidden>⏸ 暂停</button><button id="next">下一步 ▶</button>
-<button id="reset">视角复位</button><button id="spin">自动旋转</button><span id="step"></span></div>
-<div id="hint">单指拖动旋转 · 双指缩放 · 每一步会把相关的线、面高亮</div>
+<div class="row"><button class="lk" id="prev" aria-label="上一步"><i class="i i-chevron-left"></i></button><button class="lk" id="play" aria-label="播放讲解"><i class="i i-play"></i></button><button class="lk" id="pause" hidden aria-label="暂停"><i class="i i-pause"></i></button><button class="lk" id="next" aria-label="下一步"><i class="i i-chevron-right"></i></button>
+<button class="lk" id="reset" aria-label="视角复位"><i class="i i-locate"></i></button><button class="lk" id="spin" aria-label="自动旋转"><i class="i i-rotate-3d"></i></button><span id="step"></span></div>
+<div id="hint">拖动旋转 · 双指缩放 · 点模型 播放/暂停 · 字幕左右滑 换步</div>
 </footer></div>
 <script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, svg: { fontCache: "global" }, startup: { typeset: false } };</script>
 <script src="./vendor/mathjax@3.2.2/tex-svg.js" async></script>
@@ -112,7 +117,7 @@ async function pane(k) {
     const e = b.querySelectorAll("mjx-merror,[data-mjx-error]").length; mjErr += e; mjOk += TEX[k].length - e;
   } catch { /* MathJax missing: raw TeX stays readable */ }
 }
-$("tog").onclick = () => { const p = $("pane"); p.classList.toggle("min"); $("tog").textContent = p.classList.contains("min") ? "展开" : "收起"; };
+$("tog").onclick = () => { const p = $("pane"); p.classList.toggle("min"); $("tog").innerHTML = `<i class="i i-panel-top-${p.classList.contains("min") ? "open" : "close"}"></i>`; };
 function size() { const r = view.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / Math.max(1, r.height); cam.updateProjectionMatrix(); }
 addEventListener("resize", size); size();
 let spin = false, frames = 0, t0 = performance.now();
@@ -124,16 +129,22 @@ renderer.setAnimationLoop(() => {
     tags[n].style.left = ((v.x + 1) / 2 * r.width) + "px"; tags[n].style.top = ((1 - v.y) / 2 * r.height) + "px"; }
 });
 // ---- narration: prerendered Aliyun clips (lab/clip.js), steps advance when a line ends
-let playing = false, token = 0; const spoken = [];
+let playing = false, ended = false, token = 0; const spoken = [];
 async function say(k) { const my = ++token; const src = window.clip ? await clip.play(STEPS[k], { rate: 1 }) : "none"; spoken.push(src);
   if (!playing || my !== token) return; if (i + 1 < STEPS.length) { i++; apply(); say(i); } else stop(true); }
 function go(k) { i = Math.max(0, Math.min(STEPS.length - 1, k)); apply(); if (playing) say(i); }
-function stop(done) { playing = false; token++; window.clip?.stop(); $("pause").hidden = true; $("play").hidden = false; $("play").textContent = done ? "↻ 重播" : "▶ 继续"; if (done) report(); }
-$("play").onclick = () => { window.clip?.unlock(); playing = true; $("play").hidden = true; $("pause").hidden = false; if ($("play").textContent.startsWith("↻")) i = 0; apply(); say(i); };
+function stop(done) { playing = false; token++; window.clip?.stop(); $("pause").hidden = true; $("play").hidden = false; ended = done; $("play").innerHTML = `<i class="i i-${done ? "repeat" : "play"}"></i>`; if (done) report(); }
+$("play").onclick = () => { window.clip?.unlock(); playing = true; $("play").hidden = true; $("pause").hidden = false; if (ended) { i = 0; ended = false; } apply(); say(i); };
 $("pause").onclick = () => stop(false);
 $("prev").onclick = () => go(i - 1); $("next").onclick = () => go(i + 1);
 $("reset").onclick = () => { cam.position.copy(HOME); ctl.target.copy(TARGET); ctl.update(); };
-$("spin").onclick = () => { spin = !spin; $("spin").textContent = spin ? "停止旋转" : "自动旋转"; };
+$("spin").onclick = () => { spin = !spin; $("spin").classList.toggle("on", spin); };
+// gestures: a still tap on the model = play / pause (a drag stays rotation); a swipe on the subtitle = change step
+{ let g = null; const on = (el, f) => { el.addEventListener("pointerdown", e => { if (e.isPrimary && !e.target.closest("button,#pane")) g = { x: e.clientX, y: e.clientY, t: performance.now(), el }; }, true);
+    el.addEventListener("pointerup", e => { if (!g || g.el !== el) return; const dx = e.clientX - g.x, dy = e.clientY - g.y, dt = performance.now() - g.t; g = null; f(dx, dy, dt); }, true); };
+  // OrbitControls takes pointer capture and stops pointerup on the canvas, so the model tap listens on #view in capture phase
+  on($("view"), (dx, dy, dt) => { if (Math.abs(dx) < 6 && Math.abs(dy) < 6 && dt < 350) (playing ? $("pause") : $("play")).onclick(); });
+  on($("sub"), (dx, dy, dt) => { if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy) && dt < 800) go(i + (dx < 0 ? 1 : -1)); }); }
 async function report() {
   const secs = (performance.now() - t0) / 1000;
   try { await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
