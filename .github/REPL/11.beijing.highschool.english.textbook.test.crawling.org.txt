@@ -1,0 +1,193 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 11 beijing.highschool.english.textbook.test.crawling
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey
+  the rules defined in this project's per-repo instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  Both auto-load into every GHCP CLI session.  Read the current
+  rules there and follow them.  This plan intentionally does
+  not restate any rule -- the per-repo instructions are the
+  single source of truth.
+
+* Execution environment
+  This plan runs on a multi-machine environment described in:
+
+    - ${FLEET_HOME:-$HOME/.fleet}/cluster.md
+
+  Read it before executing.  Where it defines parallelism, it
+  outranks subagent fan-out.  This plan does not restate it.
+
+* MEASURED 2026-11-30T16:10Z (author c16_yiqine_1)
+  - =cli -r= header: "ASK 0 HITL 5 PERM 0 ERR 0 STALL 53 IDLE 3 DEAD 0 GONE 0|190 live/32 box".  No live session's
+    WORK names plans 06-11, kb/ or textbook crawling.
+  - Group to JOIN (do not create one): room =topic= on hub c16wsl (55 joined, all islands).  Owner 2026-11-30T16:10Z
+    (translated from Chinese where marked): "we can finish the 5 plans parallel in room topic, I will check the plan
+    before kick start the parallel download, answer finding and OCR scan" -> plans 06-11 are posted to =topic= only
+    AFTER the owner's review (Phase-level :interrupt: below is that gate).
+  - =/workspace/study/kb/= exists with 6 empty dirs: biology chemtry chinese english math physics (the owner's
+    names; =chemtry= is kept).  kb is inside the public study checkout, untracked, and NOT yet a repo.
+  - study is PUBLIC (github bartuer/study, api 200).  git-lfs 3.7.1 on c16.  The private data repo pattern exists:
+    =/workspace/yqe= (ADO ardincubation/Succinct/_git/yqe, LFS endpoint .../yqe.git/info/lfs, fleet-token creds).
+  - study + yqe at the same sha on 31/31 reachable boxes (fleet-ssh 13:55Z).
+  - GAOKAO-Bench (OpenLMLab, Apache-2.0, cloned /tmp/gkb): 2811 national-paper items 2010-2022, fields
+    question/answer/analysis/score/year/category; ZERO items with Beijing in =category= (measured) -- it covers the
+    national papers only, so Beijing papers must come from PDFs.
+  - Web: Beijing gaokao papers + answers 2002-2025 are listed as PDFs (gaokao.suanzan.com/province/beijing,
+    gaokzx.com 2020-2025 pack); Beijing high-school textbook choice is per district (huairou gov 2023-24 list).
+  - Student side already built (plan 05): =lab/who.js= + POST /attempt + =bin/attempts.py sync= -> yqe
+    attempts/<user>/<yyyy-mm>.jsonl; =bin/mastery.py= -> =yqe/mastery.duckdb= (word mastery + review deck).
+
+* TODO Goal [0/5]
+  :USER_VERBATIM_2026-11-30T16:10Z: (translated from Chinese where marked) "the goal is to setup repo as foundation to build
+    full digitalised, with schema database link with student test output and fast loop to find weakness and set goal
+    to improve, like cluster repo hill climb process, the source like digital PDF of textbook, (translated:) 'Three
+    Years of Real Papers, Five Years of Mock Papers' [5-3], or the open source data source you just mentioned ...
+    we build up the knowledge with git lfs check in, all test question should have unique id, link to knowledge,
+    time, answer, this is minimal schema, we can have more information like hardness, the score distribution..."
+  - [ ] G1 KNOWLEDGE: the English knowledge tree (curriculum standard 2017 ed., 2020 rev.) is in =kb/english/knowledge.jsonl=;
+        every textbook section of the Beijing editions maps to >= 1 knowledge id; 0 orphan ids.
+    :test_tool: =python3 bin/kb.py check english --knowledge= -> PASS, N points, M sections, 0 orphans.
+  - [ ] G2 SOURCES: every source in =kb/english/sources.jsonl= (textbooks, Beijing gaokao 2015-2025, 5-3 volumes the
+        owner supplies, open data) is fetched into LFS with sha256, or marked =unavailable= with a reason.
+    :test_tool: =python3 bin/kb.py check english --sources= -> 0 rows without (sha256 and lfs path) or reason.
+  - [ ] G3 ITEMS: every question in a fetched source is an item with the MINIMAL schema (id, knowledge[], time,
+        answer) plus stem, source, figure paths; ids unique across all of kb; duplicates (5-3 reprints real papers)
+        linked by =same_as=.
+    :test_tool: =python3 bin/kb.py check english --items= -> 0 schema errors, 0 duplicate ids, render check 0 errors.
+  - [ ] G4 ANSWERS: every item has an answer with provenance (official | book | llm-checked); writing items carry a rubric.
+    :test_tool: =python3 bin/kb.py check english --answers= -> 0 items without answer, 0 llm answers without a check.
+  - [ ] G5 LOOP: a student's attempts on english items land in yqe, and one command reports the weakest knowledge
+        points and emits the next practice set (the hill-climb iteration).
+    :test_tool: =python3 bin/mastery.py weak --user _selftest --subject english= -> weak knowledge table;
+      =python3 bin/mastery.py next --user _selftest --subject english= -> practice set JSON of real kb item ids.
+
+* Dependencies
+  - Plan 06 Phase A (the shared foundation: private =kb= repo, schema, =bin/kb.py=, mastery join).  This plan is posted only after 06/A is DONE, so every phase can rely on it (no copyrighted file may land in public study).
+  - =/tmp/tts-venv= Python (PIL, opencv); add =duckdb=, =jsonschema=, =sympy= (pip) where missing.
+  - OCR: MinerU 2.5 pipeline backend (CPU, formula -> LaTeX), installed by plan 06 A.4; fallback qwen4-max vision
+    (Aliyun Token Plan key =.api_key/ali.md=, same as bin/illus.py).
+  - LLM for tagging / missing answers: fleet lserver (gpt-6.1-sol) per odsp box, or qwen on the Token Plan.
+  - Headless Chromium + MathJax (lab/vendor) for the render check.
+
+* Context
+** Where things live
+   | what                                   | repo                     | why                                         |
+   |----------------------------------------+--------------------------+---------------------------------------------|
+   | code: bin/kb.py, bin/mastery.py, pages | study (public)           | "study is system" (owner, plan 01 A.1)      |
+   | content: PDFs, page images, items      | kb (PRIVATE ADO, git-lfs)| textbooks / 5-3 / exam scans are copyrighted |
+   | student attempts                       | yqe (PRIVATE ADO)        | plan 01 / 05 data path, unchanged           |
+   - =study/kb= becomes a clone of the private kb repo and is gitignored in study (the 6 dirs move into it).
+   :decision: kb = NEW private ADO repo ardincubation/Succinct/_git/kb with git-lfs, cloned at study/kb (reversible:
+     the same tree can be pushed elsewhere).  Taken by the author while the owner was away; owner reviews it.
+   :rejected: kb inside public study -- would publish copyrighted textbooks and 5-3 scans.
+   :rejected: kb inside yqe -- mixes static content (large LFS, shared by every student) with per-student data.
+** Layout per subject (=kb/english/=)
+   #+begin_src text
+   kb/english/knowledge.jsonl      knowledge points (curriculum standard) + textbook section map
+   kb/english/sources.jsonl        one row per source document (sha256, lfs path, license note, status)
+   kb/english/raw/<source>/        PDFs / page images (LFS: *.pdf *.png *.jpg *.webp *.mp3 *.m4a)
+   kb/english/ocr/<source>/        MinerU markdown + JSON per page (text, LaTeX, figure crops)
+   kb/english/items/<source>.jsonl one row per question (schema below)
+   kb/english/passages.jsonl       shared stems / reading passages referenced by items
+   #+end_src
+** Item schema (minimal = owner's four fields; the rest optional)
+   #+begin_src json
+   {"id":"english.bjgk.2024.q18.2", "knowledge":["english.K.3.2.1"], "time_s":240, "answer":"...",
+    "stem":"... LaTeX ...", "type":"choice|blank|open|essay|listening", "choices":["A ..","B .."],
+    "solution":"...", "answer_src":"official|book|llm-checked", "score":13, "difficulty":0.42,
+    "score_dist":{"mean":7.1,"p_full":0.18}, "source":"bjgk-2024", "page":5, "figures":["raw/bjgk-2024/p5-f1.png"],
+    "passage":null, "same_as":null, "year":2024, "region":"beijing", "tags":["proof"]}
+   #+end_src
+   - =id= = <subject>.<source short>.<year>.<q>[.<sub>]; textbook exercises <subject>.tb-<edition>-<book>.<chapter>.<section>.<ex>.
+     Never reused; a corrected item keeps its id.  =same_as= points a reprint (5-3 copy of a real paper) at the original.
+   - =time_s= = suggested solving time: paper minutes x item score / paper total (120 min / 150 pts (incl. 30 pts listening/speaking taken separately)), editable.
+   - =difficulty= = 1 - mean/score when a score distribution is published, else null (never invented).
+   - Knowledge id = <subject>.K.<module>.<unit>.<point> from the national curriculum standard (2017 ed., 2020 rev.);
+     textbook sections map onto it, so A and B editions share ids.
+** Subject specifics (English)
+   - Editions: PEP and BNU edition (beishida) both used in Beijing districts -- map onto the curriculum-standard tree (themes, grammar, vocabulary = data/gaokao3500.json).
+   - Content form: plain text; passages stored once and referenced; the Beijing listening/speaking part is a separate computer-based test (tingshuo jikao) -- its audio, when found, is LFS.
+   - Answers: objective items (cloze, reading) have official keys; writing keeps prompt + rubric + sample; vocabulary links to plan 05 decks by word.
+   - Paper: Beijing gaokao English, 120 min / 150 pts (incl. 30 pts listening/speaking taken separately).
+** Sources (order = cheapest first)
+   1. Beijing gaokao papers + official answers 2015-2025 (web PDFs, see MEASURED).
+   2. Textbooks: the national smart-education platform (basic.smartedu.cn) publishes official e-textbook PDFs;
+      the Beijing editions above.
+   3. 5-3 ("Five Years of Gaokao, Three Years of Mock", translated from Chinese): the owner supplies the digital PDFs
+      into =kb/english/raw/inbox/= (no web download of paid books).
+   4. Open data: GAOKAO-Bench / GAOKAO-MM national items (Apache-2.0) as extra practice, region "national".
+** The hill-climb loop (like the cluster askbench ledger: one row per question per iteration)
+   - iteration = one practice set; row = an attempt in yqe ({user, item id, outcome, ms}, plan 05 schema with
+     =card= = the kb item id).  weak = knowledge points whose items score worst (wrong + stuck + missed, decayed);
+     goal = raise the weakest K points over the next set; =mastery.py next= picks items for them; the next
+     iteration's report shows the delta (as loop-report does for askbench).
+
+* TODO Phase B -- knowledge tree + textbook map (English) [0/2]
+  - [ ] B.1 Write =kb/english/knowledge.jsonl= from the national curriculum standard for English (2017 ed., 2020 rev.):
+        modules -> units -> points, with prerequisite edges where the standard states them.  Cross-check point names
+        against the open K12 knowledge sets (haolpku/K12-KGraph, mmlong818/k12-knowledge-points; licences checked and
+        recorded before any copy -- otherwise use them only as a checklist).
+  - [ ] B.2 Map every section of the Beijing editions (PEP and BNU edition (beishida) both used in Beijing districts) onto knowledge ids
+        (from the textbook tables of contents in Phase C, or the publisher's TOC pages).
+    :test_tool: =python3 bin/kb.py check english --knowledge= -> PASS, 0 orphan ids, every section mapped.
+
+* TODO Phase C -- fetch sources into LFS (English) [0/3]
+  - [ ] C.1 Beijing gaokao English papers + official answers 2015-2025: download the PDFs, sha256, =sources.jsonl= row
+        each (url, license note "personal study, private repo", status).  Missing years -> =unavailable= + reason.
+  - [ ] C.2 Textbook PDFs of the Beijing editions (basic.smartedu.cn first).
+  - [ ] C.3 5-3 volumes: register whatever the owner dropped into =kb/english/raw/inbox/= (none = a row
+        =awaiting owner=, not a failure); GAOKAO-Bench / GAOKAO-MM national English items imported as source =gkbench=.
+    :test_tool: =python3 bin/kb.py check english --sources= -> 0 rows without (sha256 + lfs path) or a reason.
+
+* TODO Phase D -- OCR + split into items (English) [0/2]
+  :after: C
+  - [ ] D.1 =bin/kb.py ocr= every fetched PDF (MinerU; qwen4-max vision for pages MinerU marks low-confidence);
+        split pages into items (question numbers, sub-questions, shared stems -> passages.jsonl), crop figures.
+  - [ ] D.2 Blind check: 20 random items per source, vision model compares the item record against the page image
+        (stem, choices, figure present); >= 95 % exact, every miss fixed or flagged =needs_review=.
+    :test_tool: =python3 bin/kb.py check english --items= -> 0 schema errors, 0 duplicate ids, render 0 errors,
+      blind check >= 95 %.
+
+* TODO Phase E -- answers, knowledge tags, time, difficulty (English) [0/3]
+  :after: B,D
+  - [ ] E.1 Answers: attach the official key / book solution by question number; items still without an answer get
+        an LLM solution that must pass the check (writing items carry a rubric.) -> =answer_src: llm-checked=, else
+        =needs_review=.
+  - [ ] E.2 Knowledge: LLM tags each item with 1-3 knowledge ids from B (prompt carries the tree); 30 random items
+        re-tagged by a second model, agreement recorded; =time_s= from the paper rule; =difficulty= only from a
+        published score distribution.
+  - [ ] E.3 Dedup: normalised-stem hash across all sources; reprints get =same_as=.
+    :test_tool: =python3 bin/kb.py check english --answers= -> 0 items without answer, 0 llm answers without a check,
+      every item >= 1 knowledge id, tag agreement printed.
+
+* TODO Phase F -- integrate (E2E): student loop on English [0/2]
+  :after: B,C,D,E
+  - [ ] F.1 Load kb + a scripted student session (=attempts.py selftest= style, 10 English items, 3 wrong, 2 timeout)
+        -> =mastery.py weak= ranks their knowledge points first -> =mastery.py next= returns a practice set of real
+        kb item ids that open in a page (one item page rendering stem + figure + answer reveal; reuse deck.html or a
+        minimal =lab/item.html=).
+  - [ ] F.2 Goal G1-G5 test tools all green; fix.archive note with counts (sources, items, answer provenance mix,
+        tag agreement, OCR pages/min).
+    :test_tool: =python3 bin/mastery.py next --user _selftest --subject english= -> JSON of kb item ids whose
+      knowledge points are the selftest's wrong ones.
+
+* Owner review gate
+  - [ ] R.1 :interrupt: owner reviews plans 06-11 (owner 16:00Z: "I will check the plan before kick start the parallel
+        download, answer finding and OCR scan").  After the ruling: =room -c topic plan .github/REPL/11.*.org.txt=
+        for 06 first; once 06 Phase A is DONE, 07-11 together (5 trees in parallel, one per subject).
+    :recommend: also rule on (1) kb location (Context :decision:), (2) gaokao year range (2015-2025), (3) whether
+      LLM-checked answers may be shown to the student before an official key exists.
+
+* References
+  - (link ".github/REPL/05.highschool.word.flashcard.org.txt") plan 05: who.js, /attempt, attempts.py, mastery.py.
+  - (link ".github/REPL/01.test.data.collection.tech.solution.org.txt") plan 01: yqe, record schema, LFS pattern.
+  - (link ".github/REPL/fix.archive/23.math.animation.libs.md") gaokao data sources, OCR choice, animation libs.
+  - GAOKAO-Bench https://github.com/OpenLMLab/GAOKAO-Bench ; GAOKAO-MM https://github.com/OpenMOSS/GAOKAO-MM
+  - MinerU https://github.com/opendatalab/MinerU ; national smart-education platform https://basic.smartedu.cn
+  - Beijing papers: https://gaokao.suanzan.com/province/beijing ; https://www.gaokzx.com/gk/shitiku/150122.html
+  - cluster hill-climb analogue: /workspace/cluster/.github/skills/askbench (ledger.sh, loop-report.sh).
