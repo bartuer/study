@@ -23,6 +23,9 @@
   let seq = 0; const warm = new Map();
   function preload(texts) { ready.then(async () => { for (const t of texts) { const k = await key(t); if (index[k] && !warm.has(k)) {
     const a = new Audio(); a.preload = "auto"; a.src = BASE + k + ".m4a"; warm.set(k, a); } } }); }
+  // owner 11-30 09:34Z (translated): "from now on, when generating word cards, always check the audio is ready".
+  // clip.audit(texts) -> the texts that have NO prerendered clip; lab/check_audio.cjs calls it for every page.
+  async function audit(texts) { await ready; const miss = []; for (const t of texts) if (t && !index[await key(t)]) miss.push(t); return miss; }
   async function play(text, { rate = 1, onstart = null, voice = null } = {}) {
     const my = ++seq; stop(); await ready; const k = await key(text);
     if (my !== seq) return "stopped";
@@ -58,5 +61,5 @@
       u.onstart = () => onstart?.(); u.onend = () => res("tts"); u.onerror = () => res("tts"); speechSynthesis.speak(u);
     });
   }
-  window.clip = { has, play, stop, unlock, ready, preload };
+  window.clip = { has, play, stop, unlock, ready, preload, audit };
 })();

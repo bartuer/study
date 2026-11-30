@@ -38,6 +38,18 @@ Observable: `node lab/check_mobile.cjs --only <page>.html` exits 0 (375x667, 390
 sideways scroll, no element past the edge, no button over text, inputs >= 16px, no page errors) before a lab page is
 pushed.  See `fix.archive/08.mobile.fit.md`.
 
+## R-STUDY-AUDIO -- every line a card page speaks has a prerendered clip (HARD RULE)
+
+:USER_VERBATIM_2026-11-30T09:34Z (translated): "From now on, when generating word cards, you must always check whether
+the audio is ready."
+Why: a missing clip falls back to the device voice, which is silent in the Lark webview on the iPad (lab/reports
+tts_fallback rows 07:32-09:33 on farm, kitchen, bank, flat: "tapping a word plays nothing").
+Observable: `node lab/check_audio.cjs --only <page>.html` exits 0 before a card page is pushed or announced.  It drives
+the page like a student (word chips, choices, flips, info sheet, quiz), records every text handed to clip.play, adds
+every visible word label, and asks clip.audit() which have no clip in lab/tts/index.json.  Missing lines are written to
+/tmp/check_audio.<page>.json -- feed them to bin/tts.py --lines (Chinese) / bin/tts-en.cjs (English), rerun, then
+announce.  Only ONE process writes lab/tts/index.json at a time: say so in room study before running a renderer.
+
 ## R-STUDY-STYLE -- one look for every card page: lab/cards.css (HARD RULE)
 
 :USER_VERBATIM_2026-11-30 (translated): 00:49Z "Beautify the card; it should display well on a narrow iPhone.  Buttons
