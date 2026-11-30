@@ -147,14 +147,22 @@ const MODELS = {
     x.fillStyle = "#1f5a1a"; for (let i = 0; i < 16; i++) { x.beginPath(); for (let y = 0; y <= 128; y += 8) x.lineTo(i * 16 + 4 * Math.sin(y / 9 + i), y); for (let y = 128; y >= 0; y -= 8) x.lineTo(i * 16 + 7 + 4 * Math.sin(y / 9 + i), y); x.fill(); }
     const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
     g.add(mesh(new THREE.SphereGeometry(.62, 48, 32), M(0xffffff, { map: tex, roughness: .4 }), m => { m.scale.set(1.15, .95, 1); m.position.set(-.45, .58, 0); }));
-    // a wedge: rind + white + red flesh with seeds
-    const wedge = new THREE.Group(); const R = .75;
-    wedge.add(mesh(new THREE.CylinderGeometry(R, R, .22, 32, 1, false, 0, Math.PI / 2.4), M(0x2f7a26)));
-    wedge.add(mesh(new THREE.CylinderGeometry(R * .93, R * .93, .225, 32, 1, false, 0, Math.PI / 2.4), M(0xe8f2d0)));
-    wedge.add(mesh(new THREE.CylinderGeometry(R * .86, R * .86, .23, 32, 1, false, 0, Math.PI / 2.4), M(0xe8323c, { roughness: .7 })));
-    for (let i = 0; i < 7; i++) { const a = (i + .5) / 7 * Math.PI / 2.4, r = .35 + .2 * (i % 2);
-      wedge.add(mesh(new THREE.SphereGeometry(.03, 8, 6), M(0x111111), m => { m.scale.set(1, 1.6, .6); m.position.set(Math.sin(a) * r, .12, Math.cos(a) * r); })); }
-    wedge.rotation.x = -Math.PI / 2; wedge.rotation.z = Math.PI; wedge.position.set(.95, .12, -.25); wedge.rotation.y = 0; g.add(wedge); return g; },
+    // a slice standing on its rind (owner 00:53Z: "what are these seeds floating in the air?" -- the old wedge was an
+    // open CylinderGeometry sector: its cut sides had no faces, so from most turntable angles the seeds on the cap hung
+    // in the air).  Now: closed extruded solids (rind band, white band, red flesh), seeds pressed into BOTH faces.
+    const wedge = new THREE.Group(), R = .78, D = .24, A0 = Math.PI * 1.5 - .62, A1 = Math.PI * 1.5 + .62;
+    const sector = r => { const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.absarc(0, 0, r, A0, A1, false); sh.lineTo(0, 0); return sh; };
+    const band = (r0, r1) => { const sh = new THREE.Shape(); sh.absarc(0, 0, r1, A0, A1, false); sh.absarc(0, 0, r0, A1, A0, true); sh.closePath(); return sh; };
+    const ext = sh => new THREE.ExtrudeGeometry(sh, { depth: D, bevelEnabled: false, curveSegments: 40 });
+    wedge.add(mesh(ext(band(R * .9, R)), M(0x2f7a26, { roughness: .5 })));
+    wedge.add(mesh(ext(band(R * .82, R * .9)), M(0xe8f2d0, { roughness: .7 })));
+    wedge.add(mesh(ext(sector(R * .82)), M(0xe8323c, { roughness: .65 })));
+    const seedG = new THREE.SphereGeometry(.028, 10, 8), seedM = M(0x1a1410, { roughness: .3 });
+    for (const [rf, af] of [[.45, .3], [.5, .7], [.62, .15], [.66, .5], [.62, .85], [.35, .55], [.75, .35], [.76, .68]]) {
+      const a = A0 + (A1 - A0) * af, r = R * rf, x = Math.cos(a) * r, y = Math.sin(a) * r;
+      for (const z of [D + .004, -.004]) wedge.add(mesh(seedG, seedM, m => { m.scale.set(.75, 1.25, .45); m.position.set(x, y, z); m.rotation.z = a + Math.PI / 2; }));
+    }
+    wedge.position.set(.85, R, -.05 - D / 2); wedge.rotation.y = -.35; g.add(wedge); return g; },
   bread() { const g = new THREE.Group();
     const loafS = new THREE.Shape(); loafS.moveTo(-.45, 0); loafS.lineTo(.45, 0); loafS.lineTo(.45, .45); loafS.absarc(0, .45, .45, 0, Math.PI, false); loafS.lineTo(-.45, 0);
     const crust = M(0xb5651d, { roughness: .8 }), crumb = M(0xf6e3b4, { roughness: .9 });
