@@ -32,7 +32,7 @@ footer { padding: .4rem .8rem .7rem; } #sub { min-height: 3.2em; font-size: 1.05
 <div id="wrap">
 <header><h1>同一道立体几何题 · 三个动画库对比</h1>
 <div id="stem">四棱锥 P-ABCD，底面 ABCD 是矩形，PA ⊥ 平面 ABCD，PA = AD = 4，AB = 2；以 BD 为直径的球面交 PD 于 M。</div>
-<div id="tabs"><button data-lib="jsx">JSXGraph</button><button data-lib="mbox">MathBox</button><button data-lib="manim">Manim (web)</button></div>
+<div id="tabs"><button data-lib="mbox">MathBox</button><button data-lib="jsx">JSXGraph</button><button data-lib="manim">Manim (web)</button></div>
 <div id="lib"></div></header>
 <div id="view"><div id="stage"></div><div id="pane"><h3 id="ptitle"></h3><div id="pbody"></div></div></div>
 <footer>
@@ -48,7 +48,7 @@ footer { padding: .4rem .8rem .7rem; } #sub { min-height: 3.2em; font-size: 1.05
 <script type="module">
 import * as D from "./solid-steps.js";
 const $ = id => document.getElementById(id), N = D.STEPS.length;
-let i = 0, R = null, lib = new URLSearchParams(location.search).get("lib") || "jsx", playing = false, ended = false, token = 0;
+let i = 0, R = null, lib = new URLSearchParams(location.search).get("lib") || "mbox",   /* owner 14:01Z: "the math box is the best" */ playing = false, ended = false, token = 0;
 const stats = { libs: {}, mjOk: 0, mjErr: 0, spoken: [] };
 window.clip?.preload(D.STEPS);
 // ---- one renderer at a time; switching keeps the step
