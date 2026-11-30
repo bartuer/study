@@ -4,7 +4,8 @@ have rendering problems; our Aliyun API has image models -- would a generated ha
 faster?"; 07:53Z "redo the kitchen example as a hand-drawn illustration instead of the LEGO 3D model, run the
 experiment"; 08:03Z "I still want to see how a 2D illustration from the image engine looks".
 
-    python3 bin/illus.py kitchen [--model wan2.7-image] [--n 2]      # draw + locate -> lab/illus/kitchen.{webp,json}
+    python3 bin/illus.py kitchen [--model wan2.7-image]      # draw + locate -> lab/illus/kitchen.{webp,json}
+    python3 bin/illus.py bank --model qwen-image-3.0-pro
 
 1. DRAW: the owner's Aliyun Token Plan (key in .api_key/ali.md, never printed) -> wan2.7-image (or qwen-image-3.0-pro),
    one prompt listing every object the place must show, hand-drawn picture-book style, no text in the picture.
@@ -41,6 +42,20 @@ PLACES = {
         "a garbage can": "a garbage can by the counter", "cook": "a cook in an apron stirring the pot",
         "rag": "a cloth hanging on the oven door", "thermos": "a thermos flask on the counter",
         "bacon": "bacon in the frying pan", "water": "water running from the tap"}),
+    # owner 08:50Z (translated): "as a test, besides the kitchen add a bank"; 09:00Z "this (kitchen2d) design largely
+    # removes the boundary problem, because the view is almost straight-on, with no perspective" -> same frontal style
+    "bank": ("the inside of a small bank seen straight from the front, flat frontal view with no perspective, a long "
+             "counter across the middle with two service windows", {
+        "counter": "a long service counter", "window": "a glass service window on the counter", "clerk": "a bank clerk "
+        "behind the counter", "customer": "a customer at the counter", "queue": "three people standing in a queue",
+        "computer": "a computer on the counter", "cash": "a stack of paper money on the counter", "coin": "a small pile "
+        "of gold coins", "safe": "a big steel safe with a round dial", "gold": "gold bars inside the open safe",
+        "card": "a bank card in a hand", "form": "a paper form on a small desk", "pen": "a pen on a chain on the desk",
+        "signature": "a person signing the form", "wallet": "a brown wallet", "clock": "a round wall clock",
+        "door": "a glass entrance door", "guard": "a security guard in uniform by the door", "camera": "a security "
+        "camera on the wall", "plant": "a potted plant", "chair": "a row of waiting chairs", "sign": "a sign above the "
+        "counter with a coin symbol", "receipt": "a small paper receipt", "envelope": "an envelope",
+        "telephone": "a desk telephone"}),
 }
 STYLE = ("hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm "
          "light, every object clearly separated and easy to point at, front view, no text, no letters, no labels")
@@ -86,12 +101,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("place", choices=sorted(PLACES))
     ap.add_argument("--model", default="wan2.7-image")
+    ap.add_argument("--size", default="1024*1024")
     ap.add_argument("--png", help="reuse an already drawn picture instead of drawing")
     a = ap.parse_args()
     scene, things = PLACES[a.place]
     prompt = f"{scene}. It shows: " + "; ".join(things.values()) + ". " + STYLE
     t0 = time.time()
-    png = Path(a.png).read_bytes() if a.png else draw(prompt, a.model)
+    png = Path(a.png).read_bytes() if a.png else draw(prompt, a.model, a.size)
     t1 = time.time()
     boxes = locate(png, things)
     t2 = time.time()

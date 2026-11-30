@@ -1,0 +1,242 @@
+{
+ "image": "bank.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "prompt": "the inside of a small bank seen straight from the front, flat frontal view with no perspective, a long counter across the middle with two service windows. It shows: a long service counter; a glass service window on the counter; a bank clerk behind the counter; a customer at the counter; three people standing in a queue; a computer on the counter; a stack of paper money on the counter; a small pile of gold coins; a big steel safe with a round dial; gold bars inside the open safe; a bank card in a hand; a paper form on a small desk; a pen on a chain on the desk; a person signing the form; a brown wallet; a round wall clock; a glass entrance door; a security guard in uniform by the door; a security camera on the wall; a potted plant; a row of waiting chairs; a sign above the counter with a coin symbol; a small paper receipt; an envelope; a desk telephone. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "counter",
+   "draw": "a long service counter",
+   "box": [
+    0.198,
+    0.388,
+    1.0,
+    0.622
+   ]
+  },
+  {
+   "word": "clerk",
+   "draw": "a bank clerk behind the counter",
+   "box": [
+    0.444,
+    0.227,
+    0.559,
+    0.389
+   ]
+  },
+  {
+   "word": "customer",
+   "draw": "a customer at the counter",
+   "box": [
+    0.452,
+    0.445,
+    0.584,
+    0.843
+   ]
+  },
+  {
+   "word": "queue",
+   "draw": "three people standing in a queue",
+   "box": [
+    0.626,
+    0.481,
+    0.972,
+    0.885
+   ]
+  },
+  {
+   "word": "computer",
+   "draw": "a computer on the counter",
+   "box": [
+    0.288,
+    0.322,
+    0.403,
+    0.433
+   ]
+  },
+  {
+   "word": "cash",
+   "draw": "a stack of paper money on the counter",
+   "box": [
+    0.413,
+    0.398,
+    0.49,
+    0.435
+   ]
+  },
+  {
+   "word": "coin",
+   "draw": "a small pile of gold coins",
+   "box": [
+    0.511,
+    0.397,
+    0.571,
+    0.433
+   ]
+  },
+  {
+   "word": "safe",
+   "draw": "a big steel safe with a round dial",
+   "box": [
+    0.736,
+    0.152,
+    0.97,
+    0.405
+   ]
+  },
+  {
+   "word": "gold",
+   "draw": "gold bars inside the open safe",
+   "box": [
+    0.785,
+    0.237,
+    0.858,
+    0.357
+   ]
+  },
+  {
+   "word": "card",
+   "draw": "a bank card in a hand",
+   "box": [
+    0.434,
+    0.49,
+    0.475,
+    0.522
+   ]
+  },
+  {
+   "word": "form",
+   "draw": "a paper form on a small desk",
+   "box": [
+    0.056,
+    0.683,
+    0.152,
+    0.786
+   ]
+  },
+  {
+   "word": "pen",
+   "draw": "a pen on a chain on the desk",
+   "box": [
+    0.015,
+    0.688,
+    0.065,
+    0.762
+   ]
+  },
+  {
+   "word": "signature",
+   "draw": "a person signing the form",
+   "box": [
+    0.088,
+    0.636,
+    0.252,
+    0.895
+   ]
+  },
+  {
+   "word": "wallet",
+   "draw": "a brown wallet",
+   "box": [
+    0.0,
+    0.737,
+    0.05,
+    0.788
+   ]
+  },
+  {
+   "word": "clock",
+   "draw": "a round wall clock",
+   "box": [
+    0.074,
+    0.037,
+    0.167,
+    0.13
+   ]
+  },
+  {
+   "word": "guard",
+   "draw": "a security guard in uniform by the door",
+   "box": [
+    0.029,
+    0.205,
+    0.128,
+    0.508
+   ]
+  },
+  {
+   "word": "camera",
+   "draw": "a security camera on the wall",
+   "box": [
+    0.863,
+    0.038,
+    0.97,
+    0.118
+   ]
+  },
+  {
+   "word": "plant",
+   "draw": "a potted plant",
+   "box": [
+    0.175,
+    0.185,
+    0.303,
+    0.411
+   ]
+  },
+  {
+   "word": "chair",
+   "draw": "a row of waiting chairs",
+   "box": [
+    0.018,
+    0.826,
+    0.447,
+    0.998
+   ]
+  },
+  {
+   "word": "receipt",
+   "draw": "a small paper receipt",
+   "box": [
+    0.757,
+    0.398,
+    0.8,
+    0.44
+   ]
+  },
+  {
+   "word": "envelope",
+   "draw": "an envelope",
+   "box": [
+    0.821,
+    0.401,
+    0.888,
+    0.437
+   ]
+  },
+  {
+   "word": "telephone",
+   "draw": "a desk telephone",
+   "box": [
+    0.589,
+    0.373,
+    0.666,
+    0.432
+   ]
+  }
+ ],
+ "missing": [
+  "window",
+  "door",
+  "sign"
+ ],
+ "seconds": {
+  "draw": 76.5,
+  "locate": 15.9
+ },
+ "checked": "blind crop check (qwen4-max names each crop): 22/25 match; window->telephone, door->guard, sign->coin slot removed"
+}
