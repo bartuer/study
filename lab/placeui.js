@@ -46,23 +46,34 @@ export function placeUI({ THREE, renderer, scene, cam, ctl, root, words, intro, 
     const r = cv.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, cam);
     const hit = ray.intersectObjects(root.children, true).find(h => h.object.isMesh); if (!hit) return;
     const target = quiz.list[quiz.i], hitW = words.find(w => { let o = hit.object; while (o) { if (o === w.obj) return true; o = o.parent; } return false; });
-    if (hitW && hitW.obj === target.obj) { quiz.ok++; $("hint").textContent = `对！${target.word}`; focus(target); sayEn(target.word).then(nextQ); }
-    else { $("hint").textContent = "不对，再找找"; say("不对，再找找"); }
+    if (hitW && hitW.obj === target.obj) { quiz.ok += quiz.miss ? 0 : 1; $("hint").textContent = "对！"; $("w").textContent = target.word; $("zh").textContent = target.zh;
+      focus(target); say(target.zh).then(() => setTimeout(nextQ, 400)); }
+    else { quiz.miss = true; $("hint").textContent = "不对，再听一遍"; sayEn(target.word); }
   });
+  // quiz (owner 11-30 07:58Z, translated: "the logic is wrong -- it should SAY ENGLISH and let me point at the object,
+  // not say Chinese"): the English word is spoken, nothing is written until it is found; tap the word line to hear again
   async function nextQ() {
-    quiz.i++; if (quiz.i >= quiz.list.length) { $("hint").textContent = `小测完成：${quiz.ok}/${quiz.list.length}`; quiz = null; return; }
-    const w = quiz.list[quiz.i]; $("w").textContent = "？"; $("zh").textContent = w.zh; $("show").textContent = "在场景里点出它"; ring.visible = false; await say(w.zh);
+    quiz.i++; quiz.miss = false;
+    if (quiz.i >= quiz.list.length) { $("hint").textContent = `小测完成：一次答对 ${quiz.ok}/${quiz.list.length}`; $("w").textContent = ""; $("zh").textContent = ""; quiz = null; return; }
+    const w = quiz.list[quiz.i]; $("w").textContent = "🔊"; $("zh").textContent = ""; $("show").textContent = `第 ${quiz.i + 1}/${quiz.list.length} 题：听英文，在场景里点出来（点 🔊 再听）`;
+    ring.visible = false; await sayEn(w.word);
   }
-  $("quizB").onclick = () => { window.clip?.unlock(); const uniq = [...new Map(words.map(w => [w.obj, w])).values()].sort(() => Math.random() - .5).slice(0, 6);
-    quiz = { list: uniq, i: -1, ok: 0 }; $("hint").textContent = "小测：听中文，在场景里点出那个东西"; nextQ(); };
+  $("w").style.pointerEvents = "auto"; $("w").style.cursor = "pointer";
+  $("w").addEventListener("click", () => { if (quiz && quiz.i >= 0 && quiz.i < quiz.list.length) sayEn(quiz.list[quiz.i].word); });
+  $("quizB").onclick = () => { window.clip?.unlock(); const uniq = [...new Map(words.map(w => [w.obj, w])).values()].sort(() => Math.random() - .5).slice(0, 8);
+    quiz = { list: uniq, i: -1, ok: 0 }; $("hint").textContent = "小测：听英文，在场景里点出那个东西"; nextQ(); };
   $("introB").onclick = () => { window.clip?.unlock(); let sh = document.getElementById("introSheet");
     if (!sh) { sh = document.createElement("div"); sh.id = "introSheet"; sh.innerHTML = '<div class="box"><b>这个场景</b><span></span></div>'; sh.onclick = () => { sh.hidden = true; window.clip?.stop(); }; document.body.append(sh); }
     sh.querySelector("span").textContent = intro; sh.hidden = false; say(intro); };
   return { learn: i => learn(i, document.querySelectorAll(".chips button")[i]), focus };
 }
 
-// gloss_zh "n. 母牛,奶牛" -> "母牛"
+// gloss_zh "n. 母牛,奶牛" -> "母牛"; "(美check) n. 支票" -> "支票"; "v. / n. 订金,..." -> "订金".  SENSE overrides the first
+// sense where the place means another one (bank: "(河海湖的)岸" -> 银行).
+const SENSE = { bank: "银行", cook: "厨师", dollar: "美元", toast: "烤面包", hay: "干草", sheep: "绵羊", safe: "保险柜" };
+export const cleanGloss = s => (s || "").replace(/^\s*\([^)]*\)\s*/, "").replace(/^[\/\s]*(?:(?:n|v|vt|vi|adj|adv|prep|conj|pron|int|num|art|aux|modal)\.\s*\/?\s*)+/i, "")
+  .replace(/^\([^)]*\)/, "").split(/[;；,，]/)[0].trim();
 export async function glossMap() {
   const g = (await (await fetch("../data/gaokao3500.json")).json()).words;
-  return Object.fromEntries(g.map(w => [w.word, (w.gloss_zh || "").replace(/^\(?[a-z./ ]+\)?\s*/i, "").replace(/^\([^)]*\)/, "").split(/[;；,，]/)[0].trim()]));
+  return { ...Object.fromEntries(g.map(w => [w.word, cleanGloss(w.gloss_zh)])), ...SENSE };
 }
