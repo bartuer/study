@@ -223,7 +223,11 @@ function pick(o, b) {
 async function flip() { const w = words[k]; flips++; $("card").classList.add("flip"); setup(w.dir); await say(w.why);
   if (result.filter(x => x !== undefined).length === words.length) finish(); }
 function finish() { $("done").hidden = false; $("done").textContent = `这一套 ${words.length} 张，第一次就选对 ${firstTry} 张。`; report(); }
-$("introB").onclick = () => { window.clip?.unlock(); say(INTRO); };
+$("introB").onclick = () => {   // owner 04:20Z: (i) SHOWS the set description in a sheet (tap to close) and speaks it
+  window.clip?.unlock(); const t = INTRO || ""; let sh = document.getElementById("introSheet");
+  if (!sh) { sh = document.createElement("div"); sh.id = "introSheet"; sh.innerHTML = '<div class="box"><b>这一套卡片</b><span></span></div>';
+    sh.onclick = () => { sh.hidden = true; window.clip?.stop(); }; document.body.append(sh); }
+  sh.querySelector("span").textContent = t; sh.hidden = false; if (t) say(t); };
 $("speak").onclick = () => { window.clip?.unlock(); started = true; speakFront(); };
 $("replay").onclick = () => { setup(words[k].dir); say(words[k].why); };
 $("nextc").onclick = () => go(1);
