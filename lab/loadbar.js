@@ -18,19 +18,45 @@ export function loadBar(host, label = "加载中") {
   if (!el) { el = document.createElement("div"); el.className = "loadbar"; el.innerHTML = MARKUP; host.append(el); }
   if (getComputedStyle(host).position === "static") host.style.position = "relative";
   const t0 = performance.now();
-  let shown = 0;
+  let shown = 0, finished = false;
+  // owner 11-30 07:42Z (translated): "the model load is stuck at 97%" -- every file had arrived (140/140), so the page
+  // threw while BUILDING the scene and nothing said so (boot.js reports load ok at 1.5 s, before that).  While the bar is
+  // up, any uncaught error is shown on the bar and sent to /report as kind=page_error (page, message, stack, UA).
+  const onErr = e => {
+    if (finished) return;
+    const err = e.reason || e.error || e, msg = String(err && (err.message || err)).slice(0, 200);
+    report("page_error", { message: msg, stack: String(err && err.stack || "").slice(0, 600), at: Math.round(shown * 100) });
+    bar.fail("加载出错：" + msg);
+  };
+  addEventListener("error", onErr); addEventListener("unhandledrejection", onErr);
+  // stall watchdog: no progress for 15 s -> report where it stopped (stage name + percent), once
+  let lastMove = performance.now(), lastShown = -1;
+  const dog = setInterval(() => {
+    if (finished) return clearInterval(dog);
+    if (shown !== lastShown) { lastShown = shown; lastMove = performance.now(); return; }
+    if (performance.now() - lastMove > 15000) { clearInterval(dog); report("load_stall", { stage: bar.stage, at: Math.round(shown * 100), ms: Math.round(performance.now() - t0) }); }
+  }, 1000);
   const bar = {
+    stage: "start",
     set(frac, msg) {
+      if (msg) bar.stage = msg;
       shown = Math.max(shown, Math.min(1, frac));                 // never moves backwards
       el.querySelector(".fill").style.width = (shown * 100).toFixed(1) + "%";
       el.querySelector(".pct").textContent = Math.round(shown * 100) + "%";
       if (msg) el.querySelector(".msg").textContent = msg;
     },
-    done() { bar.set(1); window.__loadbar = { ms: Math.round(performance.now() - t0) }; el.style.opacity = 0; setTimeout(() => el.remove(), 320); },
+    done() { finished = true; removeEventListener("error", onErr); removeEventListener("unhandledrejection", onErr); bar.set(1); window.__loadbar = { ms: Math.round(performance.now() - t0) }; el.style.opacity = 0; setTimeout(() => el.remove(), 320); },
     fail(msg) { el.querySelector(".msg").textContent = msg || "加载失败，请刷新"; },
   };
   bar.set(0, label);
   return bar;
+}
+
+export function report(kind, extra = {}) {
+  try {
+    const body = JSON.stringify({ kind, page: location.pathname, userAgent: navigator.userAgent, timestamp: new Date().toISOString(), ...extra });
+    navigator.sendBeacon ? navigator.sendBeacon("/report", new Blob([body], { type: "application/json" })) : fetch("/report", { method: "POST", body, keepalive: true });
+  } catch {}
 }
 
 // fetch a text file, reporting decoded-byte progress 0..1 (needs X-Raw-Length, else falls back to Content-Length)

@@ -48,7 +48,7 @@ import { OrbitControls } from "./vendor/three@0.170.0/OrbitControls.js";
 import { GLTFLoader } from "./vendor/three@0.170.0/loaders/GLTFLoader.js";
 import { clone as skClone } from "./vendor/three@0.170.0/utils/SkeletonUtils.js";
 import { Bricks, STUD, H } from "./brickset.js";
-import { loadBar, trackManager } from "./loadbar.js";
+import { loadBar, trackManager, report } from "./loadbar.js";
 import { placeUI, glossMap } from "./placeui.js";
 const INTRO = "这是一个厨房。冰箱、炉灶、水槽、橱柜靠墙放，台面上有锅、平底锅、刀、砧板、调料瓶，桌上摆着鸡蛋、面包、馅饼和饼干。点单词看它在哪里；点小测，听中文，在厨房里找出来。";
 const cv = document.getElementById("gl"), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
@@ -62,11 +62,17 @@ Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); sc
 // loading bar (owner 11-30 07:29Z): every file starts at once (they used to load one after another), so the total
 // is known from the start and the bar moves steadily; DefaultLoadingManager counts bricks, models and textures.
 const bar = loadBar(document.querySelector(".stage")); trackManager(THREE.DefaultLoadingManager, bar, 0, .97);
+// iOS WebKit (Safari >= 17, Lark webview): GLTFLoader decodes textures with createImageBitmap there, a path headless
+// Chromium never takes; owner 07:42Z saw 140/140 files arrive and the scene never finish.  Hide it while the parser is
+// built so textures go through the plain <img> TextureLoader; model_error / page_error reports confirm on the next visit.
+const iOS = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|CriOS|Android/.test(navigator.userAgent), CIB = self.createImageBitmap;
+if (iOS) self.createImageBitmap = undefined;
 const B = new Bricks();
 const NEED = ["bacon", "bottle-oil", "bowl", "bread", "carton", "chair", "character-female-a", "cookie", "cooking-knife", "cutting-board", "egg", "frying-pan", "honey", "kitchenCabinet", "kitchenCabinetDrawer", "kitchenCabinetUpper", "kitchenFridge", "kitchenSink", "kitchenStove", "knife-block", "onion", "pie", "plate", "pot", "pot-lid", "shaker-salt", "table", "toaster", "trashcan", "whipped-cream"];
 const manP = fetch("props/manifest.json").then(r => r.json());
 const GL = new GLTFLoader(), pre = {};
-manP.then(m => NEED.forEach(n => { const p = m.models[n] || m.types[n]; if (p) pre[p] ??= GL.loadAsync("props/" + p); }));
+manP.then(m => { NEED.forEach(n => { const p = m.models[n] || m.types[n]; if (p && !pre[p]) { pre[p] = GL.loadAsync("props/" + p); pre[p].catch(() => {}); } });   // failure handled in prop()
+  Promise.allSettled([B.ready, ...Object.values(pre)]).then(() => { if (iOS) self.createImageBitmap = CIB; }); });
 await B.ready;
 const room = new THREE.Group(); scene.add(room);
 room.add(B.floor(24, 16, "white"));
@@ -77,7 +83,8 @@ const man = await manP, L = GL, cache = pre, mixers = [];
 async function prop(name, h, x, z, rot = 0, y = 0, byWidth = false) {
   const path = man.models[name] || man.types[name]; if (!path) return null;
   cache[path] ??= L.loadAsync("props/" + path);
-  const g = await cache[path], o = /character/.test(name) ? skClone(g.scene) : g.scene.clone(true);
+  let g; try { g = await cache[path]; } catch (e) { report("model_error", { model: name, message: String(e && e.message || e).slice(0, 200) }); return null; }   // one bad model must not stop the scene
+  const o = /character/.test(name) ? skClone(g.scene) : g.scene.clone(true);
   o.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
   const sz = new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()); o.scale.multiplyScalar(h / Math.max(byWidth ? Math.max(sz.x, sz.z) : sz.y, .001));
   o.rotation.y = rot; const b2 = new THREE.Box3().setFromObject(o), c2 = b2.getCenter(new THREE.Vector3());
@@ -124,7 +131,9 @@ const SPOT = { fridge: "fridge", refrigerator: "fridge", cupboard: "upper", stov
   lid: "lid", cover: "lid", pan: "pan", handle: "pan", knife: "knife", onion: "onion", oil: "oil", salt: "salt", jar: "honey",
   toast: "toaster", slice: "bread", egg: "egg", pie: "pie", cookie: "cookie", bacon: "bacon", cream: "cream", milk: "milk",
   "a garbage can": "bin", cook: "cook", container: "milk", kitchen: "fridge" };
-const PW = (await (await fetch("../data/places-words.json")).json()).places.kitchen, gl = await glossMap();
+bar.set(.975, "准备单词"); const PW = (await (await fetch("../data/places-words.json")).json()).places.kitchen;
+bar.set(.985, "准备释义"); const gl = await glossMap();
+bar.set(.99, "准备界面");
 const words = PW.words.filter(w => SPOT[w.word] && P[SPOT[w.word]]).map(w => ({ ...w, zh: gl[w.word] || "", obj: P[SPOT[w.word]] }));
 const ui = placeUI({ THREE, renderer, scene, cam, ctl, root: room, words, intro: INTRO, mixers });
 bar.done();

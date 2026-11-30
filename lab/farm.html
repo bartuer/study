@@ -80,7 +80,9 @@ const SPOT = { cow: "cow", cattle: "cattle", ox: "cattle", horse: "horse", lamb:
   peasant: "farmer", feed: "farmer" };
 const EXTRA = [{ word: "dog", show: "farm dog beside the farmer", spot: "dog" }, { word: "pumpkin", show: "pumpkin in the field", spot: "pumpkin" },
   { word: "pond", show: "duck pond", spot: "pond" }, { word: "barn", show: "red barn", spot: "barn" }];
-const PW = (await (await fetch("../data/places-words.json")).json()).places.farm, gl = await glossMap();
+bar.set(.95, "准备单词"); const PW = (await (await fetch("../data/places-words.json")).json()).places.farm;
+bar.set(.97, "准备释义"); const gl = await glossMap();
+bar.set(.99, "准备界面");
 const words = [...PW.words.filter(w => SPOT[w.word] && P[SPOT[w.word]]).map(w => ({ ...w, obj: P[SPOT[w.word]] })),
   ...EXTRA.filter(e => gl[e.word] && P[e.spot]).map(e => ({ ...e, obj: P[e.spot] }))].map(w => ({ ...w, zh: gl[w.word] || "" }));
 document.getElementById("show").textContent = "点下面的词，看它在农场里的哪里 · 拖动旋转";

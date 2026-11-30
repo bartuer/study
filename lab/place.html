@@ -50,7 +50,7 @@ import { OrbitControls } from "./vendor/three@0.170.0/OrbitControls.js";
 import { GLTFLoader } from "./vendor/three@0.170.0/loaders/GLTFLoader.js";
 import { clone as skClone } from "./vendor/three@0.170.0/utils/SkeletonUtils.js";
 import { Bricks, STUD, H } from "./brickset.js";
-import { loadBar, trackManager } from "./loadbar.js";
+import { loadBar, trackManager, report } from "./loadbar.js";
 const $ = id => document.getElementById(id);
 const say = (t, o) => window.clip ? clip.play(t, o) : Promise.resolve("none");
 const sayEn = t => say(t, { voice: { lang: "en-US" } });
@@ -70,11 +70,17 @@ Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 }); sc
 // loading bar (owner 11-30 07:29Z): every file starts at once (they used to load one after another), so the total
 // is known from the start and the bar moves steadily; DefaultLoadingManager counts bricks, models and textures.
 const bar = loadBar(document.querySelector(".stage")); trackManager(THREE.DefaultLoadingManager, bar, 0, .97);
+// iOS WebKit (Safari >= 17, Lark webview): GLTFLoader decodes textures with createImageBitmap there, a path headless
+// Chromium never takes; owner 07:42Z saw 140/140 files arrive and the scene never finish.  Hide it while the parser is
+// built so textures go through the plain <img> TextureLoader; model_error / page_error reports confirm on the next visit.
+const iOS = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|CriOS|Android/.test(navigator.userAgent), CIB = self.createImageBitmap;
+if (iOS) self.createImageBitmap = undefined;
 const B = new Bricks();
 const NEED = ["bench", "books", "cash-register", "cash-register-self", "character-female-a", "character-female-d", "character-g", "character-male-a", "character-male-c", "chest", "coin-gold", "coin-silver", "computerScreen", "desk", "door-open", "jewel", "pottedPlant"];
 const manP = fetch("props/manifest.json").then(r => r.json());
 const GL = new GLTFLoader(), pre = {};
-manP.then(m => NEED.forEach(n => { const p = m.models[n] || m.types[n]; if (p) pre[p] ??= GL.loadAsync("props/" + p); }));
+manP.then(m => { NEED.forEach(n => { const p = m.models[n] || m.types[n]; if (p && !pre[p]) { pre[p] = GL.loadAsync("props/" + p); pre[p].catch(() => {}); } });   // failure handled in prop()
+  Promise.allSettled([B.ready, ...Object.values(pre)]).then(() => { if (iOS) self.createImageBitmap = CIB; }); });
 await B.ready;
 const bank = new THREE.Group(); scene.add(bank);
 const S = STUD, W = 24, D = 16;
@@ -102,7 +108,8 @@ const man = await manP, L = GL, cache = pre;
 async function prop(name, h, x, z, rot = 0, y = 0) {
   const path = man.models[name] || man.types[name]; if (!path) return null;
   cache[path] ??= L.loadAsync("props/" + path);
-  const g = await cache[path], o = /character/.test(name) ? skClone(g.scene) : g.scene.clone(true);
+  let g; try { g = await cache[path]; } catch (e) { report("model_error", { model: name, message: String(e && e.message || e).slice(0, 200) }); return null; }   // one bad model must not stop the scene
+  const o = /character/.test(name) ? skClone(g.scene) : g.scene.clone(true);
   o.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
   const b = new THREE.Box3().setFromObject(o), s = h / Math.max(b.getSize(new THREE.Vector3()).y, .001); o.scale.multiplyScalar(s);
   const b2 = new THREE.Box3().setFromObject(o); o.position.set(x * S, y - b2.min.y, z * S); o.rotation.y = rot;
@@ -141,7 +148,7 @@ P.vault = vaultDoor;
 const SPOT = { bank: "door", "bank account": "screen", cash: "notes", cheque: "cheque", clerk: "clerk", currency: "notes2", deal: "customer2",
   deposit: "customer", dollar: "notes", exchange: "notes2", form: "form", franc: "notes2", gold: "gold", insert: "card", money: "notes",
   pound: "notes2", safe: "safe", signature: "form" };
-const PW = (await (await fetch("../data/places-words.json")).json()).places.bank;
+bar.set(.975, "准备单词"); const PW = (await (await fetch("../data/places-words.json")).json()).places.bank;
 const gloss = Object.fromEntries((await (await fetch("../data/gaokao3500.json")).json()).words.map(w => [w.word, w.gloss_zh]));
 const WORDS = PW.words.filter(w => SPOT[w.word] && P[SPOT[w.word]]).map(w => ({ ...w, zh: (gloss[w.word] || "").replace(/^[a-z.]+\s*/i, "").split(/[;；,，]/)[0], obj: P[SPOT[w.word]] }));
 $("n").textContent = WORDS.length;
