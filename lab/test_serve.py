@@ -120,5 +120,12 @@ class RangeTest(ServerTest):
         self.client.request("GET", "/lab/v.mp4"); r = self.client.getresponse()
         self.assertEqual((r.status, len(r.read())), (200, 1024))
 
+class LdrawGzipTest(ServerTest):
+    def test_mpd_is_gzipped_text(self):
+        (self.root / "lab" / "s.mpd").write_text("0 FILE s.ldr\n" + "1 16 0 0 0 1 0 0 0 1 0 0 0 1 3001.dat\n" * 200, encoding="utf-8")
+        self.client.request("GET", "/lab/s.mpd", headers={"Accept-Encoding": "gzip"}); r = self.client.getresponse(); data = r.read()
+        self.assertEqual((r.status, r.getheader("Content-Type")[:10], r.getheader("Content-Encoding")), (200, "text/plain", "gzip"))
+        import gzip; self.assertTrue(gzip.decompress(data).startswith(b"0 FILE s.ldr"))
+
 if __name__ == "__main__":
     unittest.main()

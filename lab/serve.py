@@ -23,6 +23,9 @@ HW2TEX_MAX = 8 * 1024 * 1024
 
 
 class Handler(SimpleHTTPRequestHandler):
+    # LDraw scenes (lab/lego/*.mpd, owner 11-30 04:30Z/06:06Z LEGO scenes) are plain text: serve them as text so they gzip
+    # (band.mpd 694 KB -> 118 KB); Python's default maps .mpd to application/dash+xml (MPEG-DASH), which is not gzipped.
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".mpd": "text/plain", ".ldr": "text/plain", ".glb": "model/gltf-binary"}
     def list_directory(self, path):
         self.send_error(404)
         return None
