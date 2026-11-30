@@ -28,10 +28,15 @@
   box-shadow: 0 1px 2px #0000000d, 0 12px 32px #0000001a; background: #f3efe6; }
 .frame img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
 .ov { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.spot polygon { fill: transparent; stroke: transparent; stroke-width: 5; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill .2s, stroke .2s; }
-.spot.on polygon { stroke: var(--accent); fill: #e8590c2e; animation: pulse 1s ease-in-out 2; }
-.spot.ok polygon { stroke: var(--ok); fill: #2f9e4433; } .spot.no polygon { stroke: var(--bad); fill: #e0313133; }
-@keyframes pulse { 50% { stroke-width: 9; } }
+/* owner 11-30 09:58Z (translated): "users say the outline is too thick and covers the faces -- make it thinner, higher
+   contrast, or a translucent blink".  Thin 2 px line drawn over a white 4 px halo (paint-order) so it reads on dark AND
+   light parts of the picture; no fill, so faces stay visible; the highlight blinks its opacity 3 times then stays. */
+.spot polygon { fill: none; stroke: transparent; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+  paint-order: stroke; transition: stroke .2s; }
+.spot.on polygon, .spot.ok polygon, .spot.no polygon { filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
+.spot.on polygon { stroke: #ff5a00; animation: blink .7s ease-in-out 3; }
+.spot.ok polygon { stroke: #1f9d3a; } .spot.no polygon { stroke: #e03131; stroke-dasharray: 6 4; }
+@keyframes blink { 50% { opacity: .25; } }
 .cap { text-align: center; min-height: 2.6rem; }
 .cap .w { font-size: clamp(1.7rem, 7vw, 2.3rem); font-weight: 700; } .cap .zh { color: var(--accent); font-weight: 600; margin-left: .45rem; font-size: 1.15rem; }
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; max-height: 8.4rem; overflow-y: auto; justify-content: center; }

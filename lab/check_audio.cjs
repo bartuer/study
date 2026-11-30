@@ -31,7 +31,7 @@ const pages = (arg('--only', '') || ALL.join(',')).split(',').filter(Boolean);
     });
     const t0 = Date.now(); let err = null;
     try {
-      await p.goto(BASE + pg, { waitUntil: 'load', timeout: 60000 });
+      await p.goto(BASE + pg.replace(/:(.*)$/, '?$1'), { waitUntil: 'load', timeout: 60000 });
       await p.waitForFunction(() => window.clip && window.clip.__hooked, null, { timeout: 30000 });
       await p.waitForTimeout(2500);                                   // scene / data load
       await p.waitForFunction(() => !document.querySelector('.loadbar:not([hidden])') || document.querySelector('.loadbar').offsetParent === null, null, { timeout: 90000 }).catch(() => {});
@@ -66,7 +66,7 @@ const pages = (arg('--only', '') || ALL.join(',')).split(',').filter(Boolean);
     const skipped = !err && !r.err && r.checked === 0;
     const ok = !err && !r.err && r.miss.length === 0 && !skipped;
     if (!ok && !skipped) bad++;
-    if (r.miss.length) fs.writeFileSync(`/tmp/check_audio.${pg.replace(/\.html$/, '')}.json`, JSON.stringify(r.miss, null, 0));
+    if (r.miss.length) fs.writeFileSync(`/tmp/check_audio.${pg.replace(/\.html.*$/, '').replace(/[^a-z0-9]/gi, '_')}.json`, JSON.stringify(r.miss, null, 0));
     const row = { ok, skipped, page: pg, checked: r.checked, spoken: r.spoken, labels: r.labels, missing: r.miss.length, sample: r.miss.slice(0, 6), ms: Date.now() - t0, error: err || r.err || null };
     rows.push(row); console.log(JSON.stringify(row));
     await p.close();
