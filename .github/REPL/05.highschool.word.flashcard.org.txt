@@ -143,19 +143,22 @@
     :recommend: (orch 2026-11-30T13:55Z, reversible: one sort key in decks.json) stem-tree path order, size target 22
       (12-32); A.1-A.3 proceed on it, the owner's ruling only re-sorts.
 
-* TODO Phase B -- user + event logging (G4) [0/4]
-  - [ ] B.1 =lab/who.js= (classic script, include after boot.js on every deck page): user from =?u= or
+* DONE Phase B -- user + event logging (G4) [4/4]
+  - [X] B.1 =lab/who.js= (classic script, include after boot.js on every deck page): user from =?u= or
         localStorage, one-question name sheet on first visit, device id, session id; =who.log(event)= queues an event
         and flushes with sendBeacon to =/attempt= on answer and on pagehide.
-  - [ ] B.2 =lab/serve.py= =POST /attempt=: validate (schema in Context), append to =lab/attempts/<day>.jsonl=
+  - [X] B.2 =lab/serve.py= =POST /attempt=: validate (schema in Context), append to =lab/attempts/<day>.jsonl=
         (gitignored); 64 KB per request cap; same lock as /report.
-  - [ ] B.3 hook the shared quiz code: =lab/placeui.js=, =lab/picture2d.js=, deck.html, rootcards.html,
+  - [X] B.3 hook the shared quiz code: =lab/placeui.js=, =lab/picture2d.js=, deck.html, rootcards.html,
         nouncards.html log show / play / tap / answer / reveal / leave with durations (timer starts when the card's
         word finishes playing).
-  - [ ] B.4 =bin/attempts.py sync= (hourly, cron on c16): new rows -> yqe via =bin/record.py= (extend its schema
+  - [X] B.4 =bin/attempts.py sync= (hourly, cron on c16): new rows -> yqe via =bin/record.py= (extend its schema
         with the event fields, keep old rows valid); =bin/attempts.py selftest= = the G4 test tool.
     :test_tool: =python3 bin/attempts.py selftest= -> scripted headless session (2 decks, 1 right, 1 wrong, 1
       timeout, 1 replay) -> exactly those rows in lab/attempts and, after sync, in yqe.
+    :measured: 2026-11-30T14:50Z orch re-run at 66227c0: SELFTEST PASS -- 15 rows, 2 sessions, right after replay /
+      wrong tap / timeout >= 9 s / shown+left / deck.html right, durations + user/device/session, synced to a yqe bare
+      clone (push rc 0).  Worker c16_yiqine_2.
 
 * TODO Phase C -- generate all decks (G1, G2) [0/5]
   :needs: {"tier":"wsl","box":"c16"}
