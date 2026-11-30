@@ -20,12 +20,15 @@
 .back.text .why { margin: .6rem auto 0; font-size: .85rem; }
 .sp { font-size: .8rem; color: var(--mute); margin-top: .3rem; } .sp b { color: var(--accent); }
 .back.text .bar { position: static; margin-top: auto; }
+/* owner 03:55Z: root accented inside the word; prefix/suffix stay ink, separated by a thin dot */
+.w .rt { color: var(--accent); } .w .pf::after, .w .sf::before { content: "\00b7"; color: var(--mute); font-weight: 400; margin: 0 .04em; }
 /* root sets: the 3D scene fills the back, the overlay sits on top (same as rootcards) */
 .back.gl { padding: 0; } .back.gl .overlay { position: absolute; text-align: left; padding: 1rem 1.1rem 2.2rem; background: linear-gradient(#fffdf9f2 55%, #fffdf900); }
 .back.gl .why { margin: .4rem 0 0; font-size: .76rem; } .back.gl .bar { position: absolute; } .back.gl .sp { color: #86868b; }
 </style>
 <div id="app">
-<header><a class="lk" href="decks.html" aria-label="全部卡片组"><i class="i i-list"></i></a><h1><span id="title"></span> <span class="sub" id="sub"></span></h1><div class="dots" id="dots"></div></header>
+<header><a class="lk" href="decks.html" aria-label="全部卡片组"><i class="i i-list"></i></a><h1><span id="title"></span> <span class="sub" id="sub"></span></h1><button class="lk" id="introB" aria-label="听这一套的说明"><i class="i i-info"></i></button><div class="dots" id="dots"></div></header>
+<p id="intro"></p>
 <div class="scene3d"><div class="card" id="card">
   <div class="face front">
     <div class="top">
@@ -53,6 +56,7 @@ const SET = new URLSearchParams(location.search).get("set") || "r_1";
 if (!/^[a-z0-9_]+$/.test(SET)) location.replace("decks.html");
 const r = await fetch(`bank/trial/${SET}.json`); if (!r.ok) location.replace("decks.html");
 const D = await r.json(), W = D.cards;
+$("intro").textContent = D.intro || ""; $("introB").hidden = !D.intro;   // owner 03:55Z: the set's overall description + the info button
 $("title").textContent = D.name_zh || D.name; $("sub").textContent = `· ${W.length} 词`; document.title = `卡片组 · ${D.name_zh || D.name}`;
 // root sets: a generated 3D back (lab/rootscene.js: root = action, prefix = direction; owner 03:19Z/03:20Z "sample
 // quality, not an empty shell").  Topic sets keep the text back until lab/scene3d.js (c16_yiqine_2) is wired in.
@@ -78,8 +82,19 @@ function show(i) {
   dots.forEach((d, j) => d.classList.toggle("cur", j === k)); $("pos").textContent = `${k + 1} / ${W.length}`;
   const others = shuffle(W.filter(x => x.word !== w.word).map(x => x.word)).slice(0, 5);
   $("choices").replaceChildren(...shuffle([w.word, ...others]).map(o => { const b = document.createElement("button"); b.textContent = o; b.onclick = () => pick(o, b); return b; }));
-  $("bw").textContent = w.word; $("bipa").textContent = w.ipa || ""; $("bzh").textContent = w.zh; $("bwhy").textContent = w.why || "";
+  $("bw").innerHTML = wordHtml(w); $("bipa").textContent = w.ipa || ""; $("bzh").textContent = w.zh; $("bwhy").textContent = w.why || "";
   $("bsp").innerHTML = split(w);
+}
+// owner 03:55Z "the root is not highlighted": the big word itself shows prefix . ROOT . suffix, the root in the accent
+// colour (as rootcards); topic sets without a split keep the plain word.
+const esc = t => String(t).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+function wordHtml(w) {
+  const s = w.split, word = w.word;
+  if (!s || !s.root) return esc(word);
+  const lw = word.toLowerCase(), pre = (s.prefix || []).join(""), i = lw.indexOf(s.root.toLowerCase(), Math.max(0, pre.length - 2));
+  if (i < 0) return esc(word);
+  const a = word.slice(0, i), r = word.slice(i, i + s.root.length), z = word.slice(i + s.root.length);
+  return (a ? `<span class="pf">${esc(a)}</span>` : "") + `<b class="rt">${esc(r)}</b>` + (z ? `<span class="sf">${esc(z)}</span>` : "");
 }
 async function speakFront() { const w = W[k]; $("meaning").textContent = w.zh; await say(w.zh); }
 function go(step) { window.clip?.unlock(); show(k + step); speakFront(); }
@@ -105,6 +120,7 @@ sc3.addEventListener("pointerup", e => { if (!gesture) return; const g = gesture
   if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy) && performance.now() - g.t < 800) go(dx < 0 ? 1 : -1);
   else if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && !e.target.closest(".choices,button") && !$("card").classList.contains("flip")) { window.clip?.unlock(); speakFront(); } });
 $("speak").onclick = () => { window.clip?.unlock(); speakFront(); };
+$("introB").onclick = () => { window.clip?.unlock(); if (D.intro) say(D.intro); };
 $("replay").onclick = async () => { S3?.play(W[k]); await sayEn(W[k].word); if (W[k].why) say(W[k].why); };
 $("nextc").onclick = () => go(1); $("prev").onclick = () => go(-1);
 $("flipb").onclick = () => { if ($("card").classList.contains("flip")) $("card").classList.remove("flip"); else flip(); };
