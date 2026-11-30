@@ -69,3 +69,10 @@ header { min-width: 0; } header h1 { flex: none; }
 #introSheet .box { max-width: 30rem; background: var(--card); color: var(--ink); border-radius: 1rem; padding: .9rem 1rem 1rem;
   box-shadow: 0 8px 30px #0003; font-size: .95rem; line-height: 1.6; }
 #introSheet .box b { display: block; font-size: .78rem; color: var(--mute); font-weight: 600; margin-bottom: .3rem; }
+
+/* loading bar for big model scenes (lab/loadbar.js; owner 11-30 07:29Z) */
+.loadbar{position:absolute;inset:0;display:grid;place-items:center;background:#ffffffb3;z-index:5;transition:opacity .3s}
+.loadbar .box{width:min(70%,22rem);text-align:center;font:600 1rem system-ui;color:#1d1d1f}
+.loadbar .track{height:.55rem;border-radius:999px;background:#0000001a;overflow:hidden;margin:.6rem 0 .35rem}
+.loadbar .fill{height:100%;width:0;border-radius:inherit;background:var(--accent,#0071e3);transition:width .2s}
+.loadbar .pct{font:500 .8rem system-ui;color:#6e6e73}

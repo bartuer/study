@@ -33,7 +33,7 @@
 <div id="app">
 <header><a class="lk" href="index.html" aria-label="全部页面"><i class="i i-list"></i></a><h1>场景词典 <span class="sub">· <span id="title">厨房</span> · <span id="n"></span> 词</span></h1>
   <button class="lk" id="introB" aria-label="听这个场景的说明"><i class="i i-info"></i></button></header>
-<div class="stage"><canvas id="gl"></canvas><div class="cap"><span class="w" id="w"></span><span class="zh" id="zh"></span><div class="show" id="show">点下面的词，看它在厨房里的哪里 · 拖动旋转</div></div></div>
+<div class="stage"><canvas id="gl"></canvas><div class="loadbar"><div class="box"><div class="msg">加载 3D 引擎</div><div class="track"><div class="fill" style="width:3%"></div></div><div class="pct"></div></div></div><div class="cap"><span class="w" id="w"></span><span class="zh" id="zh"></span><div class="show" id="show">点下面的词，看它在厨房里的哪里 · 拖动旋转</div></div></div>
 <div class="mode"><span id="hint">学：点词 → 看位置、听读音</span><button class="lk" id="quizB" aria-label="开始小测"><i class="i i-play"></i> 小测</button></div>
 <div class="chips" id="chips"></div>
 </div>
@@ -48,6 +48,7 @@ import { OrbitControls } from "./vendor/three@0.170.0/OrbitControls.js";
 import { GLTFLoader } from "./vendor/three@0.170.0/loaders/GLTFLoader.js";
 import { clone as skClone } from "./vendor/three@0.170.0/utils/SkeletonUtils.js";
 import { Bricks, STUD, H } from "./brickset.js";
+import { loadBar, trackManager } from "./loadbar.js";
 import { placeUI, glossMap } from "./placeui.js";
 const INTRO = "这是一个厨房。冰箱、炉灶、水槽、橱柜靠墙放，台面上有锅、平底锅、刀、砧板、调料瓶，桌上摆着鸡蛋、面包、馅饼和饼干。点单词看它在哪里；点小测，听中文，在厨房里找出来。";
 const cv = document.getElementById("gl"), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
@@ -58,13 +59,21 @@ const ctl = new OrbitControls(cam, cv); ctl.target.set(0, .6, -.4); ctl.enableDa
 scene.add(new THREE.HemisphereLight(0xffffff, 0xa89f91, 1.5));
 const sun = new THREE.DirectionalLight(0xffffff, 2.0); sun.position.set(3, 7, 5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); scene.add(sun);
-const B = new Bricks(); await B.ready;
+// loading bar (owner 11-30 07:29Z): every file starts at once (they used to load one after another), so the total
+// is known from the start and the bar moves steadily; DefaultLoadingManager counts bricks, models and textures.
+const bar = loadBar(document.querySelector(".stage")); trackManager(THREE.DefaultLoadingManager, bar, 0, .97);
+const B = new Bricks();
+const NEED = ["bacon", "bottle-oil", "bowl", "bread", "carton", "chair", "character-female-a", "cookie", "cooking-knife", "cutting-board", "egg", "frying-pan", "honey", "kitchenCabinet", "kitchenCabinetDrawer", "kitchenCabinetUpper", "kitchenFridge", "kitchenSink", "kitchenStove", "knife-block", "onion", "pie", "plate", "pot", "pot-lid", "shaker-salt", "table", "toaster", "trashcan", "whipped-cream"];
+const manP = fetch("props/manifest.json").then(r => r.json());
+const GL = new GLTFLoader(), pre = {};
+manP.then(m => NEED.forEach(n => { const p = m.models[n] || m.types[n]; if (p) pre[p] ??= GL.loadAsync("props/" + p); }));
+await B.ready;
 const room = new THREE.Group(); scene.add(room);
 room.add(B.floor(24, 16, "white"));
 room.add(B.wall(24, 9, "yellow", 0, -7.5, 0, { windows: [[9, 15, 4, 7]] }));       // back wall, window over the sink
 room.add(B.wall(15, 9, "yellow", -11.5, .5, Math.PI / 2));                          // left wall
 // ---- models: x, z in metres from the room centre (1 stud = 0.2 m); back wall face at z = -1.4
-const man = await (await fetch("props/manifest.json")).json(), L = new GLTFLoader(), cache = {}, mixers = [];
+const man = await manP, L = GL, cache = pre, mixers = [];
 async function prop(name, h, x, z, rot = 0, y = 0, byWidth = false) {
   const path = man.models[name] || man.types[name]; if (!path) return null;
   cache[path] ??= L.loadAsync("props/" + path);
@@ -118,5 +127,6 @@ const SPOT = { fridge: "fridge", refrigerator: "fridge", cupboard: "upper", stov
 const PW = (await (await fetch("../data/places-words.json")).json()).places.kitchen, gl = await glossMap();
 const words = PW.words.filter(w => SPOT[w.word] && P[SPOT[w.word]]).map(w => ({ ...w, zh: gl[w.word] || "", obj: P[SPOT[w.word]] }));
 const ui = placeUI({ THREE, renderer, scene, cam, ctl, root: room, words, intro: INTRO, mixers });
+bar.done();
 window.__place = { words: words.length, spots: new Set(words.map(w => w.obj)).size, models: Object.keys(cache).length, learn: ui.learn, objs: P };
 </script>

@@ -38,7 +38,7 @@
 <div id="app">
 <header><a class="lk" href="index.html" aria-label="全部页面"><i class="i i-list"></i></a><h1>场景词典 <span class="sub">· <span id="title">银行</span> · <span id="n"></span> 词</span></h1>
   <button class="lk" id="introB" aria-label="听这个场景的说明"><i class="i i-info"></i></button></header>
-<div class="stage"><canvas id="gl"></canvas><div class="cap"><span class="w" id="w"></span><span class="zh" id="zh"></span><div class="show" id="show">点下面的词，看它在银行里的哪里 · 拖动旋转</div></div></div>
+<div class="stage"><canvas id="gl"></canvas><div class="loadbar"><div class="box"><div class="msg">加载 3D 引擎</div><div class="track"><div class="fill" style="width:3%"></div></div><div class="pct"></div></div></div><div class="cap"><span class="w" id="w"></span><span class="zh" id="zh"></span><div class="show" id="show">点下面的词，看它在银行里的哪里 · 拖动旋转</div></div></div>
 <div class="mode"><span id="hint">学：点词 → 看位置、听读音</span><button class="lk" id="quizB" aria-label="开始小测"><i class="i i-play"></i> 小测</button></div>
 <div class="chips" id="chips"></div>
 </div>
@@ -50,6 +50,7 @@ import { OrbitControls } from "./vendor/three@0.170.0/OrbitControls.js";
 import { GLTFLoader } from "./vendor/three@0.170.0/loaders/GLTFLoader.js";
 import { clone as skClone } from "./vendor/three@0.170.0/utils/SkeletonUtils.js";
 import { Bricks, STUD, H } from "./brickset.js";
+import { loadBar, trackManager } from "./loadbar.js";
 const $ = id => document.getElementById(id);
 const say = (t, o) => window.clip ? clip.play(t, o) : Promise.resolve("none");
 const sayEn = t => say(t, { voice: { lang: "en-US" } });
@@ -66,7 +67,15 @@ const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(4, 9, 6)
 Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 }); scene.add(sun);
 
 // ---- the bank, built from bricks: a 24 x 16 stud floor, back wall with windows, side walls, counter with 3 windows
-const B = new Bricks(); await B.ready;
+// loading bar (owner 11-30 07:29Z): every file starts at once (they used to load one after another), so the total
+// is known from the start and the bar moves steadily; DefaultLoadingManager counts bricks, models and textures.
+const bar = loadBar(document.querySelector(".stage")); trackManager(THREE.DefaultLoadingManager, bar, 0, .97);
+const B = new Bricks();
+const NEED = ["bench", "books", "cash-register", "cash-register-self", "character-female-a", "character-female-d", "character-g", "character-male-a", "character-male-c", "chest", "coin-gold", "coin-silver", "computerScreen", "desk", "door-open", "jewel", "pottedPlant"];
+const manP = fetch("props/manifest.json").then(r => r.json());
+const GL = new GLTFLoader(), pre = {};
+manP.then(m => NEED.forEach(n => { const p = m.models[n] || m.types[n]; if (p) pre[p] ??= GL.loadAsync("props/" + p); }));
+await B.ready;
 const bank = new THREE.Group(); scene.add(bank);
 const S = STUD, W = 24, D = 16;
 bank.add(B.floor(W, D, "tan"));
@@ -89,7 +98,7 @@ const sign = new THREE.Mesh(new THREE.BoxGeometry(2.4, .6, .06), [0, 0, 0, 0, ne
 sign.position.set(0, 7 * H.BRICK + .55, -D / 2 * S + .2); bank.add(sign);
 
 // ---- props + people (Kenney CC0), loaded through the shared manifest
-const man = await (await fetch("props/manifest.json")).json(), L = new GLTFLoader(), cache = {};
+const man = await manP, L = GL, cache = pre;
 async function prop(name, h, x, z, rot = 0, y = 0) {
   const path = man.models[name] || man.types[name]; if (!path) return null;
   cache[path] ??= L.loadAsync("props/" + path);
@@ -185,6 +194,7 @@ $("introB").onclick = () => { window.clip?.unlock(); let sh = document.getElemen
   if (!sh) { sh = document.createElement("div"); sh.id = "introSheet"; sh.innerHTML = '<div class="box"><b>这个场景</b><span></span></div>'; sh.onclick = () => { sh.hidden = true; window.clip?.stop(); }; document.body.append(sh); }
   sh.querySelector("span").textContent = INTRO; sh.hidden = false; say(INTRO); };
 chips();
+bar.done();
 window.__place = { words: WORDS.length, spots: new Set(WORDS.map(w => w.obj)).size, bricks: (() => { let n = 0; bank.traverse(o => { if (o.isMesh && B.mats && Object.values(B.mats).includes(o.material)) n++; }); return n; })(),
   learn: i => learn(i, document.querySelectorAll(".chips button")[i]) };
 </script>

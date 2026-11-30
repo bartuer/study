@@ -82,6 +82,8 @@ class Handler(SimpleHTTPRequestHandler):
                 self.send_header("Content-Encoding", "gzip")
                 self.send_header("Vary", "Accept-Encoding")
                 self.send_header("Content-Length", str(len(body)))
+                self.send_header("X-Raw-Length", str(st.st_size))   # decoded size: lab/loadbar.js fetchText progress
+                self.send_header("Access-Control-Expose-Headers", "X-Raw-Length")
                 self.send_header("Last-Modified", lm)
                 self.end_headers()
                 return io.BytesIO(body)

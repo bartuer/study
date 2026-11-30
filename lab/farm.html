@@ -33,7 +33,7 @@
 <div id="app">
 <header><a class="lk" href="index.html" aria-label="全部页面"><i class="i i-list"></i></a><h1>场景词典 <span class="sub">· <span id="title">农场</span> · <span id="n"></span> 词</span></h1>
   <button class="lk" id="introB" aria-label="听这个场景的说明"><i class="i i-info"></i></button></header>
-<div class="stage"><canvas id="gl"></canvas><div class="cap"><span class="w" id="w"></span><span class="zh" id="zh"></span><div class="show" id="show">点下面的词，看它在农场里的哪里 · 拖动旋转</div></div></div>
+<div class="stage"><canvas id="gl"></canvas><div class="loadbar"><div class="box"><div class="msg">加载 3D 引擎</div><div class="track"><div class="fill" style="width:3%"></div></div><div class="pct"></div></div></div><div class="cap"><span class="w" id="w"></span><span class="zh" id="zh"></span><div class="show" id="show">点下面的词，看它在农场里的哪里 · 拖动旋转</div></div></div>
 <div class="mode"><span id="hint">学：点词 → 看位置、听读音</span><button class="lk" id="quizB" aria-label="开始小测"><i class="i i-play"></i> 小测</button></div>
 <div class="chips" id="chips"></div>
 </div>
@@ -49,6 +49,7 @@ import { OrbitControls } from "./vendor/three@0.170.0/OrbitControls.js";
 import { LDrawLoader } from "./vendor/three@0.170.0/loaders/LDrawLoader.js";
 import { LDrawConditionalLineMaterial } from "./vendor/three@0.170.0/materials/LDrawConditionalLineMaterial.js";
 import { placeUI, glossMap } from "./placeui.js";
+import { loadBar, fetchText } from "./loadbar.js";
 const INTRO = "这是一个乐高农场。后面是红色的谷仓和干草，左边的围栏里有奶牛、牛和马，前面有小羊、山羊、泥坑里的猪，谷仓前有母鸡、公鸡和小鸡，右边池塘里有小鸭和青蛙，前面是庄稼地、南瓜和铁锹，农民拿着草叉，旁边是狗。点单词看它在哪里；点小测，听中文，在农场里找出来。";
 const cv = document.getElementById("gl"), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
 renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -58,10 +59,13 @@ const sun = new THREE.DirectionalLight(0xffffff, 2.0); sun.position.set(-1.5, 3,
 const U = 100;                                                     // LDU per "metre" for ring/glide sizes (1 stud = 20 LDU)
 const cam = new THREE.PerspectiveCamera(40, 1, 5, 20000);
 const ctl = new OrbitControls(cam, cv); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI / 2 - .05;
-document.getElementById("show").textContent = "加载乐高零件…";
 // smoothNormals: measured true = 10.6 s of an 11.4 s parse (2.7 MB mpd), false = 0.8 s -> off
 const loader = new LDrawLoader(); loader.smoothNormals = false; loader.setConditionalLineMaterial(LDrawConditionalLineMaterial);
-const [g, spots] = await Promise.all([loader.loadAsync("lego/farm.mpd"), fetch("lego/farm.spots.json").then(r => r.json())]);
+// loading bar (owner 11-30 07:29Z): download 0-85 % by bytes (2.7 MB text, ~450 KB gzipped), then building the parts
+const bar = loadBar(document.querySelector(".stage"), "下载乐高零件");
+const [txt, spots] = await Promise.all([fetchText("lego/farm.mpd", f => bar.set(f * .85, "下载乐高零件")), fetch("lego/farm.spots.json").then(r => r.json())]);
+bar.set(.88, "搭建场景"); await new Promise(r => setTimeout(r, 30));          // let the bar paint before the parse blocks
+const g = await new Promise((ok, no) => loader.parse(txt, ok, no));
 g.rotation.x = Math.PI;                                            // LDraw: -y is up
 const root = new THREE.Group(); root.add(g); scene.add(root);
 // camera looks from the front (LDraw -z, which is +z after the flip)
@@ -81,5 +85,6 @@ const words = [...PW.words.filter(w => SPOT[w.word] && P[SPOT[w.word]]).map(w =>
   ...EXTRA.filter(e => gl[e.word] && P[e.spot]).map(e => ({ ...e, obj: P[e.spot] }))].map(w => ({ ...w, zh: gl[w.word] || "" }));
 document.getElementById("show").textContent = "点下面的词，看它在农场里的哪里 · 拖动旋转";
 const ui = placeUI({ THREE, renderer, scene, cam, ctl, root, words, intro: INTRO, unit: U });
+bar.done();
 window.__place = { words: words.length, spots: new Set(words.map(w => w.obj)).size, parts: parts.length, learn: ui.learn, objs: P };
 </script>
