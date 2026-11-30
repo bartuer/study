@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<script src="boot.js"></script>
+<title>场景词典 · 厨房（手绘）</title>
+<!-- share:begin (bin/pageicons.py; owner 11-30 02:02Z: a one-character icon per page for WeChat link cards) -->
+<meta property="og:title" content="场景词典 · 厨房（手绘）">
+<meta property="og:description" content="场景词典·厨房手绘版：一张插图学 26 个词，听英文点物体">
+<meta property="og:image" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/icon/kitchen2d.png">
+<meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
+<meta property="og:url" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/kitchen2d.html">
+<meta property="og:type" content="website">
+<meta name="description" content="场景词典·厨房手绘版：一张插图学 26 个词，听英文点物体">
+<link rel="icon" type="image/png" href="icon/kitchen2d-180.png">
+<link rel="apple-touch-icon" href="icon/kitchen2d-180.png">
+<!-- share:end -->
+<!-- owner 11-30 07:53Z (translated): "redo the kitchen example as a hand-drawn illustration instead of the 3D model, run
+     the experiment"; 07:58Z "the logic is wrong: it should SAY ENGLISH and let me point at the object".  Picture: Aliyun
+     qwen-image-3.0-pro (bin/illus.py); hotspot boxes: qwen4-max vision, each box re-checked blind (lab/illus/*.json).
+     Plain <img> + absolutely placed boxes: no WebGL, one ~120 KB picture. -->
+<link rel="stylesheet" href="icons.css">
+<link rel="stylesheet" href="cards.css">
+<style>
+#app { gap: .4rem; max-width: min(100vw, 62rem); }   /* the picture is the lesson: let it use the iPad width */
+.pic { position: relative; flex: 1 1 0; min-height: 0; display: grid; place-items: center; }
+.frame { position: relative; border-radius: 1.2rem; overflow: hidden;
+  box-shadow: 0 1px 2px #0000000d, 0 12px 32px #0000001a; background: #f3efe6; }
+.frame img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+.spot { position: absolute; border-radius: .6rem; border: 3px solid transparent; transition: border-color .2s, background .2s; }
+.spot.on { border-color: var(--accent); background: #e8590c1f; animation: pulse 1s ease-in-out 2; }
+.spot.ok { border-color: var(--ok); background: #2f9e4426; } .spot.no { border-color: var(--bad); background: #e0313126; }
+@keyframes pulse { 50% { transform: scale(1.06); } }
+.cap { text-align: center; min-height: 2.6rem; }
+.cap .w { font-size: clamp(1.7rem, 7vw, 2.3rem); font-weight: 700; } .cap .zh { color: var(--accent); font-weight: 600; margin-left: .45rem; font-size: 1.15rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; max-height: 8.4rem; overflow-y: auto; justify-content: center; }
+.chips button { font: 600 clamp(1.05rem, 4.4vw, 1.25rem) system-ui; padding: .4rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); }
+.chips button.cur { border-color: var(--accent); color: var(--accent); }
+.mode { font-size: .8rem; color: var(--mute); display: flex; gap: .5rem; align-items: center; justify-content: space-between; }
+.src { font-size: .7rem; color: var(--mute); text-align: center; }
+</style>
+<div id="app">
+<header><a class="lk" href="index.html" aria-label="全部页面"><i class="i i-list"></i></a><h1>厨房 <span class="sub">· 手绘 · <span id="n"></span> 词</span></h1>
+  <a class="lk" href="kitchen.html" aria-label="3D 版">3D</a><button class="lk" id="introB" aria-label="说明"><i class="i i-info"></i></button></header>
+<div class="cap"><span class="w" id="w"></span><span class="zh" id="zh"></span></div>
+<div class="pic"><div class="frame" id="frame"><img id="img" alt="厨房插图"></div></div>
+<div class="mode"><span id="hint">学：点单词 → 图上框出来，读英文和中文</span><button class="lk" id="quizB" aria-label="开始小测"><i class="i i-play"></i> 小测</button></div>
+<div class="chips" id="chips"></div>
+<div class="src" id="src"></div>
+</div>
+<script src="clip.js"></script>
+<script type="module">
+const $ = id => document.getElementById(id);
+const say = (t, o) => window.clip ? clip.play(t, o) : Promise.resolve("none");
+const sayEn = t => say(t, { voice: { lang: "en-US" } });
+const P = new URLSearchParams(location.search).get("v") === "wan" ? "kitchen-wan" : "kitchen";
+const INTRO = "这是一张手绘的厨房插图。学习时点下面的英文单词，图上会框出那个东西，并读英文和中文。小测时会读英文单词，你在图上点出那个东西。";
+const [meta, gl] = await Promise.all([fetch(`illus/${P}.json`).then(r => r.json()),
+  fetch("../data/gaokao3500.json").then(r => r.json()).then(j => Object.fromEntries(j.words.map(w => [w.word, (w.gloss_zh || "").replace(/^\(?[a-z./ ]+\)?\s*/i, "").replace(/^\([^)]*\)/, "").split(/[;；,，]/)[0].trim()])))]);
+const W = meta.words.map(w => ({ ...w, zh: gl[w.word] || "" }));
+$("n").textContent = W.length;
+$("src").textContent = `插图：${meta.model}（${meta.seconds?.draw ?? "?"} 秒）· 位置：${meta.locator} 识别并复核`;
+const AR = meta.size ? meta.size[0] / meta.size[1] : 1;
+function fit() { const r = document.querySelector(".pic").getBoundingClientRect(), w = Math.min(r.width, r.height * AR);
+  Object.assign($("frame").style, { width: w + "px", height: w / AR + "px" }); }
+new ResizeObserver(fit).observe(document.querySelector(".pic")); fit();
+$("img").src = `illus/${meta.image}`;
+const spots = W.map((w, i) => { const s = document.createElement("div"); s.className = "spot"; const [x0, y0, x1, y1] = w.box;
+  Object.assign(s.style, { left: x0 * 100 + "%", top: y0 * 100 + "%", width: (x1 - x0) * 100 + "%", height: (y1 - y0) * 100 + "%" }); s.dataset.i = i; $("frame").append(s); return s; });
+const clear = () => spots.forEach(s => s.className = "spot");
+let quiz = null;
+async function learn(i, b) {
+  window.clip?.unlock(); quiz = null; document.querySelectorAll(".chips button").forEach(x => x.classList.toggle("cur", x === b));
+  clear(); spots[i].classList.add("on"); $("w").textContent = W[i].word; $("zh").textContent = W[i].zh;
+  await sayEn(W[i].word); await say(W[i].zh);
+}
+$("chips").replaceChildren(...W.map((w, i) => { const b = document.createElement("button"); b.textContent = w.word; b.onclick = () => learn(i, b); return b; }));
+// quiz (owner 07:58Z): hear the ENGLISH word, tap the object; the word is not shown until you find it
+// every box under the finger, smallest first (lid sits inside pot, bacon inside pan, water inside sink)
+function hitsAt(e) { const r = $("frame").getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, pad = .012;
+  const inside = W.map((w, i) => [i, w.box]).filter(([, b]) => x >= b[0] - pad && x <= b[2] + pad && y >= b[1] - pad && y <= b[3] + pad);
+  inside.sort((a, b) => (a[1][2] - a[1][0]) * (a[1][3] - a[1][1]) - (b[1][2] - b[1][0]) * (b[1][3] - b[1][1]));
+  return inside.map(([i]) => i); }
+$("frame").addEventListener("click", e => {
+  const hits = hitsAt(e);
+  if (!quiz) { if (hits.length) learn(hits[0], document.querySelectorAll(".chips button")[hits[0]]); return; }   // learn: tap the picture too
+  const t = quiz.list[quiz.i], ok = hits.some(k => W[k] === t), i = hits.length ? hits[0] : -1;   // right if the target's box is anywhere under the finger
+  clear();
+  if (ok) { quiz.ok += quiz.miss ? 0 : 1; spots[W.indexOf(t)].classList.add("ok"); $("w").textContent = t.word; $("zh").textContent = t.zh; $("hint").textContent = "对！";
+    say(t.zh).then(() => setTimeout(next, 500)); }
+  else { quiz.miss = true; if (i >= 0) spots[i].classList.add("no"); $("hint").textContent = "不对，再听一遍"; sayEn(t.word); }
+});
+function next() {
+  quiz.i++; quiz.miss = false; clear();
+  if (quiz.i >= quiz.list.length) { $("hint").textContent = `小测完成：一次答对 ${quiz.ok}/${quiz.list.length}`; $("w").textContent = ""; $("zh").textContent = ""; quiz = null; return; }
+  const t = quiz.list[quiz.i]; $("w").textContent = "🔊"; $("zh").textContent = ""; $("hint").textContent = `第 ${quiz.i + 1}/${quiz.list.length} 题：听英文，在图上点出来（点 🔊 再听）`; sayEn(t.word);
+}
+$("w").addEventListener("click", () => { if (quiz && quiz.i < quiz.list.length) sayEn(quiz.list[quiz.i].word); });
+$("quizB").onclick = () => { window.clip?.unlock(); quiz = { list: [...W].sort(() => Math.random() - .5).slice(0, 8), i: -1, ok: 0 }; next(); };
+$("introB").onclick = () => { window.clip?.unlock(); let sh = $("introSheet");
+  if (!sh) { sh = document.createElement("div"); sh.id = "introSheet"; sh.innerHTML = '<div class="box"><b>这个场景</b><span></span></div>'; sh.onclick = () => { sh.hidden = true; window.clip?.stop(); }; document.body.append(sh); }
+  sh.querySelector("span").textContent = INTRO; sh.hidden = false; say(INTRO); };
+await new Promise(r => $("img").complete ? r() : ($("img").onload = r, $("img").onerror = r));
+window.__place = { words: W.length, image: meta.image, learn: i => learn(i, document.querySelectorAll(".chips button")[i]), boxes: W.map(w => w.box) };
+</script>

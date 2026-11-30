@@ -1,0 +1,263 @@
+{
+ "image": "kitchen-wan.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "wan2.7-image",
+ "locator": "qwen4-max",
+ "prompt": "a warm family kitchen seen from the front, a counter along the back wall and a small table in front. It shows: a tall refrigerator at the left; wall cupboards above the counter; a gas stove with a blue flame; a cooking pot on the stove; a lid on the pot; a frying pan on the stove; a kettle with steam; a sink with a tap and running water; a knife on a chopping board; an onion on the chopping board; garlic on the chopping board; a bottle of cooking oil; a salt shaker; a jar labelled SUGAR; a glass jar of honey; a toaster with toast popping up; a bowl of eggs on the table; a glass of milk on the table; a loaf of bread; a pie on the table; a plate of cookies; a bag of flour; a garbage can by the counter; a cook in an apron stirring the pot; a cloth hanging on the oven door; a thermos flask on the counter; bacon in the frying pan; water running from the tap. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "fridge",
+   "draw": "a tall refrigerator at the left",
+   "box": [
+    0.0,
+    0.2,
+    0.163,
+    0.805
+   ]
+  },
+  {
+   "word": "cupboard",
+   "draw": "wall cupboards above the counter",
+   "box": [
+    0.126,
+    0.063,
+    0.578,
+    0.32
+   ]
+  },
+  {
+   "word": "stove",
+   "draw": "a gas stove with a blue flame",
+   "box": [
+    0.568,
+    0.462,
+    0.795,
+    0.76
+   ]
+  },
+  {
+   "word": "pot",
+   "draw": "a cooking pot on the stove",
+   "box": [
+    0.57,
+    0.392,
+    0.685,
+    0.485
+   ]
+  },
+  {
+   "word": "lid",
+   "draw": "a lid on the pot",
+   "box": [
+    0.585,
+    0.392,
+    0.668,
+    0.42
+   ]
+  },
+  {
+   "word": "pan",
+   "draw": "a frying pan on the stove",
+   "box": [
+    0.675,
+    0.448,
+    0.818,
+    0.502
+   ]
+  },
+  {
+   "word": "sink",
+   "draw": "a sink with a tap and running water",
+   "box": [
+    0.172,
+    0.37,
+    0.37,
+    0.515
+   ]
+  },
+  {
+   "word": "knife",
+   "draw": "a knife on a chopping board",
+   "box": [
+    0.426,
+    0.463,
+    0.47,
+    0.5
+   ]
+  },
+  {
+   "word": "onion",
+   "draw": "an onion on the chopping board",
+   "box": [
+    0.395,
+    0.465,
+    0.428,
+    0.498
+   ]
+  },
+  {
+   "word": "garlic",
+   "draw": "garlic on the chopping board",
+   "box": [
+    0.468,
+    0.466,
+    0.497,
+    0.497
+   ]
+  },
+  {
+   "word": "oil",
+   "draw": "a bottle of cooking oil",
+   "box": [
+    0.16,
+    0.378,
+    0.198,
+    0.481
+   ]
+  },
+  {
+   "word": "salt",
+   "draw": "a salt shaker",
+   "box": [
+    0.388,
+    0.412,
+    0.42,
+    0.475
+   ]
+  },
+  {
+   "word": "sugar",
+   "draw": "a jar labelled SUGAR",
+   "box": [
+    0.457,
+    0.406,
+    0.503,
+    0.478
+   ]
+  },
+  {
+   "word": "jar",
+   "draw": "a glass jar of honey",
+   "box": [
+    0.512,
+    0.41,
+    0.562,
+    0.485
+   ]
+  },
+  {
+   "word": "toast",
+   "draw": "a toaster with toast popping up",
+   "box": [
+    0.778,
+    0.412,
+    0.855,
+    0.498
+   ]
+  },
+  {
+   "word": "egg",
+   "draw": "a bowl of eggs on the table",
+   "box": [
+    0.28,
+    0.683,
+    0.401,
+    0.775
+   ]
+  },
+  {
+   "word": "milk",
+   "draw": "a glass of milk on the table",
+   "box": [
+    0.443,
+    0.679,
+    0.49,
+    0.77
+   ]
+  },
+  {
+   "word": "bread",
+   "draw": "a loaf of bread",
+   "box": [
+    0.206,
+    0.762,
+    0.32,
+    0.822
+   ]
+  },
+  {
+   "word": "cookie",
+   "draw": "a plate of cookies",
+   "box": [
+    0.508,
+    0.79,
+    0.666,
+    0.857
+   ]
+  },
+  {
+   "word": "flour",
+   "draw": "a bag of flour",
+   "box": [
+    0.693,
+    0.732,
+    0.792,
+    0.858
+   ]
+  },
+  {
+   "word": "a garbage can",
+   "draw": "a garbage can by the counter",
+   "box": [
+    0.855,
+    0.668,
+    0.977,
+    0.822
+   ]
+  },
+  {
+   "word": "rag",
+   "draw": "a cloth hanging on the oven door",
+   "box": [
+    0.655,
+    0.582,
+    0.73,
+    0.67
+   ]
+  },
+  {
+   "word": "thermos",
+   "draw": "a thermos flask on the counter",
+   "box": [
+    0.85,
+    0.403,
+    0.908,
+    0.508
+   ]
+  },
+  {
+   "word": "water",
+   "draw": "water running from the tap",
+   "box": [
+    0.245,
+    0.445,
+    0.27,
+    0.502
+   ]
+  }
+ ],
+ "missing": [
+  "kettle",
+  "cook",
+  "pie",
+  "bacon"
+ ],
+ "seconds": {
+  "draw": 3.3,
+  "locate": 16.7
+ },
+ "checked": "blind crop check: pie->bread, bacon->sausages removed"
+}
