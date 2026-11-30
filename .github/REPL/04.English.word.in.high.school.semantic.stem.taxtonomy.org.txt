@@ -45,7 +45,7 @@
   - Already in study: flashcard template + gen.py + deck.schema.json (01 C), next.py Leitner loop (01 D), record.py ->
     private yqe (01 A), English prerender bin/tts-en.cjs (Kokoro af_heart, lab/tts/<sha1>.m4a), three.js vendored (02).
 
-* Goal [0/5]
+* Goal [0/6]
   :USER_VERBATIM_2026-11-29T17:42Z: (WeChat, translated from Chinese) "This video is very well made; purl should add the
     matching capability.  Can study make a similar example?  Voice, word roots, a non-passage clustering of the words
     the gaokao always tests.  /org_plan study 04.English.word.in.high.school.semantic.stem.taxtonomy.org.txt -- we
@@ -61,6 +61,9 @@
         line = prefix (direction), tap a word -> its split, gloss, and a prerendered English clip; works offline.
   - [ ] G5 pile-by-pile memorisation: =bin/next.py= picks the next PILE (not the next word) and gen.py turns it into
         a flashcard deck; results land in yqe; the Yiqine group gets a status line per finished phase.
+  - [ ] G6 every list word is in a CARD SET at sample quality (Phase F): front = Chinese meaning + pick among the
+        set, back = 3D semantic scene + Chinese narration; every set has a link that opens fast in the Lark webview on
+        the iPad and iPhone; per-word scores land in yqe.
 
 * Dependencies
   - Repos: study (this plan; data/, lab/, bin/), cluster (purl skill =.github/skills/purl/=, Phase A only), yqe (private
@@ -156,8 +159,102 @@
     :test_tool: on a synthetic yqe clone: finishing pile "ject" with all correct x3 -> the next call returns a different
       pile; a missed word keeps its pile first; query < 2 s; test_next.py still passes.
 
+* TODO Phase F -- word CARD SETS replace the map (owner rulings 11-29 18:49Z .. 11-30 04:02Z) [7/14]
+  :after: C
+  Owner ruled in the Yiqine group, step by step, that the unit the student uses is a CARD SET, not the root map.
+  Every ruling is recorded verbatim (translated from Chinese) under the item it decides; the item's status is the
+  measured state at 04:05Z.  New owner requests on cards go here as new items.
+  :USER_VERBATIM_2026-11-30T04:00Z: (translated from Chinese) "All these continuing change requests should be recorded
+    in the plan.  Use /org_plan."
+  :decision: the map (D) stays as an overview; the learning surface is the card set (front = hear the Chinese meaning,
+    pick among same-set words; back = 3D semantic animation + Chinese narration).
+    :USER_VERBATIM_2026-11-29T23:38Z: (translated from Chinese) "The map is hard to operate.  The right form: put
+      words with the same root into a set of cards; flip a card and its back has a high-quality WebGL 3D animation of
+      the word's meaning with Chinese narration; the front says the word's meaning in Chinese, and the user picks
+      among a bunch of same-root words.  Besides action+direction, are there other kinds of combination?"
+  :rejected: the root map as the main surface -- owner 23:38Z "the map is hard to operate".
+
+** Sample sets (look and behaviour)
+  - [X] F.1 one small pile as a worked example, own design, not a copy of the video: =lab/pile.html= (6b688d9).
+    :USER_VERBATIM_2026-11-29T18:49Z: (translated from Chinese) "Make one example first, a small pile, not a copy of the
+      video; let's see."
+  - [X] F.2 root card sets ject + port: =lab/rootcards.html?set== (426f2f5, ecaeea9); swipe plays, no play button
+        (6eb4ddf); 3D rotatable (073c111).
+    :USER_VERBATIM_2026-11-29T23:47Z: "Right overall, but the user should not have to press play; swiping left starts
+      playback."
+    :USER_VERBATIM_2026-11-29T23:49Z: "Can the example be done as a set for another root?"
+    :USER_VERBATIM_2026-11-30T00:31Z: "If our WebGL is 3D, the user should be able to rotate and operate it."
+  - [X] F.3 noun card set (food, 8 words, rotatable models): =lab/nouncards.html= (6c39393; watermelon fix ca8970e).
+    :USER_VERBATIM_2026-11-30T00:28Z: "I want to see a noun one, e.g. food, as WebGL cards; seven or eight words with a
+      narrated back is enough."
+  - [X] F.4 one style for every card page and every lab page: =lab/cards.css=, icon-glyph link buttons, gestures
+        first, iPhone + iPad fit -- now repo rules R-STUDY-STYLE and R-STUDY-MOBILE (dba9853, 2b5335e, 1bd8026,
+        81679f3, 8ace390).
+    :USER_VERBATIM_2026-11-30T00:49Z: "Beautify the card; it should look good on a narrow iPhone.  Buttons very
+      lightweight, only showing they can be pressed.  Explanation text can be small; only the card's meaning stands out."
+    :USER_VERBATIM_2026-11-30T01:02Z: "All buttons should be very simple, like a link on a web page ... use an icon
+      font, one character ... the core control principle: no extra taps, one hand, gestures."
+    :USER_VERBATIM_2026-11-30T01:04Z: "All our web apps may run on iPad and iPhone, so adapt them."
+    :USER_VERBATIM_2026-11-30T01:15Z: "Noun cards and verb cards should share one style; this one is good."
+    :test_tool: =node lab/check_mobile.cjs= -> 0 failing rows (6 views incl. the owner's iPad Pro 12.9 1024x1366).
+  - [ ] F.5 set header: the root is highlighted on every card, and each set has an overall description behind an
+        info (i) button, as the sample sets had (claimed by c16_yiqine_2, a55083).
+    :USER_VERBATIM_2026-11-30T03:55Z: "The root is not highlighted, and the card set lacks an overall description.
+      There used to be an info button i."
+  - [ ] F.6 richer 3D semantics: search a 3D model library first; not every concept may be a little figure.
+    :USER_VERBATIM_2026-11-30T04:00Z: "The WebGL semantic animation models of these word cards are too monotonous.  Can
+      we first search a model library?  Not every concept can be a little figure; users will quickly lose interest."
+    :interrupt: licence and size budget of a model library (e.g. CC0 glTF sets) vs the 03:43Z "simple, load fast"
+      rule -- decide per library after a measured sample, do not bulk-download.
+
+** Coverage and structure
+  - [X] F.7 coverage counts: 165 root piles / 794 words (21 %); suffix families + compounds raise combination coverage
+        to 35 % (6fff358); 30 semantic topics, median 78 words.
+    :USER_VERBATIM_2026-11-30T00:02Z: "So it is root cards; this method covers about 800 of the 3500, about a quarter."
+    :USER_VERBATIM_2026-11-30T00:12Z: "Push root-combination coverage from 25 % toward nearly 50 % in this direction."
+  - [X] F.8 balanced tree with an exploration path, every word exactly once: =data/stem-tree.json= 8 branches -> 75
+        topics -> 178 sets of 12-32 words (86a408b); sorted word lists (taxonomy order and A-Z) sent as CSV.
+    :USER_VERBATIM_2026-11-30T00:26Z: "Balance it again; the whole structure can be a tree; with a tree there is an
+      exploration path and full coverage."
+    :USER_VERBATIM_2026-11-30T00:43Z: (u4) "Sort it from a to z."
+  - [ ] F.9 per-word score database + fast tree browse: known / learning / unseen per word from yqe attempts
+        (next.py streak), tree.html with search, links to the real card sets, progress from the database.
+    :USER_VERBATIM_2026-11-30T01:51Z: "... also a database recording word scores, whether the user knows these words,
+      and a tree structure that is easy to browse, so the user can quickly search and pick card sets."
+
+** Generation at scale
+  - [X] F.10 trial run: 20 root sets + 20 concept sets distributed on 10 boxes; text 81.5 s, zh voice 687 s on c16,
+        en Kokoro the bottleneck (e7fa797, fix.archive/12).
+    :USER_VERBATIM_2026-11-30T02:18Z: "Start a trial run of generating the full card set: 20 abstract root groups and
+      20 concept groups, distributed; see how many resources it really takes."
+    :USER_VERBATIM_2026-11-30T02:19Z: "If substrateLLM bandwidth is not enough, consider GHE's gpt-6.1."
+    :decision: stay on each box's lserver; GHE gpt-6.1 only as fallback when throttled (text stage was 81.5 s).
+  - [ ] F.11 trial sets at SAMPLE quality, each set linked and loading fast: decks.html index + deck.html?set=
+        (f77c745, af77ddd: zero fetches before paint); root sets get a generated 3D back (rootscene.js, 48edfe4,
+        428/428 render); concept sets a generated scene + example (scene3d.js, 9802c4f, 447/447).  Open: first-load in
+        the Lark webview on the iPad (boot.js reload-once 201e4a6; waiting for a container=lark load report).
+    :USER_VERBATIM_2026-11-30T03:15Z: "These cards have no links, so I can't jump straight to a card set and use it."
+    :USER_VERBATIM_2026-11-30T03:19Z: "We need these cards at the quality of the noun and root sample sets."
+    :USER_VERBATIM_2026-11-30T03:20Z: "Generating only an empty shell of a set is meaningless."
+    :USER_VERBATIM_2026-11-30T03:43Z: "Not rendered; the scene page should be as simple as possible and load fast."
+    :test_tool: =lab/reports= has a container=lark kind=load row with status ok for decks.html and deck.html.
+  - [ ] F.12 the Aliyun key on every box so voice runs distributed (owner: gitignored, safe to copy).
+    :USER_VERBATIM_2026-11-30T04:02Z: "The API key is already gitignored and safe; copy it to all machines so every
+      machine can make requests."
+    :decision: copy =.api_key/ali.md= mode 0600 by ssh only (never git, never chat); verify per box with one 1-line
+      TTS call; zh voice then fans out like the text stage.
+  - [ ] F.13 full run: all 178 sets (~138 left, ~2970 words) through text -> scene -> zh voice -> en voice, then
+        decks.html regenerated; estimate 1-3 h machine time, half a day to a day with review (owner 03:43Z ask).
+        Runs after F.5, F.6, F.11 and F.12.
+  - [ ] F.14 review loop: a sampled review per wave posted to the group; fixes land before the next wave.
+
+** Dropped
+  - share icon inside WeChat chat link cards: og:image is ignored without the WeChat JS-SDK (fix.archive/11); page
+    icons stay for tabs and home screen.
+    :USER_VERBATIM_2026-11-30T02:14Z: "Then don't try; too much trouble."
+
 * TODO Phase Z -- integrate E2E [0/1]
-  :after: A,B,C,D,E
+  :after: A,B,C,D,E,F
   - [ ] Z.1 the student runs one pile from the Yiqine group: map page -> pile deck -> result.json -> yqe; the group gets
         the plan status line (phases done, piles mastered, coverage %).
     :test_tool: G1-G5 checks pass; =grep -nP '[\x{3000}-\x{9fff}\x{ff00}-\x{ffef}]'= on this plan prints nothing.
