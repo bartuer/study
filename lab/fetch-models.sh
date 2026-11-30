@@ -42,3 +42,6 @@ for f in $FILES; do get "https://huggingface.co/Xenova/texify/resolve/main/$f" "
 # owner 15:41Z interactive solid geometry (lab/solid.html): three.js 0.170 vendored (WebGL, no CDN)
 for f in build/three.module.min.js examples/jsm/controls/OrbitControls.js; do
   get "https://cdn.jsdelivr.net/npm/three@0.170.0/$f" "vendor/three@0.170.0/$(basename $f)"; done
+# owner 11-30 04:00Z model library (lab/kscene.js loads CC0 Kenney glTF from lab/props): GLTFLoader + its two utils
+for f in loaders/GLTFLoader.js utils/BufferGeometryUtils.js utils/SkeletonUtils.js; do
+  get "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/$f" "vendor/three@0.170.0/$f"; done

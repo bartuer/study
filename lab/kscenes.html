@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<script src="boot.js"></script>
+<title>概念卡片 · 模型库场景</title>
+<!-- share:begin (bin/pageicons.py; owner 11-30 02:02Z: a one-character icon per page for WeChat link cards) -->
+<meta property="og:title" content="概念卡片 · 3D 场景">
+<meta property="og:description" content="概念卡片：每个词一个可旋转的 3D 小场景，听讲解和例句">
+<meta property="og:image" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/icon/scenes.png">
+<meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
+<meta property="og:url" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/kscenes.html">
+<meta property="og:type" content="website">
+<meta name="description" content="概念卡片：每个词一个可旋转的 3D 小场景，听讲解和例句">
+<link rel="icon" type="image/png" href="icon/scenes-180.png">
+<link rel="apple-touch-icon" href="icon/scenes-180.png">
+<!-- share:end -->
+<!-- lab/kscenes.html = lab/scenes.html with the scene drawn by lab/kscene.js (real CC0 Kenney models + animated
+     characters, lab/props) instead of primitives -- owner 11-30 04:00Z (translated): "too monotonous; search a model
+     library first; not every concept can be a little figure".  Same data, same layout, side-by-side comparison. -->
+<!-- owner 11-30 03:19Z (translated): "the cards must be of the quality of the noun and root sample sets".  A concept set
+     (lab/bank/trial/<set>.json) + its generated scenes (<set>.scenes.json, bin/scenegen.py) shown the sample way:
+     front = hear the Chinese meaning, pick the word; back = the word's 3D scene (lab/scene3d.js, rotatable), word + IPA
+     + meaning big, narration + example small.  ?set=t_feeling_1.  Style lab/cards.css, buttons lab/icons.css. -->
+<link rel="stylesheet" href="icons.css">
+<link rel="stylesheet" href="cards.css">
+<style>
+.overlay .ex { font-size: .74rem; color: #555; margin-top: .25rem; font-style: italic; }
+.overlay .ex span { display: block; font-style: normal; color: #86868b; }
+</style>
+<div id="app">
+<header><h1>概念卡片 <span class="sub">· <span id="title"></span></span></h1><a class="lk" href="decks.html" aria-label="全部卡片组"><i class="i i-list"></i></a><button class="lk" id="introB" aria-label="听这一套的说明"><i class="i i-info"></i></button><div class="dots" id="dots"></div></header>
+<p id="intro"></p>
+<div class="scene3d"><div class="card" id="card">
+  <div class="face front">
+    <div class="top">
+      <div class="meaning" id="meaning"></div>
+      <button class="lk" id="speak" aria-label="听中文意思"><i class="i i-volume-2"></i></button>
+      <div class="hintline" id="hint">点卡片听中文意思 · 左滑下一张</div>
+    </div>
+    <div class="choices" id="choices"></div>
+  </div>
+  <div class="face back">
+    <canvas id="gl"></canvas>
+    <div class="overlay"><div><span class="w" id="bw"></span><span class="zh" id="bzh"></span></div><span class="ipa" id="bipa"></span>
+      <div class="why" id="bwhy"></div><div class="ex" id="bex"></div></div>
+    <div class="bar"><button class="lk" id="replay" aria-label="再听"><i class="i i-volume-2"></i></button><span class="tip">拖动旋转 · 双指缩放</span><button class="lk" id="nextc" aria-label="下一张"><i class="i i-chevron-right"></i></button></div>
+  </div>
+</div></div>
+<div class="nav"><button class="lk" id="prev" aria-label="上一张"><i class="i i-chevron-left"></i></button><span id="pos"></span><button class="lk" id="flipb" aria-label="翻面"><i class="i i-refresh-cw"></i></button></div>
+<div id="done" hidden></div>
+</div>
+<script src="clip.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
+<script type="module">
+import { createKStage } from "./kscene.js";
+const $ = id => document.getElementById(id);
+const SET = (new URLSearchParams(location.search).get("set") || "t_feeling_1").replace(/[^\w-]/g, "");
+const [D, SC] = await Promise.all([fetch(`bank/trial/${SET}.json`).then(r => r.json()), fetch(`bank/trial/${SET}.scenes.json`).then(r => r.ok ? r.json() : { scenes: {} })]);
+const W = D.cards.filter(c => SC.scenes[c.word]);
+$("title").textContent = D.name_zh || D.name; document.title = `概念卡片 · ${D.name_zh || D.name}`;
+$("intro").textContent = D.intro || `这一套 ${W.length} 个词，主题“${D.name_zh || D.name}”。听中文意思，从这一套里选出单词；翻面看 3D 场景，听讲解。`;
+const say = (t, o) => window.clip ? clip.play(t, o) : Promise.resolve("none");
+const sayEn = t => say(t, { voice: { lang: "en-US" } });
+const stage = createKStage($("gl"));
+let k = 0, firstTry = 0, tried = new Set(), result = [];
+const dots = W.map(() => { const i = document.createElement("i"); $("dots").append(i); return i; });
+function choices() {                                           // 6 options: the answer + 5 others from this set
+  const pool = W.filter((_, j) => j !== k).sort(() => Math.random() - .5).slice(0, 5).map(x => x.word);
+  return [...pool, W[k].word].sort(() => Math.random() - .5);
+}
+function show(i) {
+  k = (i + W.length) % W.length; const w = W[k], s = SC.scenes[w.word]; tried = new Set();
+  $("card").classList.remove("flip"); $("meaning").textContent = "";
+  dots.forEach((d, j) => d.classList.toggle("cur", j === k)); $("pos").textContent = `${k + 1} / ${W.length}`;
+  $("choices").replaceChildren(...choices().map(o => { const b = document.createElement("button"); b.textContent = o; b.onclick = () => pick(o, b); return b; }));
+  $("bw").textContent = w.word; $("bzh").textContent = w.zh; $("bipa").textContent = w.ipa || ""; $("bwhy").textContent = w.why;
+  $("bex").innerHTML = ""; if (s.example_en) { $("bex").textContent = s.example_en; const z = document.createElement("span"); z.textContent = s.example_zh || ""; $("bex").append(z); }
+}
+async function speakFront() { $("meaning").textContent = W[k].zh; await say(W[k].zh); }
+function go(step) { window.clip?.unlock(); show(k + step); speakFront(); }
+function pick(o, b) {
+  tried.add(o); sayEn(o);
+  if (o === W[k].word) { b.classList.add("yes"); if (tried.size === 1) firstTry++; result[k] = tried.size === 1; dots[k].classList.add(tried.size === 1 ? "ok" : "bad"); setTimeout(flip, 600); }
+  else { b.classList.add("no"); b.disabled = true; }
+}
+async function flip() {
+  const w = W[k]; $("card").classList.add("flip"); stage.show(SC.scenes[w.word].scene).then(r => { window.__kstat = r; });
+  if (result.filter(x => x !== undefined).length === W.length) { $("done").hidden = false; $("done").textContent = `这一套 ${W.length} 张，第一次就选对 ${firstTry} 张。`; }
+  await sayEn(w.word); await say(w.why); const ex = SC.scenes[w.word].example_en; if (ex && $("card").classList.contains("flip") && W[k] === w) await sayEn(ex);
+}
+let g = null; const sc3 = document.querySelector(".scene3d");
+sc3.addEventListener("pointerdown", e => { if (e.isPrimary) g = { x: e.clientX, y: e.clientY, t: performance.now(), onGl: e.target.id === "gl" }; });
+sc3.addEventListener("pointerup", e => { if (!g) return; const q = g; g = null; if (q.onGl) return;
+  const dx = e.clientX - q.x, dy = e.clientY - q.y;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy) && performance.now() - q.t < 800) go(dx < 0 ? 1 : -1);
+  else if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && !e.target.closest(".choices,button,a") && !$("card").classList.contains("flip")) { window.clip?.unlock(); speakFront(); } });
+$("speak").onclick = () => { window.clip?.unlock(); speakFront(); };
+$("introB").onclick = () => { window.clip?.unlock(); say($("intro").textContent); };
+$("replay").onclick = async () => { await sayEn(W[k].word); say(W[k].why); };
+$("nextc").onclick = () => go(1); $("prev").onclick = () => go(-1);
+$("flipb").onclick = () => { if ($("card").classList.contains("flip")) $("card").classList.remove("flip"); else flip(); };
+show(0);
+window.__scenes = { set: SET, cards: W.length, show: i => { show(i); return flip(); } };
+</script>
