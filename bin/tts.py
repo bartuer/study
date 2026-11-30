@@ -4,7 +4,7 @@
 iOS web pages only get the compact system voices, so text the backend authors (lessons, read-aloud passages,
 listening items) is synthesized HERE with Kokoro v1.1-zh (sherpa-onnx, 103 speakers) and the page plays files.
 
-    tts.py OUT_DIR --text "一段中文。第二句。" [--sid 3] [--speed 1.0]
+    tts.py OUT_DIR --text "<Chinese text, several sentences>" [--sid 3] [--speed 1.0]
     tts.py OUT_DIR --file passage.txt
     tts.py --lines lines.json [--sid 3]     # one clip per line into lab/tts/<sha1(text)[:16]>.mp3|.wav (page lookup by text)
 
@@ -64,7 +64,7 @@ def ali_key():
 
 
 def ali_tts(text, voice=ALI_VOICE, k=None):
-    """owner 15:18Z '女声G效果最好' (G = longanhuan_v3.6, Aliyun qwen-audio-3.0-tts-plus): -> mp3 bytes.
+    """owner 15:18Z (translated) 'female voice G sounds best' (G = longanhuan_v3.6, Aliyun qwen-audio-3.0-tts-plus): -> mp3 bytes.
     MEASURED 15:11-15:14Z: 56-185 chars in 3.8-7.5 s (API + OSS download); ASR round-trip CER 0.08 on the poem
     explanation (Kokoro 0.22).  Only text the brain authors goes here -- never student data."""
     import urllib.request

@@ -1,0 +1,4 @@
+#!/bin/sh
+# study pre-commit: R-STUDY-ENGLISH / R-ENGLISHPLAN (owner 2026-11-30T06:33Z: plans must be English -- enforce it).
+# Enabled per clone with:  git config core.hooksPath .githooks
+exec python3 "$(git rev-parse --show-toplevel)/bin/check_english.py" --staged

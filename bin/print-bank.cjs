@@ -1,6 +1,6 @@
-// bin/print-bank.cjs -- render lab/problem.html?bank=ID to the same clean A4 PDFs the page's 🖨 打印 buttons produce
-// (owner 2026-11-29T13:25Z step 3) -> lab/bank/ID.pdf (problems only) + lab/bank/ID-ans.pdf (problems + 答案与解析).
-// The page links them as "下载 PDF" for containers where window.print() does nothing (e.g. some in-app webviews).
+// bin/print-bank.cjs -- render lab/problem.html?bank=ID to the same clean A4 PDFs the page's 🖨 print buttons produce
+// (owner 2026-11-29T13:25Z step 3) -> lab/bank/ID.pdf (problems only) + lab/bank/ID-ans.pdf (problems + answers and explanations).
+// The page links them as "download PDF" for containers where window.print() does nothing (e.g. some in-app webviews).
 // usage: node bin/print-bank.cjs ID [BASE_URL=http://127.0.0.1:8088]   (needs playwright-core + its headless chromium)
 const { chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');
 const path = require('path');

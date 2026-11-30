@@ -9,6 +9,13 @@ where they make sense.  Study-specific rules:
 Chinese, but the code repository must be entirely English."
 Observable: `git diff --cached | grep -P '[\x{3000}-\x{9fff}\x{ff00}-\x{ffef}]'` prints nothing for new prose/code.
 Exception: test fixtures that exercise CJK handling (inherited under `skills/prg/test`).
+:USER_VERBATIM_2026-11-30T06:33Z (translated): "Our plans need to be entirely in English -- has this been added to
+our dev process?"
+ENFORCED (2026-11-30): `.githooks/pre-commit` runs `bin/check_english.py --staged` and refuses a commit that adds a
+CJK line to a plan (`.github/REPL/*.org.txt`), a fix.archive note, this file, or a code comment / docstring under
+`bin/`.  User-facing Chinese (lab/ pages, data/, templates/, string literals) is allowed.  Every clone runs
+`git config core.hooksPath .githooks` once (done on all 31 fleet clones 2026-11-30).  Whole-tree audit:
+`python3 bin/check_english.py` (exit 0 = clean).
 
 ## R-STUDY-FLOW -- a request goes chat -> room task -> fix.archive write-up -> commit -> push -> reply
 
@@ -98,7 +105,7 @@ exactly the mistake this table exists to prevent.
 | `R-BIGFIX` | **NONE**(agent-discipline) | observable: a fix.archive write-up + plan item + bench iter cited in the commit, and both repos pushed |
 | `R-REPORTSHARE` | **NONE**(agent-discipline; helper self-verifies) | `m365.sh share-report` exits 1 unless every chat member shows in the item's permissions; observable is the chat message id + the grant list in the room done post |
 | `R-BENCHPLACE` | **NONE**(agent-discipline) | observable: bench tasks carry `"island":"odsp"` or a cNN box pin, at most one shard per box; rule text in `bin/fleet-cluster.md` |
-| `R-ENGLISHPLAN` | **NONE**(grep, per plan) | observable: `grep -nP '[\x{3000}-\x{9fff}\x{ff00}-\x{ffef}]' .github/REPL/*.org.txt` prints nothing for a plan authored after 2026-11-19 (older plans not rewritten) |
+| `R-ENGLISHPLAN` | `.githooks/pre-commit` -> `bin/check_english.py --staged` (study) | observable: `grep -nP '[\x{3000}-\x{9fff}\x{ff00}-\x{ffef}]' .github/REPL/*.org.txt` prints nothing for a plan authored after 2026-11-19 (older plans not rewritten) |
 | `R-ORCHFAN` | **NONE**(agent-discipline) | observable: a long job's first room post lists >= 5 shard tasks with box pins, claimed via the wave orchs; no private ssh fan-out loop (plan 182, 2026-11-26) |
 | `R-MASTER-ONLY` | **NONE**(agent-discipline) | observable: owned repos list one branch, master (`git branch -r`) |
 
