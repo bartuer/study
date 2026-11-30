@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="boot.js"></script>
+<title>2D 插图 · 厨房</title>
+<!-- owner 11-30 08:03Z (translated): "the kitchen is good enough now ... but I still want to see 2D illustrations made with an
+     image-generation engine".  Same picture-dictionary kitchen prompt sent to the three image models on the owner's
+     Aliyun token plan (qwen-image-3.0-pro, wan2.7-image, wan2.7-image-pro); lab/illus/kitchen-<model>.jpg.  Compare
+     with the 3D LEGO/model kitchen (kitchen.html).  fix.archive/21. -->
+<link rel="stylesheet" href="icons.css">
+<link rel="stylesheet" href="cards.css">
+<style>
+html, body { height: auto; } #wrap { max-width: 60rem; margin: 0 auto; padding: max(.7rem, env(safe-area-inset-top)) .9rem 2rem; }
+figure { margin: 0 0 1.2rem; } figure img { width: 100%; height: auto; border-radius: .9rem; box-shadow: 0 1px 2px #0000000d, 0 8px 24px #0000001a; display: block; }
+figcaption { font-size: .8rem; color: var(--mute); margin-top: .35rem; } figcaption b { color: var(--ink); }
+</style>
+<div id="wrap">
+<header><h1>2D 插图 <span class="sub">· 厨房 · 三个图像模型对比</span></h1><a class="lk" href="kitchen.html" aria-label="3D 厨房"><i class="i i-move-3d"></i></a></header>
+<p id="intro">同一段提示词（儿童图画词典风格的厨房，物品分开、方便指认，不要文字），分别交给三个图像生成模型。可以和 3D 厨房对比。</p>
+<figure><img src="illus/kitchen-wan2.7-image.jpg" alt="wan2.7-image"><figcaption><b>wan2.7-image</b> · 1280×720 · 24 秒</figcaption></figure>
+<figure><img src="illus/kitchen-wan2.7-image-pro.jpg" alt="wan2.7-image-pro"><figcaption><b>wan2.7-image-pro</b> · 1280×720 · 30 秒</figcaption></figure>
+<figure><img src="illus/kitchen-qwen-image-3.0-pro.jpg" alt="qwen-image-3.0-pro"><figcaption><b>qwen-image-3.0-pro</b> · 1664×928 · 70 秒</figcaption></figure>
+</div>
