@@ -49,23 +49,30 @@
     Years of Real Papers, Five Years of Mock Papers' [5-3], or the open source data source you just mentioned ...
     we build up the knowledge with git lfs check in, all test question should have unique id, link to knowledge,
     time, answer, this is minimal schema, we can have more information like hardness, the score distribution..."
-  - [ ] G1 KNOWLEDGE: the Chemistry knowledge tree (curriculum standard 2017 ed., 2020 rev.) is in =kb/chemtry/knowledge.jsonl=;
-        every textbook section of the Beijing editions maps to >= 1 knowledge id; 0 orphan ids.
-    :test_tool: =python3 bin/kb.py check chemtry --knowledge= -> PASS, N points, M sections, 0 orphans.
-  - [ ] G2 SOURCES: every source in =kb/chemtry/sources.jsonl= (textbooks, Beijing gaokao 2016-2025 (10 years), 5-3 volumes the
-        owner supplies, open data) is fetched into LFS with sha256, or marked =unavailable= with a reason.
-    :test_tool: =python3 bin/kb.py check chemtry --sources= -> 0 rows without (sha256 and lfs path) or reason.
+  - [ ] G1 KNOWLEDGE: the Chemistry knowledge tree is in =kb/chemtry/knowledge.jsonl=, built from the teaching syllabus
+        (curriculum standard 2017 ed., 2020 rev.) AND the exam syllabus / exam specification; every point carries its
+        required level and its exam weight (10-year Beijing frequency); every textbook section maps to >= 1 point.
+    :test_tool: =python3 bin/kb.py check chemtry --knowledge= -> PASS, N points, M sections, 0 orphans, every point has
+      level + weight.
+  - [ ] G2 SOURCES: every source in =kb/chemtry/sources.jsonl= -- digital PDF, scanned PDF, photo, structured database
+        (Beijing gaokao 2016-2025 (10 years), textbooks, 5-3 the owner supplies, open data) -- is in LFS with sha256 and its kind, or
+        =unavailable= with a reason; coverage per knowledge point is reported (no source covers everything).
+    :test_tool: =python3 bin/kb.py check chemtry --sources= -> 0 rows without (sha256 and lfs path) or reason;
+      =bin/kb.py coverage chemtry= -> items per knowledge point, points with < 3 good items listed.
   - [ ] G3 ITEMS: every question in a fetched source is an item with the MINIMAL schema (id, knowledge[], time,
         answer) plus stem, source, figure paths; ids unique across all of kb; duplicates (5-3 reprints real papers)
         linked by =same_as=.
     :test_tool: =python3 bin/kb.py check chemtry --items= -> 0 schema errors, 0 duplicate ids, render check 0 errors.
-  - [ ] G4 ANSWERS: every item has an answer and >= 2 solutions where possible (official / book first, plus checked AI
-        solutions by a different method, shown side by side); equations balance-checked.
+  - [ ] G4 ANSWERS: every item has an answer CROSS-VERIFIED by independent solutions (official / book + AI solutions
+        by different methods must agree; disagreement = =needs_review=, never shown as an answer); several methods are
+        kept to encourage new approaches; equations balance-checked.
     :test_tool: =python3 bin/kb.py check chemtry --answers= -> 0 items without answer, 0 llm answers without a check.
-  - [ ] G5 LOOP: a student's attempts on chemtry items land in yqe, and one command reports the weakest knowledge
-        points and emits the next practice set (the hill-climb iteration).
-    :test_tool: =python3 bin/mastery.py weak --user _selftest --subject chemtry= -> weak knowledge table;
-      =python3 bin/mastery.py next --user _selftest --subject chemtry= -> practice set JSON of real kb item ids.
+  - [ ] G5 PROBE LOOP: the student's time is the scarce resource, so each session is a SHORT probe of high-quality
+        items chosen to find the weakness (not a run through all items); attempts land in yqe, the per-point estimate
+        updates, the next probe targets what is still uncertain or weak (the hill-climb iteration).
+    :test_tool: =python3 bin/mastery.py probe --user _selftest --subject chemtry --minutes 30= -> item ids whose
+      =time_s= sum <= 30 min, all quality >= the gate; on a simulated student with 3 known weak points, <= 3 probes
+      of 30 min find all 3 (precision printed).
 
 * Dependencies
   - Plan 06 Phase A (the shared foundation: private =kb= repo, schema, =bin/kb.py=, mastery join).  This plan is posted only after 06/A is DONE, so every phase can rely on it (no copyrighted file may land in public study).
@@ -122,6 +129,35 @@
    - Content form: LaTeX with mhchem (\ce{...}) for formulas and equations; structural formulas and apparatus as cropped images; SMILES for organic structures when the OCR/vision step can read them.
    - Answers: official keys; equations checked for element + charge balance by a small parser; organic structures by SMILES canonical compare when present.
    - Paper: Beijing gaokao Chemistry, 90 min / 100 pts.
+** Source kinds (heterogeneous by design)
+   | kind        | example                                  | ingest                                            |
+   |-------------+------------------------------------------+---------------------------------------------------|
+   | pdf-digital | official gaokao PDF, e-textbook          | text layer + MinerU for formulas / layout         |
+   | pdf-scan    | scanned 5-3 volume, old papers           | MinerU OCR; qwen4-max vision on low-confidence    |
+   | photo       | phone photo of a page / a test sheet     | deskew + crop, then as pdf-scan                   |
+   | db          | GAOKAO-Bench JSON, K12 sets, other banks | field mapping script per db, no OCR               |
+   - Each item keeps =source_kind= and =source_rank= (1 official Beijing paper, 2 other official paper, 3 textbook,
+     4 published mock / 5-3, 5 open db, 6 other); a reprint links to the higher rank with =same_as=.
+** Syllabi (what is taught vs what is examined)
+   - Teaching syllabus = the national curriculum standard (2017 ed., 2020 rev.): modules, content, required level
+     (know / understand / master / apply), academic quality levels.
+   - Exam syllabus = the exam syllabus / exam specification for the Beijing paper; B.1 MEASURES which current
+     documents exist (since the 2020 reform the national exam syllabus may be replaced by the evaluation system +
+     curriculum standard) and records the source of each point's exam level.
+   - =weight= of a point = share of score on it in the 10 Beijing papers (after E.2 tagging); a high-weight point
+     with few good items is a coverage gap to fill first.
+** Item quality (the gate before any item reaches the student)
+   - =quality= in [0,1] from measurable parts: answer cross-verified (official + >= 1 independent agreeing solution,
+     or >= 2 agreeing independent AI solutions by different methods with a check), OCR blind-check pass, knowledge
+     tags agreed by 2 models, source_rank, figure present when the stem refers to one.
+   - Only items with =quality= >= 0.8 are probed; the rest stay in kb (=needs_review=) and are listed for repair.
+** Probe selection (limited time -> maximum information per minute)
+   - Per user x knowledge point: an estimate (Elo-style rating, starts at the point's population level) + its
+     uncertainty; per item: a difficulty (from score distribution, else from attempts, else from paper position).
+   - =probe --minutes M=: rank points by weight x uncertainty (unknown first) and by low estimate (weak); per point
+     take the best-quality item whose difficulty is nearest the student's estimate; stop when sum(time_s) hits M.
+     A wrong answer shrinks to easier items on that point next time; a right one moves on (breadth first, then depth).
+   - kiss: no full IRT fit; Elo update per attempt.  Upgrade when one point has > 50 attempts across users.
 ** Sources (order = cheapest first)
    1. Beijing gaokao papers + official answers 2016-2025 (10 years) (web PDFs, see MEASURED).
    2. Textbooks: the national smart-education platform (basic.smartedu.cn) publishes official e-textbook PDFs;
@@ -135,21 +171,27 @@
      goal = raise the weakest K points over the next set; =mastery.py next= picks items for them; the next
      iteration's report shows the delta (as loop-report does for askbench).
 
-* TODO Phase B -- knowledge tree + textbook map (Chemistry) [0/2]
+* TODO Phase B -- knowledge tree (teaching + exam syllabus) + textbook map (Chemistry) [0/3]
   - [ ] B.1 Write =kb/chemtry/knowledge.jsonl= from the national curriculum standard for Chemistry (2017 ed., 2020 rev.):
         modules -> units -> points, with prerequisite edges where the standard states them.  Cross-check point names
         against the open K12 knowledge sets (haolpku/K12-KGraph, mmlong818/k12-knowledge-points; licences checked and
         recorded before any copy -- otherwise use them only as a checklist).
   - [ ] B.2 Map every section of the Beijing editions (PEP chemistry (renjiao) default; Lu-ke edition (Shandong Sci-Tech, lu ke) in some districts) onto knowledge ids
         (from the textbook tables of contents in Phase C, or the publisher's TOC pages).
-    :test_tool: =python3 bin/kb.py check chemtry --knowledge= -> PASS, 0 orphan ids, every section mapped.
+  - [ ] B.3 Exam syllabus: find the current exam syllabus / exam specification documents for the Beijing Chemistry
+        paper (Beijing education examinations authority, MOE); record which exist; add each point's exam level, and
+        after E.2 its 10-year weight.
+    :test_tool: =python3 bin/kb.py check chemtry --knowledge= -> PASS, 0 orphan ids, every section mapped, every point
+      has a level.
 
 * TODO Phase C -- fetch sources into LFS (Chemistry) [0/3]
   - [ ] C.1 Beijing gaokao Chemistry papers + official answers 2016-2025 (10 years): download the PDFs, sha256, =sources.jsonl= row
         each (url, license note "personal study, private repo", status).  Missing years -> =unavailable= + reason.
   - [ ] C.2 Textbook PDFs of the Beijing editions (basic.smartedu.cn first).
-  - [ ] C.3 5-3 volumes: register whatever the owner dropped into =kb/chemtry/raw/inbox/= (none = a row
-        =awaiting owner=, not a failure); GAOKAO-Bench / GAOKAO-MM national Chemistry items imported as source =gkbench=.
+  - [ ] C.3 Owner inbox =kb/chemtry/raw/inbox/=: register every file as pdf-digital / pdf-scan / photo by sniffing
+        (text layer present? image only?); 5-3 volumes go here (none = a row =awaiting owner=, not a failure).
+        Databases (GAOKAO-Bench / GAOKAO-MM national Chemistry, any other bank found) imported by a mapping script as
+        kind =db=, rank 5.
     :test_tool: =python3 bin/kb.py check chemtry --sources= -> 0 rows without (sha256 + lfs path) or a reason.
 
 * TODO Phase D -- OCR + split into items (Chemistry) [0/2]
@@ -161,30 +203,34 @@
     :test_tool: =python3 bin/kb.py check chemtry --items= -> 0 schema errors, 0 duplicate ids, render 0 errors,
       blind check >= 95 %.
 
-* TODO Phase E -- answers, knowledge tags, time, difficulty (Chemistry) [0/3]
+* TODO Phase E -- cross-verified answers, knowledge tags, quality (Chemistry) [0/4]
   :after: B,D
-  - [ ] E.1 Answers + solutions: attach the official key / book solution by question number; then ask the LLM for
-        up to 2 more solutions by DIFFERENT methods (e.g. algebraic vs geometric) for every item, official key or not.
-        Each AI solution must reach the official answer (or, with no key, pass the check: equations balance-checked.) -> kept in
-        =solutions[]= as =llm-checked=, else dropped and the item flagged =needs_review=.
+  - [ ] E.1 Answers + solutions = CROSS-VERIFICATION: attach the official key / book solution; ask 2 DIFFERENT
+        models for a solution each, prompted for different methods (e.g. algebraic vs geometric), independently (no
+        model sees the key or the other answer).  Agreement of the final answers is the verification: official +
+        >= 1 agreeing AI, or (no key) 2 agreeing AI + the check (equations balance-checked.).  Disagreement -> =needs_review=, listed
+        with both answers (often an OCR error or a wrong key -- both have been seen in public banks).  All agreeing
+        solutions kept in =solutions[]=; a new method is a feature, shown side by side.
   - [ ] E.2 Knowledge: LLM tags each item with 1-3 knowledge ids from B (prompt carries the tree); 30 random items
         re-tagged by a second model, agreement recorded; =time_s= from the paper rule; =difficulty= only from a
         published score distribution.
-  - [ ] E.3 Dedup: normalised-stem hash across all sources; reprints get =same_as=.
-    :test_tool: =python3 bin/kb.py check chemtry --answers= -> 0 items without answer, 0 llm solutions without a check,
-      share of items with >= 2 solutions printed,
+  - [ ] E.3 Dedup: normalised-stem hash across all sources; reprints get =same_as= (to the higher source_rank).
+  - [ ] E.4 =quality= per item (Context "Item quality"); =bin/kb.py coverage chemtry= lists high-weight knowledge
+        points with < 3 items of quality >= 0.8 -- the gap list that drives the next source search.
+    :test_tool: =python3 bin/kb.py check chemtry --answers= -> 0 items without answer, 0 shown answers not
+      cross-verified, agreement rate + needs_review count + share with >= 2 methods printed, quality histogram,
       every item >= 1 knowledge id, tag agreement printed.
 
 * TODO Phase F -- integrate (E2E): student loop on Chemistry [0/2]
   :after: B,C,D,E
-  - [ ] F.1 Load kb + a scripted student session (=attempts.py selftest= style, 10 Chemistry items, 3 wrong, 2 timeout)
-        -> =mastery.py weak= ranks their knowledge points first -> =mastery.py next= returns a practice set of real
-        kb item ids that open in a page (one item page rendering stem + figure + answer reveal; reuse deck.html or a
-        minimal =lab/item.html=).
+  - [ ] F.1 =bin/kb.py simulate --subject chemtry= over the REAL Chemistry items: a synthetic student with 3 weak points
+        -> 30-min probes until found; record probes needed and items used.  Then a scripted session through the page
+        (=lab/item.html=: stem + figure, answer, then the solutions side by side) -> rows in yqe -> =mastery.py weak=
+        shows the points.
   - [ ] F.2 Goal G1-G5 test tools all green; fix.archive note with counts (sources, items, answer provenance mix,
         tag agreement, OCR pages/min).
-    :test_tool: =python3 bin/mastery.py next --user _selftest --subject chemtry= -> JSON of kb item ids whose
-      knowledge points are the selftest's wrong ones.
+    :test_tool: =python3 bin/mastery.py probe --user _selftest --subject chemtry --minutes 30= -> item ids, quality >=
+      0.8, time sum <= 30 min, targeting the selftest's weak points; simulate finds 3/3 weak points in <= 3 probes.
 
 * Owner review gate
   - [ ] R.1 :interrupt: owner reviews plans 06-11 (owner 16:00Z: "I will check the plan before kick start the parallel
@@ -194,7 +240,13 @@
       (2) year range are settled (Context :decision:, years 2016-2025 (10 years)).
     :USER_VERBATIM_2026-11-30T16:14Z: "3. official answer as AI written answer pairwise, we encourage multiple solution"
       -- (3) settled: the item page shows the official solution and checked AI solutions side by side, several
-      methods encouraged (=solutions[]=, E.1).  Only the go to post remains open.
+      methods encouraged (=solutions[]=, E.1).
+    :USER_VERBATIM_2026-11-30T16:19Z: (translated from Chinese where marked) "we will have all sorts of source, scan
+      PDF, picture, very well organized db but not cover all, and (translated:) teaching syllabus, exam syllabus
+      also very important, and muitple answer can actually encourage innovation and works as cross verify, we must
+      consider our resource (time) is very limitated to the run all test question to loop as improvement, so the
+      quality is very important for really test the probe the weakness of user" -> Context "Source kinds",
+      "Syllabi", "Item quality", "Probe selection"; B.3, C.3, E.1, E.4, A.5, F.1.  Only the go to post remains open.
 
 * References
   - (link ".github/REPL/05.highschool.word.flashcard.org.txt") plan 05: who.js, /attempt, attempts.py, mastery.py.
