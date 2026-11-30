@@ -1,0 +1,186 @@
+{
+"id": "r:33",
+"kind": "root",
+"name": "Conflict and protection",
+"name_zh": "冲突防护",
+"cards": [
+{
+"word": "defence",
+"ipa": "[diˈfens]",
+"zh": "防御；防务",
+"why": "fenc 是打击，de 表示挡开：把打击挡在外面，就是防御。",
+"split": {
+"prefix": [
+"de"
+],
+"root": "fenc",
+"suffix": [
+"e"
+]
+},
+"root": "fenc/fend/fens"
+},
+{
+"word": "defend",
+"ipa": "[dɪˈfend]",
+"zh": "防守；保卫",
+"why": "fend 是打击，de 表示挡开：挡开来犯的打击，就是保卫。",
+"split": {
+"prefix": [
+"de"
+],
+"root": "fend",
+"suffix": []
+},
+"root": "fenc/fend/fens"
+},
+{
+"word": "offence",
+"ipa": "[of·fence || əˈfens]",
+"zh": "违法行为；犯罪",
+"why": "fenc 是打击，of 表示朝向：朝法律和规则冲撞，就构成违法行为。",
+"split": {
+"prefix": [
+"of"
+],
+"root": "fenc",
+"suffix": [
+"e"
+]
+},
+"root": "fenc/fend/fens"
+},
+{
+"word": "detective",
+"ipa": "[dɪˈtektɪv]",
+"zh": "侦探",
+"why": "tect 是遮盖，de 表示揭去，ive 表示人：揭开真相的人就是侦探。",
+"split": {
+"prefix": [
+"de"
+],
+"root": "tect",
+"suffix": [
+"ive"
+]
+},
+"root": "teg/tect"
+},
+{
+"word": "protect",
+"ipa": "[prəˈtekt]",
+"zh": "保护",
+"why": "tect 是遮盖，pro 表示在前面：在前面遮挡危险，就是保护。",
+"split": {
+"prefix": [
+"pro"
+],
+"root": "tect",
+"suffix": []
+},
+"root": "teg/tect"
+},
+{
+"word": "protection",
+"ipa": "[prəˈtekʃ(ə)n]",
+"zh": "保护",
+"why": "tect 是遮盖，pro 表示在前面，ion 构成名词：在前遮挡就是保护。",
+"split": {
+"prefix": [
+"pro"
+],
+"root": "tect",
+"suffix": [
+"ion"
+]
+},
+"root": "teg/tect"
+},
+{
+"word": "violate",
+"ipa": "[ˈvaɪəleɪt]",
+"zh": "违反；侵犯",
+"why": "viol 是强力，ate 构成动词：用强力越过规则或界限，就是违反或侵犯。",
+"split": {
+"prefix": [],
+"root": "viol",
+"suffix": [
+"ate"
+]
+},
+"root": "viol"
+},
+{
+"word": "violence",
+"ipa": "[ˈvaɪələns]",
+"zh": "暴力；暴力行为",
+"why": "viol 是强力，ence 构成名词：用强力伤害他人的行为，就是暴力。",
+"split": {
+"prefix": [],
+"root": "viol",
+"suffix": [
+"ence"
+]
+},
+"root": "viol"
+},
+{
+"word": "violent",
+"ipa": "[ˈvaɪələnt]",
+"zh": "暴力的；猛烈的",
+"why": "viol 是强力，ent 构成形容词：带有伤害性强力的，就是暴力的。",
+"split": {
+"prefix": [],
+"root": "viol",
+"suffix": [
+"ent"
+]
+},
+"root": "viol"
+},
+{
+"word": "liberty",
+"ipa": "[ˈlɪbətɪ]",
+"zh": "自由",
+"why": "liber 是自由，ty 构成名词：不受束缚的状态，就是自由。",
+"split": {
+"prefix": [],
+"root": "liber",
+"suffix": [
+"ty"
+]
+},
+"root": "liber"
+},
+{
+"word": "liberate",
+"ipa": "[ˈlɪbəreɪt]",
+"zh": "解放；使获自由",
+"why": "liber 是自由，ate 构成动词：使人摆脱束缚、获得自由，就是解放。",
+"split": {
+"prefix": [],
+"root": "liber",
+"suffix": [
+"ate"
+]
+},
+"root": "liber"
+},
+{
+"word": "liberation",
+"ipa": "[lɪbəˈreɪʃ(ə)n]",
+"zh": "解放",
+"why": "liber 是自由，at 接 ion 构成名词：使人获得自由的过程，就是解放。",
+"split": {
+"prefix": [],
+"root": "liber",
+"suffix": [
+"at",
+"ion"
+]
+},
+"root": "liber"
+}
+],
+"file": "r_33"
+}

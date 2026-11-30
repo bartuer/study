@@ -1,0 +1,365 @@
+{
+"id": "r:25",
+"kind": "root",
+"name": "Numbers and quantity",
+"name_zh": "数字数量",
+"cards": [
+{
+"word": "sixth",
+"ipa": "[sɪksθ]",
+"zh": "第六",
+"why": "six 是六，th 表示次序：排在第六位，就是第六。",
+"split": {
+"prefix": [],
+"root": "six",
+"suffix": [
+"th"
+]
+},
+"root": "six"
+},
+{
+"word": "sixty",
+"ipa": "[ˈsɪkstɪ]",
+"zh": "六十",
+"why": "six 是六，ty 表示几十：六个十合起来，就是六十。",
+"split": {
+"prefix": [],
+"root": "six",
+"suffix": [
+"ty"
+]
+},
+"root": "six"
+},
+{
+"word": "sixteen",
+"ipa": "[ˌsɪksˈtiːn]",
+"zh": "十六",
+"why": "six 是六，teen 表示十加几：十再加上六，就是十六。",
+"split": {
+"prefix": [],
+"root": "six",
+"suffix": [
+"teen"
+]
+},
+"root": "six"
+},
+{
+"word": "sixteenth",
+"ipa": "[sɪksˈtiːnθ]",
+"zh": "第十六",
+"why": "six 是六，teen 组成十六，再加表示次序的 th，就是第十六。",
+"split": {
+"prefix": [],
+"root": "six",
+"suffix": [
+"teen",
+"th"
+]
+},
+"root": "six"
+},
+{
+"word": "eighteen",
+"ipa": "[ˈeɪˈtiːn]",
+"zh": "十八",
+"why": "eigh 是八的词根变体，teen 表示十加几：十加八就是十八。",
+"split": {
+"prefix": [],
+"root": "eigh",
+"suffix": [
+"teen"
+]
+},
+"root": "eigh/eight"
+},
+{
+"word": "eighth",
+"ipa": "[eɪtθ]",
+"zh": "第八",
+"why": "eight 是八，加序数后缀 th 时共用一个 t，写成 eighth，表示第八。",
+"split": {
+"prefix": [],
+"root": "eight",
+"suffix": [
+"h"
+]
+},
+"root": "eigh/eight"
+},
+{
+"word": "eighty",
+"ipa": "[ˈeɪtɪ]",
+"zh": "八十",
+"why": "eigh 是八的词根变体，ty 表示几十：八个十就是八十。",
+"split": {
+"prefix": [],
+"root": "eigh",
+"suffix": [
+"ty"
+]
+},
+"root": "eigh/eight"
+},
+{
+"word": "fifteen",
+"ipa": "[fɪfˈtiːn]",
+"zh": "十五",
+"why": "fif 是五的词根变体，teen 表示十加几：十加五就是十五。",
+"split": {
+"prefix": [],
+"root": "fif",
+"suffix": [
+"teen"
+]
+},
+"root": "fif/five"
+},
+{
+"word": "fifth",
+"ipa": "[fɪfθ]",
+"zh": "第五",
+"why": "fif 是五的词根变体，th 表示次序：排在第五位，就是第五。",
+"split": {
+"prefix": [],
+"root": "fif",
+"suffix": [
+"th"
+]
+},
+"root": "fif/five"
+},
+{
+"word": "fifty",
+"ipa": "[ˈfɪftɪ]",
+"zh": "五十",
+"why": "fif 是五的词根变体，ty 表示几十：五个十就是五十。",
+"split": {
+"prefix": [],
+"root": "fif",
+"suffix": [
+"ty"
+]
+},
+"root": "fif/five"
+},
+{
+"word": "forty",
+"ipa": "[ˈfɔːtɪ]",
+"zh": "四十",
+"why": "for 是四的词根变体，ty 表示几十：四个十就是四十。",
+"split": {
+"prefix": [],
+"root": "for",
+"suffix": [
+"ty"
+]
+},
+"root": "for/four"
+},
+{
+"word": "fourteen",
+"ipa": "[ˈfɔːˈtiːn]",
+"zh": "十四",
+"why": "four 是四，teen 表示十加几：十再加上四，就是十四。",
+"split": {
+"prefix": [],
+"root": "four",
+"suffix": [
+"teen"
+]
+},
+"root": "for/four"
+},
+{
+"word": "fourth",
+"ipa": "[fɔːθ]",
+"zh": "第四",
+"why": "four 是四，th 表示次序：排在第四位，就是第四。",
+"split": {
+"prefix": [],
+"root": "four",
+"suffix": [
+"th"
+]
+},
+"root": "for/four"
+},
+{
+"word": "nineteen",
+"ipa": "[naɪnˈtiːn]",
+"zh": "十九",
+"why": "nine 是九，teen 表示十加几：十再加上九，就是十九。",
+"split": {
+"prefix": [],
+"root": "nine",
+"suffix": [
+"teen"
+]
+},
+"root": "nin/nine"
+},
+{
+"word": "ninety",
+"ipa": "[ˈnaɪntɪ]",
+"zh": "九十",
+"why": "nine 是九，ty 表示几十：九个十合起来，就是九十。",
+"split": {
+"prefix": [],
+"root": "nine",
+"suffix": [
+"ty"
+]
+},
+"root": "nin/nine"
+},
+{
+"word": "ninth",
+"ipa": "[naɪnθ]",
+"zh": "第九",
+"why": "nin 是九的词根变体，th 表示次序：排在第九位，就是第九。",
+"split": {
+"prefix": [],
+"root": "nin",
+"suffix": [
+"th"
+]
+},
+"root": "nin/nine"
+},
+{
+"word": "seventeen",
+"ipa": "[sevənˈtiːn]",
+"zh": "十七",
+"why": "seven 是七，teen 表示十加几：十再加上七，就是十七。",
+"split": {
+"prefix": [],
+"root": "seven",
+"suffix": [
+"teen"
+]
+},
+"root": "seven"
+},
+{
+"word": "seventh",
+"ipa": "[ˈsevənθ]",
+"zh": "第七",
+"why": "seven 是七，th 表示次序：排在第七位，就是第七。",
+"split": {
+"prefix": [],
+"root": "seven",
+"suffix": [
+"th"
+]
+},
+"root": "seven"
+},
+{
+"word": "seventy",
+"ipa": "[ˈsevəntɪ]",
+"zh": "七十",
+"why": "seven 是七，ty 表示几十：七个十合起来，就是七十。",
+"split": {
+"prefix": [],
+"root": "seven",
+"suffix": [
+"ty"
+]
+},
+"root": "seven"
+},
+{
+"word": "account",
+"ipa": "[əˈkaʊnt]",
+"zh": "账目；描述；账户",
+"why": "count 是计算，ac 表示朝向：把收支逐项算清并记下，就形成账目。",
+"split": {
+"prefix": [
+"ac"
+],
+"root": "count",
+"suffix": []
+},
+"root": "count"
+},
+{
+"word": "accountant",
+"ipa": "[əˈkaʊnt(ə)nt]",
+"zh": "会计；会计师",
+"why": "count 是计算，ac 表示朝向，ant 表示人：专门核算账目的人就是会计。",
+"split": {
+"prefix": [
+"ac"
+],
+"root": "count",
+"suffix": [
+"ant"
+]
+},
+"root": "count"
+},
+{
+"word": "discount",
+"ipa": "[ˈdɪskaʊnt]",
+"zh": "折扣；打折",
+"why": "count 是计算，dis 表示减去：从原价中算去一部分，就是打折。",
+"split": {
+"prefix": [
+"dis"
+],
+"root": "count",
+"suffix": []
+},
+"root": "count"
+},
+{
+"word": "adequate",
+"ipa": "[ˈædɪkwət]",
+"zh": "足够的；适当的",
+"why": "equ 是相等，ad 表示达到，ate 构成形容词：达到所需的量，就是足够的。",
+"split": {
+"prefix": [
+"ad"
+],
+"root": "equ",
+"suffix": [
+"ate"
+]
+},
+"root": "equ"
+},
+{
+"word": "equal",
+"ipa": "[ˈiːkw(ə)l]",
+"zh": "相等的；平等的；等于",
+"why": "equ 是相等，al 构成形容词：数量或地位相同，就是相等或平等的。",
+"split": {
+"prefix": [],
+"root": "equ",
+"suffix": [
+"al"
+]
+},
+"root": "equ"
+},
+{
+"word": "equality",
+"ipa": "[iːˈkwɔlətɪ]",
+"zh": "平等；相等",
+"why": "equ 是相等，al 构成形容词，ity 表示状态：地位相同的状态就是平等。",
+"split": {
+"prefix": [],
+"root": "equ",
+"suffix": [
+"al",
+"ity"
+]
+},
+"root": "equ"
+}
+],
+"file": "r_25"
+}

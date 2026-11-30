@@ -1,0 +1,303 @@
+{
+"id": "r:20",
+"kind": "root",
+"name": "Rooms and containers",
+"name_zh": "房屋容器",
+"cards": [
+{
+"word": "bathroom",
+"ipa": "[ˈbɑːθruːm]",
+"zh": "浴室；盥洗室",
+"why": "room 是房间，bath 是洗澡：专供洗澡的房间，就是浴室。",
+"split": {
+"prefix": [
+"bath"
+],
+"root": "room",
+"suffix": []
+},
+"root": "room"
+},
+{
+"word": "bedroom",
+"ipa": "[ˈbedruːm]",
+"zh": "卧室；寝室",
+"why": "room 是房间，bed 是床：放床供人睡觉的房间，就是卧室。",
+"split": {
+"prefix": [
+"bed"
+],
+"root": "room",
+"suffix": []
+},
+"root": "room"
+},
+{
+"word": "classroom",
+"ipa": "[ˈklɑːsruːm]",
+"zh": "教室",
+"why": "room 是房间，class 是班级：供班级上课的房间，就是教室。",
+"split": {
+"prefix": [
+"class"
+],
+"root": "room",
+"suffix": []
+},
+"root": "room"
+},
+{
+"word": "dining-room",
+"ipa": "[ˈdainiŋ-rʊm]",
+"zh": "饭厅；食堂",
+"why": "room 是房间，dining 是用餐：专供人们吃饭的房间，就是饭厅。",
+"split": {
+"prefix": [
+"dining"
+],
+"root": "room",
+"suffix": []
+},
+"root": "room"
+},
+{
+"word": "fitting room",
+"ipa": "[ˈfɪtɪŋ-rʊm]",
+"zh": "试衣间",
+"why": "room 是房间，fitting 是试穿：供人试穿衣服的房间，就是试衣间。",
+"split": {
+"prefix": [
+"fitting"
+],
+"root": "room",
+"suffix": []
+},
+"root": "room"
+},
+{
+"word": "playroom",
+"ipa": "[ˈpleɪruːm]",
+"zh": "游戏室",
+"why": "room 是房间，play 是玩耍：专供玩耍的房间，就是游戏室。",
+"split": {
+"prefix": [
+"play"
+],
+"root": "room",
+"suffix": []
+},
+"root": "room"
+},
+{
+"word": "waiting-room",
+"ipa": "[ˈweɪtɪŋ- rʊm]",
+"zh": "候诊室；候车室",
+"why": "room 是房间，waiting 是等候：供人等候的房间，就是候诊室或候车室。",
+"split": {
+"prefix": [
+"waiting"
+],
+"root": "room",
+"suffix": []
+},
+"root": "room"
+},
+{
+"word": "washroom",
+"ipa": "[ˈwɔʃrʊm, ˈwɔʃruːm]",
+"zh": "盥洗室；洗手间",
+"why": "room 是房间，wash 是洗：供人洗手、洗脸的房间，就是盥洗室。",
+"split": {
+"prefix": [
+"wash"
+],
+"root": "room",
+"suffix": []
+},
+"root": "room"
+},
+{
+"word": "glasshouse",
+"ipa": "[ˈɡlɑːshaʊs]",
+"zh": "温室；暖房",
+"why": "house 是建筑，glass 是玻璃：用玻璃围建来保温种植物的建筑，就是温室。",
+"split": {
+"prefix": [
+"glass"
+],
+"root": "house",
+"suffix": []
+},
+"root": "house"
+},
+{
+"word": "opera house",
+"ipa": "[ˈɔpərə haʊs]",
+"zh": "歌剧院",
+"why": "house 是建筑，opera 是歌剧：专供演出歌剧的建筑，就是歌剧院。",
+"split": {
+"prefix": [
+"opera"
+],
+"root": "house",
+"suffix": []
+},
+"root": "house"
+},
+{
+"word": "warehouse",
+"ipa": "[ˈweəhaʊs]",
+"zh": "仓库；货栈",
+"why": "house 是建筑，ware 是货物：专供存放货物的建筑，就是仓库。",
+"split": {
+"prefix": [
+"ware"
+],
+"root": "house",
+"suffix": []
+},
+"root": "house"
+},
+{
+"word": "telephone booth",
+"ipa": "[ˈtelɪfəʊn- buːð]",
+"zh": "电话亭",
+"why": "booth 是小隔间，telephone 是电话：供人打电话的小隔间，就是电话亭。",
+"split": {
+"prefix": [
+"telephone"
+],
+"root": "booth",
+"suffix": []
+},
+"root": "booth"
+},
+{
+"word": "phone-booth",
+"ipa": "[fəʊn-buːð]",
+"zh": "公用电话间；电话亭",
+"why": "booth 是小隔间，phone 是电话：供人打电话的小隔间，就是公用电话间。",
+"split": {
+"prefix": [
+"phone"
+],
+"root": "booth",
+"suffix": []
+},
+"root": "booth"
+},
+{
+"word": "telephone-booth",
+"ipa": "[ˈtelɪfəʊn buːð]",
+"zh": "公用电话间；电话亭",
+"why": "booth 是小隔间，telephone 是电话：供人打电话的小隔间，就是电话亭。",
+"split": {
+"prefix": [
+"telephone"
+],
+"root": "booth",
+"suffix": []
+},
+"root": "booth"
+},
+{
+"word": "letter-box",
+"ipa": "[ˈletə(r)- bɔks]",
+"zh": "信箱",
+"why": "box 是盒子，letter 是信件：专供投放信件的盒子，就是信箱。",
+"split": {
+"prefix": [
+"letter"
+],
+"root": "box",
+"suffix": []
+},
+"root": "box"
+},
+{
+"word": "mailbox",
+"ipa": "[ˈmeɪlbɒks]",
+"zh": "邮箱；邮筒",
+"why": "box 是盒子，mail 是邮件：用来收取或投放邮件的盒子，就是邮箱。",
+"split": {
+"prefix": [
+"mail"
+],
+"root": "box",
+"suffix": []
+},
+"root": "box"
+},
+{
+"word": "pencil-box",
+"ipa": "[ˈpens(ə)l -bɔks]",
+"zh": "铅笔盒；文具盒",
+"why": "box 是盒子，pencil 是铅笔：用来装铅笔等文具的盒子，就是铅笔盒。",
+"split": {
+"prefix": [
+"pencil"
+],
+"root": "box",
+"suffix": []
+},
+"root": "box"
+},
+{
+"word": "postbox",
+"ipa": "[ˈpəʊstbɔks]",
+"zh": "邮筒；邮箱",
+"why": "box 是盒子，post 是邮件：供人投放待寄邮件的箱子，就是邮筒。",
+"split": {
+"prefix": [
+"post"
+],
+"root": "box",
+"suffix": []
+},
+"root": "box"
+},
+{
+"word": "baggage",
+"ipa": "[ˈbæɡɪdʒ]",
+"zh": "行李",
+"why": "bag 是袋子，双写末尾字母再加表示集合的后缀 age：出行的包袋统称行李。",
+"split": {
+"prefix": [],
+"root": "bagg",
+"suffix": [
+"age"
+]
+},
+"root": "bag"
+},
+{
+"word": "handbag",
+"ipa": "[ˈhændbæɡ]",
+"zh": "手提包",
+"why": "bag 是包，hand 是手：用手提着、装随身物品的包，就是手提包。",
+"split": {
+"prefix": [
+"hand"
+],
+"root": "bag",
+"suffix": []
+},
+"root": "bag"
+},
+{
+"word": "schoolbag",
+"ipa": "[ˈsku:lbæg]",
+"zh": "书包",
+"why": "bag 是包，school 是学校：上学时用来装书本文具的包，就是书包。",
+"split": {
+"prefix": [
+"school"
+],
+"root": "bag",
+"suffix": []
+},
+"root": "bag"
+}
+],
+"file": "r_20"
+}

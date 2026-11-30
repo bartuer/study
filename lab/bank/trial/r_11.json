@@ -1,0 +1,404 @@
+{
+"id": "r:11",
+"kind": "root",
+"name": "Speak and communicate",
+"name_zh": "言语交流",
+"cards": [
+{
+"word": "addicted",
+"ipa": "[əˈdɪktɪd]",
+"zh": "上瘾的；入迷的",
+"why": "dict 是说，ad 表示朝向，原指被判归某人，ed 表状态，引申为上瘾的。",
+"split": {
+"prefix": [
+"ad"
+],
+"root": "dict",
+"suffix": [
+"ed"
+]
+},
+"root": "dict"
+},
+{
+"word": "contradict",
+"ipa": "[kɔntrəˈdɪkt]",
+"zh": "反驳；与…矛盾",
+"why": "dict 是说，contra 表示相反，朝相反方向说，就是反驳。",
+"split": {
+"prefix": [
+"contra"
+],
+"root": "dict",
+"suffix": []
+},
+"root": "dict"
+},
+{
+"word": "contradictory",
+"ipa": "[ˌkɔntrəˈdiktəri]",
+"zh": "相互矛盾的",
+"why": "dict 是说，contra 表相反，ory 构成形容词，就是相互矛盾的。",
+"split": {
+"prefix": [
+"contra"
+],
+"root": "dict",
+"suffix": [
+"ory"
+]
+},
+"root": "dict"
+},
+{
+"word": "predict",
+"ipa": "[prɪˈdɪkt]",
+"zh": "预言；预报",
+"why": "dict 是说，pre 表示提前，把尚未发生的事提前说出，就是预言。",
+"split": {
+"prefix": [
+"pre"
+],
+"root": "dict",
+"suffix": []
+},
+"root": "dict"
+},
+{
+"word": "dictation",
+"ipa": "[dɪkˈteɪʃ(ə)n]",
+"zh": "听写；口述",
+"why": "dict 是说，ation 表示行为，一人说、另一人听着写，就是听写。",
+"split": {
+"prefix": [],
+"root": "dict",
+"suffix": [
+"ation"
+]
+},
+"root": "dic/dict"
+},
+{
+"word": "dictionary",
+"ipa": "[ˈdɪkʃənərɪ; (US) ˈdɪkʃənerɪ]",
+"zh": "词典；字典",
+"why": "dict 是说，ion 和 ary 构成名词，收录说话所用词语的书就是词典。",
+"split": {
+"prefix": [],
+"root": "dict",
+"suffix": [
+"ion",
+"ary"
+]
+},
+"root": "dic/dict"
+},
+{
+"word": "Indicate",
+"ipa": "[ˈɪndɪkeɪt]",
+"zh": "表明；暗示",
+"why": "dic 是说，in 表示朝向，ate 构成动词，朝某事作指示，就是表明。",
+"split": {
+"prefix": [
+"in"
+],
+"root": "dic",
+"suffix": [
+"ate"
+]
+},
+"root": "dic/dict"
+},
+{
+"word": "English-speaking",
+"ipa": "[ˈɪŋɡlɪʃ-spiːk]",
+"zh": "说英语的",
+"why": "speak 是说话，English 指英语，ing 表性质，合起来就是说英语的。",
+"split": {
+"prefix": [
+"english"
+],
+"root": "speak",
+"suffix": [
+"ing"
+]
+},
+"root": "spok/speak/spoke"
+},
+{
+"word": "loudspeaker",
+"ipa": "[laʊdˈspiːkə(r)]",
+"zh": "扬声器；喇叭",
+"why": "speak 是说话，loud 表示大声，er 指器物，让声音放大的就是扬声器。",
+"split": {
+"prefix": [
+"loud"
+],
+"root": "speak",
+"suffix": [
+"er"
+]
+},
+"root": "spok/speak/spoke"
+},
+{
+"word": "outspoken",
+"ipa": "[aʊtˈspəʊkən]",
+"zh": "直率的；坦诚的",
+"why": "spok 是说话，out 表示向外，en 表状态，把心里话说出来就是直率的。",
+"split": {
+"prefix": [
+"out"
+],
+"root": "spok",
+"suffix": [
+"en"
+]
+},
+"root": "spok/speak/spoke"
+},
+{
+"word": "speaker",
+"ipa": "[ˈspiːkə(r)]",
+"zh": "演讲者；扬声器",
+"why": "speak 是说话，er 表示人或器物，可以指演讲的人，也可以指扬声器。",
+"split": {
+"prefix": [],
+"root": "speak",
+"suffix": [
+"er"
+]
+},
+"root": "spok/speak/spoke"
+},
+{
+"word": "spoken",
+"ipa": "[ˈspəʊkən]",
+"zh": "口语的；口头的",
+"why": "spok 是说话，en 构成过去分词，指说出来而非写下来的，就是口头的。",
+"split": {
+"prefix": [],
+"root": "spok",
+"suffix": [
+"en"
+]
+},
+"root": "spok/speak/spoke"
+},
+{
+"word": "communicate",
+"ipa": "[kəˈmjuːnɪkeɪt]",
+"zh": "交流；传达",
+"why": "mun 是服务或礼物，com 表共同，ic、ate 构成动词，联想彼此传达。",
+"split": {
+"prefix": [
+"com"
+],
+"root": "mun",
+"suffix": [
+"ic",
+"ate"
+]
+},
+"root": "mun"
+},
+{
+"word": "communication",
+"ipa": "[kəmjuːnɪˈkeɪʃ(ə)n]",
+"zh": "交流；通信",
+"why": "mun 是服务或礼物，com 表共同，ic、ation 构成名词，联想交流。",
+"split": {
+"prefix": [
+"com"
+],
+"root": "mun",
+"suffix": [
+"ic",
+"ation"
+]
+},
+"root": "mun"
+},
+{
+"word": "communism",
+"ipa": "[ˈkɔmjʊnɪz(ə)m]",
+"zh": "共产主义",
+"why": "mun 是服务或礼物，com 表共同，ism 表主义，联想共同享有的共产主义。",
+"split": {
+"prefix": [
+"com"
+],
+"root": "mun",
+"suffix": [
+"ism"
+]
+},
+"root": "mun"
+},
+{
+"word": "communist",
+"ipa": "[ˈkɔmjuːnɪst]",
+"zh": "共产主义者",
+"why": "mun 是服务或礼物，com 表共同，ist 表信奉者，指共产主义者。",
+"split": {
+"prefix": [
+"com"
+],
+"root": "mun",
+"suffix": [
+"ist"
+]
+},
+"root": "mun"
+},
+{
+"word": "correspond",
+"ipa": "[kɔrɪˈspɔnd; (US) kɔːrəˈspɔnd]",
+"zh": "通信；一致；相当",
+"why": "spond 是承诺，cor 表相互，re 表回应，彼此回应引申为通信或一致。",
+"split": {
+"prefix": [
+"cor",
+"re"
+],
+"root": "spond",
+"suffix": []
+},
+"root": "spond/spons"
+},
+{
+"word": "respond",
+"ipa": "[rɪˈspekt]",
+"zh": "回答；回应",
+"why": "spond 是承诺，re 表示回，向对方作出回答或承诺，就是回应。",
+"split": {
+"prefix": [
+"re"
+],
+"root": "spond",
+"suffix": []
+},
+"root": "spond/spons"
+},
+{
+"word": "responsibility",
+"ipa": "[rɪspɔnsɪˈbɪlɪtɪ]",
+"zh": "责任；负责",
+"why": "spons 是承诺，re 表回应，ibil、ity 表性质，须回应承担的就是责任。",
+"split": {
+"prefix": [
+"re"
+],
+"root": "spons",
+"suffix": [
+"ibil",
+"ity"
+]
+},
+"root": "spond/spons"
+},
+{
+"word": "sponsor",
+"ipa": "[ˈspɔnsə(r)]",
+"zh": "赞助者；赞助商",
+"why": "spons 是承诺，or 表示人，承诺提供资金或支持的人，就是赞助者。",
+"split": {
+"prefix": [],
+"root": "spons",
+"suffix": [
+"or"
+]
+},
+"root": "spond/spons"
+},
+{
+"word": "agreement",
+"ipa": "[əˈɡriːmənt]",
+"zh": "同意；协议",
+"why": "agree 是意见相同，ment 构成名词，表示达成一致，也指形成的协议。",
+"split": {
+"prefix": [],
+"root": "agree",
+"suffix": [
+"ment"
+]
+},
+"root": "agree"
+},
+{
+"word": "disagree",
+"ipa": "[dɪsəˈɡriː]",
+"zh": "不同意；有分歧",
+"why": "agree 是意见相同，dis 表示否定，意见不相同，就是不同意。",
+"split": {
+"prefix": [
+"dis"
+],
+"root": "agree",
+"suffix": []
+},
+"root": "agree"
+},
+{
+"word": "disagreement",
+"ipa": "[dɪsəˈɡriːmənt]",
+"zh": "分歧；争论",
+"why": "agree 是意见相同，dis 表否定，ment 构成名词，指意见分歧。",
+"split": {
+"prefix": [
+"dis"
+],
+"root": "agree",
+"suffix": [
+"ment"
+]
+},
+"root": "agree"
+},
+{
+"word": "presentation",
+"ipa": "[prezənˈteɪʃ(ə)n; (US) priːzenˈteʃn]",
+"zh": "演示；演出",
+"why": "present 是展示，ation 表示行为，把内容展示给观众，就是演示或演出。",
+"split": {
+"prefix": [],
+"root": "present",
+"suffix": [
+"ation"
+]
+},
+"root": "present"
+},
+{
+"word": "represent",
+"ipa": "[reprɪˈzent]",
+"zh": "代表；象征",
+"why": "present 是展示，re 表示再次，把不在场的人或事物呈现出来，就是代表。",
+"split": {
+"prefix": [
+"re"
+],
+"root": "present",
+"suffix": []
+},
+"root": "present"
+},
+{
+"word": "representative",
+"ipa": "[reprɪˈzentətɪv]",
+"zh": "代表；典型人物",
+"why": "present 是展示，re 表再次，ative 构成名词，指代表他人出面的人。",
+"split": {
+"prefix": [
+"re"
+],
+"root": "present",
+"suffix": [
+"ative"
+]
+},
+"root": "present"
+}
+],
+"file": "r_11"
+}

@@ -1,0 +1,221 @@
+{
+"id": "r:9",
+"kind": "root",
+"name": "Come and become",
+"name_zh": "到来变化",
+"cards": [
+{
+"word": "adventure",
+"ipa": "[ədˈventʃə(r)]",
+"zh": "冒险；奇遇",
+"why": "vent 是来，ad 表示朝向：走向将来的未知，ure 构成名词，指冒险。",
+"split": {
+"prefix": [
+"ad"
+],
+"root": "vent",
+"suffix": [
+"ure"
+]
+},
+"root": "ven/vent"
+},
+{
+"word": "convenience",
+"ipa": "[kənˈviːnɪəns]",
+"zh": "便利；方便",
+"why": "ven 是来，con 表示一起：条件凑到一起来配合，ience 构成名词，指便利。",
+"split": {
+"prefix": [
+"con"
+],
+"root": "ven",
+"suffix": [
+"ience"
+]
+},
+"root": "ven/vent"
+},
+{
+"word": "convenient",
+"ipa": "[kənˈviːnɪənt]",
+"zh": "便利的；方便的",
+"why": "ven 是来，con 表示一起：条件凑到一起来配合，ient 表示方便的。",
+"split": {
+"prefix": [
+"con"
+],
+"root": "ven",
+"suffix": [
+"ient"
+]
+},
+"root": "ven/vent"
+},
+{
+"word": "conventional",
+"ipa": "[kənˈvenʃən(ə)l]",
+"zh": "依照惯例的；传统的",
+"why": "vent 是来，con 表示一起：众人走到一起形成约定，ion 加 al 表示依照惯例的。",
+"split": {
+"prefix": [
+"con"
+],
+"root": "vent",
+"suffix": [
+"ion",
+"al"
+]
+},
+"root": "ven/vent"
+},
+{
+"word": "event",
+"ipa": "[ ɪˈvent]",
+"zh": "事件；大事",
+"why": "vent 是来，e 表示向外：事情来到眼前、显现出来，就是事件。",
+"split": {
+"prefix": [
+"e"
+],
+"root": "vent",
+"suffix": []
+},
+"root": "ven/vent"
+},
+{
+"word": "eventually",
+"ipa": "[ɪˈventjʊəlɪ]",
+"zh": "最终；终于",
+"why": "vent 是来，e 表示向外：事情发展出结果，ual 加 ly 表示最终。",
+"split": {
+"prefix": [
+"e"
+],
+"root": "vent",
+"suffix": [
+"ual",
+"ly"
+]
+},
+"root": "ven/vent"
+},
+{
+"word": "invent",
+"ipa": "[ɪnˈvent]",
+"zh": "发明；创造",
+"why": "vent 是来，in 表示进入：走进探索而找到新事物，引申为发明。",
+"split": {
+"prefix": [
+"in"
+],
+"root": "vent",
+"suffix": []
+},
+"root": "ven/vent"
+},
+{
+"word": "invention",
+"ipa": "[ɪnˈvenʃ(ə)n]",
+"zh": "发明；创造",
+"why": "vent 是来，in 表示进入：探索中找到新事物，ion 构成名词，指发明。",
+"split": {
+"prefix": [
+"in"
+],
+"root": "vent",
+"suffix": [
+"ion"
+]
+},
+"root": "ven/vent"
+},
+{
+"word": "inventor",
+"ipa": "[ɪnˈventə(r)]",
+"zh": "发明者；创造者",
+"why": "vent 是来，in 表示进入：探索中找到新事物，or 表示人，就是发明者。",
+"split": {
+"prefix": [
+"in"
+],
+"root": "vent",
+"suffix": [
+"or"
+]
+},
+"root": "ven/vent"
+},
+{
+"word": "prevent",
+"ipa": "[prɪˈvent]",
+"zh": "防止；预防",
+"why": "vent 是来，pre 表示在前：抢在坏事到来之前阻止它，就是预防。",
+"split": {
+"prefix": [
+"pre"
+],
+"root": "vent",
+"suffix": []
+},
+"root": "ven/vent"
+},
+{
+"word": "become",
+"ipa": "[bɪˈkʌm]",
+"zh": "变得；成为",
+"why": "come 是来，be 加强变化的意味：来到一种新的状态，就是变得或成为。",
+"split": {
+"prefix": [
+"be"
+],
+"root": "come",
+"suffix": []
+},
+"root": "come"
+},
+{
+"word": "income",
+"ipa": "[ˈɪnkʌm]",
+"zh": "收入；所得",
+"why": "come 是来，in 表示向内：钱财流进来，进入自己口袋的就是收入。",
+"split": {
+"prefix": [
+"in"
+],
+"root": "come",
+"suffix": []
+},
+"root": "come"
+},
+{
+"word": "outcome",
+"ipa": "[ˈaʊtkʌm]",
+"zh": "结果；效果",
+"why": "come 是来，out 表示向外：事情发展后出来的东西，就是结果。",
+"split": {
+"prefix": [
+"out"
+],
+"root": "come",
+"suffix": []
+},
+"root": "come"
+},
+{
+"word": "overcome",
+"ipa": "[əʊvəˈkʌm]",
+"zh": "克服；战胜",
+"why": "come 是来，over 表示越过：越过障碍来到另一边，就是克服困难。",
+"split": {
+"prefix": [
+"over"
+],
+"root": "come",
+"suffix": []
+},
+"root": "come"
+}
+],
+"file": "r_9"
+}

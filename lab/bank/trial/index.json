@@ -1,0 +1,682 @@
+{
+"run": "20261130T022630Z",
+"sets": [
+{
+"file": "r_1",
+"id": "r:1",
+"kind": "root",
+"name": "Send and throw",
+"name_zh": "发送投掷",
+"n": 23,
+"first": [
+"admission",
+"admit",
+"commit",
+"commitment"
+],
+"root": [
+"ger/gest",
+"ject",
+"mail"
+]
+},
+{
+"file": "r_2",
+"id": "r:2",
+"kind": "root",
+"name": "Take and hold",
+"name_zh": "拿取持有",
+"n": 28,
+"first": [
+"accept",
+"caption",
+"concept",
+"except"
+],
+"root": [
+"cap/cip/cup/capt/ceiv/cept",
+"pris/prend/prehend/prehens",
+"sum/sumpt"
+]
+},
+{
+"file": "r_3",
+"id": "r:3",
+"kind": "root",
+"name": "Do and make",
+"name_zh": "行动制造",
+"n": 21,
+"first": [
+"action",
+"active",
+"activity",
+"actor"
+],
+"root": [
+"ag/act",
+"fac/fic/fact/fect"
+]
+},
+{
+"file": "r_4",
+"id": "r:4",
+"kind": "root",
+"name": "Work and use",
+"name_zh": "工作使用",
+"n": 25,
+"first": [
+"co-worker",
+"firework",
+"framework",
+"hardworking"
+],
+"root": [
+"oper",
+"ply/plic",
+"us/use/usu"
+]
+},
+{
+"file": "r_6",
+"id": "r:6",
+"kind": "root",
+"name": "Stand and remain",
+"name_zh": "站立存续",
+"n": 19,
+"first": [
+"circumstance",
+"constant",
+"constitution",
+"distance"
+],
+"root": [
+"ist/sist",
+"st/sta/sist/stat/stit/stitut"
+]
+},
+{
+"file": "r_7",
+"id": "r:7",
+"kind": "root",
+"name": "Sit, put and hang",
+"name_zh": "坐放悬置",
+"n": 24,
+"first": [
+"component",
+"composition",
+"deposit",
+"expose"
+],
+"root": [
+"pend/pens",
+"place",
+"pon/pos/posit"
+]
+},
+{
+"file": "r_9",
+"id": "r:9",
+"kind": "root",
+"name": "Come and become",
+"name_zh": "到来变化",
+"n": 14,
+"first": [
+"adventure",
+"convenience",
+"convenient",
+"conventional"
+],
+"root": [
+"come",
+"ven/vent"
+]
+},
+{
+"file": "r_11",
+"id": "r:11",
+"kind": "root",
+"name": "Speak and communicate",
+"name_zh": "言语交流",
+"n": 26,
+"first": [
+"addicted",
+"contradict",
+"contradictory",
+"predict"
+],
+"root": [
+"agree",
+"dic/dict",
+"dict"
+]
+},
+{
+"file": "r_13",
+"id": "r:13",
+"kind": "root",
+"name": "Know and investigate",
+"name_zh": "认知探究",
+"n": 22,
+"first": [
+"conscience",
+"science",
+"scientific",
+"scientist"
+],
+"root": [
+"leg/lig/lect",
+"memor",
+"per/peri/pert"
+]
+},
+{
+"file": "r_16",
+"id": "r:16",
+"kind": "root",
+"name": "Arrange and separate",
+"name_zh": "分合组织",
+"n": 26,
+"first": [
+"preparation",
+"prepare",
+"repair",
+"repairs"
+],
+"root": [
+"clud/clus",
+"organ",
+"par/pair"
+]
+},
+{
+"file": "r_17",
+"id": "r:17",
+"kind": "root",
+"name": "Time and endings",
+"name_zh": "时间终点",
+"n": 27,
+"first": [
+"birthday",
+"daily",
+"everyday",
+"holiday"
+],
+"root": [
+"dai/day",
+"end",
+"ever"
+]
+},
+{
+"file": "r_18",
+"id": "r:18",
+"kind": "root",
+"name": "Paths and positions",
+"name_zh": "路径方位",
+"n": 30,
+"first": [
+"alongside",
+"aside",
+"beside",
+"besides"
+],
+"root": [
+"line",
+"out",
+"side"
+]
+},
+{
+"file": "r_20",
+"id": "r:20",
+"kind": "root",
+"name": "Rooms and containers",
+"name_zh": "房屋容器",
+"n": 21,
+"first": [
+"bathroom",
+"bedroom",
+"classroom",
+"dining-room"
+],
+"root": [
+"bag",
+"booth",
+"box"
+]
+},
+{
+"file": "r_21",
+"id": "r:21",
+"kind": "root",
+"name": "People and identity",
+"name_zh": "人物身份",
+"n": 21,
+"first": [
+"businessman",
+"chairman",
+"fisherman",
+"Frenchman"
+],
+"root": [
+"man",
+"person",
+"woman"
+]
+},
+{
+"file": "r_25",
+"id": "r:25",
+"kind": "root",
+"name": "Numbers and quantity",
+"name_zh": "数字数量",
+"n": 25,
+"first": [
+"sixth",
+"sixty",
+"sixteen",
+"sixteenth"
+],
+"root": [
+"count",
+"eigh/eight",
+"equ"
+]
+},
+{
+"file": "r_26",
+"id": "r:26",
+"kind": "root",
+"name": "Ability and strength",
+"name_zh": "能力力量",
+"n": 18,
+"first": [
+"impossible",
+"possibility",
+"possible",
+"possibly"
+],
+"root": [
+"abl/abil/able",
+"courage",
+"fort"
+]
+},
+{
+"file": "r_30",
+"id": "r:30",
+"kind": "root",
+"name": "Science and energy",
+"name_zh": "科学能量",
+"n": 18,
+"first": [
+"electric",
+"electrical",
+"electricity",
+"electronic"
+],
+"root": [
+"chem",
+"electr/electron",
+"light"
+]
+},
+{
+"file": "r_32",
+"id": "r:32",
+"kind": "root",
+"name": "Trade and service",
+"name_zh": "商业服务",
+"n": 13,
+"first": [
+"deserve",
+"servant",
+"serve",
+"service"
+],
+"root": [
+"custom",
+"serv",
+"shop/shopp"
+]
+},
+{
+"file": "r_33",
+"id": "r:33",
+"kind": "root",
+"name": "Conflict and protection",
+"name_zh": "冲突防护",
+"n": 12,
+"first": [
+"defence",
+"defend",
+"offence",
+"detective"
+],
+"root": [
+"fenc/fend/fens",
+"liber",
+"teg/tect"
+]
+},
+{
+"file": "r_35",
+"id": "r:35",
+"kind": "root",
+"name": "Seek and strive",
+"name_zh": "意愿追求",
+"n": 15,
+"first": [
+"enquiry",
+"question",
+"request",
+"require"
+],
+"root": [
+"pet/peat/petit",
+"quer/ques/quir/quis/quest",
+"will"
+]
+},
+{
+"file": "t_abstract_0",
+"id": "t:abstract:0",
+"kind": "semantic",
+"name": "Thought and Understanding",
+"name_zh": "思考认知",
+"n": 24,
+"first": [
+"analysis",
+"belief",
+"believe",
+"caution"
+],
+"root": []
+},
+{
+"file": "t_abstract_1",
+"id": "t:abstract:1",
+"kind": "semantic",
+"name": "Structure and Organization",
+"name_zh": "结构组织",
+"n": 28,
+"first": [
+"balance",
+"basis",
+"cassettle",
+"category"
+],
+"root": []
+},
+{
+"file": "t_abstract_2",
+"id": "t:abstract:2",
+"kind": "semantic",
+"name": "Possibilities and Events",
+"name_zh": "可能事态",
+"n": 26,
+"first": [
+"affair",
+"against",
+"almost",
+"also"
+],
+"root": []
+},
+{
+"file": "t_art_0",
+"id": "t:art:0",
+"kind": "semantic",
+"name": "Visual and Literary Arts",
+"name_zh": "视觉与文学",
+"n": 20,
+"first": [
+"album",
+"architecture",
+"cartoon",
+"decorate"
+],
+"root": []
+},
+{
+"file": "t_art_1",
+"id": "t:art:1",
+"kind": "semantic",
+"name": "Music and Performance",
+"name_zh": "音乐与表演",
+"n": 21,
+"first": [
+"ballet",
+"band",
+"choir",
+"chorus"
+],
+"root": []
+},
+{
+"file": "t_communication_0",
+"id": "t:communication:0",
+"kind": "semantic",
+"name": "Language Building Blocks",
+"name_zh": "语言基础",
+"n": 22,
+"first": [
+"accent",
+"alphabet",
+"ambiguous",
+"comma"
+],
+"root": []
+},
+{
+"file": "t_communication_1",
+"id": "t:communication:1",
+"kind": "semantic",
+"name": "Voice and Storytelling",
+"name_zh": "口头表达",
+"n": 24,
+"first": [
+"aloud",
+"anecdote",
+"chant",
+"convey"
+],
+"root": []
+},
+{
+"file": "t_communication_3",
+"id": "t:communication:3",
+"kind": "semantic",
+"name": "Greetings and Reactions",
+"name_zh": "社交回应",
+"n": 20,
+"first": [
+"apologize",
+"apology",
+"blame",
+"bye"
+],
+"root": []
+},
+{
+"file": "t_communication_4",
+"id": "t:communication:4",
+"kind": "semantic",
+"name": "Influencing Others",
+"name_zh": "影响他人",
+"n": 14,
+"first": [
+"address",
+"advice",
+"advocate",
+"appeal"
+],
+"root": []
+},
+{
+"file": "t_feeling_0",
+"id": "t:feeling:0",
+"kind": "semantic",
+"name": "Joy and Comfort",
+"name_zh": "喜悦安心",
+"n": 19,
+"first": [
+"astonish",
+"calm",
+"Cheer up",
+"confident"
+],
+"root": []
+},
+{
+"file": "t_feeling_1",
+"id": "t:feeling:1",
+"kind": "semantic",
+"name": "Distress and Unease",
+"name_zh": "痛苦不安",
+"n": 32,
+"first": [
+"afraid",
+"alarm",
+"anger",
+"angry"
+],
+"root": []
+},
+{
+"file": "t_feeling_2",
+"id": "t:feeling:2",
+"kind": "semantic",
+"name": "Attraction and Aversion",
+"name_zh": "喜爱厌恶",
+"n": 25,
+"first": [
+"adore",
+"concern",
+"dear",
+"desire"
+],
+"root": []
+},
+{
+"file": "t_health_1",
+"id": "t:health:1",
+"kind": "semantic",
+"name": "Care and Health Habits",
+"name_zh": "医疗与习惯",
+"n": 20,
+"first": [
+"abortion",
+"ambulance",
+"bandage",
+"bath"
+],
+"root": []
+},
+{
+"file": "t_money_0",
+"id": "t:money:0",
+"kind": "semantic",
+"name": "Money and Wealth",
+"name_zh": "钱财与财富",
+"n": 29,
+"first": [
+"bank",
+"bank account",
+"bonus",
+"cash"
+],
+"root": []
+},
+{
+"file": "t_school_0",
+"id": "t:school:0",
+"kind": "semantic",
+"name": "Education Journey",
+"name_zh": "求学之路",
+"n": 16,
+"first": [
+"academic",
+"academy",
+"certificate",
+"college"
+],
+"root": []
+},
+{
+"file": "t_science_0",
+"id": "t:science:0",
+"kind": "semantic",
+"name": "Matter and Materials",
+"name_zh": "物质与材料",
+"n": 21,
+"first": [
+"acid",
+"aluminium",
+"atom",
+"carbon"
+],
+"root": []
+},
+{
+"file": "t_science_1",
+"id": "t:science:1",
+"kind": "semantic",
+"name": "Physics and Technology",
+"name_zh": "物理与科技",
+"n": 22,
+"first": [
+"digital",
+"friction",
+"gravity",
+"heat"
+],
+"root": []
+},
+{
+"file": "t_science_2",
+"id": "t:science:2",
+"kind": "semantic",
+"name": "Scientific Study and Measurement",
+"name_zh": "研究与测量",
+"n": 27,
+"first": [
+"angle",
+"bacterium",
+"biochemistry",
+"botany"
+],
+"root": []
+},
+{
+"file": "t_society_0",
+"id": "t:society:0",
+"kind": "semantic",
+"name": "Government & Institutions",
+"name_zh": "政府机构",
+"n": 20,
+"first": [
+"authority",
+"bureaucratic",
+"citizen",
+"Dynasty"
+],
+"root": []
+},
+{
+"file": "t_work_1",
+"id": "t:work:1",
+"kind": "semantic",
+"name": "Work and Business",
+"name_zh": "工作与经营",
+"n": 17,
+"first": [
+"administration",
+"brand",
+"business",
+"company"
+],
+"root": []
+}
+]
+}

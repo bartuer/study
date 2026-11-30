@@ -1,0 +1,297 @@
+{
+"id": "r:6",
+"kind": "root",
+"name": "Stand and remain",
+"name_zh": "站立存续",
+"cards": [
+{
+"word": "circumstance",
+"ipa": "[ˈsɜːkəmstəns]",
+"zh": "条件；环境；状况",
+"why": "st 是站立，circum 是周围：围在身边的各种情形，就是环境和状况。",
+"split": {
+"prefix": [
+"circum"
+],
+"root": "st",
+"suffix": [
+"ance"
+]
+},
+"root": "st/sta/sist/stat/stit/stitut"
+},
+{
+"word": "constant",
+"ipa": "[ˈkɔnstənt]",
+"zh": "不断的；经常的",
+"why": "st 是站立，con 表示共同：始终站在一起不改变，引申为不断的。",
+"split": {
+"prefix": [
+"con"
+],
+"root": "st",
+"suffix": [
+"ant"
+]
+},
+"root": "st/sta/sist/stat/stit/stitut"
+},
+{
+"word": "constitution",
+"ipa": "[kɔnstɪˈtjuːʃ(ə)n; (US) kɔnstəˈtuːʃən]",
+"zh": "宪法；章程；体质",
+"why": "stitut 是站立，con 是共同：共同确立的根本规则，就是宪法。",
+"split": {
+"prefix": [
+"con"
+],
+"root": "stitut",
+"suffix": [
+"ion"
+]
+},
+"root": "st/sta/sist/stat/stit/stitut"
+},
+{
+"word": "distance",
+"ipa": "[ˈdɪstəns]",
+"zh": "距离",
+"why": "st 是站立，di 是分开：两处分开站立，中间隔开的长度就是距离。",
+"split": {
+"prefix": [
+"di"
+],
+"root": "st",
+"suffix": [
+"ance"
+]
+},
+"root": "st/sta/sist/stat/stit/stitut"
+},
+{
+"word": "distant",
+"ipa": "[ˈdɪst(ə)nt]",
+"zh": "遥远的；疏远的",
+"why": "st 是站立，di 是分开：彼此分开站着，隔得很远就是遥远的。",
+"split": {
+"prefix": [
+"di"
+],
+"root": "st",
+"suffix": [
+"ant"
+]
+},
+"root": "st/sta/sist/stat/stit/stitut"
+},
+{
+"word": "instant",
+"ipa": "[ˈɪnst(ə)nt]",
+"zh": "瞬间；立即的",
+"why": "sta 是站立，in 是在面前：就站在眼前、迫在眉睫，引申为立即的。",
+"split": {
+"prefix": [
+"in"
+],
+"root": "sta",
+"suffix": [
+"nt"
+]
+},
+"root": "st/sta/sist/stat/stit/stitut"
+},
+{
+"word": "stable",
+"ipa": "[ˈsteɪb(ə)l]",
+"zh": "稳固的；稳定的",
+"why": "sta 是站立，ble 表示能够：能够站得住、不摇晃，就是稳固的。",
+"split": {
+"prefix": [],
+"root": "sta",
+"suffix": [
+"ble"
+]
+},
+"root": "st/sta/sist/stat/stit/stitut"
+},
+{
+"word": "station",
+"ipa": "[ˈsteɪʃ(ə)n]",
+"zh": "车站；站；电台",
+"why": "stat 是站立，ion 构成名词：供人停留、车辆停靠的地方就是车站。",
+"split": {
+"prefix": [],
+"root": "stat",
+"suffix": [
+"ion"
+]
+},
+"root": "st/sta/sist/stat/stit/stitut"
+},
+{
+"word": "status",
+"ipa": "[ˈsteɪtəs]",
+"zh": "地位；身份；状态",
+"why": "stat 是站立，us 是词尾：一个人站在社会中的位置，就是地位。",
+"split": {
+"prefix": [],
+"root": "stat",
+"suffix": [
+"us"
+]
+},
+"root": "st/sta/sist/stat/stit/stitut"
+},
+{
+"word": "substitute",
+"ipa": "[ˈsʌbstɪtjuːt]",
+"zh": "代替；取代",
+"why": "stit 是站立，sub 是在下面：先站在下面候补，再顶上别人的位置就是代替。",
+"split": {
+"prefix": [
+"sub"
+],
+"root": "stit",
+"suffix": [
+"ute"
+]
+},
+"root": "st/sta/sist/stat/stit/stitut"
+},
+{
+"word": "assist",
+"ipa": "[əˈsɪst]",
+"zh": "帮助；协助",
+"why": "sist 是站立，as 是朝向：站到别人身旁出力，就是帮助。",
+"split": {
+"prefix": [
+"as"
+],
+"root": "sist",
+"suffix": []
+},
+"root": "ist/sist"
+},
+{
+"word": "assistance",
+"ipa": "[əˈsɪst(ə)ns]",
+"zh": "帮助；援助；支持",
+"why": "sist 是站立，as 是朝向：站到身旁帮忙，ance 把这种帮助变成名词。",
+"split": {
+"prefix": [
+"as"
+],
+"root": "sist",
+"suffix": [
+"ance"
+]
+},
+"root": "ist/sist"
+},
+{
+"word": "assistant",
+"ipa": "[əˈsɪst(ə)nt]",
+"zh": "助手；助理",
+"why": "sist 是站立，as 是朝向：站在身旁帮忙，ant 指这样的人，就是助手。",
+"split": {
+"prefix": [
+"as"
+],
+"root": "sist",
+"suffix": [
+"ant"
+]
+},
+"root": "ist/sist"
+},
+{
+"word": "consist",
+"ipa": "[kənˈsɪst]",
+"zh": "由…组成；在于",
+"why": "sist 是站立，con 是共同：各部分共同站在一起，就组成了整体。",
+"split": {
+"prefix": [
+"con"
+],
+"root": "sist",
+"suffix": []
+},
+"root": "ist/sist"
+},
+{
+"word": "consistent",
+"ipa": "[kənˈsɪst(ə)nt]",
+"zh": "一致的；始终如一的",
+"why": "sist 是站立，con 是共同：前后都站在同一立场，就是一致的。",
+"split": {
+"prefix": [
+"con"
+],
+"root": "sist",
+"suffix": [
+"ent"
+]
+},
+"root": "ist/sist"
+},
+{
+"word": "exist",
+"ipa": "[ɪgˈzɪst]",
+"zh": "存在；生存",
+"why": "ist 是站立，ex 是向外：从背景中站出来、显现出来，就是存在。",
+"split": {
+"prefix": [
+"ex"
+],
+"root": "ist",
+"suffix": []
+},
+"root": "ist/sist"
+},
+{
+"word": "existence",
+"ipa": "[ɪɡˈzɪst(ə)ns]",
+"zh": "存在；生存",
+"why": "ist 是站立，ex 是向外：站出来显现，ence 把存在变成名词。",
+"split": {
+"prefix": [
+"ex"
+],
+"root": "ist",
+"suffix": [
+"ence"
+]
+},
+"root": "ist/sist"
+},
+{
+"word": "insist",
+"ipa": "[ɪnˈsɪst]",
+"zh": "坚持；坚决要求",
+"why": "sist 是站立，in 是在上面：站在自己的立场上不动摇，就是坚持。",
+"split": {
+"prefix": [
+"in"
+],
+"root": "sist",
+"suffix": []
+},
+"root": "ist/sist"
+},
+{
+"word": "resist",
+"ipa": "[rɪˈzɪst]",
+"zh": "抵抗；抵制",
+"why": "sist 是站立，re 表示反向：迎着对方站住、不让对方推进，就是抵抗。",
+"split": {
+"prefix": [
+"re"
+],
+"root": "sist",
+"suffix": []
+},
+"root": "ist/sist"
+}
+],
+"file": "r_6"
+}

@@ -1,0 +1,304 @@
+{
+"id": "r:21",
+"kind": "root",
+"name": "People and identity",
+"name_zh": "人物身份",
+"cards": [
+{
+"word": "businessman",
+"ipa": "[ˈbɪznɪsmæn]",
+"zh": "男商人；男企业家",
+"why": "man 是男人，business 是生意：做生意的男人，就是男商人。",
+"split": {
+"prefix": [
+"business"
+],
+"root": "man",
+"suffix": []
+},
+"root": "man"
+},
+{
+"word": "chairman",
+"ipa": "[ˈtʃeəmən]",
+"zh": "主席；会长；议长",
+"why": "man 是人，chair 指主席的席位：坐在主持席位上的人，就是主席。",
+"split": {
+"prefix": [
+"chair"
+],
+"root": "man",
+"suffix": []
+},
+"root": "man"
+},
+{
+"word": "fisherman",
+"ipa": "[ˈfɪʃəmən]",
+"zh": "渔民；钓鱼者",
+"why": "man 是人，fisher 指捕鱼者：合起来指以捕鱼为生或钓鱼的人。",
+"split": {
+"prefix": [
+"fisher"
+],
+"root": "man",
+"suffix": []
+},
+"root": "man"
+},
+{
+"word": "Frenchman",
+"ipa": "[ˈfrentʃmən]",
+"zh": "法国男人",
+"why": "man 是男人，French 表示法国的：合起来就是法国男人。",
+"split": {
+"prefix": [
+"French"
+],
+"root": "man",
+"suffix": []
+},
+"root": "man"
+},
+{
+"word": "gentleman",
+"ipa": "[ˈdʒent(ə)lmən]",
+"zh": "绅士；先生",
+"why": "man 是男人，gentle 表示温和有礼的：举止有教养的男人，就是绅士。",
+"split": {
+"prefix": [
+"gentle"
+],
+"root": "man",
+"suffix": []
+},
+"root": "man"
+},
+{
+"word": "policeman",
+"ipa": "[pəˈliːsmən]",
+"zh": "男警察",
+"why": "man 是男人，police 指警察：从事警察工作的男性，就是男警察。",
+"split": {
+"prefix": [
+"police"
+],
+"root": "man",
+"suffix": []
+},
+"root": "man"
+},
+{
+"word": "postman",
+"ipa": "[ˈpəʊstmən]",
+"zh": "邮递员",
+"why": "man 是人，post 指邮政：负责把邮件送到各家各户的人，就是邮递员。",
+"split": {
+"prefix": [
+"post"
+],
+"root": "man",
+"suffix": []
+},
+"root": "man"
+},
+{
+"word": "salesman",
+"ipa": "[ˈseɪlzmən]",
+"zh": "男售货员；男推销员",
+"why": "man 是男人，sales 指销售：负责卖东西的男性，就是男售货员。",
+"split": {
+"prefix": [
+"sales"
+],
+"root": "man",
+"suffix": []
+},
+"root": "man"
+},
+{
+"word": "seaman",
+"ipa": "[ˈsiːmən]",
+"zh": "水手；海员",
+"why": "man 是人，sea 是大海：在海上船只工作的人，就是水手或海员。",
+"split": {
+"prefix": [
+"sea"
+],
+"root": "man",
+"suffix": []
+},
+"root": "man"
+},
+{
+"word": "snowman",
+"ipa": "[ˈsnəʊmæn]",
+"zh": "雪人",
+"why": "man 是人，snow 是雪：用雪堆成人的模样，做出来的就是雪人。",
+"split": {
+"prefix": [
+"snow"
+],
+"root": "man",
+"suffix": []
+},
+"root": "man"
+},
+{
+"word": "spokesman",
+"ipa": "[ˈspəʊkən mæn]",
+"zh": "发言人",
+"why": "man 是人，spokes 在这里表示代言：代表某方说话的人，就是发言人。",
+"split": {
+"prefix": [
+"spokes"
+],
+"root": "man",
+"suffix": []
+},
+"root": "man"
+},
+{
+"word": "statesman",
+"ipa": "[ˈsteɪtsmən]",
+"zh": "政治家",
+"why": "man 是人，states 与国家事务有关：善于治理国家的人，就是政治家。",
+"split": {
+"prefix": [
+"states"
+],
+"root": "man",
+"suffix": []
+},
+"root": "man"
+},
+{
+"word": "superman",
+"ipa": "[ˈsuːpəman]",
+"zh": "超人",
+"why": "man 是人，super 表示超越：能力超越普通人的人物，就是超人。",
+"split": {
+"prefix": [
+"super"
+],
+"root": "man",
+"suffix": []
+},
+"root": "man"
+},
+{
+"word": "walkman",
+"ipa": "[ˈwɔːkmən]",
+"zh": "随身听",
+"why": "man 是人，walk 是行走：这个品牌名让人联想边走边听，指随身听。",
+"split": {
+"prefix": [
+"walk"
+],
+"root": "man",
+"suffix": []
+},
+"root": "man"
+},
+{
+"word": "weatherman",
+"ipa": "[ˈweath·er·man]",
+"zh": "天气预报员；气象员",
+"why": "man 是人，weather 是天气：专门向大家预报天气的人，就是天气预报员。",
+"split": {
+"prefix": [
+"weather"
+],
+"root": "man",
+"suffix": []
+},
+"root": "man"
+},
+{
+"word": "businesswoman",
+"ipa": "[ˈbɪznɪswʊmæn]",
+"zh": "女商人；女企业家",
+"why": "woman 是女人，business 是生意：做生意的女人，就是女商人。",
+"split": {
+"prefix": [
+"business"
+],
+"root": "woman",
+"suffix": []
+},
+"root": "woman"
+},
+{
+"word": "chairwoman",
+"ipa": "[ˈtʃɛəˌwumən]",
+"zh": "女主席；女会长",
+"why": "woman 是女人，chair 指主席席位：担任主席的女性，就是女主席。",
+"split": {
+"prefix": [
+"chair"
+],
+"root": "woman",
+"suffix": []
+},
+"root": "woman"
+},
+{
+"word": "saleswoman",
+"ipa": "[seɪlz‚wʊmən]",
+"zh": "女售货员；女推销员",
+"why": "woman 是女人，sales 指销售：负责卖东西的女性，就是女售货员。",
+"split": {
+"prefix": [
+"sales"
+],
+"root": "woman",
+"suffix": []
+},
+"root": "woman"
+},
+{
+"word": "personal",
+"ipa": "[ˈpɜːsən(ə)l]",
+"zh": "个人的；私人的",
+"why": "person 是人，al 表示与之有关的：与某个人有关的，就是个人的或私人的。",
+"split": {
+"prefix": [],
+"root": "person",
+"suffix": [
+"al"
+]
+},
+"root": "person"
+},
+{
+"word": "personnel",
+"ipa": "[pɜːsəˈnel]",
+"zh": "全体人员；职员",
+"why": "person 是人，加词尾 nel 构成集合名词：把工作人员作为整体，指全体人员。",
+"split": {
+"prefix": [],
+"root": "person",
+"suffix": [
+"nel"
+]
+},
+"root": "person"
+},
+{
+"word": "personally",
+"ipa": "[ˈpɜːsənəlɪ]",
+"zh": "就个人而言；亲自",
+"why": "person 是人，al 构成个人的，ly 变副词：表示就个人而言，也表示亲自。",
+"split": {
+"prefix": [],
+"root": "person",
+"suffix": [
+"al",
+"ly"
+]
+},
+"root": "person"
+}
+],
+"file": "r_21"
+}

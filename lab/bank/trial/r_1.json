@@ -1,0 +1,348 @@
+{
+"id": "r:1",
+"kind": "root",
+"name": "Send and throw",
+"name_zh": "发送投掷",
+"cards": [
+{
+"word": "admission",
+"ipa": "[ədˈmɪʃ(ə)n]",
+"zh": "准入；接纳",
+"why": "miss 是送，ad 表示朝向：把人迎送进门，ion 表名词，就是准入。",
+"split": {
+"prefix": [
+"ad"
+],
+"root": "miss",
+"suffix": [
+"ion"
+]
+},
+"root": "mit/miss"
+},
+{
+"word": "admit",
+"ipa": "[ədˈmɪt]",
+"zh": "承认；准许进入",
+"why": "mit 是送，ad 表示朝向：让人进入，也像让事实进入心中，表示承认。",
+"split": {
+"prefix": [
+"ad"
+],
+"root": "mit",
+"suffix": []
+},
+"root": "mit/miss"
+},
+{
+"word": "commit",
+"ipa": "[kəˈmɪt]",
+"zh": "犯下；承诺",
+"why": "mit 是送，com 表示一起：把自己整个送入某种行动，就可能是犯下罪错。",
+"split": {
+"prefix": [
+"com"
+],
+"root": "mit",
+"suffix": []
+},
+"root": "mit/miss"
+},
+{
+"word": "commitment",
+"ipa": "[kəˈmɪtmənt]",
+"zh": "承诺；投入；承担",
+"why": "mit 是送，com 表示一起：把自己交付进去，ment 表名词，就是承诺或投入。",
+"split": {
+"prefix": [
+"com"
+],
+"root": "mit",
+"suffix": [
+"ment"
+]
+},
+"root": "mit/miss"
+},
+{
+"word": "committee",
+"ipa": "[kəˈmɪtɪ]",
+"zh": "委员会",
+"why": "mitt 是送，com 表示一起：把事务交给一群受托的人，这群人就是委员会。",
+"split": {
+"prefix": [
+"com"
+],
+"root": "mitt",
+"suffix": [
+"ee"
+]
+},
+"root": "mit/miss"
+},
+{
+"word": "compromise",
+"ipa": "[ˈkɔmprəmaɪz]",
+"zh": "妥协；折中",
+"why": "mis 是送，com 是一起，pro 是向前：双方共同送出承诺，引申为妥协。",
+"split": {
+"prefix": [
+"com",
+"pro"
+],
+"root": "mis",
+"suffix": [
+"e"
+]
+},
+"root": "mit/miss"
+},
+{
+"word": "dismiss",
+"ipa": "[dɪsˈmɪs]",
+"zh": "解雇；解散；不予理会",
+"why": "miss 是送，dis 表示分开：把人送走、不再留用，就是遣散或解雇。",
+"split": {
+"prefix": [
+"dis"
+],
+"root": "miss",
+"suffix": []
+},
+"root": "mit/miss"
+},
+{
+"word": "missile",
+"ipa": "[ˈmɪsaɪl]",
+"zh": "导弹",
+"why": "miss 是送，ile 表示可被这样处理的：能被发送出去的武器，就是导弹。",
+"split": {
+"prefix": [],
+"root": "miss",
+"suffix": [
+"ile"
+]
+},
+"root": "mit/miss"
+},
+{
+"word": "permission",
+"ipa": "[pəˈmɪʃ(ə)n]",
+"zh": "允许；许可",
+"why": "miss 是送，per 表示通过：让事情顺利通过，ion 表名词，就是许可。",
+"split": {
+"prefix": [
+"per"
+],
+"root": "miss",
+"suffix": [
+"ion"
+]
+},
+"root": "mit/miss"
+},
+{
+"word": "permit",
+"ipa": "[pəˈmɪt]",
+"zh": "允许；许可证",
+"why": "mit 是送，per 表示通过：让人或事情被送过关口，就是允许。",
+"split": {
+"prefix": [
+"per"
+],
+"root": "mit",
+"suffix": []
+},
+"root": "mit/miss"
+},
+{
+"word": "promise",
+"ipa": "[ˈprɔmɪs]",
+"zh": "承诺；答应",
+"why": "mis 是送，pro 表示向前：提前把保证的话送出去，就是作出承诺。",
+"split": {
+"prefix": [
+"pro"
+],
+"root": "mis",
+"suffix": [
+"e"
+]
+},
+"root": "mit/miss"
+},
+{
+"word": "submit",
+"ipa": "[səbˈmɪt]",
+"zh": "提交；屈服",
+"why": "mit 是送，sub 表示在下：从下位把文件送给上级，就是提交。",
+"split": {
+"prefix": [
+"sub"
+],
+"root": "mit",
+"suffix": []
+},
+"root": "mit/miss"
+},
+{
+"word": "object",
+"ipa": "[ˈɔbdʒɪkt]",
+"zh": "物体；对象；宾语",
+"why": "ject 是扔，ob 表示在面前：扔放在眼前供人观察的东西，就是物体或对象。",
+"split": {
+"prefix": [
+"ob"
+],
+"root": "ject",
+"suffix": []
+},
+"root": "ject"
+},
+{
+"word": "project",
+"ipa": "[ˈprɔdʒekt]",
+"zh": "项目；工程；计划",
+"why": "ject 是扔，pro 表示向前：把设想向未来投出去，形成要开展的项目或工程。",
+"split": {
+"prefix": [
+"pro"
+],
+"root": "ject",
+"suffix": []
+},
+"root": "ject"
+},
+{
+"word": "reject",
+"ipa": "[rɪˈdʒekt]",
+"zh": "拒绝；不接受",
+"why": "ject 是扔，re 表示往回：把递来的东西扔回去、不肯收下，就是拒绝。",
+"split": {
+"prefix": [
+"re"
+],
+"root": "ject",
+"suffix": []
+},
+"root": "ject"
+},
+{
+"word": "subject",
+"ipa": "[ˈsʌbdʒɪkt]",
+"zh": "主题；学科；主语",
+"why": "ject 是扔，sub 表示在下面：放在讨论之下的是主题，放在研究之下的是学科。",
+"split": {
+"prefix": [
+"sub"
+],
+"root": "ject",
+"suffix": []
+},
+"root": "ject"
+},
+{
+"word": "subjective",
+"ipa": "[səbˈdʒektɪv]",
+"zh": "主观的",
+"why": "ject 是扔，sub 表示在下：可联想判断放在自我支配之下，ive 表示主观的。",
+"split": {
+"prefix": [
+"sub"
+],
+"root": "ject",
+"suffix": [
+"ive"
+]
+},
+"root": "ject"
+},
+{
+"word": "digest",
+"ipa": "[dɪˈdʒest, daɪˈdʒest]",
+"zh": "消化；领会",
+"why": "gest 是搬运，di 表示分开：把食物分开运送处理，就是消化，也比喻领会知识。",
+"split": {
+"prefix": [
+"di"
+],
+"root": "gest",
+"suffix": []
+},
+"root": "ger/gest"
+},
+{
+"word": "suggest",
+"ipa": "[səˈdʒest; (US) səɡˈdʒest]",
+"zh": "建议；暗示",
+"why": "gest 是搬运，sug 表示从下面：把想法从下面托上来供人考虑，就是建议。",
+"split": {
+"prefix": [
+"sug"
+],
+"root": "gest",
+"suffix": []
+},
+"root": "ger/gest"
+},
+{
+"word": "suggestion",
+"ipa": "[səˈdʒestʃ(ə)n]",
+"zh": "建议；暗示",
+"why": "gest 是搬运，sug 表示从下面：把想法托上来，ion 表名词，就是建议。",
+"split": {
+"prefix": [
+"sug"
+],
+"root": "gest",
+"suffix": [
+"ion"
+]
+},
+"root": "ger/gest"
+},
+{
+"word": "airmail",
+"ipa": "[ˈeəmeɪl]",
+"zh": "航空邮件",
+"why": "mail 是邮件，air 表示航空：通过飞机运送的邮件，就是航空邮件。",
+"split": {
+"prefix": [
+"air"
+],
+"root": "mail",
+"suffix": []
+},
+"root": "mail"
+},
+{
+"word": "e-mail",
+"ipa": "[iː- meɪl]",
+"zh": "电子邮件",
+"why": "mail 是邮件，e 代表电子：不用纸张而通过电子网络发送的信，就是电子邮件。",
+"split": {
+"prefix": [
+"e"
+],
+"root": "mail",
+"suffix": []
+},
+"root": "mail"
+},
+{
+"word": "junk mail",
+"ipa": "[dʒʌŋk meɪl]",
+"zh": "垃圾邮件",
+"why": "mail 是邮件，junk 表示无用的东西：塞进邮箱却不想收到的广告，就是垃圾邮件。",
+"split": {
+"prefix": [
+"junk"
+],
+"root": "mail",
+"suffix": []
+},
+"root": "mail"
+}
+],
+"file": "r_1"
+}

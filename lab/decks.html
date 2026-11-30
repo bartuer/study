@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卡片组 · 目录</title>
+<!-- owner 11-30 03:15Z (translated): "these cards have no links, so I can't jump straight to a card set and use it".
+     The index of generated sets (lab/bank/trial/index.json): one tap opens deck.html?set=<file>; a search box filters
+     by English word, Chinese name or root.  Style: lab/cards.css palette (R-STUDY-STYLE). -->
+<link rel="icon" type="image/png" href="icon/rootcards-180.png">
+<link rel="stylesheet" href="icons.css">
+<link rel="stylesheet" href="cards.css">
+<style>
+html, body { height: auto; } #wrap { max-width: 40rem; margin: 0 auto; padding: max(.7rem, env(safe-area-inset-top)) .9rem 2rem; }
+#q { width: 100%; font: inherit; font-size: 1rem; padding: .55rem .9rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); margin: .5rem 0 .2rem; }
+h2 { font-size: .8rem; color: var(--mute); font-weight: 600; margin: 1rem 0 .3rem; letter-spacing: .05em; }
+a.set { display: block; text-decoration: none; color: inherit; background: var(--card); border-radius: .9rem; padding: .65rem .9rem; margin: .4rem 0;
+  box-shadow: 0 1px 2px #0000000d, 0 4px 14px #00000010; }
+a.set:active { transform: scale(.99); }
+a.set .n { font-weight: 700; font-size: 1.05rem; } a.set .c { color: var(--mute); font-size: .78rem; margin-left: .4rem; }
+a.set .w { color: var(--mute); font-size: .78rem; margin-top: .15rem; } a.set .w b { color: var(--accent); font-weight: 600; }
+#none { color: var(--mute); font-size: .85rem; }
+</style>
+<div id="wrap">
+<header><h1>卡片组 <span class="sub" id="sub"></span></h1></header>
+<input id="q" type="search" placeholder="搜单词、中文或词根" autocomplete="off" autocapitalize="off">
+<div id="list"></div><p id="none" hidden>没有找到</p>
+</div>
+<script type="module">
+const $ = id => document.getElementById(id);
+const IX = (await (await fetch("bank/trial/index.json")).json()).sets;
+const full = await Promise.all(IX.map(s => fetch(`bank/trial/${s.file}.json`).then(r => r.json())));
+const words = full.map(d => d.cards.map(c => ({ w: c.word.toLowerCase(), zh: c.zh, root: (c.root || c.split?.root || "").toLowerCase() })));
+$("sub").textContent = `· ${IX.length} 套 · ${words.flat().length} 词`;
+function render(q) {
+  q = q.trim().toLowerCase(); const out = []; let last = "";
+  IX.forEach((s, i) => {
+    let hit = [];
+    if (q) { hit = words[i].filter(x => x.w.startsWith(q) || x.zh.includes(q) || x.root.split("/").some(r => r && r.startsWith(q))).map(x => x.w);
+      if (!hit.length && !(s.name_zh || "").includes(q) && !s.name.toLowerCase().includes(q)) return; }
+    const grp = s.kind === "root" ? "词根组" : "主题组";
+    if (grp !== last) { const h = document.createElement("h2"); h.textContent = grp; out.push(h); last = grp; }
+    const a = document.createElement("a"); a.className = "set"; a.href = `deck.html?set=${s.file}`;
+    a.innerHTML = `<span class="n"></span><span class="c"></span><div class="w"></div>`;
+    a.querySelector(".n").textContent = s.name_zh || s.name; a.querySelector(".c").textContent = `${s.n} 词`;
+    const sample = hit.length ? hit.slice(0, 6) : s.first; const wEl = a.querySelector(".w");
+    wEl.append(...sample.flatMap((w, j) => { const e = document.createElement(hit.length ? "b" : "span"); e.textContent = w; return j ? [" · ", e] : [e]; }));
+    if (s.root.length && !hit.length) wEl.append(`　词根 ${s.root.join(" / ")}`);
+    out.push(a);
+  });
+  $("list").replaceChildren(...out); $("none").hidden = out.length > 0;
+}
+$("q").addEventListener("input", e => render(e.target.value)); render("");
+window.__decks = { sets: IX.length, words: words.flat().length };
+</script>
