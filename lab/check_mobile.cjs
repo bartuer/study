@@ -14,7 +14,7 @@ const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? proces
 const BASE = arg('--base', 'http://127.0.0.1:8088');
 const SKIP = new Set(['index.html']);                     // plain link list
 const pages = (arg('--only') ? arg('--only').split(',') : fs.readdirSync(__dirname).filter(f => f.endsWith('.html') && !SKIP.has(f))).sort();
-const VIEWS = [[375, 667, true], [390, 844, true], [375, 560, true], [820, 1180, true], [1180, 820, true]];
+const VIEWS = [[375, 667, true], [390, 844, true], [375, 560, true], [820, 1180, true], [1180, 820, true], [1024, 1366, true]];   // + iPad Pro 12.9" (owner 03:12Z screenshot)
 
 (async () => {
   const b = await chromium.launch({ ...(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {}),
