@@ -24,6 +24,13 @@ study has exactly one branch, `main` (renamed from master by c16_chhk_lark at th
 match GitHub's default).  This is the study instance of cluster R-MASTER-ONLY ("one branch"); the name is `main`.
 The data repo yqe (ADO) keeps `master`.  Tasks target `study@main`.
 
+## R-STUDY-MOBILE -- every lab page fits iPhone AND iPad (HARD RULE)
+
+:USER_VERBATIM_2026-11-30 (translated): "Also note: all our web apps may run on iPad and iPhone, so adapt them well."
+Observable: `node lab/check_mobile.cjs --only <page>.html` exits 0 (375x667, 390x844, 375x560, 820x1180, 1180x820: no
+sideways scroll, no element past the edge, no button over text, inputs >= 16px, no page errors) before a lab page is
+pushed.  See `fix.archive/08.mobile.fit.md`.
+
 ---
 
 # cluster — 31 dev boxes, 3 regions, one ssh fleet. Repo contract.
