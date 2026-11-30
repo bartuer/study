@@ -14,7 +14,9 @@ const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? proces
 const BASE = arg('--base', 'http://127.0.0.1:8088') + '/lab/';
 const LAB = __dirname;
 const ALL = fs.readdirSync(LAB).filter(f => f.endsWith('.html') && /clip\.js/.test(fs.readFileSync(path.join(LAB, f), 'utf8')));
-const pages = (arg('--only', '') || ALL.join(',')).split(',').filter(Boolean);
+// --all-decks (plan 05 C.5, the G2 test tool): every page of data/decks.json (deck.html?set=, scenes.html?set=, d/<file>.html ...)
+const DECKS = process.argv.includes('--all-decks') ? JSON.parse(fs.readFileSync(path.join(LAB, '..', 'data', 'decks.json'), 'utf8')).decks.map(d => d.page) : null;
+const pages = DECKS || (arg('--only', '') || ALL.join(',')).split(',').filter(Boolean);
 (async () => {
   const b = await chromium.launch({ ...(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {}),
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
@@ -31,7 +33,7 @@ const pages = (arg('--only', '') || ALL.join(',')).split(',').filter(Boolean);
     });
     const t0 = Date.now(); let err = null;
     try {
-      await p.goto(BASE + pg.replace(/:(.*)$/, '?$1'), { waitUntil: 'load', timeout: 60000 });
+      await p.goto(BASE + (pg.includes('?') ? pg : pg.replace(/:(.*)$/, '?$1')), { waitUntil: 'load', timeout: 60000 });
       await p.waitForFunction(() => window.clip && window.clip.__hooked, null, { timeout: 30000 });
       await p.waitForTimeout(2500);                                   // scene / data load
       await p.waitForFunction(() => !document.querySelector('.loadbar:not([hidden])') || document.querySelector('.loadbar').offsetParent === null, null, { timeout: 90000 }).catch(() => {});
@@ -67,7 +69,7 @@ const pages = (arg('--only', '') || ALL.join(',')).split(',').filter(Boolean);
     const skipped = !err && !r.err && r.checked === 0;
     const ok = !err && !r.err && r.miss.length === 0 && !skipped;
     if (!ok && !skipped) bad++;
-    if (r.miss.length) fs.writeFileSync(`/tmp/check_audio.${pg.replace(/\.html.*$/, '').replace(/[^a-z0-9]/gi, '_')}.json`, JSON.stringify(r.miss, null, 0));
+    if (r.miss.length) fs.writeFileSync(`/tmp/check_audio.${pg.replace(/\.html(\?(set|p)=)?/, '_').replace(/[^a-z0-9]/gi, '_')}.json`, JSON.stringify(r.miss, null, 0));
     const row = { ok, skipped, page: pg, checked: r.checked, spoken: r.spoken, labels: r.labels, missing: r.miss.length, sample: r.miss.slice(0, 6), ms: Date.now() - t0, error: err || r.err || null };
     rows.push(row); console.log(JSON.stringify(row));
     await p.close();

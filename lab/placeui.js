@@ -19,6 +19,7 @@ export function placeUI({ THREE, renderer, scene, cam, ctl, root, words, intro, 
   ring.rotation.x = Math.PI / 2; ring.visible = false; scene.add(ring);
   let glide = null;
   function focus(w) {
+    if (!w.obj.children.length && !w.obj.isMesh) { ring.visible = false; return; }   // chip-only word: no place in the scene
     const b = new THREE.Box3().setFromObject(w.obj), c = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3());
     ring.position.set(c.x, b.min.y + .03 * unit, c.z); ring.scale.setScalar(Math.max(.6, Math.max(sz.x, sz.z) / unit * 1.3)); ring.visible = true;
     const dir = cam.position.clone().sub(ctl.target).normalize(), dist = Math.max(2.4 * unit, sz.length() * 2.2);
@@ -78,7 +79,7 @@ export function placeUI({ THREE, renderer, scene, cam, ctl, root, words, intro, 
   }
   $("w").style.pointerEvents = "auto"; $("w").style.cursor = "pointer";
   $("w").addEventListener("click", () => { if (quiz && quiz.i >= 0 && quiz.i < quiz.list.length) { sayEn(quiz.list[quiz.i].word); quiz.rec?.replay(); arm(); } });
-  $("quizB").onclick = () => { window.clip?.unlock(); const uniq = [...new Map(words.map(w => [w.obj, w])).values()].sort(() => Math.random() - .5).slice(0, 8);
+  $("quizB").onclick = () => { window.clip?.unlock(); const uniq = [...new Map(words.filter(w => w.obj.children.length || w.obj.isMesh).map(w => [w.obj, w])).values()]   // plan 05 C.2: a chip-only word (empty group) is not asked.sort(() => Math.random() - .5).slice(0, 8);
     quiz = { list: uniq, i: -1, ok: 0 }; $("hint").textContent = "小测：听英文，在场景里点出那个东西"; nextQ(); };
   $("introB").onclick = () => { window.clip?.unlock(); let sh = document.getElementById("introSheet");
     if (!sh) { sh = document.createElement("div"); sh.id = "introSheet"; sh.innerHTML = '<div class="box"><b>这个场景</b><span></span></div>'; sh.onclick = () => { sh.hidden = true; window.clip?.stop(); }; document.body.append(sh); }

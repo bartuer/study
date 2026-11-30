@@ -1,0 +1,177 @@
+{
+ "image": "p_farm_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:farm:0",
+ "prompt": "A children's picture-book farm seen straight from the front in a flat frontal view with no perspective, with separate buildings across the top, animals and people across the middle, and plants and small objects across the bottom, all clearly separated without overlap and with no text, letters or numbers.. It shows: One golden woven beehive at the bottom left.; One low, single-story bungalow with a porch at the upper left.; One fluffy yellow chick at the middle left.; One brown hen beside the chick, clearly separated.; One freestanding tall brick chimney at the upper center.; One colorful rooster with a large red comb at center.; One yellow corn cob with peeled green husks below center.; One small stone cottage with a thatched roof at upper right.; One cotton plant bearing fluffy white bolls at the bottom right.; One black-and-white cow at the middle right.; One cowboy wearing a broad hat and chaps, left of center.; One small dam spanning a narrow stream at the far right.; One isolated mound of loose brown dirt near the bottom center.; One white duck with an orange bill at the lower left.; One farmer wearing overalls and holding a pitchfork, right of center.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "beehive",
+   "draw": "One golden woven beehive at the bottom left.",
+   "box": [
+    0.008,
+    0.7,
+    0.165,
+    0.905
+   ]
+  },
+  {
+   "word": "bungalow",
+   "draw": "One low, single-story bungalow with a porch at the upper left.",
+   "box": [
+    0.045,
+    0.1,
+    0.43,
+    0.295
+   ]
+  },
+  {
+   "word": "chick",
+   "draw": "One fluffy yellow chick at the middle left.",
+   "box": [
+    0.03,
+    0.508,
+    0.118,
+    0.618
+   ]
+  },
+  {
+   "word": "chicken",
+   "draw": "One brown hen beside the chick, clearly separated.",
+   "box": [
+    0.137,
+    0.433,
+    0.262,
+    0.62
+   ]
+  },
+  {
+   "word": "chimney",
+   "draw": "One freestanding tall brick chimney at the upper center.",
+   "box": [
+    0.488,
+    0.042,
+    0.58,
+    0.292
+   ]
+  },
+  {
+   "word": "cock",
+   "draw": "One colorful rooster with a large red comb at center.",
+   "box": [
+    0.442,
+    0.39,
+    0.603,
+    0.625
+   ]
+  },
+  {
+   "word": "corn",
+   "draw": "One yellow corn cob with peeled green husks below center.",
+   "box": [
+    0.325,
+    0.69,
+    0.465,
+    0.908
+   ]
+  },
+  {
+   "word": "cottage",
+   "draw": "One small stone cottage with a thatched roof at upper right.",
+   "box": [
+    0.645,
+    0.075,
+    0.975,
+    0.292
+   ]
+  },
+  {
+   "word": "cotton",
+   "draw": "One cotton plant bearing fluffy white bolls at the bottom right.",
+   "box": [
+    0.598,
+    0.66,
+    0.75,
+    0.908
+   ]
+  },
+  {
+   "word": "cow",
+   "draw": "One black-and-white cow at the middle right.",
+   "box": [
+    0.747,
+    0.39,
+    0.975,
+    0.618
+   ]
+  },
+  {
+   "word": "cowboy",
+   "draw": "One cowboy wearing a broad hat and chaps, left of center.",
+   "box": [
+    0.283,
+    0.327,
+    0.417,
+    0.62
+   ]
+  },
+  {
+   "word": "dam",
+   "draw": "One small dam spanning a narrow stream at the far right.",
+   "box": [
+    0.75,
+    0.75,
+    0.998,
+    0.88
+   ]
+  },
+  {
+   "word": "dirt",
+   "draw": "One isolated mound of loose brown dirt near the bottom center.",
+   "box": [
+    0.415,
+    0.82,
+    0.608,
+    0.918
+   ]
+  },
+  {
+   "word": "duck",
+   "draw": "One white duck with an orange bill at the lower left.",
+   "box": [
+    0.167,
+    0.718,
+    0.31,
+    0.915
+   ]
+  },
+  {
+   "word": "farmer",
+   "draw": "One farmer wearing overalls and holding a pitchfork, right of center.",
+   "box": [
+    0.603,
+    0.323,
+    0.743,
+    0.62
+   ]
+  }
+ ],
+ "missing": [
+  "cattle",
+  "crop",
+  "earth",
+  "farm"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 15/15 match",
+ "seconds": {
+  "plan": 11.1,
+  "draw": 61.8,
+  "locate": 8.4,
+  "check": 6.7
+ }
+}

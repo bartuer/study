@@ -58,7 +58,8 @@ const $ = id => document.getElementById(id);
 const QS = new URLSearchParams(location.search), REVIEW = QS.get("review");
 const SET = REVIEW ? null : QS.get("set") || "r_1";
 if (REVIEW ? !/^[A-Za-z0-9_][A-Za-z0-9_.-]{0,80}$/.test(REVIEW) : !/^[a-z0-9_]+$/.test(SET)) location.replace("decks.html");
-const r = await fetch(REVIEW ? `bank/review/${REVIEW}.json` : `bank/trial/${SET}.json`); if (!r.ok) location.replace("decks.html");
+// plan 05 C: every deck of data/decks.json has lab/bank/deck/<file>.json (bin/deckgen.py); trial ids still open bank/trial
+const r = REVIEW ? await fetch(`bank/review/${REVIEW}.json`) : await fetch(`bank/deck/${SET}.json`).then(x => x.ok ? x : fetch(`bank/trial/${SET}.json`)); if (!r.ok) location.replace("decks.html");
 const D = await r.json(), W = D.cards;
 $("intro").textContent = D.intro || ""; $("introB").hidden = !D.intro;   // owner 03:55Z: the set's overall description + the info button
 $("title").textContent = D.name_zh || D.name; $("sub").textContent = `· ${W.length} 词`; document.title = `卡片组 · ${D.name_zh || D.name}`;

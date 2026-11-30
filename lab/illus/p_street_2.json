@@ -1,0 +1,222 @@
+{
+ "image": "p_street_2.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:street:2",
+ "prompt": "A city street seen straight from the front in a flat frontal view without perspective, with separated buildings across the top, people and street furniture in the middle, and nonoverlapping vehicles and road features below.. It shows: A broad horizontal grey roadway across the lower half.; A circular grassy traffic island inside an isolated circular road loop.; A crumpled empty wrapper beside the pavement at far left.; A raised pale pavement strip across the middle.; A freestanding red triangular warning sign with a black exclamation symbol.; A very tall rectangular glass building at the upper left.; An adult holding a smoking cigarette, standing alone near center.; A small open-front food kiosk displaying sandwiches at upper center.; A yellow car with a blank roof light at lower left.; A freestanding red glass telephone booth at middle right.; A masked burglar carrying a bulging sack beside the kiosk.; A narrow stone tower with battlements at the upper right.; A freestanding signal pole showing red, amber, and green lamps.; A short railcar on isolated rails at lower center.; A rubber-wheeled bus with twin poles touching overhead wires, lower right.; A box-bodied delivery truck in its own space at bottom left.; A loose black rubber tyre standing upright beside the truck.; An open umbrella in a freestanding holder near the booth.; A separate metal bicycle wheel with visible spokes at bottom right.; A woman in a purple dress standing alone at far right.; A separate row of broad white crossing stripes across the road.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "roundabout",
+   "draw": "A circular grassy traffic island inside an isolated circular road loop.",
+   "box": [
+    0.373,
+    0.553,
+    0.613,
+    0.715
+   ]
+  },
+  {
+   "word": "rubbish",
+   "draw": "A crumpled empty wrapper beside the pavement at far left.",
+   "box": [
+    0.035,
+    0.453,
+    0.113,
+    0.51
+   ]
+  },
+  {
+   "word": "sign",
+   "draw": "A freestanding red triangular warning sign with a black exclamation symbol.",
+   "box": [
+    0.108,
+    0.326,
+    0.199,
+    0.506
+   ]
+  },
+  {
+   "word": "skyscraper",
+   "draw": "A very tall rectangular glass building at the upper left.",
+   "box": [
+    0.062,
+    0.018,
+    0.206,
+    0.301
+   ]
+  },
+  {
+   "word": "smoker",
+   "draw": "An adult holding a smoking cigarette, standing alone near center.",
+   "box": [
+    0.298,
+    0.333,
+    0.365,
+    0.51
+   ]
+  },
+  {
+   "word": "snack bar",
+   "draw": "A small open-front food kiosk displaying sandwiches at upper center.",
+   "box": [
+    0.272,
+    0.133,
+    0.466,
+    0.301
+   ]
+  },
+  {
+   "word": "taxi",
+   "draw": "A yellow car with a blank roof light at lower left.",
+   "box": [
+    0.099,
+    0.82,
+    0.347,
+    0.948
+   ]
+  },
+  {
+   "word": "telephone-booth",
+   "draw": "A freestanding red glass telephone booth at middle right.",
+   "box": [
+    0.606,
+    0.323,
+    0.688,
+    0.506
+   ]
+  },
+  {
+   "word": "thief",
+   "draw": "A masked burglar carrying a bulging sack beside the kiosk.",
+   "box": [
+    0.488,
+    0.166,
+    0.618,
+    0.301
+   ]
+  },
+  {
+   "word": "tower",
+   "draw": "A narrow stone tower with battlements at the upper right.",
+   "box": [
+    0.77,
+    0.049,
+    0.915,
+    0.301
+   ]
+  },
+  {
+   "word": "traffic lights",
+   "draw": "A freestanding signal pole showing red, amber, and green lamps.",
+   "box": [
+    0.478,
+    0.324,
+    0.515,
+    0.507
+   ]
+  },
+  {
+   "word": "tram",
+   "draw": "A short railcar on isolated rails at lower center.",
+   "box": [
+    0.415,
+    0.77,
+    0.635,
+    0.903
+   ]
+  },
+  {
+   "word": "trolley-bus",
+   "draw": "A rubber-wheeled bus with twin poles touching overhead wires, lower right.",
+   "box": [
+    0.678,
+    0.563,
+    0.94,
+    0.793
+   ]
+  },
+  {
+   "word": "truck",
+   "draw": "A box-bodied delivery truck in its own space at bottom left.",
+   "box": [
+    0.036,
+    0.638,
+    0.305,
+    0.802
+   ]
+  },
+  {
+   "word": "tyre",
+   "draw": "A loose black rubber tyre standing upright beside the truck.",
+   "box": [
+    0.016,
+    0.832,
+    0.092,
+    0.929
+   ]
+  },
+  {
+   "word": "umbrella",
+   "draw": "An open umbrella in a freestanding holder near the booth.",
+   "box": [
+    0.715,
+    0.362,
+    0.828,
+    0.506
+   ]
+  },
+  {
+   "word": "wheel",
+   "draw": "A separate metal bicycle wheel with visible spokes at bottom right.",
+   "box": [
+    0.845,
+    0.829,
+    0.952,
+    0.938
+   ]
+  },
+  {
+   "word": "woman",
+   "draw": "A woman in a purple dress standing alone at far right.",
+   "box": [
+    0.858,
+    0.335,
+    0.93,
+    0.511
+   ]
+  },
+  {
+   "word": "zebra-crossing",
+   "draw": "A separate row of broad white crossing stripes across the road.",
+   "box": [
+    0.01,
+    0.543,
+    0.321,
+    0.621
+   ]
+  }
+ ],
+ "missing": [
+  "road",
+  "sideway",
+  "square",
+  "stranger",
+  "street",
+  "vehicle"
+ ],
+ "dropped": [
+  "road",
+  "sideway"
+ ],
+ "checked": "blind contact-sheet check (qwen4-max): 19/21 match",
+ "seconds": {
+  "plan": 16.4,
+  "draw": 66.0,
+  "locate": 10.2,
+  "check": 10.4
+ }
+}

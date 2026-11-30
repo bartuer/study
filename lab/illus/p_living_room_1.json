@@ -1,0 +1,232 @@
+{
+ "image": "p_living_room_1.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:living_room:1",
+ "prompt": "A living room seen straight from the front in a flat frontal view without perspective has a sofa centrally, a piano and guitar on the left, television sets on the right, and clearly separated household objects arranged across the wall, shelves, and floor, with no text, letters, or numbers.. It shows: One orange goldfish in a clear bowl on the left shelf.; An upright acoustic guitar on a stand beside the piano.; A ceiling lamp hanging at the top center.; An open newspaper with blank gray columns on the floor.; A small dog sitting on the floor beside the sofa.; A framed color family photo on the upper left wall.; A framed black-and-white portrait on the upper right wall.; An upright piano against the far left wall.; A framed landscape painting centered above the sofa.; A leafy potted plant on the floor at far right.; A partially assembled jigsaw puzzle on a low central table.; A small antenna radio on a shelf above the piano.; An uncovered electrical socket low on the wall beside the sofa.; A front-facing sofa centered against the wall.; A light switch on the wall to the sofa's left.; A boxy television on a low cabinet right of the sofa.; A separate flat-screen TV mounted on the far right wall.; A tall blue vase on a small table beside the sofa.; A rainbow-reflective compact disc in an open case beside the radio.; A seated child beside the television, head turned toward its screen.; A broad cream wall forming the room's background.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "goldfish",
+   "draw": "One orange goldfish in a clear bowl on the left shelf.",
+   "box": [
+    0.155,
+    0.345,
+    0.203,
+    0.378
+   ]
+  },
+  {
+   "word": "guitar",
+   "draw": "An upright acoustic guitar on a stand beside the piano.",
+   "box": [
+    0.142,
+    0.44,
+    0.26,
+    0.745
+   ]
+  },
+  {
+   "word": "light",
+   "draw": "A ceiling lamp hanging at the top center.",
+   "box": [
+    0.43,
+    0.0,
+    0.563,
+    0.182
+   ]
+  },
+  {
+   "word": "newspaper",
+   "draw": "An open newspaper with blank gray columns on the floor.",
+   "box": [
+    0.058,
+    0.82,
+    0.318,
+    0.965
+   ]
+  },
+  {
+   "word": "pet",
+   "draw": "A small dog sitting on the floor beside the sofa.",
+   "box": [
+    0.653,
+    0.75,
+    0.8,
+    0.895
+   ]
+  },
+  {
+   "word": "photo",
+   "draw": "A framed color family photo on the upper left wall.",
+   "box": [
+    0.175,
+    0.138,
+    0.336,
+    0.266
+   ]
+  },
+  {
+   "word": "photograph",
+   "draw": "A framed black-and-white portrait on the upper right wall.",
+   "box": [
+    0.684,
+    0.166,
+    0.779,
+    0.285
+   ]
+  },
+  {
+   "word": "piano",
+   "draw": "An upright piano against the far left wall.",
+   "box": [
+    0.0,
+    0.395,
+    0.158,
+    0.77
+   ]
+  },
+  {
+   "word": "picture",
+   "draw": "A framed landscape painting centered above the sofa.",
+   "box": [
+    0.416,
+    0.253,
+    0.586,
+    0.403
+   ]
+  },
+  {
+   "word": "plant",
+   "draw": "A leafy potted plant on the floor at far right.",
+   "box": [
+    0.878,
+    0.53,
+    1.0,
+    0.857
+   ]
+  },
+  {
+   "word": "puzzle",
+   "draw": "A partially assembled jigsaw puzzle on a low central table.",
+   "box": [
+    0.355,
+    0.73,
+    0.616,
+    0.842
+   ]
+  },
+  {
+   "word": "radio",
+   "draw": "A small antenna radio on a shelf above the piano.",
+   "box": [
+    0.005,
+    0.137,
+    0.078,
+    0.278
+   ]
+  },
+  {
+   "word": "socket",
+   "draw": "An uncovered electrical socket low on the wall beside the sofa.",
+   "box": [
+    0.672,
+    0.462,
+    0.703,
+    0.505
+   ]
+  },
+  {
+   "word": "sofa",
+   "draw": "A front-facing sofa centered against the wall.",
+   "box": [
+    0.272,
+    0.48,
+    0.702,
+    0.73
+   ]
+  },
+  {
+   "word": "switch",
+   "draw": "A light switch on the wall to the sofa's left.",
+   "box": [
+    0.282,
+    0.41,
+    0.307,
+    0.448
+   ]
+  },
+  {
+   "word": "television",
+   "draw": "A boxy television on a low cabinet right of the sofa.",
+   "box": [
+    0.728,
+    0.445,
+    0.894,
+    0.625
+   ]
+  },
+  {
+   "word": "TV",
+   "draw": "A separate flat-screen TV mounted on the far right wall.",
+   "box": [
+    0.862,
+    0.262,
+    0.989,
+    0.467
+   ]
+  },
+  {
+   "word": "vase",
+   "draw": "A tall blue vase on a small table beside the sofa.",
+   "box": [
+    0.238,
+    0.458,
+    0.283,
+    0.548
+   ]
+  },
+  {
+   "word": "VCD",
+   "draw": "A rainbow-reflective compact disc in an open case beside the radio.",
+   "box": [
+    0.065,
+    0.208,
+    0.146,
+    0.283
+   ]
+  },
+  {
+   "word": "viewer",
+   "draw": "A seated child beside the television, head turned toward its screen.",
+   "box": [
+    0.735,
+    0.618,
+    0.852,
+    0.777
+   ]
+  },
+  {
+   "word": "wall",
+   "draw": "A broad cream wall forming the room's background.",
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.74
+   ]
+  }
+ ],
+ "missing": [],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 21/21 match",
+ "seconds": {
+  "plan": 13.5,
+  "draw": 53.0,
+  "locate": 10.3,
+  "check": 32.2
+ }
+}

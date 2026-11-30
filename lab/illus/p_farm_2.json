@@ -1,0 +1,195 @@
+{
+ "image": "p_farm_2.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:farm:2",
+ "prompt": "A farm countryside seen straight from the front in a flat frontal view with no perspective, with a prairie patch and river on opposite sides and clearly separated animals, a villager, tools, plants, and materials across the foreground, without overlap, text, letters, or numbers.. It shows: One pink pig standing at the lower left.; One broad patch of wild prairie grasses at the upper left.; One rabbit sitting near the bottom center.; One blue river strip running along the far right edge.; One colorful rooster standing at the middle left.; One large sunflower seed on bare ground near the bottom.; One fluffy sheep standing at the center.; One dark mound of loose soil at the lower right.; One upright spade beside the soil mound, fully visible.; One golden straw bale at the upper center.; One broad-leaved tobacco plant with pink flowers at the upper right.; One red tractor facing forward at the center back.; One turkey with a fanned tail at the middle right.; One villager wearing overalls, standing beside the tractor without overlap.; One isolated dandelion weed beside the lower-left pig.; One wheat stalk with a plump golden head beside the bale.; One pink earthworm stretched on bare ground below the soil mound.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "pig",
+   "draw": "One pink pig standing at the lower left.",
+   "box": [
+    0.03,
+    0.63,
+    0.275,
+    0.855
+   ]
+  },
+  {
+   "word": "prairie",
+   "draw": "One broad patch of wild prairie grasses at the upper left.",
+   "box": [
+    0.0,
+    0.02,
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "word": "rabbit",
+   "draw": "One rabbit sitting near the bottom center.",
+   "box": [
+    0.43,
+    0.685,
+    0.555,
+    0.84
+   ]
+  },
+  {
+   "word": "river",
+   "draw": "One blue river strip running along the far right edge.",
+   "box": [
+    0.88,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "word": "rooster",
+   "draw": "One colorful rooster standing at the middle left.",
+   "box": [
+    0.015,
+    0.32,
+    0.22,
+    0.6
+   ]
+  },
+  {
+   "word": "seed",
+   "draw": "One large sunflower seed on bare ground near the bottom.",
+   "box": [
+    0.448,
+    0.875,
+    0.553,
+    0.95
+   ]
+  },
+  {
+   "word": "sheep",
+   "draw": "One fluffy sheep standing at the center.",
+   "box": [
+    0.288,
+    0.48,
+    0.55,
+    0.685
+   ]
+  },
+  {
+   "word": "soil",
+   "draw": "One dark mound of loose soil at the lower right.",
+   "box": [
+    0.555,
+    0.745,
+    0.875,
+    0.88
+   ]
+  },
+  {
+   "word": "spade",
+   "draw": "One upright spade beside the soil mound, fully visible.",
+   "box": [
+    0.76,
+    0.62,
+    0.855,
+    0.86
+   ]
+  },
+  {
+   "word": "straw",
+   "draw": "One golden straw bale at the upper center.",
+   "box": [
+    0.32,
+    0.05,
+    0.53,
+    0.18
+   ]
+  },
+  {
+   "word": "tobacco",
+   "draw": "One broad-leaved tobacco plant with pink flowers at the upper right.",
+   "box": [
+    0.65,
+    0.015,
+    0.865,
+    0.285
+   ]
+  },
+  {
+   "word": "tractor",
+   "draw": "One red tractor facing forward at the center back.",
+   "box": [
+    0.28,
+    0.2,
+    0.535,
+    0.465
+   ]
+  },
+  {
+   "word": "turkey",
+   "draw": "One turkey with a fanned tail at the middle right.",
+   "box": [
+    0.6,
+    0.43,
+    0.855,
+    0.71
+   ]
+  },
+  {
+   "word": "villager",
+   "draw": "One villager wearing overalls, standing beside the tractor without overlap.",
+   "box": [
+    0.55,
+    0.2,
+    0.68,
+    0.47
+   ]
+  },
+  {
+   "word": "weed",
+   "draw": "One isolated dandelion weed beside the lower-left pig.",
+   "box": [
+    0.17,
+    0.75,
+    0.41,
+    0.965
+   ]
+  },
+  {
+   "word": "wheat",
+   "draw": "One wheat stalk with a plump golden head beside the bale.",
+   "box": [
+    0.535,
+    0.015,
+    0.605,
+    0.185
+   ]
+  },
+  {
+   "word": "worm",
+   "draw": "One pink earthworm stretched on bare ground below the soil mound.",
+   "box": [
+    0.62,
+    0.895,
+    0.84,
+    0.955
+   ]
+  }
+ ],
+ "missing": [
+  "village",
+  "woo"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 17/17 match",
+ "seconds": {
+  "plan": 15.5,
+  "draw": 61.3,
+  "locate": 8.0,
+  "check": 12.4
+ }
+}

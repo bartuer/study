@@ -1,0 +1,224 @@
+{
+ "image": "p_bedroom_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:bedroom:0",
+ "prompt": "A children's picture-book bedroom seen straight from the front in a flat frontal view with no perspective, with a bed centered, open shelves on the left, a dresser on the right, and all objects clearly separated and unobscured, without text, letters, or numbers.. It shows: A wooden single bed centered against the back wall.; A folded bedsheet alone on the upper left shelf.; A rolled spare mattress standing upright beside the left shelves.; A fringed fleece blanket hanging flat on the left wall.; A closed hard-sided suitcase on the floor beside the dresser.; A closed diary with a tiny padlock on the middle shelf.; A cloth doll sitting alone on the bottom left shelf.; A detached wooden drawer resting open-side-up on the right floor.; A small scalloped handkerchief spread flat on the dresser.; An upright clothes iron alone on the lowest right shelf.; A shaded bedside lamp on a small table beside the bed.; One enlarged mosquito with long legs against the pale upper wall.; A backpack hanging from a hook beside the door.; A perfume bottle with a squeeze bulb on the upper right shelf.; One plump pillow at the head of the bed.; A thick patchwork quilt hanging flat on the right wall.; One striped sock lying flat on the floor below the bed.; A colorful spinning top alone on the middle right shelf.; A portable cassette player with attached headphones on the left tabletop.; A wristwatch with a blank analog face on the right tabletop.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "bed",
+   "draw": "A wooden single bed centered against the back wall.",
+   "box": [
+    0.298,
+    0.393,
+    0.645,
+    0.861
+   ]
+  },
+  {
+   "word": "bedclothes",
+   "draw": "A folded bedsheet alone on the upper left shelf.",
+   "box": [
+    0.191,
+    0.239,
+    0.312,
+    0.323
+   ]
+  },
+  {
+   "word": "beddings",
+   "draw": "A rolled spare mattress standing upright beside the left shelves.",
+   "box": [
+    0.146,
+    0.612,
+    0.262,
+    0.887
+   ]
+  },
+  {
+   "word": "blanket",
+   "draw": "A fringed fleece blanket hanging flat on the left wall.",
+   "box": [
+    0.088,
+    0.175,
+    0.176,
+    0.465
+   ]
+  },
+  {
+   "word": "case",
+   "draw": "A closed hard-sided suitcase on the floor beside the dresser.",
+   "box": [
+    0.677,
+    0.653,
+    0.851,
+    0.766
+   ]
+  },
+  {
+   "word": "diary",
+   "draw": "A closed diary with a tiny padlock on the middle shelf.",
+   "box": [
+    0.203,
+    0.356,
+    0.298,
+    0.465
+   ]
+  },
+  {
+   "word": "doll",
+   "draw": "A cloth doll sitting alone on the bottom left shelf.",
+   "box": [
+    0.199,
+    0.492,
+    0.283,
+    0.595
+   ]
+  },
+  {
+   "word": "drawer",
+   "draw": "A detached wooden drawer resting open-side-up on the right floor.",
+   "box": [
+    0.733,
+    0.776,
+    0.946,
+    0.942
+   ]
+  },
+  {
+   "word": "handkerchief",
+   "draw": "A small scalloped handkerchief spread flat on the dresser.",
+   "box": [
+    0.714,
+    0.476,
+    0.82,
+    0.524
+   ]
+  },
+  {
+   "word": "iron",
+   "draw": "An upright clothes iron alone on the lowest right shelf.",
+   "box": [
+    0.707,
+    0.368,
+    0.796,
+    0.469
+   ]
+  },
+  {
+   "word": "lamp",
+   "draw": "A shaded bedside lamp on a small table beside the bed.",
+   "box": [
+    0.578,
+    0.37,
+    0.658,
+    0.508
+   ]
+  },
+  {
+   "word": "Mosquito",
+   "draw": "One enlarged mosquito with long legs against the pale upper wall.",
+   "box": [
+    0.432,
+    0.103,
+    0.56,
+    0.249
+   ]
+  },
+  {
+   "word": "pack",
+   "draw": "A backpack hanging from a hook beside the door.",
+   "box": [
+    0.0,
+    0.142,
+    0.067,
+    0.375
+   ]
+  },
+  {
+   "word": "perfume",
+   "draw": "A perfume bottle with a squeeze bulb on the upper right shelf.",
+   "box": [
+    0.715,
+    0.156,
+    0.801,
+    0.232
+   ]
+  },
+  {
+   "word": "pillow",
+   "draw": "One plump pillow at the head of the bed.",
+   "box": [
+    0.363,
+    0.435,
+    0.538,
+    0.534
+   ]
+  },
+  {
+   "word": "quilt",
+   "draw": "A thick patchwork quilt hanging flat on the right wall.",
+   "box": [
+    0.866,
+    0.161,
+    0.999,
+    0.502
+   ]
+  },
+  {
+   "word": "sock",
+   "draw": "One striped sock lying flat on the floor below the bed.",
+   "box": [
+    0.391,
+    0.847,
+    0.52,
+    0.908
+   ]
+  },
+  {
+   "word": "toy",
+   "draw": "A colorful spinning top alone on the middle right shelf.",
+   "box": [
+    0.721,
+    0.272,
+    0.788,
+    0.341
+   ]
+  },
+  {
+   "word": "walkman",
+   "draw": "A portable cassette player with attached headphones on the left tabletop.",
+   "box": [
+    0.056,
+    0.488,
+    0.176,
+    0.585
+   ]
+  },
+  {
+   "word": "watch",
+   "draw": "A wristwatch with a blank analog face on the right tabletop.",
+   "box": [
+    0.91,
+    0.575,
+    0.974,
+    0.66
+   ]
+  }
+ ],
+ "missing": [
+  "bedroom"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 20/20 match",
+ "seconds": {
+  "plan": 13.3,
+  "draw": 67.7,
+  "locate": 11.5,
+  "check": 16.2
+ }
+}

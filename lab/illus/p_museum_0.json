@@ -1,0 +1,276 @@
+{
+ "image": "p_museum_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:museum:0",
+ "prompt": "A museum interior seen straight from the front in a flat frontal view without perspective, with an entrance centered below evenly spaced exhibit shelves, display cases, and people, all clearly separated without overlap and with no text, letters, or numbers.. It shows: One aged ceramic vase on the far-left upper shelf.; An artist holding a pencil and sketchbook beside the left wall.; An astronaut wearing a white spacesuit beneath the upper-right shelf.; One finned aerial bomb displayed horizontally on a middle-left stand.; One complete dinosaur skeleton on the far-left floor platform.; An emperor mannequin wearing a golden dragon robe, middle-left case.; One open arched doorway at the bottom center.; One large faceted ruby on a small upper-center cushion.; A king mannequin wearing a crown and ermine-trimmed cloak, center-left.; One stone memorial obelisk with a wreath, beside the doorway.; One purple crystal cluster on the upper-left shelf.; One slender pointed missile with small fins, middle-right stand.; A painter holding a palette and paintbrush beside the right wall.; One framed landscape painting hanging on the upper-left wall.; A queen mannequin wearing a tiara and royal gown, center-right.; One upright orange rocket with boosters on the far-right platform.; One satellite with two blue solar panels on the upper-right shelf.; One white marble horse sculpture on a left-center pedestal.; An enslaved-person mannequin wearing simple clothes and wrist shackles, central case.; One silver flying-saucer spaceship model on the far-right upper shelf.; One upright wooden spear with a stone tip, left-wall rack.; One steel sword with a golden crossguard, right-wall rack.; One miniature green tank with tracks on the lower-right platform.; One open chest overflowing with gold coins on the lower-left shelf.; One visitor wearing a backpack beside the entrance.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "antique",
+   "draw": "One aged ceramic vase on the far-left upper shelf.",
+   "box": [
+    0.279,
+    0.077,
+    0.362,
+    0.205
+   ]
+  },
+  {
+   "word": "artist",
+   "draw": "An artist holding a pencil and sketchbook beside the left wall.",
+   "box": [
+    0.025,
+    0.682,
+    0.122,
+    0.958
+   ]
+  },
+  {
+   "word": "astronaut",
+   "draw": "An astronaut wearing a white spacesuit beneath the upper-right shelf.",
+   "box": [
+    0.87,
+    0.253,
+    0.983,
+    0.532
+   ]
+  },
+  {
+   "word": "bomb",
+   "draw": "One finned aerial bomb displayed horizontally on a middle-left stand.",
+   "box": [
+    0.129,
+    0.276,
+    0.285,
+    0.35
+   ]
+  },
+  {
+   "word": "dinosaur",
+   "draw": "One complete dinosaur skeleton on the far-left floor platform.",
+   "box": [
+    0.015,
+    0.556,
+    0.307,
+    0.746
+   ]
+  },
+  {
+   "word": "emperor",
+   "draw": "An emperor mannequin wearing a golden dragon robe, middle-left case.",
+   "box": [
+    0.313,
+    0.276,
+    0.406,
+    0.522
+   ]
+  },
+  {
+   "word": "entrance",
+   "draw": "One open arched doorway at the bottom center.",
+   "box": [
+    0.426,
+    0.59,
+    0.573,
+    0.885
+   ]
+  },
+  {
+   "word": "jewel",
+   "draw": "One large faceted ruby on a small upper-center cushion.",
+   "box": [
+    0.451,
+    0.102,
+    0.533,
+    0.175
+   ]
+  },
+  {
+   "word": "king",
+   "draw": "A king mannequin wearing a crown and ermine-trimmed cloak, center-left.",
+   "box": [
+    0.296,
+    0.539,
+    0.416,
+    0.776
+   ]
+  },
+  {
+   "word": "memorial",
+   "draw": "One stone memorial obelisk with a wreath, beside the doorway.",
+   "box": [
+    0.592,
+    0.562,
+    0.707,
+    0.781
+   ]
+  },
+  {
+   "word": "mineral",
+   "draw": "One purple crystal cluster on the upper-left shelf.",
+   "box": [
+    0.176,
+    0.102,
+    0.276,
+    0.205
+   ]
+  },
+  {
+   "word": "missile",
+   "draw": "One slender pointed missile with small fins, middle-right stand.",
+   "box": [
+    0.709,
+    0.249,
+    0.762,
+    0.526
+   ]
+  },
+  {
+   "word": "painter",
+   "draw": "A painter holding a palette and paintbrush beside the right wall.",
+   "box": [
+    0.875,
+    0.666,
+    0.965,
+    0.941
+   ]
+  },
+  {
+   "word": "painting",
+   "draw": "One framed landscape painting hanging on the upper-left wall.",
+   "box": [
+    0.02,
+    0.053,
+    0.153,
+    0.178
+   ]
+  },
+  {
+   "word": "queen",
+   "draw": "A queen mannequin wearing a tiara and royal gown, center-right.",
+   "box": [
+    0.583,
+    0.282,
+    0.698,
+    0.526
+   ]
+  },
+  {
+   "word": "rocket",
+   "draw": "One upright orange rocket with boosters on the far-right platform.",
+   "box": [
+    0.746,
+    0.562,
+    0.825,
+    0.768
+   ]
+  },
+  {
+   "word": "satellite",
+   "draw": "One satellite with two blue solar panels on the upper-right shelf.",
+   "box": [
+    0.568,
+    0.061,
+    0.766,
+    0.196
+   ]
+  },
+  {
+   "word": "sculpture",
+   "draw": "One white marble horse sculpture on a left-center pedestal.",
+   "box": [
+    0.133,
+    0.383,
+    0.269,
+    0.522
+   ]
+  },
+  {
+   "word": "slave",
+   "draw": "An enslaved-person mannequin wearing simple clothes and wrist shackles, central case.",
+   "box": [
+    0.462,
+    0.292,
+    0.535,
+    0.521
+   ]
+  },
+  {
+   "word": "spaceship",
+   "draw": "One silver flying-saucer spaceship model on the far-right upper shelf.",
+   "box": [
+    0.781,
+    0.09,
+    0.975,
+    0.199
+   ]
+  },
+  {
+   "word": "spear",
+   "draw": "One upright wooden spear with a stone tip, left-wall rack.",
+   "box": [
+    0.052,
+    0.212,
+    0.083,
+    0.483
+   ]
+  },
+  {
+   "word": "sword",
+   "draw": "One steel sword with a golden crossguard, right-wall rack.",
+   "box": [
+    0.795,
+    0.267,
+    0.848,
+    0.497
+   ]
+  },
+  {
+   "word": "tank",
+   "draw": "One miniature green tank with tracks on the lower-right platform.",
+   "box": [
+    0.658,
+    0.801,
+    0.849,
+    0.913
+   ]
+  },
+  {
+   "word": "treasure",
+   "draw": "One open chest overflowing with gold coins on the lower-left shelf.",
+   "box": [
+    0.119,
+    0.781,
+    0.265,
+    0.908
+   ]
+  },
+  {
+   "word": "visitor",
+   "draw": "One visitor wearing a backpack beside the entrance.",
+   "box": [
+    0.417,
+    0.705,
+    0.485,
+    0.913
+   ]
+  }
+ ],
+ "missing": [
+  "battleground",
+  "gallery",
+  "museum"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 25/25 match",
+ "seconds": {
+  "plan": 19.1,
+  "draw": 90.0,
+  "locate": 69.6,
+  "check": 12.0
+ }
+}

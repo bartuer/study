@@ -1,0 +1,222 @@
+{
+ "image": "p_clothes_shop_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:clothes_shop:0",
+ "prompt": "A children's picture-book clothes shop seen straight from the front in a flat frontal view with no perspective, with separated accessories on left shelves, individual garments across the center wall, a fitting room on the right, and footwear below, without overlaps, text, letters, or numbers.. It shows: A brown belt with a large buckle on the upper-left shelf.; A white ruffled blouse hanging on the upper center wall.; A single tall red boot on the lower-left display.; A large blue four-hole button on the middle-left shelf.; A green baseball cap on the top-left shelf.; A yellow hooded coat hanging at center left.; A detached white pointed shirt collar on the middle-left shelf.; A short pink flared dress hanging on the center wall.; An open fitting-room cubicle with an empty doorway at far right.; A plain purple sleeveless tunic hanging on the lower center wall.; A single striped glove on the bottom-left shelf.; A floor-length sparkling evening gown hanging beside the fitting room.; A red handbag with rounded handles on the lower-left shelf.; A wide-brimmed straw hat on the upper-left shelf.; A short blue zippered jacket hanging on the upper center wall.; Blue denim jeans hanging fully extended on the lower center wall.; A very short plaid skirt hanging on the center wall.; A pearl necklace arranged in an oval on the middle-left shelf.; A striped necktie hanging straight from a left-wall hook.; A long gray double-breasted overcoat hanging on the center-right wall.; A large closed safety pin on the bottom-left shelf.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "belt",
+   "draw": "A brown belt with a large buckle on the upper-left shelf.",
+   "box": [
+    0.282,
+    0.124,
+    0.393,
+    0.199
+   ]
+  },
+  {
+   "word": "blouse",
+   "draw": "A white ruffled blouse hanging on the upper center wall.",
+   "box": [
+    0.416,
+    0.122,
+    0.592,
+    0.294
+   ]
+  },
+  {
+   "word": "boot",
+   "draw": "A single tall red boot on the lower-left display.",
+   "box": [
+    0.012,
+    0.675,
+    0.136,
+    0.885
+   ]
+  },
+  {
+   "word": "button",
+   "draw": "A large blue four-hole button on the middle-left shelf.",
+   "box": [
+    0.013,
+    0.261,
+    0.099,
+    0.342
+   ]
+  },
+  {
+   "word": "cap",
+   "draw": "A green baseball cap on the top-left shelf.",
+   "box": [
+    0.006,
+    0.106,
+    0.115,
+    0.196
+   ]
+  },
+  {
+   "word": "coat",
+   "draw": "A yellow hooded coat hanging at center left.",
+   "box": [
+    0.174,
+    0.408,
+    0.379,
+    0.675
+   ]
+  },
+  {
+   "word": "collar",
+   "draw": "A detached white pointed shirt collar on the middle-left shelf.",
+   "box": [
+    0.127,
+    0.26,
+    0.246,
+    0.348
+   ]
+  },
+  {
+   "word": "dress",
+   "draw": "A short pink flared dress hanging on the center wall.",
+   "box": [
+    0.394,
+    0.355,
+    0.55,
+    0.534
+   ]
+  },
+  {
+   "word": "garment",
+   "draw": "A plain purple sleeveless tunic hanging on the lower center wall.",
+   "box": [
+    0.407,
+    0.592,
+    0.527,
+    0.788
+   ]
+  },
+  {
+   "word": "glove",
+   "draw": "A single striped glove on the bottom-left shelf.",
+   "box": [
+    0.128,
+    0.735,
+    0.218,
+    0.85
+   ]
+  },
+  {
+   "word": "gown",
+   "draw": "A floor-length sparkling evening gown hanging beside the fitting room.",
+   "box": [
+    0.872,
+    0.22,
+    1.0,
+    0.898
+   ]
+  },
+  {
+   "word": "handbag",
+   "draw": "A red handbag with rounded handles on the lower-left shelf.",
+   "box": [
+    0.227,
+    0.699,
+    0.355,
+    0.85
+   ]
+  },
+  {
+   "word": "hat",
+   "draw": "A wide-brimmed straw hat on the upper-left shelf.",
+   "box": [
+    0.112,
+    0.096,
+    0.277,
+    0.191
+   ]
+  },
+  {
+   "word": "jacket",
+   "draw": "A short blue zippered jacket hanging on the upper center wall.",
+   "box": [
+    0.582,
+    0.115,
+    0.762,
+    0.293
+   ]
+  },
+  {
+   "word": "jeans",
+   "draw": "Blue denim jeans hanging fully extended on the lower center wall.",
+   "box": [
+    0.517,
+    0.603,
+    0.646,
+    0.883
+   ]
+  },
+  {
+   "word": "miniskirt",
+   "draw": "A very short plaid skirt hanging on the center wall.",
+   "box": [
+    0.528,
+    0.362,
+    0.656,
+    0.475
+   ]
+  },
+  {
+   "word": "necklace",
+   "draw": "A pearl necklace arranged in an oval on the middle-left shelf.",
+   "box": [
+    0.27,
+    0.258,
+    0.37,
+    0.348
+   ]
+  },
+  {
+   "word": "necktie",
+   "draw": "A striped necktie hanging straight from a left-wall hook.",
+   "box": [
+    0.079,
+    0.403,
+    0.13,
+    0.666
+   ]
+  },
+  {
+   "word": "overcoat",
+   "draw": "A long gray double-breasted overcoat hanging on the center-right wall.",
+   "box": [
+    0.628,
+    0.355,
+    0.817,
+    0.748
+   ]
+  }
+ ],
+ "missing": [
+  "clothes",
+  "clothing",
+  "fitting room",
+  "leather",
+  "nylon",
+  "pin"
+ ],
+ "dropped": [
+  "fitting room",
+  "pin"
+ ],
+ "checked": "blind contact-sheet check (qwen4-max): 19/21 match",
+ "seconds": {
+  "plan": 11.4,
+  "draw": 45.9,
+  "locate": 9.8,
+  "check": 11.7
+ }
+}

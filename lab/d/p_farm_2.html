@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<script src="boot.js"></script>
+<script src="who.js"></script>
+<title>场景词典 · 农场 3</title>
+<!-- plan 05 C.3: the hand-drawn place page for EVERY 2D deck of data/decks.json: place2d.html?p=<file>, or
+     lab/2d/<file>.html (one stub per deck, bin/deckgen.py pages, because the Lark link card drops the query).  Picture
+     + hotspot boxes + blind check: bin/place2d.py; outlines: bin/sam-outline.cjs; cards + intro: lab/bank/deck/<file>.json.
+     Same page as kitchen2d.html (owner 07:53Z / 07:58Z rules: say English, tap the object). -->
+<link rel="stylesheet" href="icons.css">
+<link rel="stylesheet" href="cards.css">
+<style>
+#app { gap: .4rem; max-width: min(100vw, 62rem); }   /* the picture is the lesson: let it use the iPad width */
+.pic { position: relative; flex: 1 1 0; min-height: 0; display: grid; place-items: center; }
+.frame { position: relative; border-radius: 1.2rem; overflow: hidden;
+  box-shadow: 0 1px 2px #0000000d, 0 12px 32px #0000001a; background: #f3efe6; }
+.frame img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+.ov { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* owner 11-30 09:58Z (translated): "users say the outline is too thick and covers the faces -- make it thinner, higher
+   contrast, or a translucent blink".  Thin 2 px line drawn over a white 4 px halo (paint-order) so it reads on dark AND
+   light parts of the picture; no fill, so faces stay visible; the highlight blinks its opacity 3 times then stays. */
+.spot polygon { fill: none; stroke: transparent; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+  paint-order: stroke; transition: stroke .2s; }
+.spot.on polygon, .spot.ok polygon, .spot.no polygon { filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
+.spot.on polygon { stroke: #ff5a00; animation: blink .7s ease-in-out 3; }
+.spot.ok polygon { stroke: #1f9d3a; } .spot.no polygon { stroke: #e03131; stroke-dasharray: 6 4; }
+@keyframes blink { 50% { opacity: .25; } }
+.cap { text-align: center; min-height: 2.6rem; }
+.cap .w { font-size: clamp(1.7rem, 7vw, 2.3rem); font-weight: 700; } .cap .zh { color: var(--accent); font-weight: 600; margin-left: .45rem; font-size: 1.15rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; max-height: 8.4rem; overflow-y: auto; justify-content: center; }
+.chips button { font: 600 clamp(1.05rem, 4.4vw, 1.25rem) system-ui; padding: .4rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); }
+.chips button.cur { border-color: var(--accent); color: var(--accent); }
+.mode { font-size: .8rem; color: var(--mute); display: flex; gap: .5rem; align-items: center; justify-content: space-between; }
+.src { font-size: .7rem; color: var(--mute); text-align: center; }
+</style>
+<div id="app">
+<header><a class="lk" href="decks.html" aria-label="全部卡片组"><i class="i i-list"></i></a><h1><span id="pname"></span> <span class="sub">· 手绘 · <span id="n"></span> 词</span></h1>
+  <a class="lk" href="kitchen.html" aria-label="3D 版">3D</a><button class="lk" id="introB" aria-label="说明"><i class="i i-info"></i></button></header>
+<div class="cap"><span class="w" id="w"></span><span class="zh" id="zh"></span></div>
+<div class="pic"><div class="frame" id="frame"><img id="img" alt=""></div></div>
+<div class="mode"><span id="hint">学：点单词 → 图上框出来，读英文和中文</span><button class="lk" id="quizB" aria-label="开始小测"><i class="i i-play"></i> 小测</button></div>
+<div class="chips" id="chips"></div>
+<div class="src" id="src"></div>
+</div>
+<script src="clip.js"></script>
+<script type="module" src="picture2d.js"></script>

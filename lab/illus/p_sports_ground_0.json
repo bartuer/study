@@ -1,0 +1,279 @@
+{
+ "image": "p_sports_ground_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:sports_ground:0",
+ "prompt": "A sports gym seen straight from the front in a flat frontal view without perspective, with separated people across the floor, sports objects on shelves, anatomy models along the left wall, and a swimming pool on the right, with no text, letters, or numbers.. It shows: An ankle joint model on the upper-left anatomy shelf.; A gymnast wearing a medal, standing beneath the left shelves.; A rainbow playground ball on the lowest central shelf.; A square white baseball base on the lower-left floor.; A white baseball with red stitching on the upper shelf.; An orange basketball with black seams on the middle shelf.; A wooden baseball bat hanging vertically beside the shelves.; A low balance beam standing across the back-center floor.; An adult holding a tactics board beside the balance beam.; A boxer wearing red gloves, standing on the center-left floor.; A large clenched-fist anatomy model on the left display shelf.; A brown oval American football on the upper-right shelf.; A small soccer goal against the far-right wall.; A heel anatomy model on the lowest left display shelf.; A full leg anatomy model upright beside the left shelves.; A training partner holding boxing pads, standing separately beside the boxer.; A volleyball player in knee pads, standing near the goal.; A coiled skipping rope on the floor beneath the shelves.; A runner wearing running shoes, standing on the front-center track.; A shoulder joint model on the middle-left anatomy shelf.; A yellow softball with red stitching on a separate shelf.; A large stopwatch hanging from a central wall hook.; A rectangular blue swimming pool occupying the right-hand floor area.; A circular archery target on a stand against the back wall.; A fitness trainer holding a dumbbell, standing beside the pool.; A white paneled volleyball on the lowest right shelf.; A large silver whistle hanging from its own central hook.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "ankle",
+   "draw": "An ankle joint model on the upper-left anatomy shelf.",
+   "box": [
+    0.022,
+    0.088,
+    0.119,
+    0.182
+   ]
+  },
+  {
+   "word": "athlete",
+   "draw": "A gymnast wearing a medal, standing beneath the left shelves.",
+   "box": [
+    0.1,
+    0.528,
+    0.178,
+    0.78
+   ]
+  },
+  {
+   "word": "ball",
+   "draw": "A rainbow playground ball on the lowest central shelf.",
+   "box": [
+    0.243,
+    0.294,
+    0.332,
+    0.384
+   ]
+  },
+  {
+   "word": "base",
+   "draw": "A square white baseball base on the lower-left floor.",
+   "box": [
+    0.181,
+    0.708,
+    0.273,
+    0.766
+   ]
+  },
+  {
+   "word": "baseball",
+   "draw": "A white baseball with red stitching on the upper shelf.",
+   "box": [
+    0.253,
+    0.095,
+    0.325,
+    0.165
+   ]
+  },
+  {
+   "word": "basketball",
+   "draw": "An orange basketball with black seams on the middle shelf.",
+   "box": [
+    0.246,
+    0.186,
+    0.33,
+    0.268
+   ]
+  },
+  {
+   "word": "bat",
+   "draw": "A wooden baseball bat hanging vertically beside the shelves.",
+   "box": [
+    0.158,
+    0.067,
+    0.189,
+    0.253
+   ]
+  },
+  {
+   "word": "beam",
+   "draw": "A low balance beam standing across the back-center floor.",
+   "box": [
+    0.449,
+    0.374,
+    0.66,
+    0.454
+   ]
+  },
+  {
+   "word": "coach",
+   "draw": "An adult holding a tactics board beside the balance beam.",
+   "box": [
+    0.65,
+    0.201,
+    0.745,
+    0.472
+   ]
+  },
+  {
+   "word": "fighter",
+   "draw": "A boxer wearing red gloves, standing on the center-left floor.",
+   "box": [
+    0.236,
+    0.447,
+    0.359,
+    0.675
+   ]
+  },
+  {
+   "word": "football",
+   "draw": "A brown oval American football on the upper-right shelf.",
+   "box": [
+    0.352,
+    0.099,
+    0.429,
+    0.182
+   ]
+  },
+  {
+   "word": "goal",
+   "draw": "A small soccer goal against the far-right wall.",
+   "box": [
+    0.79,
+    0.226,
+    0.995,
+    0.422
+   ]
+  },
+  {
+   "word": "heel",
+   "draw": "A heel anatomy model on the lowest left display shelf.",
+   "box": [
+    0.019,
+    0.338,
+    0.118,
+    0.422
+   ]
+  },
+  {
+   "word": "leg",
+   "draw": "A full leg anatomy model upright beside the left shelves.",
+   "box": [
+    0.155,
+    0.27,
+    0.232,
+    0.474
+   ]
+  },
+  {
+   "word": "partner",
+   "draw": "A training partner holding boxing pads, standing separately beside the boxer.",
+   "box": [
+    0.396,
+    0.461,
+    0.517,
+    0.681
+   ]
+  },
+  {
+   "word": "player",
+   "draw": "A volleyball player in knee pads, standing near the goal.",
+   "box": [
+    0.836,
+    0.261,
+    0.927,
+    0.516
+   ]
+  },
+  {
+   "word": "rope",
+   "draw": "A coiled skipping rope on the floor beneath the shelves.",
+   "box": [
+    0.006,
+    0.473,
+    0.106,
+    0.592
+   ]
+  },
+  {
+   "word": "runner",
+   "draw": "A runner wearing running shoes, standing on the front-center track.",
+   "box": [
+    0.513,
+    0.674,
+    0.702,
+    0.915
+   ]
+  },
+  {
+   "word": "softball",
+   "draw": "A yellow softball with red stitching on a separate shelf.",
+   "box": [
+    0.353,
+    0.215,
+    0.417,
+    0.281
+   ]
+  },
+  {
+   "word": "stopwatch",
+   "draw": "A large stopwatch hanging from a central wall hook.",
+   "box": [
+    0.469,
+    0.025,
+    0.555,
+    0.169
+   ]
+  },
+  {
+   "word": "swimming pool",
+   "draw": "A rectangular blue swimming pool occupying the right-hand floor area.",
+   "box": [
+    0.553,
+    0.471,
+    0.999,
+    0.74
+   ]
+  },
+  {
+   "word": "target",
+   "draw": "A circular archery target on a stand against the back wall.",
+   "box": [
+    0.464,
+    0.18,
+    0.595,
+    0.374
+   ]
+  },
+  {
+   "word": "trainer",
+   "draw": "A fitness trainer holding a dumbbell, standing beside the pool.",
+   "box": [
+    0.846,
+    0.556,
+    0.964,
+    0.798
+   ]
+  },
+  {
+   "word": "volleyball",
+   "draw": "A white paneled volleyball on the lowest right shelf.",
+   "box": [
+    0.348,
+    0.305,
+    0.424,
+    0.382
+   ]
+  },
+  {
+   "word": "whistle",
+   "draw": "A large silver whistle hanging from its own central hook.",
+   "box": [
+    0.63,
+    0.04,
+    0.692,
+    0.196
+   ]
+  }
+ ],
+ "missing": [
+  "equipment",
+  "fist",
+  "gym",
+  "shoulder"
+ ],
+ "dropped": [
+  "shoulder"
+ ],
+ "checked": "blind contact-sheet check (qwen4-max): 25/26 match",
+ "seconds": {
+  "plan": 19.7,
+  "draw": 74.5,
+  "locate": 14.1,
+  "check": 47.2
+ }
+}

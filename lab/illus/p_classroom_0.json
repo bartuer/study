@@ -1,0 +1,197 @@
+{
+ "image": "p_classroom_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:classroom:0",
+ "prompt": "A children's picture-book classroom seen straight from the front in a flat frontal view with no perspective, with separated wall displays above a blackboard, a pupil and chair on the left, a desk centrally, and spaced supplies on the right, with nothing overlapping and no text, letters, or numbers.. It shows: A schoolbag on the floor at far left.; A capped ballpoint pen in its own space on the desk.; A large blank blackboard centered on the back wall.; An upright broom against the far right wall.; A framed blank certificate with decorative border and gold seal, upper left.; A front-facing wooden chair left of the desk.; A single white chalk stick below the blackboard.; A wall chart with colored bars, upper right.; A large circular hoop hanging left of the blackboard.; One smiling schoolchild standing far left, beside the chair.; A round wall clock with hands and unmarked ticks, top center.; A flat Africa-shaped cutout hanging right of the blackboard.; A large red wax crayon on the right supply shelf.; A toy cube with square front, below the right shelf.; A front-facing school desk in the center foreground.; A separate wall card showing connected colored shapes, above the broom.; A thick closed reference book with alphabet-index tabs, on the desk.; A single solid black dot centered on a separate white card.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "bag",
+   "draw": "A schoolbag on the floor at far left.",
+   "box": [
+    0.003,
+    0.511,
+    0.112,
+    0.67
+   ]
+  },
+  {
+   "word": "ballpoint",
+   "draw": "A capped ballpoint pen in its own space on the desk.",
+   "box": [
+    0.562,
+    0.73,
+    0.678,
+    0.77
+   ]
+  },
+  {
+   "word": "blackboard",
+   "draw": "A large blank blackboard centered on the back wall.",
+   "box": [
+    0.273,
+    0.209,
+    0.73,
+    0.508
+   ]
+  },
+  {
+   "word": "broom",
+   "draw": "An upright broom against the far right wall.",
+   "box": [
+    0.722,
+    0.327,
+    0.836,
+    0.673
+   ]
+  },
+  {
+   "word": "certificate",
+   "draw": "A framed blank certificate with decorative border and gold seal, upper left.",
+   "box": [
+    0.035,
+    0.083,
+    0.179,
+    0.29
+   ]
+  },
+  {
+   "word": "chair",
+   "draw": "A front-facing wooden chair left of the desk.",
+   "box": [
+    0.21,
+    0.523,
+    0.348,
+    0.731
+   ]
+  },
+  {
+   "word": "chalk",
+   "draw": "A single white chalk stick below the blackboard.",
+   "box": [
+    0.533,
+    0.478,
+    0.584,
+    0.493
+   ]
+  },
+  {
+   "word": "chart",
+   "draw": "A wall chart with colored bars, upper right.",
+   "box": [
+    0.836,
+    0.071,
+    0.971,
+    0.178
+   ]
+  },
+  {
+   "word": "circle",
+   "draw": "A large circular hoop hanging left of the blackboard.",
+   "box": [
+    0.304,
+    0.074,
+    0.435,
+    0.208
+   ]
+  },
+  {
+   "word": "classmate",
+   "draw": "One smiling schoolchild standing far left, beside the chair.",
+   "box": [
+    0.092,
+    0.405,
+    0.22,
+    0.702
+   ]
+  },
+  {
+   "word": "clock",
+   "draw": "A round wall clock with hands and unmarked ticks, top center.",
+   "box": [
+    0.464,
+    0.036,
+    0.572,
+    0.146
+   ]
+  },
+  {
+   "word": "continent",
+   "draw": "A flat Africa-shaped cutout hanging right of the blackboard.",
+   "box": [
+    0.655,
+    0.065,
+    0.818,
+    0.251
+   ]
+  },
+  {
+   "word": "crayon",
+   "draw": "A large red wax crayon on the right supply shelf.",
+   "box": [
+    0.866,
+    0.433,
+    0.984,
+    0.478
+   ]
+  },
+  {
+   "word": "cube",
+   "draw": "A toy cube with square front, below the right shelf.",
+   "box": [
+    0.849,
+    0.553,
+    0.964,
+    0.675
+   ]
+  },
+  {
+   "word": "desk",
+   "draw": "A front-facing school desk in the center foreground.",
+   "box": [
+    0.329,
+    0.664,
+    0.712,
+    0.992
+   ]
+  },
+  {
+   "word": "dictionary",
+   "draw": "A thick closed reference book with alphabet-index tabs, on the desk.",
+   "box": [
+    0.351,
+    0.655,
+    0.515,
+    0.8
+   ]
+  },
+  {
+   "word": "dot",
+   "draw": "A single solid black dot centered on a separate white card.",
+   "box": [
+    0.229,
+    0.122,
+    0.256,
+    0.15
+   ]
+  }
+ ],
+ "missing": [
+  "classroom",
+  "diagram"
+ ],
+ "dropped": [
+  "diagram"
+ ],
+ "checked": "blind contact-sheet check (qwen4-max): 17/18 match",
+ "seconds": {
+  "plan": 13.2,
+  "draw": 65.3,
+  "locate": 9.8,
+  "check": 18.5
+ }
+}

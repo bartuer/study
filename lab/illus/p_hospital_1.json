@@ -1,0 +1,188 @@
+{
+ "image": "p_hospital_1.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:hospital:1",
+ "prompt": "A children's picture-book clinic is seen straight from the front in a flat frontal view with no perspective, with separated medical workers across the back, a patient on the left, and individually spaced anatomical models and supplies on low display shelves, without text, letters, or numbers.. It shows: One blue surgical mask on the upper left shelf.; One open mouth model with lips on the lower shelf.; One anatomical neck model on the middle shelf.; One large sewing-like medical needle in a tray, far right.; One nurse wearing scrubs and holding a thermometer, back left.; One red anatomical heart model on the upper middle shelf.; One seated patient wearing a hospital gown, far left.; One physician wearing a white coat and stethoscope, back center.; One freestanding skin cross-section model on the lower right shelf.; One eye specialist holding an ophthalmoscope, back right.; One pink anatomical stomach model on the upper right shelf.; One surgeon wearing surgical cap, gown, and gloves, far right.; One cutaway throat model showing the airway, on the middle shelf.; One pink tongue model on the lower left shelf.; One oversized white molar model on the middle left shelf.; One medical practice pad with a red cut, bottom center.; One anatomical wrist model joining hand and forearm, bottom right.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "mask",
+   "draw": "One blue surgical mask on the upper left shelf.",
+   "box": [
+    0.22,
+    0.358,
+    0.405,
+    0.458
+   ]
+  },
+  {
+   "word": "mouth",
+   "draw": "One open mouth model with lips on the lower shelf.",
+   "box": [
+    0.428,
+    0.638,
+    0.54,
+    0.762
+   ]
+  },
+  {
+   "word": "neck",
+   "draw": "One anatomical neck model on the middle shelf.",
+   "box": [
+    0.6,
+    0.475,
+    0.748,
+    0.613
+   ]
+  },
+  {
+   "word": "nurse",
+   "draw": "One nurse wearing scrubs and holding a thermometer, back left.",
+   "box": [
+    0.143,
+    0.072,
+    0.346,
+    0.308
+   ]
+  },
+  {
+   "word": "organ",
+   "draw": "One red anatomical heart model on the upper middle shelf.",
+   "box": [
+    0.451,
+    0.338,
+    0.543,
+    0.462
+   ]
+  },
+  {
+   "word": "patient",
+   "draw": "One seated patient wearing a hospital gown, far left.",
+   "box": [
+    0.005,
+    0.376,
+    0.245,
+    0.955
+   ]
+  },
+  {
+   "word": "physician",
+   "draw": "One physician wearing a white coat and stethoscope, back center.",
+   "box": [
+    0.365,
+    0.028,
+    0.606,
+    0.308
+   ]
+  },
+  {
+   "word": "skin",
+   "draw": "One freestanding skin cross-section model on the lower right shelf.",
+   "box": [
+    0.595,
+    0.64,
+    0.746,
+    0.768
+   ]
+  },
+  {
+   "word": "specialist",
+   "draw": "One eye specialist holding an ophthalmoscope, back right.",
+   "box": [
+    0.618,
+    0.061,
+    0.833,
+    0.31
+   ]
+  },
+  {
+   "word": "stomach",
+   "draw": "One pink anatomical stomach model on the upper right shelf.",
+   "box": [
+    0.592,
+    0.342,
+    0.74,
+    0.46
+   ]
+  },
+  {
+   "word": "surgeon",
+   "draw": "One surgeon wearing surgical cap, gown, and gloves, far right.",
+   "box": [
+    0.812,
+    0.205,
+    0.999,
+    0.9
+   ]
+  },
+  {
+   "word": "throat",
+   "draw": "One cutaway throat model showing the airway, on the middle shelf.",
+   "box": [
+    0.45,
+    0.478,
+    0.533,
+    0.616
+   ]
+  },
+  {
+   "word": "tongue",
+   "draw": "One pink tongue model on the lower left shelf.",
+   "box": [
+    0.26,
+    0.663,
+    0.365,
+    0.758
+   ]
+  },
+  {
+   "word": "tooth",
+   "draw": "One oversized white molar model on the middle left shelf.",
+   "box": [
+    0.262,
+    0.486,
+    0.357,
+    0.613
+   ]
+  },
+  {
+   "word": "wound",
+   "draw": "One medical practice pad with a red cut, bottom center.",
+   "box": [
+    0.283,
+    0.82,
+    0.542,
+    0.955
+   ]
+  },
+  {
+   "word": "wrist",
+   "draw": "One anatomical wrist model joining hand and forearm, bottom right.",
+   "box": [
+    0.56,
+    0.818,
+    0.892,
+    0.94
+   ]
+  }
+ ],
+ "missing": [
+  "needle",
+  "waiting-room",
+  "ward"
+ ],
+ "dropped": [
+  "needle"
+ ],
+ "checked": "blind contact-sheet check (qwen4-max): 16/17 match",
+ "seconds": {
+  "plan": 14.1,
+  "draw": 68.9,
+  "locate": 9.7,
+  "check": 7.8
+ }
+}

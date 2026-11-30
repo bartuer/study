@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<script src="boot.js"></script>
+<script src="who.js"></script>
+<title>场景词典 · 乐高</title>
+<!-- plan 05 C.2: the LEGO place page for EVERY lego deck of data/decks.json: legoplace.html?set=<file> or lab/d/<file>.html
+     (stub with <base href="../">, the Lark link card drops the query).  Scene: bin/legodeck.py -> lego/<file>.mpd +
+     <file>.spots.json (one vignette per word); cards + intro: bank/deck/<file>.json.  Same UI as farm.html (lab/placeui.js). -->
+<link rel="stylesheet" href="icons.css">
+<link rel="stylesheet" href="cards.css">
+<style>
+#app { gap: .4rem; }
+.stage { position: relative; flex: 1 1 0; min-height: 0; border-radius: 1.2rem; overflow: hidden; background: #dfe9f3; box-shadow: 0 1px 2px #0000000d, 0 12px 32px #0000001a; }
+#gl { width: 100%; height: 100%; display: block; touch-action: none; }
+.cap { position: absolute; left: .7rem; right: .7rem; top: .6rem; pointer-events: none; color: #1d1d1f; }
+.cap .w { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 700; } .cap .zh { color: var(--accent); font-weight: 600; margin-left: .4rem; font-size: 1.05rem; }
+.cap .show { font-size: .74rem; color: #555; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; max-height: 7.2rem; overflow-y: auto; }
+.chips button { font: 500 .9rem system-ui; padding: .35rem .65rem; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); }
+.chips button.cur { border-color: var(--accent); color: var(--accent); } .chips button.ok { border-color: var(--ok); color: var(--ok); }
+.mode { font-size: .75rem; color: var(--mute); display: flex; gap: .5rem; align-items: center; justify-content: space-between; }
+</style>
+<div id="app">
+<header><a class="lk" href="decks.html" aria-label="全部卡片组"><i class="i i-list"></i></a><h1>场景词典 <span class="sub">· <span id="title"></span> · <span id="n"></span> 词</span></h1>
+  <button class="lk" id="introB" aria-label="听这个场景的说明"><i class="i i-info"></i></button></header>
+<div class="stage"><canvas id="gl"></canvas><div class="loadbar"><div class="box"><div class="msg">加载 3D 引擎</div><div class="track"><div class="fill" style="width:3%"></div></div><div class="pct"></div></div></div><div class="cap"><span class="w" id="w"></span><span class="zh" id="zh"></span><div class="show" id="show">点下面的词，看它在场景里的哪里 · 拖动旋转</div></div></div>
+<div class="mode"><span id="hint">学：点词 → 看位置、听读音</span><button class="lk" id="quizB" aria-label="开始小测"><i class="i i-play"></i> 小测</button></div>
+<div class="chips" id="chips"></div>
+</div>
+<script src="clip.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
+<script type="module">
+// plan 05 C.2: one LEGO place per deck (bin/legodeck.py); camera, hotspot grouping and UI exactly as farm.html.
+import * as THREE from "three";
+import { OrbitControls } from "./vendor/three@0.170.0/OrbitControls.js";
+import { LDrawLoader } from "./vendor/three@0.170.0/loaders/LDrawLoader.js";
+import { LDrawConditionalLineMaterial } from "./vendor/three@0.170.0/materials/LDrawConditionalLineMaterial.js";
+import { placeUI, glossMap } from "./placeui.js";
+import { loadBar, fetchText } from "./loadbar.js";
+const FN = location.pathname.split("/").pop().replace(/\.html$/, "");
+const SET = (/^[a-z0-9_]+$/.test(FN) && FN !== "legoplace" ? FN : new URLSearchParams(location.search).get("set") || "p_zoo_0").replace(/[^\w]/g, "");
+const cv = document.getElementById("gl"), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xdcecf7);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 2.2));
+const sun = new THREE.DirectionalLight(0xffffff, 2.0); sun.position.set(-1.5, 3, -2.5); scene.add(sun);
+const U = 100;                                                     // LDU per "metre" for ring/glide sizes
+const cam = new THREE.PerspectiveCamera(40, 1, 5, 20000);
+const ctl = new OrbitControls(cam, cv); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI / 2 - .05;
+const loader = new LDrawLoader(); loader.smoothNormals = false; loader.setConditionalLineMaterial(LDrawConditionalLineMaterial);   // farm.html: smooth off = 13x faster parse
+const bar = loadBar(document.querySelector(".stage"), "下载乐高零件");
+const [txt, spots, D, gl] = await Promise.all([fetchText(`lego/${SET}.mpd`, f => bar.set(f * .85, "下载乐高零件")), fetch(`lego/${SET}.spots.json`).then(r => r.json()),
+  fetch(`bank/deck/${SET}.json`).then(r => r.json()), glossMap()]);
+document.getElementById("title").textContent = D.name_zh; document.title = `场景词典 · ${D.name_zh}（乐高）`;
+bar.set(.88, "搭建场景"); await new Promise(r => setTimeout(r, 30));
+const g = await new Promise((ok, no) => loader.parse(txt, ok, no));
+g.rotation.x = Math.PI;                                            // LDraw: -y is up
+const root = new THREE.Group(); root.add(g); scene.add(root);
+const box = new THREE.Box3().setFromObject(root), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
+ctl.target.set(c.x, 0, c.z); cam.position.set(c.x - r * .15, r * .95, c.z + r * 1.1); ctl.minDistance = r * .15; ctl.maxDistance = r * 3; ctl.update();
+const parts = g.children.slice(), P = {};
+for (const [name, idx] of Object.entries(spots)) { const s = new THREE.Group(); s.name = name; g.add(s); for (const i of idx) if (parts[i]) s.attach(parts[i]); P[name] = s; }
+// every deck word is a chip; a word with a vignette is also a hotspot (asked in the quiz); one without points at nothing
+const none = new THREE.Group(); g.add(none);
+const words = D.cards.map(w => ({ word: w.word, zh: gl[w.word] || w.zh, obj: P[w.word] || none }));
+const ui = placeUI({ THREE, renderer, scene, cam, ctl, root, words, intro: D.intro, unit: U, deck: SET, form: "lego" });
+bar.done();
+window.__place = { words: words.length, spots: Object.keys(P).length, parts: parts.length, learn: ui.learn, objs: P };
+</script>

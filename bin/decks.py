@@ -16,8 +16,8 @@ Form (one per deck, by its dominant word kind -- plan 05 Context "Form per word"
     block   abstract / quality / action / function words, root and family leaves  -> deck.html (root/family) or
             scenes.html (semantic leaves)
     kenney  >= half the words have a Kenney model (word-kinds.json `model`)          -> kscenes.html
-    lego    animals, people, vehicles dominate                                       -> lego.html
-    2d      other concrete nouns (objects, food, body, places): a 2D picture        -> place2d.html
+    lego    animals, people, vehicles dominate                                       -> d/<file>.html (legoplace.html)
+    2d      other concrete nouns (objects, food, body, places): a 2D picture        -> d/<file>.html (place2d.html)
 """
 import argparse
 import html
@@ -39,7 +39,8 @@ PLACE_MIN = 12                      # a place deck needs >= 12 single objects
 ABSTRACT = {"abstract", "quality", "action", "function", "name"}
 LEGO = {"animal", "person", "vehicle"}
 PAGES = {"block": "deck.html?set={f}", "scenes": "scenes.html?set={f}", "kenney": "kscenes.html?set={f}",
-         "lego": "lego.html?set={f}", "2d": "place2d.html?p={f}"}
+         "lego": "d/{f}.html", "2d": "d/{f}.html"}     # lego / 2d: one stub per deck (bin/deckgen.py pages; Lark drops "?p=")
+DECKF = ROOT / "lab/bank/deck"       # plan 05 C: bin/deckgen.py writes one card file per deck
 ZH_FIX = {"t:plant": "\u690d\u7269", "t:weather": "\u5929\u6c14"}     # topics whose name_zh is empty in stem-tree.json
 
 
@@ -188,8 +189,7 @@ def build():
         d["form"] = form_of(d["words"], kinds, d.get("kind"))
         d["page"] = page_of(d["form"], d.get("kind"), d["file"])
         trial_file = next((file_id(x) for x in d["leaves"] if (TRIAL / f"{file_id(x)}.json").exists()), None)
-        d["built"] = bool(trial_file) and trial_file == d["file"] and sorted(
-            c["word"] for c in json.loads((TRIAL / f"{trial_file}.json").read_text())["cards"]) == sorted(d["words"])
+        d["built"] = built(d)
         d["preview"] = page_of(d["form"], d.get("kind"), trial_file) if trial_file and not d["built"] else None
         d["n"] = len(d["words"])
     trial = {s["id"]: next((d["id"] for d in decks if s["id"] in d["leaves"]), None)
@@ -214,6 +214,26 @@ def build():
           f"{c['size_min']}/{c['size_median']}/{c['size_max']}, forms {c['forms']}, words by form {c['words_by_form']}")
 
 
+def built(d):
+    """a deck is built when its page has every input (plan 05 C): the card file with every word + an intro, and the
+    form's scene data -- scenes for scenes/kscenes pages, the picture for 2d, the .mpd for lego"""
+    f = DECKF / f'{d["file"]}.json'
+    if not f.exists():
+        return False
+    D = json.loads(f.read_text())
+    if sorted(c["word"] for c in D["cards"]) != sorted(d["words"]) or not D.get("intro"):
+        return False
+    pg = d["page"].split("?")[0]
+    if pg in ("scenes.html", "kscenes.html"):
+        sf = DECKF / f'{d["file"]}.scenes.json'
+        return sf.exists() and set(json.loads(sf.read_text())["scenes"]) >= set(d["words"])
+    if d["form"] == "2d":
+        return (ROOT / "lab/illus" / f'{d["file"]}.json').exists() and (ROOT / "lab/d" / f'{d["file"]}.html').exists()
+    if d["form"] == "lego":
+        return (ROOT / "lab/lego" / f'{d["file"]}.mpd').exists() and (ROOT / "lab/d" / f'{d["file"]}.html').exists()
+    return True
+
+
 def check():
     bank = [w["word"] for w in load("gaokao3500.json")["words"]]
     m = json.loads(OUT.read_text())
@@ -232,6 +252,8 @@ def check():
     trial_bad = [t for t in trial_sets if m["trial"].get(t) not in by_id or t not in by_id[m["trial"][t]]["leaves"]]
     order_bad = [d["id"] for i, d in enumerate(decks) if d["order"] != i]
     in_deck = len(set(bank) & set(seen))
+    unbuilt = [d["id"] for d in decks if not built(d)]
+    print(f"decks with a generated page (cards + intro + scene data): {len(decks) - len(unbuilt)}/{len(decks)}")
     print(f"words {in_deck}/{len(bank)} in a deck, {len(dup)} duplicates, {len(missing)} missing, {len(extra)} not in list")
     print(f"decks {len(decks)}: sizes {MIN}-{MAX} -> {len(decks) - len(bad_size)}/{len(decks)} in range; "
           f"{len(no_page)} decks without a form/page/title; {len(dup_ids)} duplicate ids")
@@ -239,7 +261,8 @@ def check():
     errs = [x for x in (dup[:5] and f"duplicates {dup[:5]}", missing[:5] and f"missing {missing[:5]}",
                         extra[:5] and f"extra {extra[:5]}", bad_size[:5] and f"size {bad_size[:5]}",
                         no_page[:5] and f"no page {no_page[:5]}", dup_ids[:5] and f"dup ids {dup_ids[:5]}",
-                        trial_bad[:5] and f"trial {trial_bad[:5]}", order_bad[:5] and f"order {order_bad[:5]}") if x]
+                        trial_bad[:5] and f"trial {trial_bad[:5]}", order_bad[:5] and f"order {order_bad[:5]}",
+                        unbuilt[:5] and f"not built {unbuilt[:5]}") if x]
     if errs or len(bank) != len(set(bank)):
         print("FAIL: " + "; ".join(errs))
         return 1

@@ -38,7 +38,7 @@ const cfg = fs.readFileSync(path.join(lib, 'LDConfig.ldr'), 'utf8').split(/\r?\n
 let out = `0 FILE ${path.basename(inFile)}\n${cfg.join('\n')}\n${scene.trim()}\n`;
 for (const [k, text] of seen) if (text != null) {
   let ty = 'Part'; if (k.startsWith('s/')) ty = 'Subpart'; else if (!index.get(k).includes('/parts/')) ty = 'Primitive';
-  const fname = k.startsWith('s/') ? 'parts/' + k : /^(48|8)\//.test(k) ? 'p/' + k : k;   // LDrawLoader rewrites s/ -> parts/s/, 48/ -> p/48/
+  const fname = k.startsWith('s/') ? 'parts/' + k : /^48\//.test(k) ? 'p/' + k : k;   // LDrawLoader rewrites s/ -> parts/s/, 48/ -> p/48/; 8/ stays 8/ (MEASURED plan 05 C.2: p/8/ -> 'Subobject 8/1-4edge.dat could not be loaded')
   out += `\n0 FILE ${fname}\n0 !LDRAW_ORG ${ty}\n` + text.split(/\r?\n/).filter(l => !/^0 !LDRAW_ORG/.test(l)).join('\n').trim() + '\n';
 }
 fs.writeFileSync(outFile, out);

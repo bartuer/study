@@ -1,0 +1,166 @@
+{
+ "image": "p_library_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:library:0",
+ "prompt": "A children's library is seen straight from the front in a flat frontal view with no perspective, with a bookcase on the left, separate display tables across the center, a librarian's desk on the right, and widely spaced people and objects without overlap, text, letters, or numbers.. It shows: An author holding a quill and illustrated manuscript, far left.; A closed biography with a portrait cover, on left display table.; A plain closed red book, on center display table.; A long tasseled ribbon bookmark, beside the red book.; A freestanding empty blue bookcase, against the left wall.; An open catalogue showing only book pictures, on right display table.; A smiling librarian holding a checkout scanner, beside the right desk.; A thin glossy magazine with butterfly cover illustration, on center table.; A thick novel with embracing couple cover illustration, on left table.; A seated novelist writing in a notebook, at a separate desk.; A single loose illustrated page, flat on the right display table.; A scholar wearing graduation robes and mortarboard, standing at far right.; A single empty yellow wall shelf, high on the back wall.; A closed thriller with a shadowy silhouette cover, on center table.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "author",
+   "draw": "An author holding a quill and illustrated manuscript, far left.",
+   "box": [
+    0.042,
+    0.156,
+    0.23,
+    0.53
+   ]
+  },
+  {
+   "word": "biography",
+   "draw": "A closed biography with a portrait cover, on left display table.",
+   "box": [
+    0.013,
+    0.543,
+    0.122,
+    0.653
+   ]
+  },
+  {
+   "word": "book",
+   "draw": "A plain closed red book, on center display table.",
+   "box": [
+    0.3,
+    0.618,
+    0.405,
+    0.74
+   ]
+  },
+  {
+   "word": "bookmark",
+   "draw": "A long tasseled ribbon bookmark, beside the red book.",
+   "box": [
+    0.41,
+    0.628,
+    0.448,
+    0.745
+   ]
+  },
+  {
+   "word": "bookshelf",
+   "draw": "A freestanding empty blue bookcase, against the left wall.",
+   "box": [
+    0.203,
+    0.101,
+    0.397,
+    0.434
+   ]
+  },
+  {
+   "word": "catalogue",
+   "draw": "An open catalogue showing only book pictures, on right display table.",
+   "box": [
+    0.726,
+    0.524,
+    0.91,
+    0.642
+   ]
+  },
+  {
+   "word": "librarian",
+   "draw": "A smiling librarian holding a checkout scanner, beside the right desk.",
+   "box": [
+    0.68,
+    0.18,
+    0.818,
+    0.349
+   ]
+  },
+  {
+   "word": "magazine",
+   "draw": "A thin glossy magazine with butterfly cover illustration, on center table.",
+   "box": [
+    0.461,
+    0.62,
+    0.564,
+    0.743
+   ]
+  },
+  {
+   "word": "novel",
+   "draw": "A thick novel with embracing couple cover illustration, on left table.",
+   "box": [
+    0.115,
+    0.546,
+    0.228,
+    0.665
+   ]
+  },
+  {
+   "word": "novelist",
+   "draw": "A seated novelist writing in a notebook, at a separate desk.",
+   "box": [
+    0.443,
+    0.228,
+    0.593,
+    0.494
+   ]
+  },
+  {
+   "word": "page",
+   "draw": "A single loose illustrated page, flat on the right display table.",
+   "box": [
+    0.786,
+    0.644,
+    0.886,
+    0.728
+   ]
+  },
+  {
+   "word": "scholar",
+   "draw": "A scholar wearing graduation robes and mortarboard, standing at far right.",
+   "box": [
+    0.843,
+    0.133,
+    0.978,
+    0.511
+   ]
+  },
+  {
+   "word": "shelf",
+   "draw": "A single empty yellow wall shelf, high on the back wall.",
+   "box": [
+    0.522,
+    0.085,
+    0.738,
+    0.18
+   ]
+  },
+  {
+   "word": "thriller",
+   "draw": "A closed thriller with a shadowy silhouette cover, on center table.",
+   "box": [
+    0.573,
+    0.615,
+    0.67,
+    0.74
+   ]
+  }
+ ],
+ "missing": [
+  "best--seller",
+  "library",
+  "works"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 14/14 match",
+ "seconds": {
+  "plan": 11.2,
+  "draw": 55.0,
+  "locate": 8.7,
+  "check": 14.9
+ }
+}

@@ -1,0 +1,264 @@
+{
+ "image": "p_kitchen_1.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:kitchen:1",
+ "prompt": "A kitchen seen straight from the front in a flat frontal view with no perspective, with a refrigerator at far left, separated shelves above a long counter, a sink in the center, and a stove at right, all objects clearly separated and unobscured, with no text, letters, or numbers.. It shows: A clear bottle of white milk on the upper left shelf.; A clear cruet of golden oil on the upper middle shelf.; A folded yellow omelette on a plate beside the stove.; A whole brown onion on the counter left of the sink.; A manual can opener hanging alone beneath the left shelf.; A frying pan hanging alone on the wall above the stove.; One large green pea on a saucer beside the onion.; A whole lattice-topped pie on the far left counter.; A two-handled cooking pot on the stove's left burner.; A mound of fine white powder on a dark saucer.; A crumpled cleaning rag on the counter right of the sink.; A closed white refrigerator standing at the far left.; A transparent salt shaker on the shelf above the sink.; A small bowl of red sauce on the upper right shelf.; A rectangular sink with a curved faucet centered in the counter.; One untoasted bread slice on a board below the left shelf.; A white cooking stove at the right end of the counter.; A ball of string on the refrigerator's top.; A single white sugar cube on a blue saucer.; A tall insulated thermos with cup-lid on the far right shelf.; One browned toast slice on a plate beside the thermos.; A single dark vanilla pod on a small yellow dish.; A clear bottle of amber vinegar on the lower left shelf.; A clear glass of water on the counter beside the sink.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "milk",
+   "draw": "A clear bottle of white milk on the upper left shelf.",
+   "box": [
+    0.256,
+    0.062,
+    0.317,
+    0.208
+   ]
+  },
+  {
+   "word": "oil",
+   "draw": "A clear cruet of golden oil on the upper middle shelf.",
+   "box": [
+    0.597,
+    0.082,
+    0.676,
+    0.246
+   ]
+  },
+  {
+   "word": "omelette",
+   "draw": "A folded yellow omelette on a plate beside the stove.",
+   "box": [
+    0.87,
+    0.628,
+    0.992,
+    0.705
+   ]
+  },
+  {
+   "word": "onion",
+   "draw": "A whole brown onion on the counter left of the sink.",
+   "box": [
+    0.32,
+    0.494,
+    0.397,
+    0.583
+   ]
+  },
+  {
+   "word": "opener",
+   "draw": "A manual can opener hanging alone beneath the left shelf.",
+   "box": [
+    0.206,
+    0.405,
+    0.265,
+    0.539
+   ]
+  },
+  {
+   "word": "pan",
+   "draw": "A frying pan hanging alone on the wall above the stove.",
+   "box": [
+    0.768,
+    0.292,
+    0.879,
+    0.495
+   ]
+  },
+  {
+   "word": "pea",
+   "draw": "One large green pea on a saucer beside the onion.",
+   "box": [
+    0.344,
+    0.61,
+    0.376,
+    0.64
+   ]
+  },
+  {
+   "word": "pie",
+   "draw": "A whole lattice-topped pie on the far left counter.",
+   "box": [
+    0.15,
+    0.559,
+    0.316,
+    0.67
+   ]
+  },
+  {
+   "word": "pot",
+   "draw": "A two-handled cooking pot on the stove's left burner.",
+   "box": [
+    0.738,
+    0.533,
+    0.893,
+    0.636
+   ]
+  },
+  {
+   "word": "powder",
+   "draw": "A mound of fine white powder on a dark saucer.",
+   "box": [
+    0.397,
+    0.706,
+    0.471,
+    0.75
+   ]
+  },
+  {
+   "word": "rag",
+   "draw": "A crumpled cleaning rag on the counter right of the sink.",
+   "box": [
+    0.614,
+    0.558,
+    0.74,
+    0.678
+   ]
+  },
+  {
+   "word": "refrigerator",
+   "draw": "A closed white refrigerator standing at the far left.",
+   "box": [
+    0.0,
+    0.228,
+    0.182,
+    0.99
+   ]
+  },
+  {
+   "word": "salt",
+   "draw": "A transparent salt shaker on the shelf above the sink.",
+   "box": [
+    0.452,
+    0.238,
+    0.499,
+    0.327
+   ]
+  },
+  {
+   "word": "sauce",
+   "draw": "A small bowl of red sauce on the upper right shelf.",
+   "box": [
+    0.7,
+    0.185,
+    0.798,
+    0.252
+   ]
+  },
+  {
+   "word": "sink",
+   "draw": "A rectangular sink with a curved faucet centered in the counter.",
+   "box": [
+    0.405,
+    0.406,
+    0.624,
+    0.681
+   ]
+  },
+  {
+   "word": "slice",
+   "draw": "One untoasted bread slice on a board below the left shelf.",
+   "box": [
+    0.227,
+    0.673,
+    0.352,
+    0.765
+   ]
+  },
+  {
+   "word": "stove",
+   "draw": "A white cooking stove at the right end of the counter.",
+   "box": [
+    0.723,
+    0.503,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "word": "string",
+   "draw": "A ball of string on the refrigerator's top.",
+   "box": [
+    0.02,
+    0.166,
+    0.122,
+    0.254
+   ]
+  },
+  {
+   "word": "sugar",
+   "draw": "A single white sugar cube on a blue saucer.",
+   "box": [
+    0.527,
+    0.706,
+    0.558,
+    0.741
+   ]
+  },
+  {
+   "word": "thermos",
+   "draw": "A tall insulated thermos with cup-lid on the far right shelf.",
+   "box": [
+    0.813,
+    0.051,
+    0.9,
+    0.254
+   ]
+  },
+  {
+   "word": "toast",
+   "draw": "One browned toast slice on a plate beside the thermos.",
+   "box": [
+    0.896,
+    0.179,
+    0.989,
+    0.249
+   ]
+  },
+  {
+   "word": "vanilla",
+   "draw": "A single dark vanilla pod on a small yellow dish.",
+   "box": [
+    0.607,
+    0.694,
+    0.726,
+    0.741
+   ]
+  },
+  {
+   "word": "vinegar",
+   "draw": "A clear bottle of amber vinegar on the lower left shelf.",
+   "box": [
+    0.24,
+    0.237,
+    0.298,
+    0.379
+   ]
+  },
+  {
+   "word": "water",
+   "draw": "A clear glass of water on the counter beside the sink.",
+   "box": [
+    0.633,
+    0.449,
+    0.692,
+    0.554
+   ]
+  }
+ ],
+ "missing": [
+  "stainless steel"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 24/24 match",
+ "seconds": {
+  "plan": 13.5,
+  "draw": 56.6,
+  "locate": 11.9,
+  "check": 19.0
+ }
+}

@@ -1,0 +1,209 @@
+{
+ "image": "p_theatre_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:theatre:0",
+ "prompt": "A theatre auditorium seen straight from the front in a flat frontal view with no perspective, with a stage and screen centered, performers spaced across the stage, and separate objects, a seat, and an exit doorway arranged along the sides.. It shows: Male actor in royal costume at the stage's far left.; Female actress in princess costume beside the actor, clearly separated.; Beret-wearing director holding a megaphone beside the stage.; Single red drum on the floor at the lower left.; Open exit doorway on the far right wall, showing outdoors.; Film reel with unwound perforated strip on the lower floor.; Golden trumpet on a stand beside the drum.; Musician holding a flute at the stage's left center.; Juggler holding colorful balls at the stage's right center.; Pianist at a small keyboard, unobscured at stage right.; Striped tub filled with popcorn on the lower right floor.; Framed illustrated movie poster without lettering on the left wall.; Large blank white screen mounted high above the stage.; Single plush red theatre seat centered on the foreground floor.; Singer holding a microphone at center stage.; Wide raised wooden platform beneath all performers.; Superman in blue suit and red cape, blank chest, far right.; Single violin resting upright on a stand near the seat.; Violinist holding violin and bow, spaced apart at stage left.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "actor",
+   "draw": "Male actor in royal costume at the stage's far left.",
+   "box": [
+    0.066,
+    0.281,
+    0.195,
+    0.54
+   ]
+  },
+  {
+   "word": "actress",
+   "draw": "Female actress in princess costume beside the actor, clearly separated.",
+   "box": [
+    0.185,
+    0.305,
+    0.285,
+    0.53
+   ]
+  },
+  {
+   "word": "director",
+   "draw": "Beret-wearing director holding a megaphone beside the stage.",
+   "box": [
+    0.011,
+    0.528,
+    0.13,
+    0.887
+   ]
+  },
+  {
+   "word": "drum",
+   "draw": "Single red drum on the floor at the lower left.",
+   "box": [
+    0.122,
+    0.705,
+    0.231,
+    0.83
+   ]
+  },
+  {
+   "word": "exit",
+   "draw": "Open exit doorway on the far right wall, showing outdoors.",
+   "box": [
+    0.891,
+    0.216,
+    0.988,
+    0.57
+   ]
+  },
+  {
+   "word": "film",
+   "draw": "Film reel with unwound perforated strip on the lower floor.",
+   "box": [
+    0.296,
+    0.609,
+    0.692,
+    0.727
+   ]
+  },
+  {
+   "word": "instrument",
+   "draw": "Golden trumpet on a stand beside the drum.",
+   "box": [
+    0.208,
+    0.705,
+    0.3,
+    0.898
+   ]
+  },
+  {
+   "word": "musician",
+   "draw": "Musician holding a flute at the stage's left center.",
+   "box": [
+    0.385,
+    0.312,
+    0.458,
+    0.527
+   ]
+  },
+  {
+   "word": "performer",
+   "draw": "Juggler holding colorful balls at the stage's right center.",
+   "box": [
+    0.549,
+    0.312,
+    0.663,
+    0.522
+   ]
+  },
+  {
+   "word": "pianist",
+   "draw": "Pianist at a small keyboard, unobscured at stage right.",
+   "box": [
+    0.66,
+    0.357,
+    0.748,
+    0.526
+   ]
+  },
+  {
+   "word": "popcorn",
+   "draw": "Striped tub filled with popcorn on the lower right floor.",
+   "box": [
+    0.846,
+    0.606,
+    0.986,
+    0.816
+   ]
+  },
+  {
+   "word": "poster",
+   "draw": "Framed illustrated movie poster without lettering on the left wall.",
+   "box": [
+    0.01,
+    0.181,
+    0.097,
+    0.392
+   ]
+  },
+  {
+   "word": "screen",
+   "draw": "Large blank white screen mounted high above the stage.",
+   "box": [
+    0.26,
+    0.053,
+    0.735,
+    0.288
+   ]
+  },
+  {
+   "word": "seat",
+   "draw": "Single plush red theatre seat centered on the foreground floor.",
+   "box": [
+    0.369,
+    0.727,
+    0.63,
+    1.0
+   ]
+  },
+  {
+   "word": "singer",
+   "draw": "Singer holding a microphone at center stage.",
+   "box": [
+    0.474,
+    0.31,
+    0.568,
+    0.537
+   ]
+  },
+  {
+   "word": "stage",
+   "draw": "Wide raised wooden platform beneath all performers.",
+   "box": [
+    0.0,
+    0.462,
+    0.963,
+    0.626
+   ]
+  },
+  {
+   "word": "violin",
+   "draw": "Single violin resting upright on a stand near the seat.",
+   "box": [
+    0.655,
+    0.652,
+    0.76,
+    0.871
+   ]
+  },
+  {
+   "word": "violinist",
+   "draw": "Violinist holding violin and bow, spaced apart at stage left.",
+   "box": [
+    0.276,
+    0.318,
+    0.37,
+    0.527
+   ]
+  }
+ ],
+ "missing": [
+  "cinema",
+  "opera house",
+  "superman",
+  "theatre"
+ ],
+ "dropped": [
+  "superman"
+ ],
+ "checked": "blind contact-sheet check (qwen4-max): 18/19 match",
+ "seconds": {
+  "plan": 13.2,
+  "draw": 68.3,
+  "locate": 8.9,
+  "check": 10.6
+ }
+}

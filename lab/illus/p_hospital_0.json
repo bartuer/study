@@ -1,0 +1,171 @@
+{
+ "image": "p_hospital_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:hospital:0",
+ "prompt": "A hospital clinic is shown straight from the front in a flat frontal cutaway with no perspective, with an ambulance outside left, a doctor and dentist standing separately inside, and widely spaced medical models on shelves to the right, with nothing overlapping and no text, letters, or numbers.. It shows: A white ambulance with rooftop emergency lights, parked outside far left.; An upright anatomical arm model on the upper left shelf.; A torso model showing its back on the upper middle shelf.; A large adhesive bandage lying flat on the reception counter.; A rounded abdomen model with a navel on the upper right shelf.; A sealed transparent vial containing red blood on the counter's right.; A clinical anatomical breast model on the middle left shelf.; A front-facing upper torso model on the middle center shelf.; A masked dentist holding a dental mirror, standing near center.; A doctor wearing a stethoscope, standing left of the dentist.; A large anatomical eyeball model on the middle right shelf.; A forehead anatomical cast showing eyebrows and hairline, on the bottom shelf.; A red anatomical heart model on the bottom left shelf.; A separate lower jawbone model with teeth on the bottom shelf.; An anatomical knee joint model on the bottom center shelf.; A single pink anatomical lung model on the bottom right shelf.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "ambulance",
+   "draw": "A white ambulance with rooftop emergency lights, parked outside far left.",
+   "box": [
+    0.0,
+    0.31,
+    0.17,
+    0.525
+   ]
+  },
+  {
+   "word": "arm",
+   "draw": "An upright anatomical arm model on the upper left shelf.",
+   "box": [
+    0.56,
+    0.09,
+    0.63,
+    0.31
+   ]
+  },
+  {
+   "word": "back",
+   "draw": "A torso model showing its back on the upper middle shelf.",
+   "box": [
+    0.66,
+    0.09,
+    0.812,
+    0.31
+   ]
+  },
+  {
+   "word": "bandage",
+   "draw": "A large adhesive bandage lying flat on the reception counter.",
+   "box": [
+    0.16,
+    0.605,
+    0.35,
+    0.652
+   ]
+  },
+  {
+   "word": "belly",
+   "draw": "A rounded abdomen model with a navel on the upper right shelf.",
+   "box": [
+    0.818,
+    0.13,
+    0.953,
+    0.31
+   ]
+  },
+  {
+   "word": "blood",
+   "draw": "A sealed transparent vial containing red blood on the counter's right.",
+   "box": [
+    0.412,
+    0.535,
+    0.462,
+    0.647
+   ]
+  },
+  {
+   "word": "breast",
+   "draw": "A clinical anatomical breast model on the middle left shelf.",
+   "box": [
+    0.538,
+    0.353,
+    0.657,
+    0.51
+   ]
+  },
+  {
+   "word": "chest",
+   "draw": "A front-facing upper torso model on the middle center shelf.",
+   "box": [
+    0.662,
+    0.348,
+    0.807,
+    0.51
+   ]
+  },
+  {
+   "word": "dentist",
+   "draw": "A masked dentist holding a dental mirror, standing near center.",
+   "box": [
+    0.328,
+    0.285,
+    0.498,
+    0.592
+   ]
+  },
+  {
+   "word": "doctor",
+   "draw": "A doctor wearing a stethoscope, standing left of the dentist.",
+   "box": [
+    0.142,
+    0.282,
+    0.322,
+    0.592
+   ]
+  },
+  {
+   "word": "eye",
+   "draw": "A large anatomical eyeball model on the middle right shelf.",
+   "box": [
+    0.83,
+    0.382,
+    0.953,
+    0.508
+   ]
+  },
+  {
+   "word": "heart",
+   "draw": "A red anatomical heart model on the bottom left shelf.",
+   "box": [
+    0.522,
+    0.56,
+    0.61,
+    0.71
+   ]
+  },
+  {
+   "word": "jaw",
+   "draw": "A separate lower jawbone model with teeth on the bottom shelf.",
+   "box": [
+    0.768,
+    0.598,
+    0.862,
+    0.71
+   ]
+  },
+  {
+   "word": "knee",
+   "draw": "An anatomical knee joint model on the bottom center shelf.",
+   "box": [
+    0.708,
+    0.542,
+    0.765,
+    0.715
+   ]
+  }
+ ],
+ "missing": [
+  "clinic",
+  "Dr",
+  "forehead",
+  "hospital",
+  "lung"
+ ],
+ "dropped": [
+  "forehead",
+  "lung"
+ ],
+ "checked": "blind contact-sheet check (qwen4-max): 14/16 match",
+ "seconds": {
+  "plan": 11.6,
+  "draw": 67.4,
+  "locate": 9.3,
+  "check": 19.0
+ }
+}

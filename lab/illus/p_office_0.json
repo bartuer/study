@@ -1,0 +1,296 @@
+{
+ "image": "p_office_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:office:0",
+ "prompt": "An office seen straight from the front in a flat frontal view with no perspective, with separated objects on upper wall shelves, workers across two open floor rows, and equipment along the bottom, without overlaps, text, letters, or numbers.. It shows: Upper floor row, far left: person holding an abacus.; Upper floor row, second position: nervous person holding application folder.; Upper floor row, center: formally dressed person wearing gold crown.; Upper floor row, fourth position: suited man carrying briefcase.; Upper floor row, far right: suited woman carrying portfolio.; Lower floor row, far left: interviewee holding blank résumé sheet.; Top shelf, far left: small rectangular card with portrait silhouette.; Lower floor row, second position: smiling employee holding coffee mug.; Lower floor row, third position: person holding pictorial chart clipboard.; Top shelf, second position: photocopied page with gray flower picture.; Lower floor row, fourth position: employee carrying office supply basket.; Top shelf, third position: thick book with colorful index tabs.; Top shelf, fourth position: official sheet bearing embossed gold seal.; Bottom equipment row, far left: fax machine feeding pictorial paper.; Top shelf, fifth position: open manila folder containing blank papers.; Lower floor row, fifth position: person holding checklist with checkmarks.; Upper floor row, extra right position: person wearing telephone headset.; Top shelf, sixth position: smartphone displaying colorful app-shaped squares.; Bottom equipment row, second position: printer ejecting colorful butterfly picture.; Top shelf, seventh position: detached curved telephone handset.; Lower floor row, sixth position: person holding appointment notebook.; Bottom equipment row, third position: rotary telephone with attached handset.; Top shelf, far right: hanging striped necktie.; Lower floor row, far right: person holding two differently colored dictionaries.; Bottom equipment row, fourth position: typewriter with blank round keys.; Upper floor row, extra left position: person holding blank-key keyboard.; Bottom equipment row, far right: screen telephone displaying smiling face.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "accountant",
+   "draw": "Upper floor row, far left: person holding an abacus.",
+   "box": [
+    0.028,
+    0.208,
+    0.185,
+    0.46
+   ]
+  },
+  {
+   "word": "applicant",
+   "draw": "Upper floor row, second position: nervous person holding application folder.",
+   "box": [
+    0.204,
+    0.21,
+    0.346,
+    0.46
+   ]
+  },
+  {
+   "word": "boss",
+   "draw": "Upper floor row, center: formally dressed person wearing gold crown.",
+   "box": [
+    0.363,
+    0.192,
+    0.505,
+    0.46
+   ]
+  },
+  {
+   "word": "businessman",
+   "draw": "Upper floor row, fourth position: suited man carrying briefcase.",
+   "box": [
+    0.514,
+    0.206,
+    0.662,
+    0.46
+   ]
+  },
+  {
+   "word": "businesswoman",
+   "draw": "Upper floor row, far right: suited woman carrying portfolio.",
+   "box": [
+    0.671,
+    0.217,
+    0.806,
+    0.46
+   ]
+  },
+  {
+   "word": "candidate",
+   "draw": "Lower floor row, far left: interviewee holding blank résumé sheet.",
+   "box": [
+    0.024,
+    0.47,
+    0.167,
+    0.73
+   ]
+  },
+  {
+   "word": "card",
+   "draw": "Top shelf, far left: small rectangular card with portrait silhouette.",
+   "box": [
+    0.048,
+    0.07,
+    0.121,
+    0.168
+   ]
+  },
+  {
+   "word": "colleague",
+   "draw": "Lower floor row, second position: smiling employee holding coffee mug.",
+   "box": [
+    0.166,
+    0.476,
+    0.29,
+    0.73
+   ]
+  },
+  {
+   "word": "consultant",
+   "draw": "Lower floor row, third position: person holding pictorial chart clipboard.",
+   "box": [
+    0.292,
+    0.47,
+    0.437,
+    0.73
+   ]
+  },
+  {
+   "word": "copy",
+   "draw": "Top shelf, second position: photocopied page with gray flower picture.",
+   "box": [
+    0.143,
+    0.038,
+    0.245,
+    0.168
+   ]
+  },
+  {
+   "word": "co-worker",
+   "draw": "Lower floor row, fourth position: employee carrying office supply basket.",
+   "box": [
+    0.438,
+    0.476,
+    0.562,
+    0.73
+   ]
+  },
+  {
+   "word": "directory",
+   "draw": "Top shelf, third position: thick book with colorful index tabs.",
+   "box": [
+    0.267,
+    0.033,
+    0.388,
+    0.171
+   ]
+  },
+  {
+   "word": "document",
+   "draw": "Top shelf, fourth position: official sheet bearing embossed gold seal.",
+   "box": [
+    0.413,
+    0.035,
+    0.516,
+    0.17
+   ]
+  },
+  {
+   "word": "fax",
+   "draw": "Bottom equipment row, far left: fax machine feeding pictorial paper.",
+   "box": [
+    0.003,
+    0.756,
+    0.187,
+    0.948
+   ]
+  },
+  {
+   "word": "file",
+   "draw": "Top shelf, fifth position: open manila folder containing blank papers.",
+   "box": [
+    0.538,
+    0.033,
+    0.684,
+    0.17
+   ]
+  },
+  {
+   "word": "manager",
+   "draw": "Lower floor row, fifth position: person holding checklist with checkmarks.",
+   "box": [
+    0.566,
+    0.475,
+    0.696,
+    0.73
+   ]
+  },
+  {
+   "word": "operator",
+   "draw": "Upper floor row, extra right position: person wearing telephone headset.",
+   "box": [
+    0.825,
+    0.215,
+    0.965,
+    0.46
+   ]
+  },
+  {
+   "word": "phone",
+   "draw": "Top shelf, sixth position: smartphone displaying colorful app-shaped squares.",
+   "box": [
+    0.707,
+    0.037,
+    0.774,
+    0.168
+   ]
+  },
+  {
+   "word": "printer",
+   "draw": "Bottom equipment row, second position: printer ejecting colorful butterfly picture.",
+   "box": [
+    0.208,
+    0.746,
+    0.405,
+    0.952
+   ]
+  },
+  {
+   "word": "receiver",
+   "draw": "Top shelf, seventh position: detached curved telephone handset.",
+   "box": [
+    0.802,
+    0.04,
+    0.848,
+    0.167
+   ]
+  },
+  {
+   "word": "secretary",
+   "draw": "Lower floor row, sixth position: person holding appointment notebook.",
+   "box": [
+    0.694,
+    0.476,
+    0.825,
+    0.73
+   ]
+  },
+  {
+   "word": "telephone",
+   "draw": "Bottom equipment row, third position: rotary telephone with attached handset.",
+   "box": [
+    0.408,
+    0.788,
+    0.584,
+    0.943
+   ]
+  },
+  {
+   "word": "tie",
+   "draw": "Top shelf, far right: hanging striped necktie.",
+   "box": [
+    0.889,
+    0.012,
+    0.936,
+    0.203
+   ]
+  },
+  {
+   "word": "translator",
+   "draw": "Lower floor row, far right: person holding two differently colored dictionaries.",
+   "box": [
+    0.825,
+    0.474,
+    0.974,
+    0.73
+   ]
+  },
+  {
+   "word": "typewriter",
+   "draw": "Bottom equipment row, fourth position: typewriter with blank round keys.",
+   "box": [
+    0.594,
+    0.757,
+    0.786,
+    0.941
+   ]
+  },
+  {
+   "word": "typist",
+   "draw": "Upper floor row, extra left position: person holding blank-key keyboard.",
+   "box": [
+    0.825,
+    0.215,
+    0.965,
+    0.46
+   ]
+  },
+  {
+   "word": "videophone",
+   "draw": "Bottom equipment row, far right: screen telephone displaying smiling face.",
+   "box": [
+    0.793,
+    0.772,
+    0.962,
+    0.936
+   ]
+  }
+ ],
+ "missing": [
+  "agenda",
+  "draft",
+  "office"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 27/27 match",
+ "seconds": {
+  "plan": 20.3,
+  "draw": 76.3,
+  "locate": 16.9,
+  "check": 6.9
+ }
+}

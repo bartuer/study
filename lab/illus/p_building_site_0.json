@@ -1,0 +1,162 @@
+{
+ "image": "p_building_site_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:building_site:0",
+ "prompt": "A building site seen straight from the front in a flat frontal view with no perspective, with a framework at the back center, a detached roof on the right, workers across the middle, and clearly separated tools and materials across the foreground, without overlaps, text, letters or numbers.. It shows: Architect holding a rolled blueprint, standing at far left.; Single long wooden board lying horizontally at front left.; Single red brick at front center, separated from other materials.; Engineer holding a surveying instrument, standing left of center.; Exposed rectangular steel building skeleton at back center.; One mound of sand at front right.; Yellow safety helmet resting alone beside the wooden board.; Dark circular hole in bare ground at far front right.; Labourer holding a shovel, standing right of center.; Freestanding stepladder fully open at far right.; Single white marble slab with gray veins at front center-left.; Open paint can showing bright blue paint at front center-right.; Paint roller lying separately beside the paint can.; Detached triangular tiled roof resting on supports at back right.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "architect",
+   "draw": "Architect holding a rolled blueprint, standing at far left.",
+   "box": [
+    0.06,
+    0.335,
+    0.185,
+    0.668
+   ]
+  },
+  {
+   "word": "board",
+   "draw": "Single long wooden board lying horizontally at front left.",
+   "box": [
+    0.025,
+    0.822,
+    0.6,
+    0.887
+   ]
+  },
+  {
+   "word": "brick",
+   "draw": "Single red brick at front center, separated from other materials.",
+   "box": [
+    0.383,
+    0.707,
+    0.51,
+    0.796
+   ]
+  },
+  {
+   "word": "engineer",
+   "draw": "Engineer holding a surveying instrument, standing left of center.",
+   "box": [
+    0.29,
+    0.347,
+    0.39,
+    0.663
+   ]
+  },
+  {
+   "word": "framework",
+   "draw": "Exposed rectangular steel building skeleton at back center.",
+   "box": [
+    0.155,
+    0.071,
+    0.655,
+    0.315
+   ]
+  },
+  {
+   "word": "heap",
+   "draw": "One mound of sand at front right.",
+   "box": [
+    0.735,
+    0.693,
+    0.95,
+    0.792
+   ]
+  },
+  {
+   "word": "helmet",
+   "draw": "Yellow safety helmet resting alone beside the wooden board.",
+   "box": [
+    0.038,
+    0.697,
+    0.175,
+    0.81
+   ]
+  },
+  {
+   "word": "hole",
+   "draw": "Dark circular hole in bare ground at far front right.",
+   "box": [
+    0.695,
+    0.8,
+    0.965,
+    0.93
+   ]
+  },
+  {
+   "word": "labourer",
+   "draw": "Labourer holding a shovel, standing right of center.",
+   "box": [
+    0.555,
+    0.346,
+    0.713,
+    0.666
+   ]
+  },
+  {
+   "word": "ladder",
+   "draw": "Freestanding stepladder fully open at far right.",
+   "box": [
+    0.773,
+    0.362,
+    0.968,
+    0.682
+   ]
+  },
+  {
+   "word": "marble",
+   "draw": "Single white marble slab with gray veins at front center-left.",
+   "box": [
+    0.188,
+    0.701,
+    0.363,
+    0.807
+   ]
+  },
+  {
+   "word": "paint",
+   "draw": "Open paint can showing bright blue paint at front center-right.",
+   "box": [
+    0.532,
+    0.693,
+    0.627,
+    0.8
+   ]
+  },
+  {
+   "word": "roller",
+   "draw": "Paint roller lying separately beside the paint can.",
+   "box": [
+    0.64,
+    0.704,
+    0.748,
+    0.821
+   ]
+  },
+  {
+   "word": "roof",
+   "draw": "Detached triangular tiled roof resting on supports at back right.",
+   "box": [
+    0.632,
+    0.115,
+    0.992,
+    0.321
+   ]
+  }
+ ],
+ "missing": [],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 14/14 match",
+ "seconds": {
+  "plan": 8.4,
+  "draw": 56.7,
+  "locate": 7.3,
+  "check": 6.6
+ }
+}

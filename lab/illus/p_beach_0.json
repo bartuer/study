@@ -1,0 +1,209 @@
+{
+ "image": "p_beach_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:beach:0",
+ "prompt": "A beach and sea seen straight from the front in a flat frontal view without perspective, with separate objects along the shore, people beside them, and widely spaced vessels, wildlife, and an island across the water, without overlaps or any text, letters, or numbers.. It shows: One iron anchor on the far-left shore.; One small wooden rowboat in the left water area.; One branching coral specimen on the lower-left shore.; One passenger ferry with cabin windows in the upper-left water.; One fisherman holding a fishing rod on the left shore.; One small rocky island with a palm tree at upper center.; One fishing net spread flat on the center-left shore.; One wooden paddle lying horizontally on the lower-center shore.; One sailor wearing a striped shirt on the center shore.; One distinct mound of golden sand on the lower-right shore.; One seagull with outstretched wings in the upper-left sky.; One seaman wearing navy workwear and cap on the right shore.; One large scallop shell on the bottom-left shore.; One tangled clump of green seaweed on the bottom-center shore.; One large sailing ship in the center-right water.; One pair of sunglasses on the far-right shore.; One long tanker with deck pipes in the upper-right water.; One whale showing its back and tail in the far-left water.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "anchor",
+   "draw": "One iron anchor on the far-left shore.",
+   "box": [
+    0.022,
+    0.575,
+    0.135,
+    0.727
+   ]
+  },
+  {
+   "word": "boat",
+   "draw": "One small wooden rowboat in the left water area.",
+   "box": [
+    0.265,
+    0.436,
+    0.396,
+    0.496
+   ]
+  },
+  {
+   "word": "coral",
+   "draw": "One branching coral specimen on the lower-left shore.",
+   "box": [
+    0.168,
+    0.776,
+    0.297,
+    0.903
+   ]
+  },
+  {
+   "word": "ferry",
+   "draw": "One passenger ferry with cabin windows in the upper-left water.",
+   "box": [
+    0.208,
+    0.226,
+    0.428,
+    0.332
+   ]
+  },
+  {
+   "word": "fisherman",
+   "draw": "One fisherman holding a fishing rod on the left shore.",
+   "box": [
+    0.179,
+    0.538,
+    0.332,
+    0.72
+   ]
+  },
+  {
+   "word": "island",
+   "draw": "One small rocky island with a palm tree at upper center.",
+   "box": [
+    0.42,
+    0.048,
+    0.695,
+    0.232
+   ]
+  },
+  {
+   "word": "net",
+   "draw": "One fishing net spread flat on the center-left shore.",
+   "box": [
+    0.277,
+    0.636,
+    0.526,
+    0.76
+   ]
+  },
+  {
+   "word": "paddle",
+   "draw": "One wooden paddle lying horizontally on the lower-center shore.",
+   "box": [
+    0.303,
+    0.79,
+    0.488,
+    0.919
+   ]
+  },
+  {
+   "word": "sailor",
+   "draw": "One sailor wearing a striped shirt on the center shore.",
+   "box": [
+    0.546,
+    0.572,
+    0.617,
+    0.756
+   ]
+  },
+  {
+   "word": "sand",
+   "draw": "One distinct mound of golden sand on the lower-right shore.",
+   "box": [
+    0.642,
+    0.806,
+    0.856,
+    0.928
+   ]
+  },
+  {
+   "word": "seagull",
+   "draw": "One seagull with outstretched wings in the upper-left sky.",
+   "box": [
+    0.218,
+    0.047,
+    0.373,
+    0.152
+   ]
+  },
+  {
+   "word": "seaman",
+   "draw": "One seaman wearing navy workwear and cap on the right shore.",
+   "box": [
+    0.725,
+    0.564,
+    0.801,
+    0.751
+   ]
+  },
+  {
+   "word": "seashell",
+   "draw": "One large scallop shell on the bottom-left shore.",
+   "box": [
+    0.027,
+    0.799,
+    0.138,
+    0.902
+   ]
+  },
+  {
+   "word": "seaweed",
+   "draw": "One tangled clump of green seaweed on the bottom-center shore.",
+   "box": [
+    0.463,
+    0.818,
+    0.622,
+    0.935
+   ]
+  },
+  {
+   "word": "ship",
+   "draw": "One large sailing ship in the center-right water.",
+   "box": [
+    0.553,
+    0.249,
+    0.788,
+    0.481
+   ]
+  },
+  {
+   "word": "sunglasses",
+   "draw": "One pair of sunglasses on the far-right shore.",
+   "box": [
+    0.841,
+    0.811,
+    0.977,
+    0.877
+   ]
+  },
+  {
+   "word": "tanker",
+   "draw": "One long tanker with deck pipes in the upper-right water.",
+   "box": [
+    0.742,
+    0.259,
+    0.989,
+    0.341
+   ]
+  },
+  {
+   "word": "whale",
+   "draw": "One whale showing its back and tail in the far-left water.",
+   "box": [
+    0.005,
+    0.368,
+    0.245,
+    0.469
+   ]
+  }
+ ],
+ "missing": [
+  "bay",
+  "beach",
+  "harbour",
+  "ocean",
+  "sea",
+  "strait"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 18/18 match",
+ "seconds": {
+  "plan": 15.2,
+  "draw": 63.4,
+  "locate": 9.7,
+  "check": 6.3
+ }
+}

@@ -1,0 +1,240 @@
+{
+ "image": "p_kitchen_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:kitchen:0",
+ "prompt": "A children's picture-book kitchen seen straight from the front in a flat frontal view with no perspective, with a fridge and garbage can on the left, a counter and cooker across the center, a cook on the right, and an open cupboard above, all objects clearly separated and unobscured, with no text, letters, or numbers.. It shows: One wavy pink bacon strip on the left counter.; One white beancurd cube on the center counter.; An open garbage can on the far left floor.; A handheld can opener hanging from the left wall.; A mug of brown cocoa on the right counter.; A transparent rectangular food container on the lower cupboard shelf.; A smiling cook wearing a chef's hat at the far right.; A freestanding cooker with burners and oven at center.; One round chocolate-chip cookie on the upper cupboard shelf.; A domed mesh food cover on the far right counter.; A small glass pitcher of thick cream on the upper shelf.; An open wall cupboard above the counter.; One whole white egg in a separate countertop eggcup.; One bright blue flame above the cooker's left burner.; An open paper bag showing white flour on the lower shelf.; A closed pale blue fridge at the far left.; One white garlic bulb on the center counter.; One detached curved metal drawer handle on the lower shelf.; One large translucent ice cube on a blue countertop saucer.; An empty open glass jar on the upper shelf.; A rounded kettle on the cooker's unlit right burner.; One kitchen knife hanging blade-down on the right wall.; One round saucepan lid hanging alone on the center wall.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "bacon",
+   "draw": "One wavy pink bacon strip on the left counter.",
+   "box": [
+    0.168,
+    0.585,
+    0.328,
+    0.626
+   ]
+  },
+  {
+   "word": "beancurd",
+   "draw": "One white beancurd cube on the center counter.",
+   "box": [
+    0.198,
+    0.498,
+    0.287,
+    0.576
+   ]
+  },
+  {
+   "word": "a garbage can",
+   "draw": "An open garbage can on the far left floor.",
+   "box": [
+    0.0,
+    0.763,
+    0.13,
+    0.981
+   ]
+  },
+  {
+   "word": "a can opener",
+   "draw": "A handheld can opener hanging from the left wall.",
+   "box": [
+    0.046,
+    0.105,
+    0.098,
+    0.269
+   ]
+  },
+  {
+   "word": "cocoa",
+   "draw": "A mug of brown cocoa on the right counter.",
+   "box": [
+    0.688,
+    0.511,
+    0.783,
+    0.6
+   ]
+  },
+  {
+   "word": "container",
+   "draw": "A transparent rectangular food container on the lower cupboard shelf.",
+   "box": [
+    0.333,
+    0.22,
+    0.478,
+    0.306
+   ]
+  },
+  {
+   "word": "cook",
+   "draw": "A smiling cook wearing a chef's hat at the far right.",
+   "box": [
+    0.79,
+    0.278,
+    0.966,
+    0.952
+   ]
+  },
+  {
+   "word": "cooker",
+   "draw": "A freestanding cooker with burners and oven at center.",
+   "box": [
+    0.329,
+    0.536,
+    0.597,
+    0.923
+   ]
+  },
+  {
+   "word": "cookie",
+   "draw": "One round chocolate-chip cookie on the upper cupboard shelf.",
+   "box": [
+    0.37,
+    0.099,
+    0.456,
+    0.175
+   ]
+  },
+  {
+   "word": "cover",
+   "draw": "A domed mesh food cover on the far right counter.",
+   "box": [
+    0.915,
+    0.427,
+    0.999,
+    0.58
+   ]
+  },
+  {
+   "word": "cream",
+   "draw": "A small glass pitcher of thick cream on the upper shelf.",
+   "box": [
+    0.5,
+    0.073,
+    0.602,
+    0.177
+   ]
+  },
+  {
+   "word": "cupboard",
+   "draw": "An open wall cupboard above the counter.",
+   "box": [
+    0.298,
+    0.035,
+    0.786,
+    0.329
+   ]
+  },
+  {
+   "word": "egg",
+   "draw": "One whole white egg in a separate countertop eggcup.",
+   "box": [
+    0.611,
+    0.513,
+    0.668,
+    0.573
+   ]
+  },
+  {
+   "word": "flame",
+   "draw": "One bright blue flame above the cooker's left burner.",
+   "box": [
+    0.375,
+    0.53,
+    0.435,
+    0.62
+   ]
+  },
+  {
+   "word": "flour",
+   "draw": "An open paper bag showing white flour on the lower shelf.",
+   "box": [
+    0.497,
+    0.198,
+    0.599,
+    0.308
+   ]
+  },
+  {
+   "word": "fridge",
+   "draw": "A closed pale blue fridge at the far left.",
+   "box": [
+    0.0,
+    0.272,
+    0.192,
+    0.921
+   ]
+  },
+  {
+   "word": "garlic",
+   "draw": "One white garlic bulb on the center counter.",
+   "box": [
+    0.29,
+    0.491,
+    0.351,
+    0.563
+   ]
+  },
+  {
+   "word": "handle",
+   "draw": "One detached curved metal drawer handle on the lower shelf.",
+   "box": [
+    0.609,
+    0.262,
+    0.742,
+    0.289
+   ]
+  },
+  {
+   "word": "ice",
+   "draw": "One large translucent ice cube on a blue countertop saucer.",
+   "box": [
+    0.782,
+    0.551,
+    0.86,
+    0.63
+   ]
+  },
+  {
+   "word": "jar",
+   "draw": "An empty open glass jar on the upper shelf.",
+   "box": [
+    0.645,
+    0.083,
+    0.713,
+    0.177
+   ]
+  },
+  {
+   "word": "kettle",
+   "draw": "A rounded kettle on the cooker's unlit right burner.",
+   "box": [
+    0.464,
+    0.473,
+    0.576,
+    0.592
+   ]
+  }
+ ],
+ "missing": [
+  "cellar",
+  "kitchen",
+  "knife",
+  "lid"
+ ],
+ "dropped": [
+  "knife",
+  "lid"
+ ],
+ "checked": "blind contact-sheet check (qwen4-max): 21/23 match",
+ "seconds": {
+  "plan": 16.4,
+  "draw": 68.3,
+  "locate": 11.6,
+  "check": 19.3
+ }
+}

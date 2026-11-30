@@ -1,0 +1,80 @@
+{
+ "image": "p_hotel_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:hotel:0",
+ "prompt": "A hotel lobby seen straight from the front in a flat frontal view with no perspective, with a gentleman at far left, a porter at left center, an open guestbook on a central stand, a receptionist beside a reception desk at right center, and a maid at far right, all clearly separated and unobscured, with no text, letters, or numbers.. It shows: A smartly suited man wearing a bowler hat at far left.; A maid wearing a housekeeping uniform and apron at far right.; A uniformed porter holding a suitcase at left center.; A smiling uniformed receptionist standing beside the desk at right center.; An open guestbook with blank ruled pages on the central stand.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "gentleman",
+   "draw": "A smartly suited man wearing a bowler hat at far left.",
+   "box": [
+    0.025,
+    0.19,
+    0.215,
+    0.825
+   ]
+  },
+  {
+   "word": "maid",
+   "draw": "A maid wearing a housekeeping uniform and apron at far right.",
+   "box": [
+    0.785,
+    0.235,
+    0.95,
+    0.84
+   ]
+  },
+  {
+   "word": "porter",
+   "draw": "A uniformed porter holding a suitcase at left center.",
+   "box": [
+    0.23,
+    0.218,
+    0.405,
+    0.815
+   ]
+  },
+  {
+   "word": "receptionist",
+   "draw": "A smiling uniformed receptionist standing beside the desk at right center.",
+   "box": [
+    0.625,
+    0.203,
+    0.765,
+    0.475
+   ]
+  },
+  {
+   "word": "register",
+   "draw": "An open guestbook with blank ruled pages on the central stand.",
+   "box": [
+    0.41,
+    0.338,
+    0.58,
+    0.445
+   ]
+  }
+ ],
+ "missing": [
+  "accommodation",
+  "hall",
+  "hotel",
+  "inn",
+  "lounge",
+  "room",
+  "suite"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 5/5 match",
+ "seconds": {
+  "plan": 11.4,
+  "draw": 54.5,
+  "locate": 9.3,
+  "check": 8.6
+ }
+}

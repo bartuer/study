@@ -1,0 +1,179 @@
+{
+ "image": "p_airport_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:airport:0",
+ "prompt": "An airport seen straight from the front in a flat frontal view with no perspective, with a terminal facade across the back and aircraft, people, bags, and travel objects arranged in separated rows without overlap or any text, letters, or numbers.. It shows: A red propeller aeroplane at the upper left.; A yellow glider at the upper right.; A blue twin-propeller airplane at the middle left.; A purple duffel bag at the lower left.; A green helicopter at the upper center.; A silver jet with visible engine intakes at middle right.; A large orange travel trunk at the lower center.; A closed passport with a globe emblem near bottom center.; A pilot wearing a peaked cap beside the blue airplane.; A small white biplane at the middle center.; An airport shuttle bus at the far right.; A male flight attendant in uniform beside the shuttle.; A female flight attendant wearing a neck scarf at far left.; A pink wheeled suitcase at the lower right.; A detached airplane wing lying flat along the bottom left.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "aeroplane",
+   "draw": "A red propeller aeroplane at the upper left.",
+   "box": [
+    0.003,
+    0.196,
+    0.372,
+    0.356
+   ]
+  },
+  {
+   "word": "aircraft",
+   "draw": "A yellow glider at the upper right.",
+   "box": [
+    0.64,
+    0.22,
+    1.0,
+    0.328
+   ]
+  },
+  {
+   "word": "airplane",
+   "draw": "A blue twin-propeller airplane at the middle left.",
+   "box": [
+    0.068,
+    0.388,
+    0.408,
+    0.56
+   ]
+  },
+  {
+   "word": "baggage",
+   "draw": "A purple duffel bag at the lower left.",
+   "box": [
+    0.07,
+    0.636,
+    0.31,
+    0.798
+   ]
+  },
+  {
+   "word": "helicopter",
+   "draw": "A green helicopter at the upper center.",
+   "box": [
+    0.325,
+    0.186,
+    0.643,
+    0.354
+   ]
+  },
+  {
+   "word": "jet",
+   "draw": "A silver jet with visible engine intakes at middle right.",
+   "box": [
+    0.52,
+    0.378,
+    0.762,
+    0.562
+   ]
+  },
+  {
+   "word": "luggage",
+   "draw": "A large orange travel trunk at the lower center.",
+   "box": [
+    0.362,
+    0.63,
+    0.615,
+    0.828
+   ]
+  },
+  {
+   "word": "passport",
+   "draw": "A closed passport with a globe emblem near bottom center.",
+   "box": [
+    0.546,
+    0.835,
+    0.683,
+    0.97
+   ]
+  },
+  {
+   "word": "pilot",
+   "draw": "A pilot wearing a peaked cap beside the blue airplane.",
+   "box": [
+    0.3,
+    0.412,
+    0.362,
+    0.62
+   ]
+  },
+  {
+   "word": "plane",
+   "draw": "A small white biplane at the middle center.",
+   "box": [
+    0.375,
+    0.447,
+    0.547,
+    0.562
+   ]
+  },
+  {
+   "word": "shuttle",
+   "draw": "An airport shuttle bus at the far right.",
+   "box": [
+    0.755,
+    0.403,
+    0.99,
+    0.588
+   ]
+  },
+  {
+   "word": "steward",
+   "draw": "A male flight attendant in uniform beside the shuttle.",
+   "box": [
+    0.882,
+    0.42,
+    0.946,
+    0.634
+   ]
+  },
+  {
+   "word": "stewardess",
+   "draw": "A female flight attendant wearing a neck scarf at far left.",
+   "box": [
+    0.024,
+    0.402,
+    0.083,
+    0.625
+   ]
+  },
+  {
+   "word": "suitcase",
+   "draw": "A pink wheeled suitcase at the lower right.",
+   "box": [
+    0.701,
+    0.602,
+    0.838,
+    0.873
+   ]
+  },
+  {
+   "word": "wing",
+   "draw": "A detached airplane wing lying flat along the bottom left.",
+   "box": [
+    0.011,
+    0.818,
+    0.461,
+    0.922
+   ]
+  }
+ ],
+ "missing": [
+  "airport",
+  "apron",
+  "customs",
+  "land",
+  "terminal",
+  "visa"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 15/15 match",
+ "seconds": {
+  "plan": 13.8,
+  "draw": 60.6,
+  "locate": 8.6,
+  "check": 12.8
+ }
+}

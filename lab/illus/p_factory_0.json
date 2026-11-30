@@ -1,0 +1,157 @@
+{
+ "image": "p_factory_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:factory:0",
+ "prompt": "A children's picture-book factory workshop seen straight from the front in a flat frontal view without perspective, with a carpenter and guard at opposite sides, tools and materials separately arranged across wall shelves, and machinery spaced across the floor, all fully visible with no overlap, text, letters or numbers.. It shows: A shiny aluminium foil roll on the upper left shelf.; A carpenter wearing a tool belt at the left side.; A reddish clay lump on the left workbench.; A large black coal lump on the bottom left shelf.; A single toothed gear on the middle wall shelf.; A handheld electric drill on the upper middle shelf.; A combustion engine with visible pistons on the center floor.; A uniformed security guard standing at the far right.; A wooden-handled hammer hanging alone on the left wall.; A broken rusty bicycle on the far left floor.; A large industrial sewing machine on the right workbench.; A shiny steel bar on the lower middle shelf.; A ribbed electric motor with exposed shaft on the right floor.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "aluminium",
+   "draw": "A shiny aluminium foil roll on the upper left shelf.",
+   "box": [
+    0.045,
+    0.062,
+    0.32,
+    0.155
+   ]
+  },
+  {
+   "word": "carpenter",
+   "draw": "A carpenter wearing a tool belt at the left side.",
+   "box": [
+    0.256,
+    0.587,
+    0.401,
+    0.948
+   ]
+  },
+  {
+   "word": "clay",
+   "draw": "A reddish clay lump on the left workbench.",
+   "box": [
+    0.145,
+    0.309,
+    0.289,
+    0.427
+   ]
+  },
+  {
+   "word": "coal",
+   "draw": "A large black coal lump on the bottom left shelf.",
+   "box": [
+    0.05,
+    0.462,
+    0.229,
+    0.585
+   ]
+  },
+  {
+   "word": "component",
+   "draw": "A single toothed gear on the middle wall shelf.",
+   "box": [
+    0.425,
+    0.231,
+    0.568,
+    0.375
+   ]
+  },
+  {
+   "word": "drill",
+   "draw": "A handheld electric drill on the upper middle shelf.",
+   "box": [
+    0.405,
+    0.056,
+    0.617,
+    0.188
+   ]
+  },
+  {
+   "word": "engine",
+   "draw": "A combustion engine with visible pistons on the center floor.",
+   "box": [
+    0.421,
+    0.66,
+    0.618,
+    0.936
+   ]
+  },
+  {
+   "word": "guard",
+   "draw": "A uniformed security guard standing at the far right.",
+   "box": [
+    0.856,
+    0.587,
+    0.967,
+    0.948
+   ]
+  },
+  {
+   "word": "hammer",
+   "draw": "A wooden-handled hammer hanging alone on the left wall.",
+   "box": [
+    0.05,
+    0.188,
+    0.131,
+    0.378
+   ]
+  },
+  {
+   "word": "junk",
+   "draw": "A broken rusty bicycle on the far left floor.",
+   "box": [
+    0.0,
+    0.64,
+    0.248,
+    0.935
+   ]
+  },
+  {
+   "word": "machine",
+   "draw": "A large industrial sewing machine on the right workbench.",
+   "box": [
+    0.661,
+    0.218,
+    0.953,
+    0.426
+   ]
+  },
+  {
+   "word": "metal",
+   "draw": "A shiny steel bar on the lower middle shelf.",
+   "box": [
+    0.376,
+    0.486,
+    0.68,
+    0.53
+   ]
+  },
+  {
+   "word": "motor",
+   "draw": "A ribbed electric motor with exposed shaft on the right floor.",
+   "box": [
+    0.625,
+    0.746,
+    0.839,
+    0.925
+   ]
+  }
+ ],
+ "missing": [
+  "brewery",
+  "factory",
+  "load",
+  "material"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 13/13 match",
+ "seconds": {
+  "plan": 10.8,
+  "draw": 56.9,
+  "locate": 8.1,
+  "check": 6.1
+ }
+}

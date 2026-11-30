@@ -1,0 +1,185 @@
+{
+ "image": "p_party_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:party:0",
+ "prompt": "A children's picture-book celebration courtyard seen straight from the front in a flat frontal view with no perspective, with separate people across the middle, individual treats and objects along the bottom, and festive items above, all unobscured and without text, letters or numbers.. It shows: One round balloon on a string at upper left.; A woman wearing a white wedding gown at middle left.; A man wearing a wedding tuxedo beside the bride, clearly separated.; One frosted celebration cake on a pedestal at bottom center.; One lit candle in a holder at bottom left.; One colorful paper rosette at top center.; One bright starburst firework in the upper right sky.; One square red gift box with ribbon at bottom right.; A smiling woman holding a refreshment tray at middle right.; One open invitation card with wedding-bell pictures at lower left.; One hanging red lantern at upper middle right.; One round moon cake with an embossed flower at bottom center-left.; One person wearing a headset, holding a blank clipboard, far right.; One tall blue wrapped present with bow at far bottom right.; One large striped melon seed on a saucer at bottom center-right.; One irregular puddle of melted wax beside the candle, clearly separated.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "balloon",
+   "draw": "One round balloon on a string at upper left.",
+   "box": [
+    0.036,
+    0.038,
+    0.166,
+    0.207
+   ]
+  },
+  {
+   "word": "bride",
+   "draw": "A woman wearing a white wedding gown at middle left.",
+   "box": [
+    0.065,
+    0.263,
+    0.303,
+    0.655
+   ]
+  },
+  {
+   "word": "bridegroom",
+   "draw": "A man wearing a wedding tuxedo beside the bride, clearly separated.",
+   "box": [
+    0.313,
+    0.246,
+    0.461,
+    0.655
+   ]
+  },
+  {
+   "word": "cake",
+   "draw": "One frosted celebration cake on a pedestal at bottom center.",
+   "box": [
+    0.405,
+    0.625,
+    0.586,
+    0.79
+   ]
+  },
+  {
+   "word": "candle",
+   "draw": "One lit candle in a holder at bottom left.",
+   "box": [
+    0.034,
+    0.678,
+    0.078,
+    0.835
+   ]
+  },
+  {
+   "word": "decoration",
+   "draw": "One colorful paper rosette at top center.",
+   "box": [
+    0.281,
+    0.026,
+    0.476,
+    0.213
+   ]
+  },
+  {
+   "word": "firework",
+   "draw": "One bright starburst firework in the upper right sky.",
+   "box": [
+    0.728,
+    0.013,
+    0.972,
+    0.246
+   ]
+  },
+  {
+   "word": "gift",
+   "draw": "One square red gift box with ribbon at bottom right.",
+   "box": [
+    0.666,
+    0.734,
+    0.838,
+    0.937
+   ]
+  },
+  {
+   "word": "hostess",
+   "draw": "A smiling woman holding a refreshment tray at middle right.",
+   "box": [
+    0.533,
+    0.267,
+    0.682,
+    0.655
+   ]
+  },
+  {
+   "word": "invitation",
+   "draw": "One open invitation card with wedding-bell pictures at lower left.",
+   "box": [
+    0.142,
+    0.686,
+    0.317,
+    0.888
+   ]
+  },
+  {
+   "word": "lantern",
+   "draw": "One hanging red lantern at upper middle right.",
+   "box": [
+    0.537,
+    0.025,
+    0.696,
+    0.236
+   ]
+  },
+  {
+   "word": "moon cake",
+   "draw": "One round moon cake with an embossed flower at bottom center-left.",
+   "box": [
+    0.313,
+    0.799,
+    0.463,
+    0.94
+   ]
+  },
+  {
+   "word": "organiser",
+   "draw": "One person wearing a headset, holding a blank clipboard, far right.",
+   "box": [
+    0.775,
+    0.277,
+    0.928,
+    0.655
+   ]
+  },
+  {
+   "word": "present",
+   "draw": "One tall blue wrapped present with bow at far bottom right.",
+   "box": [
+    0.843,
+    0.68,
+    0.989,
+    0.929
+   ]
+  },
+  {
+   "word": "melon seed",
+   "draw": "One large striped melon seed on a saucer at bottom center-right.",
+   "box": [
+    0.542,
+    0.781,
+    0.647,
+    0.947
+   ]
+  },
+  {
+   "word": "wax",
+   "draw": "One irregular puddle of melted wax beside the candle, clearly separated.",
+   "box": [
+    0.065,
+    0.876,
+    0.218,
+    0.968
+   ]
+  }
+ ],
+ "missing": [
+  "acquaintance",
+  "night-club"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 16/16 match",
+ "seconds": {
+  "plan": 13.3,
+  "draw": 74.4,
+  "locate": 10.3,
+  "check": 9.1
+ }
+}

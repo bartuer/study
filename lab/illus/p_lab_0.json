@@ -1,0 +1,199 @@
+{
+ "image": "p_lab_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:lab:0",
+ "prompt": "A science lab seen straight from the front in a flat frontal view with no perspective, with people standing along the back wall, instruments on separated benches, and specimens on open shelves, all clearly separated without overlap and with no text, letters, or numbers.. It shows: An assistant holding a supply tray at far left.; An astronomer wearing a star-patterned sweater beside the telescope.; A colorful ball-and-orbit atom model on the upper left shelf.; A large rod-shaped bacterium model with flagella on the middle shelf.; A single white thighbone on the lower left shelf.; A pink brain model on the lower middle shelf.; A black charcoal chunk on the left bench.; A bright blue chemical crystal on the middle bench.; An inventor wearing goggles holding a quirky mechanical gadget at right.; A laser device emitting a red beam on the right bench.; A blue liquid puddle on the front center floor.; A microscope on the left end of the center bench.; A physicist holding a pendulum near the center wall.; A stoppered poison bottle bearing a skull symbol on the upper shelf.; A sealed glass radium ampoule on the far right shelf.; A scientist wearing a white coat holding a flask at center.; A telescope pointing upward on a tripod at far left.; An empty glass test tube standing in the rightmost bench holder.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "assistant",
+   "draw": "An assistant holding a supply tray at far left.",
+   "box": [
+    0.053,
+    0.465,
+    0.199,
+    0.815
+   ]
+  },
+  {
+   "word": "atom",
+   "draw": "A colorful ball-and-orbit atom model on the upper left shelf.",
+   "box": [
+    0.108,
+    0.018,
+    0.269,
+    0.18
+   ]
+  },
+  {
+   "word": "bacterium",
+   "draw": "A large rod-shaped bacterium model with flagella on the middle shelf.",
+   "box": [
+    0.083,
+    0.21,
+    0.295,
+    0.278
+   ]
+  },
+  {
+   "word": "bone",
+   "draw": "A single white thighbone on the lower left shelf.",
+   "box": [
+    0.088,
+    0.318,
+    0.265,
+    0.373
+   ]
+  },
+  {
+   "word": "brain",
+   "draw": "A pink brain model on the lower middle shelf.",
+   "box": [
+    0.434,
+    0.252,
+    0.594,
+    0.37
+   ]
+  },
+  {
+   "word": "carbon",
+   "draw": "A black charcoal chunk on the left bench.",
+   "box": [
+    0.088,
+    0.666,
+    0.194,
+    0.731
+   ]
+  },
+  {
+   "word": "chemical",
+   "draw": "A bright blue chemical crystal on the middle bench.",
+   "box": [
+    0.526,
+    0.638,
+    0.595,
+    0.734
+   ]
+  },
+  {
+   "word": "inventor",
+   "draw": "An inventor wearing goggles holding a quirky mechanical gadget at right.",
+   "box": [
+    0.665,
+    0.406,
+    0.842,
+    0.803
+   ]
+  },
+  {
+   "word": "laser",
+   "draw": "A laser device emitting a red beam on the right bench.",
+   "box": [
+    0.701,
+    0.655,
+    0.795,
+    0.728
+   ]
+  },
+  {
+   "word": "liquid",
+   "draw": "A blue liquid puddle on the front center floor.",
+   "box": [
+    0.316,
+    0.885,
+    0.644,
+    0.968
+   ]
+  },
+  {
+   "word": "microscope",
+   "draw": "A microscope on the left end of the center bench.",
+   "box": [
+    0.369,
+    0.582,
+    0.454,
+    0.732
+   ]
+  },
+  {
+   "word": "physicist",
+   "draw": "A physicist holding a pendulum near the center wall.",
+   "box": [
+    0.18,
+    0.413,
+    0.363,
+    0.81
+   ]
+  },
+  {
+   "word": "poison",
+   "draw": "A stoppered poison bottle bearing a skull symbol on the upper shelf.",
+   "box": [
+    0.459,
+    0.04,
+    0.545,
+    0.18
+   ]
+  },
+  {
+   "word": "radium",
+   "draw": "A sealed glass radium ampoule on the far right shelf.",
+   "box": [
+    0.778,
+    0.038,
+    0.85,
+    0.182
+   ]
+  },
+  {
+   "word": "scientist",
+   "draw": "A scientist wearing a white coat holding a flask at center.",
+   "box": [
+    0.425,
+    0.398,
+    0.579,
+    0.693
+   ]
+  },
+  {
+   "word": "telescope",
+   "draw": "A telescope pointing upward on a tripod at far left.",
+   "box": [
+    0.0,
+    0.407,
+    0.131,
+    0.675
+   ]
+  },
+  {
+   "word": "tube",
+   "draw": "An empty glass test tube standing in the rightmost bench holder.",
+   "box": [
+    0.902,
+    0.578,
+    0.938,
+    0.708
+   ]
+  }
+ ],
+ "missing": [
+  "astronomer",
+  "expert",
+  "institute",
+  "lab"
+ ],
+ "dropped": [
+  "astronomer"
+ ],
+ "checked": "blind contact-sheet check (qwen4-max): 17/18 match",
+ "seconds": {
+  "plan": 13.8,
+  "draw": 71.0,
+  "locate": 11.5,
+  "check": 15.8
+ }
+}

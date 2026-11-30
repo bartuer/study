@@ -1,0 +1,162 @@
+{
+ "image": "p_school_campus_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:school_campus:0",
+ "prompt": "A children's picture-book school campus seen straight from the front in a flat frontal view with no perspective, with a school building centered behind an open playground, a canteen on the left, a dormitory on the right, and clearly separated people and objects arranged without overlap, text, letters, or numbers.. It shows: A tall teenage student with a backpack at the far left.; A golden trophy on a standalone pedestal beside the school entrance.; A brass bell hanging in an open frame above the entrance.; A young boy holding a basketball near the playground's left edge.; A small cafeteria kiosk displaying meal trays at the upper left.; A cleaner holding a mop beside a bucket near the canteen.; A rolled parchment tied with ribbon on a separate display stand.; A separate building with beds visible through windows at upper right.; A plain red flag on a pole beside the playground.; An open double gate centered along the campus's front boundary.; A young girl holding a skipping rope near the playground's right edge.; A gray-haired man wearing a formal suit beside the school entrance.; A gray-haired woman wearing a formal suit near the dormitory.; A small child holding a toy truck at the front left.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "adolescent",
+   "draw": "A tall teenage student with a backpack at the far left.",
+   "box": [
+    0.025,
+    0.626,
+    0.158,
+    0.985
+   ]
+  },
+  {
+   "word": "award",
+   "draw": "A golden trophy on a standalone pedestal beside the school entrance.",
+   "box": [
+    0.282,
+    0.273,
+    0.351,
+    0.425
+   ]
+  },
+  {
+   "word": "bell",
+   "draw": "A brass bell hanging in an open frame above the entrance.",
+   "box": [
+    0.478,
+    0.075,
+    0.521,
+    0.132
+   ]
+  },
+  {
+   "word": "boy",
+   "draw": "A young boy holding a basketball near the playground's left edge.",
+   "box": [
+    0.062,
+    0.435,
+    0.12,
+    0.604
+   ]
+  },
+  {
+   "word": "cleaner",
+   "draw": "A cleaner holding a mop beside a bucket near the canteen.",
+   "box": [
+    0.161,
+    0.276,
+    0.222,
+    0.432
+   ]
+  },
+  {
+   "word": "diploma",
+   "draw": "A rolled parchment tied with ribbon on a separate display stand.",
+   "box": [
+    0.576,
+    0.305,
+    0.654,
+    0.426
+   ]
+  },
+  {
+   "word": "dormitory",
+   "draw": "A separate building with beds visible through windows at upper right.",
+   "box": [
+    0.776,
+    0.107,
+    1.0,
+    0.378
+   ]
+  },
+  {
+   "word": "flag",
+   "draw": "A plain red flag on a pole beside the playground.",
+   "box": [
+    0.188,
+    0.46,
+    0.289,
+    0.737
+   ]
+  },
+  {
+   "word": "gate",
+   "draw": "An open double gate centered along the campus's front boundary.",
+   "box": [
+    0.362,
+    0.692,
+    0.626,
+    0.928
+   ]
+  },
+  {
+   "word": "girl",
+   "draw": "A young girl holding a skipping rope near the playground's right edge.",
+   "box": [
+    0.812,
+    0.479,
+    0.935,
+    0.662
+   ]
+  },
+  {
+   "word": "headmaster",
+   "draw": "A gray-haired man wearing a formal suit beside the school entrance.",
+   "box": [
+    0.353,
+    0.23,
+    0.416,
+    0.421
+   ]
+  },
+  {
+   "word": "headmistress",
+   "draw": "A gray-haired woman wearing a formal suit near the dormitory.",
+   "box": [
+    0.717,
+    0.246,
+    0.776,
+    0.434
+   ]
+  },
+  {
+   "word": "kid",
+   "draw": "A small child holding a toy truck at the front left.",
+   "box": [
+    0.192,
+    0.773,
+    0.276,
+    0.975
+   ]
+  }
+ ],
+ "missing": [
+  "academy",
+  "canteen",
+  "club",
+  "college",
+  "friend",
+  "institution",
+  "kindergarten"
+ ],
+ "dropped": [
+  "canteen"
+ ],
+ "checked": "blind contact-sheet check (qwen4-max): 13/14 match",
+ "seconds": {
+  "plan": 19.6,
+  "draw": 66.3,
+  "locate": 10.2,
+  "check": 8.8
+ }
+}

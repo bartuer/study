@@ -60,7 +60,8 @@ h1 { font-size: .95rem; font-weight: 600; margin: 0; letter-spacing: .02em; } h1
 .nav .lk .i { font-size: 1.5em; } .front .lk .i { font-size: 1.6em; }
 /* many cards (generated sets have up to 32): the dots shrink and wrap instead of pushing the page wider */
 .dots { flex-wrap: wrap; justify-content: flex-end; min-width: 0; flex: 1 1 auto; row-gap: .2rem; }
-header { min-width: 0; } header h1 { flex: none; }
+header { min-width: 0; } header h1 { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* plan 05 C: generated deck titles can be long ("A / B / C"): the title shrinks with an ellipsis, the buttons stay on screen */
 /* owner 11-30 04:20Z (translated): "tapping the i icon shows no introduction" -- (i) only spoke, and the intro line is
    hidden on short screens.  Now (i) opens this sheet with the text (and still speaks it); tap anywhere to close. */
 #introSheet { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-start; justify-content: center; background: #0003;

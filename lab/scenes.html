@@ -53,7 +53,10 @@
 import { createKStage as createStage } from "./kscene.js";   // owner 04:12Z "models too simple": real CC0 Kenney models (lab/props), primitives only as fallback
 const $ = id => document.getElementById(id);
 const SET = (new URLSearchParams(location.search).get("set") || "t_feeling_1").replace(/[^\w-]/g, "");
-const [D, SC] = await Promise.all([fetch(`bank/trial/${SET}.json`).then(r => r.json()), fetch(`bank/trial/${SET}.scenes.json`).then(r => r.ok ? r.json() : { scenes: {} })]);
+// plan 05 C: every deck has lab/bank/deck/<file>.json + .scenes.json (bin/deckgen.py); the 40 trial ids still open bank/trial
+const get = (bk, x) => fetch(`bank/${bk}/${SET}${x}.json`), [Dr, Sr] = await Promise.all([get("deck", ""), get("deck", ".scenes")]);   // both at once: no extra round trip
+const [D, SC] = Dr.ok ? await Promise.all([Dr.json(), Sr.ok ? Sr.json() : { scenes: {} }])
+  : await Promise.all([get("trial", "").then(r => r.json()), get("trial", ".scenes").then(r => r.ok ? r.json() : { scenes: {} })]);
 const W = D.cards.filter(c => SC.scenes[c.word]);
 $("title").textContent = D.name_zh || D.name; document.title = `概念卡片 · ${D.name_zh || D.name}`;
 $("intro").textContent = D.intro || `这一套 ${W.length} 个词，主题“${D.name_zh || D.name}”。听中文意思，从这一套里选出单词；翻面看 3D 场景，听讲解。`;

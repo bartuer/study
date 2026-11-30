@@ -1,0 +1,185 @@
+{
+ "image": "p_park_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:park:0",
+ "prompt": "The park is seen straight from the front in a flat frontal view with no perspective, with a bench on the left, a fountain centrally, a lake on the right, and clearly separated objects arranged without overlap.. It shows: One large black ant at the bottom left.; One yellow-and-black bee in the upper left.; One wooden park bench on the left.; One blue bird standing left of the fountain.; One bare fallen branch below the bench.; One round green bush at the far right.; One orange butterfly above the bush.; One brown dog sitting right of the fountain.; One red flower below the bush.; One stone fountain in the center.; One isolated tuft of green grass near the bottom center.; One pink ice-cream scoop in a cone beside the bench.; One large green beetle at the bottom right.; One diamond-shaped kite with trailing string in the upper center.; One blue lake with a clear shoreline on the right.; One large green leaf between the branch and grass.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "ant",
+   "draw": "One large black ant at the bottom left.",
+   "box": [
+    0.058,
+    0.722,
+    0.268,
+    0.9
+   ]
+  },
+  {
+   "word": "bee",
+   "draw": "One yellow-and-black bee in the upper left.",
+   "box": [
+    0.128,
+    0.1,
+    0.253,
+    0.213
+   ]
+  },
+  {
+   "word": "bench",
+   "draw": "One wooden park bench on the left.",
+   "box": [
+    0.038,
+    0.344,
+    0.321,
+    0.563
+   ]
+  },
+  {
+   "word": "bird",
+   "draw": "One blue bird standing left of the fountain.",
+   "box": [
+    0.294,
+    0.583,
+    0.407,
+    0.698
+   ]
+  },
+  {
+   "word": "branch",
+   "draw": "One bare fallen branch below the bench.",
+   "box": [
+    0.029,
+    0.573,
+    0.262,
+    0.696
+   ]
+  },
+  {
+   "word": "bush",
+   "draw": "One round green bush at the far right.",
+   "box": [
+    0.771,
+    0.237,
+    1.0,
+    0.417
+   ]
+  },
+  {
+   "word": "butterfly",
+   "draw": "One orange butterfly above the bush.",
+   "box": [
+    0.687,
+    0.156,
+    0.813,
+    0.27
+   ]
+  },
+  {
+   "word": "dog",
+   "draw": "One brown dog sitting right of the fountain.",
+   "box": [
+    0.58,
+    0.498,
+    0.757,
+    0.707
+   ]
+  },
+  {
+   "word": "flower",
+   "draw": "One red flower below the bush.",
+   "box": [
+    0.817,
+    0.589,
+    0.93,
+    0.748
+   ]
+  },
+  {
+   "word": "fountain",
+   "draw": "One stone fountain in the center.",
+   "box": [
+    0.392,
+    0.332,
+    0.582,
+    0.647
+   ]
+  },
+  {
+   "word": "grass",
+   "draw": "One isolated tuft of green grass near the bottom center.",
+   "box": [
+    0.485,
+    0.72,
+    0.642,
+    0.905
+   ]
+  },
+  {
+   "word": "ice--cream",
+   "draw": "One pink ice-cream scoop in a cone beside the bench.",
+   "box": [
+    0.32,
+    0.4,
+    0.398,
+    0.555
+   ]
+  },
+  {
+   "word": "insect",
+   "draw": "One large green beetle at the bottom right.",
+   "box": [
+    0.682,
+    0.742,
+    0.856,
+    0.933
+   ]
+  },
+  {
+   "word": "kite",
+   "draw": "One diamond-shaped kite with trailing string in the upper center.",
+   "box": [
+    0.444,
+    0.068,
+    0.65,
+    0.355
+   ]
+  },
+  {
+   "word": "lake",
+   "draw": "One blue lake with a clear shoreline on the right.",
+   "box": [
+    0.695,
+    0.428,
+    1.0,
+    0.597
+   ]
+  },
+  {
+   "word": "leaf",
+   "draw": "One large green leaf between the branch and grass.",
+   "box": [
+    0.289,
+    0.752,
+    0.466,
+    0.893
+   ]
+  }
+ ],
+ "missing": [
+  "chess",
+  "ground"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 16/16 match",
+ "seconds": {
+  "plan": 8.1,
+  "draw": 58.5,
+  "locate": 8.7,
+  "check": 7.5
+ }
+}

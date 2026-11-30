@@ -1,0 +1,177 @@
+{
+ "image": "p_bathroom_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:bathroom:0",
+ "prompt": "A children's picture-book bathroom seen straight from the front in a flat frontal view with no perspective, with a basin on the left, a bathtub in the center, a lavatory on the right, separate accessories below, and spaced body-part picture cards across the upper wall, all unobscured and without text, letters, or numbers.. It shows: A white washbasin fixed to the left wall.; A blue bathrobe hanging flat on the far-left wall.; A white bathtub centered against the back wall.; An oval hairbrush lying flat on the left shelf.; A yellow bucket on the floor left of the bathtub.; A wall card showing a profile head with one rosy cheek.; A wide-toothed comb lying separately on the left shelf.; A handheld hair drier on a shelf above the bathtub.; A wall card showing a child's complete face, front-facing.; A wall card showing one fingertip with a prominent fingernail.; A wall card showing one bare foot in side view.; A wall card showing a detached lock of curly hair.; A single empty hook on the wall beside the bathrobe.; A separate pile of dirty clothes on the far-left floor.; A white toilet with raised lid against the right wall.; A wall card showing one pink lower lip close-up.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "basin",
+   "draw": "A white washbasin fixed to the left wall.",
+   "box": [
+    0.14,
+    0.402,
+    0.327,
+    0.615
+   ]
+  },
+  {
+   "word": "bathrobe",
+   "draw": "A blue bathrobe hanging flat on the far-left wall.",
+   "box": [
+    0.0,
+    0.25,
+    0.144,
+    0.695
+   ]
+  },
+  {
+   "word": "bathtub",
+   "draw": "A white bathtub centered against the back wall.",
+   "box": [
+    0.274,
+    0.548,
+    0.776,
+    0.82
+   ]
+  },
+  {
+   "word": "brush",
+   "draw": "An oval hairbrush lying flat on the left shelf.",
+   "box": [
+    0.19,
+    0.307,
+    0.338,
+    0.366
+   ]
+  },
+  {
+   "word": "bucket",
+   "draw": "A yellow bucket on the floor left of the bathtub.",
+   "box": [
+    0.26,
+    0.696,
+    0.405,
+    0.854
+   ]
+  },
+  {
+   "word": "cheek",
+   "draw": "A wall card showing a profile head with one rosy cheek.",
+   "box": [
+    0.068,
+    0.073,
+    0.206,
+    0.225
+   ]
+  },
+  {
+   "word": "comb",
+   "draw": "A wide-toothed comb lying separately on the left shelf.",
+   "box": [
+    0.29,
+    0.31,
+    0.373,
+    0.356
+   ]
+  },
+  {
+   "word": "drier",
+   "draw": "A handheld hair drier on a shelf above the bathtub.",
+   "box": [
+    0.548,
+    0.282,
+    0.723,
+    0.377
+   ]
+  },
+  {
+   "word": "face",
+   "draw": "A wall card showing a child's complete face, front-facing.",
+   "box": [
+    0.223,
+    0.074,
+    0.361,
+    0.224
+   ]
+  },
+  {
+   "word": "fingernail",
+   "draw": "A wall card showing one fingertip with a prominent fingernail.",
+   "box": [
+    0.377,
+    0.074,
+    0.506,
+    0.225
+   ]
+  },
+  {
+   "word": "foot",
+   "draw": "A wall card showing one bare foot in side view.",
+   "box": [
+    0.521,
+    0.073,
+    0.652,
+    0.225
+   ]
+  },
+  {
+   "word": "hair",
+   "draw": "A wall card showing a detached lock of curly hair.",
+   "box": [
+    0.666,
+    0.073,
+    0.798,
+    0.225
+   ]
+  },
+  {
+   "word": "hook",
+   "draw": "A single empty hook on the wall beside the bathrobe.",
+   "box": [
+    0.11,
+    0.265,
+    0.137,
+    0.322
+   ]
+  },
+  {
+   "word": "laundry",
+   "draw": "A separate pile of dirty clothes on the far-left floor.",
+   "box": [
+    0.003,
+    0.756,
+    0.277,
+    0.943
+   ]
+  },
+  {
+   "word": "lavatory",
+   "draw": "A white toilet with raised lid against the right wall.",
+   "box": [
+    0.773,
+    0.401,
+    0.961,
+    0.84
+   ]
+  }
+ ],
+ "missing": [
+  "bathroom",
+  "lip"
+ ],
+ "dropped": [
+  "lip"
+ ],
+ "checked": "blind contact-sheet check (qwen4-max): 15/16 match",
+ "seconds": {
+  "plan": 22.3,
+  "draw": 47.5,
+  "locate": 12.1,
+  "check": 12.9
+ }
+}

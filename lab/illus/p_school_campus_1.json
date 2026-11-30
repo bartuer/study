@@ -1,0 +1,159 @@
+{
+ "image": "p_school_campus_1.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:school_campus:1",
+ "prompt": "A school campus and playground seen straight from the front in a flat frontal view with no perspective, with a school facade across the background and clearly separated people, equipment, and objects arranged without overlap, text, letters, or numbers.. It shows: One horn loudspeaker mounted high on the far-left wall.; One blank paper notice pinned flat beside the school entrance.; One smiling child holding a ball at the playground's left edge.; One golden trophy on a small pedestal near the entrance.; One young graduate wearing a mortarboard at the far-right gate.; One child wearing school clothes beside the entrance.; One empty see-saw across the lower-left playground.; One freestanding slide on the lower-right playground.; One short freestanding staircase centered beneath the entrance.; One isolated rectangular stepping block beside the staircase.; One tall adolescent with a backpack near the right wall.; One school uniform hanging from a hook on the left wall.; One freestanding washroom cubicle with an open door revealing a toilet.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "loudspeaker",
+   "draw": "One horn loudspeaker mounted high on the far-left wall.",
+   "box": [
+    0.028,
+    0.252,
+    0.106,
+    0.338
+   ]
+  },
+  {
+   "word": "notice",
+   "draw": "One blank paper notice pinned flat beside the school entrance.",
+   "box": [
+    0.451,
+    0.328,
+    0.566,
+    0.437
+   ]
+  },
+  {
+   "word": "playmate",
+   "draw": "One smiling child holding a ball at the playground's left edge.",
+   "box": [
+    0.037,
+    0.535,
+    0.105,
+    0.752
+   ]
+  },
+  {
+   "word": "prize",
+   "draw": "One golden trophy on a small pedestal near the entrance.",
+   "box": [
+    0.525,
+    0.481,
+    0.583,
+    0.608
+   ]
+  },
+  {
+   "word": "school-leaver",
+   "draw": "One young graduate wearing a mortarboard at the far-right gate.",
+   "box": [
+    0.869,
+    0.54,
+    0.963,
+    0.825
+   ]
+  },
+  {
+   "word": "schoolmate",
+   "draw": "One child wearing school clothes beside the entrance.",
+   "box": [
+    0.447,
+    0.449,
+    0.503,
+    0.62
+   ]
+  },
+  {
+   "word": "see-saw",
+   "draw": "One empty see-saw across the lower-left playground.",
+   "box": [
+    0.118,
+    0.662,
+    0.351,
+    0.781
+   ]
+  },
+  {
+   "word": "slide",
+   "draw": "One freestanding slide on the lower-right playground.",
+   "box": [
+    0.596,
+    0.618,
+    0.835,
+    0.817
+   ]
+  },
+  {
+   "word": "stair",
+   "draw": "One short freestanding staircase centered beneath the entrance.",
+   "box": [
+    0.384,
+    0.632,
+    0.539,
+    0.738
+   ]
+  },
+  {
+   "word": "step",
+   "draw": "One isolated rectangular stepping block beside the staircase.",
+   "box": [
+    0.394,
+    0.751,
+    0.552,
+    0.807
+   ]
+  },
+  {
+   "word": "teenager",
+   "draw": "One tall adolescent with a backpack near the right wall.",
+   "box": [
+    0.609,
+    0.373,
+    0.686,
+    0.626
+   ]
+  },
+  {
+   "word": "uniform",
+   "draw": "One school uniform hanging from a hook on the left wall.",
+   "box": [
+    0.066,
+    0.385,
+    0.188,
+    0.51
+   ]
+  },
+  {
+   "word": "washroom",
+   "draw": "One freestanding washroom cubicle with an open door revealing a toilet.",
+   "box": [
+    0.706,
+    0.318,
+    0.86,
+    0.612
+   ]
+  }
+ ],
+ "missing": [
+  "nursery",
+  "playground",
+  "primary school",
+  "school",
+  "skipping",
+  "university"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 13/13 match",
+ "seconds": {
+  "plan": 14.7,
+  "draw": 76.2,
+  "locate": 9.3,
+  "check": 6.4
+ }
+}

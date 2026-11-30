@@ -1,0 +1,198 @@
+{
+ "image": "p_classroom_2.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:classroom:2",
+ "prompt": "A classroom seen straight from the front in a flat frontal view with no perspective, with a window on the back wall, three people standing apart, and separate objects spaced across low shelves without overlap or any text, letters, or numbers.. It shows: One yellow pencil lying horizontally on the upper left shelf.; One closed pencil box centered on the upper shelf.; One adult wearing academic robes standing at the far left.; One young child standing near the left center.; One wooden recorder flute standing upright on the right shelf.; One solid blue rectangular card mounted high on the wall.; One ruler with unnumbered tick marks on the middle shelf.; One red schoolbag resting on the floor at far right.; One pair of round-tipped scissors on the lower left shelf.; One small red handheld pencil sharpener on the middle shelf.; One blue crank-operated pencil sharpener on the lower middle shelf.; One narrow blank paper slip on the upper right shelf.; One teenager holding a closed notebook standing near right center.; One roll of transparent adhesive tape on the lower shelf.; One cassette tape recorder on the far right middle shelf.; One adult holding a wooden pointer standing at the far right.; One thick closed textbook with a plain cover on the shelf.; One solid yellow triangular card mounted high on the wall.; One square four-pane window high on the back wall.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "pencil",
+   "draw": "One yellow pencil lying horizontally on the upper left shelf.",
+   "box": [
+    0.105,
+    0.362,
+    0.332,
+    0.385
+   ]
+  },
+  {
+   "word": "pencil-box",
+   "draw": "One closed pencil box centered on the upper shelf.",
+   "box": [
+    0.388,
+    0.34,
+    0.552,
+    0.393
+   ]
+  },
+  {
+   "word": "professor",
+   "draw": "One adult wearing academic robes standing at the far left.",
+   "box": [
+    0.018,
+    0.545,
+    0.177,
+    0.945
+   ]
+  },
+  {
+   "word": "pupil",
+   "draw": "One young child standing near the left center.",
+   "box": [
+    0.253,
+    0.732,
+    0.333,
+    0.94
+   ]
+  },
+  {
+   "word": "recorder",
+   "draw": "One wooden recorder flute standing upright on the right shelf.",
+   "box": [
+    0.835,
+    0.27,
+    0.866,
+    0.557
+   ]
+  },
+  {
+   "word": "rectangle",
+   "draw": "One solid blue rectangular card mounted high on the wall.",
+   "box": [
+    0.087,
+    0.09,
+    0.213,
+    0.249
+   ]
+  },
+  {
+   "word": "ruler",
+   "draw": "One ruler with unnumbered tick marks on the middle shelf.",
+   "box": [
+    0.097,
+    0.503,
+    0.352,
+    0.543
+   ]
+  },
+  {
+   "word": "schoolbag",
+   "draw": "One red schoolbag resting on the floor at far right.",
+   "box": [
+    0.858,
+    0.828,
+    0.997,
+    0.953
+   ]
+  },
+  {
+   "word": "sharpener",
+   "draw": "One small red handheld pencil sharpener on the middle shelf.",
+   "box": [
+    0.377,
+    0.476,
+    0.425,
+    0.553
+   ]
+  },
+  {
+   "word": "pencil-sharpener",
+   "draw": "One blue crank-operated pencil sharpener on the lower middle shelf.",
+   "box": [
+    0.408,
+    0.603,
+    0.505,
+    0.71
+   ]
+  },
+  {
+   "word": "slip",
+   "draw": "One narrow blank paper slip on the upper right shelf.",
+   "box": [
+    0.627,
+    0.36,
+    0.79,
+    0.387
+   ]
+  },
+  {
+   "word": "student",
+   "draw": "One teenager holding a closed notebook standing near right center.",
+   "box": [
+    0.534,
+    0.608,
+    0.645,
+    0.945
+   ]
+  },
+  {
+   "word": "tape",
+   "draw": "One roll of transparent adhesive tape on the lower shelf.",
+   "box": [
+    0.658,
+    0.643,
+    0.75,
+    0.712
+   ]
+  },
+  {
+   "word": "teacher",
+   "draw": "One adult holding a wooden pointer standing at the far right.",
+   "box": [
+    0.772,
+    0.573,
+    0.932,
+    0.943
+   ]
+  },
+  {
+   "word": "textbook",
+   "draw": "One thick closed textbook with a plain cover on the shelf.",
+   "box": [
+    0.48,
+    0.428,
+    0.613,
+    0.557
+   ]
+  },
+  {
+   "word": "triangle",
+   "draw": "One solid yellow triangular card mounted high on the wall.",
+   "box": [
+    0.744,
+    0.097,
+    0.91,
+    0.241
+   ]
+  },
+  {
+   "word": "window",
+   "draw": "One square four-pane window high on the back wall.",
+   "box": [
+    0.356,
+    0.051,
+    0.639,
+    0.307
+   ]
+  }
+ ],
+ "missing": [
+  "scissors",
+  "tape recorder"
+ ],
+ "dropped": [
+  "scissors",
+  "tape recorder"
+ ],
+ "checked": "blind contact-sheet check (qwen4-max): 17/19 match",
+ "seconds": {
+  "plan": 12.0,
+  "draw": 77.0,
+  "locate": 9.3,
+  "check": 15.6
+ }
+}

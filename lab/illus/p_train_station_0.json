@@ -1,0 +1,166 @@
+{
+ "image": "p_train_station_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:train_station:0",
+ "prompt": "A train and bus station seen straight from the front in a flat frontal view with no perspective, with a train and detached carriage across the upper area, buses and a shelter at left, service counters at center, people and ticketing objects at right, and a platform, track, and separate rail along the bottom, all clearly separated without overlap and without text, letters, or numbers.. It shows: A large side-facing bus at the middle left.; One detached passenger carriage at the upper right.; A uniformed conductor wearing a peaked cap at center right.; A curved information counter with a question-mark pictogram at center.; A lost-property cabinet bearing a glove pictogram beside the information counter.; A short side-facing minibus below the large bus.; A traveler wearing a backpack at the far right.; One long raised boarding platform across the lower middle.; One separate steel rail lying horizontally at the bottom right.; A freestanding glass bus shelter at the far left.; One oversized blank ticket with notched edges at the right.; One wall-mounted timetable showing clock pictograms, above the information counter.; One horizontal railway track with two rails and sleepers, bottom left.; A short connected locomotive-and-coach train across the upper left.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "bus",
+   "draw": "A large side-facing bus at the middle left.",
+   "box": [
+    0.192,
+    0.301,
+    0.482,
+    0.468
+   ]
+  },
+  {
+   "word": "carriage",
+   "draw": "One detached passenger carriage at the upper right.",
+   "box": [
+    0.592,
+    0.101,
+    0.886,
+    0.218
+   ]
+  },
+  {
+   "word": "conductor",
+   "draw": "A uniformed conductor wearing a peaked cap at center right.",
+   "box": [
+    0.721,
+    0.295,
+    0.794,
+    0.503
+   ]
+  },
+  {
+   "word": "information desk",
+   "draw": "A curved information counter with a question-mark pictogram at center.",
+   "box": [
+    0.503,
+    0.422,
+    0.703,
+    0.56
+   ]
+  },
+  {
+   "word": "lost and found",
+   "draw": "A lost-property cabinet bearing a glove pictogram beside the information counter.",
+   "box": [
+    0.39,
+    0.497,
+    0.488,
+    0.623
+   ]
+  },
+  {
+   "word": "minibus",
+   "draw": "A short side-facing minibus below the large bus.",
+   "box": [
+    0.113,
+    0.497,
+    0.332,
+    0.627
+   ]
+  },
+  {
+   "word": "passenger",
+   "draw": "A traveler wearing a backpack at the far right.",
+   "box": [
+    0.856,
+    0.319,
+    0.934,
+    0.5
+   ]
+  },
+  {
+   "word": "platform",
+   "draw": "One long raised boarding platform across the lower middle.",
+   "box": [
+    0.135,
+    0.66,
+    0.886,
+    0.742
+   ]
+  },
+  {
+   "word": "rail",
+   "draw": "One separate steel rail lying horizontally at the bottom right.",
+   "box": [
+    0.607,
+    0.827,
+    0.952,
+    0.852
+   ]
+  },
+  {
+   "word": "shelter",
+   "draw": "A freestanding glass bus shelter at the far left.",
+   "box": [
+    0.031,
+    0.29,
+    0.176,
+    0.462
+   ]
+  },
+  {
+   "word": "ticket",
+   "draw": "One oversized blank ticket with notched edges at the right.",
+   "box": [
+    0.755,
+    0.522,
+    0.955,
+    0.637
+   ]
+  },
+  {
+   "word": "timetable",
+   "draw": "One wall-mounted timetable showing clock pictograms, above the information counter.",
+   "box": [
+    0.525,
+    0.27,
+    0.683,
+    0.402
+   ]
+  },
+  {
+   "word": "track",
+   "draw": "One horizontal railway track with two rails and sleepers, bottom left.",
+   "box": [
+    0.03,
+    0.78,
+    0.552,
+    0.878
+   ]
+  },
+  {
+   "word": "train",
+   "draw": "A short connected locomotive-and-coach train across the upper left.",
+   "box": [
+    0.065,
+    0.091,
+    0.505,
+    0.218
+   ]
+  }
+ ],
+ "missing": [
+  "line",
+  "railway",
+  "station"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 14/14 match",
+ "seconds": {
+  "plan": 17.2,
+  "draw": 74.9,
+  "locate": 7.4,
+  "check": 13.5
+ }
+}

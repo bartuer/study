@@ -1,0 +1,224 @@
+{
+ "image": "p_living_room_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:living_room:0",
+ "prompt": "A children's picture-book living room seen straight from the front in a flat frontal view with no perspective, with a bookcase and armchair on the left, a fireplace in the center, a door and balcony on the right, a ceiling above, and small objects clearly separated across the floor, without text, letters, or numbers.. It shows: An open photo album on the floor beside the armchair.; A red upholstered armchair against the left wall.; A small gray ash pile inside the unlit fireplace.; A small balcony with railing in the far-right wall opening.; A single cylindrical battery on the floor below the bookcase.; A tall wooden bookcase against the far-left wall.; A rectangular patterned carpet centered on the floor.; A framed cartoon rabbit drawing hanging above the armchair.; A cassette tape with two visible reels beside the carpet.; A sitting orange cat on the floor near the door.; A silver compact disc left of the carpet.; A broad pale ceiling strip across the top.; An upright folded card showing a snowman on the mantel.; A decorated Christmas tree between the fireplace and door.; A single blue curtain beside the balcony opening.; A yellow square cushion on the floor beside the armchair.; A closed green door with a knob on the right.; A purple reflective DVD disc right of the carpet.; A brick fireplace centered against the back wall.; A continuous light wooden floor across the room's bottom.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "album",
+   "draw": "An open photo album on the floor beside the armchair.",
+   "box": [
+    0.11,
+    0.65,
+    0.296,
+    0.752
+   ]
+  },
+  {
+   "word": "armchair",
+   "draw": "A red upholstered armchair against the left wall.",
+   "box": [
+    0.162,
+    0.395,
+    0.392,
+    0.646
+   ]
+  },
+  {
+   "word": "ash",
+   "draw": "A small gray ash pile inside the unlit fireplace.",
+   "box": [
+    0.435,
+    0.513,
+    0.532,
+    0.553
+   ]
+  },
+  {
+   "word": "balcony",
+   "draw": "A small balcony with railing in the far-right wall opening.",
+   "box": [
+    0.938,
+    0.415,
+    1.0,
+    0.61
+   ]
+  },
+  {
+   "word": "battery",
+   "draw": "A single cylindrical battery on the floor below the bookcase.",
+   "box": [
+    0.05,
+    0.723,
+    0.083,
+    0.795
+   ]
+  },
+  {
+   "word": "bookcase",
+   "draw": "A tall wooden bookcase against the far-left wall.",
+   "box": [
+    0.0,
+    0.222,
+    0.168,
+    0.712
+   ]
+  },
+  {
+   "word": "carpet",
+   "draw": "A rectangular patterned carpet centered on the floor.",
+   "box": [
+    0.328,
+    0.632,
+    0.61,
+    0.803
+   ]
+  },
+  {
+   "word": "cartoon",
+   "draw": "A framed cartoon rabbit drawing hanging above the armchair.",
+   "box": [
+    0.236,
+    0.21,
+    0.34,
+    0.34
+   ]
+  },
+  {
+   "word": "cassettle",
+   "draw": "A cassette tape with two visible reels beside the carpet.",
+   "box": [
+    0.605,
+    0.718,
+    0.716,
+    0.79
+   ]
+  },
+  {
+   "word": "cat",
+   "draw": "A sitting orange cat on the floor near the door.",
+   "box": [
+    0.745,
+    0.602,
+    0.886,
+    0.773
+   ]
+  },
+  {
+   "word": "CD",
+   "draw": "A silver compact disc left of the carpet.",
+   "box": [
+    0.295,
+    0.644,
+    0.363,
+    0.696
+   ]
+  },
+  {
+   "word": "ceiling",
+   "draw": "A broad pale ceiling strip across the top.",
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.135
+   ]
+  },
+  {
+   "word": "Christmas card",
+   "draw": "An upright folded card showing a snowman on the mantel.",
+   "box": [
+    0.427,
+    0.323,
+    0.492,
+    0.393
+   ]
+  },
+  {
+   "word": "Christmas tree",
+   "draw": "A decorated Christmas tree between the fireplace and door.",
+   "box": [
+    0.552,
+    0.273,
+    0.748,
+    0.612
+   ]
+  },
+  {
+   "word": "curtain",
+   "draw": "A single blue curtain beside the balcony opening.",
+   "box": [
+    0.885,
+    0.195,
+    0.95,
+    0.592
+   ]
+  },
+  {
+   "word": "cushion",
+   "draw": "A yellow square cushion on the floor beside the armchair.",
+   "box": [
+    0.108,
+    0.75,
+    0.286,
+    0.862
+   ]
+  },
+  {
+   "word": "door",
+   "draw": "A closed green door with a knob on the right.",
+   "box": [
+    0.721,
+    0.215,
+    0.857,
+    0.577
+   ]
+  },
+  {
+   "word": "DVD",
+   "draw": "A purple reflective DVD disc right of the carpet.",
+   "box": [
+    0.611,
+    0.629,
+    0.697,
+    0.696
+   ]
+  },
+  {
+   "word": "fireplace",
+   "draw": "A brick fireplace centered against the back wall.",
+   "box": [
+    0.37,
+    0.38,
+    0.589,
+    0.592
+   ]
+  },
+  {
+   "word": "floor",
+   "draw": "A continuous light wooden floor across the room's bottom.",
+   "box": [
+    0.0,
+    0.575,
+    1.0,
+    0.857
+   ]
+  }
+ ],
+ "missing": [
+  "furniture"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 20/20 match",
+ "seconds": {
+  "plan": 14.6,
+  "draw": 56.9,
+  "locate": 9.5,
+  "check": 24.4
+ }
+}

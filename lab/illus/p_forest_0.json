@@ -1,0 +1,286 @@
+{
+ "image": "p_forest_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:forest:0",
+ "prompt": "A forest mountain clearing seen straight from the front in a flat frontal view with no perspective, with separate landforms across the top, trees along the sides, and people, animals, and objects spaced apart below without overlap, text, letters, or numbers.. It shows: One leafy green bamboo stalk at the far left.; One dark cave opening in an isolated mound, upper left.; One oversized compass with a needle and blank dial, bottom center.; One friendly purple creature with antennae, center left.; One spotted deer standing at middle right.; One explorer wearing a backpack and safari hat, lower left.; One small campfire in an open space, lower center.; One yellow flashlight lying horizontally near the bottom right.; One orange fox with a white-tipped tail, center right.; One brown hawk with spread wings, isolated in upper sky.; One low, rounded green hill at the upper center.; One hunter wearing camouflage and carrying a bow, far lower right.; One tall, pointed, snowcapped mountain at the upper right.; One triangular evergreen pine tree at the far right.; One large, jagged gray boulder near the left edge.; One detached, branching brown tree root beside the boulder.; One long red ski with binding, lying along the bottom.; One thin brown stick lying below the fox.; One small, smooth oval stone beside the stream.; One narrow blue stream winding through an empty central strip.; One orange triangular camping tent at lower left-center.; One empty wooden box trap with raised door, lower right-center.; One fallen tree trunk with visible cut rings, middle left.; One isolated U-shaped green valley landform at the top center-right.; One cone-shaped volcano with glowing crater, at the far upper left.; One circular spiderweb stretched inside a bare forked twig, right edge.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "bamboo",
+   "draw": "One leafy green bamboo stalk at the far left.",
+   "box": [
+    0.0,
+    0.28,
+    0.145,
+    0.6
+   ]
+  },
+  {
+   "word": "cave",
+   "draw": "One dark cave opening in an isolated mound, upper left.",
+   "box": [
+    0.18,
+    0.138,
+    0.39,
+    0.262
+   ]
+  },
+  {
+   "word": "compass",
+   "draw": "One oversized compass with a needle and blank dial, bottom center.",
+   "box": [
+    0.42,
+    0.63,
+    0.552,
+    0.8
+   ]
+  },
+  {
+   "word": "creature",
+   "draw": "One friendly purple creature with antennae, center left.",
+   "box": [
+    0.336,
+    0.298,
+    0.426,
+    0.44
+   ]
+  },
+  {
+   "word": "deer",
+   "draw": "One spotted deer standing at middle right.",
+   "box": [
+    0.605,
+    0.285,
+    0.74,
+    0.463
+   ]
+  },
+  {
+   "word": "explorer",
+   "draw": "One explorer wearing a backpack and safari hat, lower left.",
+   "box": [
+    0.03,
+    0.636,
+    0.153,
+    0.925
+   ]
+  },
+  {
+   "word": "fire",
+   "draw": "One small campfire in an open space, lower center.",
+   "box": [
+    0.355,
+    0.752,
+    0.445,
+    0.872
+   ]
+  },
+  {
+   "word": "flashlight",
+   "draw": "One yellow flashlight lying horizontally near the bottom right.",
+   "box": [
+    0.642,
+    0.852,
+    0.766,
+    0.92
+   ]
+  },
+  {
+   "word": "fox",
+   "draw": "One orange fox with a white-tipped tail, center right.",
+   "box": [
+    0.548,
+    0.442,
+    0.706,
+    0.597
+   ]
+  },
+  {
+   "word": "hawk",
+   "draw": "One brown hawk with spread wings, isolated in upper sky.",
+   "box": [
+    0.306,
+    0.022,
+    0.45,
+    0.135
+   ]
+  },
+  {
+   "word": "hill",
+   "draw": "One low, rounded green hill at the upper center.",
+   "box": [
+    0.375,
+    0.165,
+    0.63,
+    0.268
+   ]
+  },
+  {
+   "word": "hunter",
+   "draw": "One hunter wearing camouflage and carrying a bow, far lower right.",
+   "box": [
+    0.825,
+    0.64,
+    0.96,
+    0.937
+   ]
+  },
+  {
+   "word": "mountain",
+   "draw": "One tall, pointed, snowcapped mountain at the upper right.",
+   "box": [
+    0.73,
+    0.065,
+    0.998,
+    0.255
+   ]
+  },
+  {
+   "word": "pine",
+   "draw": "One triangular evergreen pine tree at the far right.",
+   "box": [
+    0.725,
+    0.29,
+    0.88,
+    0.615
+   ]
+  },
+  {
+   "word": "rock",
+   "draw": "One large, jagged gray boulder near the left edge.",
+   "box": [
+    0.08,
+    0.453,
+    0.228,
+    0.615
+   ]
+  },
+  {
+   "word": "root",
+   "draw": "One detached, branching brown tree root beside the boulder.",
+   "box": [
+    0.226,
+    0.478,
+    0.368,
+    0.625
+   ]
+  },
+  {
+   "word": "ski",
+   "draw": "One long red ski with binding, lying along the bottom.",
+   "box": [
+    0.202,
+    0.868,
+    0.595,
+    0.93
+   ]
+  },
+  {
+   "word": "stick",
+   "draw": "One thin brown stick lying below the fox.",
+   "box": [
+    0.54,
+    0.6,
+    0.73,
+    0.635
+   ]
+  },
+  {
+   "word": "stone",
+   "draw": "One small, smooth oval stone beside the stream.",
+   "box": [
+    0.518,
+    0.362,
+    0.576,
+    0.395
+   ]
+  },
+  {
+   "word": "stream",
+   "draw": "One narrow blue stream winding through an empty central strip.",
+   "box": [
+    0.382,
+    0.338,
+    0.518,
+    0.608
+   ]
+  },
+  {
+   "word": "tent",
+   "draw": "One orange triangular camping tent at lower left-center.",
+   "box": [
+    0.158,
+    0.668,
+    0.365,
+    0.832
+   ]
+  },
+  {
+   "word": "trap",
+   "draw": "One empty wooden box trap with raised door, lower right-center.",
+   "box": [
+    0.583,
+    0.66,
+    0.753,
+    0.818
+   ]
+  },
+  {
+   "word": "trunk",
+   "draw": "One fallen tree trunk with visible cut rings, middle left.",
+   "box": [
+    0.133,
+    0.34,
+    0.32,
+    0.448
+   ]
+  },
+  {
+   "word": "valley",
+   "draw": "One isolated U-shaped green valley landform at the top center-right.",
+   "box": [
+    0.582,
+    0.13,
+    0.763,
+    0.248
+   ]
+  },
+  {
+   "word": "volcano",
+   "draw": "One cone-shaped volcano with glowing crater, at the far upper left.",
+   "box": [
+    0.0,
+    0.103,
+    0.225,
+    0.252
+   ]
+  },
+  {
+   "word": "web",
+   "draw": "One circular spiderweb stretched inside a bare forked twig, right edge.",
+   "box": [
+    0.845,
+    0.29,
+    0.995,
+    0.46
+   ]
+  }
+ ],
+ "missing": [
+  "hillside",
+  "jungle",
+  "wildlife"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 26/26 match",
+ "seconds": {
+  "plan": 15.5,
+  "draw": 55.5,
+  "locate": 13.7,
+  "check": 7.1
+ }
+}

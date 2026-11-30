@@ -1,0 +1,186 @@
+{
+ "image": "p_market_1.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:market:1",
+ "prompt": "A children's picture-book street market shop seen straight from the front in a flat frontal view with no perspective, with four people spaced across the back and separate goods arranged along low counters and foreground mats, nothing overlapping and no text, letters or numbers.. It shows: A colorful beaded necklace on a stand at far left.; One whole yellow oval melon on the left fruit counter.; A turbaned merchant holding balance scales at the far left.; One raw lamb chop on a white tray, center counter.; An adult holding shop keys at far right, wearing formal clothes.; One pink peach on a separate saucer, left counter.; One green pear on a separate saucer, center-left counter.; One plain copper coin on a white foreground mat.; One upright pineapple on the right fruit counter.; One purple handbag with handles on the left foreground mat.; A smiling salesman displaying one shoe, standing center-left.; An aproned shopkeeper beside an open cash register, standing center-right.; One shiny silver ingot on a dark foreground mat.; One whole squid spread flat on a blue tray, right.; One open brown bifold wallet on the right foreground mat.; One red watermelon wedge on a separate plate, far right.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "jewelry",
+   "draw": "A colorful beaded necklace on a stand at far left.",
+   "box": [
+    0.003,
+    0.383,
+    0.09,
+    0.53
+   ]
+  },
+  {
+   "word": "melon",
+   "draw": "One whole yellow oval melon on the left fruit counter.",
+   "box": [
+    0.092,
+    0.396,
+    0.183,
+    0.515
+   ]
+  },
+  {
+   "word": "merchant",
+   "draw": "A turbaned merchant holding balance scales at the far left.",
+   "box": [
+    0.042,
+    0.056,
+    0.278,
+    0.356
+   ]
+  },
+  {
+   "word": "mutton",
+   "draw": "One raw lamb chop on a white tray, center counter.",
+   "box": [
+    0.403,
+    0.408,
+    0.518,
+    0.528
+   ]
+  },
+  {
+   "word": "owner",
+   "draw": "An adult holding shop keys at far right, wearing formal clothes.",
+   "box": [
+    0.752,
+    0.073,
+    0.974,
+    0.367
+   ]
+  },
+  {
+   "word": "peach",
+   "draw": "One pink peach on a separate saucer, left counter.",
+   "box": [
+    0.181,
+    0.433,
+    0.258,
+    0.51
+   ]
+  },
+  {
+   "word": "pear",
+   "draw": "One green pear on a separate saucer, center-left counter.",
+   "box": [
+    0.29,
+    0.393,
+    0.368,
+    0.513
+   ]
+  },
+  {
+   "word": "penny",
+   "draw": "One plain copper coin on a white foreground mat.",
+   "box": [
+    0.29,
+    0.795,
+    0.373,
+    0.858
+   ]
+  },
+  {
+   "word": "pineapple",
+   "draw": "One upright pineapple on the right fruit counter.",
+   "box": [
+    0.705,
+    0.326,
+    0.788,
+    0.503
+   ]
+  },
+  {
+   "word": "purse",
+   "draw": "One purple handbag with handles on the left foreground mat.",
+   "box": [
+    0.04,
+    0.698,
+    0.201,
+    0.897
+   ]
+  },
+  {
+   "word": "salesman",
+   "draw": "A smiling salesman displaying one shoe, standing center-left.",
+   "box": [
+    0.3,
+    0.065,
+    0.523,
+    0.356
+   ]
+  },
+  {
+   "word": "shopkeeper",
+   "draw": "An aproned shopkeeper beside an open cash register, standing center-right.",
+   "box": [
+    0.583,
+    0.084,
+    0.746,
+    0.365
+   ]
+  },
+  {
+   "word": "silver",
+   "draw": "One shiny silver ingot on a dark foreground mat.",
+   "box": [
+    0.465,
+    0.787,
+    0.643,
+    0.88
+   ]
+  },
+  {
+   "word": "squid",
+   "draw": "One whole squid spread flat on a blue tray, right.",
+   "box": [
+    0.716,
+    0.409,
+    0.879,
+    0.547
+   ]
+  },
+  {
+   "word": "wallet",
+   "draw": "One open brown bifold wallet on the right foreground mat.",
+   "box": [
+    0.726,
+    0.758,
+    0.92,
+    0.887
+   ]
+  },
+  {
+   "word": "watermelon",
+   "draw": "One red watermelon wedge on a separate plate, far right.",
+   "box": [
+    0.88,
+    0.43,
+    0.991,
+    0.508
+   ]
+  }
+ ],
+ "missing": [
+  "market",
+  "shop",
+  "store"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 16/16 match",
+ "seconds": {
+  "plan": 16.5,
+  "draw": 60.2,
+  "locate": 9.6,
+  "check": 17.3
+ }
+}

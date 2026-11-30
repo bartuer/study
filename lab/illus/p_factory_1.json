@@ -1,0 +1,156 @@
+{
+ "image": "p_factory_1.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:factory:1",
+ "prompt": "A children's picture-book factory workshop seen straight from the front in a flat frontal view with no perspective, with separated materials on left shelves, tools and a product on a central workbench, a robot on the right, and two people standing apart along the bottom, without text, letters, or numbers.. It shows: One large nail on the workbench's left end.; One finished toy car at the workbench's center.; One bale of unprocessed cotton beneath the left shelves.; One industrial robot standing on the right.; One black rubber block on the lowest left shelf.; One blank paper sheet on the workbench's right end.; One gray steel I-beam lying below the workbench.; One spool of red thread on the middle left shelf.; One wrench hanging alone above the workbench.; One coil of copper wire on the upper left shelf.; One wooden plank with visible grain beside the cotton bale.; One worker wearing overalls and a hard hat, bottom left.; One fellow worker wearing matching overalls, standing separately, bottom center.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "nail",
+   "draw": "One large nail on the workbench's left end.",
+   "box": [
+    0.268,
+    0.388,
+    0.355,
+    0.46
+   ]
+  },
+  {
+   "word": "product",
+   "draw": "One finished toy car at the workbench's center.",
+   "box": [
+    0.38,
+    0.332,
+    0.58,
+    0.45
+   ]
+  },
+  {
+   "word": "raw material",
+   "draw": "One bale of unprocessed cotton beneath the left shelves.",
+   "box": [
+    0.006,
+    0.438,
+    0.218,
+    0.625
+   ]
+  },
+  {
+   "word": "robot",
+   "draw": "One industrial robot standing on the right.",
+   "box": [
+    0.745,
+    0.2,
+    0.978,
+    0.478
+   ]
+  },
+  {
+   "word": "rubber",
+   "draw": "One black rubber block on the lowest left shelf.",
+   "box": [
+    0.054,
+    0.327,
+    0.186,
+    0.404
+   ]
+  },
+  {
+   "word": "sheet",
+   "draw": "One blank paper sheet on the workbench's right end.",
+   "box": [
+    0.608,
+    0.378,
+    0.737,
+    0.482
+   ]
+  },
+  {
+   "word": "steel",
+   "draw": "One gray steel I-beam lying below the workbench.",
+   "box": [
+    0.312,
+    0.615,
+    0.677,
+    0.69
+   ]
+  },
+  {
+   "word": "thread",
+   "draw": "One spool of red thread on the middle left shelf.",
+   "box": [
+    0.08,
+    0.192,
+    0.163,
+    0.29
+   ]
+  },
+  {
+   "word": "tool",
+   "draw": "One wrench hanging alone above the workbench.",
+   "box": [
+    0.468,
+    0.102,
+    0.525,
+    0.288
+   ]
+  },
+  {
+   "word": "wire",
+   "draw": "One coil of copper wire on the upper left shelf.",
+   "box": [
+    0.048,
+    0.083,
+    0.203,
+    0.163
+   ]
+  },
+  {
+   "word": "wood",
+   "draw": "One wooden plank with visible grain beside the cotton bale.",
+   "box": [
+    0.028,
+    0.636,
+    0.265,
+    0.697
+   ]
+  },
+  {
+   "word": "worker",
+   "draw": "One worker wearing overalls and a hard hat, bottom left.",
+   "box": [
+    0.038,
+    0.706,
+    0.148,
+    0.97
+   ]
+  },
+  {
+   "word": "workmate",
+   "draw": "One fellow worker wearing matching overalls, standing separately, bottom center.",
+   "box": [
+    0.492,
+    0.709,
+    0.6,
+    0.97
+   ]
+  }
+ ],
+ "missing": [
+  "oilfield",
+  "warehouse",
+  "workplace"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 13/13 match",
+ "seconds": {
+  "plan": 12.7,
+  "draw": 47.5,
+  "locate": 7.7,
+  "check": 5.7
+ }
+}

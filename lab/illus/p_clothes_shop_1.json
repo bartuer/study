@@ -1,0 +1,254 @@
+{
+ "image": "p_clothes_shop_1.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:clothes_shop:1",
+ "prompt": "A clothes shop seen straight from the front in a flat frontal view with no perspective, with four people spaced across the back, separate clothing displays along both sides, small items across the foreground, nothing overlapping, and no text, letters or numbers.. It shows: A detached square patch pocket on the lower left display.; A young adult salesgirl holding shopping bags at the far left.; An older saleswoman beside the cash register at center left.; A long striped scarf hanging alone on the upper left.; A collared button-front shirt hanging on the left wall.; A single brown leather dress shoe on a foreground pedestal.; A male shop assistant holding a clothes hanger at center right.; A pair of yellow shorts hanging on the lower left wall.; A glossy silk fabric bolt on a low central shelf.; A red pleated skirt hanging on the upper right wall.; A detached long sleeve laid flat on the lower right display.; A single colorful lace-up sneaker on a separate foreground pedestal.; A single sheer stocking hanging vertically beside the right wall.; A matching jacket-and-trousers suit displayed on a central mannequin.; A chunky knitted sweater hanging on the upper middle wall.; A tailor wearing measuring tape beside a sewing machine, far right.; A pair of blue trousers hanging on the right wall.; A plain green short-sleeved T-shirt hanging on the middle left.; A pair of white underpants on a separate low shelf.; A sleeveless buttoned vest hanging on the middle right.; A hooded windbreaker spread flat on the far right display.; A detached red zip, closed, on the front left counter.; A detached blue zipper, partly open, on the front right counter.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "pocket",
+   "draw": "A detached square patch pocket on the lower left display.",
+   "box": [
+    0.026,
+    0.663,
+    0.151,
+    0.751
+   ]
+  },
+  {
+   "word": "salesgirl",
+   "draw": "A young adult salesgirl holding shopping bags at the far left.",
+   "box": [
+    0.042,
+    0.275,
+    0.145,
+    0.638
+   ]
+  },
+  {
+   "word": "saleswoman",
+   "draw": "An older saleswoman beside the cash register at center left.",
+   "box": [
+    0.268,
+    0.268,
+    0.378,
+    0.458
+   ]
+  },
+  {
+   "word": "scarf",
+   "draw": "A long striped scarf hanging alone on the upper left.",
+   "box": [
+    0.04,
+    0.044,
+    0.105,
+    0.257
+   ]
+  },
+  {
+   "word": "shirt",
+   "draw": "A collared button-front shirt hanging on the left wall.",
+   "box": [
+    0.129,
+    0.046,
+    0.27,
+    0.222
+   ]
+  },
+  {
+   "word": "shoe",
+   "draw": "A single brown leather dress shoe on a foreground pedestal.",
+   "box": [
+    0.301,
+    0.814,
+    0.448,
+    0.926
+   ]
+  },
+  {
+   "word": "shop assistant",
+   "draw": "A male shop assistant holding a clothes hanger at center right.",
+   "box": [
+    0.545,
+    0.25,
+    0.698,
+    0.642
+   ]
+  },
+  {
+   "word": "shorts",
+   "draw": "A pair of yellow shorts hanging on the lower left wall.",
+   "box": [
+    0.146,
+    0.273,
+    0.262,
+    0.378
+   ]
+  },
+  {
+   "word": "silk",
+   "draw": "A glossy silk fabric bolt on a low central shelf.",
+   "box": [
+    0.241,
+    0.653,
+    0.469,
+    0.752
+   ]
+  },
+  {
+   "word": "skirt",
+   "draw": "A red pleated skirt hanging on the upper right wall.",
+   "box": [
+    0.632,
+    0.073,
+    0.782,
+    0.226
+   ]
+  },
+  {
+   "word": "sleeve",
+   "draw": "A detached long sleeve laid flat on the lower right display.",
+   "box": [
+    0.663,
+    0.648,
+    0.768,
+    0.819
+   ]
+  },
+  {
+   "word": "sneaker",
+   "draw": "A single colorful lace-up sneaker on a separate foreground pedestal.",
+   "box": [
+    0.51,
+    0.82,
+    0.666,
+    0.925
+   ]
+  },
+  {
+   "word": "stocking",
+   "draw": "A single sheer stocking hanging vertically beside the right wall.",
+   "box": [
+    0.926,
+    0.196,
+    0.971,
+    0.338
+   ]
+  },
+  {
+   "word": "suit",
+   "draw": "A matching jacket-and-trousers suit displayed on a central mannequin.",
+   "box": [
+    0.395,
+    0.273,
+    0.531,
+    0.61
+   ]
+  },
+  {
+   "word": "sweater",
+   "draw": "A chunky knitted sweater hanging on the upper middle wall.",
+   "box": [
+    0.445,
+    0.051,
+    0.612,
+    0.233
+   ]
+  },
+  {
+   "word": "tailor",
+   "draw": "A tailor wearing measuring tape beside a sewing machine, far right.",
+   "box": [
+    0.798,
+    0.27,
+    0.944,
+    0.608
+   ]
+  },
+  {
+   "word": "trousers",
+   "draw": "A pair of blue trousers hanging on the right wall.",
+   "box": [
+    0.814,
+    0.048,
+    0.912,
+    0.247
+   ]
+  },
+  {
+   "word": "T-shirt",
+   "draw": "A plain green short-sleeved T-shirt hanging on the middle left.",
+   "box": [
+    0.282,
+    0.056,
+    0.436,
+    0.222
+   ]
+  },
+  {
+   "word": "underwear",
+   "draw": "A pair of white underpants on a separate low shelf.",
+   "box": [
+    0.521,
+    0.673,
+    0.656,
+    0.765
+   ]
+  },
+  {
+   "word": "vest",
+   "draw": "A sleeveless buttoned vest hanging on the middle right.",
+   "box": [
+    0.712,
+    0.268,
+    0.802,
+    0.386
+   ]
+  },
+  {
+   "word": "windbreaker",
+   "draw": "A hooded windbreaker spread flat on the far right display.",
+   "box": [
+    0.774,
+    0.643,
+    0.999,
+    0.8
+   ]
+  },
+  {
+   "word": "zip",
+   "draw": "A detached red zip, closed, on the front left counter.",
+   "box": [
+    0.019,
+    0.838,
+    0.21,
+    0.912
+   ]
+  },
+  {
+   "word": "zipper",
+   "draw": "A detached blue zipper, partly open, on the front right counter.",
+   "box": [
+    0.763,
+    0.841,
+    0.969,
+    0.947
+   ]
+  }
+ ],
+ "missing": [
+  "waist"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 23/23 match",
+ "seconds": {
+  "plan": 14.6,
+  "draw": 74.6,
+  "locate": 12.7,
+  "check": 7.9
+ }
+}

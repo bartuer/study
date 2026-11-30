@@ -1,0 +1,229 @@
+{
+ "image": "p_street_0.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:street:0",
+ "prompt": "A city street seen straight from the front in a flat frontal view with no perspective, with separate buildings, an alley and a bridge across the top, vehicles across the middle, and people and street objects spaced along the foreground sidewalk, without overlaps, text, letters or numbers.. It shows: A freestanding advertising board showing only an ice-cream picture, far left.; A framed shoe advertisement with pictures only, on the right wall.; A large white arrow painted on an empty road patch.; A red-and-white striped road barrier at the far right.; A red bicycle parked on the left sidewalk.; A blue bicycle parked on the right sidewalk.; A small open-front ticket booth with blank surfaces, left background.; A glass telephone booth containing a visible handset, right background.; A detached bicycle handbrake lever displayed on a foreground repair stand.; A small stone arch bridge standing separately in the upper center.; A narrow apartment building with balconies, upper left.; A freestanding bus-stop sign showing only a bus pictogram, center sidewalk.; A yellow taxi with a blank roof light, middle left.; A green passenger car, middle right.; A portable pet carrier with handle and mesh door, foreground left.; A loose metal chain coiled on the foreground pavement.; A zebra crossing made of broad white stripes, lower center.; A helmeted child riding a yellow bicycle in an isolated lane.; A uniformed chauffeur holding a steering wheel beside the parked car.; A round metal dustbin with a lid, foreground right.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "ad",
+   "draw": "A freestanding advertising board showing only an ice-cream picture, far left.",
+   "box": [
+    0.032,
+    0.403,
+    0.122,
+    0.578
+   ]
+  },
+  {
+   "word": "advertisement",
+   "draw": "A framed shoe advertisement with pictures only, on the right wall.",
+   "box": [
+    0.843,
+    0.088,
+    0.935,
+    0.23
+   ]
+  },
+  {
+   "word": "arrow",
+   "draw": "A large white arrow painted on an empty road patch.",
+   "box": [
+    0.428,
+    0.575,
+    0.725,
+    0.677
+   ]
+  },
+  {
+   "word": "barrier",
+   "draw": "A red-and-white striped road barrier at the far right.",
+   "box": [
+    0.873,
+    0.768,
+    0.992,
+    0.888
+   ]
+  },
+  {
+   "word": "bicycle",
+   "draw": "A red bicycle parked on the left sidewalk.",
+   "box": [
+    0.025,
+    0.587,
+    0.258,
+    0.747
+   ]
+  },
+  {
+   "word": "bike",
+   "draw": "A blue bicycle parked on the right sidewalk.",
+   "box": [
+    0.698,
+    0.636,
+    0.895,
+    0.77
+   ]
+  },
+  {
+   "word": "booth",
+   "draw": "A small open-front ticket booth with blank surfaces, left background.",
+   "box": [
+    0.218,
+    0.162,
+    0.335,
+    0.295
+   ]
+  },
+  {
+   "word": "telephone booth",
+   "draw": "A glass telephone booth containing a visible handset, right background.",
+   "box": [
+    0.677,
+    0.085,
+    0.776,
+    0.296
+   ]
+  },
+  {
+   "word": "brake",
+   "draw": "A detached bicycle handbrake lever displayed on a foreground repair stand.",
+   "box": [
+    0.588,
+    0.82,
+    0.712,
+    0.948
+   ]
+  },
+  {
+   "word": "bridge",
+   "draw": "A small stone arch bridge standing separately in the upper center.",
+   "box": [
+    0.37,
+    0.118,
+    0.62,
+    0.228
+   ]
+  },
+  {
+   "word": "building",
+   "draw": "A narrow apartment building with balconies, upper left.",
+   "box": [
+    0.038,
+    0.032,
+    0.19,
+    0.3
+   ]
+  },
+  {
+   "word": "bus stop",
+   "draw": "A freestanding bus-stop sign showing only a bus pictogram, center sidewalk.",
+   "box": [
+    0.298,
+    0.541,
+    0.357,
+    0.748
+   ]
+  },
+  {
+   "word": "cab",
+   "draw": "A yellow taxi with a blank roof light, middle left.",
+   "box": [
+    0.182,
+    0.32,
+    0.4,
+    0.502
+   ]
+  },
+  {
+   "word": "car",
+   "draw": "A green passenger car, middle right.",
+   "box": [
+    0.602,
+    0.33,
+    0.801,
+    0.5
+   ]
+  },
+  {
+   "word": "carrier",
+   "draw": "A portable pet carrier with handle and mesh door, foreground left.",
+   "box": [
+    0.115,
+    0.793,
+    0.268,
+    0.936
+   ]
+  },
+  {
+   "word": "chain",
+   "draw": "A loose metal chain coiled on the foreground pavement.",
+   "box": [
+    0.297,
+    0.906,
+    0.506,
+    0.962
+   ]
+  },
+  {
+   "word": "crossing",
+   "draw": "A zebra crossing made of broad white stripes, lower center.",
+   "box": [
+    0.262,
+    0.77,
+    0.68,
+    0.905
+   ]
+  },
+  {
+   "word": "cyclist",
+   "draw": "A helmeted child riding a yellow bicycle in an isolated lane.",
+   "box": [
+    0.433,
+    0.42,
+    0.56,
+    0.596
+   ]
+  },
+  {
+   "word": "driver",
+   "draw": "A uniformed chauffeur holding a steering wheel beside the parked car.",
+   "box": [
+    0.81,
+    0.345,
+    0.885,
+    0.598
+   ]
+  },
+  {
+   "word": "dustbin",
+   "draw": "A round metal dustbin with a lid, foreground right.",
+   "box": [
+    0.738,
+    0.798,
+    0.845,
+    0.966
+   ]
+  }
+ ],
+ "missing": [
+  "alley",
+  "avenue",
+  "block",
+  "crossroads",
+  "downtown",
+  "embassy"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 20/20 match",
+ "seconds": {
+  "plan": 18.0,
+  "draw": 78.8,
+  "locate": 12.5,
+  "check": 11.0
+ }
+}

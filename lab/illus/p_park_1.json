@@ -1,0 +1,184 @@
+{
+ "image": "p_park_1.webp",
+ "size": [
+  1024,
+  1024
+ ],
+ "model": "qwen-image-3.0-pro",
+ "locator": "qwen4-max",
+ "deck": "p:park:1",
+ "prompt": "The park is seen straight from the front in a flat frontal view with no perspective, with separate trees, a nest, a bird, and a squirrel across the top, a monument, swing, rose, and volunteer across the middle, and a pond, pool, path, skateboard, and snowy objects across the bottom, all clearly separated without overlap or text, letters, or numbers.. It shows: A red-leaved maple tree at the upper left.; One cluster of red maple leaves beside the maple tree.; A stone obelisk on a plain pedestal at middle left.; An empty woven twig nest on a separate upper-center stump.; A short horizontal gravel path along the bottom center.; An irregular lily pond at the lower left.; A rectangular blue swimming pool with tiled edges at lower right.; A single pink rose on a leafy stem at center.; A four-wheeled skateboard beside the path at bottom center.; A single round snowball on a small bottom-right snow patch.; A three-sphere snowman on a separate bottom-center snow patch.; A small brown sparrow standing at upper center-right.; A bushy-tailed squirrel sitting at the far upper right.; A single-seat swing on its own frame at middle center-left.; A green oak tree at the upper right-center.; A smiling volunteer wearing gloves, holding a litter picker, middle right.. hand-drawn children's picture-book illustration, soft coloured pencil and watercolour, clean outlines, warm light, every object clearly separated and easy to point at, front view, no text, no letters, no labels",
+ "words": [
+  {
+   "word": "maple",
+   "draw": "A red-leaved maple tree at the upper left.",
+   "box": [
+    0.015,
+    0.015,
+    0.255,
+    0.29
+   ]
+  },
+  {
+   "word": "maple leaves",
+   "draw": "One cluster of red maple leaves beside the maple tree.",
+   "box": [
+    0.17,
+    0.195,
+    0.29,
+    0.315
+   ]
+  },
+  {
+   "word": "monument",
+   "draw": "A stone obelisk on a plain pedestal at middle left.",
+   "box": [
+    0.048,
+    0.34,
+    0.2,
+    0.61
+   ]
+  },
+  {
+   "word": "nest",
+   "draw": "An empty woven twig nest on a separate upper-center stump.",
+   "box": [
+    0.305,
+    0.12,
+    0.47,
+    0.3
+   ]
+  },
+  {
+   "word": "path",
+   "draw": "A short horizontal gravel path along the bottom center.",
+   "box": [
+    0.45,
+    0.88,
+    0.74,
+    0.95
+   ]
+  },
+  {
+   "word": "pond",
+   "draw": "An irregular lily pond at the lower left.",
+   "box": [
+    0.015,
+    0.66,
+    0.335,
+    0.835
+   ]
+  },
+  {
+   "word": "pool",
+   "draw": "A rectangular blue swimming pool with tiled edges at lower right.",
+   "box": [
+    0.585,
+    0.665,
+    0.97,
+    0.82
+   ]
+  },
+  {
+   "word": "rose",
+   "draw": "A single pink rose on a leafy stem at center.",
+   "box": [
+    0.575,
+    0.37,
+    0.675,
+    0.61
+   ]
+  },
+  {
+   "word": "skateboard",
+   "draw": "A four-wheeled skateboard beside the path at bottom center.",
+   "box": [
+    0.265,
+    0.865,
+    0.45,
+    0.945
+   ]
+  },
+  {
+   "word": "snowball",
+   "draw": "A single round snowball on a small bottom-right snow patch.",
+   "box": [
+    0.825,
+    0.85,
+    0.91,
+    0.93
+   ]
+  },
+  {
+   "word": "snowman",
+   "draw": "A three-sphere snowman on a separate bottom-center snow patch.",
+   "box": [
+    0.375,
+    0.645,
+    0.565,
+    0.855
+   ]
+  },
+  {
+   "word": "sparrow",
+   "draw": "A small brown sparrow standing at upper center-right.",
+   "box": [
+    0.5,
+    0.165,
+    0.625,
+    0.285
+   ]
+  },
+  {
+   "word": "squirrel",
+   "draw": "A bushy-tailed squirrel sitting at the far upper right.",
+   "box": [
+    0.82,
+    0.15,
+    0.975,
+    0.295
+   ]
+  },
+  {
+   "word": "swing",
+   "draw": "A single-seat swing on its own frame at middle center-left.",
+   "box": [
+    0.26,
+    0.365,
+    0.53,
+    0.6
+   ]
+  },
+  {
+   "word": "tree",
+   "draw": "A green oak tree at the upper right-center.",
+   "box": [
+    0.58,
+    0.01,
+    0.83,
+    0.29
+   ]
+  },
+  {
+   "word": "volunteer",
+   "draw": "A smiling volunteer wearing gloves, holding a litter picker, middle right.",
+   "box": [
+    0.775,
+    0.33,
+    0.885,
+    0.62
+   ]
+  }
+ ],
+ "missing": [
+  "park"
+ ],
+ "dropped": [],
+ "checked": "blind contact-sheet check (qwen4-max): 16/16 match",
+ "seconds": {
+  "plan": 10.3,
+  "draw": 48.2,
+  "locate": 10.1,
+  "check": 24.8
+ }
+}
