@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>乐高场景 · 概念卡片</title>
+<style>
+html,body{margin:0;height:100%;background:#eef2f7;font:16px -apple-system,"PingFang SC",sans-serif;color:#223}
+#bar{position:fixed;top:0;left:0;right:0;display:flex;gap:6px;flex-wrap:wrap;padding:8px;z-index:2}
+#bar button{font-size:17px;padding:8px 14px;border-radius:18px;border:1px solid #bcd;background:#fff}
+#bar button.on{background:#2a6bd1;color:#fff;border-color:#2a6bd1}
+#cap{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fffd;z-index:2}
+#cap b{font-size:22px}#cap .zh{color:#556}#msg{color:#a33}
+canvas{display:block;touch-action:none}
+#lic{position:fixed;right:8px;bottom:86px;font-size:11px;color:#889;z-index:2}
+</style></head><body>
+<div id="bar"></div>
+<div id="cap"><b id="w"></b> <span class="zh" id="zh"></span><div id="desc"></div><div id="msg"></div></div>
+<div id="lic">LEGO® 零件模型：LDraw.org 零件库 (CC BY 4.0)</div>
+<script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "./vendor/three@0.170.0/OrbitControls.js";
+import { LDrawLoader } from "./vendor/three@0.170.0/loaders/LDrawLoader.js";
+import { LDrawConditionalLineMaterial } from "./vendor/three@0.170.0/materials/LDrawConditionalLineMaterial.js";
+const $ = id => document.getElementById(id);
+const SCENES = await fetch("lego/index.json").then(r => r.json());
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xeef2f7);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 2.2));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(-1.5, 3, 2.5); scene.add(sun);
+const camera = new THREE.PerspectiveCamera(40, 1, 1, 10000);
+const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+function resize() { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+const loader = new LDrawLoader(); loader.smoothNormals = true; loader.setConditionalLineMaterial(LDrawConditionalLineMaterial);
+let current = null, spin = 0;
+async function show(i) {
+  const s = SCENES[i];
+  [...$("bar").children].forEach((b, k) => b.classList.toggle("on", k === i));
+  $("w").textContent = s.word; $("zh").textContent = s.zh; $("desc").textContent = s.desc; $("msg").textContent = "加载中…";
+  try {
+    const g = await loader.loadAsync(`lego/${s.word}.mpd`);
+    g.rotation.x = Math.PI;                                  // LDraw: -y is up
+    if (current) scene.remove(current);
+    current = g; scene.add(g);
+    const box = new THREE.Box3().setFromObject(g), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
+    controls.target.copy(c);
+    camera.position.set(c.x + r * 0.35, c.y + r * 0.75, c.z + r * 2.1);
+    camera.near = r / 50; camera.far = r * 50; camera.updateProjectionMatrix();
+    spin = 0; $("msg").textContent = "";
+    window.__lego = { word: s.word, meshes: g.children.length, size: box.getSize(new THREE.Vector3()).toArray().map(Math.round) };
+  } catch (e) { $("msg").textContent = "加载失败：" + e.message; window.__lego = { error: String(e) }; }
+}
+SCENES.forEach((s, i) => { const b = document.createElement("button"); b.textContent = `${s.word} ${s.zh}`; b.onclick = () => show(i); $("bar").append(b); });
+const want = Math.max(0, SCENES.findIndex(s => s.word === new URLSearchParams(location.search).get("w")));
+show(want);
+renderer.setAnimationLoop(() => { if (current && spin < 1) { spin += 0.004; current.rotation.y = Math.sin(spin * Math.PI * 2) * 0.35; } controls.update(); renderer.render(scene, camera); });
+</script></body></html>

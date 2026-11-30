@@ -45,3 +45,7 @@ for f in build/three.module.min.js examples/jsm/controls/OrbitControls.js; do
 # owner 11-30 04:00Z model library (lab/kscene.js loads CC0 Kenney glTF from lab/props): GLTFLoader + its two utils
 for f in loaders/GLTFLoader.js utils/BufferGeometryUtils.js utils/SkeletonUtils.js; do
   get "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/$f" "vendor/three@0.170.0/$f"; done
+# owner 11-30 04:30Z "a LEGO model set is acceptable too, but it must fit": LDraw scenes (lab/lego.html, lab/lego/*.mpd
+# packed from the LDraw.org library by bin/ldraw-pack.mjs, CC BY 4.0) need three's LDrawLoader
+for f in loaders/LDrawLoader.js materials/LDrawConditionalLineMaterial.js; do
+  get "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/$f" "vendor/three@0.170.0/$f"; done
