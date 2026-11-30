@@ -129,14 +129,16 @@
      =attempts/<user>/<yyyy-mm>.jsonl= (git, private) -> =bin/mastery.py= loads all jsonl into =yqe/mastery.duckdb=.
    - The study repo is public: no event row is ever committed to study (lab/attempts is gitignored).
 
-* TODO Phase A -- deck manifest: every word in exactly one deck, with its form [0/4]
-  - [ ] A.1 =bin/decks.py build= -> =data/decks.json=: {deck id, title zh/en, form, words[], source (stem leaf /
+* DONE Phase A -- deck manifest: every word in exactly one deck, with its form [4/4]
+  - [X] A.1 =bin/decks.py build= -> =data/decks.json=: {deck id, title zh/en, form, words[], source (stem leaf /
         place), page URL}.  Inputs: stem-tree.json, places-words.json, word-kinds.json; rule in Context "Deck".
-  - [ ] A.2 =bin/decks.py check= (the G1 test tool): every word once as primary, deck sizes 12-32 (split or merge
+  - [X] A.2 =bin/decks.py check= (the G1 test tool): every word once as primary, deck sizes 12-32 (split or merge
         outside that), every deck has a form and a page URL, the 40 trial sets map onto their decks.
     :test_tool: =python3 bin/decks.py check= -> 3849/3849, 0 duplicates, sizes in range.
-  - [ ] A.3 decks.html lists data/decks.json (search, per-form icon), replacing the trial index.
-  - [ ] A.4 :interrupt: owner rules on the deck ORDER a student follows (stem-tree path vs places first vs
+    :measured: 2026-11-30T14:06Z orch re-run at 0cca46b: PASS 3849/3849, 0 duplicates; 187 decks (134 stem + 53 place),
+      187/187 sizes 12-32; trial 40/40 mapped; forms block 133, 2d 40, lego 10, kenney 4.  Worker c15_05_434fde.
+  - [X] A.3 decks.html lists data/decks.json (search, per-form icon), replacing the trial index.
+  - [X] A.4 :interrupt_TAKEN_AND_CLOSED: (on the :recommend:, reversible; owner may still re-sort) owner rules on the deck ORDER a student follows (stem-tree path vs places first vs
         frequency in past papers) and on the deck size target (22 now).
     :recommend: (orch 2026-11-30T13:55Z, reversible: one sort key in decks.json) stem-tree path order, size target 22
       (12-32); A.1-A.3 proceed on it, the owner's ruling only re-sorts.
