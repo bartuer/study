@@ -206,6 +206,10 @@
       we first search a model library?  Not every concept can be a little figure; users will quickly lose interest."
     :interrupt: licence and size budget of a model library (e.g. CC0 glTF sets) vs the 03:43Z "simple, load fast"
       rule -- decide per library after a measured sample, do not bulk-download.
+    Progress 04:30Z (d916db4, fix.archive/16): Kenney CC0 kits measured best (GLB 5-40 KB props, animated characters
+      ~250 KB with 30 clips); 75-model subset in lab/props; lab/kscene.js draws the generated scenes with real models
+      and animated characters; side-by-side page lab/kscenes.html sent to the owner.  Open: owner verdict, then
+      scenegen picks manifest models and the card pages switch to kscene.
 
 ** Coverage and structure
   - [X] F.7 coverage counts: 165 root piles / 794 words (21 %); suffix families + compounds raise combination coverage
