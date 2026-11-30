@@ -159,7 +159,7 @@
     :test_tool: on a synthetic yqe clone: finishing pile "ject" with all correct x3 -> the next call returns a different
       pile; a missed word keeps its pile first; query < 2 s; test_next.py still passes.
 
-* TODO Phase F -- word CARD SETS replace the map (owner rulings 11-29 18:49Z .. 11-30 04:02Z) [7/14]
+* TODO Phase F -- word CARD SETS replace the map (owner rulings 11-29 18:49Z .. 11-30 04:02Z) [8/14]
   :after: C
   Owner ruled in the Yiqine group, step by step, that the unit the student uses is a CARD SET, not the root map.
   Every ruling is recorded verbatim (translated from Chinese) under the item it decides; the item's status is the
@@ -197,8 +197,8 @@
     :USER_VERBATIM_2026-11-30T01:04Z: "All our web apps may run on iPad and iPhone, so adapt them."
     :USER_VERBATIM_2026-11-30T01:15Z: "Noun cards and verb cards should share one style; this one is good."
     :test_tool: =node lab/check_mobile.cjs= -> 0 failing rows (6 views incl. the owner's iPad Pro 12.9 1024x1366).
-  - [ ] F.5 set header: the root is highlighted on every card, and each set has an overall description behind an
-        info (i) button, as the sample sets had (claimed by c16_yiqine_2, a55083).
+  - [X] F.5 set header: the root is highlighted on every card, and each set has an overall description behind an
+        info (i) button, as the sample sets had (c16_yiqine_2, 2ae7dde: root highlight 428/428, 40 set intros).
     :USER_VERBATIM_2026-11-30T03:55Z: "The root is not highlighted, and the card set lacks an overall description.
       There used to be an info button i."
   - [ ] F.6 richer 3D semantics: search a 3D model library first; not every concept may be a little figure.
