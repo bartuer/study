@@ -14,14 +14,27 @@
   async function has(text) { await ready; return !!index[await key(text)]; }
   // iOS: the first play() must come from a tap -> call clip.unlock() inside the click handler
   function unlock() { try { const a = new Audio(); a.muted = true; a.play().catch(() => {}); } catch {} }
+  // owner 11-30 08:46Z (translated): "the pronunciation is not timely".  MEASURED in lab/reports (Lark iPad 08:34-08:36):
+  // fridge / cupboard / the Chinese word for fridge reported as device fallbacks in the same second although all three HAVE clips.  Cause: a
+  // new play() called stop() -> pause() on the previous Audio -> iOS rejects that one's pending play() with AbortError ->
+  // the old .catch spoke the OLD word with the device voice, late and on top of the new clip.  Now every play() gets a
+  // sequence number; a superseded play resolves "stopped" and never falls back.  Clips of a page can be warmed with
+  // clip.preload([...]) so the first tap does not wait for the tunnel.
+  let seq = 0; const warm = new Map();
+  function preload(texts) { ready.then(async () => { for (const t of texts) { const k = await key(t); if (index[k] && !warm.has(k)) {
+    const a = new Audio(); a.preload = "auto"; a.src = BASE + k + ".m4a"; warm.set(k, a); } } }); }
   async function play(text, { rate = 1, onstart = null, voice = null } = {}) {
-    stop(); await ready; const k = await key(text);
+    const my = ++seq; stop(); await ready; const k = await key(text);
+    if (my !== seq) return "stopped";
     if (index[k]) {
       return new Promise(res => {
-        audio = new Audio(BASE + k + ".m4a"); audio.playbackRate = rate; audio.preservesPitch = true;
-        audio.onplaying = () => { onstart?.(); audio && (audio.onplaying = null); };
-        audio.onended = () => res("clip"); audio.onerror = () => res(fallback(text, rate, onstart, voice));
-        audio.play().catch(() => res(fallback(text, rate, onstart, voice)));
+        const a = audio = warm.get(k) || new Audio(BASE + k + ".m4a"); warm.delete(k);
+        a.currentTime = 0; a.playbackRate = rate; a.preservesPitch = true;
+        const gone = () => my !== seq || audio !== a;
+        a.onplaying = () => { if (!gone()) onstart?.(); a.onplaying = null; };
+        a.onended = () => res("clip");
+        a.onerror = () => res(gone() ? "stopped" : fallback(text, rate, onstart, voice));
+        a.play().catch(e => res(gone() || e?.name === "AbortError" ? "stopped" : fallback(text, rate, onstart, voice)));
       });
     }
     return fallback(text, rate, onstart, voice);
@@ -45,5 +58,5 @@
       u.onstart = () => onstart?.(); u.onend = () => res("tts"); u.onerror = () => res("tts"); speechSynthesis.speak(u);
     });
   }
-  window.clip = { has, play, stop, unlock, ready };
+  window.clip = { has, play, stop, unlock, ready, preload };
 })();
