@@ -165,7 +165,7 @@ async function report() {
     metrics: { steps: STEPS.length, spoken: spoken.length, clips: spoken.filter(s => s === "clip").length, fps: Math.round(frames / secs) }, status: "complete" }) }); } catch {}
 }
 apply();
-window.__ready = { webgl: renderer.capabilities.isWebGL2 ? 2 : 1, steps: STEPS.length };
+window.__narration = STEPS; window.__ready = { webgl: renderer.capabilities.isWebGL2 ? 2 : 1, steps: STEPS.length };
 window.__mj = () => ({ ok: mjOk, err: mjErr });
 </script>
 </html>

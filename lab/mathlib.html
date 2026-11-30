@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<script src="boot.js"></script>
+<title>三个数学动画库 · 同一道题</title>
+<!-- owner 11-30 13:20Z: "sample: LaTeX render, spoken explain, interactive model, all sync together with those libraries: MathBox,
+     JSXGraph, Manim.js".  The li5 problem-3 lesson of solid.html (data in lab/solid-steps.js, same narration = same clips)
+     drawn by three libraries behind one step engine: ?lib=jsx | mbox | manim (tabs switch live, the step is kept).
+     Every library is vendored on c16 (no CDN).  "Manim.js" is unpublished on npm; manim-web (a TypeScript Manim port) stands in. -->
+<link rel="stylesheet" href="icons.css">
+<style>
+:root { color-scheme: light dark; }
+html, body { margin: 0; height: 100%; font: 18px system-ui; }
+#wrap { display: grid; grid-template-rows: auto 1fr auto; height: 100%; max-width: 64rem; margin: 0 auto; }
+header { padding: .4rem .8rem; } h1 { font-size: 1.1rem; margin: .1rem 0; } #stem { font-size: .9rem; opacity: .85; }
+#tabs { display: flex; gap: .3rem; margin: .35rem 0 0; flex-wrap: wrap; }
+#tabs button { font: inherit; font-size: .9rem; min-height: 2.4rem; padding: .2rem .8rem; border-radius: 1.2rem; border: 1px solid #8884; background: none; color: inherit; }
+#tabs button.on { background: #e8590c; border-color: #e8590c; color: #fff; }
+#lib { font-size: .75rem; opacity: .6; margin-top: .2rem; }
+#view { position: relative; min-height: 0; overflow: hidden; } #stage { position: absolute; inset: 0; touch-action: none; }
+#stage canvas { display: block; }
+footer { padding: .4rem .8rem .7rem; } #sub { min-height: 3.2em; font-size: 1.05rem; line-height: 1.5; text-align: center; font-weight: 500; touch-action: pan-y; }
+.row { display: flex; gap: .1rem; flex-wrap: wrap; align-items: center; justify-content: center; } #step { opacity: .7; font-size: .9rem; margin-left: .3rem; }
+#pane { position: absolute; top: .6rem; right: .6rem; z-index: 5; max-width: min(46%, 26rem); max-height: calc(100% - 1.2rem); overflow: auto;
+  padding: .55rem .8rem; border-radius: .8rem; background: rgba(255,255,255,.66); color: #111; font-size: 1rem; line-height: 1.45;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 2px 14px #0002; }
+#pane h3 { margin: 0 0 .3rem; font-size: .95rem; opacity: .75; } #pane .ln { margin: .15rem 0; } #pane .ln.now { background: #fde68a88; border-radius: .3rem; }
+@media (prefers-color-scheme: dark) { #pane { background: rgba(20,24,36,.6); color: #eee; } }
+#hint { font-size: .7rem; opacity: .55; text-align: center; } [hidden] { display: none !important; }
+</style>
+<div id="wrap">
+<header><h1>同一道立体几何题 · 三个动画库对比</h1>
+<div id="stem">四棱锥 P-ABCD，底面 ABCD 是矩形，PA ⊥ 平面 ABCD，PA = AD = 4，AB = 2；以 BD 为直径的球面交 PD 于 M。</div>
+<div id="tabs"><button data-lib="jsx">JSXGraph</button><button data-lib="mbox">MathBox</button><button data-lib="manim">Manim (web)</button></div>
+<div id="lib"></div></header>
+<div id="view"><div id="stage"></div><div id="pane"><h3 id="ptitle"></h3><div id="pbody"></div></div></div>
+<footer>
+<div id="sub"></div>
+<div class="row"><button class="lk" id="prev" aria-label="上一步"><i class="i i-chevron-left"></i></button><button class="lk" id="play" aria-label="播放讲解"><i class="i i-play"></i></button><button class="lk" id="pause" hidden aria-label="暂停"><i class="i i-pause"></i></button><button class="lk" id="next" aria-label="下一步"><i class="i i-chevron-right"></i></button>
+<button class="lk" id="reset" aria-label="视角复位"><i class="i i-locate"></i></button><span id="step"></span></div>
+<div id="hint">拖动旋转 · 上面切换动画库（步骤不变）· 字幕左右滑 换步</div>
+</footer></div>
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, svg: { fontCache: "global" }, startup: { typeset: false } };</script>
+<script src="./vendor/mathjax@3.2.2/tex-svg.js" async></script>
+<script src="clip.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
+<script type="module">
+import * as D from "./solid-steps.js";
+const $ = id => document.getElementById(id), N = D.STEPS.length;
+let i = 0, R = null, lib = new URLSearchParams(location.search).get("lib") || "jsx", playing = false, ended = false, token = 0;
+const stats = { libs: {}, mjOk: 0, mjErr: 0, spoken: [] };
+window.clip?.preload(D.STEPS);
+// ---- one renderer at a time; switching keeps the step
+async function use(name) {
+  lib = name; for (const b of $("tabs").children) b.classList.toggle("on", b.dataset.lib === name);
+  history.replaceState(null, "", "?lib=" + name); $("lib").textContent = "加载中…";
+  const t = performance.now();
+  try { R?.dispose?.(); } catch {} R = null; $("stage").replaceChildren();   // stop the old render loop (iPad battery)
+  try { const m = await import(`./mathlib/${name}.js`); R = await m.init($("stage"), D); await R.show(D.SHOW[i]);
+    stats.libs[name] = { ok: true, ms: Math.round(performance.now() - t) }; $("lib").textContent = R.name + ` · ${stats.libs[name].ms} ms`;
+  } catch (e) { R = null; stats.libs[name] = { ok: false, err: String(e).slice(0, 200) }; $("lib").textContent = "加载失败：" + e; console.error(e); }
+}
+$("tabs").onclick = e => { const b = e.target.closest("button"); if (b && b.dataset.lib !== lib) use(b.dataset.lib); };
+// ---- step = model objects + LaTeX lines + subtitle, all from the same index
+function apply() { $("sub").textContent = D.STEPS[i]; $("step").textContent = `第 ${i + 1} / ${N} 步`; R?.show(D.SHOW[i]); pane(i); }
+async function pane(k) {
+  $("ptitle").textContent = D.TITLES[k]; const b = $("pbody");
+  b.replaceChildren(...D.TEX[k].map(t => { const d = document.createElement("div"); d.className = "ln"; d.textContent = "\\(" + t + "\\)"; return d; }));
+  try { await MathJax.startup.promise; MathJax.typesetClear?.([b]); await MathJax.typesetPromise([b]);
+    const e = b.querySelectorAll("mjx-merror,[data-mjx-error]").length; stats.mjErr += e; stats.mjOk += D.TEX[k].length - e; } catch {}
+}
+// ---- narration: each line ends -> next step (same clips as solid.html)
+async function say(k) { const my = ++token; const src = window.clip ? await clip.play(D.STEPS[k]) : "none"; stats.spoken.push(src);
+  if (!playing || my !== token) return; if (i + 1 < N) { i++; apply(); say(i); } else stop(true); }
+function go(k) { i = Math.max(0, Math.min(N - 1, k)); apply(); if (playing) say(i); }
+function stop(done) { playing = false; token++; window.clip?.stop(); $("pause").hidden = true; $("play").hidden = false; ended = done;
+  $("play").innerHTML = `<i class="i i-${done ? "repeat" : "play"}"></i>`; }
+$("play").onclick = () => { window.clip?.unlock(); playing = true; $("play").hidden = true; $("pause").hidden = false; if (ended) { i = 0; ended = false; } apply(); say(i); };
+$("pause").onclick = () => stop(false);
+$("prev").onclick = () => go(i - 1); $("next").onclick = () => go(i + 1); $("reset").onclick = () => R?.home();
+{ let g = null; $("sub").addEventListener("pointerdown", e => g = { x: e.clientX, y: e.clientY });
+  $("sub").addEventListener("pointerup", e => { if (!g) return; const dx = e.clientX - g.x, dy = e.clientY - g.y; g = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(i + (dx < 0 ? 1 : -1)); }); }
+addEventListener("resize", () => R?.resize());
+await use(lib); apply();
+// test hooks (lab/check_mathlib.cjs): drive steps and libraries headless
+window.__ml = { stats, go: k => go(k), use, step: () => i, lib: () => lib, steps: N, texts: D.STEPS };
+window.__narration = D.STEPS; window.__ready = { steps: N };
+</script>
+</html>

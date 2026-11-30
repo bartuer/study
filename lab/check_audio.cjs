@@ -57,7 +57,8 @@ const pages = (arg('--only', '') || ALL.join(',')).split(',').filter(Boolean);
     const r = await p.evaluate(async () => {
       const labels = [...document.querySelectorAll('.chips button, .choices button')].map(b => b.textContent.trim()).filter(t => /^[A-Za-z][A-Za-z .'-]*$/.test(t));
       const spoken = [...window.__spoken].filter(t => !t.startsWith('[device] '));
-      const all = [...new Set([...spoken, ...labels])];
+      // a narrated lesson (solid, mathlib) publishes its script as window.__narration: audit those lines too
+      const all = [...new Set([...spoken, ...labels, ...(window.__narration || [])])];
       const orig = window.clip?.__orig; window.clip.play = orig;
       const miss = window.clip?.audit ? await window.clip.audit(all) : all;
       return { spoken: spoken.length, labels: labels.length, checked: all.length, miss };
