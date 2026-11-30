@@ -713,6 +713,203 @@ def cmd_families(a):
     return 0
 
 
+# --- tree (owner 11-30 00:26Z, translated: "balance it again; the whole structure can be a tree; with a tree there is an
+# exploration path and full coverage").  Output data/stem-tree.json: root -> 8 branches -> topics -> leaf card sets.
+# Every bank word sits in exactly one leaf; leaves hold LEAF_MIN..LEAF_MAX words; "path" = leaf ids in depth-first order.
+TREE = ROOT / "data" / "stem-tree.json"
+LEAF_MIN, LEAF_TARGET, LEAF_MAX = 12, 22, 32
+BRANCHES = [("people", ["body", "health", "family", "people", "feeling", "character"]),
+            ("life", ["food", "clothing", "home", "money", "tool"]),
+            ("world", ["place", "nature", "animal", "plant", "weather", "travel"]),
+            ("time-number", ["time", "number"]),
+            ("society", ["school", "work", "sport", "society", "communication", "art", "science"]),
+            ("describe-act", ["quality", "action", "function", "abstract"]),
+            ("roots", []), ("word-building", [])]
+SUBTOPIC_PROMPT = """Split this English word list (theme: {theme}) into exactly {k} sub-themes of similar size ({lo}-{hi} words
+each) for vocabulary card sets.  Group by a clear shared meaning a student can feel.  Every word goes to exactly one group.
+First line: {{"theme_zh": "<2-4 Chinese chars naming the theme>"}}
+Then one JSON object per line: {{"name": "<short English name>", "name_zh": "<2-6 Chinese chars>", "words": ["..."]}}
+Words:
+{words}"""
+ROOTGROUP_PROMPT = """Below are word-root piles (id: meaning: words).  Group the piles into about {k} card sets of {lo}-{hi} words
+each, putting roots with related meanings together (e.g. carry/send/throw; see/look/hear; stand/sit/put).  Every pile id goes
+to exactly one set; never split a pile.
+One JSON object per line: {{"name": "<short English name>", "name_zh": "<2-6 Chinese chars>", "piles": ["<pile id>", ...]}}
+{rows}"""
+
+
+def _balance(groups, words_of):
+    """groups: [{name, name_zh, words}] -> merge groups < LEAF_MIN into the smallest neighbour, halve groups > LEAF_MAX."""
+    groups = [g for g in groups if g["words"]]
+    while len(groups) > 1:
+        small = min(groups, key=lambda g: len(words_of(g)))
+        if len(words_of(small)) >= LEAF_MIN:
+            break
+        groups.remove(small)
+        other = min(groups, key=lambda g: len(words_of(g)))
+        other["words"] += small["words"]
+        other["name"] += " + " + small["name"]
+        other["name_zh"] += "·" + small["name_zh"]
+    out = []
+    for g in groups:
+        n = -(-len(words_of(g)) // LEAF_MAX) if len(words_of(g)) > LEAF_MAX else 1
+        size = -(-len(g["words"]) // n)
+        for i in range(n):
+            part = g["words"][i * size:(i + 1) * size]
+            if part:
+                out.append(dict(g, words=part, part=f"{i + 1}/{n}" if n > 1 else None))
+    return out
+
+
+def _subtopics(theme, words, cache):
+    """LLM split of one theme into balanced sub-themes; cached in stem-splits.json _meta.tree[theme]."""
+    meta = cache.setdefault("_meta", {}).setdefault("tree", {})
+    key = sorted(words)
+    if meta.get(theme, {}).get("words") != key:
+        k = max(1, round(len(words) / LEAF_TARGET))
+        if k == 1:
+            meta[theme] = {"words": key, "theme_zh": "", "groups": [{"name": theme, "name_zh": "", "words": key}]}
+        for _ in range(3 if k > 1 else 0):
+            try:
+                rows = jsonl(llm(SUBTOPIC_PROMPT.format(theme=theme, k=k, lo=LEAF_MIN, hi=LEAF_MAX, words="\n".join(words)), "low"))
+            except Exception as e:                           # noqa: BLE001
+                print(f"tree {theme}: {e}", file=sys.stderr)
+                continue
+            zh = next((r.get("theme_zh") for r in rows if "theme_zh" in r), "")
+            gs = [{"name": r.get("name", ""), "name_zh": r.get("name_zh", ""), "words": [w for w in r.get("words", []) if w in words]}
+                  for r in rows if "words" in r]
+            seen, clean = set(), []
+            for g in gs:                                     # drop duplicates; strays go to the smallest group
+                g["words"] = [w for w in g["words"] if not (w in seen or seen.add(w))]
+                clean.append(g)
+            stray = [w for w in words if w not in seen]
+            if clean and len(stray) <= len(words) // 10:
+                for w in stray:
+                    min(clean, key=lambda g: len(g["words"]))["words"].append(w)
+                meta[theme] = {"words": key, "theme_zh": zh, "groups": clean}
+                break
+    return meta.get(theme)
+
+
+def cmd_tree(a):
+    doc = json.loads(TAXO.read_text(encoding="utf-8"))
+    cache = json.loads(SPLITS.read_text(encoding="utf-8"))
+    bank = [r["word"] for r in json.loads(BANK.read_text(encoding="utf-8"))["words"]]
+    piles = doc["piles"]
+    sem = {p["domain"]: [w["word"] for w in p["words"]] for p in piles if p["kind"] == "semantic"}
+    with ThreadPoolExecutor(6) as ex:
+        subs = dict(zip(sem, ex.map(lambda d: _subtopics(d, sem[d], cache), sem)))
+    SPLITS.write_text(json.dumps(cache, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    missing = [d for d, v in subs.items() if not v]
+    if missing:
+        print(f"tree: LLM split failed for {missing}; rerun", file=sys.stderr)
+        return 1
+    tree = {"id": "all", "name": "all words", "children": []}
+    for bid, doms in BRANCHES:
+        tree["children"].append({"id": bid, "name": bid, "children": []})
+    br = {b["id"]: b for b in tree["children"]}
+    for bid, doms in BRANCHES:
+        for d in doms:
+            if d not in subs:
+                continue
+            leaves = _balance([dict(g, words=list(g["words"])) for g in subs[d]["groups"]], lambda g: g["words"])
+            br[bid]["children"].append({"id": "t:" + d, "name": d, "name_zh": subs[d]["theme_zh"], "children": [
+                {"id": f"t:{d}:{i}", "kind": "semantic", "name": g["name"], "name_zh": g["name_zh"], "part": g.get("part"),
+                 "words": g["words"]} for i, g in enumerate(leaves)]})
+    # roots: LLM groups whole root piles into sets of related meaning
+    rp = [p for p in piles if p["kind"] == "root"]
+    meta = cache["_meta"].setdefault("tree", {})
+    ids = sorted(p["id"] for p in rp)
+    if meta.get("_roots", {}).get("ids") != ids:
+        rows = "\n".join(f'{p["id"]}: {p.get("root_meaning", "")}: {", ".join(w["word"] for w in p["words"])}' for p in rp)
+        k = round(sum(len(p["words"]) for p in rp) / LEAF_TARGET)
+        got = jsonl(llm(ROOTGROUP_PROMPT.format(k=k, lo=LEAF_MIN, hi=LEAF_MAX, rows=rows), "medium"))
+        seen, gs = set(), []
+        for r in got:
+            ps = [i for i in r.get("piles", []) if i in ids and i not in seen]
+            seen.update(ps)
+            if ps:
+                gs.append({"name": r.get("name", ""), "name_zh": r.get("name_zh", ""), "words": ps})
+        for i in ids:
+            if i not in seen:
+                gs.append({"name": "more roots", "name_zh": "更多词根", "words": [i]})
+        meta["_roots"] = {"ids": ids, "groups": gs}
+        SPLITS.write_text(json.dumps(cache, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    by_id = {p["id"]: p for p in rp}
+    size = lambda g: sum(len(by_id[i]["words"]) for i in g["words"])
+    groups = [dict(g, words=list(g["words"])) for g in meta["_roots"]["groups"]]
+    while len(groups) > 1 and min(map(size, groups)) < LEAF_MIN:     # merge only; a pile is never split
+        small = min(groups, key=size); groups.remove(small)
+        other = min(groups, key=size); other["words"] += small["words"]
+        other["name"] += " + " + small["name"]; other["name_zh"] += "·" + small["name_zh"]
+    br["roots"]["children"] = [{"id": f"r:{i}", "kind": "root", "name": g["name"], "name_zh": g["name_zh"],
+                                "piles": [{"id": pid, "root": by_id[pid]["root"], "meaning": by_id[pid].get("root_meaning"),
+                                           "words": [w["word"] for w in by_id[pid]["words"]]} for pid in g["words"]],
+                                "words": [w["word"] for pid in g["words"] for w in by_id[pid]["words"]]}
+                               for i, g in enumerate(groups)]
+    # word-building: family piles grouped by their main suffix, compounds as one topic; packed whole into leaves
+    def suffix(p):
+        b = p["root"].lower()
+        tails = sorted({w["word"].lower()[len(b):] if w["word"].lower().startswith(b) else "~" for w in p["words"]} - {""})
+        return tails[0] if tails else "~"
+    topics = {}
+    for p in piles:
+        if p["kind"] == "family":
+            t = suffix(p)
+            t = next((s for s in ("ful", "less", "ly", "ness", "ment", "tion", "ation", "ing", "ed", "er", "or", "y", "al") if t.endswith(s)), "other")
+            topics.setdefault("-" + t, []).append(p)
+        elif p["kind"] == "compound":
+            topics.setdefault("compound", []).append(p)
+    merged = {}                                                   # tiny suffix topics fold into "other"
+    for t, ps in sorted(topics.items(), key=lambda kv: -sum(len(p["words"]) for p in kv[1])):
+        n = sum(len(p["words"]) for p in ps)
+        merged.setdefault(t if n >= LEAF_MIN or t == "compound" else "-other", []).extend(ps)
+    wb = []
+    for t, ps in merged.items():
+        leaves, cur = [], []
+        for p in ps:
+            cur.append(p)
+            if sum(len(q["words"]) for q in cur) >= LEAF_TARGET:
+                leaves.append(cur); cur = []
+        if cur:
+            if leaves and sum(len(q["words"]) for q in cur) < LEAF_MIN:
+                leaves[-1] += cur
+            else:
+                leaves.append(cur)
+        wb.append({"id": "w:" + t, "name": t, "children": [
+            {"id": f"w:{t}:{i}", "kind": "family", "name": f"{t} {i + 1}", "part": f"{i + 1}/{len(leaves)}" if len(leaves) > 1 else None,
+             "piles": [{"id": p["id"], "root": p["root"], "words": [w["word"] for w in p["words"]]} for p in lf],
+             "words": [w["word"] for p in lf for w in p["words"]]} for i, lf in enumerate(leaves)]})
+    br["word-building"]["children"] = wb
+    # path + counts
+    path, sizes = [], []
+    def walk(n, depth):
+        if "words" in n and "children" not in n:
+            path.append(n["id"]); sizes.append(len(n["words"]))
+            n["n"] = len(n["words"]); return n["n"]
+        n["n"] = sum(walk(c, depth + 1) for c in n["children"]); return n["n"]
+    walk(tree, 0)
+    placed = [w for leaf in _leaves(tree) for w in leaf["words"]]
+    srt = sorted(sizes)
+    count = {"words": len(bank), "placed": len(placed), "unique": len(set(placed)), "branches": len(tree["children"]),
+             "topics": sum(len(b["children"]) for b in tree["children"]), "leaves": len(path),
+             "leaf_min": srt[0], "leaf_median": srt[len(srt) // 2], "leaf_max": srt[-1],
+             "leaves_in_range": sum(LEAF_MIN <= x <= LEAF_MAX + 8 for x in sizes)}
+    out = {"source": {"taxonomy": str(TAXO.relative_to(ROOT)), "model": LLM_MODEL,
+                      "rule": f"root -> branch -> topic -> leaf card set ({LEAF_MIN}-{LEAF_MAX} words, target {LEAF_TARGET}); "
+                              "each bank word in exactly one leaf; path = leaves depth-first"},
+           "count": count, "path": path, "tree": tree}
+    TREE.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps(count))
+    return 0 if count["placed"] == count["unique"] == len(set(bank)) else 1
+
+
+def _leaves(n):
+    if "children" not in n:
+        return [n]
+    return [x for c in n["children"] for x in _leaves(c)]
+
+
 def review_error(path=REVIEW):
     """Read the C.3 review table: rows '| n | word | split | pile | ok|wrong | ...'."""
     if not Path(path).exists():
@@ -828,6 +1025,7 @@ def main():
     sp.add_argument("--only", help="comma list: redo just these words")
     sub.add_parser("piles", help="C.2 splits -> data/stem-taxonomy.json")
     sub.add_parser("families", help="owner 11-30 00:12Z: + verified derivational-family and compound piles (coverage toward 50 pct)")
+    sub.add_parser("tree", help="owner 11-30 00:26Z: balanced tree -> data/stem-tree.json (exploration path, full coverage)")
     ck = sub.add_parser("check", help="C gate")
     ck.add_argument("path", nargs="?", default=str(TAXO))
     sm = sub.add_parser("sample", help="C.3 review sample rows")
@@ -837,7 +1035,7 @@ def main():
     rm.add_argument("--out", default=str(ROOT / "lab" / "rootmap.html"))
     a = ap.parse_args()
     if a.cmd != "bank":
-        return {"split": cmd_split, "piles": cmd_piles, "families": cmd_families, "check": cmd_check, "sample": cmd_sample,
+        return {"split": cmd_split, "piles": cmd_piles, "families": cmd_families, "tree": cmd_tree, "check": cmd_check, "sample": cmd_sample,
                 "rootmap": cmd_rootmap}[a.cmd](a)
     src = read_src(a.src or fetch_src())
     if a.check:

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>单词树 · 全覆盖探索路径</title>
+<!-- owner 11-30 00:26Z (translated): "balance it again; the whole structure can be a tree; with a tree there is an
+     exploration path, and then full coverage".  Reads data/stem-tree.json (bin/stems.py tree): all words -> 8 branches
+     -> topics -> leaf card sets of 12-32 words; every list word sits in exactly one leaf.  The page shows the tree with
+     per-node progress, "next set" follows the depth-first path, and a leaf opens its word cards.  Progress lives in
+     localStorage (key tree-done-v1) on this device only. -->
+<style>
+:root { color-scheme: light dark; }
+body { font: 18px system-ui; max-width: 60rem; margin: .6rem auto; padding: 0 .8rem; line-height: 1.45; }
+h1 { font-size: 1.35rem; margin: .2rem 0; } .dim { opacity: .65; }
+button { font: inherit; padding: .45rem .9rem; border-radius: .6rem; }
+.bar { height: .5rem; border-radius: .3rem; background: #8883; overflow: hidden; } .bar i { display: block; height: 100%; background: #16a34a; }
+#top { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: .4rem 0 .8rem; } #top .bar { flex: 1; min-width: 8rem; }
+details { margin: .15rem 0 .15rem .9rem; } summary { cursor: pointer; padding: .15rem 0; }
+summary .n { font-size: .85em; opacity: .65; margin-left: .3rem; }
+.leaf { display: inline-block; margin: .15rem; padding: .25rem .6rem; border-radius: .5rem; border: 1px solid #8886; cursor: pointer; font-size: .92em; }
+.leaf.done { background: #16a34a33; border-color: #16a34a; } .leaf.cur { outline: 3px solid #fbbf24; }
+#set { position: fixed; inset: 0; background: Canvas; overflow: auto; padding: .8rem; }
+#set .inner { max-width: 60rem; margin: 0 auto; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .5rem; margin: .6rem 0; }
+.card { padding: .5rem .7rem; border-radius: .6rem; background: #8881; cursor: pointer; }
+.card b { font-size: 1.25rem; } .card .g { font-size: .85em; opacity: .8; }
+.grp { font-size: .85em; opacity: .7; margin-top: .6rem; }
+[hidden] { display: none !important; }
+</style>
+<h1>单词树：一条路走完全部高考词</h1>
+<p class="dim" id="intro"></p>
+<div id="top"><button id="next">▶ 下一套</button><div class="bar"><i id="pbar"></i></div><span id="ptxt"></span></div>
+<div id="tree"></div>
+<div id="set" hidden><div class="inner">
+  <div class="row"><button id="back">← 回到树</button> <span id="where" class="dim"></span></div>
+  <h2 id="title"></h2>
+  <div id="cards"></div>
+  <p><button id="mark">✓ 这套学完了，下一套</button></p>
+</div></div>
+<script type="module">
+const BR = { people: "人与身体", life: "生活", world: "世界", "time-number": "时间与数量", society: "社会",
+             "describe-act": "描述与动作", roots: "词根家族", "word-building": "构词（后缀与合成）" };
+const KEY = "tree-done-v1";
+const [T, B] = await Promise.all([fetch("../data/stem-tree.json").then(r => r.json()), fetch("../data/gaokao3500.json").then(r => r.json())]);
+const gloss = Object.fromEntries(B.words.map(w => [w.word, w.gloss_zh]));
+const done = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+const leaves = {}, parent = {};
+(function index(n, up) { parent[n.id] = up; if (n.children) n.children.forEach(c => index(c, n)); else leaves[n.id] = n; })(T.tree, null);
+const label = n => BR[n.id] || n.name_zh || n.name.replace(/^-/, "后缀 -").replace(/^compound$/, "合成词");
+const leafLabel = n => (n.name_zh || label(n)) + (n.part ? " " + n.part : "");
+const words = n => n.children ? n.children.flatMap(words) : [n.id];
+const save = () => localStorage.setItem(KEY, JSON.stringify([...done]));
+const nextId = () => T.path.find(id => !done.has(id));
+document.getElementById("intro").textContent =
+  `${T.count.words} 个词全部挂在一棵树上：${T.count.branches} 个大类 → ${T.count.topics} 个主题 → ${T.count.leaves} 套卡片（每套 ${T.count.leaf_min}–${T.count.leaf_max} 词）。按“下一套”沿路径走，走完就是全覆盖。`;
+
+function render() {
+  const cur = nextId();
+  const nDone = T.path.filter(id => done.has(id)).length;
+  const wDone = T.path.filter(id => done.has(id)).reduce((s, id) => s + leaves[id].words.length, 0);
+  document.getElementById("pbar").style.width = (100 * wDone / T.count.words) + "%";
+  document.getElementById("ptxt").textContent = `${nDone}/${T.path.length} 套 · ${wDone}/${T.count.words} 词`;
+  const box = document.getElementById("tree"); const open = new Set([...box.querySelectorAll("details[open]")].map(d => d.dataset.id));
+  box.replaceChildren(...T.tree.children.map(n => node(n, cur, open)));
+}
+function node(n, cur, open) {
+  if (!n.children) {
+    const s = document.createElement("span"); s.className = "leaf" + (done.has(n.id) ? " done" : "") + (n.id === cur ? " cur" : "");
+    s.textContent = `${leafLabel(n)} · ${n.words.length}`; s.onclick = () => show(n.id); return s;
+  }
+  const ids = words(n), k = ids.filter(id => done.has(id)).length;
+  const d = document.createElement("details"); d.dataset.id = n.id;
+  d.open = open.has(n.id) || (cur && ids.includes(cur) && open.size === 0);
+  const sm = document.createElement("summary");
+  sm.innerHTML = `<b></b><span class="n">${n.n} 词 · ${k}/${ids.length} 套</span>`; sm.querySelector("b").textContent = label(n);
+  d.append(sm, ...n.children.map(c => node(c, cur, open))); return d;
+}
+function card(w) {
+  const c = document.createElement("div"); c.className = "card";
+  c.innerHTML = `<b></b><div class="g"></div>`; c.querySelector("b").textContent = w; c.querySelector(".g").textContent = gloss[w] || "";
+  c.onclick = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = "en-US"; speechSynthesis.speak(u); };
+  return c;
+}
+let shown = null;
+function show(id) {
+  shown = id; const n = leaves[id]; const path = []; for (let p = parent[id]; p && p !== T.tree; p = parent[p.id]) path.unshift(label(p));
+  document.getElementById("where").textContent = path.join(" › ") + `  ·  第 ${T.path.indexOf(id) + 1}/${T.path.length} 套`;
+  document.getElementById("title").textContent = leafLabel(n);
+  const box = document.getElementById("cards"); box.replaceChildren();
+  for (const g of n.piles || [{ words: n.words }]) {          // root / family leaves: one group per root or base word
+    if (g.root) { const h = document.createElement("div"); h.className = "grp"; h.textContent = g.root + (g.meaning ? " = " + g.meaning : ""); box.append(h); }
+    const grid = document.createElement("div"); grid.className = "cards"; grid.append(...g.words.map(card)); box.append(grid);
+  }
+  document.getElementById("mark").textContent = done.has(id) ? "已学完 · 下一套" : "✓ 这套学完了，下一套";
+  document.getElementById("set").hidden = false; scrollTo(0, 0);
+}
+document.getElementById("back").onclick = () => { document.getElementById("set").hidden = true; render(); };
+document.getElementById("mark").onclick = () => { done.add(shown); save(); const nx = nextId(); nx ? show(nx) : (document.getElementById("set").hidden = true, render()); };
+document.getElementById("next").onclick = () => { const nx = nextId(); if (nx) show(nx); };
+render();
+window.__tree = { leaves: Object.keys(leaves).length, words: Object.values(leaves).reduce((s, l) => s + l.words.length, 0) };
+</script>
