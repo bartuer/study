@@ -148,6 +148,9 @@ function pick(e) {   // screen -> picture pixel -> the SMALLEST box that contain
     if (x < a || x > c || y < b || y > d) continue;
     if (poly && !inPoly(poly, x, y)) continue;
     if (paths && !paths.some(pp => hitCtx.isPointInPath(pp, x, y))) continue;
+    // vec: groups are painted bottom-to-top, so the LAST hit group is the one you see; others: smallest shape wins
+    if (paths) { best = w; area = -1; continue; }
+    if (area < 0) continue;
     const ar = poly ? polyArea(poly) : (c - a) * (d - b); if (ar < area) { area = ar; best = w; } }
   return best;
 }
