@@ -30,3 +30,7 @@
 .i-repeat::before { content: "\e146"; }
 .i-mic::before { content: "\e118"; }
 .i-list-restart::before { content: "\e452"; }
+.i-shapes::before { content: "\e4b3"; }
+.i-box::before { content: "\e061"; }
+.i-toy-brick::before { content: "\e347"; }
+.i-image::before { content: "\e0f6"; }
