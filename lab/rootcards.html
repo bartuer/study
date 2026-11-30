@@ -57,7 +57,7 @@ h1 { font-size: 1.15rem; margin: 0; } #intro { font-size: .95rem; opacity: .8; }
   <div class="face back">
     <canvas id="gl"></canvas>
     <div class="overlay"><div><span class="w" id="bw"></span><span class="ipa" id="bipa"></span></div><div class="why" id="bwhy"></div></div>
-    <div class="bar"><button id="replay">↻ 再看一遍</button><button id="nextc">下一张 ▶</button></div>
+    <div class="bar"><button id="replay">↻ 再看一遍</button><button id="view" hidden>⟲ 复位视角</button><span class="dim" style="font-size:.8rem;opacity:.75">拖动旋转 · 双指缩放</span><button id="nextc">下一张 ▶</button></div>
   </div>
 </div></div>
 <div class="swipehint" id="swipehint">← 向左滑：下一张（自动读出中文意思）　→ 向右滑：上一张</div>
@@ -68,6 +68,7 @@ h1 { font-size: 1.15rem; margin: 0; } #intro { font-size: .95rem; opacity: .8; }
 <script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
 <script type="module">
 import * as THREE from "three";
+import { OrbitControls } from "./vendor/three@0.170.0/OrbitControls.js";
 const $ = id => document.getElementById(id);
 // owner 23:49Z "another root, please": the page is data-driven -- ?set=<id> loads lab/bank/cards-<id>.json
 // {id, root, root_zh, verb: throw|carry, intro, cards:[{word, split:[pre,root,suf], ipa, zh, why, dir}]}
@@ -89,6 +90,13 @@ const cv = $("gl"), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: 
 renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.shadowMap.enabled = true;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0xdfe8f5); scene.fog = new THREE.Fog(0xdfe8f5, 14, 30);
 const cam = new THREE.PerspectiveCamera(42, 1, .1, 100); cam.position.set(0, 3.2, 9.5); cam.lookAt(0, 1.2, 0);
+// owner 11-30 00:31Z (translated): "if our WebGL is 3D, the user should be able to rotate and operate it".
+// One finger / mouse drag = orbit, pinch / wheel = zoom, two-finger drag = pan; the gentle auto camera sway stops
+// once the user has moved the view; the reset-view button (#view) restores it.
+const ctl = new OrbitControls(cam, cv); ctl.target.set(0, 1.4, 0); ctl.enableDamping = true;
+ctl.minDistance = 4; ctl.maxDistance = 18; ctl.maxPolarAngle = Math.PI / 2 - .05; ctl.update();
+let userView = false; ctl.addEventListener("start", () => { userView = true; $("view").hidden = false; });
+$("view").onclick = () => { userView = false; $("view").hidden = true; cam.position.set(0, 3.2, 9.5); ctl.target.set(0, 1.4, 0); ctl.update(); };
 scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.1));
 const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(4, 8, 5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); scene.add(sun);
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0xcfd8c4, roughness: .95 }));
@@ -175,7 +183,7 @@ renderer.setAnimationLoop(() => {
     if (carry.hold === "up") { shelf.position.y = 3.3 + Math.sin(p * Math.PI) * .15; crate.position.set(2.6, shelf.position.y + .33, 0); }
     else crate.position.copy(curve.getPoint(e));
     trail.geometry.setDrawRange(0, Math.floor(81 * e));
-    cam.position.x = Math.sin((performance.now() - t0) / 4000) * 1.2; cam.lookAt(0, 1.4, 0);
+    if (!userView) { cam.position.x = Math.sin((performance.now() - t0) / 4000) * 1.2; cam.lookAt(0, 1.4, 0); }
     if (p >= 1) anim = false; }
   else if (anim && curve) { const p = Math.min(1, (performance.now() - t0) / DUR);
     // wind-up then throw: the arm swings during the first 30 %
@@ -183,8 +191,9 @@ renderer.setAnimationLoop(() => {
     shoulder.rotation.z = man.rotation.y ? -a : a;
     const q = p < .25 ? 0 : (p - .25) / .75; ball.position.copy(curve.getPoint(Math.min(1, q)));
     trail.geometry.setDrawRange(0, Math.floor(81 * Math.min(1, q)));
-    cam.position.x = Math.sin((performance.now() - t0) / 4000) * 1.2; cam.lookAt(0, 1.4, 0);
+    if (!userView) { cam.position.x = Math.sin((performance.now() - t0) / 4000) * 1.2; cam.lookAt(0, 1.4, 0); }
     if (p >= 1) anim = false; }
+  if (userView) ctl.update();
   renderer.render(scene, cam); frames++;
 });
 
@@ -214,6 +223,7 @@ sc3.addEventListener("pointerdown", e => { if (e.isPrimary) gesture = { x: e.cli
 sc3.addEventListener("pointerup", e => {
   if (!gesture) return; const g = gesture; gesture = null;
   const dx = e.clientX - g.x, dy = e.clientY - g.y;
+  if (g.onGl) return;                                   // drags on the 3D view rotate it, never change card
   if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy) && performance.now() - g.t < 800) { go(dx < 0 ? 1 : -1); return; }
   // first-ever tap on the front (not on a choice) also starts: iOS needs one gesture before any sound
   if (!started && Math.abs(dx) < 10 && Math.abs(dy) < 10 && !e.target.closest(".choices") && !$("card").classList.contains("flip")) { started = true; window.clip?.unlock(); speakFront(); }
