@@ -32,10 +32,49 @@ def ulid():
     return "".join(B32[(n >> (5 * i)) & 31] for i in range(25, -1, -1))
 
 
+# plan 05 Phase B: card events (one row per show / play / tap / answer / reveal / skip / leave) from lab/who.js via
+# POST /attempt -> lab/attempts/<day>.jsonl -> bin/attempts.py sync -> here.  Marked kind="event"; stored under
+# events/<user>/<yyyy-mm>.jsonl so the plan-01 attempt rows (graded answers) keep their own files.  Old rows unchanged.
+EV_ENUMS = {"mode": {"learn", "quiz", None}, "event": {"show", "play", "tap", "answer", "reveal", "skip", "leave"},
+            "outcome": {"right", "wrong", "timeout", "skipped", None},
+            "form": {"2d", "lego", "kenney", "block", "card", None}}
+EV_STR = ("id", "ts", "user", "device", "session", "deck", "card", "tapped", "ua", "page")
+EV_NUM = ("tries", "ms_to_first_tap", "ms_to_answer", "ms_on_card", "replays", "seq")
+TSMS = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$")
+
+
+def validate_event(rec):
+    for k in ("user", "device", "session", "deck", "event"):
+        if not rec.get(k):
+            return None, f"event: missing {k}"
+    for k in EV_STR:
+        if rec.get(k) is not None and not isinstance(rec[k], str):
+            return None, f"event: {k} must be a string"
+    for k, ok in EV_ENUMS.items():          # absent = None, allowed except for "event" (checked above)
+        if rec.get(k) not in ok:
+            return None, f"event: {k}={rec.get(k)!r} not in {sorted(x for x in ok if x)}"
+    for k in EV_NUM:
+        v = rec.get(k)
+        if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0):
+            return None, f"event: {k} must be a number >= 0"
+    if not SAFE.match(rec["user"]) or not SAFE.match(rec["deck"]):
+        return None, "event: user/deck must match " + SAFE.pattern
+    if len(json.dumps(rec)) > 4096:
+        return None, "event: row over 4 KB"
+    rec = dict(rec)
+    rec.setdefault("id", ulid())
+    rec.setdefault("ts", datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")[:-4] + "Z")
+    if not TSMS.match(rec["ts"]):
+        return None, "event: ts must be UTC ISO-8601 ending in Z"
+    return rec, None
+
+
 def validate(rec):
     """Return (record, None) or (None, error).  Fills id/ts."""
     if not isinstance(rec, dict):
         return None, "not a JSON object"
+    if rec.get("kind") == "event":
+        return validate_event(rec)
     miss = [k for k in REQUIRED if k not in rec]
     if miss:
         return None, "missing " + ",".join(miss)
@@ -105,14 +144,15 @@ def record(lines, repo=REPO, msg=None):
         (bad.append((n, err)) if err else good.append(rec))
     paths = set()
     for rec in good:
-        rel = f"attempts/{rec['student']}/{rec['ts'][:7]}.jsonl"
+        rel = (f"events/{rec['user']}/{rec['ts'][:7]}.jsonl" if rec.get("kind") == "event"
+               else f"attempts/{rec['student']}/{rec['ts'][:7]}.jsonl")
         os.makedirs(os.path.join(repo, os.path.dirname(rel)), exist_ok=True)
         with open(os.path.join(repo, rel), "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")) + "\n")
         paths.add(rel)
     rc = 0
     if paths:
-        srcs = ",".join(sorted({r["source"] for r in good}))
+        srcs = ",".join(sorted({r.get("source") or r.get("kind", "?") for r in good}))
         rc = push(repo, sorted(paths), msg or f"record: {len(good)} attempts ({srcs})")
     return good, bad, rc
 
@@ -124,9 +164,11 @@ def selftest(live):
     else:
         tmp = tempfile.mkdtemp(prefix="record-selftest.")
         bare = os.path.join(tmp, "origin.git")
-        subprocess.run(["git", "clone", "-q", "--bare", REPO, bare], check=True)
+        # LFS objects (raw/**) cannot be fetched from a local bare clone: skip smudge (MEASURED 11-30: clone rc 128)
+        env = dict(os.environ, GIT_LFS_SKIP_SMUDGE="1")
+        subprocess.run(["git", "clone", "-q", "--bare", REPO, bare], check=True, env=env)
         repo = os.path.join(tmp, "clone")
-        subprocess.run(["git", "clone", "-q", bare, repo], check=True)
+        subprocess.run(["git", "clone", "-q", bare, repo], check=True, env=env)
         git(repo, "config", "user.email", "selftest@study"); git(repo, "config", "user.name", "record selftest")
     lines = [
         json.dumps({"student": "_selftest", "source": "html", "deck": "selftest", "item": "abandon",

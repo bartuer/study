@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <script src="boot.js"></script>
+<script src="who.js"></script>
 <title>场景词典 · 农场</title>
 <!-- share:begin (bin/pageicons.py; owner 11-30 02:02Z: a one-character icon per page for WeChat link cards) -->
 <meta property="og:title" content="场景词典 · 农场">
@@ -86,7 +87,7 @@ bar.set(.99, "准备界面");
 const words = [...PW.words.filter(w => SPOT[w.word] && P[SPOT[w.word]]).map(w => ({ ...w, obj: P[SPOT[w.word]] })),
   ...EXTRA.filter(e => gl[e.word] && P[e.spot]).map(e => ({ ...e, obj: P[e.spot] }))].map(w => ({ ...w, zh: gl[w.word] || "" }));
 document.getElementById("show").textContent = "点下面的词，看它在农场里的哪里 · 拖动旋转";
-const ui = placeUI({ THREE, renderer, scene, cam, ctl, root, words, intro: INTRO, unit: U });
+const ui = placeUI({ THREE, renderer, scene, cam, ctl, root, words, intro: INTRO, unit: U, deck: "p_farm_0", form: "lego" });
 bar.done();
 window.__place = { words: words.length, spots: new Set(words.map(w => w.obj)).size, parts: parts.length, learn: ui.learn, objs: P };
 </script>

@@ -10,6 +10,8 @@ const sayEn = t => say(t, { voice: { lang: "en-US" } });
 const Q = new URLSearchParams(location.search), PLACE = /bank2d/.test(location.pathname) || Q.get("p") === "bank" ? "bank" : "kitchen";
 const P = PLACE === "kitchen" && Q.get("v") === "wan" ? "kitchen-wan" : PLACE, NAME = { kitchen: "厨房", bank: "银行" }[PLACE];
 const INTRO = `这是一张手绘的${NAME}插图。学习时点下面的英文单词，图上会框出那个东西，并读英文和中文。小测时会显示并读出英文单词，你在图上点出那个东西。`;
+const DECK = { kitchen: "p_kitchen_0", "kitchen-wan": "p_kitchen_0", bank: "p_bank_0" }[P] || P;   // data/decks.json "file"
+addEventListener("pagehide", () => { if (quiz?.rec && !quiz.rec.done) quiz.rec.leave(); });
 document.getElementById("pname").textContent = NAME; document.title = `场景词典 · ${NAME}（手绘）`; document.getElementById("img").alt = NAME + "插图";
 document.querySelector('a[href="kitchen.html"]').href = PLACE === "bank" ? "place.html" : "kitchen.html";
 const [meta, gl, sam] = await Promise.all([fetch(`illus/${P}.json`).then(r => r.json()),
@@ -35,6 +37,7 @@ const spots = W.map((w, i) => { const g = document.createElementNS(NS, "g"); g.c
 const clear = () => spots.forEach(s => s.setAttribute("class", "spot"));
 let quiz = null;
 async function learn(i, b) {
+  window.who?.log({ deck: DECK, form: "2d", card: W[i].word, mode: "learn", event: "show" });
   window.clip?.unlock(); quiz = null; clearTimeout(timer); document.querySelectorAll(".chips button").forEach(x => x.classList.toggle("cur", x === b));
   clear(); spots[i].setAttribute("class", "spot on"); $("w").textContent = W[i].word; $("zh").textContent = W[i].zh;
   await sayEn(W[i].word); await say(W[i].zh);
@@ -56,6 +59,7 @@ $("frame").addEventListener("click", e => {
   const t = quiz.list[quiz.i], ok = hits.some(k => W[k] === t), i = hits.length ? hits[0] : -1;   // right if the target's box is anywhere under the finger
   if (quiz.done) return;
   clear();
+  quiz.rec?.tap(i >= 0 ? W[i].word : "", ok);   // plan 05 B.3: who.js logs the tap (right -> answer row)
   if (ok) { clearTimeout(timer); quiz.done = true; quiz.ok += quiz.miss ? 0 : 1; spots[W.indexOf(t)].setAttribute("class", "spot ok"); $("w").textContent = t.word; $("zh").textContent = t.zh; $("hint").textContent = "对！";
     say(t.zh).then(() => setTimeout(next, 500)); }
   else { quiz.miss = true; arm(); if (i >= 0) spots[i].setAttribute("class", "spot no"); $("hint").textContent = "不对，再听一遍"; sayEn(t.word); }
@@ -68,18 +72,22 @@ const WAIT = 9000;
 let timer = null;
 const arm = () => { clearTimeout(timer); timer = setTimeout(timeUp, WAIT); };
 function timeUp() {
-  if (!quiz || quiz.done) return; quiz.done = true; const t = quiz.list[quiz.i]; quiz.miss = true; clear();
+  if (!quiz || quiz.done) return; quiz.done = true; const t = quiz.list[quiz.i]; quiz.miss = true; clear(); quiz.rec?.reveal();
   spots[W.indexOf(t)].setAttribute("class", "spot on"); $("w").textContent = t.word; $("zh").textContent = t.zh; $("hint").textContent = "在这里 →";
   say(t.zh).then(() => setTimeout(next, 900));
 }
 function next() {
-  clearTimeout(timer); quiz.i++; quiz.miss = false; quiz.done = false; clear();
+  clearTimeout(timer); if (quiz.rec && !quiz.rec.done) quiz.rec.leave(); quiz.i++; quiz.miss = false; quiz.done = false; clear();
   if (quiz.i >= quiz.list.length) { $("hint").textContent = `小测完成：一次答对 ${quiz.ok}/${quiz.list.length}`; $("w").textContent = ""; $("zh").textContent = ""; quiz = null; return; }
   const t = quiz.list[quiz.i], my = quiz.i;
   $("w").textContent = t.word + " 🔊"; $("zh").textContent = ""; $("hint").textContent = `第 ${quiz.i + 1}/${quiz.list.length} 题：在图上点出这个东西（点单词再听）`;   // owner 08:27Z: show the word
-  sayEn(t.word); arm();
-  setTimeout(() => { if (quiz && quiz.i === my && !quiz.done) sayEn(t.word); }, 4000);
+  quiz.rec = window.who?.card(DECK, "2d", t.word, "quiz");
+  sayEn(t.word).then(() => { if (quiz && quiz.i === my) quiz.rec?.played(); }); arm();
+  setTimeout(() => { if (quiz && quiz.i === my && !quiz.done) { sayEn(t.word); quiz.rec?.replay(); } }, 4000);
 }
+// tap the word to hear it again (the hint says so; this handler was lost when the page moved into this module)
+$("w").style.cursor = "pointer";
+$("w").addEventListener("click", () => { if (quiz && quiz.i >= 0 && quiz.i < quiz.list.length && !quiz.done) { sayEn(quiz.list[quiz.i].word); quiz.rec?.replay(); arm(); } });
 $("quizB").onclick = () => { window.clip?.unlock(); quiz = { list: [...W].sort(() => Math.random() - .5).slice(0, 8), i: -1, ok: 0 }; next(); };
 $("introB").onclick = () => { window.clip?.unlock(); let sh = $("introSheet");
   if (!sh) { sh = document.createElement("div"); sh.id = "introSheet"; sh.innerHTML = '<div class="box"><b>这个场景</b><span></span></div>'; sh.onclick = () => { sh.hidden = true; window.clip?.stop(); }; document.body.append(sh); }

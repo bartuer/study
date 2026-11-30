@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <script src="boot.js"></script>
+<script src="who.js"></script>
 <title>词根卡片</title>
 <!-- share:begin (bin/pageicons.py; owner 11-30 02:02Z: a one-character icon per page for WeChat link cards) -->
 <meta property="og:title" content="词根卡片">
@@ -68,6 +69,8 @@ const words = PILE.cards.map(c => ({ ...c, prefix: c.split[0], root: c.split[1],
 $("intro").textContent = INTRO;
 const say = t => window.clip ? clip.play(t) : Promise.resolve("none");
 let k = 0, picks = 0, firstTry = 0, flips = 0, tried = new Set(), result = [];
+let rec = null;   // plan 05 B.3: who.js card timer
+addEventListener("pagehide", () => { if (rec && !rec.done) rec.leave(); });
 const dots = words.map(() => { const i = document.createElement("i"); $("dots").append(i); return i; });
 
 // ---------- three.js back side: a figure throws a ball; the prefix sets where it goes
@@ -184,7 +187,7 @@ renderer.setAnimationLoop(() => {
 
 // ---------- card flow
 function show(i) {
-  k = (i + words.length) % words.length; const w = words[k]; tried = new Set();
+  k = (i + words.length) % words.length; if (rec && !rec.done) rec.skip(); rec = window.who?.card("root_" + SET, "block", words[k].word, "quiz"); const w = words[k]; tried = new Set();
   $("card").classList.remove("flip"); $("meaning").textContent = ""; $("hint").textContent = "点卡片听中文意思 · 左滑下一张，从同词根的词里选出它";
   dots.forEach((d, j) => d.classList.toggle("cur", j === k)); $("pos").textContent = `${k + 1} / ${words.length}`;
   const order = words.map(x => x.word).sort(() => Math.random() - .5);
@@ -192,7 +195,8 @@ function show(i) {
   const split = (w.prefix ? `<b>${w.prefix}</b>.` : "") + w.root + (w.suffix?.length ? ".<b>" + w.suffix.join(".") + "</b>" : "");
   $("bw").innerHTML = split; $("bipa").textContent = w.ipa || ""; $("bwhy").textContent = w.why;
 }
-async function speakFront() { const w = words[k]; $("meaning").textContent = w.zh; await say(w.zh); }
+async function speakFront() { const w = words[k], r = rec; $("meaning").textContent = w.zh;
+  if (r && r.heard) r.replay(); await say(w.zh); if (r && !r.heard) { r.heard = true; r.played(); } }
 // owner 23:47Z (translated): "no need for the user to press play -- swiping left starts playback".  A horizontal swipe on
 // the card area changes card (left = next, right = previous) and immediately plays the new card's Chinese meaning;
 // the swipe itself is the user gesture iOS needs to unlock audio.  On the first card, the first swipe or tap of the card
@@ -215,7 +219,7 @@ sc3.addEventListener("pointerup", e => {
 });
 sc3.addEventListener("pointercancel", () => { gesture = null; });
 function pick(o, b) {
-  const w = words[k]; picks++; tried.add(o);
+  const w = words[k]; picks++; tried.add(o); rec?.tap(o, o === w.word);
   if (o === w.word) { b.classList.add("yes"); if (tried.size === 1) firstTry++; result[k] = tried.size === 1; dots[k].classList.add(tried.size === 1 ? "ok" : "bad");
     setTimeout(flip, 450); }
   else { b.classList.add("no"); b.disabled = true; $("hint").textContent = "不对，再听一遍想想方向"; }

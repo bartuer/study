@@ -26,6 +26,8 @@ const VIEWS = [[375, 667, true], [390, 844, true], [375, 560, true], [820, 1180,
                          : 'Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
     const p = await ctx.newPage(); const errors = [];
     p.on('pageerror', e => errors.push(String(e).slice(0, 120)));
+    // plan 05 B.1: a returning user, so who.js's first-visit name sheet (a deliberate modal) does not cover the page under test
+    await p.addInitScript(() => { try { localStorage.setItem('who.user', '_check_mobile'); } catch {} });
     await p.addInitScript(() => { try { Object.defineProperty(window, 'speechSynthesis', { value: { speak(u) { setTimeout(() => u.onend && u.onend(), 5); }, cancel() {}, getVoices() { return []; }, addEventListener() {} } }); } catch {} });
     try { await p.goto(`${BASE}/lab/${pg}`, { waitUntil: 'load', timeout: 30000 }); } catch (e) { errors.push('load: ' + e.message.slice(0, 80)); }
     await p.waitForTimeout(1500);

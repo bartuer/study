@@ -11,6 +11,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 import re
+import sys
 import threading
 from urllib.parse import unquote, urlsplit
 
@@ -18,6 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT_LOCK = threading.Lock()
 # owner 11-29T13:39Z: handwritten formula -> LaTeX runs on the c16 CPU (lab/hwsrv/server.mjs on 127.0.0.1:8089);
 # POST /hw2tex is proxied there so the page reaches it through the same devtunnel origin.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
+from record import validate_event  # noqa: E402  (plan 05 B.2: one schema for page events and yqe)
+
 HW2TEX_URL = os.environ.get("HW2TEX_URL", "http://127.0.0.1:8089/hw2tex")
 HW2TEX_MAX = 8 * 1024 * 1024
 
@@ -135,6 +139,9 @@ class Handler(SimpleHTTPRequestHandler):
         if urlsplit(self.path).path == "/hw2tex":
             self.proxy_hw2tex()
             return
+        if urlsplit(self.path).path == "/attempt":
+            self.post_attempt()
+            return
         if urlsplit(self.path).path != "/report":
             self.send_error(404)
             return
@@ -162,6 +169,44 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    # plan 05 B.2: card events from lab/who.js (sendBeacon, a batch {events:[...]} or one event) -> validated by
+    # bin/record.py validate_event -> lab/attempts/<day>.jsonl (gitignored: the study repo is public; bin/attempts.py
+    # sync moves rows to the private yqe repo).  64 KB per request, same lock as /report.
+    def post_attempt(self):
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= 64 * 1024:
+                self.send_error(413)
+                return
+            body = json.loads(self.rfile.read(length))
+            rows = body.get("events") if isinstance(body, dict) and "events" in body else [body]
+            if not isinstance(rows, list) or not rows:
+                raise ValueError("events must be a list")
+        except (ValueError, UnicodeDecodeError, AttributeError):
+            self.send_error(400)
+            return
+        ok, bad = [], []
+        ua = self.headers.get("User-Agent", "")[:200]
+        for r in rows:
+            if isinstance(r, dict):
+                r = {**r, "kind": "event"}; r.setdefault("ua", ua)
+            rec, err = validate_event(r) if isinstance(r, dict) else (None, "not an object")
+            (ok.append(rec) if rec else bad.append(err))
+        now = datetime.now(timezone.utc)
+        if ok:
+            folder = Path(self.directory) / "lab" / "attempts"
+            with REPORT_LOCK:
+                folder.mkdir(parents=True, exist_ok=True)
+                with (folder / f"{now:%Y-%m-%d}.jsonl").open("a", encoding="utf-8") as stream:
+                    for rec in ok:
+                        stream.write(json.dumps({**rec, "received_at": now.isoformat()}, ensure_ascii=False) + "\n")
+        out = json.dumps({"ok": len(ok), "rejected": bad[:5]}).encode() + b"\n"
+        self.send_response(201 if ok else 400)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(out)))
+        self.end_headers()
+        self.wfile.write(out)
 
     def proxy_hw2tex(self):
         length = int(self.headers.get("Content-Length", "0") or 0)

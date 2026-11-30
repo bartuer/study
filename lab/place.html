@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <script src="boot.js"></script>
+<script src="who.js"></script>
 <title>场景词典 · 银行</title>
 <!-- share:begin (bin/pageicons.py; owner 11-30 02:02Z: a one-character icon per page for WeChat link cards) -->
 <meta property="og:title" content="场景词典 · 银行">
@@ -154,7 +155,7 @@ const gloss = await glossMap();
 const WORDS = PW.words.filter(w => SPOT[w.word] && P[SPOT[w.word]]).map(w => ({ ...w, zh: gloss[w.word] || "", obj: P[SPOT[w.word]] }));
 $("n").textContent = WORDS.length;
 
-const ui = placeUI({ THREE, renderer, scene, cam, ctl, root: bank, words: WORDS, intro: INTRO, mixers });
+const ui = placeUI({ THREE, renderer, scene, cam, ctl, root: bank, words: WORDS, intro: INTRO, mixers, deck: "p_bank_0", form: "kenney" });
 window.__place = { words: WORDS.length, spots: new Set(WORDS.map(w => w.obj)).size, bricks: (() => { let n = 0; bank.traverse(o => { if (o.isMesh && B.mats && Object.values(B.mats).includes(o.material)) n++; }); return n; })(),
   learn: ui.learn };
 </script>
