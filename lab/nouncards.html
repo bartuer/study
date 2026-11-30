@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>名词卡片 · 食物</title>
+<!-- owner 11-30 00:28Z (translated): "I want to see a NOUN set, e.g. food, as WebGL cards; 7-8 words with a narrated back
+     is enough".  Data: lab/bank/nouns-<set>.json -> here cards-food.json {id, title_zh, intro, cards:[{word, ipa, zh,
+     why, model}]}.  Front: hear the Chinese meaning, pick the word among the 8.  Back: a three.js model of the thing
+     (built from primitives, no downloads), turning on a turntable; the user rotates / zooms it (OrbitControls, owner
+     00:31Z "3D should be rotatable"), hears the English word (Kokoro clip) and the Chinese narration (Aliyun clip). -->
+<style>
+:root { color-scheme: light dark; --card: #fff; --ink: #111; }
+@media (prefers-color-scheme: dark) { :root { --card: #1b2030; --ink: #eee; } }
+html, body { margin: 0; height: 100%; font: 19px system-ui; }
+#app { max-width: 46rem; margin: 0 auto; padding: .6rem .8rem; display: flex; flex-direction: column; gap: .6rem; min-height: 100%; box-sizing: border-box; }
+h1 { font-size: 1.15rem; margin: 0; } #intro { font-size: .95rem; opacity: .8; }
+.dots { display: flex; gap: .35rem; } .dots i { width: .7rem; height: .7rem; border-radius: 50%; background: #8885; } .dots i.cur { background: #3b82f6; } .dots i.ok { background: #16a34a; } .dots i.bad { background: #dc2626; }
+.scene3d { perspective: 1400px; flex: 1; min-height: 27rem; touch-action: pan-y; }
+.card { position: relative; width: 100%; height: 100%; min-height: 27rem; transition: transform .7s cubic-bezier(.3,.7,.2,1); transform-style: preserve-3d; }
+.card.flip { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1.1rem; background: var(--card); color: var(--ink);
+  box-shadow: 0 6px 24px #0003; padding: 1rem; box-sizing: border-box; display: flex; flex-direction: column; gap: .7rem; }
+.back { transform: rotateY(180deg); padding: 0; overflow: hidden; }
+.speak { align-self: center; font-size: 1.3rem; width: 3rem; height: 3rem; border-radius: 50%; border: 0; background: #3b82f622; color: inherit; }
+.meaning { text-align: center; font-size: 1.6rem; font-weight: 600; min-height: 2rem; }
+.hintline { text-align: center; opacity: .7; font-size: .95rem; }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .55rem; margin-top: auto; }
+.choices button { font: 600 1.25rem/1.2 system-ui; padding: .8rem .4rem; border-radius: .8rem; border: 2px solid #8886; background: transparent; color: inherit; }
+.choices button.no { border-color: #dc2626; color: #dc2626; opacity: .55; } .choices button.yes { border-color: #16a34a; background: #16a34a22; }
+#gl { width: 100%; height: 100%; display: block; touch-action: none; }
+.overlay { position: absolute; left: .7rem; right: .7rem; top: .7rem; padding: .5rem .8rem; border-radius: .8rem; background: rgba(255,255,255,.7); color: #111;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); pointer-events: none; }
+.overlay .w { font-size: 1.8rem; font-weight: 700; } .overlay .ipa { opacity: .7; margin-left: .5rem; font-size: 1rem; } .overlay .zh { margin-left: .5rem; font-size: 1.1rem; }
+.overlay .why { font-size: 1rem; margin-top: .2rem; }
+.bar { position: absolute; left: .7rem; right: .7rem; bottom: .7rem; display: flex; gap: .5rem; justify-content: space-between; align-items: center; }
+.bar button, .nav button { font: inherit; padding: .5rem 1rem; border-radius: .7rem; }
+.nav { display: flex; gap: .5rem; justify-content: space-between; align-items: center; }
+#done { text-align: center; font-size: 1.2rem; } [hidden] { display: none !important; }
+</style>
+<div id="app">
+<h1>名词卡片 · <span id="title"></span></h1>
+<div id="intro"></div><button id="introB" style="align-self:flex-start;font:inherit;padding:.35rem .8rem;border-radius:.6rem">🔊 听这一套的说明</button>
+<div class="dots" id="dots"></div>
+<div class="scene3d"><div class="card" id="card">
+  <div class="face front">
+    <button class="speak" id="speak" aria-label="再听一遍">🔊</button>
+    <div class="meaning" id="meaning"></div>
+    <div class="hintline" id="hint">点喇叭听中文意思，再从下面选出对应的英文单词</div>
+    <div class="choices" id="choices"></div>
+  </div>
+  <div class="face back">
+    <canvas id="gl"></canvas>
+    <div class="overlay"><div><span class="w" id="bw"></span><span class="ipa" id="bipa"></span><span class="zh" id="bzh"></span></div><div class="why" id="bwhy"></div></div>
+    <div class="bar"><button id="replay">🔊 再听</button><span style="font-size:.8rem;opacity:.75">拖动旋转 · 双指缩放</span><button id="nextc">下一张 ▶</button></div>
+  </div>
+</div></div>
+<div class="nav"><button id="prev">◀ 上一张</button><span id="pos"></span><button id="flipb">翻面</button></div>
+<div id="done" hidden></div>
+</div>
+<script src="clip.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "./vendor/three@0.170.0/OrbitControls.js";
+const $ = id => document.getElementById(id);
+const SET = new URLSearchParams(location.search).get("set") || "food";
+const D = await (await fetch(`bank/cards-${/^[a-z]+$/.test(SET) ? SET : "food"}.json`)).json();
+const W = D.cards;
+$("title").textContent = D.title_zh; $("intro").textContent = D.intro; document.title = `名词卡片 · ${D.title_zh}`;
+const say = (t, o) => window.clip ? clip.play(t, o) : Promise.resolve("none");
+const sayEn = t => say(t, { voice: { lang: "en-US" } });
+let k = 0, firstTry = 0, tried = new Set(), result = [], started = false;
+const dots = W.map(() => { const i = document.createElement("i"); $("dots").append(i); return i; });
+
+// ---------- three.js: a turntable, one procedural model per word
+const cv = $("gl"), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf3efe6);
+const cam = new THREE.PerspectiveCamera(38, 1, .05, 50); const HOME = new THREE.Vector3(0, 1.5, 4.4);
+cam.position.copy(HOME);
+const ctl = new OrbitControls(cam, cv); ctl.target.set(0, .55, 0); ctl.enableDamping = true; ctl.enablePan = false;
+ctl.minDistance = 1.8; ctl.maxDistance = 9; ctl.maxPolarAngle = Math.PI / 2 - .04; ctl.update();
+let spin = true; ctl.addEventListener("start", () => { spin = false; });
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb8a888, 1.4));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(3, 6, 4); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+sun.shadow.camera.left = sun.shadow.camera.bottom = -3; sun.shadow.camera.right = sun.shadow.camera.top = 3; sun.shadow.radius = 4; scene.add(sun);
+const fill = new THREE.DirectionalLight(0xfff1dd, .6); fill.position.set(-4, 2, -2); scene.add(fill);
+// plate on a table
+const table = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.MeshStandardMaterial({ color: 0xc9a57a, roughness: .8 }));
+table.rotation.x = -Math.PI / 2; table.receiveShadow = true; scene.add(table);
+const plate = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.2, .08, 64), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .25 }));
+plate.position.y = .04; plate.receiveShadow = true; plate.castShadow = true; scene.add(plate);
+const turn = new THREE.Group(); turn.position.y = .08; scene.add(turn);
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .5, ...o });
+const mesh = (g, m, f) => { const x = new THREE.Mesh(g, m); x.castShadow = true; x.receiveShadow = true; f?.(x); return x; };
+const lathe = (pts, seg = 48) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg);
+const leaf = (c = 0x3f9d3a) => { const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(.16, .18, 0, .46); s.quadraticCurveTo(-.16, .18, 0, 0);
+  return mesh(new THREE.ShapeGeometry(s), M(c, { side: THREE.DoubleSide })); };
+const MODELS = {
+  apple() { const g = new THREE.Group();
+    const pts = []; for (let i = 0; i <= 24; i++) { const t = i / 24 * Math.PI; pts.push([Math.sin(t) * (.62 + .07 * Math.sin(t * 2)) + .001, .62 - Math.cos(t) * .58 - .1 * Math.pow(Math.sin(t), 8) * 0]); }
+    pts[0][1] += .08; pts[24][1] -= .06;
+    g.add(mesh(lathe(pts), M(0xc81e1e, { roughness: .35 }), m => m.position.y = .06));
+    g.add(mesh(new THREE.CylinderGeometry(.025, .035, .3), M(0x5b3a1e), m => { m.position.set(.02, 1.32, 0); m.rotation.z = -.2; }));
+    g.add(leaf(), ); g.children[2].position.set(.06, 1.36, 0); g.children[2].rotation.set(0, .4, -1.0); return g; },
+  banana() { const g = new THREE.Group();
+    const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(-1, .75, 0), new THREE.Vector3(0, -.15, 0), new THREE.Vector3(1, .75, 0));
+    const geo = new THREE.TubeGeometry(curve, 64, .2, 6, false); const pos = geo.attributes.position, v = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) { const t = Math.floor(i / 7) / 64; const s = Math.max(.15, Math.sin(Math.PI * t) ** .45);
+      const c = curve.getPoint(t); v.fromBufferAttribute(pos, i).sub(c).multiplyScalar(s).add(c); pos.setXYZ(i, v.x, v.y, v.z); }
+    geo.computeVertexNormals(); g.add(mesh(geo, M(0xf5d33b, { roughness: .45, flatShading: true })));
+    g.add(mesh(new THREE.CylinderGeometry(.05, .06, .2, 6), M(0x6b4b1f), m => { m.position.set(1.02, .82, 0); m.rotation.z = -.6; }));
+    g.add(mesh(new THREE.SphereGeometry(.05, 8, 6), M(0x3a2a14), m => m.position.set(-1.0, .76, 0))); g.position.y = .1; return g; },
+  egg() { const g = new THREE.Group();
+    const pts = []; for (let i = 0; i <= 24; i++) { const t = i / 24 * Math.PI; const r = Math.sin(t) * (.38 + .06 * Math.cos(t)); pts.push([r + .001, .5 - Math.cos(t) * .5]); }
+    g.add(mesh(lathe(pts), M(0xf2dfc4, { roughness: .6 }), m => m.position.set(-.6, 0, 0)));
+    const white = new THREE.Shape(); for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 2, r = .62 + .08 * Math.sin(a * 3) + .05 * Math.cos(a * 5); i ? white.lineTo(Math.cos(a) * r, Math.sin(a) * r) : white.moveTo(r, 0); }
+    g.add(mesh(new THREE.ExtrudeGeometry(white, { depth: .05, bevelEnabled: true, bevelSize: .03, bevelThickness: .03 }), M(0xfdfcf7, { roughness: .3 }), m => { m.rotation.x = -Math.PI / 2; m.position.set(.55, .03, .1); }));
+    g.add(mesh(new THREE.SphereGeometry(.24, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), M(0xf7a400, { roughness: .2 }), m => { m.scale.y = .6; m.position.set(.55, .1, .05); }));
+    return g; },
+  carrot() { const g = new THREE.Group();
+    const pts = [[.001, 0]]; for (let i = 1; i <= 20; i++) { const t = i / 20; pts.push([.22 * Math.pow(t, .7) + .01 * Math.sin(t * 40), t * 1.9]); } pts.push([.001, 1.92]);
+    g.add(mesh(lathe(pts, 24), M(0xf07a1a, { roughness: .6 }), m => { m.rotation.z = Math.PI / 2; m.position.set(.95, .24, 0); }));
+    for (let i = 0; i < 5; i++) g.add(mesh(new THREE.ConeGeometry(.05, .7, 5), M(0x3f9d3a), m => { m.position.set(-1.25, .26 + .03 * i, (i - 2) * .06); m.rotation.z = Math.PI / 2 + (i - 2) * .25; }));
+    return g; },
+  watermelon() { const g = new THREE.Group();
+    const c = document.createElement("canvas"); c.width = 256; c.height = 128; const x = c.getContext("2d"); x.fillStyle = "#3f8f2f"; x.fillRect(0, 0, 256, 128);
+    x.fillStyle = "#1f5a1a"; for (let i = 0; i < 16; i++) { x.beginPath(); for (let y = 0; y <= 128; y += 8) x.lineTo(i * 16 + 4 * Math.sin(y / 9 + i), y); for (let y = 128; y >= 0; y -= 8) x.lineTo(i * 16 + 7 + 4 * Math.sin(y / 9 + i), y); x.fill(); }
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    g.add(mesh(new THREE.SphereGeometry(.62, 48, 32), M(0xffffff, { map: tex, roughness: .4 }), m => { m.scale.set(1.15, .95, 1); m.position.set(-.45, .58, 0); }));
+    // a wedge: rind + white + red flesh with seeds
+    const wedge = new THREE.Group(); const R = .75;
+    wedge.add(mesh(new THREE.CylinderGeometry(R, R, .22, 32, 1, false, 0, Math.PI / 2.4), M(0x2f7a26)));
+    wedge.add(mesh(new THREE.CylinderGeometry(R * .93, R * .93, .225, 32, 1, false, 0, Math.PI / 2.4), M(0xe8f2d0)));
+    wedge.add(mesh(new THREE.CylinderGeometry(R * .86, R * .86, .23, 32, 1, false, 0, Math.PI / 2.4), M(0xe8323c, { roughness: .7 })));
+    for (let i = 0; i < 7; i++) { const a = (i + .5) / 7 * Math.PI / 2.4, r = .35 + .2 * (i % 2);
+      wedge.add(mesh(new THREE.SphereGeometry(.03, 8, 6), M(0x111111), m => { m.scale.set(1, 1.6, .6); m.position.set(Math.sin(a) * r, .12, Math.cos(a) * r); })); }
+    wedge.rotation.x = -Math.PI / 2; wedge.rotation.z = Math.PI; wedge.position.set(.95, .12, -.25); wedge.rotation.y = 0; g.add(wedge); return g; },
+  bread() { const g = new THREE.Group();
+    const loafS = new THREE.Shape(); loafS.moveTo(-.45, 0); loafS.lineTo(.45, 0); loafS.lineTo(.45, .45); loafS.absarc(0, .45, .45, 0, Math.PI, false); loafS.lineTo(-.45, 0);
+    const crust = M(0xb5651d, { roughness: .8 }), crumb = M(0xf6e3b4, { roughness: .9 });
+    g.add(mesh(new THREE.ExtrudeGeometry(loafS, { depth: 1.0, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, bevelSegments: 3 }), crust, m => { m.rotation.y = Math.PI / 2; m.position.set(-.1, .06, 0); m.scale.setScalar(1); }));
+    for (let i = 0; i < 3; i++) { const s = new THREE.Group();
+      s.add(mesh(new THREE.ExtrudeGeometry(loafS, { depth: .1, bevelEnabled: false }), crust));
+      const inner = new THREE.Shape(); inner.moveTo(-.4, .04); inner.lineTo(.4, .04); inner.lineTo(.4, .45); inner.absarc(0, .45, .4, 0, Math.PI, false); inner.lineTo(-.4, .04);
+      s.add(mesh(new THREE.ExtrudeGeometry(inner, { depth: .102, bevelEnabled: false }), crumb, m => m.position.z = -.001));
+      s.rotation.y = Math.PI / 2; s.rotation.z = -.35 - i * .05; s.position.set(.25 + i * .22, .05 + i * .02, 0); g.add(s); }
+    g.position.x = -.2; return g; },
+  cake() { const g = new THREE.Group();
+    g.add(mesh(new THREE.CylinderGeometry(.85, .85, .4, 64), M(0xf4d6a0), m => m.position.y = .2));
+    g.add(mesh(new THREE.CylinderGeometry(.87, .87, .08, 64), M(0xffffff, { roughness: .3 }), m => m.position.y = .43));
+    g.add(mesh(new THREE.CylinderGeometry(.68, .68, .35, 64), M(0xf4d6a0), m => m.position.y = .64));
+    g.add(mesh(new THREE.CylinderGeometry(.7, .7, .07, 64), M(0xfff6f8, { roughness: .3 }), m => m.position.y = .84));
+    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2;
+      g.add(mesh(new THREE.ConeGeometry(.1, .2, 12), M(0xe11d48, { roughness: .4 }), m => { m.rotation.x = Math.PI; m.position.set(Math.cos(a) * .5, .97, Math.sin(a) * .5); })); }
+    g.add(mesh(new THREE.CylinderGeometry(.035, .035, .35, 12), M(0x60a5fa), m => m.position.y = 1.05));
+    const flame = mesh(new THREE.SphereGeometry(.06, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffb020 }), m => { m.scale.y = 1.8; m.position.y = 1.3; m.castShadow = false; });
+    flame.userData.flame = true; g.add(flame); const fl = new THREE.PointLight(0xffa040, .6, 2); fl.position.y = 1.35; g.add(fl); return g; },
+  grape() { const g = new THREE.Group(); const mat = M(0x6b2a7a, { roughness: .25, metalness: .05 });
+    let n = 0; for (let row = 0; row < 6; row++) { const cnt = 6 - row, y = .25 + (5 - row) * .17;
+      for (let i = 0; i < cnt; i++) { const a = i / cnt * Math.PI * 2 + row, r = .06 * cnt;
+        g.add(mesh(new THREE.SphereGeometry(.15, 24, 16), mat, m => { m.scale.y = 1.12; m.position.set(Math.cos(a) * r, 1.25 - y + .3, Math.sin(a) * r); })); n++; } }
+    g.add(mesh(new THREE.CylinderGeometry(.025, .03, .35), M(0x5b4a1e), m => { m.position.y = 1.45; m.rotation.z = .3; }));
+    g.add(leaf(0x4d8f2a)); g.children.at(-1).position.set(.1, 1.5, 0); g.children.at(-1).rotation.set(0, -.5, -1.2); g.children.at(-1).scale.setScalar(1.6);
+    g.position.y = -.25; return g; },
+};
+let cur = null, spinT = 0;
+function setModel(name) { if (cur) turn.remove(cur); cur = MODELS[name](); turn.add(cur); turn.rotation.y = -.5; cur.scale.setScalar(.01); spinT = performance.now(); }
+renderer.setAnimationLoop(t => {
+  const r = cv.getBoundingClientRect(); if (r.width && cv.width !== Math.round(r.width * renderer.getPixelRatio())) { renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+  if (cur) { const p = Math.min(1, (t - spinT) / 600); cur.scale.setScalar(.01 + .99 * (1 - (1 - p) ** 3));
+    cur.traverse(o => { if (o.userData.flame) o.scale.set(1 + .1 * Math.sin(t / 60), 1.8 + .25 * Math.sin(t / 47), 1); }); }
+  if (spin) turn.rotation.y += .006;
+  ctl.update(); renderer.render(scene, cam);
+});
+
+// ---------- card flow
+function show(i) {
+  k = (i + W.length) % W.length; const w = W[k]; tried = new Set();
+  $("card").classList.remove("flip"); $("meaning").textContent = ""; $("hint").textContent = "点喇叭听中文意思，再从下面选出对应的英文单词";
+  dots.forEach((d, j) => d.classList.toggle("cur", j === k)); $("pos").textContent = `${k + 1} / ${W.length}`;
+  const order = W.map(x => x.word).sort(() => Math.random() - .5);
+  $("choices").replaceChildren(...order.map(o => { const b = document.createElement("button"); b.textContent = o; b.onclick = () => pick(o, b); return b; }));
+  $("bw").textContent = w.word; $("bipa").textContent = w.ipa; $("bzh").textContent = w.zh; $("bwhy").textContent = w.why;
+}
+async function speakFront() { const w = W[k]; $("meaning").textContent = w.zh; await say(w.zh); }
+function go(step) { window.clip?.unlock(); started = true; show(k + step); speakFront(); }
+function pick(o, b) {
+  const w = W[k]; tried.add(o); sayEn(o);
+  if (o === w.word) { b.classList.add("yes"); if (tried.size === 1) firstTry++; result[k] = tried.size === 1; dots[k].classList.add(tried.size === 1 ? "ok" : "bad"); setTimeout(flip, 650); }
+  else { b.classList.add("no"); b.disabled = true; $("hint").textContent = "不对，再听一遍想一想"; }
+}
+async function flip() {
+  const w = W[k]; $("card").classList.add("flip"); setModel(w.model); spin = true;
+  cam.position.copy(HOME); ctl.target.set(0, .55, 0);
+  if (result.filter(x => x !== undefined).length === W.length) { $("done").hidden = false; $("done").textContent = `这一套 ${W.length} 张，第一次就选对 ${firstTry} 张。`; }
+  await sayEn(w.word); await say(w.why);
+}
+let gesture = null; const sc3 = document.querySelector(".scene3d");
+sc3.addEventListener("pointerdown", e => { if (e.isPrimary) gesture = { x: e.clientX, y: e.clientY, t: performance.now(), onGl: e.target.id === "gl" }; });
+sc3.addEventListener("pointerup", e => { if (!gesture) return; const g = gesture; gesture = null; if (g.onGl) return;
+  const dx = e.clientX - g.x, dy = e.clientY - g.y;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy) && performance.now() - g.t < 800) go(dx < 0 ? 1 : -1); });
+$("introB").onclick = () => { window.clip?.unlock(); say(D.intro); };
+$("speak").onclick = () => { window.clip?.unlock(); started = true; speakFront(); };
+$("replay").onclick = async () => { await sayEn(W[k].word); say(W[k].why); };
+$("nextc").onclick = () => go(1); $("prev").onclick = () => go(-1);
+$("flipb").onclick = () => { if ($("card").classList.contains("flip")) $("card").classList.remove("flip"); else flip(); };
+show(0);
+window.__nouns = { cards: W.length, models: W.every(w => MODELS[w.model]) };
+</script>

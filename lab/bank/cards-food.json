@@ -1,0 +1,23 @@
+{
+ "id": "food",
+ "title_zh": "食物",
+ "intro": "这一套是名词卡片，主题是食物，一共八个词。先听中文意思，从八个单词里选出它；翻到背面，可以用手指转动三维模型，听讲解。",
+ "cards": [
+  {"word": "apple", "ipa": "[ˈæp(ə)l]", "zh": "苹果", "model": "apple",
+   "why": "apple，苹果。圆圆的，红红的，顶上有一根小梗和一片叶子。英语里有句老话：一天一个苹果，医生远离我。"},
+  {"word": "banana", "ipa": "[bəˈnɑːnə]", "zh": "香蕉", "model": "banana",
+   "why": "banana，香蕉。弯弯的，黄黄的，像一个月牙。读的时候，重音在中间：ba，NA，na。"},
+  {"word": "egg", "ipa": "[eɡ]", "zh": "鸡蛋", "model": "egg",
+   "why": "egg，蛋。左边是一个完整的蛋，右边是煎好的荷包蛋，白色的是蛋白，黄色的是蛋黄。"},
+  {"word": "carrot", "ipa": "[ˈkærət]", "zh": "胡萝卜", "model": "carrot",
+   "why": "carrot，胡萝卜。橙色的，上粗下细，头上顶着绿叶子。兔子最爱吃它。"},
+  {"word": "watermelon", "ipa": "[ˈwɔːtəmelən]", "zh": "西瓜", "model": "watermelon",
+   "why": "watermelon，西瓜。这个词是两个词拼起来的：water 是水，melon 是瓜，水分很多的瓜，就是西瓜。"},
+  {"word": "bread", "ipa": "[bred]", "zh": "面包", "model": "bread",
+   "why": "bread，面包。一整条面包，旁边切下了几片。注意拼写，中间是 e a，可是读短音 e。"},
+  {"word": "cake", "ipa": "[keɪk]", "zh": "蛋糕", "model": "cake",
+   "why": "cake，蛋糕。两层奶油，上面放着草莓，还插着一根蜡烛，过生日就吃它。"},
+  {"word": "grape", "ipa": "[ɡreɪp]", "zh": "葡萄", "model": "grape",
+   "why": "grape，葡萄。一颗一颗紫色的小果子，挂成一串。一串葡萄有很多颗，所以常说 grapes。"}
+ ]
+}
