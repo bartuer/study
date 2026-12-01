@@ -42,7 +42,7 @@
   - Student side already built (plan 05): =lab/who.js= + POST /attempt + =bin/attempts.py sync= -> yqe
     attempts/<user>/<yyyy-mm>.jsonl; =bin/mastery.py= -> =yqe/mastery.duckdb= (word mastery + review deck).
 
-* TODO Goal [0/5]
+* TODO Goal [0/6]
   :USER_VERBATIM_2026-11-30T16:10Z: (translated from Chinese where marked) "the goal is to setup repo as foundation to build
     full digitalised, with schema database link with student test output and fast loop to find weakness and set goal
     to improve, like cluster repo hill climb process, the source like digital PDF of textbook, (translated:) 'Three
@@ -92,6 +92,10 @@
       =time_s= sum <= 30 min, all quality >= the gate; on a simulated student with 3 known weak points, <= 3 probes
       of 30 min find all 3 (precision printed).
 
+  - [ ] G6 DIAGNOSIS BY CLUSTER: solution steps are embedded and clustered (EVoC, EAEval_calibration pipeline); a
+        student's failed steps aggregate into concept/method clusters across different questions, and the probe
+        attacks a weak cluster from another angle.
+    :test_tool: Phase K test tool (=bin/kb.py simulate --weak method= ranks the planted method first).
 * Dependencies
   - Plan 06 Phase A (the shared foundation: private =kb= repo, schema, =bin/kb.py=, mastery join).  This IS plan 06: Phase A below; B and C wait for it.
   - =/tmp/tts-venv= Python (PIL, opencv); add =duckdb=, =jsonschema=, =sympy= (pip) where missing.
@@ -140,6 +144,10 @@
    - =solutions[]= = SEVERAL solutions shown side by side, official first (owner 16:14Z, see R.1); each carries
      =src= (official | book | llm-checked), and AI ones a =method= so different approaches are kept, not deduplicated.
      =answer= stays the single final answer used for grading.
+   - =solutions[].steps[]= (Phase K): ={"i":1, "text":"...", "latex":"...", "kp":[["math.K.3.2.1",0.7]], "method":"...",
+     "cluster":[["L1.07",0.82],["L2.31",0.66]]}= -- =cluster= = (layer.id, membership) filled by =bin/kb.py cluster=.
+     Item-level =knowledge[]= = union of its steps' =kp= (kept).  Vectors live in =kb/<subject>/emb/steps.npy= + an
+     index, never in the item JSON.
    - =time_s= = suggested solving time: paper minutes x item score / paper total (120 min / 150 pts), editable.
    - =difficulty= = 1 - mean/score when a score distribution is published, else null (never invented).
    - Knowledge id = <subject>.K.<module>.<unit>.<point> from the national curriculum standard (2017 ed., 2020 rev.);
@@ -178,6 +186,50 @@
      take the best-quality item whose difficulty is nearest the student's estimate; stop when sum(time_s) hits M.
      A wrong answer shrinks to easier items on that point next time; a right one moves on (breadth first, then depth).
    - kiss: no full IRT fit; Elo update per attempt.  Upgrade when one point has > 50 attempts across users.
+** Step-level knowledge + weakness clusters (owner 2026-12-01T14:32Z; Phase K of plan 06)
+    :USER_VERBATIM_2026-12-01T14:32Z: "when we plan on the knowledge base link, consider the powerful algorithm:
+      https://ardincubation@dev.azure.com/ardincubation/Succinct/_git/EAEval_calibration the UMAP + HDBSCAN cluster
+      method.  My suggestion: any question + answer group (maybe multiple answers) for each answer step, not only
+      question, it can actually overlap multiple knowledge base, a very well designed question seldom map to single
+      point even close point of kb, the right cluster method like: student stuck at different q, different a, when we
+      aggregate them and all weak point should cluster around a concept, method poorly understand, not understand that
+      root, change attack angle still can not handle the challenge if question variant the shape and combination. so
+      from answer, especially wrong answer is the most relevant cluster method.  our schema should update based on such
+      solid algorithm and rich information data source"
+   - Unit of analysis = a SOLUTION STEP, not a question.  Every solution in =solutions[]= is split into
+     =steps[]= (one reasoning move each: "differentiate", "case split on a", "Vieta on the chord"...); a question
+     touches several knowledge points through its steps, with a weight per step.  A well-designed question seldom
+     maps to one point -- the old =knowledge[]= becomes the union of its steps' points (kept for grading/coverage).
+   - Each step carries: =kp[]= (1-3 knowledge ids + weight), =method= (the technique, from a per-subject method
+     vocabulary that grows), =emb= (vector of "step text + its formula", stored outside the item JSON).
+   - Student evidence lives on steps too: where an answer goes wrong is located at the FIRST wrong or missing step
+     (=fail_step=), with a short =error_tag= (misread, sign, missing case, wrong theorem, no idea ...); a wrong
+     answer's own text, when the student wrote one, is embedded like a step.
+   - Clusters, not a fixed tree, find the weakness: embed all steps (and wrong-answer texts) and cluster them with
+     the EAEval_calibration pipeline -- a shared kNN graph, a node embedding (UMAP-like), hierarchical density
+     clusters (HDBSCAN-like): =NSA/clustering.py= in EAEval_calibration does it with EVoC internals (kNN graph ->
+     node_embedding -> build_cluster_layers, plus a 2-D layout for a datamapplot HTML).  Layers = coarse concept ->
+     fine method.  A cluster is a CONCEPT/METHOD, named by an LLM from its top members; it links to the curriculum
+     points its steps carry (many-to-many), so the syllabus stays the coverage map and clusters are the diagnosis map.
+   - Weakness = a cluster where one student's failed steps concentrate ACROSS different questions and different
+     surface shapes (variant numbers, combined topics, another attack angle).  Score per user x cluster: failed
+     steps / attempted steps, weighted by cluster persistence, with a minimum of 2 distinct questions so one bad
+     item is not a "root" weakness.  Population-level: clusters where many students fail = hard concepts / bad items.
+   - The probe (Context "Probe selection") targets clusters, not single points: next items are chosen to hit the
+     weak cluster from a DIFFERENT angle (another question whose step lands in the same cluster but whose stem
+     cluster differs) -- a right answer there is real mastery, a wrong one confirms the root.
+   :decision: steps + wrong answers are the clustered objects; question stems are clustered too but only as a
+     second view (duplicate / variant detection, feeding =same_as=).
+   :decision: embedding = BAAI/bge-m3 (MIT, multilingual zh+en, 1024-d dense) run locally on CPU; the Token Plan key
+     has no embeddings endpoint (measured 404 at 2026-12-01T15:05Z).  Cluster engine = =evoc= (pip, the library EAEval's
+     =NSA/clustering.py= wraps; installed in /tmp/tts-venv, measured) -- no new algorithm code, reuse theirs.
+   :rejected: one knowledge id per question -- the owner's point: good questions span several points.
+   :rejected: clustering question stems only -- stems show topic, not where the student's reasoning breaks.
+   :measured: 2026-12-01T16:05Z c16 (load avg ~31): 800 random kb stems (english 508, chemtry 223, biology 69) ->
+     bge-m3 CPU 990 s (1.24 s/item; ~2 h for 6071 items -> K.2 runs on idle odsp boxes or batches by subject) ->
+     EVoC 64 s, 2 layers, 8 clusters, 241 noise (30 %).  Stem clusters are coarse and topic-shaped (English tense
+     drills / listening tasks; inorganic identification; organic structure; genetics), 2/8 mixed subjects -- the
+     evidence for clustering STEPS (finer, method-shaped) and for tuning =base_min_cluster_size= per subject.
 ** Sources (order = cheapest first)
    1. Beijing gaokao papers + official answers 2016-2025 (10 years) (web PDFs, see MEASURED).
    2. Textbooks: the national smart-education platform (basic.smartedu.cn) publishes official e-textbook PDFs;
@@ -244,8 +296,34 @@
     :test_tool: =python3 bin/kb.py check math --items= -> 0 schema errors, 0 duplicate ids, render 0 errors,
       blind check >= 95 %.
 
-* TODO Phase E -- cross-verified answers, knowledge tags, quality (Mathematics) [0/4]
-  :after: B,D
+* TODO Phase K -- step-level knowledge + weakness clustering (shared, all subjects) [0/5]
+  :after: A
+  Owns =bin/kb.py steps|embed|cluster|weak-clusters= and the cluster tables every subject plan uses.  Reuses the
+  EAEval_calibration pipeline (/workspace/EAEval_Codebase/EAEval_calibration, =NSA/clustering.py=, plan 12 there).
+  - [ ] K.1 =bin/kb.py steps <subject>=: split every solution in =solutions[]= into =steps[]= (LLM, one reasoning
+        move per step, =method= from the subject's method vocabulary =kb/<subject>/methods.jsonl=, new methods
+        appended with an example); tag each step with 1-3 =kp= + weights.  Item =knowledge[]= = union of step kp.
+  - [ ] K.2 =bin/kb.py embed <subject>=: bge-m3 vectors for every step text (+ latex) and every stem ->
+        =kb/<subject>/emb/{{steps,stems}}.npy= + =index.jsonl= (gitignored, rebuilt; LFS only if rebuild > 1 h).
+  - [ ] K.3 =bin/kb.py cluster <subject>=: EVoC over the step vectors (and the stem vectors as a second view) ->
+        cluster layers; write =cluster= back onto steps; =kb/<subject>/clusters.jsonl= {{id, layer, size, persistence,
+        name (LLM from 10 members), kp mix, method mix, sample steps}}; datamapplot HTML =lab/kb/<subject>-steps.html=
+        (EAEval's render, one card per step: question excerpt + step + method).
+  - [ ] K.4 Student side: =lab/item.html= records per answer the step where the student stopped or went wrong
+        (=fail_step=: the page shows the solution steps after an answer and asks "where did you get stuck?" -- one
+        tap; an AI comparison of a typed/photographed working fills it when present) + =error_tag=; attempt row gets
+        =fail_step=, =fail_cluster=.
+  - [ ] K.5 =bin/mastery.py weak-clusters --user U --subject S=: failed steps per cluster across >= 2 distinct
+        questions, persistence-weighted, ranked; =probe= picks the next items to attack a weak cluster from a
+        different stem cluster.  =bin/kb.py simulate= gains a student whose weakness is a METHOD (e.g. "case split on
+        a parameter") spread over several knowledge points.
+    :test_tool: =python3 bin/kb.py cluster math --check= -> every step has >= 1 cluster or is listed as noise
+      (noise share printed), clusters named, 0 clusters without kp; =python3 bin/kb.py simulate --subject math
+      --weak method= -> =weak-clusters= ranks the planted method's cluster first within 2 probes of 30 min, where
+      the old per-point =weak= does not (both printed).
+
+* TODO Phase E -- cross-verified answers, knowledge tags, quality (Mathematics) [0/5]
+  :after: B,D,K
   - [ ] E.1 Answers + solutions = CROSS-VERIFICATION: attach the official key / book solution; ask 2 DIFFERENT
         models for a solution each, prompted for different methods (e.g. algebraic vs geometric), independently (no
         model sees the key or the other answer).  Agreement of the final answers is the verification: official +
@@ -258,12 +336,15 @@
   - [ ] E.3 Dedup: normalised-stem hash across all sources; reprints get =same_as= (to the higher source_rank).
   - [ ] E.4 =quality= per item (Context "Item quality"); =bin/kb.py coverage math= lists high-weight knowledge
         points with < 3 items of quality >= 0.8 -- the gap list that drives the next source search.
+  - [ ] E.5 Steps + clusters for this subject: =bin/kb.py steps math=, =embed math=, =cluster math= (plan 06 Phase K
+        tools, must be DONE there first) -> cluster table + =lab/kb/math-steps.html=.
     :test_tool: =python3 bin/kb.py check math --answers= -> 0 items without answer, 0 shown answers not
       cross-verified, agreement rate + needs_review count + share with >= 2 methods printed, quality histogram,
-      every item >= 1 knowledge id, tag agreement printed.
+      every item >= 1 knowledge id, tag agreement printed;
+      =python3 bin/kb.py cluster math --check= -> 0 unnamed clusters, noise share printed,
 
 * TODO Phase F -- integrate (E2E): student loop on Mathematics [0/2]
-  :after: B,C,D,E
+  :after: B,C,D,E,K
   - [ ] F.1 =bin/kb.py simulate --subject math= over the REAL Mathematics items: a synthetic student with 3 weak points
         -> 30-min probes until found; record probes needed and items used.  Then a scripted session through the page
         (=lab/item.html=: stem + figure, answer, then the solutions side by side) -> rows in yqe -> =mastery.py weak=
