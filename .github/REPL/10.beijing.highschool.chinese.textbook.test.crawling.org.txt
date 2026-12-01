@@ -57,11 +57,29 @@
   - [ ] G2 SOURCES: every source in =kb/chinese/sources.jsonl= -- digital PDF, scanned PDF, photo, structured database
         (Beijing gaokao 2016-2025 (10 years), textbooks, 5-3 the owner supplies, open data) -- is in LFS with sha256 and its kind, or
         =unavailable= with a reason; coverage per knowledge point is reported (no source covers everything).
+  - [ ] C.4 Link harvest (the crawl grows): pull every URL out of each fetched file (PDF link annotations, URLs in the
+        text layer, the HTML page it came from) into =kb/chinese/links.jsonl= ({url, from_source, anchor, kind_guess,
+        status: queued|fetched|skipped, reason}).  Keep links to papers, answers, textbooks and question banks in
+        scope; fetch the kept ones as new sources under C.1-C.3 rules (dedupe by url and sha256, rank by origin); harvest
+        again on the new files.  Stop at a fixed point (a round adds no new in-scope source) or depth 3; one report line
+        per round: links found / kept / fetched / new sources.
+    :USER_VERBATIM_2026-12-01T10:37:31Z: (translated from Chinese) "From our earlier crawling experience, the files may
+      also contain valuable links, so the crawl will grow.  After all crawled data is normalised into JSON there will be
+      a new round of schema summary.  Write this process into every hskb plan."
+        :test_tool: =python3 bin/kb.py check chinese --sources= also passes on harvested rows; every links.jsonl row has a
+          status (skipped rows a reason); the last round added 0 in-scope sources or depth 3 is recorded.
     :test_tool: =python3 bin/kb.py check chinese --sources= -> 0 rows without (sha256 and lfs path) or reason;
       =bin/kb.py coverage chinese= -> items per knowledge point, points with < 3 good items listed.
   - [ ] G3 ITEMS: every question in a fetched source is an item with the MINIMAL schema (id, knowledge[], time,
         answer) plus stem, source, figure paths; ids unique across all of kb; duplicates (5-3 reprints real papers)
         linked by =same_as=.
+  - [ ] D.3 Schema round (after all crawled data is normalised into JSON): measure fill rate per field over every
+        chinese record, list values that do not fit the schema (fields squeezed into =tags=, free text in typed fields,
+        shapes seen in harvested sources), and write =kb/schema/rounds/<N>-chinese.md= (measured table + proposed
+        changes).  Backward-compatible additions (new optional fields, new enum values) are applied to =kb/schema/=
+        with a schema version bump and a re-check of every subject; breaking changes go to the owner first.
+        :test_tool: the round file exists with the fill-rate table; =python3 bin/kb.py selftest= and every subject's
+          =check --items= still pass after the bump.
     :test_tool: =python3 bin/kb.py check chinese --items= -> 0 schema errors, 0 duplicate ids, render check 0 errors.
   - [ ] G4 ANSWERS: every item has an answer CROSS-VERIFIED by independent solutions (official / book + AI solutions
         by different methods must agree; disagreement = =needs_review=, never shown as an answer); several methods are
@@ -186,7 +204,7 @@
     :test_tool: =python3 bin/kb.py check chinese --knowledge= -> PASS, 0 orphan ids, every section mapped, every point
       has a level.
 
-* TODO Phase C -- fetch sources into LFS (Chinese (yuwen)) [0/3]
+* TODO Phase C -- fetch sources into LFS (Chinese (yuwen)) [0/4]
   - [ ] C.1 Beijing gaokao Chinese (yuwen) papers + official answers 2016-2025 (10 years): download the PDFs, sha256, =sources.jsonl= row
         each (url, license note "personal study, private repo", status).  Missing years -> =unavailable= + reason.
   - [ ] C.2 Textbook PDFs of the Beijing editions (basic.smartedu.cn first).
@@ -196,7 +214,7 @@
         kind =db=, rank 5.
     :test_tool: =python3 bin/kb.py check chinese --sources= -> 0 rows without (sha256 + lfs path) or a reason.
 
-* TODO Phase D -- OCR + split into items (Chinese (yuwen)) [0/2]
+* TODO Phase D -- OCR + split into items (Chinese (yuwen)) [0/3]
   :after: C
   - [ ] D.1 =bin/kb.py ocr= every fetched PDF (MinerU; qwen4-max vision for pages MinerU marks low-confidence);
         split pages into items (question numbers, sub-questions, shared stems -> passages.jsonl), crop figures.
