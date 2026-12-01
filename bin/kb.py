@@ -83,6 +83,8 @@ def check(subject, parts=("knowledge", "sources", "items", "answers"), kb=None, 
             if r.get("id") in seen:
                 errs.append(f"{subject}/sources.jsonl:{n}: duplicate source id {r['id']}")
             seen.add(r.get("id"))
+            if not (r.get("sha256") and r.get("path")) and not (r.get("reason") or "").strip():
+                errs.append(f"{subject}/sources.jsonl:{n}: {r.get('id')}: neither sha256 + lfs path nor a reason")
             p = base / r.get("path", "")
             if r.get("path") and not p.exists():
                 errs.append(f"{subject}/sources.jsonl:{n}: missing file {r['path']}")
