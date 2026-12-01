@@ -305,6 +305,24 @@ def cmd_lines(a):
 STUB = {"2d": "place2d.html", "lego": "legoplace.html"}
 
 
+SHARE_COLOUR = {"2d": "#b5651d", "lego": "#2f9e44"}
+
+
+def share_tags(d):
+    """WeChat / Lark link card for a deck stub: icon lab/icon/d_<file>.png (one character on the form's tile)."""
+    sys.path.insert(0, str(ROOT / "bin"))
+    import pageicons
+    icon = ROOT / "lab/icon" / f'd_{d["file"]}.png'
+    if not icon.exists():
+        ch = d["title_zh"].strip()[0]
+        pageicons.render(ch, SHARE_COLOUR[d["form"]], 512).convert("RGB").save(icon, optimize=True)
+        pageicons.render(ch, SHARE_COLOUR[d["form"]], 180).save(icon.with_name(icon.stem + "-180.png"), optimize=True)
+    kind = "\u624b\u7ed8\u63d2\u56fe" if d["form"] == "2d" else "\u4e50\u9ad8\u573a\u666f"
+    desc = f'\u573a\u666f\u8bcd\u5178\u00b7{d["title_zh"]}\uff1a{kind}\uff0c\u4e00\u4e2a\u573a\u666f\u5b66 {d["n"]} \u4e2a\u8bcd\uff0c\u542c\u82f1\u6587\u70b9\u7269\u4f53'
+    t = pageicons.head_tags(f'd/{d["file"]}.html', None, desc, f'\u573a\u666f\u8bcd\u5178 \u00b7 {d["title_zh"]}')
+    return t.replace(f'icon/d/{d["file"]}', f'icon/d_{d["file"]}')
+
+
 def cmd_pages(a):
     """owner 09:46Z (picture2d.js): the Lark link card drops "?p=bank" -> a place needs its own file.  lab/d/<file>.html is the
     deck's page with <base href="../"> (every relative URL, import map and import.meta.url resolve in lab/), and the script
@@ -318,6 +336,10 @@ def cmd_pages(a):
         h = (ROOT / "lab" / src).read_text()
         h = h.replace("<meta charset=\"utf-8\">", "<meta charset=\"utf-8\">\n<base href=\"../\">", 1)
         h = re.sub(r"<title>.*?</title>", f"<title>\u573a\u666f\u8bcd\u5178 \u00b7 {d['title_zh']}</title>", h, count=1)
+        # owner 12-01 02:23Z (a WeChat screenshot: the shared deck link showed a blank grey card) -> every stub carries the
+        # share tags of bin/pageicons.py: the place's first character on its form's tile + "<n> words" description.
+        h = re.sub(r"<!-- share:begin.*?<!-- share:end -->\n?", "", h, flags=re.S)
+        h = re.sub(r"(<title>[^<]*</title>)", lambda m: m.group(1) + "\n" + share_tags(d), h, count=1)
         (out / f'{d["file"]}.html').write_text(h)
         n += 1
     keep = {f'{d["file"]}.html' for d in decks() if d["form"] in STUB}
