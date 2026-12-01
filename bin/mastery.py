@@ -7,6 +7,8 @@ to the user's real mastery").
     python3 bin/mastery.py report --user U [--json]                     # per-word table; writes lab/bank/progress/U.json
     python3 bin/mastery.py next   --user U [--n 20]                     # review deck -> lab/bank/review/U-<date>.json
     python3 bin/mastery.py selftest                                     # the E.3 test tool, on user _selftest
+    python3 bin/mastery.py weak  --user U --subject math                # plan 06 A.5: per knowledge point Elo + uncertainty
+    python3 bin/mastery.py probe --user U --subject math --minutes 30   # plan 06 A.5: the next probe set (kb item ids)
 
 Sources (deduplicated by event id): the private yqe repo events/<user>/*.jsonl (hourly bin/attempts.py sync) PLUS the
 not-yet-synced lab/attempts/<day>.jsonl on this box, so a card answered a minute ago is already in the analysis (G4:
@@ -237,22 +239,179 @@ def selftest(repo=REPO):
     return 0 if ok else 1
 
 
+# ---- plan 06 A.5: knowledge-point mastery for kb items (all subjects) ---------------------------------------------
+# Elo-style per user x knowledge point (Context "Probe selection", kiss: no IRT fit).  A point's rating r starts at the
+# population level 0; an item's difficulty d (0..1, from kb) maps to an item rating D = 400*logit(d) (d=.5 -> 0); the
+# expected score of a probe is E = 1/(1+10^((D-r)/400)); after an attempt r += K*(s-E) with K shrinking as the point
+# gets attempts (K = 400/(n+2) -> fast at first), and the uncertainty u = 1/sqrt(n+1).  A kb attempt is a plan-05 event
+# row whose card = the kb item id (event answer/reveal/skip; right = outcome 'right').
+import math as _m
+
+
+class PointModel:
+    """Per knowledge point for one user: p = P(weak) (the point is not held), n = attempts, u = binary entropy of p.
+    Group-testing model: a held point is answered right with prob SR, a weak one with WR; an item is right only when
+    each point it tests comes out right, P(right) = prod_p (p*WR + (1-p)*SR).  p is refit over ALL attempts by
+    mean-field (each point's log-odds = prior + sum over its attempts of log P(outcome | p weak) / P(outcome | p held),
+    the other points of the item at their current estimate), so a later right answer clears the innocent points of an
+    earlier wrong multi-point item.  MEASURED in kb.py simulate against a sequential Elo update and a MAP Elo refit:
+    those left the weak points ranked 3rd-30th after 3 probes; this one ranks them top-3."""
+    PRIOR, SR, WR = .075, .98, .05   # prior ~ 3 weak in 40; SR = 1 - slip, WR = guess (MEASURED best of .95/.15, .98/.05)
+
+    def __init__(self, points):
+        self.p = {x: self.PRIOR for x in points}; self.n = {x: 0 for x in points}; self.att = []
+
+    @property
+    def r(self):   # the point set (and a rating-like score for sorting: higher = stronger)
+        return {x: round(400 * (1 - 2 * v)) for x, v in self.p.items()}
+
+    def u(self, x):
+        v = min(max(self.p[x], 1e-9), 1 - 1e-9)
+        return -(v * _m.log2(v) + (1 - v) * _m.log2(1 - v))
+
+    def right(self, x):
+        return self.p[x] * self.WR + (1 - self.p[x]) * self.SR
+
+    def q(self, pts):
+        return _m.prod(self.right(x) for x in pts)
+
+    def update(self, points, d, right):
+        points = [x for x in points if x in self.p]
+        if points:
+            self.att.append((tuple(points), bool(right)))
+            for x in points:
+                self.n[x] += 1
+            self.fit()
+
+    def fit(self, rounds=15):
+        lo0 = _m.log(self.PRIOR / (1 - self.PRIOR)); mine = {}
+        for i, (pts, _) in enumerate(self.att):
+            for x in pts:
+                mine.setdefault(x, []).append(i)
+        for _ in range(rounds):
+            new = dict(self.p)
+            for x, idx in mine.items():
+                lo = lo0
+                for i in idx:
+                    pts, ok = self.att[i]
+                    o = _m.prod(self.right(y) for y in pts if y != x)
+                    a, b = self.WR * o, self.SR * o
+                    lo += _m.log(a / b) if ok else _m.log((1 - a) / (1 - b))
+                new[x] = 1 / (1 + _m.exp(-max(min(lo, 50), -50)))
+            self.p = new
+
+
+def _H(q):
+    return 0.0 if q <= 0 or q >= 1 else -(q * _m.log2(q) + (1 - q) * _m.log2(1 - q))
+
+
+def probe_pick(model, items, weight, minutes, seen=(), shortlist=12):
+    """Context 'Probe selection' = information per minute.  Adaptive: the head of the returned list is the item with
+    the largest EXPECTED drop of the weighted entropy of its points' weak/held state (both outcomes refit, weighted by
+    the model's P(right)) per time_s; the tail is filled greedily by outcome entropy H(P(item right)) / time_s, spread
+    over the subject, until sum(time_s) would pass `minutes`.  Call it again after each answer (the page does; so does
+    kb.py simulate) -- MEASURED in simulate, re-picking after each answer finds 3 weak points of 40 in <= 3 probes on
+    40/40 seeds, a fixed 30-min list 29/40 (the next item must depend on the last answer, as in any group test)."""
+    cand = [it for it in items if it["id"] not in seen and not (it.get("quality") is not None and it["quality"] < .8)
+            and it["knowledge"] and all(x in model.p for x in it["knowledge"]) and it["time_s"] <= minutes * 60]
+    if not cand:
+        return []
+    def w(x):
+        return weight.get(x, 1.0)
+    cheap = sorted(cand, key=lambda it: -max(w(x) for x in it["knowledge"]) * _H(model.q(it["knowledge"])) / it["time_s"])
+    head, hs = None, -1.0
+    for it in cheap[:shortlist]:
+        ks = it["knowledge"]; q = model.q(ks); after = 0.0
+        for ok, pr in ((True, q), (False, 1 - q)):
+            mm = PointModel([]); mm.p = dict(model.p); mm.att = model.att + [(tuple(ks), ok)]; mm.fit(5)
+            after += pr * sum(w(x) * mm.u(x) for x in ks)
+        sc = (sum(w(x) * model.u(x) for x in ks) - after) / it["time_s"]
+        if sc > hs:
+            head, hs = it, sc
+    picked, used, hits = [head], head["time_s"], {x: 1 for x in head["knowledge"]}
+    rest = [it for it in cheap if it is not head]
+    while True:
+        best, bs = None, 0.0
+        for it in rest:
+            if used + it["time_s"] > minutes * 60:
+                continue
+            sc = max(w(x) for x in it["knowledge"]) * _H(model.q(it["knowledge"])) / it["time_s"] \
+                / (1 + sum(hits.get(x, 0) for x in it["knowledge"]))
+            if sc > bs:
+                best, bs = it, sc
+        if not best:
+            return picked
+        picked.append(best); used += best["time_s"]; rest.remove(best)
+        for x in best["knowledge"]:
+            hits[x] = hits.get(x, 0) + 1
+
+
+def kb_items(subject):
+    sys.path.insert(0, str(ROOT / "bin")); import kb  # noqa: E402
+    return kb.read_items(subject), kb.read_knowledge(subject)
+
+
+def kb_attempts(con, user, item_ids):
+    q = con.execute("""SELECT card, outcome FROM events WHERE user = ? AND event IN ('answer','reveal','skip')
+                       AND card IN (SELECT unnest(?)) ORDER BY ts""", [user, list(item_ids)])
+    return q.fetchall()
+
+
+def weak(user, subject, repo=REPO, db=None, k=10, as_json=False):
+    items, know = kb_items(subject)
+    byid = {it["id"]: it for it in items}
+    m = PointModel([k_["id"] for k_ in know])
+    con = load(repo, db, quiet=True)
+    for card, outcome in kb_attempts(con, user, byid):
+        it = byid[card]; m.update(it["knowledge"], it.get("difficulty"), outcome == "right")
+    rows = sorted(({"point": p, "p_weak": round(m.p[p], 3), "attempts": m.n[p], "uncertainty": round(m.u(p), 3)} for p in m.p),
+                  key=lambda r: (-r["p_weak"], -r["uncertainty"]))
+    if as_json:
+        print(json.dumps(rows[:k], ensure_ascii=False, indent=1))
+    else:
+        for r in rows[:k]:
+            print(f"{r['point']:24s} p_weak {r['p_weak']:.2f}  attempts {r['attempts']:3d}  u {r['uncertainty']:.2f}")
+    return rows
+
+
+def probe(user, subject, minutes, repo=REPO, db=None):
+    items, know = kb_items(subject)
+    byid = {it["id"]: it for it in items}
+    m = PointModel([k_["id"] for k_ in know]); seen = set()
+    con = load(repo, db, quiet=True)
+    for card, outcome in kb_attempts(con, user, byid):
+        it = byid[card]; seen.add(card); m.update(it["knowledge"], it.get("difficulty"), outcome == "right")
+    weight = {k_["id"]: (k_.get("weight") or 1.0) for k_ in know}
+    pick = probe_pick(m, items, weight, minutes, seen)
+    print(json.dumps({"user": user, "subject": subject, "minutes": minutes, "items": [it["id"] for it in pick],
+                      "time_s": sum(it["time_s"] for it in pick)}, ensure_ascii=False))
+    return pick
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["load", "report", "next", "selftest"])
+    ap.add_argument("cmd", choices=["load", "report", "next", "selftest", "weak", "probe"])
+    ap.add_argument("--subject")
+    ap.add_argument("--minutes", type=float, default=30)
     ap.add_argument("--user")
     ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--repo", default=REPO)
     ap.add_argument("--db")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
-    if a.cmd in ("report", "next") and not a.user:
+    if a.cmd in ("report", "next", "weak", "probe") and not a.user:
         ap.error("--user is required")
+    if a.cmd in ("weak", "probe") and not a.subject:
+        ap.error("--subject is required")
     if a.cmd == "load":
         load(a.repo, a.db)
     elif a.cmd == "report":
         report(a.user, a.repo, a.db, a.json)
     elif a.cmd == "next":
         next_deck(a.user, a.n, a.repo, a.db)
+    elif a.cmd == "weak":
+        weak(a.user, a.subject, a.repo, a.db, as_json=a.json)
+    elif a.cmd == "probe":
+        probe(a.user, a.subject, a.minutes, a.repo, a.db)
     else:
         sys.exit(selftest(a.repo))
