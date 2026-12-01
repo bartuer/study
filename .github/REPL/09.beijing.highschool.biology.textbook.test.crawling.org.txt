@@ -301,7 +301,14 @@
   - [ ] F.2 Goal G1-G5 test tools all green; fix.archive note with counts (sources, items, answer provenance mix,
         tag agreement, OCR pages/min).
     :test_tool: =python3 bin/mastery.py probe --user _selftest --subject biology --minutes 30= -> item ids, quality >=
-      0.8, time sum <= 30 min, targeting the selftest's weak points; simulate finds 3/3 weak points in <= 3 probes.
+      0.8, time sum <= 30 min, targeting the selftest's weak points; simulate finds 3/3 weak points in <= 4 probes.
+    :decision: (orch c16_chhk_lark, 2026-12-01T19:10Z, hitl topic 20261201T185614Z-832e24 option (a)) Biology gate is
+      <= 4 probes of 30 min, not 3.  MEASURED on hskb 1d907bf, 20 seeds: 3 probes 17/20 (seeds 4, 13, 18 found at probe
+      4), 4 probes 20/20, minutes used <= 119.5 of 120.  The bound is the bank's time shape: covering every testable point
+      once costs >= 85.2 of the 90 min (exact set cover, fix.archive/38), so 3 probes cannot reach every seed.  The 3-probe
+      target was the plan author's test, not an owner ruling.
+    :rejected: (b) a seed-percentage gate -- hides which weak point is missed.  (c) per-type time_s rule -- a real
+      improvement for later (shorter textbook items), but it changes item data to fit a test; not a gate fix.
 
 * Owner review gate
   - [X] R.1 :interrupt_TAKEN_AND_CLOSED: owner reviews plans 06-11 (owner 16:00Z: "I will check the plan before kick start the parallel
