@@ -28,6 +28,8 @@ import subprocess
 import sys
 import tempfile
 import time
+import os
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -35,6 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 KB = ROOT / "kb"
 BASE = "https://token-plan.cn-beijing.maas.aliyuncs.com"
 MODEL = "qwen4-max"
+FRESH = False   # --fresh: ignore a cached ocr/<source>/.../split.json
 
 
 def key():
@@ -42,21 +45,50 @@ def key():
     return L[L.index("key:") + 1]
 
 
-def chat(content, model=MODEL, js=True, timeout=900, tries=3):
-    body = {"model": model, "messages": [{"role": "user", "content": content}]}
-    if js:
-        body["response_format"] = {"type": "json_object"}
+LSERVER = os.environ.get("KB_LSERVER", "http://127.0.0.1:11434/v1/chat/completions")
+LMODEL = os.environ.get("KB_LMODEL", "gpt-6.1-sol")
+_route = {"to": os.environ.get("KB_LLM", "ali")}   # ali (Token Plan qwen4-max) | lserver (fleet gpt-6.1-sol)
+
+
+def _post(url, body, hdr, timeout):
+    rq = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json", **hdr})
+    with urllib.request.urlopen(rq, timeout=timeout) as r:
+        return json.loads(r.read())["choices"][0]["message"]["content"]
+
+
+def chat(content, model=MODEL, js=True, timeout=900, tries=5):
+    """one model call; the Token Plan quota running out (429 insufficient_quota) switches the rest of the run to
+    the fleet lserver (plan 06-11 Dependencies: lserver gpt-6.1-sol or qwen) -- model used lands in MODEL_USED"""
+    err = None
     for i in range(tries):
         try:
-            rq = urllib.request.Request(BASE + "/compatible-mode/v1/chat/completions", json.dumps(body).encode(),
-                                        {"Authorization": "Bearer " + key(), "Content-Type": "application/json"})
-            with urllib.request.urlopen(rq, timeout=timeout) as r:
-                txt = json.loads(r.read())["choices"][0]["message"]["content"]
+            if _route["to"] == "lserver":
+                body = {"model": LMODEL, "messages": [{"role": "user", "content": content}]}
+                if js:
+                    body["response_format"] = {"type": "json_object"}
+                txt = _post(LSERVER, body, {"Authorization": "Bearer x"}, timeout)
+                MODEL_USED.add(LMODEL)
+            else:
+                body = {"model": model, "messages": [{"role": "user", "content": content}]}
+                if js:
+                    body["response_format"] = {"type": "json_object"}
+                txt = _post(BASE + "/compatible-mode/v1/chat/completions", body, {"Authorization": "Bearer " + key()}, timeout)
+                MODEL_USED.add(model)
             return json.loads(re.search(r"\{.*\}", txt, re.S).group(0)) if js else txt
+        except urllib.error.HTTPError as e:
+            err = e
+            if e.code == 429 and _route["to"] == "ali" and b"insufficient_quota" in e.read():
+                print("  Token Plan quota exhausted -> lserver " + LMODEL, file=sys.stderr)
+                _route["to"] = "lserver"
+                continue
+            time.sleep(15 * (i + 1))   # 429 backoff
         except Exception as e:  # noqa: BLE001 -- retry transport and JSON errors alike
             err = e
-            time.sleep(5 * (i + 1))
+            time.sleep(15 * (i + 1))
     raise SystemExit(f"model call failed: {err}")
+
+
+MODEL_USED = set()
 
 
 def ocr_files(subject, source):
@@ -119,6 +151,37 @@ answers: copy them only from the answer key text.
 """
 
 
+SCI_PROMPT = """You split a Beijing gaokao exam paper (OCR markdown below) into {subject} question items for a question
+bank.  {scope}  COPY text exactly as it appears (fix nothing except joining lines broken by the OCR); keep LaTeX
+($...$) as given; never translate or paraphrase.  Return JSON:
+{{"paper": {{"minutes": <exam minutes for {subject} alone: 90 for a {subject}-only paper; for a combined science paper
+   use 150 x {subject} points / 300>, "points": <{subject} points: 100 for a {subject}-only paper, else the sum of the
+   {subject} item scores>}},
+ "passages": [{{"pid": "p1", "title": "<question number>", "text": "<the shared stem of a multi-part question: the
+   material, experiment description, figure/table captions, up to the first sub-question>"}}],
+ "items": [{{"q": "<question number as printed; a sub-question of a multi-part question is <n>.<k>, e.g. 18.2 for (2)
+     of question 18>",
+   "section": "choice|non-choice",
+   "type": "choice|blank|open",
+   "stem": "<a choice question: its full question text; a sub-question: only its own text (the shared part is the
+     passage)>",
+   "choices": ["A. ...", "B. ..."],
+   "passage": "<pid of the shared stem or null>",
+   "answer": "<the official answer from the answer key text when present; empty string when no key is given>",
+   "score": <points of this item when printed for it (a choice question: the per-question points), else null>,
+   "q_points": <points of the whole numbered question as printed in its header, e.g. 12 when the header prints 12 points; null if none>,
+   "figure": <true when the item or its shared stem refers to a figure / chart / table image>}}]}}
+Every numbered {subject} question must be covered: a choice question is one item; a multi-part non-choice question is
+one passage + one item per sub-question (a question with no sub-parts is one item).  Do not invent answers: copy them
+only from the answer key text.
+{key_note}
+=== PAPER ===
+{md}
+"""
+SCI_SCOPE = {"biology": "The paper may be a combined science paper (physics + chemistry + biology, 2016-2019): extract "
+             "ONLY the biology questions (in Beijing combined science usually questions 1-5 and 29-31); skip the others."}
+
+
 def split_paper(subject, source, key_source=None, year=None):
     md_paths, cl = ocr_files(subject, source)
     md = "\n\n".join(p.read_text() for p in md_paths)
@@ -133,9 +196,15 @@ def split_paper(subject, source, key_source=None, year=None):
                 ["pdftotext", str(kraw), "-"], capture_output=True, text=True).stdout
     note = ("The answer key is a separate document, given after the paper as === KEY ===." if key_md else
             "The answer key, when present, is inside the paper text (usually at the end).")
-    prompt = PAPER_PROMPT.format(subject=subject, key_note=note, md=md) + (f"\n=== KEY ===\n{key_md}" if key_md else "")
+    tmpl = PAPER_PROMPT if subject in ("english", "chinese") else SCI_PROMPT
+    prompt = tmpl.format(subject=subject, key_note=note, md=md, scope=SCI_SCOPE.get(subject, "")) + (f"\n=== KEY ===\n{key_md}" if key_md else "")
     t0 = time.time()
-    out = chat(prompt)
+    raw = md_paths[0].parent / "split.json"     # the model's split, kept so write_items can be re-run without a call
+    if raw.exists() and not FRESH:
+        out = json.loads(raw.read_text())
+    else:
+        out = chat(prompt)
+        raw.write_text(json.dumps(out, ensure_ascii=False, indent=1))
     write_items(subject, source, out, md, cl, year, time.time() - t0, md_paths[0].parent)
     return out
 
@@ -169,6 +238,40 @@ def page_of(text, cl):
     return best if best and sum(x in pages[best] for x in g) >= max(2, len(g) // 3) else None
 
 
+def _anchor(md, text, start=0):
+    """offset of text in md: the longest of its first 30/15/8 chars found at or after start, else -1"""
+    t = re.sub(r"\s+", " ", text or "").strip()
+    for k in (30, 15, 8):
+        if len(t) >= k:
+            i = md.find(t[:k], start)
+            if i >= 0:
+                return i
+    return -1
+
+
+def fig_span(it, stem, passages, pids, md, all_items, imgs, subject):
+    """science papers: the crops whose markdown link lies between this item's text (or its shared stem) and the next
+    item's text -- a compact paper puts several figures per page, so a fixed window over-assigns"""
+    mdn = re.sub(r"[ \t]+", " ", md)
+    ptxt = next((x["text"] for x in passages if x["id"] == pids.get(it.get("passage"))), "")
+    starts = [i for i in (_anchor(mdn, ptxt), _anchor(mdn, stem)) if i >= 0]
+    if not starts:
+        return []
+    a = min(starts)
+    b0 = max(starts)
+    nxt = [_anchor(mdn, x.get("stem", ""), b0 + 10) for x in all_items if x is not it] + \
+          [_anchor(mdn, x.get("text", ""), b0 + 10) for x in passages if x["text"] != ptxt]
+    nxt = [i for i in nxt if i > b0]
+    qn = str(it.get("q", "")).split(".")[0]
+    for m in re.finditer(r"\n\s*#?\s*(\d{1,2})\s*[.．、]", mdn[b0 + 10:]):   # next printed question number
+        if m.group(1) != qn:
+            nxt.append(b0 + 10 + m.start())
+            break
+    b = min(nxt) if nxt else len(mdn)
+    seg = mdn[a:b]
+    return [str(p.relative_to(KB / subject)) for p in imgs if f"images/{p.name}" in seg]
+
+
 def write_items(subject, source, out, md, cl, year, secs, ocr_dir):
     hay = grams(md)
     src_rows = {json.loads(l)["id"]: json.loads(l) for l in (KB / subject / "sources.jsonl").read_text().splitlines() if l.strip()}
@@ -191,12 +294,14 @@ def write_items(subject, source, out, md, cl, year, secs, ocr_dir):
         segs = [x for x in segs if x] or [f"x{len(items) + 1}"]
         if len(segs) == 1:   # exam paper: q21 / w1
             iid = f"{subject}.{short}.q{segs[0]}" if segs[0][0].isdigit() else f"{subject}.{short}.{segs[0]}"
+        elif source.startswith("bjgk-"):   # exam paper sub-question: q18.2 (plan 06 Context id example)
+            iid = f"{subject}.{short}.q" + ".".join(segs)
         else:                # textbook exercise: u<unit>.<section>.<n>
             iid = f"{subject}.{short}.u" + ".".join(segs)
         if iid in seen:
             iid += f"-{len(items)}"
         seen.add(iid)
-        cur = re.compile(r"(?<!\\)\$(?=\s?(?:\d|_{2,}))")   # a price, not TeX: escape for MathJax
+        cur = re.compile(r"(?<!\\)\$(?=\s?(?:\d|_{2,}))" if subject == "english" else r"(?!)")   # English: a price, not TeX
         stem = cur.sub(r"\\$", it.get("stem") or "")
         choices = [cur.sub(r"\\$", c) for c in (it.get("choices") or []) if c]
         fid = min([coverage(stem, hay)] + [coverage(c, hay) for c in choices if len(fold(c)) >= 4])
@@ -208,6 +313,10 @@ def write_items(subject, source, out, md, cl, year, secs, ocr_dir):
             ans = "pending"
             tags.append("answer-pending")
         score = float(it.get("score") or 0) or None
+        if score is None and it.get("q_points") and "." in str(it.get("q", "")):   # per-part points not printed
+            nsub = sum(1 for x in out.get("items", []) if str(x.get("q", "")).split(".")[0] == str(it["q"]).split(".")[0])
+            score = round(float(it["q_points"]) / max(1, nsub), 2)
+            tags.append("score-split")
         typ = it.get("type") if it.get("type") in ("choice", "blank", "open", "essay", "listening") else "open"
         if it.get("section") == "listening":
             typ = "listening"
@@ -221,7 +330,9 @@ def write_items(subject, source, out, md, cl, year, secs, ocr_dir):
                "page": page_of(stem, cl), "passage": pids.get(it.get("passage")), "year": year,
                "region": srow.get("region") or "beijing", "section": it.get("section"),
                "fidelity": round(fid, 3), "tags": tags}
-        if it.get("figure") and imgs:
+        if it.get("figure") and imgs and subject not in ("english", "chinese"):
+            row["figures"] = fig_span(it, stem, passages, pids, md, out.get("items", []), imgs, subject)
+        elif it.get("figure") and imgs:
             row["figures"] = [str(p.relative_to(KB / subject)) for p in imgs if f"images/{p.name}" in
                               md[max(0, md.find(stem[:40]) - 3000): md.find(stem[:40]) + 6000]] if stem[:40] in md else []
         items.append({k: v for k, v in row.items() if v is not None})
@@ -235,7 +346,7 @@ def write_items(subject, source, out, md, cl, year, secs, ocr_dir):
         old = [json.loads(l) for l in pf.read_text().splitlines() if l.strip()] if pf.exists() else []
         old = [p for p in old if p["source"] != source] + passages
         pf.write_text("".join(json.dumps(p, ensure_ascii=False) + "\n" for p in old), encoding="utf-8")
-    nums = sorted(int(m.group(1)) for r in items for m in [re.search(r"\.q(\d+)$", r["id"])] if m)
+    nums = sorted({int(m.group(1)) for r in items for m in [re.search(r"\.q(\d+)(?:\.\d+)?$", r["id"])] if m})
     gaps = [n for n in range(1, (nums[-1] if nums else 0) + 1) if n not in nums]
     rev = sum("needs_review" in r["tags"] for r in items)
     pend = sum("answer-pending" in r["tags"] for r in items)
@@ -249,7 +360,8 @@ rewrite, answer a question, write).  Skip reading texts themselves, discussion w
 and teacher notes.  COPY text exactly; never paraphrase.  Return JSON:
 {{"passages": [{{"pid": "p1", "title": "...", "text": "<text an exercise refers to, only when short (< 400 words)
    and needed to answer>"}}],
- "items": [{{"q": "<unit>.<section-or-page>.<exercise number>, e.g. 2.reading.3", "unit": "<unit number>",
+ "items": [{{"q": "<unit-or-chapter>.<section-or-page>.<exercise number>, e.g. 2.reading.3 or 3.2.1 (chapter 3, section
+   2, exercise 1; chapter review exercises use review as the section)", "unit": "<unit or chapter number>",
    "type": "choice|blank|open|essay", "stem": "...", "choices": ["A. ..."], "passage": "<pid or null>",
    "answer": "<only when the book prints it, else empty>", "figure": <true|false>}}]}}
 === CHUNK ===
@@ -261,7 +373,7 @@ def split_book(subject, source, chunk_chars=60000):
     md_paths, cl = ocr_files(subject, source)
     md = "\n\n".join(p.read_text() for p in md_paths)
     srow = {json.loads(l)["id"]: json.loads(l) for l in (KB / subject / "sources.jsonl").read_text().splitlines() if l.strip()}[source]
-    parts = re.split(r"(?m)^(?=# .*(?:Unit|UNIT|单元)\s*\d)", md)
+    parts = re.split(r"(?m)^(?=# .*(?:Unit|UNIT|单元|第\s*\d+\s*章)\s*\d?)", md)
     chunks, cur = [], ""
     for p in parts:
         if len(cur) + len(p) > chunk_chars and cur:
@@ -271,7 +383,7 @@ def split_book(subject, source, chunk_chars=60000):
         chunks.append(cur)
     allp, alli, t0 = [], [], time.time()
     from concurrent.futures import ThreadPoolExecutor
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(3) as ex:   # Token Plan 429 at 6 when other subjects run
         outs = list(ex.map(lambda c: chat(BOOK_PROMPT.format(subject=subject, title=srow.get("title"), md=c)), chunks))
     for ci, o in enumerate(outs):
         m = {}
@@ -298,23 +410,58 @@ def split_book(subject, source, chunk_chars=60000):
     f.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
 
 
+def tabular_html(q):
+    """GAOKAO-Bench keeps some tables as LaTeX tabular (MathJax cannot typeset it): -> an HTML table like MinerU's,
+    cells keep their inline TeX; \\multirow/\\multicolumn become rowspan/colspan, array line breaks become spaces"""
+    def cell(c):
+        c = c.strip()
+        m = re.match(r"\\multicolumn\{(\d+)\}\{[^}]*\}\{(.*)\}$", c, re.S)
+        if m:
+            return f'<td colspan="{m.group(1)}">{cell(m.group(2))[4:-5]}</td>'
+        m = re.match(r"\\multirow(?:\[\w\])?\{(\d+)\}\{\*\}\{(.*)\}$", c, re.S)
+        if m:
+            return f'<td rowspan="{m.group(1)}">{cell(m.group(2))[4:-5]}</td>'
+        c = re.sub(r"\$\\begin\{array\}\{[^}]*\}(.*?)\\end\{array\}\$", lambda x: re.sub(r"\\text \{ ([^}]*) \}", r"\1", x.group(1)).replace("\\\\", " "), c, flags=re.S)
+        c = re.sub(r"\$\\begin\{array\}\{[^}]*\}", "", c).replace("\\end{array}$", "").replace("\\\\", " ")
+        c = re.sub(r"\\text \{ ([^}]*) \}", r"\1", c)
+        if c.count("$") % 2:   # a broken nesting in the db row (array opened inside a math run): math-wrap the head
+            c = "$" + c.lstrip() if not c.lstrip().startswith("$") else c.replace("$", "", 1)
+        if "$" not in c and re.search(r"\\(?:mathrm|circ)|\^\{", c):   # bare TeX left after unwrapping an array
+            c = "$" + c.strip() + "$"
+        return f"<td>{c}</td>"
+
+    def table(m):
+        rows = [r for r in re.split(r"\\\\\s*\\hline|\\hline", m.group(1)) if r.strip()]
+        return "<table>" + "".join("<tr>" + "".join(cell(c) for c in re.split(r"(?<!\\)&", r)) + "</tr>" for r in rows) + "</table>"
+    return re.sub(r"\\begin\{tabular\}\{[^}]*\}(.*?)\\end\{tabular\}", table, q, flags=re.S)
+
+
 def split_gkb(subject, source):
     d = KB / subject / "raw" / source
     rows, n = [], 0
+    mpp = 150 / 300 if subject in ("physics", "chemtry", "biology") else 120 / 150   # national science paper: 150 min / 300 pts
     for f in sorted(d.glob("*.json")):
         kind = f.stem.split("_", 2)[-1]
         for e in json.load(open(f))["example"]:
             n += 1
             ans = e.get("answer")
-            ans = " ".join(json.loads(ans.replace("'", '"'))) if isinstance(ans, str) and ans.startswith("[") else str(ans)
-            iid = f"{subject}.gkb.{e.get('year')}.{re.sub(r'[^a-z0-9]', '', kind.lower())[:12]}{e.get('index')}"
-            rows.append({"id": iid, "knowledge": [f"{subject}.K.0"], "time_s": round(120 * 60 * float(e.get("score") or 1) / 150, 1),
-                         "answer": ans or "pending", "stem": re.sub(r"(?<!\\)\$(?=\s?\d)", r"\\$", e.get("question", "")), "type": "choice" if "MCQ" in f.name else "open",
+            if isinstance(ans, list):
+                ans = "".join(map(str, ans)).strip()
+            elif isinstance(ans, str) and ans.startswith("["):
+                ans = " ".join(json.loads(ans.replace("'", '"')))
+            else:
+                ans = str(ans or "").strip()
+            pre = "gkmm" if source.startswith("gkmm") else "gkb"   # GAOKAO-MM ids must not collide with GAOKAO-Bench
+            iid = f"{subject}.{pre}.{e.get('year')}.{re.sub(r'[^a-z0-9]', '', kind.lower())[:12]}{e.get('index')}"
+            figs = [f"raw/{source}/img/{Path(x).name}" for x in e.get("picture") or [] if (d / "img" / Path(x).name).exists()]
+            rows.append({"id": iid, "knowledge": [f"{subject}.K.0"], "time_s": round(mpp * 60 * float(e.get("score") or 1), 1),
+                         "answer": ans or "pending", "stem": re.sub(r"(?<!\\)\$(?=\s?\d)", r"\\$", e.get("question", "")) if subject == "english" else tabular_html(e.get("question", "")), "type": "choice" if "MCQ" in f.name else "open",
                          "solutions": [{"src": "official", "text": e.get("analysis") or ans}] if ans else [],
                          "answer_src": "official", "score": float(e.get("score") or 0), "source": source,
                          "source_kind": "db", "source_rank": 5, "year": int(e["year"]) if str(e.get("year", "")).isdigit() else None,
                          "region": "national", "section": kind, "fidelity": 1.0,
-                         "tags": ["knowledge-pending", "national", str(e.get("category", "")).strip("（）() ")]})
+                         "tags": ["knowledge-pending", "national", str(e.get("category", "")).strip("（）() ")],
+                         **({"figures": figs} if figs else {})})
     seen = {}
     for r in rows:
         seen[r["id"]] = seen.get(r["id"], 0) + 1
@@ -377,12 +524,18 @@ def blind(subject, n=20, sources=None, seed=1):
             pass
         content = [{"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(b).decode()}} for b in imgs]
         content.append({"type": "text", "text": BLIND_PROMPT.format(rec=json.dumps(rec, ensure_ascii=False))})
-        r = chat(content)
+        try:
+            r = chat(content)
+        except SystemExit as e:   # a failed call is not a verdict: the item stays unchecked, a re-run retries it
+            print(f"SKIP {it['id']}: {e}")
+            return None
         return {"id": it["id"], "source": it["source"], "page": it["page"], "exact": bool(r.get("exact")),
                 "first_exact": bool(r.get("exact")),
-                "problems": r.get("problems", []), "model": MODEL, "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+                "problems": r.get("problems", []), "model": LMODEL if _route["to"] == "lserver" else MODEL, "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     with ThreadPoolExecutor(8) as ex:
         for r in ex.map(one, todo):
+            if r is None:
+                continue
             rows.append(r)
             print(("ok  " if r["exact"] else "MISS") + f" {r['id']} p{r['page']} {'; '.join(r['problems'])[:120]}")
     out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
@@ -408,7 +561,8 @@ def fix(subject, seed=1, review=False):
     srows = {json.loads(l)["id"]: json.loads(l) for l in (KB / subject / "sources.jsonl").read_text().splitlines() if l.strip()}
     bf = KB / subject / "blind.jsonl"
     rows = [json.loads(l) for l in bf.read_text().splitlines() if l.strip()]
-    miss = [r for r in rows if not r["exact"] and not r.get("fixed_tried")]
+    miss = [r for r in rows if not r["exact"] and (not r.get("fixed_tried") or
+                                                   any("call failed" in x for x in r.get("problems", [])))]
     if review:   # also every fidelity-gate needs_review item that the sample did not draw
         drawn = {r["id"] for r in rows}
         for f in sorted((KB / subject / "items").glob("*.jsonl")):
@@ -431,7 +585,10 @@ def fix(subject, seed=1, review=False):
         content = [{"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(page_png(pdf, p, 150)).decode()}} for p in pages]
         rec = {k: it.get(k) for k in ("stem", "choices") if it.get(k) is not None}
         content.append({"type": "text", "text": FIX_PROMPT.format(problems="; ".join(b["problems"]), rec=json.dumps(rec, ensure_ascii=False))})
-        r = chat(content)
+        try:
+            r = chat(content)
+        except SystemExit:
+            r = {"found": False}
         new = dict(it)
         if r.get("found"):
             new["stem"] = r.get("stem") or it.get("stem")
@@ -443,12 +600,15 @@ def fix(subject, seed=1, review=False):
         imgs = [page_png(pdf, new["page"])] + ([page_png(pdf, new["page"] + 1)] if new["page"] < npages else [])
         c2 = [{"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(x).decode()}} for x in imgs]
         c2.append({"type": "text", "text": BLIND_PROMPT.format(rec=json.dumps(rc, ensure_ascii=False))})
-        v = chat(c2)
+        try:
+            v = chat(c2)
+        except SystemExit as e:
+            v = {"exact": False, "problems": [f"re-check call failed: {e}"]}
         if not v.get("exact") and "needs_review" not in new["tags"]:
             new["tags"].append("needs_review")
         return b, new, bool(v.get("exact")), v.get("problems", [])
 
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(4) as ex:   # 8 hits the Token Plan 429 limit on vision calls
         res = list(ex.map(one, miss))
     import fcntl
     for b, new, ok, probs in res:
@@ -462,7 +622,7 @@ def fix(subject, seed=1, review=False):
         if b.get("review"):
             print(("review FIXED " if ok else "review STILL ") + f"{b['id']} {'; '.join(probs)[:120]}")
             continue
-        b.update({"first_exact": b.get("first_exact", False), "first_problems": b["problems"], "exact": ok,
+        b.update({"first_exact": b.get("first_exact", False), "first_problems": b.get("first_problems", b["problems"]), "exact": ok,
                   "problems": probs, "fixed_tried": True, "page": new["page"]})
         print(("FIXED " if ok else "REVIEW") + f" {b['id']} {'; '.join(probs)[:120]}")
     rows = [r for r in rows]   # review-only rows are not part of the blind sample
@@ -521,7 +681,11 @@ def reread(subject, sources, per_call=12):
             content = [{"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(page_png(pdf, x, 150)).decode()}} for x in pages]
             recs = [{"id": it["id"], "stem": it.get("stem", ""), "choices": it.get("choices", [])} for it in g]
             content.append({"type": "text", "text": PAGE_PROMPT.format(recs=json.dumps(recs, ensure_ascii=False))})
-            return chat(content).get("items", [])
+            try:
+                return chat(content).get("items", [])
+            except SystemExit as e:   # one bad page group keeps its OCR text; the blind check still samples it
+                print(f"  {src} p{p}: re-read failed ({e}); {len(g)} items keep OCR text")
+                return []
         with ThreadPoolExecutor(8) as ex:
             outs = [x for r in ex.map(one, jobs) for x in r]
         by = {o.get("id"): o for o in outs if o.get("found")}
@@ -546,7 +710,9 @@ if __name__ == "__main__":
     ap.add_argument("source", nargs="?")
     ap.add_argument("--key"); ap.add_argument("--year", type=int); ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--sources"); ap.add_argument("--review", action="store_true")
+    ap.add_argument("--fresh", action="store_true", help="re-call the model even when split.json is cached")
     a = ap.parse_args()
+    FRESH = a.fresh
     if a.cmd == "paper":
         split_paper(a.subject, a.source, a.key, a.year)
     elif a.cmd == "book":
