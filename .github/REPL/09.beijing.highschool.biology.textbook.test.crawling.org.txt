@@ -235,9 +235,12 @@
       0.8, time sum <= 30 min, targeting the selftest's weak points; simulate finds 3/3 weak points in <= 3 probes.
 
 * Owner review gate
-  - [ ] R.1 :interrupt: owner reviews plans 06-11 (owner 16:00Z: "I will check the plan before kick start the parallel
+  - [X] R.1 :interrupt_TAKEN_AND_CLOSED: owner reviews plans 06-11 (owner 16:00Z: "I will check the plan before kick start the parallel
         download, answer finding and OCR scan").  After the ruling: =room -c topic plan .github/REPL/09.*.org.txt=
         for 06 first; once 06 Phase A is DONE, 07-11 together (5 trees in parallel, one per subject).
+    :USER_VERBATIM_2026-12-01T08:12:43Z: (translated from Chinese) "Start running 07 to 11 now, crawl the hskb files."
+      -> 08:14Z c16_chhk_lark posts 06 to room topic first (07-11 depend on 06 Phase A: the hskb repo, schema, bin/kb.py),
+      then 07-11 together as soon as 06 Phase A is DONE.
     :USER_VERBATIM_2026-11-30T16:13Z: "1: https://github.com/bartuer/hskb.git  2: 10 years" -- (1) kb location and
       (2) year range are settled (Context :decision:, years 2016-2025 (10 years)).
     :USER_VERBATIM_2026-11-30T16:14Z: "3. official answer as AI written answer pairwise, we encourage multiple solution"
