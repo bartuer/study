@@ -379,6 +379,19 @@ def weak(user, subject, repo=REPO, db=None, k=10, as_json=False):
     return rows
 
 
+def rel_weight(know, floor=.5, cap=2.0):
+    """probe weight per point = exam weight relative to the mean leaf weight, clipped to [floor, cap]; 1.0 for every
+    point when no weight is set.  kb_weight.py writes weights as score shares (sum 1, ~0.01 each) -- used raw they
+    scaled the information score 100x down next to unweighted points (MEASURED: simulate biology 4 probes 20/20 ->
+    7/20 the moment weights were filled); a 0-weight point (never on a Beijing paper) still gets `floor`."""
+    w = {k["id"]: k.get("weight") for k in know}
+    vals = [v for v in w.values() if v]
+    if not vals:
+        return {k: 1.0 for k in w}
+    mean = sum(vals) / len(vals)
+    return {k: min(max((v or 0) / mean, floor), cap) for k, v in w.items()}
+
+
 def kb_model(user, subject, repo=REPO, db=None):
     """The user's PointModel over a subject's knowledge points, refit on every kb attempt (yqe events + unsynced
     lab/attempts); returns (model, items, by id, weight, seen item ids)."""
@@ -388,7 +401,7 @@ def kb_model(user, subject, repo=REPO, db=None):
     con = load(repo, db or ":memory:", quiet=True)
     for card, outcome in kb_attempts(con, user, byid):
         it = byid[card]; seen.add(card); m.update(it["knowledge"], it.get("difficulty"), outcome == "right")
-    weight = {k_["id"]: (k_.get("weight") or 1.0) for k_ in know}
+    weight = rel_weight(know)
     return m, items, byid, weight, seen
 
 

@@ -454,7 +454,7 @@ def simulate_real(subject, weak_n=3, minutes=30, probes=3, seed=1, runs=20, held
     asked and the minutes used."""
     sys.path.insert(0, str(ROOT / "bin")); import mastery as M  # noqa: E402
     know = read_knowledge(subject)
-    P = [k["id"] for k in know]; weight = {k["id"]: (k.get("weight") or 1.0) for k in know}
+    P = [k["id"] for k in know]; weight = M.rel_weight(know)
     items = [it for it in read_items(subject) if (it.get("quality") or 0) >= .8 and it.get("knowledge") and it.get("time_s")
              and all(x in weight for x in it["knowledge"])]
     good = {}
