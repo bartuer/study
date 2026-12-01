@@ -73,6 +73,8 @@ def check(subject, parts=("knowledge", "sources", "items", "answers"), kb=None, 
         if r.get("id") in know:
             errs.append(f"{subject}/knowledge.jsonl:{n}: duplicate id {r['id']}")
         know[r.get("id")] = r
+    if "knowledge" in parts:
+        errs += check_knowledge(subject, base, know, quiet)
     if "sources" in parts:
         seen = set()
         for n, r in jsonl(base / "sources.jsonl"):
@@ -111,6 +113,58 @@ def check(subject, parts=("knowledge", "sources", "items", "answers"), kb=None, 
         errs += render_check([r for r in read_items(subject, kb) if r.get("stem")])
     if not quiet:
         print(f"kb check {subject}: {len(errs)} problem(s)" + "".join(f"\n  {e}" for e in errs[:30]))
+    return errs
+
+
+def check_knowledge(subject, base, know, quiet=False):
+    """Phase B gate: the tree has no orphan ids (parent / prereq / textbook ids exist), every leaf point has a level,
+    every textbook section (textbooks.jsonl) maps to >= 1 existing point; prints the counts."""
+    errs = []
+    if not know:
+        return [f"{subject}/knowledge.jsonl: empty or missing"]
+    kids = {r.get("parent") for r in know.values()}
+    leaves = [i for i in know if i not in kids]
+    for i, r in know.items():
+        if r.get("parent") is not None and r["parent"] not in know:
+            errs.append(f"{subject}: orphan {i}: parent {r['parent']} missing")
+        for q in r.get("prereq") or []:
+            if q not in know:
+                errs.append(f"{subject}: orphan prereq {q} of {i}")
+            elif q == i:
+                errs.append(f"{subject}: {i} lists itself as prereq")
+    for i in leaves:
+        if not know[i].get("level"):
+            errs.append(f"{subject}: point {i} has no level")
+    secs = [r for _, r in jsonl(base / "textbooks.jsonl")]
+    if not secs:
+        errs.append(f"{subject}/textbooks.jsonl: no textbook sections")
+    seen, mapped = set(), set()
+    for s in secs:
+        key = (s.get("edition"), s.get("book"), s.get("section"))
+        name = "/".join(map(str, key))
+        if key in seen:
+            errs.append(f"{subject}: duplicate textbook section {name}")
+        seen.add(key)
+        ks = s.get("knowledge") or []
+        if not ks:
+            errs.append(f"{subject}: section {name} not mapped to any point")
+        for k in ks:
+            if k not in know:
+                errs.append(f"{subject}: section {name} maps to unknown point {k}")
+            elif k not in leaves:
+                errs.append(f"{subject}: section {name} maps to {k}, not a leaf point")
+            mapped.add(k)
+    unmapped = [i for i in leaves if i not in mapped]
+    if not quiet:
+        eds = sorted({s.get("edition") for s in secs})
+        per_ed = ", ".join("%s %d" % (e, sum(s.get("edition") == e for s in secs)) for e in eds)
+        print(f"kb knowledge {subject}: {len(leaves)} points, {len(know) - len(leaves)} modules/units, {len(secs)} sections "
+              f"({per_ed}), "
+              f"{sum(1 for i in leaves if know[i].get('level'))}/{len(leaves)} with level, "
+              f"{sum(1 for i in leaves if know[i].get('exam_level'))} examined, "
+              f"{sum(1 for i in leaves if know[i].get('weight') is not None)} with weight, "
+              f"{sum(len(know[i].get('prereq') or []) for i in leaves)} prereq edges, "
+              f"{len(unmapped)} points with no section" + (f" ({', '.join(unmapped[:8])})" if unmapped else ""))
     return errs
 
 
@@ -211,6 +265,8 @@ def sample_kb(tmp):
         (tmp / s / "knowledge.jsonl").write_text("".join(json.dumps(k, ensure_ascii=False) + "\n" for k in [
             {"id": f"{s}.K.1", "name": "module 1", "parent": None, "level": "understand"},
             {"id": f"{s}.K.1.1", "name": "point 1.1", "parent": f"{s}.K.1", "level": "master", "weight": .2}]))
+        (tmp / s / "textbooks.jsonl").write_text(json.dumps({"edition": "pep-a", "book": "bx1", "chapter": "1", "section": "1.1",
+                                                             "title": "section 1.1", "knowledge": [f"{s}.K.1.1"]}) + "\n")
         items = [{"id": f"{s}.bjgk.2024.q1", "knowledge": [f"{s}.K.1.1"], "time_s": 240, "answer": "A",
                   "stem": "Let $f(x)=x^2+\\frac{1}{x}$, find $f'(1)$.", "type": "choice", "choices": ["A 1", "B 2"],
                   "solutions": [{"src": "official", "text": "f'(x)=2x-1/x^2, f'(1)=1"}], "difficulty": .4, "quality": .9},
@@ -239,6 +295,15 @@ def selftest():
     dup = check("math", kb=tmp, quiet=True)
     res["duplicate id rejected"] = any("duplicate id math.bjgk.2024.q1" in e for e in dup)
     (tmp / "math" / "items" / "dup.jsonl").unlink()
+    # knowledge gate: an orphan parent, a point without level, an unmapped section are all reported
+    kpath, tpath = tmp / "math" / "knowledge.jsonl", tmp / "math" / "textbooks.jsonl"
+    k0, t0 = kpath.read_text(), tpath.read_text()
+    kpath.write_text(k0 + json.dumps({"id": "math.K.2.1", "name": "x", "parent": "math.K.2"}) + "\n")
+    tpath.write_text(t0 + json.dumps({"edition": "pep-a", "book": "bx1", "section": "1.2", "knowledge": []}) + "\n")
+    kb_bad = check("math", ("knowledge",), kb=tmp, quiet=True)
+    res["knowledge gate: orphan, no level, unmapped section"] = (any("orphan math.K.2.1" in e for e in kb_bad)
+        and any("no level" in e for e in kb_bad) and any("not mapped" in e for e in kb_bad))
+    kpath.write_text(k0); tpath.write_text(t0)
     res["new-id never reuses an id"] = new_id("math", "bjgk", 2024, "q1", tmp) == "math.bjgk.2024.q1-2"
     # LFS check: a source pointing at an untracked pdf is reported
     (tmp / "math" / "raw" / "bjgk-2024").mkdir(parents=True)
