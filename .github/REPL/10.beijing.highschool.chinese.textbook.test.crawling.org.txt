@@ -95,6 +95,8 @@
    :note: MEASURED 16:14Z: hskb is PUBLIC (api.github.com 200 unauthenticated, private=false) and empty.  Textbook,
      5-3 and exam PDFs pushed there are world-readable; making it private is a one-click owner setting and changes
      nothing in this plan.  GitHub LFS has a storage + monthly bandwidth quota -- A.1 records the account's quota.
+   :decision: hskb stays PUBLIC (owner ruling; the flag above is closed, no visibility change).
+     :USER_VERBATIM_2026-12-01T00:06:54Z: (translated from Chinese) "hskb does not need to be private"
    :rejected: new private ADO repo -- superseded by the owner's ruling.
    :rejected: kb inside yqe -- mixes static content (large LFS, shared by every student) with per-student data.
 ** Layout per subject (=kb/chinese/=)
