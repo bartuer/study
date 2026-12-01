@@ -9,6 +9,7 @@ import json
 import os
 import urllib.error
 import urllib.request
+from urllib.parse import parse_qs
 from pathlib import Path
 import re
 import sys
@@ -22,6 +23,7 @@ REPORT_LOCK = threading.Lock()
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
 from record import validate_event  # noqa: E402  (plan 05 B.2: one schema for page events and yqe)
 
+YQE = os.environ.get("YQE_REPO", "/workspace/yqe")
 HW2TEX_URL = os.environ.get("HW2TEX_URL", "http://127.0.0.1:8089/hw2tex")
 HW2TEX_MAX = 8 * 1024 * 1024
 
@@ -50,8 +52,48 @@ class Handler(SimpleHTTPRequestHandler):
         super().end_headers()
 
     def send_head(self):
+        if urlsplit(self.path).path == "/progress":
+            return self.get_progress()
         f = self._send_head()
         return f
+
+    # owner 12-01 02:26Z (translated): "in the list, besides the word count, mark the words answered right in green and
+    # wrong in red; ... every record, from WeChat, Lark, iPhone, iPad, anywhere, goes into one backend DuckDB".
+    # GET /progress?u=<user> -> {decks: {<deck file>: {right: [...], wrong: [...]}}}: DuckDB over every event of that user
+    # (the private yqe repo events/<user>/*.jsonl + the not yet synced lab/attempts/*.jsonl), deduplicated by id; a word's
+    # state = the outcome of its LATEST finished attempt (answer right -> right; a wrong tap / timeout / skip -> wrong).
+    # ~0.1 s; no row content leaves the box except the user's own word lists.
+    def get_progress(self):
+        import glob
+        user = parse_qs(urlsplit(self.path).query).get("u", [""])[0]
+        if not re.match(r"^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$", user):
+            self.send_error(400); return None
+        root = Path(__file__).resolve().parents[1]
+        files = sorted(glob.glob(str(root / "lab/attempts/*.jsonl")) + glob.glob(os.path.join(YQE, "events", user, "*.jsonl")))
+        out = {"user": user, "decks": {}}
+        if files:
+            import duckdb
+            con = duckdb.connect()
+            q = """WITH e AS (SELECT DISTINCT ON (id) id, ts, "user", deck, card, event, outcome
+                              FROM read_json(?, format='newline_delimited', union_by_name=true, ignore_errors=true,
+                                             columns={'id':'VARCHAR','ts':'VARCHAR','user':'VARCHAR','deck':'VARCHAR','card':'VARCHAR',
+                                                      'event':'VARCHAR','outcome':'VARCHAR'})
+                              WHERE "user" = ? AND card IS NOT NULL AND event IN ('answer','reveal','skip','tap')),
+                        f AS (SELECT deck, card, CASE WHEN event = 'answer' AND outcome = 'right' THEN 'right' ELSE 'wrong' END AS st,
+                                     row_number() OVER (PARTITION BY deck, card ORDER BY ts DESC,
+                                                        CASE WHEN event = 'tap' THEN 1 ELSE 0 END) AS rn
+                              FROM e)
+                   SELECT deck, card, st FROM f WHERE rn = 1 ORDER BY deck, card"""
+            for deck, card, st in con.execute(q, [files, user]).fetchall():
+                out["decks"].setdefault(deck, {"right": [], "wrong": []})[st].append(card)
+        body = json.dumps(out, ensure_ascii=False).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        import io
+        return io.BytesIO(body)
 
     def _gzip_ok(self, ctype):
         return "gzip" in (self.headers.get("Accept-Encoding") or "") and ctype.startswith(self.GZIP_TYPES)

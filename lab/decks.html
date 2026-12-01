@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="boot.js"></script>
+<script src="who.js"></script>
 <title>卡片组 · 目录</title>
 <!-- share:begin (bin/pageicons.py; owner 11-30 02:02Z: a one-character icon per page for WeChat link cards) -->
 <meta property="og:title" content="卡片组 · 目录">
@@ -21,7 +22,6 @@
      Plan 05 A.3: the list is data/decks.json (bin/decks.py index) -- every one of the 3849 words in one deck, in stem-tree
      order; the icon names the deck's form (shapes = block figure, box = Kenney, brick = LEGO, image = 2D picture).  A deck
      whose page is not generated yet links its trial set when one exists, else shows greyed. -->
-<link rel="icon" type="image/png" href="icon/rootcards-180.png">
 <link rel="stylesheet" href="icons.css">
 <link rel="stylesheet" href="cards.css">
 <style>
@@ -35,6 +35,9 @@ a.set .n { font-weight: 700; font-size: 1.05rem; } a.set .c { color: var(--mute)
 a.set .w { color: var(--mute); font-size: .78rem; margin-top: .15rem; } a.set .w b { color: var(--accent); font-weight: 600; } a.set[hidden], h2[hidden] { display: none; }
 #none { color: var(--mute); font-size: .85rem; }
 a.set > .i { float: right; color: var(--mute); font-size: 1rem; margin-top: .2rem; } a.set.todo { opacity: .55; box-shadow: none; }
+/* owner 12-01 02:26Z: the words this user got right (green) and wrong (red), from the backend DuckDB (GET /progress) */
+a.set .pg { font-size: .8rem; margin-top: .2rem; line-height: 1.45; } a.set .pg .ok { color: #2f9e44; } a.set .pg .no { color: #e03131; }
+a.set .pg .k { color: var(--mute); margin-right: .25rem; } a.set .c .r { color: #2f9e44; } a.set .c .x { color: #e03131; }
 </style>
 <div id="wrap">
 <header><h1>卡片组 <span class="sub">· 187 套 · 3849 词</span></h1><a class="lk" href="index.html" aria-label="全部页面"><i class="i i-list"></i></a></header>
@@ -260,6 +263,24 @@ a.set > .i { float: right; color: var(--mute); font-size: 1rem; margin-top: .2re
   }
   q.addEventListener("focus", load, { once: true });
   q.addEventListener("input", function () { if (S) apply(); else load().then(apply); });
-  window.__decks = { sets: links.length };
+  // owner 12-01 02:26Z (translated): "in the list, besides the word count, mark the words done right and wrong in green
+  // and red".  One request, after the list is on screen: GET /progress?u=<user> (DuckDB over every record of this user,
+  // whichever app or device it came from).  Each deck the user has touched gets a count "n 词 · ✓a ✗b" and a line of
+  // green (right) and red (wrong) words.
+  function progress() {
+    var u = window.who && who.user; if (!u) return;
+    fetch("/progress?u=" + encodeURIComponent(u)).then(function (r) { return r.json(); }).then(function (P) {
+      var n = 0;
+      links.forEach(function (a) {
+        var d = P.decks[a.dataset.f]; if (!d) return; n++;
+        var c = a.querySelector(".c"), pg = a.querySelector(".pg") || a.appendChild(document.createElement("div")); pg.className = "pg"; pg.textContent = "";
+        c.innerHTML = c.textContent.replace(/ ·.*/, "") + ' · <span class="r">✓' + d.right.length + '</span> <span class="x">✗' + d.wrong.length + "</span>";
+        [["no", d.wrong], ["ok", d.right]].forEach(function (x) { x[1].forEach(function (w) { var s = document.createElement("span"); s.className = x[0]; s.textContent = w; pg.append(s, " "); }); });
+      });
+      window.__decks.progress = n;
+    }).catch(function () {});
+  }
+  window.__decks = { sets: links.length, progress: null };
+  if (document.readyState === "complete") progress(); else addEventListener("load", progress);
 })();
 </script>

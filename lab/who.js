@@ -63,11 +63,27 @@
         + '<button style="font:600 1rem system-ui;padding:.5rem 1.2rem;border-radius:999px;border:0;background:#0071e3;color:#fff">好</button></form>';
       sh.querySelector("form").onsubmit = e => { e.preventDefault(); const v = sh.querySelector("input").value.trim().toLowerCase().replace(/\s+/g, "_");
         if (!SAFE.test(v)) { sh.querySelector("input").style.borderColor = "#e03131"; return; }
-        user = v; ls("who.user", v); sh.remove(); };
+        user = v; ls("who.user", v); sh.remove(); carry(); };
       document.body.append(sh);
     }
     sh.querySelector("input").value = user || ""; setTimeout(() => sh.querySelector("input").focus(), 50);
   }
-  window.who = { get user() { return user; }, device, session, log, card, flush, ask };
+  // owner 12-01 02:26Z (translated): "we only keep the user's name in each browser's cache; scoring must be cross-
+  // platform: WeChat, Lark, iPhone, iPad, anywhere -- every record goes into one backend DuckDB".  Every record already
+  // goes to the one server on c16 (POST /attempt -> yqe -> bin/mastery.py), whatever the device; what differs per app is
+  // only the browser storage that remembers the NAME (WeChat, Lark and Safari each have their own).  So the name travels
+  // with the link: every same-site link on the page and the page's own address carry ?u=<name>, so a link copied or
+  // shared from any app opens as the same user everywhere, with no second question.
+  function carry() {
+    if (!user) return;
+    try {
+      const here = new URL(location.href);
+      if (here.searchParams.get("u") !== user) { here.searchParams.set("u", user); history.replaceState(history.state, "", here); }
+      document.querySelectorAll("a[href]").forEach(a => { const u = new URL(a.getAttribute("href"), location.href);
+        if (u.origin === location.origin && /\.html$|\/$/.test(u.pathname) && u.searchParams.get("u") !== user) { u.searchParams.set("u", user); a.href = u.href; } });
+    } catch {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", carry); else carry();
+  window.who = { get user() { return user; }, device, session, log, card, flush, ask, carry };
   if (!user) (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", ask) : ask());
 })();
