@@ -107,14 +107,48 @@ def check(subject, parts=("knowledge", "sources", "items", "answers"), kb=None, 
                     errs.append(f"{where}: duplicate id {i}")
                 ids.add(i)
                 for k in r.get("knowledge", []):
-                    if know and k not in know:
+                    if know and k not in know and "knowledge-pending" not in r.get("tags", []):
                         errs.append(f"{where}: unknown knowledge point {k}")
                 if "answers" in parts and (not str(r.get("answer", "")).strip() or not r.get("solutions")):
                     errs.append(f"{where}: no answer or no solution")
-    if render:
-        errs += render_check([r for r in read_items(subject, kb) if r.get("stem")])
+    if "items" in parts and (base / "items").exists():
+        errs += blind_gate(subject, base, quiet)
+    if render or list(parts) == ["items"]:   # --items alone = the Phase D gate, which includes the render check
+        rs = [r for r in read_items(subject, kb) if r.get("stem") and "$" in r["stem"] + "".join(r.get("choices", []))]
+        bad = render_check([{"id": r["id"], "stem": r["stem"] + " " + " ".join(r.get("choices", []))} for r in rs])
+        if not quiet:
+            print(f"render: {len(rs)} items with TeX, {len(bad)} errors")
+        errs += bad
     if not quiet:
         print(f"kb check {subject}: {len(errs)} problem(s)" + "".join(f"\n  {e}" for e in errs[:30]))
+    return errs
+
+
+def blind_gate(subject, base, quiet=False):
+    """Phase D gate (D.2): blind.jsonl (bin/kb_split.py blind / fix) covers every pdf source that has items, >= 95 %
+    of its checked items exact, and every remaining miss is tagged needs_review on the item."""
+    errs = []
+    items = {r["id"]: r for r in read_items(subject, base.parent)}
+    srcs = {json.loads(l)["id"]: json.loads(l) for l in (base / "sources.jsonl").read_text().splitlines() if l.strip()} \
+        if (base / "sources.jsonl").exists() else {}
+    bf = base / "blind.jsonl"
+    rows = [r for _, r in jsonl(bf)]
+    have = {r["source"] for r in rows}
+    need = {f.stem for f in (base / "items").glob("*.jsonl")
+            if srcs.get(f.stem, {}).get("kind") != "db" and str(srcs.get(f.stem, {}).get("path", "")).endswith(".pdf")}
+    for s in sorted(need - have):
+        errs.append(f"{subject}: blind check missing for source {s}")
+    for r in rows:
+        if not r["exact"] and "needs_review" not in items.get(r["id"], {}).get("tags", []):
+            errs.append(f"{subject}: blind miss {r['id']} neither fixed nor tagged needs_review")
+    n = len(rows); ok = sum(r["exact"] for r in rows); first = sum(r.get("first_exact", r["exact"]) for r in rows)
+    pct = 100 * ok / n if n else 0
+    if n and pct < 95:
+        errs.append(f"{subject}: blind check {pct:.1f} % < 95 %")
+    if not quiet and n:
+        print(f"blind check: {ok}/{n} exact = {pct:.1f} % (first pass {first}/{n} = {100 * first / n:.1f} %), "
+              f"{len(have & need)}/{len(need)} sources, {sum('needs_review' in r.get('tags', []) for r in items.values())} "
+              f"items needs_review")
     return errs
 
 
@@ -196,7 +230,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');
   await p.addScriptTag({ content: 'window.MathJax = { svg: { fontCache: "none" }, startup: { typeset: false } };' });
   await p.addScriptTag({ path: mj }); await p.waitForFunction(() => window.MathJax && MathJax.tex2svgPromise);
   const out = await p.evaluate(async stems => { const bad = [];
-    for (const [id, s] of stems) { const parts = [...s.matchAll(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$|\\\(([\s\S]+?)\\\)/g)].map(m => m[1] || m[2] || m[3]);
+    for (const [id, s] of stems) { const parts = [...s.matchAll(/(?<!\\)\$\$([\s\S]+?)(?<!\\)\$\$|(?<!\\)\$([^$]+?)(?<!\\)\$|\\\(([\s\S]+?)\\\)/g)].map(m => m[1] || m[2] || m[3]);
       for (const t of parts) { try { const n = await MathJax.tex2svgPromise(t, { display: false }); if (n.querySelector('[data-mjx-error], merror')) bad.push(id + ': ' + t.slice(0, 40)); } catch (e) { bad.push(id + ': ' + e.message); } } }
     return bad; }, stems);
   console.log(JSON.stringify(out)); await b.close();
