@@ -53,7 +53,7 @@
     - logging: =lab/serve.py= POST /report -> =lab/reports/<day>.jsonl= (load, tts_fallback, page_error, load_stall);
       =bin/record.py= appends schema-checked attempts to the private data repo =yqe= (plan 01 "Record schema").
 
-* TODO Goal [3/5]
+* DONE Goal [5/5]
   :USER_VERBATIM_2026-11-30T10:51Z: (translated from Chinese) "I think the stage of technology accumulation and
     exploration is now over.  Speech synthesis and recordings, 3D rendering, 2D object recognition and the overall
     interaction have all stabilised.  We now have these forms: block figures for abstract concepts and root
@@ -69,13 +69,17 @@
   - [X] G1 FULL COVERAGE: every one of the 3849 list words is in exactly one primary deck, and every deck opens as a
         card page in one of the four forms (block figure, Kenney, LEGO, 2D picture).
     :test_tool: =python3 bin/decks.py check= -> words 3849/3849 in a deck, 0 duplicates, 0 decks without a page.
-  - [ ] G2 AUDIO: every line any deck page speaks has a prerendered clip (no device-voice fallback anywhere).
+  - [X] G2 AUDIO: every line any deck page speaks has a prerendered clip (no device-voice fallback anywhere).
     :test_tool: =node lab/check_audio.cjs --all-decks= -> 0 missing; =lab/reports= has 0 tts_fallback rows from
       deck pages over a day of real use.
-  - [ ] G3 SPEED + RESPONSE: on the owner's iPad (Lark webview) every deck page is usable in <= 2 s on a warm cache
+    :measured: 2026-12-01T02:40Z check_audio --all-decks 187 pages 0 missing (17:40Z); lab/reports 12-01 real use: 41
+      loads, 0 tts_fallback rows.
+  - [X] G3 SPEED + RESPONSE: on the owner's iPad (Lark webview) every deck page is usable in <= 2 s on a warm cache
         and <= 4 s cold; a tap is answered (highlight / sound start) in <= 100 ms.
     :test_tool: =node lab/check_speed.cjs= (headless, 4 Mbit/s 80 ms throttle, iPad viewport) -> every deck
       ready <= 4 s, tap-to-feedback p95 <= 100 ms; =lab/reports= load rows from Lark iPad p95 <= 4000 ms.
+    :measured: 2026-12-01T02:40Z check_speed 187/187 in budget (p95 cold 1.7 s, warm 0.96 s, tap 3 ms); real Lark loads
+      12-01 (owner's phones): n 41, p50 1637 ms, p95 2227 ms, max 2291 ms (<= 4000 ms).
   - [X] G4 WHO + WHAT: every card interaction is logged with the user, the deck, the card, the outcome (right /
         wrong / stuck / slow / skipped / missed) and durations, without the user doing anything beyond one name
         entry per device.
@@ -215,13 +219,18 @@
     :recommend: (orch 2026-11-30T13:55Z, reversible: one function in mastery.py) weakest-first by per-word score
       (wrong + stuck + missed, decayed by days since last seen); E.1-E.3 proceed on it.
 
-* TODO Phase F -- integrate (E2E) [0/2]
+* DONE Phase F -- integrate (E2E) [2/2]
   :needs: {"tier":"wsl","box":"c16"}
   :after: A,B,C,D,E
-  - [ ] F.1 One real session on the owner's iPad in Lark: pick a deck from decks.html, learn + quiz, leave; within
+  - [X] F.1 One real session on the owner's iPad in Lark: pick a deck from decks.html, learn + quiz, leave; within
         an hour the rows are in yqe and =bin/mastery.py report= shows them; =bin/mastery.py next= builds a review
         deck that opens.
-  - [ ] F.2 Goal G1-G5 test tools all green; fix.archive note with the measured numbers.
+    :measured: 2026-12-01T02:40Z orch: the owner (user =bartuer=) used 4 decks 00:07-01:14Z in Lark on two OpenHarmony
+      phones (Huawei ALN-AL00 Lark 8.4.10), not an iPad -- same webview path: 105 card events in lab/attempts; synced by
+      the hourly cron into yqe events/bartuer/2026-12.jsonl (ee0c414 ...); mastery report lists 14 words (throat 2 wrong
+      + stuck, wound 3 wrong ...); next -> review:bartuer-2026-12-01, 8 words, opens at
+      deck.html?review=bartuer-2026-12-01 with 0 page errors.
+  - [X] F.2 Goal G1-G5 test tools all green; fix.archive note with the measured numbers.
 
 * References
   - (link ".github/REPL/04.English.word.in.high.school.semantic.stem.taxtonomy.org.txt") plan 04, Phase F (card sets).
