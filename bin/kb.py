@@ -188,11 +188,14 @@ def load(kb=None, db=None, quiet=False):
 
 
 def ocr(pdf, out=None):
-    """A.4: MinerU 2.5 pipeline backend (CPU) -> markdown + JSON + figure crops"""
+    """A.4: MinerU (2.7.6, pipeline backend, CPU) -> <out>/<name>/auto/<name>.md + images/ (figure crops) + JSON.
+    Install: uv venv -p 3.12 /workspace/mineru-venv; uv pip install "mineru[core]>=2.5,<3" --extra-index-url
+    https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match.  First run downloads ~2 GB of models."""
     out = Path(out or (Path(pdf).parent.parent.parent / "ocr" / Path(pdf).parent.name))
     out.mkdir(parents=True, exist_ok=True)
     exe = os.environ.get("MINERU") or ("/workspace/mineru-venv/bin/mineru" if Path("/workspace/mineru-venv/bin/mineru").exists() else "mineru")
-    r = subprocess.run([exe, "-p", str(pdf), "-o", str(out), "-b", "pipeline", "-d", "cpu"], text=True)
+    env = dict(os.environ); env.setdefault("MINERU_MODEL_SOURCE", "modelscope")   # huggingface is slow/blocked from some boxes
+    r = subprocess.run([exe, "-p", str(pdf), "-o", str(out), "-b", "pipeline", "-d", "cpu"], text=True, env=env)
     return r.returncode
 
 
