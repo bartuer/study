@@ -109,10 +109,12 @@ def check(subject, parts=("knowledge", "sources", "items", "answers"), kb=None, 
                 for k in r.get("knowledge", []):
                     if know and k not in know and "knowledge-pending" not in r.get("tags", []):
                         errs.append(f"{where}: unknown knowledge point {k}")
-                if "answers" in parts and (not str(r.get("answer", "")).strip() or not r.get("solutions")):
+                if "answers" in parts and list(parts) != ["answers"] and (not str(r.get("answer", "")).strip() or not r.get("solutions")):
                     errs.append(f"{where}: no answer or no solution")
     if "items" in parts and (base / "items").exists():
         errs += blind_gate(subject, base, quiet)
+    if list(parts) == ["answers"] and (base / "items").exists():
+        errs += answers_gate(subject, base, quiet)
     if render or list(parts) == ["items"]:   # --items alone = the Phase D gate, which includes the render check
         rs = [r for r in read_items(subject, kb) if r.get("stem") and "$" in r["stem"] + "".join(r.get("choices", []))]
         bad = render_check([{"id": r["id"], "stem": r["stem"] + " " + " ".join(r.get("choices", []))} for r in rs])
@@ -121,6 +123,72 @@ def check(subject, parts=("knowledge", "sources", "items", "answers"), kb=None, 
         errs += bad
     if not quiet:
         print(f"kb check {subject}: {len(errs)} problem(s)" + "".join(f"\n  {e}" for e in errs[:30]))
+    return errs
+
+
+def coverage(subject, min_good=3, top=25):
+    """E.4: items per knowledge point (all / quality >= 0.8); high-weight points (weight, else exam level) with fewer than
+    min_good good items = the gap list that drives the next source search."""
+    base = KB / subject
+    know = {r["id"]: r for _, r in jsonl(base / "knowledge.jsonl")}
+    parents = {r.get("parent") for r in know.values()}
+    leaves = [k for k in know if k not in parents]
+    allc, good = {k: 0 for k in leaves}, {k: 0 for k in leaves}
+    for it in read_items(subject):
+        if it.get("same_as"):
+            continue
+        for k in it.get("knowledge", []):
+            if k in allc:
+                allc[k] += 1
+                good[k] += (it.get("quality") or 0) >= 0.8
+    lv = {"master": 3, "apply": 3, "understand": 2, "know": 1}
+    def w(k):
+        r = know[k]
+        return r.get("weight") if r.get("weight") is not None else lv.get(r.get("exam_level") or r.get("level"), 0) / 3
+    gaps = sorted([k for k in leaves if good[k] < min_good], key=lambda k: (-w(k), good[k]))
+    print(f"coverage {subject}: {len(leaves)} points, {sum(1 for k in leaves if good[k] >= min_good)} with >= {min_good} "
+          f"items of quality >= 0.8, {len(gaps)} gaps (weight desc):")
+    for k in gaps[:top]:
+        print(f"  {k:22s} w {w(k):.2f}  good {good[k]:3d}  all {allc[k]:3d}  {know[k].get('name_en') or know[k].get('name')}")
+    return gaps
+
+
+def answers_gate(subject, base, quiet=False):
+    """Phase E gate (--answers alone): every item has an answer; every SHOWN answer (quality >= 0.8, no needs_review) is
+    cross-verified (official + >= 1 agreeing AI, or 2 agreeing AI); every item has >= 1 real knowledge id; prints the
+    agreement rate, needs_review count, share with >= 2 solution methods, quality histogram and the re-tag agreement."""
+    errs = []
+    rows = read_items(subject, base.parent)
+    n = len(rows)
+    st = {}
+    for r in rows:
+        st[(r.get("verify") or {}).get("status", "none")] = st.get((r.get("verify") or {}).get("status", "none"), 0) + 1
+        if not str(r.get("answer", "")).strip() or r.get("answer") == "pending":
+            errs.append(f"{subject}: {r['id']} has no answer")
+        shown = "needs_review" not in r.get("tags", []) and (r.get("quality") or 0) >= 0.8
+        if shown and (r.get("verify") or {}).get("status") != "verified":
+            errs.append(f"{subject}: {r['id']} shown answer not cross-verified")
+        if "knowledge-pending" in r.get("tags", []) or not r.get("knowledge") or any(k.endswith(".K.0") for k in r["knowledge"]):
+            errs.append(f"{subject}: {r['id']} has no knowledge id")
+    ver = st.get("verified", 0)
+    two = sum(1 for r in rows if len({(s.get("method") or s.get("src")) for s in r.get("solutions", [])
+                                      if s.get("src") == "official" or s.get("agrees")}) >= 2)
+    nr = sum("needs_review" in r.get("tags", []) for r in rows)
+    hist = [0] * 10
+    for r in rows:
+        hist[min(int((r.get("quality") or 0) * 10), 9)] += 1
+    tc = base / "tag_check.json"
+    tag = json.loads(tc.read_text()) if tc.exists() else None
+    if tag is None:
+        errs.append(f"{subject}: tag agreement not measured (tag_check.json missing)")
+    if not quiet:
+        print(f"answers: {n} items, verify {st}; agreement rate {100 * ver / max(1, n):.1f} % verified; "
+              f"needs_review {nr}; >= 2 methods {two} ({100 * two / max(1, n):.1f} %)")
+        print("quality histogram: " + " ".join(f"{i / 10:.1f}:{h}" for i, h in enumerate(hist)) +
+              f"; >= 0.8: {sum(hist[8:])}")
+        print(f"knowledge: {sum(1 for r in rows if r.get('knowledge') and not any(k.endswith('.K.0') for k in r['knowledge']))}/{n} items "
+              f">= 1 id" + (f"; tag agreement {tag['agree']}/{tag['n']} (mean Jaccard {tag['mean_jaccard']}, "
+                             f"first id equal {tag['first_equal']}/{tag['n']}, {tag['tagger']} vs {tag['retagger']})" if tag else ""))
     return errs
 
 
@@ -421,7 +489,7 @@ def simulate(points=40, weak_n=3, minutes=30, probes=3, seed=1, runs=20, held=1.
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["check", "new-id", "load", "ocr", "selftest", "simulate"])
+    ap.add_argument("cmd", choices=["check", "new-id", "load", "ocr", "selftest", "simulate", "coverage"])
     ap.add_argument("args", nargs="*")
     for k in ("knowledge", "sources", "items", "answers", "render"):
         ap.add_argument(f"--{k}", action="store_true")
@@ -433,6 +501,8 @@ if __name__ == "__main__":
         parts = [k for k in ("knowledge", "sources", "items", "answers") if getattr(a, k)] or ["knowledge", "sources", "items", "answers"]
         subs = a.args or list(SUBJECTS)
         sys.exit(1 if sum((check(s, parts, render=a.render) for s in subs), []) else 0)
+    elif a.cmd == "coverage":
+        coverage(a.args[0])
     elif a.cmd == "new-id":
         print(new_id(*a.args))
     elif a.cmd == "load":

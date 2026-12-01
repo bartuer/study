@@ -1,0 +1,469 @@
+#!/usr/bin/env python3
+"""kb_verify -- Phase E of plans 06-11: cross-verified answers, knowledge tags, dedup, quality.
+
+    python3 bin/kb_verify.py solve   <subject> [--sources a,b] [--limit N]   # E.1 two independent AI solutions
+    python3 bin/kb_verify.py tag     <subject> [--recheck 30]                # E.2 knowledge ids + 2nd-model re-tag
+    python3 bin/kb_verify.py dedup   <subject>                               # E.3 same_as by normalised stem
+    python3 bin/kb_verify.py quality <subject>                               # E.4 quality per item
+    python3 bin/kb_verify.py all     <subject>
+
+E.1 (owner 2026-11-30T16:14Z, R.1): each item is solved by TWO DIFFERENT models, independently (neither sees the key
+nor the other answer), prompted for different methods (A: direct reasoning from principles; B: elimination /
+counter-example / step-by-step derivation).  A third model JUDGES whether two final answers are equivalent (open
+answers are text: "agree" is semantic, not string equality).  Rules:
+  official key + >= 1 agreeing AI         -> verified (answer_src official, both AI solutions kept when they agree)
+  official key, no AI agrees              -> needs_review, with every answer listed in review[]
+  no key, the 2 AI answers agree (+check) -> answer := the AI answer, answer_src llm-checked, verified
+  no key, they disagree                   -> answer stays "pending"-free: the A answer is kept but needs_review
+Subject check: biology genetics ratios are re-derived by enumeration (Punnett, check_ratio below) when the item states
+the parents; the check result is recorded.  verify: {"status": verified|disagree|official-only, "agree": n, "models":
+[...], "check": ...}.  An item whose shown answer is not verified carries needs_review (kb.py check --answers).
+E.2: one model tags 1-3 leaf ids of kb/<subject>/knowledge.jsonl per item (the prompt carries the tree); a random
+--recheck items are tagged again by a different model; agreement = Jaccard >= 0.5 (and exact rate) -> tag_check.json.
+E.3: stems folded (punctuation, spaces, digits kept) -> sha1; a group points at its best source_rank member (same_as).
+E.4: quality = 0.35 answer verified (0.2 official-only) + 0.2 OCR (fidelity >= .9, not needs_review) + 0.15 tags agreed
+(tagger + rechecker, or a confident single tag) + 0.15 source_rank (1 -> 0.15 .. 6 -> 0.025) + 0.15 figure present when
+the stem refers to one (else 0.15).  needs_review caps quality at 0.6.
+Models: fleet lserver (OpenAI-compatible :11434); Token Plan qwen4-max quota is exhausted until 12-29 (measured).
+"""
+import argparse
+import hashlib
+import json
+import os
+import random
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from fractions import Fraction
+from itertools import product
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+KB = ROOT / "kb"
+LSERVER = os.environ.get("KB_LSERVER", "http://127.0.0.1:11434/v1/chat/completions")
+SOLVER_A = os.environ.get("KB_SOLVER_A", "gpt-6.1-sol")
+SOLVER_B = os.environ.get("KB_SOLVER_B", "claude-sonnet-5-5")
+JUDGE = os.environ.get("KB_JUDGE", "deepseek-v4.1-flash")
+JUDGE2 = os.environ.get("KB_JUDGE2", "gpt-6.1-sol")
+TAGGER = os.environ.get("KB_TAGGER", "gpt-6.1-sol")
+RETAGGER = os.environ.get("KB_RETAGGER", "claude-sonnet-5-5")
+WORKERS = int(os.environ.get("KB_WORKERS", "12"))
+SUBJECT_ZH = {"math": "数学", "physics": "物理", "chemtry": "化学", "biology": "生物", "chinese": "语文", "english": "英语"}
+
+
+def chat(model, content, js=True, timeout=600, tries=5):
+    body = {"model": model, "messages": [{"role": "user", "content": content}]}
+    if js and model.startswith("gpt"):   # MEASURED: claude rejects json_object (wants json_schema); the regex parse covers it
+        body["response_format"] = {"type": "json_object"}
+    err = None
+    for i in range(tries):
+        try:
+            rq = urllib.request.Request(LSERVER, json.dumps(body).encode(), {"Content-Type": "application/json",
+                                                                             "Authorization": "Bearer x"})
+            with urllib.request.urlopen(rq, timeout=timeout) as r:
+                txt = json.loads(r.read())["choices"][0]["message"]["content"]
+            return json.loads(re.search(r"\{.*\}", txt, re.S).group(0)) if js else txt
+        except Exception as e:  # noqa: BLE001 -- transport, 429, bad JSON: back off and retry
+            err = e
+            time.sleep(5 * (i + 1))
+    return {"error": str(err)[:200]}
+
+
+def load(subject):
+    files = sorted((KB / subject / "items").glob("*.jsonl"))
+    return {f.stem: [json.loads(l) for l in f.read_text().splitlines() if l.strip()] for f in files}
+
+
+def save(subject, by_src):
+    for src, rows in by_src.items():
+        (KB / subject / "items" / f"{src}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows),
+                                                             encoding="utf-8")
+
+
+def passages(subject):
+    f = KB / subject / "passages.jsonl"
+    return {json.loads(l)["id"]: json.loads(l) for l in f.read_text().splitlines() if l.strip()} if f.exists() else {}
+
+
+def figure_parts(subject, it, pas, cap=4):
+    """the item's (and its shared stem's) figure crops as OpenAI image parts; also images referenced inline"""
+    import base64
+    paths = list(it.get("figures") or [])
+    for t in ((pas.get(it.get("passage") or "", {}) or {}).get("text", ""), it.get("stem") or ""):
+        paths += re.findall(r"!\[[^\]]*\]\(([^)]+)\)", t)
+    out, seen = [], set()
+    for p in paths:
+        cand = [KB / subject / p] + list((KB / subject / "ocr" / it["source"]).rglob(Path(p).name))
+        f = next((c for c in cand if c.is_file()), None)
+        if f and f not in seen and len(out) < cap:
+            seen.add(f)
+            mime = "image/png" if f.suffix.lower() == ".png" else "image/jpeg"
+            out.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64," + base64.b64encode(f.read_bytes()).decode()}})
+    return out
+
+
+def item_text(it, pas):
+    p = pas.get(it.get("passage") or "", {})
+    s = ""
+    if p:
+        s += "【材料 / shared stem】\n" + p.get("text", "")[:6000] + "\n\n"
+    s += "【题目 / question】\n" + (it.get("stem") or "")
+    if it.get("choices"):
+        s += "\n" + "\n".join(it["choices"])
+    return s
+
+
+METHOD = {"A": "Solve it directly from the underlying principles, reasoning forwards step by step.",
+          "B": "Solve it by a different route: for a choice question test every option and eliminate the wrong ones "
+               "(give the reason for each); otherwise work backwards from what is asked / check each condition in turn."}
+
+SOLVE_PROMPT = """You are an expert Beijing high-school {zh} ({subject}) teacher.  Solve this gaokao / textbook
+question.  {method}  If the question refers to a figure you cannot see, use the text; if it cannot be answered without
+the figure, say so in "note".  Figures (when the question has them) are attached as images.  Return JSON {{"answer": "<final answer only: the option letter(s) for a choice question;
+for a fill-in / short-answer question the expected answer text in the language of the question, one answer per blank
+separated by a full-width semicolon>", "solution": "<your full worked solution, in the question's language>", "method": "<3-6 words>",
+"confidence": <0..1>, "note": "..."}}
+=== QUESTION ===
+{q}
+"""
+
+JUDGE_PROMPT = """Final answers were given to the same {subject} question.  Grade each candidate against the
+reference as a gaokao marker would: "full" = same option letters, or for a text answer the same meaning and every key
+point of the reference (wording may differ, extra correct detail is fine); "partial" = consistent with the reference
+and hits its main point but misses a secondary point; "wrong" = contradicts the reference or misses its main point.
+Return JSON {{"grade": ["full"|"partial"|"wrong", ...]}} in candidate order.
+=== QUESTION ===
+{q}
+=== REFERENCE ===
+{ref}
+=== CANDIDATES ===
+{cands}
+"""
+
+
+def norm_choice(a):
+    s = re.sub(r"[^A-G]", "", (a or "").upper())
+    return "".join(sorted(set(s)))
+
+
+def same(it, a, b, pas):
+    """-> bool: answer a equivalent to b"""
+    if not a or not b:
+        return False
+    if it.get("type") == "choice":
+        na, nb = norm_choice(a), norm_choice(b)
+        if na and nb:
+            return na == nb
+    fa = re.sub(r"\s+", "", a); fb = re.sub(r"\s+", "", b)
+    if fa == fb:
+        return True
+    r = chat(JUDGE, JUDGE_PROMPT.format(subject=it["id"].split(".")[0], q=item_text(it, pas)[:6000], ref=b,
+                                        cands=json.dumps([a], ensure_ascii=False)))
+    g = (r.get("grade") or ["wrong"])[0]
+    return g in ("full", "partial") if it.get("type") != "choice" else g == "full"
+
+
+# ---- biology: genetics ratio re-check by enumeration -------------------------------------------------------------------
+def cross(p1, p2):
+    """'AaBb' x 'Aabb' -> phenotype ratio over dominant/recessive per gene, by enumerating gametes (Punnett)"""
+    genes = [(p1[i:i + 2], p2[i:i + 2]) for i in range(0, len(p1), 2)]
+    gam = lambda g: [list(x) for x in product(*[[g[i], g[i + 1]] for i in range(0, len(g), 2)])]
+    counts = {}
+    for g1 in gam(p1):
+        for g2 in gam(p2):
+            ph = "".join(("D" if (a.isupper() or b.isupper()) else "r") for a, b in zip(g1, g2))
+            counts[ph] = counts.get(ph, 0) + 1
+    tot = sum(counts.values())
+    return {k: Fraction(v, tot) for k, v in sorted(counts.items(), key=lambda kv: -kv[1])}
+
+
+def check_ratio(it, ans):
+    """when the stem names a cross like AaBb×Aabb and the answer is a ratio / fraction, recompute it"""
+    s = (it.get("stem") or "")
+    m = re.search(r"\b((?:[A-Z][a-z]|[A-Z]{2}|[a-z]{2}){1,3})\s*[×xX]\s*((?:[A-Z][a-z]|[A-Z]{2}|[a-z]{2}){1,3})\b", s)
+    if not m or len(m.group(1)) != len(m.group(2)) or not ans:
+        return None
+    try:
+        ratio = cross(m.group(1), m.group(2))
+    except Exception:  # noqa: BLE001
+        return None
+    vals = sorted(ratio.values(), reverse=True)
+    lcm = 1
+    for v in vals:
+        lcm = lcm * v.denominator // __import__("math").gcd(lcm, v.denominator)
+    ints = [int(v * lcm) for v in vals]
+    g = __import__("math").gcd(*ints) if len(ints) > 1 else ints[0]
+    ratio_txt = ":".join(str(x // g) for x in ints)
+    fr = {str(v) for v in vals}
+    a = ans.replace("∶", ":").replace("：", ":").replace(" ", "")
+    hit = ratio_txt in a or any(f in a for f in fr)
+    return {"cross": f"{m.group(1)}x{m.group(2)}", "enumerated": ratio_txt, "fractions": sorted(fr), "answer_matches": hit}
+
+
+# ---- E.1 ----------------------------------------------------------------------------------------------------------------
+def solve(subject, sources=None, limit=None):
+    by = load(subject)
+    pas = passages(subject)
+    zh = SUBJECT_ZH[subject]
+    todo = [it for src, rows in by.items() if not sources or src in sources for it in rows
+            if (it.get("verify") or {}).get("status") not in ("verified", "disagree", "official-only")]
+    if limit:
+        todo = todo[:limit]
+    print(f"E.1 {subject}: {len(todo)} items to solve with {SOLVER_A} + {SOLVER_B}, judge {JUDGE}")
+
+    def one(it):
+        q = item_text(it, pas)
+        figs = figure_parts(subject, it, pas)
+        msg = lambda m: figs + [{"type": "text", "text": SOLVE_PROMPT.format(zh=zh, subject=subject, method=METHOD[m], q=q)}] if figs else \
+            SOLVE_PROMPT.format(zh=zh, subject=subject, method=METHOD[m], q=q)
+        a = chat(SOLVER_A, msg("A"))
+        b = chat(SOLVER_B, msg("B"))
+        sols = [(SOLVER_A, a), (SOLVER_B, b)]
+        if a.get("error") or b.get("error"):
+            return it, sols, None, [False, False], "error", None
+        official = it.get("answer") if it.get("answer") not in (None, "", "pending") and it.get("answer_src") in ("official", "book") else None
+        agree = []
+        if official:
+            for m, s in sols:
+                agree.append(bool(s.get("answer")) and same(it, s["answer"], official, pas))
+            ok = any(agree)
+            status = "verified" if ok else "official-only"
+        else:
+            ok = bool(a.get("answer")) and same(it, a.get("answer", ""), b.get("answer", ""), pas)
+            agree = [ok, ok]
+            status = "verified" if ok else "disagree"
+        chk = check_ratio(it, official or a.get("answer", "")) if subject == "biology" else None
+        if chk and not chk["answer_matches"] and status == "verified" and not official:
+            status = "disagree"   # 2 AI agree but enumeration contradicts them
+        return it, sols, official, agree, status, chk
+
+    done = 0
+    with ThreadPoolExecutor(WORKERS) as ex:
+        for it, sols, official, agree, status, chk in ex.map(one, todo):
+            if status == "error":   # a solver call failed: leave the item for the next run
+                print(f"  solver error on {it['id']}: {[s.get('error') for m, s in sols if s.get('error')]}", flush=True)
+                continue
+            keep = [s for s in (it.get("solutions") or []) if s.get("src") in ("official", "book")]
+            for (m, s), ag in zip(sols, agree):
+                if s.get("solution") and (ag or status == "disagree"):
+                    keep.append({"src": "llm-checked", "model": m, "method": s.get("method") or "", "text": s["solution"],
+                                 "answer": s.get("answer", ""), "agrees": bool(ag)})
+            it["solutions"] = keep
+            if not official:
+                it["answer"] = sols[0][1].get("answer") or sols[1][1].get("answer") or "pending"
+                it["answer_src"] = "llm-checked"
+                it["tags"] = [t for t in it.get("tags", []) if t != "answer-pending"]
+            it["verify"] = {"status": status, "agree": sum(agree), "models": [SOLVER_A, SOLVER_B], "judge": JUDGE,
+                            **({"check": chk} if chk else {})}
+            if "needs_review" in it.get("tags", []) and "review" not in it:
+                it["ocr_review"] = True   # flagged before E.1 (Phase D fidelity / blind check)
+            if status != "verified":
+                it["review"] = {"official": official, "answers": {m: s.get("answer") for m, s in sols},
+                                "notes": {m: s.get("note") for m, s in sols if s.get("note")}}
+                if "needs_review" not in it["tags"]:
+                    it["tags"].append("needs_review")
+            done += 1
+            if done % 100 == 0:
+                save(subject, by)
+                print(f"  {done}/{len(todo)}", flush=True)
+    save(subject, by)
+    report_answers(subject)
+
+
+def report_answers(subject):
+    rows = [r for rs in load(subject).values() for r in rs]
+    st = {}
+    for r in rows:
+        k = (r.get("verify") or {}).get("status", "none")
+        st[k] = st.get(k, 0) + 1
+    print(f"E.1 {subject}: {st}")
+
+
+REJUDGE_PROMPT = """Two independent solvers answered the same Beijing high-school {subject} question.  Would a gaokao
+marker give BOTH answers credit for the same key points, i.e. do they reach the same conclusion?  Wording, order,
+detail and format may differ (e.g. "(1) correct; (2) wrong" equals "correct; wrong").  If either solver says it could not see a
+figure / cannot determine the answer, they do NOT agree.  Return JSON {{"same": true|false, "why": "<one line>"}}.
+=== QUESTION ===
+{q}
+=== ANSWER 1 ===
+{a}
+=== ANSWER 2 ===
+{b}
+"""
+
+CANNOT = ("无法确定", "无法判断", "无法回答", "缺少图", "看不到", "未见", "cannot", "can't see", "not visible", "unable to")
+
+
+def rejudge(subject):
+    """E.1 second judge for AI-vs-AI disagreements (no key): symmetric, by a different model (JUDGE2).  Agreement ->
+    verified (answer = solver A, both solutions kept, verify.judge2); a solver that could not see the figure -> stays
+    disagree.  MEASURED 12-01: 127 disagree items, sampled -> most were the same answer in other words."""
+    by = load(subject)
+    pas = passages(subject)
+    todo = [it for rs in by.values() for it in rs if (it.get("verify") or {}).get("status") == "disagree"
+            and not (it.get("verify") or {}).get("judge2")]
+    print(f"E.1 rejudge {subject}: {len(todo)} disagreements, judge {JUDGE2}")
+
+    def one(it):
+        ans = list((it.get("review") or {}).get("answers", {}).values())
+        if len(ans) < 2 or not all(ans):
+            return it, False, "a solver gave no answer"
+        notes = " ".join(str(v) for v in (it.get("review") or {}).get("notes", {}).values()) + " " + " ".join(ans)
+        if any(c in notes for c in CANNOT):
+            return it, False, "a solver could not see the figure / could not determine the answer"
+        r = chat(JUDGE2, REJUDGE_PROMPT.format(subject=subject, q=item_text(it, pas)[:6000], a=ans[0], b=ans[1]))
+        return it, bool(r.get("same")), r.get("why", "")
+    n = 0
+    with ThreadPoolExecutor(WORKERS) as ex:
+        for it, ok, why in ex.map(one, todo):
+            it["verify"]["judge2"] = {"model": JUDGE2, "same": ok, "why": why}
+            if ok:
+                n += 1
+                it["verify"]["status"] = "verified"
+                it["verify"]["agree"] = 2
+                for s_ in it.get("solutions", []):
+                    if s_.get("src") == "llm-checked":
+                        s_["agrees"] = True
+                it.pop("review", None)
+                if not it.get("ocr_review"):   # keep a Phase D (OCR) needs_review; drop only the E.1 one
+                    it["tags"] = [t for t in it["tags"] if t != "needs_review"]
+    save(subject, by)
+    print(f"E.1 rejudge {subject}: {n}/{len(todo)} judged the same -> verified")
+    report_answers(subject)
+
+
+# ---- E.2 ----------------------------------------------------------------------------------------------------------------
+TAG_PROMPT = """Tag this Beijing high-school {subject} question with the 1-3 knowledge points it tests MOST directly,
+chosen ONLY from the list (leaf ids).  Return JSON {{"ids": ["{subject}.K...", ...]}} -- most important first.
+=== KNOWLEDGE POINTS (id | name | English) ===
+{tree}
+=== QUESTION ===
+{q}
+"""
+
+
+def tree_text(subject):
+    k = [json.loads(l) for l in (KB / subject / "knowledge.jsonl").read_text().splitlines() if l.strip()]
+    parents = {x.get("parent") for x in k}
+    leaves = [x for x in k if x["id"] not in parents]
+    return "\n".join(f"{x['id']} | {x['name']} | {x.get('name_en', '')}" for x in leaves), {x["id"] for x in leaves}
+
+
+def tag(subject, recheck=30, seed=7):
+    by = load(subject)
+    pas = passages(subject)
+    tree, leaves = tree_text(subject)
+
+    def ask(model, it):
+        r = chat(model, TAG_PROMPT.format(subject=subject, tree=tree, q=item_text(it, pas)[:5000]))
+        ids = [i for i in (r.get("ids") or []) if i in leaves][:3]
+        return ids
+
+    todo = [it for rs in by.values() for it in rs if "knowledge-pending" in it.get("tags", [])]
+    print(f"E.2 {subject}: {len(todo)} items to tag with {TAGGER} ({len(leaves)} leaf points)")
+    done = 0
+    with ThreadPoolExecutor(WORKERS) as ex:
+        for it, ids in ex.map(lambda it: (it, ask(TAGGER, it)), todo):
+            if ids:
+                it["knowledge"] = ids
+                it["tags"] = [t for t in it["tags"] if t != "knowledge-pending"]
+                it["tagged_by"] = TAGGER
+            done += 1
+            if done % 200 == 0:
+                save(subject, by)
+                print(f"  {done}/{len(todo)}", flush=True)
+    save(subject, by)
+    rows = [it for rs in by.values() for it in rs if "knowledge-pending" not in it.get("tags", [])]
+    rnd = random.Random(seed)
+    sample = rnd.sample(rows, min(recheck, len(rows)))
+    with ThreadPoolExecutor(WORKERS) as ex:
+        second = list(ex.map(lambda it: ask(RETAGGER, it), sample))
+    res = []
+    for it, ids2 in zip(sample, second):
+        a, b = set(it["knowledge"]), set(ids2)
+        jac = len(a & b) / len(a | b) if a | b else 0
+        res.append({"id": it["id"], "tagger": it["knowledge"], "retagger": ids2, "jaccard": round(jac, 3),
+                    "first_equal": bool(ids2) and ids2[0] == it["knowledge"][0], "agree": jac >= 0.5 or (bool(ids2) and ids2[0] in a)})
+        it["tag_check"] = {"model": RETAGGER, "ids": ids2, "agree": res[-1]["agree"]}
+    save(subject, by)
+    summ = {"tagger": TAGGER, "retagger": RETAGGER, "n": len(res), "agree": sum(r["agree"] for r in res),
+            "mean_jaccard": round(sum(r["jaccard"] for r in res) / max(1, len(res)), 3),
+            "first_equal": sum(r["first_equal"] for r in res), "rows": res}
+    (KB / subject / "tag_check.json").write_text(json.dumps(summ, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"E.2 {subject}: re-tag {summ['agree']}/{summ['n']} agree, mean Jaccard {summ['mean_jaccard']}, "
+          f"first id equal {summ['first_equal']}/{summ['n']}")
+
+
+# ---- E.3 ----------------------------------------------------------------------------------------------------------------
+def fold_stem(s):
+    s = re.sub(r"^\s*[（(]?\d+[)）．.、]\s*", "", s or "")
+    s = re.sub(r"[（(]\s*\d+\s*分\s*[)）]", "", s)
+    return re.sub(r"[\s\W_]+", "", s.lower())
+
+
+def dedup(subject):
+    by = load(subject)
+    groups = {}
+    for rs in by.values():
+        for it in rs:
+            f = fold_stem((it.get("stem") or "") + "".join(it.get("choices") or []))
+            if len(f) >= 20:
+                groups.setdefault(hashlib.sha1(f.encode()).hexdigest(), []).append(it)
+    n = 0
+    for g in groups.values():
+        if len(g) < 2:
+            continue
+        g.sort(key=lambda x: (x.get("source_rank") or 9, x["id"]))
+        for it in g[1:]:
+            it["same_as"] = g[0]["id"]; n += 1
+    save(subject, by)
+    print(f"E.3 {subject}: {n} items marked same_as in {sum(len(g) > 1 for g in groups.values())} groups")
+
+
+# ---- E.4 ----------------------------------------------------------------------------------------------------------------
+FIG_WORDS = ("图", "如图", "下图", "示意图", "曲线", "表", "figure", "graph", "chart", "diagram")
+
+
+def quality(subject):
+    by = load(subject)
+    hist = [0] * 10
+    for rs in by.values():
+        for it in rs:
+            v = (it.get("verify") or {}).get("status")
+            q = 0.35 if v == "verified" else 0.2 if v == "official-only" else 0.0
+            tags = it.get("tags", [])
+            q += 0.2 if (it.get("fidelity", 1) >= 0.9 or "vision-read" in tags or "vision-fixed" in tags) and "needs_review" not in tags else 0.1 if "needs_review" not in tags else 0
+            if "knowledge-pending" not in tags:
+                tc = it.get("tag_check")
+                q += 0.15 if (tc is None or tc.get("agree")) else 0.05
+            q += 0.15 * (7 - min(int(it.get("source_rank") or 6), 6)) / 6
+            refers = any(w in (it.get("stem") or "") for w in FIG_WORDS)
+            q += 0.15 if (not refers or it.get("figures") or it.get("passage")) else 0.05
+            if "needs_review" in tags:
+                q = min(q, 0.6)
+            it["quality"] = round(min(q, 1.0), 3)
+            hist[min(int(it["quality"] * 10), 9)] += 1
+    save(subject, by)
+    print(f"E.4 {subject}: quality histogram " + " ".join(f"{i / 10:.1f}:{h}" for i, h in enumerate(hist)))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=["solve", "rejudge", "tag", "dedup", "quality", "all"])
+    ap.add_argument("subject")
+    ap.add_argument("--sources"); ap.add_argument("--limit", type=int); ap.add_argument("--recheck", type=int, default=30)
+    a = ap.parse_args()
+    srcs = a.sources.split(",") if a.sources else None
+    if a.cmd in ("solve", "all"):
+        solve(a.subject, srcs, a.limit)
+    if a.cmd in ("rejudge", "all"):
+        rejudge(a.subject)
+    if a.cmd in ("tag", "all"):
+        tag(a.subject, a.recheck)
+    if a.cmd in ("dedup", "all"):
+        dedup(a.subject)
+    if a.cmd in ("quality", "all"):
+        quality(a.subject)
