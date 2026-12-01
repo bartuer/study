@@ -74,6 +74,9 @@ local_paper bjgk-2020-key 2020 photo "$TMP/key20.pdf" https://www.gaokao.com/e/2
 paper bjgk-2021 2021 pdf-digital https://cdn.gaokzx.com/zixunzhan/202403/94fefcb2-de40-4f7b-9f1f-b837ca02be2f.pdf \
   "Beijing physics 2021 with reference answers"
 get https://gaokao.eol.cn/shiti/wl/202303/W020230314419033709237.docx "$TMP/paper.docx"
+# a CJK font must be installed, else LibreOffice draws every Chinese glyph as an empty box (text layer intact,
+# page images unreadable -- MEASURED 2026-12-01, plan 07 D: the vision split of the first conversion invented items)
+fc-list :lang=zh | grep -q . || { echo "install fonts-noto-cjk first (soffice needs a CJK font)" >&2; exit 1; }
 (cd "$TMP" && soffice --headless --convert-to pdf paper.docx >/dev/null 2>&1)
 local_paper bjgk-2022 2022 pdf-digital "$TMP/paper.pdf" https://gaokao.eol.cn/shiti/wl/202303/t20230314_2324047.shtml \
   "Beijing physics 2022 -- questions" "eol.cn .docx W020230314419033709237 converted via LibreOffice"

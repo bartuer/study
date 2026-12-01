@@ -31,6 +31,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import kb_split as S  # noqa: E402
 
 SUBJ = "chemtry"
+SUBJ_EN = "chemistry"      # the subject word in inline prompts (kb_split_phys.py sets "physics")
+NO_KEY = {"bjgk-2025"}    # papers with no official key anywhere: key_pass skips them
+KEY_FORMULA = "formulas in LaTeX $\\mathrm{...}$, never \\ce; a structure drawn as a picture -> describe it as a structural formula in text"
 KEYS = {"bjgk-2016": "bjgk-2016-key", "bjgk-2019": "bjgk-2019-key", "bjgk-2023": "bjgk-2023-key"}
 PAPERS = [f"bjgk-{y}" for y in range(2016, 2026)]
 BOOKS = [f"tb-{e}-{b}" for e in ("pep", "lk") for b in ("bx1", "bx2", "xb1", "xb2", "xb3")]
@@ -234,15 +237,14 @@ def key_pass(source, dpi=110):
     rows = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
     pend = [r for r in rows if "answer-pending" in r["tags"]]
     y = int(source.split("-")[1])
-    if not pend or not (KEYS.get(source) or y <= 2024):
+    if not pend or not (KEYS.get(source) or source not in NO_KEY):
         return 0
     srows = {json.loads(l)["id"]: json.loads(l) for l in (S.KB / SUBJ / "sources.jsonl").read_text().splitlines() if l.strip()}
     kpdf = S.KB / SUBJ / srows[KEYS.get(source, source)]["path"]
     kk = chem_pages(kpdf, y)
     imgs = [im for i, im in enumerate(pages_png(kpdf, dpi), 1) if i in kk]
-    ask = ("The images are the official answer key / solutions of a Beijing gaokao chemistry paper.  For each item "
-           "below copy its official answer from the key exactly (formulas in LaTeX $\\mathrm{...}$, never \\ce; a "
-           "structure drawn as a picture -> describe it as a structural formula in text).  Reply JSON {\"answers\": "
+    ask = (f"The images are the official answer key / solutions of a Beijing gaokao {SUBJ_EN} paper.  For each item "
+           f"below copy its official answer from the key exactly ({KEY_FORMULA}).  Reply JSON {{\"answers\": "
            "{\"<id>\": \"<answer or empty when the key does not give it>\"}}.\n" +
            json.dumps({r["id"]: r.get("stem", "")[:300] for r in pend}, ensure_ascii=False))
     got = S.chat(imgs + [{"type": "text", "text": ask}], timeout=1800).get("answers", {})
@@ -280,7 +282,7 @@ def exercise_pages(pdf, n):
     keep = set()
     for a in range(1, n + 1, 35):
         ps = list(range(a, min(n, a + 34) + 1))
-        ask = (f"These are pages {ps[0]}..{ps[-1]} (in order) of a Chinese high-school chemistry textbook.  Which pages "
+        ask = (f"These are pages {ps[0]}..{ps[-1]} (in order) of a Chinese high-school {SUBJ_EN} textbook.  Which pages "
                "contain student EXERCISES (numbered questions in a practice block after a section, or a review block "
                "at the end of a chapter; including a page that only continues such a block)?  Not body text, not "
                "examples, not experiments.  Reply JSON {\"pages\": [page numbers]}.")
@@ -408,7 +410,7 @@ def split_db():
     """GAOKAO-Bench / GAOKAO-MM chemistry via the shared mapper, then: the raw question text back (the shared mapper
     escapes '$' before a digit, an English money fix that breaks '$1.0 \\mathrm{L}$'), tabular -> HTML, GAOKAO-MM
     pictures as figures, ids chemtry.gkmm.*."""
-    for src in ("gkb-chemtry", "gkmm-chemtry"):
+    for src in (f"gkb-{SUBJ}", f"gkmm-{SUBJ}"):
         S.split_gkb(SUBJ, src)
         f = S.KB / SUBJ / "items" / f"{src}.jsonl"
         raw = {}
@@ -430,13 +432,13 @@ def split_db():
         if bad:
             print(f"{src}: dropped {len(bad)} truncated upstream rows: {bad}")
         f.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
-    f = S.KB / SUBJ / "items" / "gkmm-chemtry.jsonl"
-    raw = {str(e["index"]): e for e in json.load(open(next((S.KB / SUBJ / "raw/gkmm-chemtry").glob("*.json"))))["example"]}
+    f = S.KB / SUBJ / "items" / f"gkmm-{SUBJ}.jsonl"
+    raw = {str(e["index"]): e for e in json.load(open(next((S.KB / SUBJ / f"raw/gkmm-{SUBJ}").glob("*.json"))))["example"]}
     rows = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
     for r in rows:
         r["id"] = r["id"].replace(f"{SUBJ}.gkb.", f"{SUBJ}.gkmm.", 1)
         idx = re.search(r"mcqs(\d+)", r["id"])[1]
-        pics = [f"raw/gkmm-chemtry/img/{Path(p).name}" for p in raw[idx].get("picture") or []]
+        pics = [f"raw/gkmm-{SUBJ}/img/{Path(p).name}" for p in raw[idx].get("picture") or []]
         r["figures"] = [p for p in pics if (S.KB / SUBJ / p).exists()]
     f.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
 
