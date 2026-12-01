@@ -54,6 +54,8 @@ class Handler(SimpleHTTPRequestHandler):
     def send_head(self):
         if urlsplit(self.path).path == "/progress":
             return self.get_progress()
+        if urlsplit(self.path).path == "/kbnext":
+            return self.get_kbnext()
         f = self._send_head()
         return f
 
@@ -93,6 +95,45 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         import io
+        return io.BytesIO(body)
+
+    # plan 09 F.1 (and 06-11 F.1): lab/item.html asks for the NEXT kb item of a sitting.
+    # GET /kbnext?u=<user>&s=<subject>&left=<minutes left>&seen=<id,id..> -> {item, weak, names} | {item: null}.
+    # The model is refit on every call from yqe events + the unsynced lab/attempts (bin/mastery.py kb_model), so the
+    # next item depends on the last answer (an adaptive group test; kb.py simulate measures the same loop).
+    # `seen` carries the ids answered in this sitting whose beacons may not have landed yet.
+    def get_kbnext(self):
+        import io
+        q = parse_qs(urlsplit(self.path).query)
+        user, subject = q.get("u", [""])[0], q.get("s", [""])[0]
+        if not re.match(r"^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$", user) or not re.match(r"^[a-z]{2,16}$", subject):
+            self.send_error(400); return None
+        try:
+            left = max(0.0, min(240.0, float(q.get("left", ["30"])[0])))
+        except ValueError:
+            self.send_error(400); return None
+        seen = [x for x in q.get("seen", [""])[0].split(",") if x][:500]
+        import mastery
+        try:
+            it, weak = mastery.next_item(user, subject, left, seen)
+        except FileNotFoundError:
+            self.send_error(404); return None
+        names = {}
+        sys.path.insert(0, str(ROOT / "bin")); import kb
+        for k in kb.read_knowledge(subject):
+            names[k["id"]] = k.get("name") or k["id"]
+        out = {"item": it, "weak": [{**w, "name": names.get(w["point"], w["point"])} for w in weak],
+               "names": {x: names.get(x, x) for x in (it or {}).get("knowledge", [])}}
+        if it and it.get("passage"):
+            for _, r in kb.jsonl(kb.KB / subject / "passages.jsonl"):
+                if r.get("id") == it["passage"]:
+                    out["passage"] = r; break
+        body = json.dumps(out, ensure_ascii=False).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
         return io.BytesIO(body)
 
     def _gzip_ok(self, ctype):

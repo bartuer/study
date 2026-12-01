@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="boot.js"></script>
+<script src="who.js"></script>
+<title>题库 · 小测</title>
+<!-- plan 09 F.1 (the same page serves plans 06-11): one kb item at a time -- stem + figure, the student answers, then
+     the official solution and the checked AI solutions side by side.  ?s=<subject> (default biology), ?m=<minutes>
+     (default 30), ?u=<user> (who.js).  The next item comes from GET /kbnext (lab/serve.py -> bin/mastery.py next_item),
+     refit on every answer, so the sitting adapts like kb.py simulate.  The sitting's clock is the items' time_s budget.
+     Each answer is one who.js event row: deck = kb.<subject>, card = the item id, event answer, outcome right|wrong
+     (a choice item is graded by the key; an open item by the student against the shown answer), ms_to_answer. -->
+<link rel="stylesheet" href="icons.css">
+<link rel="stylesheet" href="cards.css">
+<style>
+#app { max-width: 46rem; }
+#card { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--card); border-radius: 1.2rem;
+  box-shadow: 0 1px 2px #0000000d, 0 12px 32px #0000001a; padding: 1rem 1.1rem; line-height: 1.75; font-size: 1.02rem; touch-action: pan-y; }
+#card img { max-width: 100%; height: auto; display: block; margin: .4rem auto; border-radius: .4rem; background: #fff; }
+.meta { font-size: .72rem; color: var(--mute); margin-bottom: .4rem; }
+.passage { font-size: .9rem; color: var(--ink); border-left: 2px solid var(--line); padding-left: .7rem; margin: 0 0 .7rem; white-space: pre-wrap; overflow-x: auto; }
+.stem { white-space: pre-wrap; overflow-wrap: anywhere; }
+.opts { display: grid; gap: .4rem; margin-top: .7rem; }
+.opts button { font: inherit; text-align: left; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: .8rem; padding: .55rem .8rem; cursor: pointer; overflow-wrap: anywhere; }
+.opts button.yes { border-color: var(--ok); color: var(--ok); background: #2f9e4414; } .opts button.no { border-color: var(--bad); color: var(--bad); }
+.key { margin-top: .8rem; font-weight: 600; } .key .v { color: var(--accent); }
+.sols { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .6rem; margin-top: .6rem; }
+.sol { border: 1px solid var(--line); border-radius: .8rem; padding: .5rem .7rem; font-size: .88rem; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; overflow-x: auto; }
+.sol .who { font-size: .68rem; color: var(--mute); display: block; margin-bottom: .2rem; white-space: normal; }
+.grade { display: flex; justify-content: center; gap: 2.2rem; margin-top: .6rem; }
+.grade .lk { --lk: var(--ink); } .grade .ok { --lk: var(--ok); --lk-dark: var(--ok); } .grade .bad { --lk: var(--bad); --lk-dark: var(--bad); }
+.weak { font-size: .8rem; color: var(--mute); } .weak b { color: var(--bad); font-weight: 600; }
+#clock { font-size: .75rem; color: var(--mute); font-variant-numeric: tabular-nums; margin-left: auto; }
+mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+</style>
+<div id="app">
+  <header><h1>题库 <span class="sub" id="subj"></span></h1><span id="clock"></span></header>
+  <p id="intro">每题做完再看答案和几种解法。左滑 = 下一题。</p>
+  <div id="card"><div class="meta">加载中…</div></div>
+  <div class="nav"><span id="pos"></span>
+    <button class="lk" id="show" aria-label="看答案" hidden><i class="i i-panel-top-open"></i></button>
+    <button class="lk" id="next" aria-label="下一题" hidden><i class="i i-chevron-right"></i></button></div>
+</div>
+<script>
+// MEASURED 18:43Z: a stem with \boldsymbol made MathJax autoload input/tex/extensions/boldsymbol.js, which lab/vendor does
+// not hold (only tex-svg.js); the script error made boot.js reload the page mid-sitting (a new who.js session, the clock
+// reset).  So: no autoload / require (never fetch at run time), and the extension macros the kb stems use are local.
+window.MathJax = { tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]], packages: { "[-]": ["autoload", "require"] },
+  macros: { boldsymbol: ["{\\bf #1}", 1], bm: ["{\\bf #1}", 1], ce: ["{\\rm #1}", 1], pu: ["{\\rm #1}", 1],
+            cancel: ["#1", 1], mathscr: ["{\\cal #1}", 1], Nu: "N" },
+  formatError: (jax, err) => jax.formatError(err) }, svg: { fontCache: "global" }, startup: { typeset: false } };
+</script>
+<script src="vendor/mathjax@3.2.2/tex-svg.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+const SUBJ = /^[a-z]{2,16}$/.test(Q.get("s") || "") ? Q.get("s") : "biology";
+const MIN = Math.max(1, Math.min(240, Number(Q.get("m")) || 30));
+const NAMES = { math: "数学", physics: "物理", chemtry: "化学", biology: "生物", chinese: "语文", english: "英语" };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const BASE = `../kb/${SUBJ}/`;
+// a stem's "![](images/x.jpg)" points into the item's own OCR folder; the item's figures[] holds the kb-relative path
+function rich(text, figs) {
+  let used = new Set();
+  text = String(text ?? "").replace(/\\textcircled\s*\{\s*(\d{1,2})\s*\}/g, (_, n) => String.fromCharCode(0x245f + Number(n)));   // (1) -> U+2460..
+  let h = esc(text).replace(/!\[[^\]]*\]\(([^)]+)\)/g, (_, p) => {
+    const name = p.split("/").pop(), f = (figs || []).find(x => x.endsWith("/" + name));
+    if (f) used.add(f);
+    return f ? `<img src="${BASE + f}" alt="图">` : "";
+  });
+  return [h, used];
+}
+const state = { seen: [], left: MIN * 60, n: 0, right: 0, item: null, t0: 0, done: false, log: [] };
+window.__item = state;
+function clock() { $("clock").textContent = `剩 ${Math.max(0, Math.round(state.left / 60))} 分 · 已做 ${state.n} 题`; }
+async function next() {
+  $("show").hidden = $("next").hidden = true;
+  if (state.left < 30) return finish();
+  const url = `/kbnext?u=${encodeURIComponent(who.user || "")}&s=${SUBJ}&left=${(state.left / 60).toFixed(2)}&seen=${state.seen.join(",")}`;
+  let r;
+  try { r = await (await fetch(url)).json(); } catch (e) { $("card").innerHTML = `<div class="meta">取题失败：${esc(e.message)}</div>`; return; }
+  state.weak = r.weak || [];
+  if (!r.item) return finish();
+  const it = state.item = r.item; state.done = false; state.t0 = performance.now();
+  state.seen.push(it.id); state.left -= it.time_s; clock();
+  who.log({ deck: "kb." + SUBJ, form: "card", card: it.id, mode: "quiz", event: "show" });
+  const [stem, used] = rich(it.stem, it.figures);
+  const extra = (it.figures || []).filter(f => !used.has(f)).map(f => `<img src="${BASE + f}" alt="图">`).join("");
+  const kp = (it.knowledge || []).map(k => esc(r.names[k] || k)).join(" · ");
+  const pas = r.passage ? `<div class="passage">${esc(r.passage.title ? r.passage.title + "\n" : "")}${rich(r.passage.text || "", it.figures)[0]}</div>` : "";
+  const opts = it.type === "choice" && (it.choices || []).length
+    ? `<div class="opts">${it.choices.map((c, i) => `<button data-k="${esc((c.match(/^\s*([A-H])/) || [, "ABCDEFGH"[i]])[1])}">${esc(c)}</button>`).join("")}</div>` : "";
+  $("card").innerHTML = `<div class="meta">${esc(it.source)} · ${Math.round(it.time_s / 60 * 10) / 10} 分钟 · ${kp}</div>${pas}<div class="stem">${stem}</div>${extra}${opts}<div id="after"></div>`;
+  $("card").scrollTop = 0;
+  $("card").querySelectorAll(".opts button").forEach(b => b.onclick = () => choose(b));
+  $("show").hidden = !!opts;
+  await MathJax.typesetPromise([$("card")]).catch(() => {});
+}
+function record(right, tapped) {
+  if (state.done) return; state.done = true;
+  const ms = Math.round(performance.now() - state.t0);
+  who.log({ deck: "kb." + SUBJ, form: "card", card: state.item.id, mode: "quiz", event: "answer", outcome: right ? "right" : "wrong",
+            tries: 1, ms_to_first_tap: ms, ms_to_answer: ms, ms_on_card: ms, ...(tapped ? { tapped } : {}) });
+  state.n++; if (right) state.right++; state.log.push({ id: state.item.id, right }); clock();
+  $("next").hidden = false; $("show").hidden = true;
+}
+function choose(b) {
+  if (state.done) return;
+  const key = String(state.item.answer || "").replace(/[^A-H]/g, ""), k = b.dataset.k, right = key.length && key.includes(k) && key.length === 1;
+  b.classList.add(right ? "yes" : "no");
+  $("card").querySelectorAll(".opts button").forEach(x => { if (key.includes(x.dataset.k)) x.classList.add("yes"); });
+  record(!!right, k); reveal(false);
+}
+async function reveal(grade) {
+  const it = state.item, sols = (it.solutions || []).filter(s => s.src === "official" || s.agrees !== false);
+  const label = s => s.src === "official" ? "官方答案" : s.src === "book" ? "教材" : `AI 解法 · ${esc(s.method || s.model || "")}`;
+  $("after").innerHTML = `<div class="key">答案：<span class="v">${rich(it.answer, it.figures)[0]}</span></div>`
+    + `<div class="sols">${sols.map(s => `<div class="sol"><span class="who">${label(s)}</span>${rich(s.text, it.figures)[0]}</div>`).join("")}</div>`
+    + (grade ? `<div class="grade"><button class="lk ok" id="gOk" aria-label="我做对了"><i class="i i-check"></i></button>`
+             + `<button class="lk bad" id="gBad" aria-label="我做错了"><i class="i i-x"></i></button></div>` : "");
+  if (grade) { $("gOk").onclick = () => { record(true); $("after").querySelector(".grade").remove(); };
+               $("gBad").onclick = () => { record(false); $("after").querySelector(".grade").remove(); }; }
+  $("show").hidden = true;
+  await MathJax.typesetPromise([$("after")]).catch(() => {});
+}
+function finish() {
+  state.finished = true; who.flush();
+  const w = (state.weak || []).map(x => `<div><b>${esc(x.name)}</b> · 掌握不牢的概率 ${Math.round(x.p_weak * 100)}%</div>`).join("");
+  $("card").innerHTML = `<div class="key">本次 ${state.n} 题，做对 ${state.right} 题。</div>`
+    + `<div class="weak" style="margin-top:.6rem">${w ? "需要加强：" + w : "还没有发现薄弱点。"}</div>`;
+  $("show").hidden = $("next").hidden = true; clock();
+}
+$("show").onclick = () => reveal(true);
+$("next").onclick = () => { if (state.done) next(); };
+let sx = null;
+$("card").addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+$("card").addEventListener("touchend", e => { if (sx != null && sx - e.changedTouches[0].clientX > 60 && state.done) next(); sx = null; }, { passive: true });
+$("subj").textContent = "· " + (NAMES[SUBJ] || SUBJ) + ` · ${MIN} 分钟`;
+(function go() { if (!who.user) return setTimeout(go, 300); clock(); next(); })();
+</script>
+</html>

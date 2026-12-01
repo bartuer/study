@@ -319,8 +319,13 @@ def probe_pick(model, items, weight, minutes, seen=(), shortlist=12):
     def w(x):
         return weight.get(x, 1.0)
     cheap = sorted(cand, key=lambda it: -max(w(x) for x in it["knowledge"]) * _H(model.q(it["knowledge"])) / it["time_s"])
+    # second shortlist: the items whose points are still most UNKNOWN per second (the upper bound of the entropy drop).
+    # MEASURED plan 09 F.1 on the real Biology bank (1390 items, 54-450 s): the outcome-entropy list alone kept re-testing
+    # cleared points with cheap 54 s items, so a weak point reachable only by 180 s items stayed untested (16/20 seeds).
+    unk = sorted(cand, key=lambda it: -sum(w(x) * model.u(x) for x in it["knowledge"]) / it["time_s"])
+    short = list({id(it): it for it in cheap[:shortlist] + unk[:shortlist]}.values())
     head, hs = None, -1.0
-    for it in cheap[:shortlist]:
+    for it in short:
         ks = it["knowledge"]; q = model.q(ks); after = 0.0
         for ok, pr in ((True, q), (False, 1 - q)):
             mm = PointModel([]); mm.p = dict(model.p); mm.att = model.att + [(tuple(ks), ok)]; mm.fit(5)
@@ -374,18 +379,53 @@ def weak(user, subject, repo=REPO, db=None, k=10, as_json=False):
     return rows
 
 
-def probe(user, subject, minutes, repo=REPO, db=None):
+def kb_model(user, subject, repo=REPO, db=None):
+    """The user's PointModel over a subject's knowledge points, refit on every kb attempt (yqe events + unsynced
+    lab/attempts); returns (model, items, by id, weight, seen item ids)."""
     items, know = kb_items(subject)
     byid = {it["id"]: it for it in items}
     m = PointModel([k_["id"] for k_ in know]); seen = set()
-    con = load(repo, db, quiet=True)
+    con = load(repo, db or ":memory:", quiet=True)
     for card, outcome in kb_attempts(con, user, byid):
         it = byid[card]; seen.add(card); m.update(it["knowledge"], it.get("difficulty"), outcome == "right")
     weight = {k_["id"]: (k_.get("weight") or 1.0) for k_ in know}
-    pick = probe_pick(m, items, weight, minutes, seen)
-    print(json.dumps({"user": user, "subject": subject, "minutes": minutes, "items": [it["id"] for it in pick],
-                      "time_s": sum(it["time_s"] for it in pick)}, ensure_ascii=False))
-    return pick
+    return m, items, byid, weight, seen
+
+
+def weak_points(m, cut=.5):
+    return sorted((x for x in m.p if m.n[x] and m.p[x] >= cut), key=lambda x: -m.p[x])
+
+
+def probe(user, subject, minutes, repo=REPO, db=None, quiet=False):
+    """The next 30-min set.  Points the model already calls weak (P(weak) >= .5) come FIRST: one fresh item each, the
+    best quality, a single-point item when one exists, shortest first -- practice on the weakness, from another
+    question than the ones that exposed it.  The rest of the time = probe_pick (information per minute)."""
+    m, items, byid, weight, seen = kb_model(user, subject, repo, db)
+    pool = [it for it in items if it["id"] not in seen and (it.get("quality") or 0) >= .8 and it.get("knowledge")
+            and it.get("time_s") and all(x in m.p for x in it["knowledge"])]
+    pick, used, targets = [], 0.0, weak_points(m)
+    for x in targets:
+        c = [it for it in pool if x in it["knowledge"] and it not in pick and used + it["time_s"] <= minutes * 60]
+        if c:
+            it = min(c, key=lambda it: (len(it["knowledge"]), -(it.get("quality") or 0), it["time_s"]))
+            pick.append(it); used += it["time_s"]
+    taken = seen | {it["id"] for it in pick}
+    pick += probe_pick(m, items, weight, (minutes * 60 - used) / 60, taken) if minutes * 60 - used >= 30 else []
+    out = {"user": user, "subject": subject, "minutes": minutes, "items": [it["id"] for it in pick],
+           "time_s": sum(it["time_s"] for it in pick), "min_quality": min((it.get("quality") or 0 for it in pick), default=None),
+           "weak": [{"point": x, "p_weak": round(m.p[x], 3)} for x in targets],
+           "on_weak": [it["id"] for it in pick if set(it["knowledge"]) & set(targets)], "attempts": len(m.att)}
+    if not quiet:
+        print(json.dumps(out, ensure_ascii=False))
+    return pick, out
+
+
+def next_item(user, subject, left_min, extra_seen=(), repo=REPO, db=None):
+    """lab/item.html: the ONE next item of a sitting with `left_min` minutes left (probe_pick head; it depends on the
+    last answer, as in the simulate), plus the user's current weak points.  None when nothing fits."""
+    m, items, byid, weight, seen = kb_model(user, subject, repo, db)
+    pick = probe_pick(m, items, weight, left_min, seen | set(extra_seen))
+    return (pick[0] if pick else None), [{"point": x, "p_weak": round(m.p[x], 3)} for x in weak_points(m)[:5]]
 
 
 if __name__ == "__main__":

@@ -10,6 +10,7 @@ Plan 06 Phase A (owner 2026-11-30, translated from Chinese: "minimal item schema
     python3 bin/kb.py ocr <pdf> [--out DIR]                      # MinerU (A.4) -> kb/<subject>/ocr/<source>/ markdown + figures
     python3 bin/kb.py selftest                                   # the Phase A test tool (part 1)
     python3 bin/kb.py simulate [--points 40 --weak 3 --minutes 30 --probes 3 --seed 1]   # Phase A test tool (part 2)
+    python3 bin/kb.py simulate --subject biology [--runs 20 --held 1 --slip 0]  # F.1: the same student over REAL items
 
 Files per subject (Context "Layout"): kb/<s>/knowledge.jsonl, sources.jsonl, items/<source>.jsonl, passages.jsonl,
 raw/<source>/ (LFS), ocr/<source>/.  Schemas: kb/schema/{item,knowledge,source}.schema.json (JSON Schema 2020-12).
@@ -444,6 +445,52 @@ def selftest():
 
 
 # ---- simulate: a synthetic student with hidden weak points (Context "Probe selection") ---------------------------------
+def simulate_real(subject, weak_n=3, minutes=30, probes=3, seed=1, runs=20, held=1.0, slip=0.0, min_good=3, verbose=True):
+    """Plan 09 F.1 (and 06-11 F.1): the same synthetic student, over a subject's REAL kb items -- the probe pool is what
+    mastery.py probe serves (quality >= 0.8, >= 1 knowledge id, time_s set), the points are the subject's knowledge.jsonl,
+    the weight is each point's `weight` (1.0 when unset).  The hidden weak points are drawn from the points with
+    >= `min_good` good items (a point the bank cannot test cannot be found by any probe -- that is a coverage gap, listed
+    by kb.py coverage).  Records, per seed, the probe at which the top-`weak_n` by P(weak) == the hidden set, the items
+    asked and the minutes used."""
+    sys.path.insert(0, str(ROOT / "bin")); import mastery as M  # noqa: E402
+    know = read_knowledge(subject)
+    P = [k["id"] for k in know]; weight = {k["id"]: (k.get("weight") or 1.0) for k in know}
+    items = [it for it in read_items(subject) if (it.get("quality") or 0) >= .8 and it.get("knowledge") and it.get("time_s")
+             and all(x in weight for x in it["knowledge"])]
+    good = {}
+    for it in items:
+        for x in it["knowledge"]:
+            good[x] = good.get(x, 0) + 1
+    testable = sorted(x for x in P if good.get(x, 0) >= min_good)
+    res = []
+    for s in range(seed, seed + runs):
+        rnd = random.Random(s)
+        weak = set(rnd.sample(testable, weak_n))
+        m = M.PointModel(P); seen = set(); found = None; asked = 0; used = 0.0
+        for k in range(1, probes + 1):
+            left = minutes * 60
+            while True:
+                pick = M.probe_pick(m, items, weight, left / 60, seen)
+                if not pick:
+                    break
+                it = pick[0]; left -= it["time_s"]; used += it["time_s"]
+                ok = all(rnd.random() < (slip if x in weak else held) for x in it["knowledge"])
+                m.update(it["knowledge"], it.get("difficulty"), ok); seen.add(it["id"]); asked += 1
+            if found is None and set(sorted(P, key=lambda x: -m.p[x])[:weak_n]) == weak:
+                found = k
+        res.append((found, asked, used))
+    ok = all(f is not None and f <= probes for f, _, _ in res)
+    if verbose:
+        print(f"simulate {subject}: {len(P)} points ({len(testable)} with >= {min_good} good items), {len(items)} probe-able "
+              f"items (quality >= 0.8), {weak_n} hidden weak, student held {held} / weak {slip}, {probes} probes x "
+              f"{minutes:g} min, {runs} seeds")
+        print(f"  weak points found at probe: {[f for f, _, _ in res]}")
+        print(f"  found {sum(f is not None for f, _, _ in res)}/{runs}; items asked per run: min {min(a for _, a, _ in res)} "
+              f"max {max(a for _, a, _ in res)}; minutes used per run: max {max(u for _, _, u in res) / 60:.1f}")
+        print("SIMULATE PASS" if ok else "SIMULATE FAIL")
+    return 0 if ok else 1
+
+
 def simulate(points=40, weak_n=3, minutes=30, probes=3, seed=1, runs=20, held=1.0, slip=0.0, kmix=(2, 3, 4),
              times=(240, 300, 360), pool=4, verbose=True):
     """A synthetic subject: `points` knowledge points, points*pool items; like gaokao questions an item tests several
@@ -496,6 +543,7 @@ if __name__ == "__main__":
     ap.add_argument("--out"); ap.add_argument("--points", type=int, default=40); ap.add_argument("--weak", type=int, default=3)
     ap.add_argument("--minutes", type=float, default=30); ap.add_argument("--probes", type=int, default=3); ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--runs", type=int, default=20); ap.add_argument("--held", type=float, default=1.0); ap.add_argument("--slip", type=float, default=0.0)
+    ap.add_argument("--subject", choices=SUBJECTS)
     a = ap.parse_args()
     if a.cmd == "check":
         parts = [k for k in ("knowledge", "sources", "items", "answers") if getattr(a, k)] or ["knowledge", "sources", "items", "answers"]
@@ -511,5 +559,7 @@ if __name__ == "__main__":
         sys.exit(ocr(a.args[0], a.out))
     elif a.cmd == "selftest":
         sys.exit(selftest())
+    elif a.subject:
+        sys.exit(simulate_real(a.subject, a.weak, a.minutes, a.probes, a.seed, a.runs, a.held, a.slip))
     else:
         sys.exit(simulate(a.points, a.weak, a.minutes, a.probes, a.seed, a.runs, a.held, a.slip))
