@@ -317,6 +317,16 @@ def selftest():
     (tmp / ".gitattributes").write_text("*.pdf filter=lfs diff=lfs merge=lfs -text\n")
     lfs_ok = check("math", ("sources",), kb=tmp, quiet=True)
     res["source file must be LFS-tracked"] = any("git-lfs" in e for e in lfs_bad) and not lfs_ok
+    # Phase C gate: a row needs (sha256 + path) or, when not in hand, status unavailable|awaiting-owner + a reason
+    s0 = (tmp / "math" / "sources.jsonl").read_text()
+    with (tmp / "math" / "sources.jsonl").open("a") as f:
+        f.write(json.dumps({"id": "bjgk-2016-key", "kind": "pdf-digital", "rank": 1, "status": "fetched"}) + "\n")
+    no_sha = check("math", ("sources",), kb=tmp, quiet=True)
+    (tmp / "math" / "sources.jsonl").write_text(s0 + json.dumps({"id": "bjgk-2016-key", "kind": "pdf-digital", "rank": 1,
+                                                 "status": "unavailable", "reason": "no key PDF found"}) + "\n")
+    with_reason = check("math", ("sources",), kb=tmp, quiet=True)
+    (tmp / "math" / "sources.jsonl").write_text(s0)
+    res["source row without (sha256 + path) or reason rejected"] = bool(no_sha) and not with_reason
     res["stems render in MathJax"] = not render_check([i for i in read_items("math", tmp) if i.get("stem")])
     # a TeX error is caught
     res["a TeX error is caught"] = bool(render_check([{"id": "x", "stem": "$\\frac{1}{$"}]))
