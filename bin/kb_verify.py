@@ -16,7 +16,8 @@ answers are text: "agree" is semantic, not string equality).  Rules:
   no key, the 2 AI answers agree (+check) -> answer := the AI answer, answer_src llm-checked, verified
   no key, they disagree                   -> answer stays "pending"-free: the A answer is kept but needs_review
 Subject check: biology genetics ratios are re-derived by enumeration (Punnett, check_ratio below) when the item states
-the parents; the check result is recorded.  verify: {"status": verified|disagree|official-only, "agree": n, "models":
+the parents; chemtry equations in the answer are balance-checked (atoms + charge per side, check_eq; only reactions
+that parse are judged); the check result is recorded.  verify: {"status": verified|disagree|official-only, "agree": n, "models":
 [...], "check": ...}.  An item whose shown answer is not verified carries needs_review (kb.py check --answers).
 E.2: one model tags 1-3 leaf ids of kb/<subject>/knowledge.jsonl per item (the prompt carries the tree); a random
 --recheck items are tagged again by a different model; agreement = Jaccard >= 0.5 (and exact rate) -> tag_check.json.
@@ -36,6 +37,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from fractions import Fraction
 from itertools import product
@@ -189,6 +191,126 @@ def cross(p1, p2):
     return {k: Fraction(v, tot) for k, v in sorted(counts.items(), key=lambda kv: -kv[1])}
 
 
+# ---- chemtry: equation balance check (atoms + charge per side) --------------------------------------------------------
+ELEMENTS = set("""H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr
+Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb
+Bi Po At Rn Fr Ra Ac Th Pa U Np Pu""".split())
+SUPMAP = str.maketrans("⁺⁻¹²³⁴⁵⁶⁷⁸⁹⁰", "+-1234567890")
+SUBMAP = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
+
+
+def _clean(s):
+    s = re.sub(r"\\(?:xrightarrow|xlongequal|overset|underset|stackrel)\s*(\[[^\]]*\])?\s*\{[^{}]*\}", " = ", s)
+    s = re.sub(r"\{\s*=+\s*\}|\{\s*\\rightleftharpoons\s*\}", " = ", s)
+    for a in ("\\rightleftharpoons", "\\longrightarrow", "\\rightarrow", "\\to", "⇌", "→", "⟶", "═"):
+        s = s.replace(a, "=")
+    s = re.sub(r"\\(?:mathrm|text|rm|ce)\s*", "", s)
+    for a, b in (("\\cdot", "·"), ("\\bullet", "·"), ("•", "·"), ("\\,", ""), ("\\ ", ""), ("\\uparrow", ""),
+                 ("\\downarrow", ""), ("↑", ""), ("↓", ""), ("$", ""), ("_", "")):
+        s = s.replace(a, b)
+    s = re.sub(r"[（(]\s*(?:[\u4e00-\u9fff]+|s|l|g|aq)\s*[）)]", "", s)
+    s = re.sub(r"[⁺⁻¹²³⁴⁵⁶⁷⁸⁹⁰]+", lambda m: "^{" + m.group(0).translate(SUPMAP) + "}", s)   # explicit charge
+    s = s.translate(SUBMAP)
+    s = re.sub(r"\^\{?([0-9]*[+-])\}?", r"^\1", s)   # ^{2+} -> ^2+
+    return s.replace("{", "").replace("}", "")
+
+
+def _atoms(s):
+    stack = [Counter()]
+    i = 0
+    while i < len(s):
+        c = s[i]
+        if c in "([":
+            stack.append(Counter()); i += 1
+        elif c in ")]":
+            i += 1
+            m = re.match(r"\d*", s[i:]); n = int(m.group(0) or 1); i += len(m.group(0))
+            top = stack.pop()
+            if not stack:
+                return None
+            for a, v in top.items():
+                stack[-1][a] += v * n
+        elif c.isupper():
+            m = re.match(r"([A-Z][a-z]?)(\d*)", s[i:])
+            if not m or m.group(1) not in ELEMENTS:
+                return None
+            stack[-1][m.group(1)] += int(m.group(2) or 1); i += len(m.group(0))
+        else:
+            return None
+    return stack[0] if len(stack) == 1 else None
+
+
+def _body(body):
+    cnt = Counter()
+    for part in re.split(r"·|\.(?!\d)", body):
+        pm = re.match(r"(\d+(?:\.\d+)?)?(.*)", part)
+        c = _atoms(pm.group(2))
+        if not c:
+            return None
+        for a, v in c.items():
+            cnt[a] += v * Fraction(pm.group(1) or 1)
+    return cnt
+
+
+def _species(f):
+    """-> list of (atoms, charge) readings; ascii 'Fe2+' / 'NO3-' is ambiguous (charge digits vs subscript): both"""
+    m = re.fullmatch(r"(\d*)(.+)", f)
+    coef, rest = int(m.group(1) or 1), m.group(2)
+    if rest in ("e^-", "e-", "e"):
+        return [(Counter(), -coef)]
+    out = []
+    mc = re.fullmatch(r"(.+?)\^(\d*)([+-])", rest)
+    if mc:
+        reads = [(mc.group(1), int(mc.group(2) or 1) * (1 if mc.group(3) == "+" else -1))]
+    else:
+        reads = [(rest, 0)]
+        ma = re.fullmatch(r"(.+?)([+-])", rest)
+        if ma:
+            reads = [(ma.group(1), 1 if ma.group(2) == "+" else -1)]
+            md = re.fullmatch(r"(.+?[A-Za-z)\]])(\d+)([+-])", rest)
+            if md:
+                reads.append((md.group(1), int(md.group(2)) * (1 if md.group(3) == "+" else -1)))
+    for body, ch in reads:
+        c = _body(body)
+        if c:
+            out.append((Counter({a: v * coef for a, v in c.items()}), ch * coef))
+    return out
+
+
+def _side(s):
+    parts = [p.replace(" ", "") for p in re.split(r"\s+\+\s+|(?<=[A-Za-z0-9)\]])\+(?=\d*[A-Z(\[])", s.strip())]
+    if not all(parts):
+        return None, 0
+    reads = [_species(p) for p in parts]
+    return (None, 0) if not all(reads) else (reads, len(parts))
+
+
+def check_eq(ans):
+    """chemistry equations in an answer: atoms + charge per side (only reactions that parse: real element symbols,
+    >= 2 species on some side -- an organic C=C structure or a 'NH3 = NO' scheme is not judged)"""
+    s = _clean(ans or "")
+    out = []
+    for seg in re.split(r"[；;，,。\n]|（|）|\(\d\)|①|②|③|④|⑤|⑥", s):
+        if seg.count("=") != 1 or not re.search(r"[A-Z]", seg):
+            continue
+        L, R = seg.split("=")
+        (a, na), (b, nb) = _side(L), _side(R)
+        if a is None or b is None or max(na, nb) < 2:
+            continue
+        ok = False
+        for ra in product(*a):
+            for rb in product(*b):
+                ta, tb = sum((x[0] for x in ra), Counter()), sum((x[0] for x in rb), Counter())
+                if +ta == +tb and sum(x[1] for x in ra) == sum(x[1] for x in rb):
+                    ok = True; break
+            if ok:
+                break
+        out.append({"eq": seg.strip()[:120], "ok": ok})
+    if not out:
+        return None
+    return {"equations": len(out), "unbalanced": [o["eq"] for o in out if not o["ok"]], "answer_matches": all(o["ok"] for o in out)}
+
+
 def check_ratio(it, ans):
     """when the stem names a cross like AaBb×Aabb and the answer is a ratio / fraction, recompute it"""
     s = (it.get("stem") or "")
@@ -244,7 +366,8 @@ def solve(subject, sources=None, limit=None):
             ok = bool(a.get("answer")) and same(it, a.get("answer", ""), b.get("answer", ""), pas)
             agree = [ok, ok]
             status = "verified" if ok else "disagree"
-        chk = check_ratio(it, official or a.get("answer", "")) if subject == "biology" else None
+        chk = check_ratio(it, official or a.get("answer", "")) if subject == "biology" else \
+            check_eq(official or a.get("answer", "")) if subject == "chemtry" else None
         if chk and not chk["answer_matches"] and status == "verified" and not official:
             status = "disagree"   # 2 AI agree but enumeration contradicts them
         return it, sols, official, agree, status, chk
@@ -369,7 +492,9 @@ def tag(subject, recheck=30, seed=7):
     tree, leaves = tree_text(subject)
 
     def ask(model, it):
-        r = chat(model, TAG_PROMPT.format(subject=subject, tree=tree, q=item_text(it, pas)[:5000]))
+        q = TAG_PROMPT.format(subject=subject, tree=tree, q=item_text(it, pas)[:5000])
+        figs = figure_parts(subject, it, pas)   # MEASURED 08 E.2: a figure-only stem ("which pictured setup is right") got 0 ids
+        r = chat(model, figs + [{"type": "text", "text": q}] if figs else q)
         ids = [i for i in (r.get("ids") or []) if i in leaves][:3]
         return ids
 
