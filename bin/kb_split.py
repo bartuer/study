@@ -557,7 +557,7 @@ def blind(subject, n=20, sources=None, seed=1):
         return {"id": it["id"], "source": it["source"], "page": it["page"], "exact": bool(r.get("exact")),
                 "first_exact": bool(r.get("exact")),
                 "problems": r.get("problems", []), "model": LMODEL if _route["to"] == "lserver" else MODEL, "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(int(os.environ.get("KB_BLIND_W", "8"))) as ex:
         for r in ex.map(one, todo):
             if r is None:
                 continue
