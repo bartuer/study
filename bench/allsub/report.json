@@ -1,0 +1,229 @@
+{
+ "chinese": {
+  "claude-opus-5-5": {
+   "n": 166,
+   "ok": 163,
+   "unknown": 0,
+   "pct": 98.2
+  },
+  "gemini-4-neon": {
+   "n": 160,
+   "ok": 158,
+   "unknown": 0,
+   "pct": 98.8
+  },
+  "both": {
+   "n": 160,
+   "both_ok": 157,
+   "both_wrong": 2,
+   "split": 1,
+   "precision_when_agree": 98.7,
+   "flagged_pct": 0.6,
+   "both_wrong_ids": [
+    "chinese.bjgk.2022.q6",
+    "chinese.bjgk.2024.q7"
+   ]
+  },
+  "by_type_both_ok": {
+   "choice": [
+    92,
+    89
+   ],
+   "open": [
+    49,
+    49
+   ],
+   "blank": [
+    19,
+    19
+   ]
+  }
+ },
+ "english": {
+  "claude-opus-5-5": {
+   "n": 472,
+   "ok": 458,
+   "unknown": 0,
+   "pct": 97.0
+  },
+  "gemini-4-neon": {
+   "n": 469,
+   "ok": 462,
+   "unknown": 0,
+   "pct": 98.5
+  },
+  "both": {
+   "n": 469,
+   "both_ok": 456,
+   "both_wrong": 7,
+   "split": 6,
+   "precision_when_agree": 98.5,
+   "flagged_pct": 1.3,
+   "both_wrong_ids": [
+    "english.bjgk.2017.q53",
+    "english.bjgk.2023.q11",
+    "english.bjgk.2023.q39",
+    "english.bjgk.2023.q43",
+    "english.bjgk.2024.q32",
+    "english.bjgk.2024.q33",
+    "english.bjgk.2025.q32"
+   ]
+  },
+  "by_type_both_ok": {
+   "choice": [
+    382,
+    373
+   ],
+   "blank": [
+    70,
+    67
+   ],
+   "open": [
+    17,
+    16
+   ]
+  }
+ },
+ "math": {
+  "claude-opus-5-5": {
+   "n": 377,
+   "ok": 365,
+   "unknown": 0,
+   "pct": 96.8
+  },
+  "gemini-4-neon": {
+   "n": 337,
+   "ok": 309,
+   "unknown": 0,
+   "pct": 91.7
+  },
+  "both": {
+   "n": 335,
+   "both_ok": 307,
+   "both_wrong": 8,
+   "split": 20,
+   "precision_when_agree": 97.5,
+   "flagged_pct": 6.0,
+   "both_wrong_ids": [
+    "math.bjgk.2016-li.q17.1",
+    "math.bjgk.2016-li.q20.3",
+    "math.bjgk.2016-wen.q18.2",
+    "math.bjgk.2016-wen.q20.3",
+    "math.bjgk.2019-li.q16.1",
+    "math.bjgk.2020.q15",
+    "math.bjgk.2021.q17.1",
+    "math.bjgk.2022.q20.3"
+   ]
+  },
+  "by_type_both_ok": {
+   "choice": [
+    111,
+    111
+   ],
+   "blank": [
+    75,
+    73
+   ],
+   "open": [
+    149,
+    123
+   ]
+  }
+ },
+ "physics": {
+  "claude-opus-5-5": {
+   "n": 272,
+   "ok": 256,
+   "unknown": 0,
+   "pct": 94.1
+  },
+  "gemini-4-neon": {
+   "n": 249,
+   "ok": 238,
+   "unknown": 0,
+   "pct": 95.6
+  },
+  "both": {
+   "n": 249,
+   "both_ok": 237,
+   "both_wrong": 11,
+   "split": 1,
+   "precision_when_agree": 95.6,
+   "flagged_pct": 0.4,
+   "both_wrong_ids": [
+    "physics.bjgk.2017.q21.5",
+    "physics.bjgk.2019.q21.3",
+    "physics.bjgk.2019.q22.3",
+    "physics.bjgk.2019.q24.2",
+    "physics.bjgk.2020.q15.2",
+    "physics.bjgk.2022.q16.3",
+    "physics.bjgk.2023.q16.2",
+    "physics.bjgk.2024.q20.2",
+    "physics.bjgk.2024.q20.3",
+    "physics.bjgk.2025.q15.1",
+    "physics.bjgk.2025.q16.3"
+   ]
+  },
+  "by_type_both_ok": {
+   "choice": [
+    116,
+    114
+   ],
+   "blank": [
+    33,
+    28
+   ],
+   "open": [
+    100,
+    95
+   ]
+  }
+ },
+ "chemtry": {
+  "claude-opus-5-5": {
+   "n": 267,
+   "ok": 254,
+   "unknown": 0,
+   "pct": 95.1
+  },
+  "gemini-4-neon": {
+   "n": 224,
+   "ok": 212,
+   "unknown": 0,
+   "pct": 94.6
+  },
+  "both": {
+   "n": 223,
+   "both_ok": 210,
+   "both_wrong": 9,
+   "split": 4,
+   "precision_when_agree": 95.9,
+   "flagged_pct": 1.8,
+   "both_wrong_ids": [
+    "chemtry.bjgk.2017.q28.3",
+    "chemtry.bjgk.2021.q4",
+    "chemtry.bjgk.2021.q3",
+    "chemtry.bjgk.2021.q8",
+    "chemtry.bjgk.2021.q9",
+    "chemtry.bjgk.2021.q10",
+    "chemtry.bjgk.2021.q11",
+    "chemtry.bjgk.2021.q17.3",
+    "chemtry.bjgk.2022.q16.2"
+   ]
+  },
+  "by_type_both_ok": {
+   "choice": [
+    94,
+    88
+   ],
+   "blank": [
+    122,
+    115
+   ],
+   "open": [
+    7,
+    7
+   ]
+  }
+ }
+}
