@@ -297,16 +297,17 @@
       every item >= 1 knowledge id, tag agreement printed;
       =python3 bin/kb.py cluster english --check= -> 0 unnamed clusters, noise share printed,
 
-* TODO Phase F -- integrate (E2E): student loop on English [0/2]
+* DONE Phase F -- integrate (E2E): student loop on English [2/2]
   :after: B,C,D,E
-  - [ ] F.1 =bin/kb.py simulate --subject english= over the REAL English items: a synthetic student with 3 weak points
+  - [X] F.1 =bin/kb.py simulate --subject english= over the REAL English items: a synthetic student with 3 weak points
         -> 30-min probes until found; record probes needed and items used.  Then a scripted session through the page
         (=lab/item.html=: stem + figure, answer, then the solutions side by side) -> rows in yqe -> =mastery.py weak=
         shows the points.
-  - [ ] F.2 Goal G1-G5 test tools all green; fix.archive note with counts (sources, items, answer provenance mix,
+  - [X] F.2 Goal G1-G5 test tools all green; fix.archive note with counts (sources, items, answer provenance mix,
         tag agreement, OCR pages/min).
     :test_tool: =python3 bin/mastery.py probe --user _selftest --subject english --minutes 30= -> item ids, quality >=
       0.8, time sum <= 30 min, targeting the selftest's weak points; simulate finds 3/3 weak points in <= 3 probes.
+  :room: done 20261202T165336Z-95a88d ref=19dab95 (simulate 3 probes 20/20; kb_e2e PASS seeds 1-3; probe 31 items 1772 s q>=0.8; note fix.archive/46; --answers RED only on in-flight Phase M items)
 
 * TODO Phase M -- Haidian + Xicheng mock papers (round 0 qimo + yimo + ermo) 2016-2025 (English) [0/3]
   :USER_VERBATIM_2026-12-02T14:11:44Z: (translated from Chinese) "Matching the 10 years of papers, collect the Beijing
