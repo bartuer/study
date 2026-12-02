@@ -662,10 +662,14 @@ def fold_stem(s):
 
 def dedup(subject):
     by = load(subject)
+    pas = passages(subject)
     groups = {}
     for rs in by.values():
         for it in rs:
-            f = fold_stem((it.get("stem") or "") + "".join(it.get("choices") or []))
+            # the shared stem (passage) is part of the item: sub-question stems like "(1) find the current I" repeat
+            # across unrelated papers (MEASURED plan 07 M: 2 false same_as between different Haidian qimo papers)
+            shared = (pas.get(it.get("passage")) or {}).get("text") or ""
+            f = fold_stem(shared + (it.get("stem") or "") + "".join(it.get("choices") or []))
             if len(f) >= 20:
                 groups.setdefault(hashlib.sha1(f.encode()).hexdigest(), []).append(it)
     n = 0
