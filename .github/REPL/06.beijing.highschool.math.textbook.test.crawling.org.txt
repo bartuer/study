@@ -58,6 +58,7 @@
         (Beijing gaokao 2016-2025 (10 years), textbooks, 5-3 the owner supplies, open data) -- is in LFS with sha256 and its kind, or
         =unavailable= with a reason; coverage per knowledge point is reported (no source covers everything).
   - [X] C.4 Link harvest (the crawl grows): pull every URL out of each fetched file (PDF link annotations, URLs in the
+        :room: done 20261201T103917Z-60b70f ref=bec6ea3 (worker report; flipped by orch c16_chhk_lark 2026-12-02)
         text layer, the HTML page it came from) into =kb/math/links.jsonl= ({url, from_source, anchor, kind_guess,
         status: queued|fetched|skipped, reason}).  Keep links to papers, answers, textbooks and question banks in
         scope; fetch the kept ones as new sources under C.1-C.3 rules (dedupe by url and sha256, rank by origin); harvest
