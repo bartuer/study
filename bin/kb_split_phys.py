@@ -103,7 +103,7 @@ def phys_pages(pdf, y):
     import subprocess
     src = Path(pdf).parent.name
     n = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout)[1])
-    if y > 2019 or src == "bjgk-2016-key":
+    if y > 2019 or src == "bjgk-2016-key" or not src.startswith("bjgk-"):   # Phase M mocks fetched are physics-only
         return list(range(1, n + 1))
     cache = S.KB / C.SUBJ / "ocr" / src / "physics_pages.json"
     if cache.exists():
@@ -125,6 +125,24 @@ def phys_pages(pdf, y):
 
 
 C.chem_pages = phys_pages
+_split_paper = C.split_paper
+
+
+def split_paper(source, dpi=110):
+    """Phase M: every physics mock paper fetched is a physics-only paper (the 2016-2019 science-combined mocks are all
+    unavailable), so a mock source dated <= 2019 must not get the combined-paper scope "questions 13-24 only"
+    (MEASURED: hd-qm-2019 lost choices 1-12).  Real papers keep the year rule."""
+    if source.startswith("bjgk-"):
+        return _split_paper(source, dpi)
+    keep = C.SCOPE_COMBINED
+    C.SCOPE_COMBINED = C.SCOPE_CHEM
+    try:
+        return _split_paper(source, dpi)
+    finally:
+        C.SCOPE_COMBINED = keep
+
+
+C.split_paper = split_paper
 _chem_ids = C.chem_ids
 
 
