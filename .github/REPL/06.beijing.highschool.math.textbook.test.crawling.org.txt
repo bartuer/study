@@ -351,6 +351,8 @@
 
 * TODO Phase F -- integrate (E2E): student loop on Mathematics [0/2]
   :orch_ruling: 2026-12-02T09:55Z hitl 20261202T094545Z-f1bab4 (c16_chhk_lark): gate RED -- REPRODUCED simulate --probes 3 -> 6/20, --probes 8 -> 20/20 but <= 232 min of student time.  3187/3666 good items carry the default time_s 240, not the paper rule.  Fix first (task 20261202T095539Z-d283e5: time_s per type from the paper rule, re-measure N=3..8), then the F gate = the smallest N with 20/20, as 832e24 did for biology.  F.1 E2E PASS (fix.archive/46, 2b03c11) is kept.
+  :room: done 20261202T095539Z-d283e5 ref=b21b60f -- time_s fix DISPROVED the premise: the 240 s values are mostly the correct paper rule (57 items changed); simulate N=3 6/20, 4 6/20, 5 11/20, 6 16/20, 7 18/20, 8 20/20 (<= 236.4 min).  Physics 07/F the same shape (8145b2e).
+  :interrupt: 2026-12-02T10:35Z owner asked on Lark p2p (om_x100b7fcb0b103104c4c95cd7336f170): (a) gate <= 8 probes for math + physics, (b) keep <= 3-4 and a new picker task, or (c) other.
   :after: B,C,D,E,K
   - [ ] F.1 =bin/kb.py simulate --subject math= over the REAL Mathematics items: a synthetic student with 3 weak points
         -> 30-min probes until found; record probes needed and items used.  Then a scripted session through the page
