@@ -203,7 +203,7 @@ def chem_pages(pdf, y):
 
 def split_paper(source, dpi=110):
     """one vision call per paper: page images (truth) + OCR markdown (figure refs) + key images when separate"""
-    y = int(source.split("-")[1])
+    y = int(re.search(r"(\d{4})", source)[1])   # bjgk-2021 / hd-ym-2023 (Phase M)
     srows = {json.loads(l)["id"]: json.loads(l) for l in (S.KB / SUBJ / "sources.jsonl").read_text().splitlines() if l.strip()}
     pdf = S.KB / SUBJ / srows[source]["path"]
     md_paths, cl = S.ocr_files(SUBJ, source)
@@ -236,7 +236,7 @@ def key_pass(source, dpi=110):
     f = S.KB / SUBJ / "items" / f"{source}.jsonl"
     rows = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
     pend = [r for r in rows if "answer-pending" in r["tags"]]
-    y = int(source.split("-")[1])
+    y = int(re.search(r"(\d{4})", source)[1])   # bjgk-2021 / hd-ym-2023 (Phase M)
     if not pend or not (KEYS.get(source) or source not in NO_KEY):
         return 0
     srows = {json.loads(l)["id"]: json.loads(l) for l in (S.KB / SUBJ / "sources.jsonl").read_text().splitlines() if l.strip()}

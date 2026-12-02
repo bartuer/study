@@ -302,7 +302,9 @@ def write_items(subject, source, out, md, cl, year, secs, ocr_dir):
     year = year or srow.get("year")
     minutes = (out.get("paper") or {}).get("minutes") or 120
     points = (out.get("paper") or {}).get("points") or 150
-    short = source.replace("bjgk-", "bjgk.") if source.startswith("bjgk-") else source
+    mock = re.match(r"^(hd|xc)-(ym|em)-(\d{4})$", source)   # plan 06-11 Phase M: Haidian / Xicheng yimo / ermo
+    short = (source.replace("bjgk-", "bjgk.") if source.startswith("bjgk-")
+             else f"{mock[1]}-{mock[2]}.{mock[3]}" if mock else source)
     pids = {}
     passages = []
     for i, p in enumerate(out.get("passages", []), 1):
@@ -317,7 +319,7 @@ def write_items(subject, source, out, md, cl, year, secs, ocr_dir):
         segs = [x for x in segs if x] or [f"x{len(items) + 1}"]
         if len(segs) == 1:   # exam paper: q21 / w1
             iid = f"{subject}.{short}.q{segs[0]}" if segs[0][0].isdigit() else f"{subject}.{short}.{segs[0]}"
-        elif source.startswith("bjgk-"):   # exam paper sub-question: q18.2 (plan 06 Context id example)
+        elif source.startswith("bjgk-") or mock:   # exam paper sub-question: q18.2 (plan 06 Context id example)
             iid = f"{subject}.{short}.q" + ".".join(segs)
         else:                # textbook exercise: u<unit>.<section>.<n>
             iid = f"{subject}.{short}.u" + ".".join(segs)

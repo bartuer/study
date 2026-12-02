@@ -173,7 +173,7 @@ def fix_tex_all():
     for f in sorted((S.KB / C.SUBJ / "items").glob("*.jsonl")):
         if f.stem.startswith(("gkb-", "gkmm-")):
             continue
-        paper = f.stem.startswith("bjgk-")
+        paper = f.stem.startswith(("bjgk-", "hd-", "xc-"))   # Phase M mock papers print no prices either
         rows = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
         for r in rows:
             r["stem"] = phys_tex(r.get("stem", ""), paper); r["answer"] = phys_tex(r["answer"], paper)
