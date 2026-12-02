@@ -302,6 +302,7 @@
       blind check >= 95 %.
 
 * TODO Phase K -- step-level knowledge + weakness clustering (shared, all subjects) [0/5]
+  :USER_VERBATIM_2026-12-02T15:50:10Z: (translated from Chinese) "Math enters Phase K; the clustering experiment can start."
   :after: A
   Owns =bin/kb.py steps|embed|cluster|weak-clusters= and the cluster tables every subject plan uses.  Reuses the
   EAEval_calibration pipeline (/workspace/EAEval_Codebase/EAEval_calibration, =NSA/clustering.py=, plan 12 there).
