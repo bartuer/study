@@ -57,7 +57,7 @@
   - [ ] G2 SOURCES: every source in =kb/math/sources.jsonl= -- digital PDF, scanned PDF, photo, structured database
         (Beijing gaokao 2016-2025 (10 years), textbooks, 5-3 the owner supplies, open data) -- is in LFS with sha256 and its kind, or
         =unavailable= with a reason; coverage per knowledge point is reported (no source covers everything).
-  - [ ] C.4 Link harvest (the crawl grows): pull every URL out of each fetched file (PDF link annotations, URLs in the
+  - [X] C.4 Link harvest (the crawl grows): pull every URL out of each fetched file (PDF link annotations, URLs in the
         text layer, the HTML page it came from) into =kb/math/links.jsonl= ({url, from_source, anchor, kind_guess,
         status: queued|fetched|skipped, reason}).  Keep links to papers, answers, textbooks and question banks in
         scope; fetch the kept ones as new sources under C.1-C.3 rules (dedupe by url and sha256, rank by origin); harvest
@@ -243,18 +243,19 @@
      goal = raise the weakest K points over the next set; =mastery.py next= picks items for them; the next
      iteration's report shows the delta (as loop-report does for askbench).
 
-* TODO Phase A -- shared foundation: private kb repo, schema, bin/kb.py, mastery join [0/5]
+* DONE Phase A -- shared foundation: private kb repo, schema, bin/kb.py, mastery join [5/5]
+  :room: done 20261201T081529Z-4ce470 ref=50ac2f2 (worker report; flipped by orch c16_chhk_lark 2026-12-02)
   Owns the files every subject plan (06-11) uses.  Plans 07-11 phases D-F wait for this phase.
-  - [ ] A.1 Clone git@github.com:bartuer/hskb.git at =study/kb= (move the 6 existing dirs in first, then commit);
+  - [X] A.1 Clone git@github.com:bartuer/hskb.git at =study/kb= (move the 6 existing dirs in first, then commit);
         =git lfs track= *.pdf *.png *.jpg *.webp *.mp3 *.m4a; README with the layout; add =kb/= to study's .gitignore;
         push; clone on every box (R-ALLBOX).  Record the LFS quota of the account and hskb's visibility here.
-  - [ ] A.2 =kb/schema/item.schema.json=, =knowledge.schema.json=, =source.schema.json= (Context "Item schema").
-  - [ ] A.3 =bin/kb.py= (study, public code): =check <subject> --knowledge|--sources|--items|--answers= (schema, id
+  - [X] A.2 =kb/schema/item.schema.json=, =knowledge.schema.json=, =source.schema.json= (Context "Item schema").
+  - [X] A.3 =bin/kb.py= (study, public code): =check <subject> --knowledge|--sources|--items|--answers= (schema, id
         uniqueness across kb, LFS pointer present, MathJax render check of stems in headless Chromium), =new-id=,
         =load= (all items + knowledge -> =kb/kb.duckdb=, gitignored), =selftest=.
-  - [ ] A.4 Install MinerU 2.5 (pipeline backend, CPU) on c16 + one odsp box; =bin/kb.py ocr <pdf>= -> ocr/ markdown +
+  - [X] A.4 Install MinerU 2.5 (pipeline backend, CPU) on c16 + one odsp box; =bin/kb.py ocr <pdf>= -> ocr/ markdown +
         figure crops; measure pages/min on a 10-page Beijing paper and record it here.
-  - [ ] A.5 Extend =bin/mastery.py= (plan 05): =weak --user U --subject S= (per-point Elo estimate + uncertainty
+  - [X] A.5 Extend =bin/mastery.py= (plan 05): =weak --user U --subject S= (per-point Elo estimate + uncertainty
         from attempts joined to kb items) and =probe --user U --subject S --minutes M= (Context "Probe selection");
         =bin/kb.py simulate= = a synthetic student with known weak points answering by its hidden levels, to measure
         how many probes find them.  The attempt row's =card= = kb item id.
@@ -262,26 +263,28 @@
       id rejected, kb.duckdb loads; =bin/kb.py simulate= on a 40-point synthetic subject with 3 weak points: probes of
       30 min find all 3 within 3 probes.
 
-* TODO Phase B -- knowledge tree (teaching + exam syllabus) + textbook map (Mathematics) [0/3]
+* DONE Phase B -- knowledge tree (teaching + exam syllabus) + textbook map (Mathematics) [3/3]
+  :room: done 20261201T081529Z-c1ae51 ref=e5577f5 (worker report; flipped by orch c16_chhk_lark 2026-12-02)
   :after: A
-  - [ ] B.1 Write =kb/math/knowledge.jsonl= from the national curriculum standard for Mathematics (2017 ed., 2020 rev.):
+  - [X] B.1 Write =kb/math/knowledge.jsonl= from the national curriculum standard for Mathematics (2017 ed., 2020 rev.):
         modules -> units -> points, with prerequisite edges where the standard states them.  Cross-check point names
         against the open K12 knowledge sets (haolpku/K12-KGraph, mmlong818/k12-knowledge-points; licences checked and
         recorded before any copy -- otherwise use them only as a checklist).
-  - [ ] B.2 Map every section of the Beijing editions (PEP A edition (renjiao A) and PEP B edition (renjiao B)) onto knowledge ids
+  - [X] B.2 Map every section of the Beijing editions (PEP A edition (renjiao A) and PEP B edition (renjiao B)) onto knowledge ids
         (from the textbook tables of contents in Phase C, or the publisher's TOC pages).
-  - [ ] B.3 Exam syllabus: find the current exam syllabus / exam specification documents for the Beijing Mathematics
+  - [X] B.3 Exam syllabus: find the current exam syllabus / exam specification documents for the Beijing Mathematics
         paper (Beijing education examinations authority, MOE); record which exist; add each point's exam level, and
         after E.2 its 10-year weight.
     :test_tool: =python3 bin/kb.py check math --knowledge= -> PASS, 0 orphan ids, every section mapped, every point
       has a level.
 
-* TODO Phase C -- fetch sources into LFS (Mathematics) [0/4]
+* DONE Phase C -- fetch sources into LFS (Mathematics) [3/3]
+  :room: done 20261201T081530Z-e44125 ref=a59662f (worker report; flipped by orch c16_chhk_lark 2026-12-02)
   :after: A
-  - [ ] C.1 Beijing gaokao Mathematics papers + official answers 2016-2025 (10 years): download the PDFs, sha256, =sources.jsonl= row
+  - [X] C.1 Beijing gaokao Mathematics papers + official answers 2016-2025 (10 years): download the PDFs, sha256, =sources.jsonl= row
         each (url, license note "personal study, private repo", status).  Missing years -> =unavailable= + reason.
-  - [ ] C.2 Textbook PDFs of the Beijing editions (basic.smartedu.cn first).
-  - [ ] C.3 Owner inbox =kb/math/raw/inbox/=: register every file as pdf-digital / pdf-scan / photo by sniffing
+  - [X] C.2 Textbook PDFs of the Beijing editions (basic.smartedu.cn first).
+  - [X] C.3 Owner inbox =kb/math/raw/inbox/=: register every file as pdf-digital / pdf-scan / photo by sniffing
         (text layer present? image only?); 5-3 volumes go here (none = a row =awaiting owner=, not a failure).
         Databases (GAOKAO-Bench / GAOKAO-MM national Mathematics, any other bank found) imported by a mapping script as
         kind =db=, rank 5.

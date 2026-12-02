@@ -239,51 +239,55 @@
      goal = raise the weakest K points over the next set; =mastery.py next= picks items for them; the next
      iteration's report shows the delta (as loop-report does for askbench).
 
-* TODO Phase B -- knowledge tree (teaching + exam syllabus) + textbook map (Biology) [0/3]
-  - [ ] B.1 Write =kb/biology/knowledge.jsonl= from the national curriculum standard for Biology (2017 ed., 2020 rev.):
+* DONE Phase B -- knowledge tree (teaching + exam syllabus) + textbook map (Biology) [3/3]
+  :room: done 20261201T091729Z-ac19cd ref=5d86ebc (worker report; flipped by orch c16_chhk_lark 2026-12-02)
+  - [X] B.1 Write =kb/biology/knowledge.jsonl= from the national curriculum standard for Biology (2017 ed., 2020 rev.):
         modules -> units -> points, with prerequisite edges where the standard states them.  Cross-check point names
         against the open K12 knowledge sets (haolpku/K12-KGraph, mmlong818/k12-knowledge-points; licences checked and
         recorded before any copy -- otherwise use them only as a checklist).
-  - [ ] B.2 Map every section of the Beijing editions (PEP biology (renjiao) default; Beijing districts may use other editions) onto knowledge ids
+  - [X] B.2 Map every section of the Beijing editions (PEP biology (renjiao) default; Beijing districts may use other editions) onto knowledge ids
         (from the textbook tables of contents in Phase C, or the publisher's TOC pages).
-  - [ ] B.3 Exam syllabus: find the current exam syllabus / exam specification documents for the Beijing Biology
+  - [X] B.3 Exam syllabus: find the current exam syllabus / exam specification documents for the Beijing Biology
         paper (Beijing education examinations authority, MOE); record which exist; add each point's exam level, and
         after E.2 its 10-year weight.
     :test_tool: =python3 bin/kb.py check biology --knowledge= -> PASS, 0 orphan ids, every section mapped, every point
       has a level.
 
-* TODO Phase C -- fetch sources into LFS (Biology) [0/4]
-  - [ ] C.1 Beijing gaokao Biology papers + official answers 2016-2025 (10 years): download the PDFs, sha256, =sources.jsonl= row
+* DONE Phase C -- fetch sources into LFS (Biology) [3/3]
+  :room: done 20261201T091730Z-099249 ref=472dd74 (worker report; flipped by orch c16_chhk_lark 2026-12-02)
+  - [X] C.1 Beijing gaokao Biology papers + official answers 2016-2025 (10 years): download the PDFs, sha256, =sources.jsonl= row
         each (url, license note "personal study, private repo", status).  Missing years -> =unavailable= + reason.
-  - [ ] C.2 Textbook PDFs of the Beijing editions (basic.smartedu.cn first).
-  - [ ] C.3 Owner inbox =kb/biology/raw/inbox/=: register every file as pdf-digital / pdf-scan / photo by sniffing
+  - [X] C.2 Textbook PDFs of the Beijing editions (basic.smartedu.cn first).
+  - [X] C.3 Owner inbox =kb/biology/raw/inbox/=: register every file as pdf-digital / pdf-scan / photo by sniffing
         (text layer present? image only?); 5-3 volumes go here (none = a row =awaiting owner=, not a failure).
         Databases (GAOKAO-Bench / GAOKAO-MM national Biology, any other bank found) imported by a mapping script as
         kind =db=, rank 5.
     :test_tool: =python3 bin/kb.py check biology --sources= -> 0 rows without (sha256 + lfs path) or a reason.
 
-* TODO Phase D -- OCR + split into items (Biology) [0/3]
+* DONE Phase D -- OCR + split into items (Biology) [2/2]
+  :room: done 20261201T091731Z-2a054c ref=2535070 (worker report; flipped by orch c16_chhk_lark 2026-12-02)
   :after: C
-  - [ ] D.1 =bin/kb.py ocr= every fetched PDF (MinerU; qwen4-max vision for pages MinerU marks low-confidence);
+  - [X] D.1 =bin/kb.py ocr= every fetched PDF (MinerU; qwen4-max vision for pages MinerU marks low-confidence);
         split pages into items (question numbers, sub-questions, shared stems -> passages.jsonl), crop figures.
-  - [ ] D.2 Blind check: 20 random items per source, vision model compares the item record against the page image
+  - [X] D.2 Blind check: 20 random items per source, vision model compares the item record against the page image
         (stem, choices, figure present); >= 95 % exact, every miss fixed or flagged =needs_review=.
     :test_tool: =python3 bin/kb.py check biology --items= -> 0 schema errors, 0 duplicate ids, render 0 errors,
       blind check >= 95 %.
 
-* TODO Phase E -- cross-verified answers, knowledge tags, quality (Biology) [0/5]
+* TODO Phase E -- cross-verified answers, knowledge tags, quality (Biology) [4/5]
+  :room: done 20261201T091732Z-92bc3a ref=9b2260b (worker report; flipped by orch c16_chhk_lark 2026-12-02) -- E.1/E.2/E.3/E.4 only; the rest still open
   :after: B,D
-  - [ ] E.1 Answers + solutions = CROSS-VERIFICATION: attach the official key / book solution; ask 2 DIFFERENT
+  - [X] E.1 Answers + solutions = CROSS-VERIFICATION: attach the official key / book solution; ask 2 DIFFERENT
         models for a solution each, prompted for different methods (e.g. algebraic vs geometric), independently (no
         model sees the key or the other answer).  Agreement of the final answers is the verification: official +
         >= 1 agreeing AI, or (no key) 2 agreeing AI + the check (genetics ratios re-checked by enumeration.).  Disagreement -> =needs_review=, listed
         with both answers (often an OCR error or a wrong key -- both have been seen in public banks).  All agreeing
         solutions kept in =solutions[]=; a new method is a feature, shown side by side.
-  - [ ] E.2 Knowledge: LLM tags each item with 1-3 knowledge ids from B (prompt carries the tree); 30 random items
+  - [X] E.2 Knowledge: LLM tags each item with 1-3 knowledge ids from B (prompt carries the tree); 30 random items
         re-tagged by a second model, agreement recorded; =time_s= from the paper rule; =difficulty= only from a
         published score distribution.
-  - [ ] E.3 Dedup: normalised-stem hash across all sources; reprints get =same_as= (to the higher source_rank).
-  - [ ] E.4 =quality= per item (Context "Item quality"); =bin/kb.py coverage biology= lists high-weight knowledge
+  - [X] E.3 Dedup: normalised-stem hash across all sources; reprints get =same_as= (to the higher source_rank).
+  - [X] E.4 =quality= per item (Context "Item quality"); =bin/kb.py coverage biology= lists high-weight knowledge
         points with < 3 items of quality >= 0.8 -- the gap list that drives the next source search.
   - [ ] E.5 Steps + clusters for this subject: =bin/kb.py steps biology=, =embed biology=, =cluster biology= (plan 06 Phase K
         tools, must be DONE there first) -> cluster table + =lab/kb/biology-steps.html=.
@@ -292,13 +296,14 @@
       every item >= 1 knowledge id, tag agreement printed;
       =python3 bin/kb.py cluster biology --check= -> 0 unnamed clusters, noise share printed,
 
-* TODO Phase F -- integrate (E2E): student loop on Biology [0/2]
+* DONE Phase F -- integrate (E2E): student loop on Biology [2/2]
+  :room: done 20261201T190900Z-fea836 ref=e8abadf (worker report; flipped by orch c16_chhk_lark 2026-12-02)
   :after: B,C,D,E
-  - [ ] F.1 =bin/kb.py simulate --subject biology= over the REAL Biology items: a synthetic student with 3 weak points
+  - [X] F.1 =bin/kb.py simulate --subject biology= over the REAL Biology items: a synthetic student with 3 weak points
         -> 30-min probes until found; record probes needed and items used.  Then a scripted session through the page
         (=lab/item.html=: stem + figure, answer, then the solutions side by side) -> rows in yqe -> =mastery.py weak=
         shows the points.
-  - [ ] F.2 Goal G1-G5 test tools all green; fix.archive note with counts (sources, items, answer provenance mix,
+  - [X] F.2 Goal G1-G5 test tools all green; fix.archive note with counts (sources, items, answer provenance mix,
         tag agreement, OCR pages/min).
     :test_tool: =python3 bin/mastery.py probe --user _selftest --subject biology --minutes 30= -> item ids, quality >=
       0.8, time sum <= 30 min, targeting the selftest's weak points; simulate finds 3/3 weak points in <= 4 probes.

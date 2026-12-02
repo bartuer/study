@@ -239,34 +239,37 @@
      goal = raise the weakest K points over the next set; =mastery.py next= picks items for them; the next
      iteration's report shows the delta (as loop-report does for askbench).
 
-* TODO Phase B -- knowledge tree (teaching + exam syllabus) + textbook map (Chemistry) [0/3]
-  - [ ] B.1 Write =kb/chemtry/knowledge.jsonl= from the national curriculum standard for Chemistry (2017 ed., 2020 rev.):
+* DONE Phase B -- knowledge tree (teaching + exam syllabus) + textbook map (Chemistry) [3/3]
+  :room: done 20261201T213341Z-70fc5b ref=688ef69 (worker report; flipped by orch c16_chhk_lark 2026-12-02)
+  - [X] B.1 Write =kb/chemtry/knowledge.jsonl= from the national curriculum standard for Chemistry (2017 ed., 2020 rev.):
         modules -> units -> points, with prerequisite edges where the standard states them.  Cross-check point names
         against the open K12 knowledge sets (haolpku/K12-KGraph, mmlong818/k12-knowledge-points; licences checked and
         recorded before any copy -- otherwise use them only as a checklist).
-  - [ ] B.2 Map every section of the Beijing editions (PEP chemistry (renjiao) default; Lu-ke edition (Shandong Sci-Tech, lu ke) in some districts) onto knowledge ids
+  - [X] B.2 Map every section of the Beijing editions (PEP chemistry (renjiao) default; Lu-ke edition (Shandong Sci-Tech, lu ke) in some districts) onto knowledge ids
         (from the textbook tables of contents in Phase C, or the publisher's TOC pages).
-  - [ ] B.3 Exam syllabus: find the current exam syllabus / exam specification documents for the Beijing Chemistry
+  - [X] B.3 Exam syllabus: find the current exam syllabus / exam specification documents for the Beijing Chemistry
         paper (Beijing education examinations authority, MOE); record which exist; add each point's exam level, and
         after E.2 its 10-year weight.
     :test_tool: =python3 bin/kb.py check chemtry --knowledge= -> PASS, 0 orphan ids, every section mapped, every point
       has a level.
 
-* TODO Phase C -- fetch sources into LFS (Chemistry) [0/4]
-  - [ ] C.1 Beijing gaokao Chemistry papers + official answers 2016-2025 (10 years): download the PDFs, sha256, =sources.jsonl= row
+* DONE Phase C -- fetch sources into LFS (Chemistry) [3/3]
+  :room: done 20261201T091722Z-3114d8 ref=5aa921e (worker report; flipped by orch c16_chhk_lark 2026-12-02)
+  - [X] C.1 Beijing gaokao Chemistry papers + official answers 2016-2025 (10 years): download the PDFs, sha256, =sources.jsonl= row
         each (url, license note "personal study, private repo", status).  Missing years -> =unavailable= + reason.
-  - [ ] C.2 Textbook PDFs of the Beijing editions (basic.smartedu.cn first).
-  - [ ] C.3 Owner inbox =kb/chemtry/raw/inbox/=: register every file as pdf-digital / pdf-scan / photo by sniffing
+  - [X] C.2 Textbook PDFs of the Beijing editions (basic.smartedu.cn first).
+  - [X] C.3 Owner inbox =kb/chemtry/raw/inbox/=: register every file as pdf-digital / pdf-scan / photo by sniffing
         (text layer present? image only?); 5-3 volumes go here (none = a row =awaiting owner=, not a failure).
         Databases (GAOKAO-Bench / GAOKAO-MM national Chemistry, any other bank found) imported by a mapping script as
         kind =db=, rank 5.
     :test_tool: =python3 bin/kb.py check chemtry --sources= -> 0 rows without (sha256 + lfs path) or a reason.
 
-* TODO Phase D -- OCR + split into items (Chemistry) [0/3]
+* DONE Phase D -- OCR + split into items (Chemistry) [2/2]
+  :room: done 20261201T091723Z-5076dc ref=03204b3 (worker report; flipped by orch c16_chhk_lark 2026-12-02)
   :after: C
-  - [ ] D.1 =bin/kb.py ocr= every fetched PDF (MinerU; qwen4-max vision for pages MinerU marks low-confidence);
+  - [X] D.1 =bin/kb.py ocr= every fetched PDF (MinerU; qwen4-max vision for pages MinerU marks low-confidence);
         split pages into items (question numbers, sub-questions, shared stems -> passages.jsonl), crop figures.
-  - [ ] D.2 Blind check: 20 random items per source, vision model compares the item record against the page image
+  - [X] D.2 Blind check: 20 random items per source, vision model compares the item record against the page image
         (stem, choices, figure present); >= 95 % exact, every miss fixed or flagged =needs_review=.
     :test_tool: =python3 bin/kb.py check chemtry --items= -> 0 schema errors, 0 duplicate ids, render 0 errors,
       blind check >= 95 %.
