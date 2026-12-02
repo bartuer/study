@@ -542,7 +542,11 @@ def blind(subject, n=20, sources=None, seed=1):
     def one(arg):
         it, pdf = arg
         rec = {k: it.get(k) for k in ("stem", "choices", "figures") if it.get(k)}
-        imgs = [page_png(pdf, it["page"])]
+        try:
+            imgs = [page_png(pdf, it["page"])]
+        except Exception as e:  # noqa: BLE001 -- a render failure is not a verdict: skipped, a re-run retries it
+            print(f"SKIP {it['id']}: page render failed ({type(e).__name__})")
+            return None
         try:
             imgs.append(page_png(pdf, it["page"] + 1))
         except Exception:  # noqa: BLE001 -- last page
