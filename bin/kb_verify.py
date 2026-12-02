@@ -191,6 +191,35 @@ def cross(p1, p2):
     return {k: Fraction(v, tot) for k, v in sorted(counts.items(), key=lambda kv: -kv[1])}
 
 
+def to_sym(t):
+    """a short final LaTeX/plain answer -> sympy expr, else None (only plain numbers / expressions, never prose)"""
+    import sympy
+    t = re.sub(r"^\$+|\$+$|[。.，,]$", "", (t or "").strip()).strip("$ ")
+    t = re.sub(r"^[a-zA-Z]\w*\s*=\s*", "", t)   # "x = 3" -> "3"
+    if not t or len(t) > 40 or re.search(r"[\u4e00-\u9fff；;，,]", t):
+        return None
+    for a, b in ((r"\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}", r"((\1)/(\2))"), (r"\\sqrt\{([^{}]*)\}", r"sqrt(\1)"),
+                 (r"\\pi", "pi"), (r"\\left|\\right", ""), (r"\\cdot|\\times", "*"), (r"\^", "**"), (r"\{", "("), (r"\}", ")")):
+        t = re.sub(a, b, t)
+    try:
+        return sympy.sympify(t, rational=True)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def check_sym(a, b):
+    """math E.1: two AI final answers that both parse -> sympy decides equality (None when either is not a plain expr)"""
+    import sympy
+    x, y = to_sym(a), to_sym(b)
+    if x is None or y is None:
+        return None
+    try:
+        ok = sympy.simplify(x - y) == 0
+    except Exception:  # noqa: BLE001
+        return None
+    return {"sympy": [str(x), str(y)], "answer_matches": bool(ok)}
+
+
 # ---- chemtry: equation balance check (atoms + charge per side) --------------------------------------------------------
 ELEMENTS = set("""H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr
 Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb
@@ -367,6 +396,7 @@ def solve(subject, sources=None, limit=None):
             agree = [ok, ok]
             status = "verified" if ok else "disagree"
         chk = check_ratio(it, official or a.get("answer", "")) if subject == "biology" else \
+            check_sym(a.get("answer", ""), b.get("answer", "")) if subject == "math" and not official else \
             check_eq(official or a.get("answer", "")) if subject == "chemtry" else None
         if chk and not chk["answer_matches"] and status == "verified" and not official:
             status = "disagree"   # 2 AI agree but enumeration contradicts them
