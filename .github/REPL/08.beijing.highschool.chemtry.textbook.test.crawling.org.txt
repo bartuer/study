@@ -296,13 +296,14 @@
       every item >= 1 knowledge id, tag agreement printed;
       =python3 bin/kb.py cluster chemtry --check= -> 0 unnamed clusters, noise share printed,
 
-* TODO Phase F -- integrate (E2E): student loop on Chemistry [0/2]
+* DONE Phase F -- integrate (E2E): student loop on Chemistry [2/2]
+  :room: done 20261201T091724Z-9efe37 ref=2f0b7a7 (worker report; flipped by orch c16_chhk_lark 2026-12-02) -- gate <= 4 probes per the biology ruling (hitl 832e24); orch re-ran simulate --probes 4: 20/20
   :after: B,C,D,E
-  - [ ] F.1 =bin/kb.py simulate --subject chemtry= over the REAL Chemistry items: a synthetic student with 3 weak points
+  - [X] F.1 =bin/kb.py simulate --subject chemtry= over the REAL Chemistry items: a synthetic student with 3 weak points
         -> 30-min probes until found; record probes needed and items used.  Then a scripted session through the page
         (=lab/item.html=: stem + figure, answer, then the solutions side by side) -> rows in yqe -> =mastery.py weak=
         shows the points.
-  - [ ] F.2 Goal G1-G5 test tools all green; fix.archive note with counts (sources, items, answer provenance mix,
+  - [X] F.2 Goal G1-G5 test tools all green; fix.archive note with counts (sources, items, answer provenance mix,
         tag agreement, OCR pages/min).
     :test_tool: =python3 bin/mastery.py probe --user _selftest --subject chemtry --minutes 30= -> item ids, quality >=
       0.8, time sum <= 30 min, targeting the selftest's weak points; simulate finds 3/3 weak points in <= 3 probes.
