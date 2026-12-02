@@ -46,7 +46,10 @@ mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 // MEASURED 18:43Z: a stem with \boldsymbol made MathJax autoload input/tex/extensions/boldsymbol.js, which lab/vendor does
 // not hold (only tex-svg.js); the script error made boot.js reload the page mid-sitting (a new who.js session, the clock
 // reset).  So: no autoload / require (never fetch at run time), and the extension macros the kb stems use are local.
-window.MathJax = { tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]], packages: { "[-]": ["autoload", "require"] },
+// MEASURED 12-02 (plan 11 F): English passages print money ("$10 ... $11") -> MathJax read it as math (TeX error on
+// english.hd-em.2018.q27); English items have no \$-delimited TeX, so "$" is plain text there.
+const LANG = /^english$/.test(new URLSearchParams(location.search).get("s") || "");
+window.MathJax = { tex: { inlineMath: LANG ? [["\\(", "\\)"]] : [["$", "$"], ["\\(", "\\)"]], packages: { "[-]": ["autoload", "require"] },
   macros: { boldsymbol: ["{\\bf #1}", 1], bm: ["{\\bf #1}", 1], ce: ["{\\rm #1}", 1], pu: ["{\\rm #1}", 1],
             cancel: ["#1", 1], mathscr: ["{\\cal #1}", 1], Nu: "N" },
   formatError: (jax, err) => jax.formatError(err) }, svg: { fontCache: "global" }, startup: { typeset: false } };
@@ -90,7 +93,8 @@ async function next() {
   const extra = (it.figures || []).filter(f => !used.has(f)).map(f => `<img src="${BASE + f}" alt="图">`).join("");
   const kp = (it.knowledge || []).map(k => esc(r.names[k] || k)).join(" · ");
   const pas = r.passage ? `<div class="passage">${esc(r.passage.title ? r.passage.title + "\n" : "")}${rich(r.passage.text || "", it.figures)[0]}</div>` : "";
-  const opts = it.type === "choice" && (it.choices || []).length
+  // one tap grades only a single-letter key; a matching / ordering key (C;E;D;B;A) goes the show-answer + self-grade way
+  const opts = it.type === "choice" && (it.choices || []).length && String(it.answer || "").replace(/[^A-H]/g, "").length === 1
     ? `<div class="opts">${it.choices.map((c, i) => `<button data-k="${esc((c.match(/^\s*([A-H])/) || [, "ABCDEFGH"[i]])[1])}">${esc(c)}</button>`).join("")}</div>` : "";
   $("card").innerHTML = `<div class="meta">${esc(it.source)} · ${Math.round(it.time_s / 60 * 10) / 10} 分钟 · ${kp}</div>${pas}<div class="stem">${stem}</div>${extra}${opts}<div id="after"></div>`;
   $("card").scrollTop = 0;
