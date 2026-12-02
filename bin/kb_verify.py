@@ -36,7 +36,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from fractions import Fraction
 from itertools import product
 from pathlib import Path
@@ -54,7 +54,7 @@ WORKERS = int(os.environ.get("KB_WORKERS", "12"))
 SUBJECT_ZH = {"math": "数学", "physics": "物理", "chemtry": "化学", "biology": "生物", "chinese": "语文", "english": "英语"}
 
 
-def chat(model, content, js=True, timeout=600, tries=5):
+def chat(model, content, js=True, timeout=600, tries=int(os.environ.get("KB_TRIES", "5"))):
     body = {"model": model, "messages": [{"role": "user", "content": content}]}
     if js and model.startswith("gpt"):   # MEASURED: claude rejects json_object (wants json_schema); the regex parse covers it
         body["response_format"] = {"type": "json_object"}
@@ -66,7 +66,14 @@ def chat(model, content, js=True, timeout=600, tries=5):
             with urllib.request.urlopen(rq, timeout=timeout) as r:
                 txt = json.loads(r.read())["choices"][0]["message"]["content"]
             return json.loads(re.search(r"\{.*\}", txt, re.S).group(0)) if js else txt
-        except Exception as e:  # noqa: BLE001 -- transport, 429, bad JSON: back off and retry
+        except urllib.error.HTTPError as e:   # MEASURED 12-02: lserver 429 {"retry_after_s": 25, "scope": "workspace"}
+            err = e
+            try:
+                wait = float(json.loads(e.read() or b"{}").get("error", {}).get("retry_after_s") or 0)
+            except Exception:  # noqa: BLE001
+                wait = 0
+            time.sleep(max(wait, 5 * (i + 1)) + random.uniform(0, 5))
+        except Exception as e:  # noqa: BLE001 -- transport, bad JSON: back off and retry
             err = e
             time.sleep(5 * (i + 1))
     return {"error": str(err)[:200]}
@@ -100,6 +107,8 @@ def figure_parts(subject, it, pas, cap=4):
         f = next((c for c in cand if c.is_file()), None)
         if f and f not in seen and len(out) < cap:
             seen.add(f)
+            if f.read_bytes()[:40].startswith(b"version https://git-lfs"):   # MEASURED 12-02: an un-pulled LFS pointer -> 502/429 stalls
+                sys.exit(f"figure {f} is an LFS pointer: run  git -C kb lfs pull --include='{subject}/**'")
             mime = "image/png" if f.suffix.lower() == ".png" else "image/jpeg"
             out.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64," + base64.b64encode(f.read_bytes()).decode()}})
     return out
@@ -205,7 +214,7 @@ def check_ratio(it, ans):
 
 # ---- E.1 ----------------------------------------------------------------------------------------------------------------
 def solve(subject, sources=None, limit=None):
-    by = load(subject)
+    by = {src: rows for src, rows in load(subject).items() if not sources or src in sources}   # shards (--sources) save only their files
     pas = passages(subject)
     zh = SUBJECT_ZH[subject]
     todo = [it for src, rows in by.items() if not sources or src in sources for it in rows
@@ -242,7 +251,8 @@ def solve(subject, sources=None, limit=None):
 
     done = 0
     with ThreadPoolExecutor(WORKERS) as ex:
-        for it, sols, official, agree, status, chk in ex.map(one, todo):
+        for fut in as_completed([ex.submit(one, it) for it in todo]):   # not ex.map: one slow item stalled every later result
+            it, sols, official, agree, status, chk = fut.result()
             if status == "error":   # a solver call failed: leave the item for the next run
                 print(f"  solver error on {it['id']}: {[s.get('error') for m, s in sols if s.get('error')]}", flush=True)
                 continue
@@ -266,7 +276,8 @@ def solve(subject, sources=None, limit=None):
                 if "needs_review" not in it["tags"]:
                     it["tags"].append("needs_review")
             done += 1
-            if done % 100 == 0:
+            print(f"  ok {it['id']} {status}", flush=True)
+            if done % 5 == 0:
                 save(subject, by)
                 print(f"  {done}/{len(todo)}", flush=True)
     save(subject, by)
