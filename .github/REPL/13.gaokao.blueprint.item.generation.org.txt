@@ -1,0 +1,171 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 13 gaokao.blueprint.item.generation
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey
+  the rules defined in this project's per-repo instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  Both auto-load into every GHCP CLI session.  Read the current
+  rules there and follow them.  This plan intentionally does
+  not restate any rule -- the per-repo instructions are the
+  single source of truth.
+
+* Execution environment
+  This plan runs on a multi-machine environment described in:
+
+    - ${FLEET_HOME:-$HOME/.fleet}/cluster.md
+
+  Read it before executing.  Where it defines parallelism, it
+  outranks subagent fan-out.  This plan does not restate it.
+
+* MEASURED 2026-12-02T16:50Z (author c16_chhk_lark)
+  - =cli -r= header: "ASK 0 HITL 0 PERM 0 ERR 0 STALL 64 IDLE 0 DEAD 0 GONE 0|84 live/14 box".
+  - c16 is saturated (10 sessions: yiqine_1..6 on plans 06-11 Phase M, yiqine_7 on 06 Phase K, c16_chhk_lark; load
+    ~44, /tmp was 100 % at 16:08Z).  ODSP c00-c08 are near idle (load 0.2-5 on 32 cores, 81-86 GB free) and run
+    mostly STALL sessions from finished plans.  Per cluster.md R-BENCHPLACE and owner 2026-12-02T16:08:40Z (translated
+    from Chinese: "post the study tasks in the topic room to the ODSP 32-core machines"), every phase here is pinned to
+    an ODSP box, one task per box.
+  - Group to JOIN (do not create one): room =topic= on hub c16wsl -- plans 06-11 run there and write the =kb/= this
+    plan reads.  This plan READS kb items and WRITES only =kb/<subject>/blueprints.jsonl= and
+    =kb/<subject>/generated/=; it never rewrites plan 06-11 files.
+  - Inputs already in kb (fix.archive/47, study plans 06-11): real Beijing gaokao items with knowledge ids, score,
+    time_s (paper rule, bin/kb_time.py), official answers + cross-verified solutions; per-subject knowledge trees with
+    exam weights; real items combine more points than textbook items (share with >= 2 points, paper vs textbook:
+    physics 73 / 55 %, chemistry 75 / 59 %, biology 61 / 46 %, math 61 / 52 %, measured 2026-12-02T16:02Z).
+  - Model accuracy when opus-5-5 and gemini-4-neon agree, vs official keys: 95.6-99.7 % by subject (fix.archive/47).
+  - Plan 06 Phase K (solution steps + method clusters) is claimed by c16_yiqine_7 (task 20261202T155153Z-59920d), not
+    done.  Blueprints use K's steps/methods when present and fall back to knowledge ids + score + time without them.
+  - Bandwidth: fleet RPM budget raised 41 -> 400 at 15:17Z (cluster 1867922d, 0 upstream 429); fleet uses ~27 rpm.
+
+* Goal [0/5]
+  :USER_VERBATIM_2026-12-02T16:06:49Z: (translated from Chinese) "The key is: once we have collected so many real
+    papers and answers, can we use models to simulate questions that are very much like gaokao questions?  The
+    integration, the time, the scoring rubric, and so on."
+  :USER_VERBATIM_2026-12-02T16:10:31Z: (translated from Chinese) "Take this blueprint idea (think of it as the plan,
+    or the planned structure, for setting a question) and write a new plan, using our org_plan skill."
+  - [ ] G1 BLUEPRINT: every real Beijing math item has a blueprint in =kb/math/blueprints.jsonl=: knowledge points
+        (and their combination), methods + step count (from Phase K when present), item type, score, time_s, rubric
+        shape (the score points of the official solution), difficulty position in the paper.
+    :test_tool: =python3 bin/kb_blueprint.py check math= -> one blueprint per bjgk item, 0 schema errors, every
+      blueprint has >= 1 knowledge id, score, time_s and a rubric with points summing to the score.
+  - [ ] G2 GENERATE: for each blueprint, N new items that keep the blueprint (same knowledge combination, step count,
+        score, time, rubric shape) with a different context, numbers or point combination.
+    :test_tool: =python3 bin/kb_generate.py math --per 3 --dry-run= prints the prompt for 1 blueprint; the real run
+      writes =kb/math/generated/<blueprint>.jsonl= with 3 candidates each.
+  - [ ] G3 VERIFY: a candidate enters the bank only when all gates pass -- (a) correct: opus-5-5 and gemini-4-neon
+        solve it independently and agree, plus sympy for math expressions; (b) gaokao-like: its knowledge count, step
+        count and time sit inside the real-item distribution for its blueprint type; (c) novel: max stem similarity to
+        every bank item < the threshold measured in B.3; (d) rubric: score points sum to the score and each maps to a
+        step.  Failures are kept with the failing gate, never served.
+    :test_tool: =python3 bin/kb_generate.py verify math= -> per-gate pass counts, accepted / generated, 0 accepted
+      items failing any gate.
+  - [ ] G4 INDISTINGUISHABLE: on a blind mix of accepted generated items and held-out real items, a judge model (and a
+        human spot check of 20) cannot tell them apart better than chance + 10 points.
+    :test_tool: =python3 bin/kb_generate.py blind math --n 40= -> judge accuracy and confusion table; PASS when
+      accuracy <= 60 %; the 20-item human sheet is written to =lab/kb/gen-blind-math.html=.
+  - [ ] G5 CALIBRATED: accepted items carry =source_rank 5= (generated) and =generated_from= (blueprint id); probes
+        serve them only after real items of the same point, and a generated item whose observed difficulty (from
+        attempts) is outside its blueprint's real range by > 0.2 is retired.
+    :test_tool: =python3 bin/kb.py check math --items= stays 0 problems with generated items present; =python3
+      bin/mastery.py probe --user _selftest --subject math --minutes 30= still PASS.
+
+* Dependencies
+  - Plans 06-11 Phase D/E done for the subject (items + verified answers + knowledge ids) -- math is.
+  - Plan 06 Phase K (steps, methods, clusters): optional input; B.1 uses it when present.
+  - Models through each box's lserver: claude-opus-5-5 (Substrate), gemini-4-neon (GHE) -- both live on the ODSP boxes
+    (measured 2026-12-02T15:38Z, 31/32 boxes list gemini-4-neon).
+  - =/tmp/tts-venv= Python (numpy, sympy) -- now a symlink to /workspace/tmp-offload/tts-venv on c16; on ODSP boxes use
+    their own venv per cluster.md.
+
+* Context
+** The blueprint (the setter's plan for one real question)
+   #+begin_src json
+   {"id": "math.bp.bjgk.2024.q18", "from": ["math.bjgk.2024.q18.1", "math.bjgk.2024.q18.2", "math.bjgk.2024.q18.3"],
+    "type": "open", "position": 18, "score": 13, "time_s": 624,
+    "knowledge": [["math.K.3.2.1", 0.5], ["math.K.6.2.4", 0.3], ["math.K.1.1.3", 0.2]],
+    "methods": ["differentiate", "case split on a parameter", "inequality by monotonicity"],
+    "steps": 7, "parts": 3,
+    "rubric": [{"part": 1, "points": 4, "step": "derivative and tangent line"},
+               {"part": 2, "points": 5, "step": "monotonicity with case split"},
+               {"part": 3, "points": 4, "step": "inequality proof"}],
+    "difficulty": 0.42, "context": "pure function", "year": 2024}
+   #+end_src
+   - Sources of each field: knowledge/score/time_s/position from the item; methods/steps from Phase K steps when
+     present, else from the official solution split by the same step prompt; rubric from the official marking where
+     published, else from the verified solution's step scores.
+** Generation rules
+   - Keep: knowledge combination, method sequence, step count (+-1), parts, score, time_s, rubric shape.
+   - Vary at least one of: context (pure / applied), numbers, function family / figure, the order the points combine.
+   - Never: copy a stem with numbers changed only (the novelty gate rejects it), invent knowledge outside the
+     subject's tree, exceed the blueprint's step count by more than 1.
+** Acceptance gates (G3), cheapest first
+   1. schema + rubric sums;  2. distribution (knowledge count, steps, time_s inside the blueprint type's real range);
+   3. novelty (embedding similarity to all bank stems < threshold from B.3);  4. two-model solve + agree (+ sympy).
+   Gate 4 is last because it is the expensive one.
+** Placement
+   - One task per ODSP box (cluster.md R-BENCHPLACE); generation + verification fire many model calls.
+   - kiss: no new service; scripts =bin/kb_blueprint.py= and =bin/kb_generate.py= next to kb_verify.py, reusing its
+     solver/judge helpers.  Upgrade to a queue only when one subject exceeds a box's rpm share.
+   :rejected: generating whole mock papers first -- items must pass gates one by one before any paper assembly.
+   :rejected: one model generates and grades its own items -- the solve gate uses two different models.
+
+* TODO Phase B -- blueprints from real math items [0/3]
+  :needs: {"tier":"wsl","box":"c00"}
+  - [ ] B.1 =bin/kb_blueprint.py build math=: one blueprint per bjgk question (sub-questions grouped as parts), fields
+        as in Context; methods/steps from Phase K when =kb/math/steps= exists, else from one step-split prompt on the
+        verified solution (same prompt Phase K uses).
+  - [ ] B.2 =bin/kb_blueprint.py check math= (schema, score sums, knowledge ids in the tree) and a per-type summary
+        table: count, knowledge count, steps, time_s, score (min / median / max).
+  - [ ] B.3 novelty threshold: embed all math stems, measure the similarity of known reprint pairs (=same_as=) and of
+        random pairs; set the threshold between them and record both distributions.
+    :test_tool: =python3 bin/kb_blueprint.py check math= -> 0 problems; summary table printed; threshold + the two
+      distributions in fix.archive.
+
+* TODO Phase G -- generate + verify, math pilot [0/3]
+  :after: B
+  :needs: {"tier":"wsl","box":"c01"}
+  - [ ] G.1 =bin/kb_generate.py math --per 3=: 3 candidates per blueprint (opus-5-5 as setter), each with stem,
+        answer, step solution and rubric; written to =kb/math/generated/=.
+  - [ ] G.2 =bin/kb_generate.py verify math=: gates 1-4 in order; solver B = gemini-4-neon, solver A = opus-5-5 run
+        cold (no access to the setter's answer); accepted items get =source_rank 5=, =generated_from=, quality.
+  - [ ] G.3 report per gate: generated, passed each gate, accepted; 20 accepted + 10 rejected samples for a human look
+        in =lab/kb/gen-samples-math.html=.
+    :test_tool: =python3 bin/kb_generate.py verify math= -> per-gate counts, 0 accepted items failing a gate;
+      =python3 bin/kb.py check math --items= -> 0 problems with generated items present.
+
+* TODO Phase J -- blind indistinguishability check [0/2]
+  :after: G
+  :needs: {"tier":"wsl","box":"c03"}
+  - [ ] J.1 =bin/kb_generate.py blind math --n 40=: 20 accepted generated + 20 held-out real items, shuffled; a judge
+        model (not the setter) guesses real vs generated with a reason; print accuracy + confusion.
+  - [ ] J.2 the same 20+20 as a human sheet =lab/kb/gen-blind-math.html= for the owner (answer key hidden until
+        submitted).
+    :test_tool: judge accuracy <= 60 % = PASS; the sheet renders with 40 items.
+    :interrupt: the owner reviews the 20 accepted samples (G.3) and the blind sheet (J.2) before any generated item
+      is served to a student.
+
+* TODO Phase Z -- integrate (E2E): generated items in the student loop [0/1]
+  :after: J
+  :needs: {"tier":"wsl","box":"c05"}
+  - [ ] Z.1 serve rule: probes use generated items only after real items of the same point; difficulty-from-attempts
+        retires out-of-range items; Goal G1-G5 test tools all green; fix.archive note with counts (blueprints,
+        generated, accepted per gate, blind accuracy).
+    :test_tool: =python3 bin/mastery.py probe --user _selftest --subject math --minutes 30= PASS with generated items
+      present; =python3 bin/kb.py simulate --subject math= unchanged or better than without them.
+
+* Main Loop
+  - (R) read the failing gate or check line, not a guess.
+  - (E) smallest change: prompt, gate threshold (with its measured basis), or blueprint field.
+  - (P) rerun the gate in a separate verification shell.
+  - (L) repeat until the phase :test_tool: passes; workers post done --ref <sha>; the author flips [X].
+
+* References
+  - Plans 06-11 (=.github/REPL/0[6-9]*.crawling.org.txt=, =1[01]*=): items, knowledge trees, answers, Phase K.
+  - (link "/workspace/study/bin/kb_verify.py" 1): solver / judge helpers reused by the gates.
+  - (link "/workspace/study/bin/kb_time.py" 1): time_s from the paper rule.
+  - fix.archive/47 (study db2d591): opus-5-5 + gemini-4-neon accuracy on keyed Beijing items.
+  - cluster.md R-BENCHPLACE; cluster 1867922d (fleet RPM 41 -> 400).
