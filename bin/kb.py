@@ -11,6 +11,8 @@ Plan 06 Phase A (owner 2026-11-30, translated from Chinese: "minimal item schema
     python3 bin/kb.py selftest                                   # the Phase A test tool (part 1)
     python3 bin/kb.py simulate [--points 40 --weak 3 --minutes 30 --probes 3 --seed 1]   # Phase A test tool (part 2)
     python3 bin/kb.py simulate --subject biology [--runs 20 --held 1 --slip 0]  # F.1: the same student over REAL items
+    python3 bin/kb.py steps|embed|cluster <subject> [--check]    # plan 06 Phase K (bin/kb_steps.py, bin/kb_embed.py)
+    python3 bin/kb.py simulate --subject math --weak method      # K.5: a METHOD weakness, old per-point vs step clusters
 
 Files per subject (Context "Layout"): kb/<s>/knowledge.jsonl, sources.jsonl, items/<source>.jsonl, passages.jsonl,
 raw/<source>/ (LFS), ocr/<source>/.  Schemas: kb/schema/{item,knowledge,source}.schema.json (JSON Schema 2020-12).
@@ -511,6 +513,85 @@ def simulate_real(subject, weak_n=3, minutes=30, probes=3, seed=1, runs=20, held
     return 0 if ok else 1
 
 
+def simulate_method(subject, minutes=30, probes=2, seed=1, runs=20, held=1.0, slip=0.0, min_items=20, min_kp=5, max_share=.25,
+                    verbose=True):
+    """Plan 06 K.5: a student whose weakness is a METHOD (e.g. a case split on a parameter) spread over several knowledge
+    points -- it fails an item iff solution 0 of the item uses that method in some step (K.1 steps.jsonl), with prob
+    `slip` of getting it right anyway, and gets every other item right with prob `held`.  The planted method per seed is
+    drawn from the methods used in >= `min_items` probe-able items across >= `min_kp` knowledge points and in <= `max_share`
+    of all items (a SPECIFIC move like "case split on a parameter", not "substitute into a formula", which every item uses).
+    Three models probe the SAME student, each choosing its own items (mastery.probe_pick, 30-min sittings):
+      point      the old per-knowledge-point PointModel (mastery.py weak) -- found = its top weak points name the method:
+                 their items hold >= 50 % of the method's items AND >= 50 % of their items use the method
+      text, code the step-cluster PointModel of K.5 (mastery.py weak-clusters) on the bge-m3 view / the compact-id view
+                 -- found = the cluster it ranks first has the planted method as its most frequent method (method_mix[0])."""
+    sys.path.insert(0, str(ROOT / "bin")); import mastery as M  # noqa: E402
+    base = KB / subject
+    know = read_knowledge(subject); weight = M.rel_weight(know); P = [k["id"] for k in know]
+    sc = [json.loads(l) for l in (base / "step_clusters.jsonl").read_text().splitlines()]
+    cls = [json.loads(l) for l in (base / "clusters.jsonl").read_text().splitlines()]
+    meth, cview = {}, {"text": {}, "code": {}}
+    for r in sc:
+        if "#s0." not in r["step"]:
+            continue
+        meth.setdefault(r["item"], set()).add(r["method"])
+        for v, key in (("text", "text"), ("code", "code_cluster")):
+            c = r.get(key + "_near") or r[key]   # noise steps count for their nearest cluster (kb_embed.assign_near)
+            if c:
+                cview[v].setdefault(r["item"], set()).add(c)
+    items = [it for it in read_items(subject) if (it.get("quality") or 0) >= .8 and it.get("knowledge") and it.get("time_s")
+             and all(x in weight for x in it["knowledge"]) and it["id"] in meth]
+    names = {m["id"]: m["name"] for m in (json.loads(l) for l in (base / "methods.jsonl").read_text().splitlines())}
+    span = {}
+    for it in items:
+        for m in meth[it["id"]]:
+            span.setdefault(m, [0, set()]); span[m][0] += 1; span[m][1].update(it["knowledge"])
+    eligible = sorted(m for m, (n, ks) in span.items() if m and min_items <= n <= max_share * len(items) and len(ks) >= min_kp)
+    dominant = {r["id"]: r["method_mix"][0][0] for r in cls if r["view"] in cview and r["best"] and r["method_mix"]}
+    pools = {"point": [dict(it) for it in items]}
+    for v in cview:
+        pools[v] = [dict(it, knowledge=sorted(cview[v][it["id"]])) for it in items if cview[v].get(it["id"])]
+    res = {k: [] for k in pools}; planted = []; wrong = {k: [] for k in pools}; asked = {k: [] for k in pools}
+    share = {}
+    for s in range(seed, seed + runs):
+        rnd = random.Random(s); m = rnd.choice(eligible); planted.append(m)
+        bad = {it["id"] for it in items if m in meth[it["id"]]}; share[m] = len(bad) / len(items)
+        for view, pool in pools.items():
+            pts = P if view == "point" else sorted({c for it in pool for c in it["knowledge"]})
+            w = weight if view == "point" else {}
+            mod = M.PointModel(pts); seen = set(); found = None; r2 = random.Random(s * 7919 + 1); nw = 0
+            for k in range(1, probes + 1):
+                left = minutes * 60
+                while True:
+                    pick = M.probe_pick(mod, pool, w, left / 60, seen)
+                    if not pick:
+                        break
+                    it = pick[0]; left -= it["time_s"]
+                    ok = r2.random() < (slip if it["id"] in bad else held)
+                    mod.update(it["knowledge"], None, ok); seen.add(it["id"]); nw += not ok
+                top = sorted(pts, key=lambda x: -mod.p[x])
+                if view == "point":
+                    tk = set(top[:3]); cover = [it for it in items if set(it["knowledge"]) & tk]
+                    hit = len([it for it in cover if it["id"] in bad]) / max(1, len(bad)) >= .5 and \
+                        len([it for it in cover if it["id"] in bad]) / max(1, len(cover)) >= .5
+                else:   # the cluster ranked first has the planted method as its most frequent method
+                    hit = dominant.get(top[0]) == m
+                if found is None and hit:
+                    found = k
+            res[view].append(found); wrong[view].append(nw); asked[view].append(len(seen))
+    ok = {v: all(f is not None and f <= probes for f in res[v]) for v in res}
+    if verbose:
+        print(f"simulate {subject} --weak method: {len(items)} probe-able items with steps, {len(eligible)} eligible methods "
+              f"(>= {min_items} items, <= {max_share:.0%} of items, >= {min_kp} points), student held {held} / weak {slip}, {probes} probes x {minutes:g} min, {runs} seeds")
+        print(f"  planted: {[f'{names.get(m, m)} {share[m]:.1%}' for m in planted]}  (share = items using it)")
+        for v, lab in (("point", "old per-point weak"), ("text", "weak-clusters view text (bge-m3)"), ("code", "weak-clusters view code (compact ids)")):
+            f = res[v]
+            print(f"  {lab:40s} found {sum(x is not None for x in f)}/{runs} at probe {f}  {'PASS' if ok[v] else 'FAIL'}")
+            print(f"  {'':40s} items asked {asked[v]}; wrong answers seen {wrong[v]}")
+        print("SIMULATE METHOD PASS" if ok["text"] or ok["code"] else "SIMULATE METHOD FAIL")
+    return 0 if ok["text"] or ok["code"] else 1
+
+
 def simulate(points=40, weak_n=3, minutes=30, probes=3, seed=1, runs=20, held=1.0, slip=0.0, kmix=(2, 3, 4),
              times=(240, 300, 360), pool=4, verbose=True):
     """A synthetic subject: `points` knowledge points, points*pool items; like gaokao questions an item tests several
@@ -556,11 +637,12 @@ def simulate(points=40, weak_n=3, minutes=30, probes=3, seed=1, runs=20, held=1.
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["check", "new-id", "load", "ocr", "selftest", "simulate", "coverage"])
+    ap.add_argument("cmd", choices=["check", "new-id", "load", "ocr", "selftest", "simulate", "coverage", "steps", "embed", "cluster"])
+    ap.add_argument("--limit", type=int); ap.add_argument("--check", action="store_true")
     ap.add_argument("args", nargs="*")
     for k in ("knowledge", "sources", "items", "answers", "render"):
         ap.add_argument(f"--{k}", action="store_true")
-    ap.add_argument("--out"); ap.add_argument("--points", type=int, default=40); ap.add_argument("--weak", type=int, default=3)
+    ap.add_argument("--out"); ap.add_argument("--points", type=int, default=40); ap.add_argument("--weak", default="3", help="N hidden weak points, or \"method\" (K.5)")
     ap.add_argument("--minutes", type=float, default=30); ap.add_argument("--probes", type=int, default=3); ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--runs", type=int, default=20); ap.add_argument("--held", type=float, default=1.0); ap.add_argument("--slip", type=float, default=0.0)
     ap.add_argument("--subject", choices=SUBJECTS)
@@ -579,7 +661,14 @@ if __name__ == "__main__":
         sys.exit(ocr(a.args[0], a.out))
     elif a.cmd == "selftest":
         sys.exit(selftest())
+    elif a.cmd in ("steps", "embed", "cluster"):
+        import kb_steps
+        if a.cmd == "steps":
+            sys.exit(kb_steps.steps(a.args[0], a.limit))
+        sys.exit(kb_steps.main_venv(a.cmd, a.args[0], ["--check"] if a.check else []))
+    elif a.subject and a.weak == "method":
+        sys.exit(simulate_method(a.subject, a.minutes, a.probes if a.probes != 3 else 2, a.seed, a.runs, a.held, a.slip))
     elif a.subject:
-        sys.exit(simulate_real(a.subject, a.weak, a.minutes, a.probes, a.seed, a.runs, a.held, a.slip))
+        sys.exit(simulate_real(a.subject, int(a.weak), a.minutes, a.probes, a.seed, a.runs, a.held, a.slip))
     else:
-        sys.exit(simulate(a.points, a.weak, a.minutes, a.probes, a.seed, a.runs, a.held, a.slip))
+        sys.exit(simulate(a.points, int(a.weak), a.minutes, a.probes, a.seed, a.runs, a.held, a.slip))

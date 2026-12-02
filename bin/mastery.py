@@ -9,6 +9,7 @@ to the user's real mastery").
     python3 bin/mastery.py selftest                                     # the E.3 test tool, on user _selftest
     python3 bin/mastery.py weak  --user U --subject math                # plan 06 A.5: per knowledge point Elo + uncertainty
     python3 bin/mastery.py probe --user U --subject math --minutes 30   # plan 06 A.5: the next probe set (kb item ids)
+    python3 bin/mastery.py weak-clusters --user U --subject math [--view text|code]   # plan 06 K.5: weak step clusters
 
 Sources (deduplicated by event id): the private yqe repo events/<user>/*.jsonl (hourly bin/attempts.py sync) PLUS the
 not-yet-synced lab/attempts/<day>.jsonl on this box, so a card answered a minute ago is already in the analysis (G4:
@@ -441,9 +442,64 @@ def next_item(user, subject, left_min, extra_seen=(), repo=REPO, db=None):
     return (pick[0] if pick else None), [{"point": x, "p_weak": round(m.p[x], 3)} for x in weak_points(m)[:5]]
 
 
+# ---- plan 06 K.5: weakness by step cluster (a METHOD spread over many knowledge points) --------------------------------
+VIEW_KEY = {"text": "text", "code": "code_cluster"}
+
+
+def kb_clusters(subject, view="text"):
+    """(clusters by id, item -> [cluster ids of its first solution's steps], item -> stem cluster) from K.3 files"""
+    sys.path.insert(0, str(ROOT / "bin")); import kb  # noqa: E402
+    base = kb.KB / subject
+    cl = {r["id"]: r for r in map(json.loads, (base / "clusters.jsonl").read_text().splitlines()) if r["view"] in (view, "stem")}
+    by_item, stem = {}, {}
+    for r in map(json.loads, (base / "step_clusters.jsonl").read_text().splitlines()):
+        stem[r["item"]] = r["stem"]
+        c = r.get(VIEW_KEY[view] + "_near") or r[VIEW_KEY[view]]   # noise -> nearest cluster (kb_embed.assign_near)
+        if "#s0." in r["step"] and c:
+            by_item.setdefault(r["item"], []).append(c)
+    return cl, {k: sorted(set(v)) for k, v in by_item.items()}, stem
+
+
+def weak_clusters(user, subject, view="text", repo=REPO, db=None, k=10, as_json=False, min_q=2):
+    """K.5: failed steps per cluster across >= `min_q` distinct questions, persistence-weighted, ranked.  A failed attempt
+    with fail_step (K.4, lab/item.html) counts that step's cluster; without it, every cluster of the item's solution
+    counts 1/n (the group test below then separates them).  Also the cluster PointModel's P(weak).  `probe` = for the top
+    cluster, fresh items that contain it, from a DIFFERENT stem cluster than the questions that exposed it."""
+    cl, ic, stem = kb_clusters(subject, view)
+    con = load(repo, db or ":memory:", quiet=True)
+    rows = con.execute("""SELECT card, outcome FROM events WHERE user = ? AND event IN ('answer','reveal','skip')
+                          AND card IN (SELECT unnest(?)) ORDER BY ts""", [user, list(ic)]).fetchall()
+    try:
+        fs = dict(con.execute("SELECT card, any_value(fail_step) FROM events WHERE user = ? AND fail_step IS NOT NULL GROUP BY card", [user]).fetchall())
+    except Exception:  # noqa: BLE001 -- events has no fail_step column until K.4 ships
+        fs = {}
+    m = PointModel([c for c in cl if ".stem." not in c]); fail, qs = {}, {}
+    for card, outcome in rows:
+        cs = ic[card]; m.update(cs, None, outcome == "right")
+        if outcome != "right":
+            hit = [fs[card]] if card in fs and fs[card] in cl else cs
+            for c in hit:
+                fail[c] = fail.get(c, 0) + 1 / len(hit); qs.setdefault(c, set()).add(card)
+    out = sorted(({"cluster": c, "name": cl[c]["name"], "failed_steps": round(fail[c], 2), "questions": len(qs[c]),
+                   "persistence": cl[c]["persistence"], "score": round(fail[c] * cl[c]["persistence"], 3),
+                   "p_weak": round(m.p.get(c, 0), 3)} for c in fail if len(qs[c]) >= min_q),
+                 key=lambda r: (-r["p_weak"], -r["score"]))[:k]
+    for r in out:
+        bad = {stem.get(q) for q in qs[r["cluster"]]}
+        r["probe"] = [i for i, cs in ic.items() if r["cluster"] in cs and i not in qs[r["cluster"]] and stem.get(i) not in bad][:3]
+    if as_json:
+        print(json.dumps(out, ensure_ascii=False, indent=1))
+    else:
+        for r in out:
+            print(f"{r['cluster']:24s} {r['name'][:14]:14s} p_weak {r['p_weak']:.2f} failed {r['failed_steps']:5.1f} in {r['questions']} q"
+                  f"  pers {r['persistence']:.2f}  probe {r['probe']}")
+    return out
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["load", "report", "next", "selftest", "weak", "probe"])
+    ap.add_argument("cmd", choices=["load", "report", "next", "selftest", "weak", "probe", "weak-clusters"])
+    ap.add_argument("--view", default="text", choices=["text", "code"])
     ap.add_argument("--subject")
     ap.add_argument("--minutes", type=float, default=30)
     ap.add_argument("--user")
@@ -452,9 +508,9 @@ if __name__ == "__main__":
     ap.add_argument("--db")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
-    if a.cmd in ("report", "next", "weak", "probe") and not a.user:
+    if a.cmd in ("report", "next", "weak", "probe", "weak-clusters") and not a.user:
         ap.error("--user is required")
-    if a.cmd in ("weak", "probe") and not a.subject:
+    if a.cmd in ("weak", "probe", "weak-clusters") and not a.subject:
         ap.error("--subject is required")
     if a.cmd == "load":
         load(a.repo, a.db)
@@ -464,6 +520,8 @@ if __name__ == "__main__":
         next_deck(a.user, a.n, a.repo, a.db)
     elif a.cmd == "weak":
         weak(a.user, a.subject, a.repo, a.db, as_json=a.json)
+    elif a.cmd == "weak-clusters":
+        weak_clusters(a.user, a.subject, a.view, a.repo, a.db, as_json=a.json)
     elif a.cmd == "probe":
         probe(a.user, a.subject, a.minutes, a.repo, a.db)
     else:

@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""kb_steps -- plan 06 Phase K K.1-K.3: step-level knowledge + clusters (called by bin/kb.py steps|embed|cluster).
+
+    python3 bin/kb.py steps <subject> [--limit N]        # K.1 LLM split of every solutions[] into steps (resumable)
+    python3 bin/kb.py embed <subject>                    # K.2 bge-m3 vectors for steps + stems (batched, resumable)
+    python3 bin/kb.py cluster <subject> [--check]        # K.3 EVoC layers, two views, names, datamapplot HTML
+
+Files (kb/<subject>/, K owns them; items/*.jsonl stay read-only -- one writer per kb file, the E / M writers own items):
+  methods.jsonl   the method vocabulary {id, name, name_en, example, src: seed|llm}; a new method is appended with the
+                  step that introduced it as its example.
+  steps.jsonl     one row per item {item, sol_hash, model, solutions:[{i, src, method, steps:[{k, text, method, kp:[[id, w]]}]}],
+                  knowledge}; knowledge = union of the step kp (the item's E.2 tags are NOT overwritten -- agreement printed).
+  emb/            steps.npy, stems.npy (float16, L2-normalised), index.jsonl, codes.npy -- gitignored, rebuilt.
+  clusters.jsonl  {id, view, layer, size, persistence, name, kp_mix, method_mix, sample} per cluster; view = text (bge-m3 of
+                  the step) | code (compact ids, below) | stem.
+  step_clusters.jsonl  {step, text, code, stem} -> the best-layer cluster per view (-1 = noise) ("write cluster back").
+The second view (owner's earlier idea, as EAEval devui_to_tracing/src/cp-encoder.ts encodes a trajectory): every step
+becomes a compact code -- frequency-ranked short ids, M<n> = method, K<n> = knowledge point, the most frequent id is 1 --
+e.g. "M3K12" for the step and "M1K40>M3K12" with its predecessor; the vectors are the bag of those codes (TF-IDF, L2)."""
+import hashlib
+import json
+import os
+import re
+import sys
+import threading
+import time
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+KB = Path(os.environ.get("KB_DIR") or ROOT / "kb")
+STEPPER = os.environ.get("KB_STEPPER", "gpt-6.1-sol")
+NAMER = os.environ.get("KB_NAMER", "gpt-6.1-sol")
+WORKERS = int(os.environ.get("KB_WORKERS", "8"))
+VENV = os.environ.get("KB_VENV", "/workspace/kbk-venv/bin/python")   # torch-cpu + transformers + evoc + datamapplot
+BGE = os.environ.get("KB_BGE", "BAAI/bge-m3")
+EAEVAL = os.environ.get("EAEVAL", "/workspace/EAEval_Codebase/EAEval_calibration")
+
+# Seed method vocabulary (math).  One reasoning MOVE each, so a weakness in a method can span many knowledge points.
+SEED = {"math": [
+    ("定义直接计算", "compute directly from the definition"), ("公式代入", "substitute into a formula"),
+    ("等价变形化简", "equivalent transformation / simplification"), ("因式分解", "factorisation"),
+    ("配方", "completing the square"), ("换元", "substitution of variable"), ("待定系数", "undetermined coefficients"),
+    ("分类讨论（参数）", "case split on a parameter"), ("分类讨论（情形）", "case split on cases / positions"),
+    ("数形结合", "use the graph / figure"), ("构造函数", "construct an auxiliary function"),
+    ("求导判断单调性", "derivative -> monotonicity"), ("求导求极值最值", "derivative -> extrema"),
+    ("零点存在性与个数", "existence / count of zeros"), ("不等式放缩", "bounding / scaling an inequality"),
+    ("基本不等式", "AM-GM / basic inequality"), ("恒成立转化为最值", "for-all condition -> extreme value"),
+    ("参变分离", "separate the parameter"), ("建立空间直角坐标系", "set up 3D coordinates"),
+    ("法向量求角与距离", "normal vector -> angle / distance"), ("线面垂直平行的判定", "perpendicular / parallel theorems"),
+    ("联立方程韦达定理", "simultaneous equations + Vieta"), ("设而不求", "set but not solve"),
+    ("弦长与面积公式", "chord length / area formula"), ("几何条件代数化", "translate a geometric condition into algebra"),
+    ("三角恒等变换", "trigonometric identities"), ("正余弦定理解三角形", "law of sines / cosines"),
+    ("三角函数图像性质", "trig graph properties"), ("数列通项求法", "general term of a sequence"),
+    ("数列求和（错位相减/裂项）", "sequence sums (shift-subtract / telescoping)"), ("数学归纳与递推", "induction / recursion"),
+    ("等差等比性质", "arithmetic / geometric properties"), ("计数原理与排列组合", "counting / permutations"),
+    ("概率计算（古典/独立/条件）", "probability computation"), ("分布列与期望方差", "distribution, mean, variance"),
+    ("统计图表读取与估计", "read statistics charts / estimate"), ("向量运算与坐标表示", "vector operations / coordinates"),
+    ("复数运算", "complex number arithmetic"), ("集合运算", "set operations"), ("逻辑与充要条件判断", "logic / necessary-sufficient"),
+    ("逐项检验排除", "test each option and eliminate"), ("特殊值法", "special values"), ("反证法", "proof by contradiction"),
+    ("对称性与周期性", "symmetry / periodicity"), ("函数性质（奇偶单调）", "function properties: parity, monotonicity"),
+    ("新定义题理解与转化", "understand and translate a newly defined concept"), ("结论检验与作答", "check and state the answer"),
+]}
+
+PROMPT = """You are a Beijing high-school {subj} teacher.  Split EVERY solution of the question below into steps: one
+step = one reasoning move (one transformation, one judgement, one computation or one conclusion).  For each step give:
+- text: the step's content in the solution's own language (keep the original wording and formulas, may compress, <= 120 chars)
+- method: one id from the METHODS table; only when none fits write "new:<Chinese name>|<English name>" (a general,
+  reusable method name -- never this question's specific content)
+- kp: the 1-3 knowledge point ids (ONLY ids from the KNOWLEDGE POINTS table) the step uses, each with a weight; weights sum to 1
+Output JSON only: {{"solutions":[{{"i":0,"steps":[{{"text":"...","method":"math.M.3","kp":[["math.K.1.1.2",1.0]]}}]}}]}}
+
+METHODS
+{methods}
+
+KNOWLEDGE POINTS
+{tree}
+
+QUESTION
+{stem}
+
+{sols}"""
+
+_lock = threading.Lock()
+
+
+def jl(path):
+    return [json.loads(l) for l in Path(path).read_text(encoding="utf-8").splitlines() if l.strip()] if Path(path).exists() else []
+
+
+def items(subject):
+    return [json.loads(l) for f in sorted((KB / subject / "items").glob("*.jsonl"))
+            for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
+def leaves(subject):
+    k = jl(KB / subject / "knowledge.jsonl")
+    par = {x.get("parent") for x in k}
+    return [x for x in k if x["id"] not in par]
+
+
+def sol_hash(it):
+    return hashlib.sha1(json.dumps([s.get("text", "") for s in it.get("solutions") or []], ensure_ascii=False).encode()).hexdigest()[:12]
+
+
+def methods(subject):
+    f = KB / subject / "methods.jsonl"
+    if not f.exists():
+        rows = [{"id": f"{subject}.M.{i + 1}", "name": zh, "name_en": en, "src": "seed"} for i, (zh, en) in enumerate(SEED[subject])]
+        f.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    return jl(f)
+
+
+def add_method(subject, spec, example, vocab):
+    """`new:<zh name>|<en name>` -> an id; appended once (same name -> same id), with the step that introduced it as the example."""
+    zh, _, en = spec[4:].partition("|")
+    zh = zh.strip()[:30]
+    with _lock:
+        for m in vocab:
+            if m["name"] == zh:
+                return m["id"]
+        mid = f"{subject}.M.{max(int(m['id'].rsplit('.', 1)[1]) for m in vocab) + 1}"
+        row = {"id": mid, "name": zh, "name_en": en.strip()[:60], "example": example[:200], "src": "llm"}
+        vocab.append(row)
+        with open(KB / subject / "methods.jsonl", "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+        return mid
+
+
+def steps(subject, limit=None, model=STEPPER, workers=WORKERS):
+    sys.path.insert(0, str(ROOT / "bin")); import kb_verify as V  # noqa: E402  (chat(): lserver + 429 back-off)
+    vocab = methods(subject)
+    lv = leaves(subject); leaf_ids = {x["id"] for x in lv}
+    tree = "\n".join(f"{x['id']} {x['name']}" for x in lv)
+    out = KB / subject / "steps.jsonl"
+    done = {(r["item"], r["sol_hash"]) for r in jl(out)}
+    todo = [it for it in items(subject) if it.get("solutions") and (it["id"], sol_hash(it)) not in done]
+    if limit:
+        todo = todo[:limit]
+    print(f"K.1 {subject}: {len(todo)} items to split with {model} ({len(done)} done, {len(vocab)} methods, {len(lv)} leaf points)", flush=True)
+    stat = Counter()
+
+    def one(it):
+        sols = it["solutions"]
+        st = "\n".join([it.get("stem") or ""] + list(it.get("choices") or []))[:2500]
+        body = "\n\n".join(f"SOLUTION {i} ({s.get('method') or s.get('src')})\n{(s.get('text') or '')[:3000]}" for i, s in enumerate(sols))
+        ms = "\n".join(f"{m['id']} {m['name']}" for m in vocab)
+        r = V.chat(model, PROMPT.format(subj=subject, methods=ms, tree=tree, stem=st, sols=body))
+        if "solutions" not in r:
+            return it, None, r.get("error", "no solutions")
+        rows = []
+        for s in r["solutions"]:
+            i = s.get("i")
+            if not isinstance(i, int) or not 0 <= i < len(sols):
+                continue
+            ss = []
+            for k, x in enumerate(s.get("steps") or []):
+                txt = str(x.get("text") or "").strip()
+                if not txt:
+                    continue
+                m = str(x.get("method") or "")
+                if m.startswith("new:"):
+                    m = add_method(subject, m, txt, vocab)
+                elif m not in {v["id"] for v in vocab}:
+                    m = None
+                kp = [[a, float(w)] for a, w in (x.get("kp") or []) if a in leaf_ids][:3] if all(
+                    isinstance(p, (list, tuple)) and len(p) == 2 for p in (x.get("kp") or [])) else []
+                tot = sum(w for _, w in kp) or 1.0
+                ss.append({"k": len(ss), "text": txt[:300], "method": m, "kp": [[a, round(w / tot, 3)] for a, w in kp]})
+            rows.append({"i": i, "src": sols[i].get("src"), "method": sols[i].get("method"), "steps": ss})
+        if not rows or not any(r_["steps"] for r_ in rows):
+            return it, None, "empty"
+        know = sorted({a for r_ in rows for s in r_["steps"] for a, _ in s["kp"]})
+        return it, {"item": it["id"], "sol_hash": sol_hash(it), "model": model, "solutions": rows, "knowledge": know}, None
+
+    t0 = time.time(); n = 0
+    with ThreadPoolExecutor(workers) as ex:
+        for it, row, err in ex.map(one, todo):
+            n += 1
+            if row:
+                with _lock, open(out, "a", encoding="utf-8") as fh:
+                    fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+                stat["ok"] += 1
+            else:
+                stat["fail"] += 1; stat[f"err:{str(err)[:40]}"] += 1
+            if n % 50 == 0:
+                print(f"  {n}/{len(todo)} ok {stat['ok']} fail {stat['fail']}  {n / (time.time() - t0) * 60:.0f}/min  methods {len(vocab)}", flush=True)
+    print(f"K.1 {subject}: {dict(stat)} in {(time.time() - t0) / 60:.1f} min; methods {len(vocab)}", flush=True)
+    return 0 if stat["ok"] or not todo else 1
+
+
+# near-duplicate methods the LLM appended (MEASURED at 2600/3669 items): rows stay (append-only), merged by `same_as`
+SAME_AS = {"math": {"逆向推理": "逆向分析", "辅助点构造": "辅助元素构造", "辅助线构造": "辅助元素构造", "斜二测作图": "斜二测画法",
+                    "几何体示意图绘制": "空间几何体直观图绘制", "空间几何示意作图": "空间几何体直观图绘制", "极限运算": "极限计算",
+                    "极限定义应用": "数列极限定义应用"}}
+
+
+def merge_methods(subject):
+    """write same_as onto the duplicate rows of methods.jsonl (idempotent); returns {id: canonical id}"""
+    f = KB / subject / "methods.jsonl"; rows = jl(f); by = {r["name"]: r["id"] for r in rows}
+    for r in rows:
+        c = SAME_AS.get(subject, {}).get(r["name"])
+        if c in by:
+            r["same_as"] = by[c]
+    f.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    return {r["id"]: r.get("same_as", r["id"]) for r in rows}
+
+
+def flat_steps(subject):
+    """every step of the LATEST row per item (a re-split after the solutions changed supersedes the old row); a merged
+    method (methods.jsonl same_as) is read as its canonical id"""
+    rows = {}
+    for r in jl(KB / subject / "steps.jsonl"):
+        rows[r["item"]] = r
+    its = {it["id"]: it for it in items(subject)}
+    canon = {r["id"]: r.get("same_as", r["id"]) for r in jl(KB / subject / "methods.jsonl")}
+    out = []
+    for iid, r in rows.items():
+        if iid not in its:
+            continue
+        for s in r["solutions"]:
+            prev = None
+            for x in s["steps"]:
+                m = canon.get(x["method"], x["method"])
+                out.append({"step": f"{iid}#s{s['i']}.{x['k']}", "item": iid, "sol": s["i"], "k": x["k"], "text": x["text"],
+                            "method": m, "kp": x["kp"], "prev_method": prev})
+                prev = m
+    return out, rows, its
+
+
+def main_venv(cmd, subject, extra=()):
+    """embed / cluster need torch + evoc (the venv); kb.py runs them there"""
+    import subprocess
+    return subprocess.call([VENV, str(Path(__file__).resolve()), cmd, subject, *extra])
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["steps", "embed", "cluster", "assign-near"])
+    ap.add_argument("subject")
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+    if a.cmd == "steps":
+        sys.exit(steps(a.subject, a.limit))
+    import kb_embed  # noqa: E402  (venv side)
+    sys.exit(kb_embed.embed(a.subject) if a.cmd == "embed" else kb_embed.assign_near(a.subject) if a.cmd == "assign-near"
+             else kb_embed.cluster(a.subject, a.check))
