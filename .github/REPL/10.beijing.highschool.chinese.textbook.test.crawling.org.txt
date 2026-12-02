@@ -263,11 +263,12 @@
         kind =db=, rank 5.
     :test_tool: =python3 bin/kb.py check chinese --sources= -> 0 rows without (sha256 + lfs path) or a reason.
 
-* TODO Phase D -- OCR + split into items (Chinese (yuwen)) [0/3]
+* DONE Phase D -- OCR + split into items (Chinese (yuwen)) [2/2]
+  :room: done 20261201T091739Z-028ec3 ref=ae0a5e7 (worker report; flipped by orch c16_chhk_lark 2026-12-02)
   :after: C
-  - [ ] D.1 =bin/kb.py ocr= every fetched PDF (MinerU; qwen4-max vision for pages MinerU marks low-confidence);
+  - [X] D.1 =bin/kb.py ocr= every fetched PDF (MinerU; qwen4-max vision for pages MinerU marks low-confidence);
         split pages into items (question numbers, sub-questions, shared stems -> passages.jsonl), crop figures.
-  - [ ] D.2 Blind check: 20 random items per source, vision model compares the item record against the page image
+  - [X] D.2 Blind check: 20 random items per source, vision model compares the item record against the page image
         (stem, choices, figure present); >= 95 % exact, every miss fixed or flagged =needs_review=.
     :test_tool: =python3 bin/kb.py check chinese --items= -> 0 schema errors, 0 duplicate ids, render 0 errors,
       blind check >= 95 %.
