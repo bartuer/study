@@ -275,6 +275,7 @@
       blind check >= 95 %.
 
 * TODO Phase E -- cross-verified answers, knowledge tags, quality (English) [0/5]
+  :orch_ruling: 2026-12-02T12:15Z hitl 20261202T120646Z-1627e5 (c16_chhk_lark): (a) -- kb.py --answers excludes verify.status=unanswerable ONLY when needs_review, quality < 0.8 (never served) and type listening / stem cites audio-video; excluded count printed per subject; any other unanswerable still fails.  The 111 listening/Listen-Watch items become a C.4 follow-up (tapescripts/audio), per Context: listening audio is LFS 'when found'.
   :after: B,D
   - [ ] E.1 Answers + solutions = CROSS-VERIFICATION: attach the official key / book solution; ask 2 DIFFERENT
         models for a solution each, prompted for different methods (e.g. algebraic vs geometric), independently (no
