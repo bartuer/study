@@ -302,7 +302,7 @@ def write_items(subject, source, out, md, cl, year, secs, ocr_dir):
     year = year or srow.get("year")
     minutes = (out.get("paper") or {}).get("minutes") or 120
     points = (out.get("paper") or {}).get("points") or 150
-    mock = re.match(r"^(hd|xc)-(ym|em)-(\d{4})$", source)   # plan 06-11 Phase M: Haidian / Xicheng yimo / ermo
+    mock = re.match(r"^(hd|xc)-(ym|em|qm)-(\d{4})$", source)   # plan 06-11 Phase M: Haidian / Xicheng yimo / ermo
     short = (source.replace("bjgk-", "bjgk.") if source.startswith("bjgk-")
              else f"{mock[1]}-{mock[2]}.{mock[3]}" if mock else source)
     pids = {}

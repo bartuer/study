@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = {"hd": "海淀", "xc": "西城"}
-ROUND = {"ym": "一模", "em": "二模"}
+ROUND = {"ym": "一模", "em": "二模", "qm": "期末"}
 SUBJ = {"math": "数学", "physics": "物理", "chemtry": "化学", "biology": "生物", "chinese": "语文", "english": "英语"}
 
 
