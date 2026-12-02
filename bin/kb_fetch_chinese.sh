@@ -4,7 +4,7 @@
 # Sources measured 2026-12-02 on c12 (fix.archive/40):
 #   bjgk-2016/2017       Beijing paper (gkcms / gkb-cms oss); bjgk-2016-key / -2017-key = separate answer pdfs (same oss)
 #   bjgk-2018            eol.cn .docx (paper + answers) -> pdf (LibreOffice, CJK font)
-#   bjgk-2019            eol.cn 10 page images -> one pdf; bjgk-2019-key = eol "2019 Beijing Chinese answers" 22 pages
+#   bjgk-2019            eol.cn 10 page images -> one pdf; key: no public file (eol answer article = 22 ad banners) -> unavailable
 #   bjgk-2020            xdf.cn pdf (paper + answers, 20 p)
 #   bjgk-2021            gaokaobang oss .docx (questions only) -> pdf; key: no public file found -> unavailable + reason
 #   bjgk-2022            eol.cn "original paper" 9 page images; bjgk-2022-key = eol "analysis edition" 25 page images
@@ -82,9 +82,9 @@ urls=(); for n in $(seq 1 10); do urls+=("https://img.eol.cn/e_images/gk/2019shi
 imgs_pdf "$TMP/p19.pdf" https://gaokao.eol.cn/ "${urls[@]}"
 local_paper bjgk-2019 2019 photo "$TMP/p19.pdf" https://gaokao.eol.cn/bei_jing/dongtai/201906/t20190615_1664352.shtml \
   "Beijing gaokao 2019 Chinese (yuwen) -- questions (10 page images)" "eol.cn img 2019shiti/bj/bjyw1..10.jpg assembled into one pdf"
-eol_pages "$TMP/k19.pdf" https://gaokao.eol.cn/bei_jing/dongtai/201906 t20190615_1664355 22
-local_paper bjgk-2019-key 2019 photo "$TMP/k19.pdf" https://gaokao.eol.cn/bei_jing/dongtai/201906/t20190615_1664355.shtml \
-  "Beijing gaokao 2019 Chinese (yuwen) -- reference answers (22 page images)" "eol.cn article pages _1.._22, one image each"
+# 2019 key: eol's "2019 Beijing Chinese answers" article (t20190615_1664355, 22 pages) is 22 copies of one 535x300
+# ad banner (MEASURED 2026-12-02: one md5 for all 22, MinerU found no text) and sina's article holds thumbnails only
+nokey 2019 "no public answer file found 2026-12-02: the eol answer article (t20190615_1664355) is 22 copies of an ad banner, sina's article has thumbnails only. Phase E derives answers (cross-verified) or the owner adds a key to raw/inbox/"
 paper bjgk-2020 2020 pdf-digital http://file.xdf.cn/uploads/201019/157_20101917515278NyYjveqGWvGZ7Z.pdf \
   "Beijing gaokao 2020 Chinese (yuwen) -- questions + answers (xdf.cn)"
 docx_pdf https://gaokaobang.oss-cn-beijing.aliyuncs.com/attachs/ohr/2021/11/01/145700_617f8fbc830cf.docx "$TMP/p21.pdf"

@@ -74,21 +74,37 @@ def chat(content, model=MODEL, js=True, timeout=900, tries=5):
                     body["response_format"] = {"type": "json_object"}
                 txt = _post(BASE + "/compatible-mode/v1/chat/completions", body, {"Authorization": "Bearer " + key()}, timeout)
                 MODEL_USED.add(model)
-            return json.loads(re.search(r"\{.*\}", txt, re.S).group(0)) if js else txt
+            return loads_lenient(re.search(r"\{.*\}", txt, re.S).group(0)) if js else txt
         except urllib.error.HTTPError as e:
             err = e
             if e.code == 429 and _route["to"] == "ali" and b"insufficient_quota" in e.read():
                 print("  Token Plan quota exhausted -> lserver " + LMODEL, file=sys.stderr)
                 _route["to"] = "lserver"
                 continue
+            print(f"  chat retry {i + 1}: HTTP {e.code}", file=sys.stderr, flush=True)
             time.sleep(15 * (i + 1))   # 429 backoff
         except Exception as e:  # noqa: BLE001 -- retry transport and JSON errors alike
             err = e
+            print(f"  chat retry {i + 1}: {type(e).__name__} {str(e)[:100]}", file=sys.stderr, flush=True)
             time.sleep(15 * (i + 1))
     raise SystemExit(f"model call failed: {err}")
 
 
 MODEL_USED = set()
+
+
+def loads_lenient(t):
+    """model JSON with raw LaTeX: a backslash that is not a JSON escape (\\sqrt, \\in, \\{) is doubled, and so is one
+    that IS a JSON escape but begins a TeX command (\\frac, \\neq, \\rho, \\times, \\beta: \\f \\n \\r \\t \\b + a letter
+    would decode to a control character -- MEASURED physics render 2026-12-01, math books 2026-12-02 'Invalid \\escape')"""
+    try:
+        return json.loads(t)
+    except json.JSONDecodeError:
+        pass
+    tex = r"(?:frac|forall|flat|neq|ne|nabla|neg|not|notin|ni|nu|nleq|ngeq|right|rho|rangle|rbrace|rceil|rfloor|rm|times|to|" \
+          r"theta|tau|tan|text|textbf|top|triangle|tfrac|tilde|beta|bar|boldsymbol|bm|bot|backslash|big|bigl|bigr|binom|because|bullet|boxed)(?![a-zA-Z])"
+    t = re.sub(r'(?<!\\)((?:\\\\)*)\\(?=' + tex + r'|[^"\\/bfnrtu])', r"\1\\\\", t)
+    return json.loads(t)
 
 
 def ocr_files(subject, source):
@@ -132,8 +148,9 @@ or paraphrase.  Return JSON:
 {{"paper": {{"minutes": <exam minutes from the header>, "points": <total points from the header>}},
  "passages": [{{"pid": "p1", "title": "<section letter or first words>", "text": "<the full shared passage / dialogue
    instructions, with blanks kept as __N__>"}}],
- "items": [{{"q": "<question number as printed, e.g. 21; writing tasks w1, w2>",
-   "section": "listening|single-choice|cloze|grammar-fill|reading|seven-choose-five|writing|other",
+ "items": [{{"q": "<question number as printed, e.g. 21; a sub-question (1)/(2) of question 15 is 15.1 / 15.2 (never 151);
+   writing tasks w1, w2>",
+   "section": "{sections}",
    "type": "choice|blank|open|essay|listening",
    "stem": "<the question text; for a cloze / grammar-fill blank: the sentence that contains the blank __N__;
      for seven-choose-five: the sentence around the blank; for writing: the whole task prompt>",
@@ -149,6 +166,12 @@ answers: copy them only from the answer key text.
 === PAPER ===
 {md}
 """
+
+
+# plan 10 D: Chinese (yuwen) papers have no listening/cloze -- their own section names (the item's "section" field)
+SECTIONS = {"english": "listening|single-choice|cloze|grammar-fill|reading|seven-choose-five|writing|other",
+            "chinese": "informational-reading|classical-chinese|poetry|dictation|literary-reading|language-use|"
+                       "micro-writing|essay|other"}
 
 
 SCI_PROMPT = """You split a Beijing gaokao exam paper (OCR markdown below) into {subject} question items for a question
@@ -197,7 +220,7 @@ def split_paper(subject, source, key_source=None, year=None):
     note = ("The answer key is a separate document, given after the paper as === KEY ===." if key_md else
             "The answer key, when present, is inside the paper text (usually at the end).")
     tmpl = PAPER_PROMPT if subject in ("english", "chinese") else SCI_PROMPT
-    prompt = tmpl.format(subject=subject, key_note=note, md=md, scope=SCI_SCOPE.get(subject, "")) + (f"\n=== KEY ===\n{key_md}" if key_md else "")
+    prompt = tmpl.format(subject=subject, key_note=note, md=md, scope=SCI_SCOPE.get(subject, ""), sections=SECTIONS.get(subject, SECTIONS["english"])) + (f"\n=== KEY ===\n{key_md}" if key_md else "")
     t0 = time.time()
     raw = md_paths[0].parent / "split.json"     # the model's split, kept so write_items can be re-run without a call
     if raw.exists() and not FRESH:
