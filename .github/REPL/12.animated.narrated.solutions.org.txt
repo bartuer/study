@@ -1,0 +1,154 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 12 animated.narrated.solutions
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey
+  the rules defined in this project's per-repo instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  Both auto-load into every GHCP CLI session.  Read the current
+  rules there and follow them.  This plan intentionally does
+  not restate any rule -- the per-repo instructions are the
+  single source of truth.
+
+* Execution environment
+  This plan runs on a multi-machine environment described in:
+
+    - ${FLEET_HOME:-$HOME/.fleet}/cluster.md
+
+  Read it before executing.  Where it defines parallelism, it
+  outranks subagent fan-out.  This plan does not restate it.
+
+* MEASURED 2026-12-02T14:10Z (author c16_yiqine_1)
+  - =cli -r= header: "ASK 0 HITL 1 PERM 0 ERR 0 STALL 149 IDLE 0 DEAD 0 GONE 0|188 live/32 box".
+  - Group to JOIN (do not create one): room =topic= on hub c16wsl -- plans 06-11 workers already run there and
+    write the same =kb/= this plan reads.  Plan 06-11 Phase E/F tasks are still open or claimed there; this plan
+    READS kb items, it never rewrites them (one writer per kb file stays plan 06-11's).
+  - Real Beijing gaokao (bjgk) questions in kb (items = sub-questions): math 307 q / 436 items, physics 169 / 272,
+    chemtry 158 / 312, biology 158 / 309, chinese 243 / 259, english 495 / 495.  Math quality >= 0.9: bjgk 402,
+    textbooks 1933, GAOKAO-Bench 634, mock (h-*) 76.
+  - Every bjgk item already has >= 1 verified solution (=solutions[]=, official text or llm-checked); accuracy of
+    opus-5-5 + gemini-4-neon when both agree: 95.6-99.7 % by subject (fix.archive/47, study db2d591).
+  - One hand-built lesson exists and is the template: =lab/solid.html= + =lab/solid-steps.js= (li5 problem 3,
+    pyramid P-ABCD): step index drives model objects (=SHOW[i]=), MathJax LaTeX (=TEX[i]=), subtitle and a
+    prerendered voice clip (=STEPS[i]=, =lab/clip.js=, =lab/tts/<sha1[:16]>.m4a=); the clip end advances the step.
+    =lab/mathlib.html= runs the same data through 3 adapters (=lab/mathlib/{jsx,mbox,manim}.js=, interface
+    =init(el, D) -> {show, resize, dispose, home}=); fix.archive/23.  Measured: own three.js 0.8 s vs MathBox 1.8 s
+    to ready on an iPad viewport.
+  - Voice: =bin/tts.py --engine ali --lines F --jobs 6= (~90 clips/min, Aliyun) or Kokoro zh on c16;
+    =lab/tts/index.json= 106k rows; one writer at a time (room announces the index writer).
+  - c16_yiqine_3 (12:30Z, room study) measured the Beijing math mix (algebra 31 %, function graph 31 %, analytic
+    14 %, solid 9 %, stats 8 %, plane 7 %) and proposed LLM -> solid-steps-format steps, 3D for solid, JSXGraph 2D
+    for functions / conics, auto-check of coordinates against the stem.
+
+* Goal [0/5]
+  Owner 2026-12-02T13:57-13:58Z (translated from Chinese): "At least the real exam questions should have an
+  animated explanation with synthesized voice -- or the high-quality hard questions we pick, including the good
+  ones among the mock questions -- or at least some mature, stable, modular system that generates the solutions."
+  Earlier the same day 12:15Z (translated from Chinese): "Can our math solutions be done like the solid-geometry /
+  pyramid question last time, with full LaTeX formulas and animation?"
+
+  - [ ] G1 ONE lesson format + ONE player page: =lab/lesson.html?id=<item id>= plays any lesson file
+    =lab/lesson/<subject>/<item id>.json= (steps: say / tex / show / figure ops) -- solid-steps.js expressed in it
+    plays identically (same clips, same steps).
+  - [ ] G2 a generator =bin/lesson.py gen <item id>= turns a kb item + its verified solution into a lesson file
+    and NEVER publishes one that fails =bin/lesson.py check= (G3).
+  - [ ] G3 an automatic check per lesson: every step's LaTeX typesets (MathJax 0 errors); the final step's answer
+    equals the kb answer (same judge as kb_verify); every figure op names defined objects and, for geometry, the
+    coordinates satisfy the stem's stated conditions (lengths, perpendiculars, midpoints) within 1e-6; every say
+    line has a clip; check_mobile 6/6 views.
+  - [ ] G4 coverage: every bjgk math question (307) + every bjgk physics question (169) has a lesson that passes G3,
+    or is listed with its failure reason; then chemtry + biology bjgk; mock / textbook items only when tagged hard
+    and quality >= 0.9 (pick list in Phase E).
+  - [ ] G5 the owner opens 5 random lessons in Lark on the phone and says they are acceptable (:interrupt: E2E).
+
+* Dependencies
+  - kb items + verified solutions from plans 06-11 (=kb/<subject>/items/*.jsonl=, read-only here).
+  - =lab/solid.html=, =lab/solid-steps.js=, =lab/mathlib/*.js=, =lab/clip.js=, =bin/tts.py=, =lab/check_mobile.cjs=,
+    =lab/check_audio.cjs= (exists; audits =window.__narration=).
+  - lserver models: opus-5-5 / gemini-4-neon for lesson authoring (the most accurate pair, fix.archive/47).
+
+* Context
+  - Scope order is fixed by the owner's words: real exam questions first ("at least"), then picked hard questions
+    incl. good mock items, and the means is a stable modular generator -- not hand-built pages.
+  - Why one format: solid-steps.js already separates data (points, objects, steps) from renderers; making that the
+    lesson file means a new question = a new JSON, never new page code.
+  - Renderers by question kind (no new library): 3D solid geometry -> own three.js (solid.html); 2D function graphs,
+    conics, plane geometry, physics motion / field diagrams -> JSXGraph 2D board; text-only steps (algebra, sequences,
+    chemistry equations, biology reasoning) -> LaTeX + highlighted stem only, no figure.  Chinese / English reading
+    questions are out of scope for animation (a narrated walk-through of the passage evidence only, Phase E decides).
+  - Narration lines are Chinese, short, one idea per line; LaTeX in =tex=, not in =say= (clips speak words).
+
+* TODO Phase A -- lesson format + player (solid-steps.js ported, plays identically) [0/3]
+  - [ ] A.1 =lab/lesson/schema.json= (JSON Schema): ={id, subject, kind: solid3d|plane2d|text, objects: {...},
+    steps: [{title, say, tex: [..], show: [..], focus?}]}= -- the fields solid-steps.js already has (PT / OBJ / BASE /
+    SHOW / TEX / STEPS / TITLES), nothing more.
+  - [ ] A.2 =lab/lesson.html= + =lab/lesson.js=: load =?id=, pick the renderer by =kind= (three.js solid from
+    solid.html, =lab/mathlib/jsx.js= for plane2d, none for text), same step engine (clip end -> next step, pause,
+    replay, swipe), MathJax pane, subtitle.  Publish =window.__narration= for check_audio.
+  - [ ] A.3 =lab/lesson/math/li5.p3.json= = solid-steps.js converted; it plays with the SAME clip keys.
+    - :test_tool: =node lab/check_audio.cjs --only lesson.html?id=li5.p3= -> 7/7 clips;
+      =node lab/check_mobile.cjs --only "lesson.html?id=li5.p3"= -> 6/6 views; MathJax errors 0.
+
+* TODO Phase B -- generator + checker [0/4]
+  :after: A
+  - [ ] B.1 =bin/lesson.py gen ID [--model opus-5-5]=: prompt = item stem + figures + its verified solution(s) +
+    the schema + li5.p3 as the one worked example; the model writes the lesson JSON (it explains the KNOWN
+    solution, it does not re-solve).  Output to =lab/lesson/<subject>/<id>.json=.
+  - [ ] B.2 =bin/lesson.py check ID=: (1) schema valid; (2) every =tex= typesets (node + MathJax, no browser);
+    (3) last step's stated answer == kb answer (=kb_verify.same=); (4) every =show= key exists in =objects=;
+    (5) geometry: recompute the stem's numeric conditions from =objects= coordinates (lengths, dot products for
+    perpendicular, midpoints) -- the model lists them as =asserts= in the lesson, the checker evaluates each.
+    Exit 0 only when all pass; prints one line per failure.
+  - [ ] B.3 one fix round: on a check failure, =gen= is re-run once with the failure lines appended; a second
+    failure -> =lab/lesson/<subject>/failed.jsonl= with the reason (never published).
+  - [ ] B.4 voice: =bin/lesson.py voice ID...= collects every =say= line not in =lab/tts/index.json= and renders it
+    with =bin/tts.py --engine ali --lines F --jobs 6= (announce the index writer in room topic first).
+    - :test_tool: =python3 bin/lesson.py check= on 5 hand-picked items (1 solid, 1 conic, 1 function, 1 sequence,
+      1 physics motion) -> 5/5 pass; a deliberately broken lesson (wrong answer, undefined object, wrong length)
+      -> 3/3 caught.
+
+* TODO Phase C -- pilot: 20 math bjgk questions, owner sample [0/2]
+  :after: B
+  - [ ] C.1 20 bjgk math questions stratified by the measured mix (6 algebra, 6 function, 3 analytic, 2 solid,
+    2 stats, 1 plane): gen + check + voice; record pass rate, fix rounds, wall time and model cost per lesson.
+  - [ ] C.2 send the owner 3 lesson links (one 3D, one 2D, one text) in the owner study Lark group and ask: format OK to
+    scale?  :interrupt: (owner decides the style before 400 more are generated)
+    - :test_tool: =python3 bin/lesson.py check --all math --only pilot= -> >= 18/20 pass; failures listed.
+
+* TODO Phase D -- scale: all bjgk math + physics, then chemtry + biology [0/3]
+  :after: C
+  - [ ] D.1 math bjgk 307 questions: gen + check + voice in room tasks, one task per year (10 tasks), one LLM task
+    per box (room rule).
+  - [ ] D.2 physics bjgk 169 questions (plane2d motion / field / circuit diagrams; text kind where no figure helps).
+  - [ ] D.3 chemtry + biology bjgk (mostly text kind: equations, mechanisms, experiment reasoning).
+    - :test_tool: =python3 bin/lesson.py report= -> per subject: questions, lessons passing, failed with reasons;
+      G4 holds when every bjgk question is either passing or listed.
+
+* TODO Phase E -- hard + good mock questions (pick list) [0/2]
+  :after: C
+  - [ ] E.1 pick list =lab/lesson/picks.json=: non-bjgk items with quality >= 0.9 AND (score >= 10 OR the
+    student-loop data shows low mastery on their knowledge ids OR two models disagreed before verification) --
+    capped at 200 per subject; Chinese / English: narrated evidence walk-through only (text kind).
+  - [ ] E.2 gen + check + voice the pick list.
+    - :test_tool: =python3 bin/lesson.py report --picks= -> picks passing / failed with reasons.
+
+* TODO Phase F -- integrate (E2E): browse + owner acceptance [0/2]
+  :after: D,E
+  - [ ] F.1 entry page: =lab/lessons.html= lists lessons by subject / year / question, links from =lab/item.html=
+    (the item page from plan 09 F) to its lesson; share tags like other lab pages.
+  - [ ] F.2 the owner opens 5 random lessons in Lark on the phone.  :interrupt: G5
+    - :test_tool: =node lab/check_mobile.cjs --only lessons.html,lesson.html?id=<5 random>= 6/6 views each;
+      =node lab/check_audio.cjs= on the same 5 -> all lines have clips; =python3 bin/lesson.py report= G4 table.
+
+* References
+  - (link "/workspace/study/lab/solid-steps.js" 0) -- the lesson-as-data template.
+  - (link "/workspace/study/lab/solid.html" 0), (link "/workspace/study/lab/mathlib.html" 0),
+    (link "/workspace/study/lab/mathlib/jsx.js" 0).
+  - (link "/workspace/study/.github/REPL/fix.archive/23.math.animation.libs.md" 0) -- library comparison.
+  - (link "/workspace/study/.github/REPL/fix.archive/47.opus.neon.accuracy.all.subjects.md" 0) -- model accuracy.
+  - (link "/workspace/study/bin/kb_verify.py" 0) -- =same()=, =SOLVE_PROMPT=, figure_parts.
+  - (link "/workspace/study/bin/tts.py" 0), (link "/workspace/study/lab/clip.js" 0).
