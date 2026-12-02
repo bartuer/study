@@ -307,6 +307,23 @@
     :test_tool: =python3 bin/mastery.py probe --user _selftest --subject english --minutes 30= -> item ids, quality >=
       0.8, time sum <= 30 min, targeting the selftest's weak points; simulate finds 3/3 weak points in <= 3 probes.
 
+* TODO Phase M -- Haidian + Xicheng mock papers (yimo/ermo) 2016-2025 (English) [0/3]
+  :USER_VERBATIM_2026-12-02T14:11:44Z: (translated from Chinese) "Matching the 10 years of papers, collect the Beijing
+    Haidian and Xicheng first-mock and second-mock papers; that should add another 5000 to 6000 items."
+  :decision: scope = Haidian + Xicheng district, yimo + ermo, 2016-2025 (40 papers per subject); source_rank 4
+    (published mock), below the real Beijing paper (1) and textbooks (3).  Only PDFs downloadable without a login;
+    a paper with no free copy is a sources.jsonl row status=unavailable with the reason (no paid / login download).
+  :note: MEASURED 2026-12-02T14:07Z: www.gaokzx.com listing pages time out from c16/c12/c07, cdn.gaokzx.com PDFs answer
+    200 (same CDN as the real papers); find per-paper PDF URLs by search; 21cnjy / 51jiaoxi / zujuan mostly need a login.
+  - [ ] M.1 Fetch: one sources.jsonl row per paper (district, round yimo|ermo, year, kind, sha256, LFS path or
+        unavailable + reason), answers/keys as their own rows; C.1-C.3 rules (dedupe by url + sha256).
+        :test_tool: =python3 bin/kb.py check english --sources= -> 0 problems; report found/unavailable out of 40.
+  - [ ] M.2 Split: Phase D pipeline on the fetched papers (ids <subject>.<hd|xc>-<ym|em>.<year>.q<N>); a mock item that
+        reprints a real paper links =same_as= to it.
+        :test_tool: =python3 bin/kb.py check english --items= -> 0 problems, blind check >= 95 %.
+  - [ ] M.3 Answers: Phase E E.1-E.4 on the new items (official key first, cross-verified).
+        :test_tool: =python3 bin/kb.py check english --answers= -> 0 problems; new item count per district/round/year.
+
 * Owner review gate
   - [X] R.1 :interrupt_TAKEN_AND_CLOSED: owner reviews plans 06-11 (owner 16:00Z: "I will check the plan before kick start the parallel
         download, answer finding and OCR scan").  After the ruling: =room -c topic plan .github/REPL/11.*.org.txt=
