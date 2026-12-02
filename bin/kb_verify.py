@@ -369,7 +369,7 @@ def solve(subject, sources=None, limit=None):
     pas = passages(subject)
     zh = SUBJECT_ZH[subject]
     todo = [it for src, rows in by.items() if not sources or src in sources for it in rows
-            if (it.get("verify") or {}).get("status") not in ("verified", "disagree", "official-only")]
+            if (it.get("verify") or {}).get("status") not in ("verified", "disagree", "official-only", "unanswerable")]
     if limit:
         todo = todo[:limit]
     print(f"E.1 {subject}: {len(todo)} items to solve with {SOLVER_A} + {SOLVER_B}, judge {JUDGE}")
@@ -459,6 +459,35 @@ figure / cannot determine the answer, they do NOT agree.  Return JSON {{"same": 
 """
 
 CANNOT = ("无法确定", "无法判断", "无法回答", "缺少图", "看不到", "未见", "cannot", "can't see", "not visible", "unable to")
+
+
+NOANS = re.compile(r"^\s*(无法确定|无法判断|无法回答|无法作答|缺少|cannot (be )?determine|can't (be )?determine|unable to)", re.I)
+
+
+def unanswerable(subject):
+    """E.1 guard (MEASURED 12-02): when the material is missing (no audio / video / transcript, no figure), both solvers
+    answer "cannot determine" -- the judge then calls the two answers equal and the item was marked verified and SHOWN
+    (english 336, physics 35, math 4).  An AI answer (no official key) that only says it cannot be determined is not an
+    answer: verify.status := "unanswerable", tag needs_review + unanswerable (quality caps at 0.6, never served).
+    Items whose answer is still empty / pending after E.1 with both solvers saying so get the same status."""
+    by = load(subject)
+    n = 0
+    for rs in by.values():
+        for it in rs:
+            v = it.get("verify") or {}
+            off = it.get("answer_src") in ("official", "book")
+            ans = str(it.get("answer") or "")
+            empty = not ans.strip() or ans == "pending"
+            if off or not v or not (NOANS.search(ans) or empty):
+                continue
+            v["status"] = "unanswerable"; it["verify"] = v
+            for t in ("needs_review", "unanswerable"):
+                if t not in it.setdefault("tags", []):
+                    it["tags"].append(t)
+            n += 1
+    save(subject, by)
+    print(f"E.1 unanswerable {subject}: {n} items (AI 'cannot determine' / no answer, no key) -> needs_review")
+    report_answers(subject)
 
 
 def rejudge(subject):
@@ -618,7 +647,7 @@ def quality(subject):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["solve", "rejudge", "tag", "dedup", "quality", "all"])
+    ap.add_argument("cmd", choices=["solve", "rejudge", "unanswerable", "tag", "dedup", "quality", "all"])
     ap.add_argument("subject")
     ap.add_argument("--sources"); ap.add_argument("--limit", type=int); ap.add_argument("--recheck", type=int, default=30)
     a = ap.parse_args()
@@ -627,6 +656,8 @@ if __name__ == "__main__":
         solve(a.subject, srcs, a.limit)
     if a.cmd in ("rejudge", "all"):
         rejudge(a.subject)
+    if a.cmd in ("unanswerable", "all"):
+        unanswerable(a.subject)
     if a.cmd in ("tag", "all"):
         tag(a.subject, a.recheck)
     if a.cmd in ("dedup", "all"):
