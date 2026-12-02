@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<script src="boot.js"></script>
+<title>2025 新高考一卷 第19题 · 动画讲解</title>
+<!-- owner 2026-12-02T15:55Z (translated): "not the pyramid -- solve last year's hardest national math problem, a full
+     solution with voice and animation".  2025 新高考I卷 第19题 (17 pts, the paper's last problem): f(x)=5cos x - cos 5x.
+     One substitution c = cos x turns all three parts into g(c)=4c^3(5-4c^2), max 3*sqrt3 (numerically checked on c16:
+     max over [0,pi/4] and over R = 5.196152; min over phi of max_x = 5.19615).  Canvas 2D animation per step,
+     MathJax pane, narration = lab/tts clips (Kokoro; Aliyun voice was 429 at 17:4xZ), device voice fallback. -->
+<style>
+:root { color-scheme: light dark; }
+html, body { margin: 0; height: 100%; font: 18px system-ui; }
+#wrap { display: grid; grid-template-rows: auto 1fr auto; height: 100%; max-width: 64rem; margin: 0 auto; }
+header { padding: .4rem .8rem; } h1 { font-size: 1.1rem; margin: .1rem 0; } #stem { font-size: .9rem; opacity: .85; line-height: 1.45; }
+#view { position: relative; min-height: 0; } canvas { display: block; width: 100%; height: 100%; }
+#pane { position: absolute; top: .5rem; right: .5rem; max-width: min(52%, 26rem); padding: .5rem .8rem; border-radius: .8rem;
+  background: rgba(255,255,255,.7); color: #111; box-shadow: 0 2px 14px #0002; font-size: 1rem; }
+@media (prefers-color-scheme: dark) { #pane { background: rgba(20,24,36,.7); color: #eee; } }
+footer { padding: .4rem .8rem .7rem; } #sub { min-height: 3.4em; font-size: 1.02rem; line-height: 1.5; text-align: center; }
+.row { display: flex; gap: .6rem; justify-content: center; align-items: center; }
+button { font: inherit; padding: .35rem .9rem; border-radius: .6rem; border: 1px solid #8884; background: none; color: inherit; }
+#step { font-size: .85rem; opacity: .7; }
+</style>
+<div id="wrap">
+<header><h1>2025 新高考一卷 · 第19题（17分，压轴题）</h1>
+<div id="stem">已知 \(f(x)=5\cos x-\cos 5x\)。(1) 求 \(f(x)\) 在 \([0,\frac{\pi}{4}]\) 的最大值；(2) 给定 \(\theta\in(0,\pi)\)，\(a\in\mathbb R\)，证明存在 \(y\in[a-\theta,a+\theta]\) 使 \(\cos y\le\cos\theta\)；(3) 若存在 \(\varphi\) 使 \(5\cos x-\cos(5x+\varphi)\le b\) 对任意 \(x\) 成立，求 \(b\) 的最小值。</div></header>
+<div id="view"><canvas id="cv"></canvas><div id="pane"></div></div>
+<footer><div id="sub"></div>
+<div class="row"><button id="prev">上一步</button><button id="play">▶ 播放</button><button id="next">下一步</button><span id="step"></span></div></footer>
+</div>
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, svg: { fontCache: "global" } };</script>
+<script src="./vendor/mathjax@3.2.2/tex-svg.js" async></script>
+<script src="clip.js"></script>
+<script>
+const STEPS = [{"say": "这是二零二五年新高考一卷数学最后一题，第十九题，十七分的压轴题。函数 f 等于五倍余弦 x 减去余弦五 x。先看它的图像：周期是二派，是偶函数。", "voice": "这是二零二五年新高考一卷数学最后一题，第十九题，十七分的压轴题。函数 f 等于五倍余弦 x 减去余弦五 x。先看它的图像：周期是二派，是偶函数。", "tex": "f(x)=5\\cos x-\\cos 5x", "show": "graph"}, {"say": "关键一步：把余弦五 x 用余弦 x 表示。令 c 等于余弦 x，余弦五 x 等于十六 c 的五次方，减二十 c 的三次方，加五 c。代进去，五 c 正好抵消。", "voice": "关键一步：把余弦五 x 用余弦 x 表示。令 c 等于余弦 x，余弦五 x 等于十六 c 的五次方，减二十 c 的三次方，加五 c。代进去，五 c 正好抵消。", "tex": "\\cos 5x=16c^5-20c^3+5c\\\\ f=20c^3-16c^5=4c^3(5-4c^2)", "show": "graph"}, {"say": "于是 f 变成关于 c 的一元函数 g。求导：g 撇等于二十 c 方乘以三减四 c 方。在 c 等于二分之根号三时取最大值，最大值是三倍根号三。", "voice": "于是 f 变成关于 c 的一元函数 g。求导：g 撇等于二十 c 方乘以三减四 c 方。在 c 等于二分之根号三时取最大值，最大值是三倍根号三。", "tex": "g'(c)=20c^2(3-4c^2)\\\\ g_{\\max}=g\\!\\left(\\tfrac{\\sqrt3}{2}\\right)=3\\sqrt3", "show": "g"}, {"say": "第一问：x 在零到四分之派之间，c 在二分之根号二到一之间，二分之根号三正好落在这个区间里。所以 f 在零到四分之派上的最大值是三倍根号三，在 x 等于六分之派时取到。", "voice": "第一问：x 在零到四分之派之间，c 在二分之根号二到一之间，二分之根号三正好落在这个区间里。所以 f 在零到四分之派上的最大值是三倍根号三，在 x 等于六分之派时取到。", "tex": "x\\in[0,\\tfrac{\\pi}{4}]\\Rightarrow c\\in[\\tfrac{\\sqrt2}{2},1]\\ni\\tfrac{\\sqrt3}{2}\\\\ f_{\\max}=f(\\tfrac{\\pi}{6})=3\\sqrt3", "show": "part1"}, {"say": "第二问：给定 θ 在零到派之间，任意实数 a，要证明区间 a 减 θ 到 a 加 θ 里有一个 y，使余弦 y 小于等于余弦 θ。看单位圆：这个区间长度是二 θ。", "voice": "第二问：给定 西塔 在零到派之间，任意实数 a，要证明区间 a 减 西塔 到 a 加 西塔 里有一个 y，使余弦 y 小于等于余弦 西塔。看单位圆：这个区间长度是二 西塔。", "tex": "\\exists\\,y\\in[a-\\theta,a+\\theta]:\\ \\cos y\\le\\cos\\theta", "show": "circle"}, {"say": "余弦大于余弦 θ 的角，在一个周期里只占从负 θ 到 θ 这一段开区间，长度也是二 θ。一个长度为二 θ 的闭区间不可能整个落在长度为二 θ 的开区间里，所以区间里必有一点 y 满足余弦 y 小于等于余弦 θ。", "voice": "余弦大于余弦 西塔 的角，在一个周期里只占从负 西塔 到 西塔 这一段开区间，长度也是二 西塔。一个长度为二 西塔 的闭区间不可能整个落在长度为二 西塔 的开区间里，所以区间里必有一点 y 满足余弦 y 小于等于余弦 西塔。", "tex": "\\{\\cos t>\\cos\\theta\\}=\\bigcup_k(2k\\pi-\\theta,\\,2k\\pi+\\theta)", "show": "circle"}, {"say": "第三问：先说下界。对任意 φ，令 t 等于五 x 加 φ。当 x 取遍负六分之派到六分之派，t 取遍 φ 减六分之五派到 φ 加六分之五派。用第二问，θ 取六分之五派，存在 t 使余弦 t 小于等于负二分之根号三。", "voice": "第三问：先说下界。对任意 斐，令 t 等于五 x 加 斐。当 x 取遍负六分之派到六分之派，t 取遍 斐 减六分之五派到 斐 加六分之五派。用第二问，西塔 取六分之五派，存在 t 使余弦 t 小于等于负二分之根号三。", "tex": "t=5x+\\varphi,\\ x\\in[-\\tfrac{\\pi}{6},\\tfrac{\\pi}{6}]\\\\ \\cos t\\le\\cos\\tfrac{5\\pi}{6}=-\\tfrac{\\sqrt3}{2}", "show": "part3"}, {"say": "这时余弦 x 大于等于二分之根号三，所以五倍余弦 x 减余弦 t，至少是二分之五根号三加二分之根号三，等于三倍根号三。也就是说，不管 φ 取什么，b 都不能小于三倍根号三。", "voice": "这时余弦 x 大于等于二分之根号三，所以五倍余弦 x 减余弦 t，至少是二分之五根号三加二分之根号三，等于三倍根号三。也就是说，不管 斐 取什么，b 都不能小于三倍根号三。", "tex": "5\\cos x-\\cos t\\ge\\tfrac{5\\sqrt3}{2}+\\tfrac{\\sqrt3}{2}=3\\sqrt3\\ \\Rightarrow\\ b\\ge3\\sqrt3", "show": "part3"}, {"say": "再说能取到：φ 取零时，就是原来的 f，前面已经算出它在整个实数上的最大值就是三倍根号三。所以 b 的最小值是三倍根号三。", "voice": "再说能取到：斐 取零时，就是原来的 f，前面已经算出它在整个实数上的最大值就是三倍根号三。所以 b 的最小值是三倍根号三。", "tex": "\\varphi=0:\\ \\max_{\\mathbb R}f=3\\sqrt3\\\\ \\boxed{b_{\\min}=3\\sqrt3}", "show": "graph"}, {"say": "总结：一个换元，把三角函数变成多项式，三问共用一个最大值三倍根号三。第二问的区间长度论证，是第三问的钥匙。", "voice": "总结：一个换元，把三角函数变成多项式，三问共用一个最大值三倍根号三。第二问的区间长度论证，是第三问的钥匙。", "tex": "c=\\cos x:\\ f=4c^3(5-4c^2)\\quad\\text{(1)(3)}\\ \\ 3\\sqrt3", "show": "graph"}];
+const $ = id => document.getElementById(id), cv = $("cv"), ctx = cv.getContext("2d");
+let i = 0, playing = false, token = 0, t0 = performance.now();
+const S3 = 3 * Math.sqrt(3), f = (x, p = 0) => 5 * Math.cos(x) - Math.cos(5 * x + p), g = c => 4 * c ** 3 * (5 - 4 * c * c);
+function size() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+addEventListener("resize", size);
+function frame(x0, x1, y0, y1) { const W = cv.clientWidth, H = cv.clientHeight, L = 40, R = W * .45 > 300 ? W * .42 : 20, T = 20, B = 30;
+  const X = x => L + (x - x0) / (x1 - x0) * (W - L - R), Y = y => T + (y1 - y) / (y1 - y0) * (H - T - B); return { X, Y, W, H, L, R }; }
+function axes(F, x0, x1, y0, y1, xl) { const dark = matchMedia("(prefers-color-scheme: dark)").matches; ctx.strokeStyle = dark ? "#888" : "#999"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(F.X(x0), F.Y(0)); ctx.lineTo(F.X(x1), F.Y(0)); ctx.moveTo(F.X(0 > x0 ? 0 : x0), F.Y(y0)); ctx.lineTo(F.X(0 > x0 ? 0 : x0), F.Y(y1)); ctx.stroke();
+  ctx.fillStyle = dark ? "#ccc" : "#333"; ctx.font = "13px system-ui"; (xl || []).forEach(([v, s]) => ctx.fillText(s, F.X(v) - 8, F.Y(0) + 16)); }
+function curve(F, fn, a, b, col, w = 2.5, upto = 1) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath();
+  const n = 600, e = a + (b - a) * upto; for (let k = 0; k <= n; k++) { const x = a + (e - a) * k / n; k ? ctx.lineTo(F.X(x), F.Y(fn(x))) : ctx.moveTo(F.X(x), F.Y(fn(x))); } ctx.stroke(); }
+function dot(F, x, y, col, lab) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(F.X(x), F.Y(y), 6, 0, 7); ctx.fill(); if (lab) { ctx.font = "bold 14px system-ui"; ctx.fillText(lab, F.X(x) + 8, F.Y(y) - 8); } }
+function hline(F, y, a, b, col) { ctx.setLineDash([6, 5]); ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(F.X(a), F.Y(y)); ctx.lineTo(F.X(b), F.Y(y)); ctx.stroke(); ctx.setLineDash([]); }
+const PI = Math.PI, xl = [[-PI, "-π"], [-PI / 2, "-π/2"], [PI / 2, "π/2"], [PI, "π"]];
+function draw(now) {
+  const s = STEPS[i].show, u = Math.min(1, (now - t0) / 2500), loop = ((now - t0) / 4000) % 1;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  if (s === "graph" || s === "part1") {
+    const F = frame(-PI, PI, -6.5, 6.5); axes(F, -PI, PI, -6.5, 6.5, xl); hline(F, S3, -PI, PI, "#e8590c"); ctx.fillStyle = "#e8590c"; ctx.fillText("3√3", F.X(-PI) + 4, F.Y(S3) - 6);
+    if (s === "part1") { ctx.fillStyle = "#4dabf733"; ctx.fillRect(F.X(0), F.Y(6.5), F.X(PI / 4) - F.X(0), F.Y(-6.5) - F.Y(6.5)); }
+    curve(F, f, -PI, PI, "#1971c2", 2.5, u);
+    const x = s === "part1" ? PI / 4 * loop : -PI + 2 * PI * loop; dot(F, x, f(x), "#1971c2");
+    dot(F, PI / 6, S3, "#e8590c", s === "part1" ? "x=π/6" : ""); dot(F, -PI / 6, S3, "#e8590c");
+  } else if (s === "g") {
+    const F = frame(-1.05, 1.05, -6.5, 6.5); axes(F, -1.05, 1.05, -6.5, 6.5, [[-1, "-1"], [1, "1"], [Math.sqrt(3) / 2, "√3/2"]]);
+    hline(F, S3, -1, 1, "#e8590c"); curve(F, g, -1, 1, "#2f9e44", 2.5, u); const c = -1 + 2 * loop; dot(F, c, g(c), "#2f9e44"); dot(F, Math.sqrt(3) / 2, S3, "#e8590c", "最大 3√3");
+  } else if (s === "circle") {
+    const W = cv.clientWidth, H = cv.clientHeight, cx = W * (W > 700 ? .28 : .5), cy = H * .55, r = Math.min(W * .22, H * .38), th = 1.1, a = 2 * PI * loop;
+    ctx.strokeStyle = "#999"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke();
+    ctx.strokeStyle = "#e8590c88"; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(cx, cy, r, -th, th); ctx.stroke();   // cos t > cos θ (open arc)
+    ctx.strokeStyle = "#1971c2"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(cx, cy, r + 10, -(a + th), -(a - th), false); ctx.stroke();   // [a-θ, a+θ]
+    const yy = [a - th, a + th].map(t => [cx + (r + 10) * Math.cos(t), cy - (r + 10) * Math.sin(t)]); ctx.fillStyle = "#1971c2"; yy.forEach(([px, py]) => { ctx.beginPath(); ctx.arc(px, py, 5, 0, 7); ctx.fill(); });
+    ctx.font = "14px system-ui"; ctx.fillStyle = "#e8590c"; ctx.fillText("cos t > cos θ（开弧，长 2θ）", cx - r, cy + r + 34); ctx.fillStyle = "#1971c2"; ctx.fillText("[a−θ, a+θ]（闭弧，长 2θ）", cx - r, cy + r + 54);
+  } else if (s === "part3") {
+    const F = frame(-PI / 6 - .15, PI / 6 + .15, -6.5, 6.5), phi = 2 * PI * loop; axes(F, -PI / 6 - .15, PI / 6 + .15, -6.5, 6.5, [[-PI / 6, "-π/6"], [PI / 6, "π/6"]]);
+    hline(F, S3, -PI / 6, PI / 6, "#e8590c"); curve(F, x => f(x, phi), -PI / 6, PI / 6, "#9c36b5", 2.5, 1);
+    let bx = 0, bv = -9; for (let k = 0; k <= 400; k++) { const x = -PI / 6 + PI / 3 * k / 400, v = f(x, phi); if (v > bv) { bv = v; bx = x; } } dot(F, bx, bv, "#9c36b5", bv.toFixed(2));
+    ctx.fillStyle = "#9c36b5"; ctx.font = "14px system-ui"; ctx.fillText(`φ = ${(phi / PI).toFixed(2)}π：最高点 ≥ 3√3`, F.L, 18);
+  }
+  requestAnimationFrame(draw);
+}
+async function pane() { const s = STEPS[i]; $("pane").innerHTML = s.tex.split("\\\\").map(l => `<div>\\(${l}\\)</div>`).join("");
+  if (window.MathJax?.typesetPromise) { MathJax.typesetClear?.([$("pane")]); await MathJax.typesetPromise([$("pane")]); } }
+function apply() { $("sub").textContent = STEPS[i].say; $("step").textContent = `第 ${i + 1} / ${STEPS.length} 步`; t0 = performance.now(); pane(); }
+async function say(k) { const my = ++token; if (window.clip) await clip.play(STEPS[k].voice, { rate: 1 });
+  if (!playing || my !== token) return; if (i + 1 < STEPS.length) { i++; apply(); say(i); } else { playing = false; $("play").textContent = "▶ 播放"; } }
+function go(k) { i = Math.max(0, Math.min(STEPS.length - 1, k)); apply(); if (playing) say(i); else { token++; window.clip?.stop(); } }
+$("prev").onclick = () => go(i - 1); $("next").onclick = () => go(i + 1);
+$("play").onclick = () => { window.clip?.unlock(); playing = !playing; $("play").textContent = playing ? "⏸ 暂停" : "▶ 播放"; if (playing) say(i); else { token++; window.clip?.stop(); } };
+window.clip?.preload?.(STEPS.map(s => s.voice));
+size(); apply(); requestAnimationFrame(draw);
+addEventListener("load", () => { window.MathJax?.typesetPromise?.([$("stem")]); pane(); });
+window.__narration = STEPS.map(s => s.voice); window.__ready = { steps: STEPS.length };
+</script>
