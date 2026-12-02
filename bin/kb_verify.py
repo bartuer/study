@@ -97,10 +97,10 @@ def passages(subject):
     return {json.loads(l)["id"]: json.loads(l) for l in f.read_text().splitlines() if l.strip()} if f.exists() else {}
 
 
-def figure_parts(subject, it, pas, cap=4):
+def figure_parts(subject, it, pas, cap=6):
     """the item's (and its shared stem's) figure crops as OpenAI image parts; also images referenced inline"""
     import base64
-    paths = list(it.get("figures") or [])
+    paths = list(it.get("figures") or []) + list(it.get("page_images") or [])
     for t in ((pas.get(it.get("passage") or "", {}) or {}).get("text", ""), it.get("stem") or ""):
         paths += re.findall(r"!\[[^\]]*\]\(([^)]+)\)", t)
     out, seen = [], set()
@@ -124,6 +124,8 @@ def item_text(it, pas):
     s += "【题目 / question】\n" + (it.get("stem") or "")
     if it.get("choices"):
         s += "\n" + "\n".join(it["choices"])
+    if it.get("page_text"):
+        s += "\n\n【source page text (the question's page and the next; the reading text / sentences it refers to)】\n" + it["page_text"]
     return s
 
 
@@ -490,6 +492,65 @@ def unanswerable(subject):
     report_answers(subject)
 
 
+AV = re.compile(r"\b(listen\w*|audio|video|watch\w*|recording|hear\w*|viewing|tapescript|conversation \d|dialogue \d)\b", re.I)
+
+
+def needs_av(it):
+    """the item needs audio / video the bank does not hold (listening part, Listen / Watch tasks)"""
+    return it.get("type") == "listening" or bool(AV.search(it.get("stem") or "")) or \
+        bool(re.search(r"\.(wb\.)?(listening|video|viewing)\b", it["id"]))
+
+
+def context(subject, retry=False):
+    """E.1 retry for 'unanswerable' items that do NOT need audio / video (MEASURED 12-02, english 46: the split kept the
+    task line but not the reading text / the Chinese sentences to translate, which sit on the same pdf page): attach the
+    pdf text layer of the item's page and the next one (pdftotext, 6000 chars) as page_text, reset verify so
+    `solve` runs again; the solvers still never see a key.  `unanswerable` afterwards re-marks any that stay unsolved.
+    A scan with no text layer (english tb-bnu-xb2 / xb4), or --retry (the text was not enough), attaches the two page
+    images (raw/<src>/pages/pNNN.jpg, 110 dpi) instead.  A page that is the workbook LISTENING section retypes the item
+    as listening (needs audio; excluded from the answer gate by the 12-02 ruling)."""
+    import subprocess
+    by = load(subject)
+    n = 0
+    for rs in by.values():
+        for it in rs:
+            if (it.get("verify") or {}).get("status") != "unanswerable" or needs_av(it) or not it.get("page"):
+                continue
+            pdf = next((f for f in (KB / subject / "raw" / it["source"]).glob("*.pdf")), None)
+            if not pdf:
+                continue
+            p = int(it["page"])
+            t = subprocess.run(["pdftotext", "-layout", "-f", str(p), "-l", str(p + 1), str(pdf), "-"],
+                               capture_output=True, text=True).stdout
+            t = re.sub(r"[ \t]+", " ", t).strip()
+            if re.match(r"\W*LISTENING\b", t) and "Listen" in t[:200]:
+                it["type"] = "listening"   # the page is the workbook's LISTENING section: the stem never says so
+                continue
+            if len(t) >= 40:
+                it["page_text"] = t[:6000]
+            if len(t) < 40 or retry:   # scan without a text layer, or the text was not enough: the vision models read the page
+                d = KB / subject / "raw" / it["source"] / "pages"
+                d.mkdir(exist_ok=True)
+                imgs = []
+                for q in (p, p + 1):
+                    f = d / f"p{q:03d}.jpg"
+                    if not f.exists():
+                        subprocess.run(["pdftoppm", "-f", str(q), "-l", str(q), "-r", "110", "-jpeg", "-singlefile",
+                                        str(pdf), str(f.with_suffix(""))], capture_output=True)
+                    if f.exists():
+                        imgs.append(str(f.relative_to(KB / subject)))
+                if not imgs:
+                    continue
+                it["page_images"] = imgs
+            it.pop("verify", None); it.pop("review", None)
+            it["answer"] = "pending"
+            drop = {"unanswerable"} if it.get("ocr_review") else {"unanswerable", "needs_review"}   # keep a Phase D flag only
+            it["tags"] = [x for x in it.get("tags", []) if x not in drop]
+            n += 1
+    save(subject, by)
+    print(f"E.1 context {subject}: {n} unanswerable non-audio items get their page text -> re-solve")
+
+
 def rejudge(subject):
     """E.1 second judge for AI-vs-AI disagreements (no key): symmetric, by a different model (JUDGE2).  Agreement ->
     verified (answer = solver A, both solutions kept, verify.judge2); a solver that could not see the figure -> stays
@@ -647,11 +708,14 @@ def quality(subject):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["solve", "rejudge", "unanswerable", "tag", "dedup", "quality", "all"])
+    ap.add_argument("cmd", choices=["context", "solve", "rejudge", "unanswerable", "tag", "dedup", "quality", "all"])
     ap.add_argument("subject")
     ap.add_argument("--sources"); ap.add_argument("--limit", type=int); ap.add_argument("--recheck", type=int, default=30)
+    ap.add_argument("--retry", action="store_true", help="context: attach page images even when the text layer exists")
     a = ap.parse_args()
     srcs = a.sources.split(",") if a.sources else None
+    if a.cmd == "context":
+        context(a.subject, a.retry)
     if a.cmd in ("solve", "all"):
         solve(a.subject, srcs, a.limit)
     if a.cmd in ("rejudge", "all"):

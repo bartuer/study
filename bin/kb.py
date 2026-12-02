@@ -24,6 +24,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import subprocess
 import sys
 import tempfile
@@ -154,6 +155,20 @@ def coverage(subject, min_good=3, top=25):
     return gaps
 
 
+AV_RE = re.compile(r"\b(listen\w*|audio|video|watch\w*|recording|hear\w*|viewing|tapescript|conversation \d|dialogue \d)\b", re.I)
+
+
+def av_excluded(r):
+    """orch ruling 2026-12-02T12:15Z (hitl 20261202T120646Z-1627e5, option a): an item is exempt from "has no answer"
+    ONLY when verify.status is unanswerable, it carries needs_review, quality < 0.8 (never served) and it needs audio /
+    video the bank does not hold (type listening, or the stem / id cites listening, audio, video, watching).  Any other
+    unanswerable item still fails.  Its audio / tapescript is a C.4 follow-up."""
+    return ((r.get("verify") or {}).get("status") == "unanswerable" and "needs_review" in r.get("tags", [])
+            and (r.get("quality") or 0) < 0.8
+            and (r.get("type") == "listening" or bool(AV_RE.search(r.get("stem") or ""))
+                 or bool(re.search(r"\.(wb\.)?(listening|video|viewing)\b", r["id"]))))
+
+
 def answers_gate(subject, base, quiet=False):
     """Phase E gate (--answers alone): every item has an answer; every SHOWN answer (quality >= 0.8, no needs_review) is
     cross-verified (official + >= 1 agreeing AI, or 2 agreeing AI); every item has >= 1 real knowledge id; prints the
@@ -162,10 +177,14 @@ def answers_gate(subject, base, quiet=False):
     rows = read_items(subject, base.parent)
     n = len(rows)
     st = {}
+    excl = 0
     for r in rows:
         st[(r.get("verify") or {}).get("status", "none")] = st.get((r.get("verify") or {}).get("status", "none"), 0) + 1
         if not str(r.get("answer", "")).strip() or r.get("answer") == "pending":
-            errs.append(f"{subject}: {r['id']} has no answer")
+            if av_excluded(r):
+                excl += 1
+            else:
+                errs.append(f"{subject}: {r['id']} has no answer")
         shown = "needs_review" not in r.get("tags", []) and (r.get("quality") or 0) >= 0.8
         if shown and (r.get("verify") or {}).get("status") != "verified":
             errs.append(f"{subject}: {r['id']} shown answer not cross-verified")
@@ -184,7 +203,8 @@ def answers_gate(subject, base, quiet=False):
         errs.append(f"{subject}: tag agreement not measured (tag_check.json missing)")
     if not quiet:
         print(f"answers: {n} items, verify {st}; agreement rate {100 * ver / max(1, n):.1f} % verified; "
-              f"needs_review {nr}; >= 2 methods {two} ({100 * two / max(1, n):.1f} %)")
+              f"needs_review {nr}; >= 2 methods {two} ({100 * two / max(1, n):.1f} %); "
+              f"excluded (unanswerable, needs audio / video, never served) {excl}")
         print("quality histogram: " + " ".join(f"{i / 10:.1f}:{h}" for i, h in enumerate(hist)) +
               f"; >= 0.8: {sum(hist[8:])}")
         print(f"knowledge: {sum(1 for r in rows if r.get('knowledge') and not any(k.endswith('.K.0') for k in r['knowledge']))}/{n} items "
