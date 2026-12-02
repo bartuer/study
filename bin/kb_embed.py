@@ -179,16 +179,16 @@ def _persistence(labels, vecs):
     return out
 
 
-def _name(view, members, vocab_m, leafname):
+def _name(view, members, vocab_m, leafname, subject="math"):
     sys.path.insert(0, str(S.ROOT / "bin")); import kb_verify as V  # noqa: E402
     if view == "stem":
         ex = "\n".join(f"- {x['text'][:150]}" for x in members[:10])
-        q = ("These are high-school math question stems from ONE cluster.  Name the question type / tested content they share "
+        q = (f"These are high-school {subject} question stems from ONE cluster.  Name the question type / tested content they share "
              "in a Chinese phrase of <= 12 characters (specific to the knowledge module, no concrete numbers).  "
              "Output JSON only: {\"name\":\"...\"}\n" + ex)
     else:
         ex = "\n".join(f"- [{vocab_m.get(x['method'], {}).get('name', '?')}] {x['text'][:120]}" for x in members[:10])
-        q = ("These are high-school math solution steps from ONE cluster ([...] = the step's method).  Name the reasoning "
+        q = (f"These are high-school {subject} solution steps from ONE cluster ([...] = the step's method).  Name the reasoning "
              "move or knowledge they share in a Chinese phrase of <= 12 characters (no concrete numbers).  "
              "Output JSON only: {\"name\":\"...\"}\n" + ex)
     r = V.chat(S.NAMER, q, tries=3)
@@ -246,7 +246,7 @@ def cluster(subject, check=False):
     # names: the best layer of each view (and every cluster of size >= 30 on the other layers)
     todo = [r for r in rows_c if r["best"] or r["size"] >= 30]
     with ThreadPoolExecutor(8) as ex:
-        for r, nm in zip(todo, ex.map(lambda r: _name(r["view"], r["_mem"], vocab_m, leafname), todo)):
+        for r, nm in zip(todo, ex.map(lambda r: _name(r["view"], r["_mem"], vocab_m, leafname, subject), todo)):
             r["name"] = nm
     for r in rows_c:
         if not r["name"]:   # small non-best clusters: the method+kp label (deterministic, no LLM)

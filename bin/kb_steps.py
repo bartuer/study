@@ -61,6 +61,25 @@ SEED = {"math": [
     ("逐项检验排除", "test each option and eliminate"), ("特殊值法", "special values"), ("反证法", "proof by contradiction"),
     ("对称性与周期性", "symmetry / periodicity"), ("函数性质（奇偶单调）", "function properties: parity, monotonicity"),
     ("新定义题理解与转化", "understand and translate a newly defined concept"), ("结论检验与作答", "check and state the answer"),
+    ],
+    # plan 11 E.5 (english): one reading / language MOVE each -- a weakness in a move spans many knowledge points
+    "english": [
+    ("定位原文信息", "locate the detail in the text"), ("同义替换识别", "match a paraphrase / synonym"),
+    ("推断隐含意义", "infer an implied meaning"), ("概括主旨大意", "summarise the main idea"),
+    ("判断作者态度意图", "judge the writer's attitude / purpose"), ("根据上下文猜词义", "guess a word's meaning from context"),
+    ("指代关系判断", "resolve a reference (it / this / they)"), ("篇章结构分析", "analyse text structure / paragraph role"),
+    ("逻辑关系与连接词", "logical relation / linking word"), ("上下文语义衔接", "check coherence with the sentences around"),
+    ("原词复现与呼应", "spot a repeated / echoed word"), ("逐项检验排除", "test each option and eliminate"),
+    ("词义辨析", "distinguish near-synonyms"), ("固定搭配与短语", "fixed collocation / phrase"),
+    ("词性与构词转换", "word class / word formation"), ("动词时态语态", "verb tense / voice"),
+    ("非谓语动词", "non-finite verb form"), ("主谓一致", "subject-verb agreement"),
+    ("从句引导词选择", "choose a clause connector (relative / noun / adverbial)"), ("冠词代词介词", "article / pronoun / preposition"),
+    ("情态动词与虚拟语气", "modal verb / subjunctive"), ("句子成分分析", "parse the sentence (subject, verb, object)"),
+    ("听力关键词捕捉", "catch the key words in listening"), ("审题明确写作任务", "read the task: purpose, audience, points"),
+    ("列提纲组织内容", "outline and organise the content"), ("运用高级词汇句式", "use richer vocabulary / sentence patterns"),
+    ("段落衔接过渡", "link paragraphs / transitions"), ("观点论证与举例", "support a view with reasons / examples"),
+    ("续写情节构思", "plan a story continuation consistent with the text"), ("结合自身经历表达观点", "give a personal view from one's own experience"),
+    ("结论检验与作答", "check and state the answer"),
 ]}
 
 PROMPT = """You are a Beijing high-school {subj} teacher.  Split EVERY solution of the question below into steps: one
@@ -69,7 +88,7 @@ step = one reasoning move (one transformation, one judgement, one computation or
 - method: one id from the METHODS table; only when none fits write "new:<Chinese name>|<English name>" (a general,
   reusable method name -- never this question's specific content)
 - kp: the 1-3 knowledge point ids (ONLY ids from the KNOWLEDGE POINTS table) the step uses, each with a weight; weights sum to 1
-Output JSON only: {{"solutions":[{{"i":0,"steps":[{{"text":"...","method":"math.M.3","kp":[["math.K.1.1.2",1.0]]}}]}}]}}
+Output JSON only: {{"solutions":[{{"i":0,"steps":[{{"text":"...","method":"{subj}.M.3","kp":[["{subj}.K.1.1.2",1.0]]}}]}}]}}
 
 METHODS
 {methods}
