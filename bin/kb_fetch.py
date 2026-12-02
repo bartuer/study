@@ -106,7 +106,7 @@ def pages_to_pdf(folder):
     if i == 1:
         raise SystemExit(f"no page images under {folder}")
     out = tmp / "book.pdf"
-    py = "/tmp/tts-venv/bin/python" if Path("/tmp/tts-venv/bin/python").exists() else sys.executable
+    py = next((p for p in ("/tmp/tts-venv/bin/python", "/tmp/kbvenv/bin/python") if Path(p).exists()), sys.executable)   # img2pdf
     subprocess.run([py, "-c", "import img2pdf,sys,glob; open(sys.argv[1],'wb').write(img2pdf.convert(sorted(glob.glob(sys.argv[2]))))",
                     str(out), str(tmp / "*.jpg")], check=True)
     return str(out)
@@ -125,14 +125,16 @@ def textbooks(subject, editions, prefix):
     books = [r for r in catalog() if "高中" in (r.get("title") or "") and zh in (r.get("title") or "")]
     n = 0
     for ed_i, ed in enumerate(editions):
-        mine = [r for r in books if ed in [t.get("tag_name") for t in r.get("tag_list", [])]]
+        # "*" = every book of the subject: the national unified Chinese edition (tongbian) carries no publisher tag
+        mine = books if ed == "*" else [r for r in books if ed in [t.get("tag_name") for t in r.get("tag_list", [])]]
         for r in sorted(mine, key=lambda r: r["title"]):
             pdf = [i for i in r.get("ti_items", []) if i.get("ti_format") == "pdf"] or \
                   [i for i in json.loads(get(DETAIL.format(r["id"]))).get("ti_items", []) if i.get("ti_format") == "pdf"]
             t = r["title"]
             vol = ("bx" if "必修" in t and "选择性" not in t else "xb") + \
                   next((c for c, z in (("1", "第一册"), ("2", "第二册"), ("3", "第三册"), ("1", "必修1"), ("2", "必修2"),
-                                       ("3", "必修3")) if z in t), "")
+                                       ("3", "必修3"), ("1", "上册"), ("2", "中册"), ("3", "下册")) if z in t), "")
+            if vol == "bx3" and "中册" not in t and "选择性" not in t: vol = "bx2"   # Chinese bixiu has only upper/lower volumes: lower = book 2
             sid = f"{prefix[ed_i] if isinstance(prefix, list) else prefix}-{vol}"
             if not pdf:
                 upsert(subject, {"id": sid, "title": t, "kind": "pdf-digital", "rank": 3, "region": "national",
