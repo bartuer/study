@@ -551,6 +551,8 @@ def simulate_method(subject, minutes=30, probes=2, seed=1, runs=20, held=1.0, sl
     pools = {"point": [dict(it) for it in items]}
     for v in cview:
         pools[v] = [dict(it, knowledge=sorted(cview[v][it["id"]])) for it in items if cview[v].get(it["id"])]
+    # upper bound: units = the methods themselves (a perfectly method-pure clustering); found = top-1 unit is the method
+    pools["oracle"] = [dict(it, knowledge=sorted(x for x in meth[it["id"]] if x)) for it in items]
     res = {k: [] for k in pools}; planted = []; wrong = {k: [] for k in pools}; asked = {k: [] for k in pools}
     share = {}
     for s in range(seed, seed + runs):
@@ -574,6 +576,8 @@ def simulate_method(subject, minutes=30, probes=2, seed=1, runs=20, held=1.0, sl
                     tk = set(top[:3]); cover = [it for it in items if set(it["knowledge"]) & tk]
                     hit = len([it for it in cover if it["id"] in bad]) / max(1, len(bad)) >= .5 and \
                         len([it for it in cover if it["id"] in bad]) / max(1, len(cover)) >= .5
+                elif view == "oracle":
+                    hit = top[0] == m
                 else:   # the cluster ranked first has the planted method as its most frequent method
                     hit = dominant.get(top[0]) == m
                 if found is None and hit:
@@ -584,11 +588,12 @@ def simulate_method(subject, minutes=30, probes=2, seed=1, runs=20, held=1.0, sl
         print(f"simulate {subject} --weak method: {len(items)} probe-able items with steps, {len(eligible)} eligible methods "
               f"(>= {min_items} items, <= {max_share:.0%} of items, >= {min_kp} points), student held {held} / weak {slip}, {probes} probes x {minutes:g} min, {runs} seeds")
         print(f"  planted: {[f'{names.get(m, m)} {share[m]:.1%}' for m in planted]}  (share = items using it)")
-        for v, lab in (("point", "old per-point weak"), ("text", "weak-clusters view text (bge-m3)"), ("code", "weak-clusters view code (compact ids)")):
+        for v, lab in (("point", "old per-point weak"), ("text", "weak-clusters view text (bge-m3)"), ("code", "weak-clusters view code (compact ids)"),
+                       ("oracle", "upper bound: units = methods (diagnostic)")):
             f = res[v]
             print(f"  {lab:40s} found {sum(x is not None for x in f)}/{runs} at probe {f}  {'PASS' if ok[v] else 'FAIL'}")
             print(f"  {'':40s} items asked {asked[v]}; wrong answers seen {wrong[v]}")
-        print("SIMULATE METHOD PASS" if ok["text"] or ok["code"] else "SIMULATE METHOD FAIL")
+        print("SIMULATE METHOD PASS" if ok["text"] or ok["code"] else "SIMULATE METHOD FAIL")   # the oracle never passes the gate
     return 0 if ok["text"] or ok["code"] else 1
 
 
