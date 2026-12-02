@@ -40,7 +40,8 @@ def page1(p):
 def classify(text):
     t = text.replace(" ", "")
     d = next((k for k, v in DIST.items() if v in t[:120]), None)
-    rd = next((k for k, v in ROUND.items() if v in t[:120]), None)
+    rd = ("em" if "第二学期期末" in t[:120] else "ym" if "第二学期期中" in t[:120] else "qm" if "第一学期期末" in t[:120]
+          else next((k for k, v in ROUND.items() if v in t[:120]), None))   # Haidian header names: spring midterm = ym, spring final = em, autumn final = qm
     y = re.search(r"(20[12]\d)", t[:120])
     s = next((k for k, v in SUBJ.items() if v in t[:160]), None)
     key = bool(re.search(r"参考答案|答案及评分|评分标准|参考答案", t))
