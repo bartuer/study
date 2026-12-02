@@ -239,14 +239,15 @@
      goal = raise the weakest K points over the next set; =mastery.py next= picks items for them; the next
      iteration's report shows the delta (as loop-report does for askbench).
 
-* TODO Phase B -- knowledge tree (teaching + exam syllabus) + textbook map (Chinese (yuwen)) [0/3]
-  - [ ] B.1 Write =kb/chinese/knowledge.jsonl= from the national curriculum standard for Chinese (yuwen) (2017 ed., 2020 rev.):
+* DONE Phase B -- knowledge tree (teaching + exam syllabus) + textbook map (Chinese (yuwen)) [3/3]
+  :room: done 20261202T091631Z-4fb97f ref=3fdfb5d (worker report; flipped by orch c16_chhk_lark 2026-12-02)
+  - [X] B.1 Write =kb/chinese/knowledge.jsonl= from the national curriculum standard for Chinese (yuwen) (2017 ed., 2020 rev.):
         modules -> units -> points, with prerequisite edges where the standard states them.  Cross-check point names
         against the open K12 knowledge sets (haolpku/K12-KGraph, mmlong818/k12-knowledge-points; licences checked and
         recorded before any copy -- otherwise use them only as a checklist).
-  - [ ] B.2 Map every section of the Beijing editions (national unified edition (tongbian, PEP) for every district) onto knowledge ids
+  - [X] B.2 Map every section of the Beijing editions (national unified edition (tongbian, PEP) for every district) onto knowledge ids
         (from the textbook tables of contents in Phase C, or the publisher's TOC pages).
-  - [ ] B.3 Exam syllabus: find the current exam syllabus / exam specification documents for the Beijing Chinese (yuwen)
+  - [X] B.3 Exam syllabus: find the current exam syllabus / exam specification documents for the Beijing Chinese (yuwen)
         paper (Beijing education examinations authority, MOE); record which exist; add each point's exam level, and
         after E.2 its 10-year weight.
     :test_tool: =python3 bin/kb.py check chinese --knowledge= -> PASS, 0 orphan ids, every section mapped, every point
