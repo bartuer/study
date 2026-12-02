@@ -312,7 +312,7 @@ def probe_pick(model, items, weight, minutes, seen=(), shortlist=12):
     over the subject, until sum(time_s) would pass `minutes`.  Call it again after each answer (the page does; so does
     kb.py simulate) -- MEASURED in simulate, re-picking after each answer finds 3 weak points of 40 in <= 3 probes on
     40/40 seeds, a fixed 30-min list 29/40 (the next item must depend on the last answer, as in any group test)."""
-    cand = [it for it in items if it["id"] not in seen and not (it.get("quality") is not None and it["quality"] < .8)
+    cand = [it for it in items if it["id"] not in seen and (it.get("quality") or 0) >= .8   # None = not verified yet (Phase M in flight)
             and it["knowledge"] and all(x in model.p for x in it["knowledge"]) and it["time_s"] <= minutes * 60]
     if not cand:
         return []
