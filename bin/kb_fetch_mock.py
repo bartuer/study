@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 KB = ROOT / "kb"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
 D = {"haidian": ("hd", "Haidian"), "xicheng": ("xc", "Xicheng")}
-R = {"yimo": ("ym", "first mock"), "ermo": ("em", "second mock")}
+R = {"yimo": ("ym", "first mock"), "ermo": ("em", "second mock"), "qimo": ("qm", "first-semester final")}
 
 
 def sid(p):
