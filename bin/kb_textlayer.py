@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def run(subject, source, minc=400):
     raw = ROOT / "kb" / subject / "raw" / source
-    pdf = next(raw.glob("*.pdf"))
+    pdf = raw / "paper.pdf" if (raw / "paper.pdf").exists() else next(raw.glob("*.pdf"))
     n = int(next(l.split()[-1] for l in subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout.splitlines()
                  if l.startswith("Pages:")))
     pages = [subprocess.run(["pdftotext", "-layout", "-f", str(p), "-l", str(p), str(pdf), "-"], capture_output=True,
