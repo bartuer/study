@@ -80,6 +80,26 @@ SEED = {"math": [
     ("段落衔接过渡", "link paragraphs / transitions"), ("观点论证与举例", "support a view with reasons / examples"),
     ("续写情节构思", "plan a story continuation consistent with the text"), ("结合自身经历表达观点", "give a personal view from one's own experience"),
     ("结论检验与作答", "check and state the answer"),
+    ],
+    # plan 08 E.5 (chemtry): one chemistry reasoning MOVE each -- a weakness in a move spans many knowledge points
+    "chemtry": [
+    ("提取题给信息", "extract the given information (text, figure, table)"), ("物质类别与性质推断", "infer a substance's class / properties"),
+    ("元素推断（位构性）", "identify elements from position-structure-property"), ("原子结构与核外电子排布", "atomic structure / electron configuration"),
+    ("化学键与分子结构判断", "bonding / molecular structure / hybridisation"), ("晶体结构分析与计算", "crystal structure analysis / calculation"),
+    ("元素周期律比较", "compare by periodic trends"), ("书写化学方程式", "write a chemical equation"),
+    ("书写离子方程式", "write an ionic equation"), ("氧化还原分析（化合价/电子守恒）", "redox analysis: oxidation states / electron balance"),
+    ("守恒法计算（质量/原子/电荷）", "conservation calculation: mass / atom / charge"), ("物质的量与化学计量计算", "mole / stoichiometry calculation"),
+    ("热化学与盖斯定律", "thermochemistry / Hess's law"), ("反应速率分析与计算", "reaction rate analysis / calculation"),
+    ("化学平衡移动判断", "Le Chatelier: predict equilibrium shift"), ("平衡常数与转化率计算", "equilibrium constant / conversion calculation"),
+    ("图像曲线分析", "read a curve / graph"), ("电离与水解平衡分析", "ionisation / hydrolysis equilibrium"),
+    ("溶液中离子浓度比较", "compare ion concentrations in solution (charge / material / proton balance)"), ("pH与Ksp计算", "pH / Ksp calculation"),
+    ("原电池与电解池分析", "galvanic / electrolytic cell analysis"), ("电极反应式书写", "write an electrode half-equation"),
+    ("有机官能团识别与性质", "identify functional groups and their reactions"), ("有机反应类型判断", "classify an organic reaction"),
+    ("有机合成路线推断", "deduce an organic synthesis route / unknown structure"), ("同分异构体书写与计数", "write / count isomers"),
+    ("工艺流程分析", "analyse an industrial process flow"), ("实验装置与操作评价", "evaluate apparatus / operation"),
+    ("物质分离提纯与检验", "separate, purify and test substances"), ("实验方案设计与控制变量", "design an experiment / control variables"),
+    ("现象解释与原因分析", "explain an observation / give the reason"), ("逐项检验排除", "test each option and eliminate"),
+    ("结论检验与作答", "check and state the answer"),
 ]}
 
 PROMPT = """You are a Beijing high-school {subj} teacher.  Split EVERY solution of the question below into steps: one
