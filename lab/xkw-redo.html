@@ -10,7 +10,12 @@ input{width:26px;height:26px}#bar{position:sticky;top:0;background:#fff;padding:
 <h1>学科网补下（30 项还缺 2 项）</h1>
 <div class="hint"><a href="xkw.html">第 1 天清单</a> · <a href="xkw2.html">第 2 天清单</a><br>第 1 天清单 30 项：28 项已收到（1、18 两项 09:37 刚到，正在入库），只剩下面 2 项要下（行号与第 1 天相同）。点一行 → 学科网只搜北京地区 → 下“成品卷（带答案/解析）” → 回来勾选。理综卷认准标题里的科目。文件直接发到飞书群「忆秦娥」，不要打包。</div>
 <div id="bar"></div><div id="list"></div>
-<script>
+<script>const XC={'语文':26,'数学':27,'英语':28,'物理':29,'化学':30,'生物':31};
+function zxUrl(r){const m=(r.subj||r.title||'').match(/语文|数学|英语|物理|化学|生物/g)||[];const c=m.length===1?XC[m[0]]:0;
+ const y=r.year||(r.kw.match(/20\d\d/)||[''])[0];
+ return 'https://search.zxxk.com/doc/h-'+(c?'course'+c+'-':'')+'type4105-g12/area110000'+(y?'-'+y:'')+'/?kw='+encodeURIComponent(r.kw).replace(/%20/g,'+')+'&level=1203';}
+/*zxEnd*/
+
 const ROWS=[{"n": 2, "title": "2022 海淀 二模 英语", "need": "语法填空、阅读表达（第40-44题）、第二篇写作（完形/阅读/七选五/应用文已从4份汇编入库；09:37 的 D 篇讲义不是整卷）", "kw": "海淀区 2022 高三 二模 英语"}, {"n": 3, "title": "2022 海淀 二模 语文", "need": "整卷（现有只有作文材料）", "kw": "海淀区 2022 高三 二模 语文"}, {"n": 1, "title": "2022 海淀 二模 化学", "need": "整卷", "kw": "海淀区 2022 高三 二模 化学", "got": "09:37 已收到，入库中"}, {"n": 18, "title": "2018 西城 二模 理综·化学", "need": "化学部分", "kw": "西城区 2018 高三 二模 化学", "got": "09:37 已收到，入库中"}], KEY='xkw-redo';
 const done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
 const list=document.getElementById('list'),bar=document.getElementById('bar');
@@ -19,7 +24,7 @@ function draw(){bar.textContent='已完成 '+ROWS.filter(r=>r.got||done.has(r.n)
  const c=document.createElement('input');c.type='checkbox';c.checked=done.has(r.n)||!!r.got;
  c.onchange=()=>{c.checked?done.add(r.n):done.delete(r.n);localStorage.setItem(KEY,JSON.stringify([...done]));draw()};
  const a=document.createElement('a');a.target='_blank';a.rel='noopener';
- a.href='https://search.zxxk.com/doc/area110000/?kw='+encodeURIComponent(r.kw);a.textContent=r.title;
+ a.href=zxUrl(r);a.textContent=r.title;
  const s=document.createElement('span');s.className='need';s.textContent=r.got?r.got:'要：'+r.need;a.append(s);
  const n=document.createElement('span');n.className='n';n.textContent=r.n;d.append(n,a,c);list.append(d)}}
 draw();
