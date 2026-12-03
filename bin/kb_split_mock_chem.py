@@ -25,6 +25,12 @@ import kb_split_chem as C  # noqa: E402
 
 MOCK = re.compile(r"^(hd|xc)-(ym|em|qm)-(\d{4})$")
 C.KEYS["hd-em-2023"] = "hd-em-2023-key"
+# any mock source with a registered "<id>-key" row uses it as its separate key (hd-qm-2022: answers salvaged from a
+# truncated analysis edition (jie xi ban), 2026-12-03)
+for _l in (S.KB / "chemtry" / "sources.jsonl").read_text().splitlines():
+    _id = json.loads(_l)["id"] if _l.strip() else ""
+    if _id.endswith("-key") and MOCK.match(_id[:-4]):
+        C.KEYS.setdefault(_id[:-4], _id)
 
 XDF_SCOPE = ("This PDF is a Beijing New Oriental item-by-item solution of the CHEMISTRY part of the paper: every page "
              "is chemistry.  Each question is printed with its answer (marked like 'da an') and analysis (marked like "
