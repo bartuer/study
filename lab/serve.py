@@ -56,6 +56,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self.get_progress()
         if urlsplit(self.path).path == "/kbnext":
             return self.get_kbnext()
+        if urlsplit(self.path).path == "/xkw-status":
+            return self.get_xkw_status()
         f = self._send_head()
         return f
 
@@ -95,6 +97,32 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         import io
+        return io.BytesIO(body)
+
+    # owner 12-03 14:01Z (translated): "does this page update automatically? -- still no new 已入库".  The zxxk checklists
+    # (lab/xkw*.html) carried a hand-edited INKB set; GET /xkw-status?s=<subj,..>&k=<base,..> now answers from the kb
+    # itself: for each <subject>:<source base> (e.g. chemtry:hd-ym-2024) the item count of that source and its -li/-wen
+    # variants.  The page asks for its rows' keys and greys a row whose every subject has items.  ~10 ms, no row content.
+    def get_xkw_status(self):
+        import io
+        q = parse_qs(urlsplit(self.path).query)
+        keys = [k for k in q.get("k", [""])[0].split(",") if re.match(r"^[a-z]{4,8}:(hd|xc)-(em|ym|qm)-20\d\d$", k)][:400]
+        kb = Path(__file__).resolve().parents[1] / "kb"
+        out = {}
+        for k in keys:
+            subj, base = k.split(":")
+            n = 0
+            for sid in (base, base + "-li", base + "-wen"):
+                f = kb / subj / "items" / (sid + ".jsonl")
+                if f.exists():
+                    n += sum(1 for line in f.open() if line.strip())
+            out[k] = n
+        body = json.dumps({"items": out}).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
         return io.BytesIO(body)
 
     # plan 09 F.1 (and 06-11 F.1): lab/item.html asks for the NEXT kb item of a sitting.
