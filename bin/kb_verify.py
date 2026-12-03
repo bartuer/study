@@ -56,6 +56,20 @@ WORKERS = int(os.environ.get("KB_WORKERS", "12"))
 SUBJECT_ZH = {"math": "数学", "physics": "物理", "chemtry": "化学", "biology": "生物", "chinese": "语文", "english": "英语"}
 
 
+def first_json(txt):
+    """the first {...} in txt that decodes as a JSON object.  MEASURED 12-03 (math xc-em-2019-li q13, u20.3): a greedy
+    \\{.*\\} grabbed from a LaTeX '$\\{a_n\\}$' in the prose before the JSON -> 'Expecting property name', on every retry."""
+    dec = json.JSONDecoder()
+    for m in re.finditer(r"\{", txt):
+        try:
+            v, _ = dec.raw_decode(txt, m.start())
+        except ValueError:
+            continue
+        if isinstance(v, dict):
+            return v
+    raise ValueError("no JSON object in reply: " + txt[:120])
+
+
 def chat(model, content, js=True, timeout=600, tries=int(os.environ.get("KB_TRIES", "5"))):
     body = {"model": model, "messages": [{"role": "user", "content": content}]}
     if js and model.startswith("gpt"):   # MEASURED: claude rejects json_object (wants json_schema); the regex parse covers it
@@ -67,7 +81,7 @@ def chat(model, content, js=True, timeout=600, tries=int(os.environ.get("KB_TRIE
                                                                              "Authorization": "Bearer x"})
             with urllib.request.urlopen(rq, timeout=timeout) as r:
                 txt = json.loads(r.read())["choices"][0]["message"]["content"]
-            return json.loads(re.search(r"\{.*\}", txt, re.S).group(0)) if js else txt
+            return first_json(txt) if js else txt
         except urllib.error.HTTPError as e:   # MEASURED 12-02: lserver 429 {"retry_after_s": 25, "scope": "workspace"}
             err = e
             try:
