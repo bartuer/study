@@ -1,0 +1,188 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 14 question.setting.targeted.dynamic
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey
+  the rules defined in this project's per-repo instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  Both auto-load into every GHCP CLI session.  Read the current
+  rules there and follow them.  This plan intentionally does
+  not restate any rule -- the per-repo instructions are the
+  single source of truth.
+
+* Execution environment
+  This plan runs on a multi-machine environment described in:
+
+    - ${FLEET_HOME:-$HOME/.fleet}/cluster.md
+
+  Read it before executing.  Where it defines parallelism, it
+  outranks subagent fan-out.  This plan does not restate it.
+
+* MEASURED 2026-12-03T00:35Z (author c16_yiqine_4)
+  - =cli -r= header: "ASK 0 HITL 1 PERM 0 ERR 0 STALL 149 IDLE 0 DEAD 0 GONE 0|193 live/32 box".
+  - c16 runs the study pool c16_yiqine_1..8 (all WAIT/done on plans 06-11 Phase M, plan 06 K, chat answers); no live
+    session works on plan 13 or this plan.  ODSP load (1-min, 32 cores each): c00 1.2, c01 1.1, c02 4.0, c03 0.3,
+    c04 5.9, c05 0.6, c06 1.3, c07 1.5, c08 0.5 -> c03, c05, c08 are the freest.
+  - Group to JOIN (do not create one): room =topic= on hub c16wsl (plans 06-13 post there).
+  - Inputs in kb today: math items with knowledge ids, verified answers, solution steps (=kb/math/steps.jsonl=, 123346
+    steps, 149 methods) and step clusters (=kb/math/clusters.jsonl=, =step_clusters.jsonl=) from plan 06 Phase K
+    (fix.archive/49); other subjects have items + answers, english has steps/clusters (fix.archive/51).
+  - Plan 13 (blueprint -> generated items, math pilot) is posted but not started: =bin/kb_blueprint.py= and
+    =bin/kb_generate.py= do not exist yet.
+  - Plan 06 K.5 is RED: a planted METHOD weakness is found within 2 probes in 1/20 (text view) and 4/20 (code view)
+    seeds; the diagnostic upper bound with method units is 16/20 at 2 probes (fix.archive/49).  K.4 (=fail_step= from
+    the student page) is not built.
+
+* Goal [0/5]
+  :USER_VERBATIM_2026-12-03T00:31:31Z: (translated from Chinese) "Is it that zujuan (the paper-assembly site) roughly
+    only implements cutting the original questions apart and then putting questions together into a new paper?  But we
+    have a problem-solving AI, and we also have the ability, after breaking each question down into steps, to imitate
+    a real question's stem and transform it into a new question.  In future we can also combine our knowledge-point
+    base and the clustering base, and bring out fully the ability to set questions that test a student's weak
+    points.  Based on this idea, add a plan in the study repo: how to set questions.  This is a topic well worth
+    researching: setting questions both by exam point / knowledge point and by the student's weak points, even
+    achieving some degree of dynamic question setting."
+  - [ ] G1 ORDER: one "question order" format says WHAT to ask before HOW: target knowledge points, target method /
+        step cluster, difficulty, time, item type, and why (exam weight, or the student's weak evidence).  Orders are
+        produced from the exam side (knowledge weights of the real Beijing papers) and from the student side (weak
+        points + weak step clusters).
+    :test_tool: =python3 bin/kb_order.py check math= -> exam orders cover every point with exam weight > 0; for the
+      selftest student every weak point / weak cluster has >= 1 order; 0 schema errors.
+  - [ ] G2 THREE WAYS TO FILL AN ORDER, same gates: (R) retrieve an existing item (what zujuan does); (V) a blueprint
+        variant (plan 13); (S) a step transform: take a real item whose solution passes through the target step
+        cluster, keep its step chain, rewrite the stem so the target step is the one that decides the answer (new
+        numbers / context / condition).  V and S items pass plan 13's acceptance gates before use.
+    :test_tool: =python3 bin/kb_order.py fill math --mode R|V|S --n 30= -> filled / accepted per mode and per gate;
+      0 accepted items failing a gate.
+  - [ ] G3 TARGETED BEATS RETRIEVED (the research question, measured not assumed): on simulated students with a
+        planted weakness (a knowledge point, and a METHOD spread over points), probes built from S/V orders find the
+        weakness in fewer probes than R-only probes.
+    :test_tool: =python3 bin/kb.py simulate --subject math --weak point|method --fill R|RV|RVS --runs 20= -> found
+      within 2 probes per arm, printed side by side; PASS when RVS beats R on the method weakness by >= 4/20 seeds.
+  - [ ] G4 DYNAMIC: inside one session the next item is chosen or set from the last answer: a wrong answer at a step
+        cluster triggers an order for that cluster at a different stem cluster (another context), a right answer
+        moves on; the session stops when the evidence is enough or the time is up.
+    :test_tool: =python3 bin/kb_order.py session --user _selftest --subject math --minutes 30 --simulate= -> trace of
+      orders, items, answers and evidence per step; the planted weakness is named before minute 30 in >= 16/20 seeds.
+  - [ ] G5 SAFE TO SERVE: generated items reach a real student only after the owner's look (Phase Z gate); every
+        served item carries =order_id=, =fill_mode= and its gate results; attempts on it feed difficulty, and an item
+        out of its order's difficulty range by > 0.2 is retired (plan 13 G5 rule).
+    :test_tool: =python3 bin/kb.py check math --items= 0 problems with V/S items present; =python3 bin/mastery.py
+      probe --user _selftest --subject math --minutes 30= PASS.
+
+* Dependencies
+  - Plans 06-11 Phase D/E: items, knowledge ids, verified answers (math done; others per their plans).
+  - Plan 06 Phase K: steps + step clusters (math done, K.1-K.3); K.4 (=fail_step=) is needed by Phase D here only for
+    real students -- the simulated student reports its failing step directly.
+  - Plan 13 Phase B + G: blueprints and the acceptance gates.  This plan calls them; it does not re-implement them.
+    Phase B here may start before plan 13 is done (R mode needs no gates); Phase C waits for plan 13 G.
+  - Models via each box's lserver (setter and two independent solvers, as plan 13).
+
+* Context
+** Why this is more than paper assembly
+   - Assembly sites cut real papers into items and recombine them: the unit is a WHOLE item, chosen by knowledge
+     label.  A weakness that lives in one step (e.g. "case split on a parameter") is hit only when some item happens to
+     route through that step, and the item usually also tests three other things -- the evidence is diluted.
+   - We hold the steps of every solution and the clusters of those steps, so we can set an item whose deciding step
+     IS the target, and set the next one in a different context to separate "cannot do the step" from "did not
+     recognise the context".  Whether this actually finds weaknesses faster is G3's measurement, not an assumption.
+** The question order (one JSON line, =kb/<subject>/orders.jsonl= for exam orders; per-user orders in yqe)
+   #+begin_src json
+   {"id": "math.ord.wk._selftest.0007", "why": {"kind": "weak-cluster", "cluster": "math.sc.text.L2.0413",
+     "evidence": ["math.bjgk.2023.q19.2 fail_step 4", "math.hd-ym.2024.q18.2 fail_step 3"]},
+    "knowledge": ["math.K.3.2.1"], "method": "case split on a parameter", "type": "open", "difficulty": [0.4, 0.6],
+    "time_s": [300, 480], "avoid_stem_clusters": ["math.st.L1.0021"], "fill": null}
+   #+end_src
+   - Exam orders: from the knowledge weights of the 10 real Beijing papers (kb_weight, plans 06-11 F) -- a point with
+     weight w gets orders in proportion to w, type and difficulty mix as in the real papers.
+   - Student orders: from =mastery.py weak= (points) and =mastery.py weak-clusters= (step clusters).
+** Fill modes
+   - R retrieve: best unseen bank item matching the order (existing =probe_pick= scoring); fast, no generation.
+   - V variant: a plan 13 blueprint of a real item with the order's points; generated, then plan 13 gates.
+   - S step transform: source = a real item whose verified solution has a step in the target cluster; keep the step
+     chain, rewrite stem and numbers so that step decides the answer; record =transformed_from= and the target step
+     index; then plan 13 gates plus one more: the two independent solvers' step lists must both contain a step in the
+     target cluster (else the transform missed its target).
+** Placement
+   - One task per ODSP box (cluster.md); generation and the simulate arms fire many model calls.  Freest at authoring:
+     c03, c05, c08.
+   - kiss: one new script =bin/kb_order.py= (orders, fill, session) next to =bin/mastery.py=, reusing plan 13's
+     =bin/kb_generate.py= gates and =bin/kb.py simulate=.  No service, no new store besides =orders.jsonl=.
+   :rejected: generate whole papers first -- an order is filled and gated one item at a time.
+   :rejected: S mode by editing the stem text only -- the target step must be verified in the two solvers' steps.
+   :rejected: start with all six subjects -- math only until G3 is measured; other subjects follow the same phases.
+
+* TODO Phase A -- question orders (exam side + student side), math [0/2]
+  :needs: {"tier":"wsl","box":"c03"}
+  - [ ] A.1 =bin/kb_order.py exam math=: orders from the real-paper knowledge weights (type, difficulty and time mix
+        as in the real papers) -> =kb/math/orders.jsonl=.
+  - [ ] A.2 =bin/kb_order.py student --user U --subject math=: orders from =weak= + =weak-clusters= with the
+        evidence list; =check= validates both kinds.
+    :test_tool: =python3 bin/kb_order.py check math= -> 0 schema errors; every point with exam weight > 0 has an
+      exam order; the selftest student's weak points and weak clusters each have >= 1 order.
+
+* TODO Phase B -- fill by retrieval (the zujuan baseline) [0/1]
+  :after: A
+  :needs: {"tier":"wsl","box":"c03"}
+  - [ ] B.1 =bin/kb_order.py fill math --mode R=: best unseen bank item per order; record per order whether its
+        deciding step lies in the target cluster (from steps.jsonl) -- the measured share is the baseline S must beat.
+    :test_tool: =python3 bin/kb_order.py fill math --mode R --n 30= -> filled count, share of fills whose deciding step
+      is in the target cluster (printed).
+
+* TODO Phase C -- fill by variant and by step transform [0/2]
+  :after: B
+  :needs: {"tier":"wsl","box":"c05"}
+  - [ ] C.1 V mode: call plan 13's generator on the order's blueprint; plan 13 gates.
+  - [ ] C.2 S mode: step transform as in Context; plan 13 gates + the target-step gate; accepted items to
+        =kb/math/generated/= with =order_id=, =fill_mode=, =transformed_from=.
+    :test_tool: =python3 bin/kb_order.py fill math --mode V --n 30= and =--mode S --n 30= -> per-gate pass counts,
+      accepted / generated per mode, 0 accepted items failing a gate; =python3 bin/kb.py check math --items= 0 problems.
+
+* TODO Phase D -- the experiment: targeted vs retrieved [0/1]
+  :after: C
+  :needs: {"tier":"wsl","box":"c08"}
+  - [ ] D.1 =bin/kb.py simulate --subject math --weak point|method --fill R|RV|RVS --runs 20=: same seeds and probe
+        budget per arm; the simulated student fails the target step cluster and reports its fail_step.  fix.archive
+        note with the table (found within 2 / 4 / 8 probes per arm, items generated per weakness found, model calls).
+    :test_tool: the table printed and recorded; PASS when RVS beats R on the method weakness by >= 4/20 seeds at 2
+      probes.  A FAIL is a result too: record it and stop before Phase E.
+    :interrupt: the owner reads the D.1 table and decides whether dynamic setting (Phase E) is worth building.
+
+* TODO Phase E -- dynamic session [0/1]
+  :after: D
+  :needs: {"tier":"wsl","box":"c08"}
+  - [ ] E.1 =bin/kb_order.py session=: after each answer update the evidence; wrong at a step cluster -> a new order
+        for that cluster, avoiding the stem clusters already seen; right -> next exam/weak order; stop when one
+        weakness has evidence from >= 2 different stem clusters or the minutes are used.
+    :test_tool: =python3 bin/kb_order.py session --user _selftest --subject math --minutes 30 --simulate --runs 20= ->
+      the planted weakness named before minute 30 in >= 16/20 seeds; per-step trace for one seed printed.
+
+* TODO Phase Z -- integrate (E2E): orders in the student loop [0/1]
+  :after: A,B,C,D,E
+  :needs: {"tier":"wsl","box":"c05"}
+  - [ ] Z.1 probes and the Lark one-question-at-a-time flow (=bin/next.py=) take their next item from an order (R
+        first, V/S only when R has no unseen item whose deciding step is in the target cluster); served V/S items carry
+        =order_id= / =fill_mode= / gate results; difficulty-from-attempts retires out-of-range items; Goal test tools
+        all green; fix.archive note with counts.
+    :test_tool: =python3 bin/mastery.py probe --user _selftest --subject math --minutes 30= PASS with V/S items
+      present; =python3 bin/kb.py check math --items= 0 problems.
+    :interrupt: the owner reviews 20 accepted S items and 10 rejected ones (with their failing gate) before any V/S
+      item is served to a real student.
+
+* Main Loop
+  - (R) read the failing check or the experiment table, not a guess.
+  - (E) smallest change: order rule, fill prompt, gate threshold (with its measured basis).
+  - (P) rerun the phase :test_tool: in a separate verification shell.
+  - (L) repeat until it passes; workers post done --ref <sha>; the author flips [X].
+
+* References
+  - Plan 13 (=.github/REPL/13.gaokao.blueprint.item.generation.org.txt=): blueprints, generator, acceptance gates.
+  - Plan 06 Phase K (=.github/REPL/06.beijing.highschool.math.textbook.test.crawling.org.txt=): steps, methods, step
+    clusters, =weak-clusters=, =simulate --weak method=; fix.archive/49 (K.5 measured RED, method upper bound).
+  - (link "/workspace/study/bin/mastery.py" 1): =probe_pick=, =weak=, =weak_clusters=.
+  - (link "/workspace/study/bin/next.py" 1): Lark one-question flow (plan 01 D).
+  - fix.archive/47 (two-model accuracy), fix.archive/50 (math mock papers -> more real items for R mode).
