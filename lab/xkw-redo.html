@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学科网补下 7 项</title><style>
+body{font:17px -apple-system,sans-serif;margin:0;padding:12px;max-width:820px}
+h1{font-size:20px;margin:4px 0}.hint{color:#555;font-size:14px;margin:4px 0 10px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #eee}
+.row.done{opacity:.4}.row.done a{text-decoration:line-through}
+.n{width:28px;color:#888}a{flex:1;color:#0a5ad4;text-decoration:none}
+input{width:26px;height:26px}#bar{position:sticky;top:0;background:#fff;padding:6px 0;font-weight:600}
+</style><style>.need{display:block;color:#a33;font-size:14px}</style></head><body>
+<h1>学科网补下（7 项）</h1>
+<div class="hint"><a href="xkw.html">第 1 天清单</a> · <a href="xkw2.html">第 2 天清单</a><br>第 1 天清单前 30 行里缺失或不完整的 7 项（行号与第 1 天相同）。点一行 → 学科网只搜北京地区 → 下“成品卷（带答案/解析）” → 回来勾选。理综卷认准标题里的科目。文件直接发到飞书群「忆秦娥」，不要打包。</div>
+<div id="bar"></div><div id="list"></div>
+<script>
+const ROWS=[{"n": 1, "title": "2022 海淀 二模 化学", "need": "整卷（现有只有选择题汇编）", "kw": "海淀区 2022 高三 二模 化学"}, {"n": 2, "title": "2022 海淀 二模 英语", "need": "整卷（之前收到的是 2021 D 篇讲义）", "kw": "海淀区 2022 高三 二模 英语"}, {"n": 3, "title": "2022 海淀 二模 语文", "need": "整卷（现有只有作文材料）", "kw": "海淀区 2022 高三 二模 语文"}, {"n": 12, "title": "2020 海淀 二模 物理", "need": "原卷（现有是“6 月二模反馈题”）", "kw": "海淀区 2020 高三 二模 物理"}, {"n": 15, "title": "2019 西城 二模 理综·化学", "need": "化学部分（生物已收到）", "kw": "西城区 2019 高三 二模 化学"}, {"n": 18, "title": "2018 西城 二模 理综·化学", "need": "化学部分（生物已收到）", "kw": "西城区 2018 高三 二模 化学"}, {"n": 23, "title": "2017 西城 二模 理综", "need": "生物、化学两科", "kw": "西城区 2017 高三 二模 理综"}], KEY='xkw-redo';
+const done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
+const list=document.getElementById('list'),bar=document.getElementById('bar');
+function draw(){bar.textContent='已完成 '+done.size+' / '+ROWS.length;
+ list.innerHTML='';for(const r of ROWS){const d=document.createElement('div');d.className='row'+(done.has(r.n)?' done':'');
+ const c=document.createElement('input');c.type='checkbox';c.checked=done.has(r.n);
+ c.onchange=()=>{c.checked?done.add(r.n):done.delete(r.n);localStorage.setItem(KEY,JSON.stringify([...done]));draw()};
+ const a=document.createElement('a');a.target='_blank';a.rel='noopener';
+ a.href='https://search.zxxk.com/doc/area110000/?kw='+encodeURIComponent(r.kw);a.textContent=r.title;
+ const s=document.createElement('span');s.className='need';s.textContent='要：'+r.need;a.append(s);
+ const n=document.createElement('span');n.className='n';n.textContent=r.n;d.append(n,a,c);list.append(d)}}
+draw();
+</script></body></html>
