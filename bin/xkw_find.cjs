@@ -3,6 +3,7 @@
 // query per missing row of lab/xkw3.html, result titles matched on district + year + round + subject; zxxk.com/soft
 // pages become the row's direct link, free mirrors (gaokzx, jingyou, ...) are kept as alternatives.
 //   CHROMIUM=... node bin/xkw_find.cjs [--from N --to M] [--refine]   -> lab/xkw3-links.json (merged, re-runnable)
+//   --engine so: query so.com (360) instead of cn.bing (bing answered c16 with empty pages 12-04)
 //   --refine: only rows with no zxxk soft page yet, zxxk-title-worded + site: queries, keeps earlier alt links
 const fs = require('fs'), path = require('path');
 const {chromium} = require(process.env.PLAYWRIGHT_CORE || '/tmp/node_modules/playwright-core');
@@ -51,6 +52,7 @@ function queries(r) {
   return [...alt.map(a => `site:zxxk.com/soft 北京市${w.dist} ${a}`), ...alt.map(a => `精品解析 北京市${w.dist}${a}`)];
 }
 const REFINE = process.argv.includes('--refine');
+const ENGINE = (process.argv.indexOf('--engine') > 0 ? process.argv[process.argv.indexOf('--engine') + 1] : 'bing');
 (async () => {
   const db = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {rows: {}};
   const b = await chromium.launch({executablePath: process.env.CHROMIUM});
@@ -64,9 +66,22 @@ const REFINE = process.argv.includes('--refine');
       rec.q.push(q);
       for (let k = 0; k < 3; k++) try {
         await p.waitForTimeout(4000 + 4000 * k + Math.random() * 3000);   // MEASURED: back-to-back queries -> ERR_CONNECTION_CLOSED after ~90
-        await p.goto('https://cn.bing.com/search?q=' + encodeURIComponent(q), {waitUntil: 'domcontentloaded', timeout: 45000});
-        await p.waitForTimeout(2500);
-        const hits = await p.$$eval('#b_results h2 a', as => as.map(a => [a.textContent.trim(), a.href]));
+        let hits;
+        if (ENGINE === 'so') {   // 12-04 16:18Z: cn.bing returns an empty page to c16 now; so.com (360) answers, links are /link?m= redirects
+          await p.goto('https://www.so.com/s?q=' + encodeURIComponent(q), {waitUntil: 'domcontentloaded', timeout: 45000});
+          await p.waitForTimeout(2500);
+          hits = await p.$$eval('h3 a', as => as.map(a => [a.textContent.trim(), a.getAttribute('data-mdurl') || a.href]));
+          for (const h of hits) if (/so\.com\/link/.test(h[1])) try {
+            const rs = await p.context().request.get(h[1], {maxRedirects: 0, timeout: 15000});
+            let loc = rs.headers()['location'] || '';
+            if (!loc) { const m = (await rs.text()).match(/URL='([^']+)'|location\.replace\("([^"]+)"\)/); loc = m ? (m[1] || m[2]) : ''; }
+            if (loc) h[1] = loc;
+          } catch (e) { /* keep the redirect */ }
+        } else {
+          await p.goto('https://cn.bing.com/search?q=' + encodeURIComponent(q), {waitUntil: 'domcontentloaded', timeout: 45000});
+          await p.waitForTimeout(2500);
+          hits = await p.$$eval('#b_results h2 a', as => as.map(a => [a.textContent.trim(), a.href]));
+        }
         for (const [t, u] of hits) {
           const sc = score(t, r); if (!sc) continue;
           const m = u.match(/zxxk\.com\/soft\/(\d+)/);
