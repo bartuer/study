@@ -2,7 +2,8 @@
 // zxxk itself answers 405 to every fleet box (Aliyun WAF), so search engines are the only window: one headless Bing
 // query per missing row of lab/xkw3.html, result titles matched on district + year + round + subject; zxxk.com/soft
 // pages become the row's direct link, free mirrors (gaokzx, jingyou, ...) are kept as alternatives.
-//   CHROMIUM=... node bin/xkw_find.cjs [--from N --to M]      -> lab/xkw3-links.json (merged, re-runnable)
+//   CHROMIUM=... node bin/xkw_find.cjs [--from N --to M] [--refine]   -> lab/xkw3-links.json (merged, re-runnable)
+//   --refine: only rows with no zxxk soft page yet, zxxk-title-worded + site: queries, keeps earlier alt links
 const fs = require('fs'), path = require('path');
 const {chromium} = require(process.env.PLAYWRIGHT_CORE || '/tmp/node_modules/playwright-core');
 const LAB = path.join(__dirname, '..', 'lab'), OUT = path.join(LAB, 'xkw3-links.json');
@@ -39,15 +40,26 @@ function score(t, r) {
 function queries(r) {
   const w = want(r), s = w.lz ? '理综' + (w.subs.length === 1 ? w.subs[0] : '') : w.subs.join('');
   const qm = r.rnd === '期末' ? `${w.y - 1}-${w.y}学年高三上学期期末` : `${w.y}届高三${r.rnd}`;
-  return [`学科网 精品解析 北京市${w.dist}${qm}${s}试题`, `zxxk 北京市${w.dist}${qm} ${s}`];
+  const base = [`学科网 精品解析 北京市${w.dist}${qm}${s}试题`, `zxxk 北京市${w.dist}${qm} ${s}`];
+  if (!REFINE) return base;
+  // owner 12-04 01:02Z 'the new download list must have direct links' (translated): rows with no zxxk soft page get
+  // site-restricted variants in zxxk's own title wording (yimo = second-semester midterm / April, qimo = first-semester final, lizong split by subject)
+  const subj = w.lz ? (w.subs.length === 1 ? w.subs[0] : '理综') : w.subs.join('');
+  const alt = r.rnd === '期末' ? [`${w.y - 1}-${w.y}学年第一学期期末 高三${subj}`, `${w.y}届高三上学期期末${subj}`]
+            : r.rnd === '一模' ? [`${w.y - 1}-${w.y}学年第二学期期中练习 高三${subj}`, `${w.y}届高三4月一模${subj}`, `${w.y}届高三一模${subj}`]
+            : [`${w.y}届高三二模${subj}`, `${w.y - 1}-${w.y}学年第二学期期末练习 高三${subj}`];
+  return [...alt.map(a => `site:zxxk.com/soft 北京市${w.dist} ${a}`), ...alt.map(a => `精品解析 北京市${w.dist}${a}`)];
 }
+const REFINE = process.argv.includes('--refine');
 (async () => {
   const db = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {rows: {}};
   const b = await chromium.launch({executablePath: process.env.CHROMIUM});
   const p = await b.newPage({userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', locale: 'zh-CN'});
   for (const r of ROWS) {
     if (r.n < FROM || r.n > TO) continue;
-    const rec = {soft: [], alt: [], q: []};
+    const prev = (db.rows || {})[r.n];
+    if (REFINE && prev && prev.soft && prev.soft.length) continue;
+    const rec = REFINE && prev ? {soft: [], alt: prev.alt || [], q: prev.q || []} : {soft: [], alt: [], q: []};
     for (const q of queries(r)) {
       rec.q.push(q);
       for (let k = 0; k < 3; k++) try {
