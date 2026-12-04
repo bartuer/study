@@ -28,6 +28,42 @@ HW2TEX_URL = os.environ.get("HW2TEX_URL", "http://127.0.0.1:8089/hw2tex")
 HW2TEX_MAX = 8 * 1024 * 1024
 
 
+
+# owner 12-04 15:27Z 'the table at the top of the page has not been updated' (translated): the shared c16 kb checkout is
+# never pulled (MEASURED 45 commits behind origin, 24 dirty files), so /xkw-status read stale item files.  Count from
+# origin/main instead: `git fetch` at most once a minute, then `git cat-file --batch` over the items/*.jsonl blobs of
+# origin/main, cached by blob sha (~50 ms warm).  The working tree is the fallback when git fails.
+_KBC = {"t": 0.0, "lines": {}, "tree": None}
+
+
+def _kb_origin_counts(kb):
+    import subprocess
+    import time
+    try:
+        now = time.time()
+        if now - _KBC["t"] > 60:
+            _KBC["t"] = now
+            subprocess.run(["git", "-C", str(kb), "fetch", "-q", "origin", "main"], timeout=20, capture_output=True)
+        ls = subprocess.run(["git", "-C", str(kb), "ls-tree", "-r", "origin/main", "--", "chinese/items", "english/items",
+                             "math/items", "physics/items", "chemtry/items", "biology/items"],
+                            capture_output=True, text=True, timeout=20, check=True).stdout
+        rows = [(ln.split()[2], ln.split("\t", 1)[1]) for ln in ls.splitlines() if ln.endswith(".jsonl")]
+        miss = [sha for sha, _ in rows if sha not in _KBC["lines"]]
+        if miss:
+            p = subprocess.run(["git", "-C", str(kb), "cat-file", "--batch"], input=("\n".join(miss) + "\n").encode(),
+                               capture_output=True, timeout=60, check=True).stdout
+            i = 0
+            while i < len(p):
+                j = p.index(b"\n", i)
+                sha, _, size = p[i:j].decode().split()
+                body = p[j + 1:j + 1 + int(size)]
+                _KBC["lines"][sha] = sum(1 for x in body.split(b"\n") if x.strip())
+                i = j + 1 + int(size) + 1
+        return {path: _KBC["lines"].get(sha, 0) for sha, path in rows}
+    except Exception:
+        return None
+
+
 class Handler(SimpleHTTPRequestHandler):
     # LDraw scenes (lab/lego/*.mpd, owner 11-30 04:30Z/06:06Z LEGO scenes) are plain text: serve them as text so they gzip
     # (band.mpd 694 KB -> 118 KB); Python's default maps .mpd to application/dash+xml (MPEG-DASH), which is not gzipped.
@@ -108,14 +144,19 @@ class Handler(SimpleHTTPRequestHandler):
         q = parse_qs(urlsplit(self.path).query)
         keys = [k for k in q.get("k", [""])[0].split(",") if re.match(r"^[a-z]{4,8}:(hd|xc)-(em|ym|qm)-20\d\d$", k)][:400]
         kb = Path(__file__).resolve().parents[1] / "kb"
+        counts = _kb_origin_counts(kb)
         out = {}
         for k in keys:
             subj, base = k.split(":")
             n = 0
             for sid in (base, base + "-li", base + "-wen"):
-                f = kb / subj / "items" / (sid + ".jsonl")
-                if f.exists():
-                    n += sum(1 for line in f.open() if line.strip())
+                rel = f"{subj}/items/{sid}.jsonl"
+                if counts is not None:
+                    n += counts.get(rel, 0)
+                else:
+                    f = kb / rel
+                    if f.exists():
+                        n += sum(1 for line in f.open() if line.strip())
             out[k] = n
         body = json.dumps({"items": out}).encode()
         self.send_response(200)
