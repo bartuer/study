@@ -53,7 +53,7 @@ u.n { text-decoration: underline dotted var(--accent); text-underline-offset: .2
 </style>
 <div id="page"><div id="inner">
 <h1 id="title"></h1><div class="by" id="by"></div>
-<div class="hint">点句子从那里读 · 左右滑 换句 · 点下划线词看注释 · 底部 <b>原文/译文</b> 切换现代汉语</div>
+<div class="hint">点句子从那里读 · 左右滑 换句 · 点下划线词看注释</div>
 <div id="text"></div>
 <p class="src" id="src"></p><p id="status" role="status"></p>
 </div></div>
@@ -62,7 +62,6 @@ u.n { text-decoration: underline dotted var(--accent); text-underline-offset: .2
   <button class="lk" id="stop" aria-label="从头开始"><i class="i i-list-restart"></i></button>
   <button class="lk" id="follow" aria-label="跟读（每句后停顿）" aria-pressed="false"><i class="i i-mic"></i></button>
   <button class="lk" id="play" aria-label="朗读"><i class="i i-play"></i></button><button class="lk" id="pause" hidden aria-label="暂停"><i class="i i-pause"></i></button>
-  <button class="lk" id="yi" aria-label="译文（现代汉语）" aria-pressed="false"><i class="i i-languages"></i><span class="val" id="yiV">原文</span></button>
   <button class="lk" id="rate" aria-label="语速"><i class="i i-gauge"></i><span class="val" id="rateV">1.0×</span></button>
 </div>
 <script src="clip.js"></script>
@@ -70,7 +69,6 @@ u.n { text-decoration: underline dotted var(--accent); text-underline-offset: .2
 "use strict";
 const $ = id => document.getElementById(id);
 let FOLLOWING = false, RATE = 1, swiped = -1e9; const FOLLOW = () => FOLLOWING;
-let YI = new URLSearchParams(location.search).get("yi") === "1";
 let D, S = [], at = 0, playing = false, token = 0, t0 = 0, srcs = [];
 const status = t => { $("status").textContent = t; };
 function noteHtml(s, notes) {                          // underline note words (longest first), escape the rest
@@ -81,20 +79,18 @@ function noteHtml(s, notes) {                          // underline note words (
 }
 async function load() {
   const id = new URLSearchParams(location.search).get("id") || "guoqinlun";
-  D = D || await (await fetch(`bank/${id}.json`)).json();
-  if (!D.yi) YI = false; $("yi").hidden = !D.yi; $("yiV").textContent = YI ? "译文" : "原文"; $("yi").classList.toggle("on", YI); $("yi").setAttribute("aria-pressed", YI);
-  $("title").textContent = D.title; $("by").textContent = D.author; $("src").textContent = (D.source || "") + (YI && D.yi_src ? "；" + D.yi_src : "");
+  D = await (await fetch(`bank/${id}.json`)).json();
+  $("title").textContent = D.title; $("by").textContent = D.author; $("src").textContent = D.source || "";
   S = [D.title.replace(/[（(].*$/, "") + "。" + D.author.replace(" · ", "，") + "。"];   // the spoken heading = first clip
   const head = "过秦论。西汉，贾谊。"; if (D.title.startsWith("过秦论")) S[0] = head;
-  if (YI) S[0] = "现代汉语译文。";
-  $("text").replaceChildren(...(YI ? D.yi : D.paras).map(p => { const el = document.createElement("p"); el.className = "para";
+  $("text").replaceChildren(...D.paras.map(p => { const el = document.createElement("p"); el.className = "para";
     for (const s of p) { const sp = document.createElement("span"); sp.className = "s"; sp.dataset.i = S.length; S.push(s);
-      sp.innerHTML = YI ? s.replace(/&/g, "&amp;").replace(/</g, "&lt;") : noteHtml(s, D.notes || {}); el.append(sp); } return el; }));
+      sp.innerHTML = noteHtml(s, D.notes || {}); el.append(sp); } return el; }));
   document.querySelectorAll(".s").forEach(sp => sp.onclick = e => { if (e.target.classList.contains("n") || performance.now() - swiped < 400) return; stop(); at = +sp.dataset.i; play(); });
   document.querySelectorAll("u.n").forEach(u => u.onclick = e => { e.stopPropagation(); const n = $("note"); n.textContent = `${u.dataset.k}：${D.notes[u.dataset.k]}`;
     n.hidden = false; clearTimeout(n.t); n.t = setTimeout(() => n.hidden = true, 4000); });
   const have = (await Promise.all(S.map(s => window.clip ? clip.has(s) : false))).filter(Boolean).length;
-  status(`共 ${S.length - 1} 句；${have === S.length ? "全部" : have + "/" + S.length + " 句"}为预先合成的人声`);
+  status(`共 ${S.length - 1} 句；${have === S.length ? "全部" : have + "/" + S.length + " 句"}为自然人声（阿里云 longanhuan，c16 预先合成）`);
   window.__ready = { sentences: S.length, clips: have };
 }
 function mark(show) { document.querySelectorAll(".s").forEach(sp => { const i = +sp.dataset.i; sp.classList.toggle("cur", i === at && (playing || show)); sp.classList.toggle("done", i < at); });
@@ -127,11 +123,6 @@ $("pause").onclick = () => stop();
 $("stop").onclick = () => { const was = playing; stop(); at = 0; mark(); $("page").scrollTo({ top: 0, behavior: "smooth" }); if (was) play(); };
 $("follow").onclick = () => { FOLLOWING = !FOLLOWING; $("follow").classList.toggle("on", FOLLOWING); $("follow").setAttribute("aria-pressed", FOLLOWING);
   status(FOLLOWING ? "跟读：每句读完停一下，请跟着读" : ""); };
-// owner 12-04 22:25Z (translated): "translate this into modern Chinese and read it aloud too" -> 译文 mode: the same page
-// shows and reads D.yi (one modern-Chinese sentence per original sentence, same paragraphing); ?yi=1 opens in it.
-// Clips: Kokoro zf_002 on c16 (the Aliyun token plan answered 429 quota-exhausted until 12-29 16:00Z).
-$("yi").onclick = () => { stop(); YI = !YI; at = 0; const u = new URL(location); YI ? u.searchParams.set("yi", "1") : u.searchParams.delete("yi"); history.replaceState(null, "", u);
-  load().then(() => mark()); $("page").scrollTo({ top: 0 }); };
 const RATES = [0.8, 0.9, 1, 1.1];
 $("rate").onclick = () => { RATE = RATES[(RATES.indexOf(RATE) + 1) % RATES.length]; $("rateV").textContent = RATE.toFixed(1) + "×"; };
 // one hand: swipe the text left = next sentence, right = previous (keeps playing if it was)
