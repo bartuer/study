@@ -49,6 +49,10 @@ u.n { text-decoration: underline dotted var(--accent); text-underline-offset: .2
 .bar .val { font-size: .7rem; color: var(--mute); margin-left: .1rem; font-variant-numeric: tabular-nums; }
 #note { position: fixed; left: 50%; bottom: calc(4rem + env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: 90vw; padding: .45rem .8rem;
   border-radius: .6rem; background: #1d1d1fee; color: #fff; font: 15px/1.5 system-ui; z-index: 3; }
+/* owner 12-04 22:25Z (translated) 'translate this into modern Chinese and read it aloud too': 译 cycles 原文 -> 译文 -> 对照;
+   in 对照 every sentence is followed by its translation (smaller, grey) and the reading voices both. */
+.tr { display: block; text-indent: 0; font: .82em/1.75 system-ui, sans-serif; color: var(--mute); margin: .1rem 0 .45rem; }
+body.m-tr .s { font: .9em/1.9 system-ui, sans-serif; }
 [hidden] { display: none !important; }
 </style>
 <div id="page"><div id="inner">
@@ -62,6 +66,7 @@ u.n { text-decoration: underline dotted var(--accent); text-underline-offset: .2
   <button class="lk" id="stop" aria-label="从头开始"><i class="i i-list-restart"></i></button>
   <button class="lk" id="follow" aria-label="跟读（每句后停顿）" aria-pressed="false"><i class="i i-mic"></i></button>
   <button class="lk" id="play" aria-label="朗读"><i class="i i-play"></i></button><button class="lk" id="pause" hidden aria-label="暂停"><i class="i i-pause"></i></button>
+  <button class="lk" id="mode" aria-label="原文 / 译文 / 对照"><i class="i i-languages"></i><span class="val" id="modeV">原文</span></button>
   <button class="lk" id="rate" aria-label="语速"><i class="i i-gauge"></i><span class="val" id="rateV">1.0×</span></button>
 </div>
 <script src="clip.js"></script>
@@ -77,20 +82,30 @@ function noteHtml(s, notes) {                          // underline note words (
     if (k) { out += `<u class="n" data-k="${k}">${k}</u>`; i += k.length; } else { out += s[i].replace(/&/g, "&amp;").replace(/</g, "&lt;"); i++; } }
   return out;
 }
+// MODE 0 原文 (the classical text, owner's voice), 1 译文 (modern Chinese only), 2 对照 (each sentence then its translation).
+let MODE = 0; const MODES = ["原文", "译文", "对照"];
+function render() {
+  const heads = ["过秦论。西汉，贾谊。", "过秦论，现代汉语译文。", "过秦论。西汉，贾谊。"];
+  S = [D.title.startsWith("过秦论") ? heads[MODE] : D.title.replace(/[（(].*$/, "") + "。" + D.author.replace(" · ", "，") + "。"];
+  document.body.classList.toggle("m-tr", MODE === 1);
+  $("text").replaceChildren(...D.paras.map((p, pi) => { const el = document.createElement("p"); el.className = "para";
+    p.forEach((s, si) => { const t = D.trans?.[pi]?.[si] || "";
+      if (MODE !== 1) { const sp = document.createElement("span"); sp.className = "s"; sp.dataset.i = S.length; S.push(s); sp.innerHTML = noteHtml(s, D.notes || {}); el.append(sp); }
+      if (MODE !== 0 && t) { const sp = document.createElement("span"); sp.className = "s" + (MODE === 2 ? " tr" : ""); sp.dataset.i = S.length; S.push(t); sp.textContent = t; el.append(sp); } });
+    return el; }));
+  document.querySelectorAll(".s").forEach(sp => sp.onclick = e => { if (e.target.classList.contains("n") || performance.now() - swiped < 400) return; stop(); at = +sp.dataset.i; play(); });
+  document.querySelectorAll("u.n").forEach(u => u.onclick = e => { e.stopPropagation(); const n = $("note"); n.textContent = `${u.dataset.k}：${D.notes[u.dataset.k]}`;
+    n.hidden = false; clearTimeout(n.t); n.t = setTimeout(() => n.hidden = true, 4000); });
+  if (D.trans_source) $("src").textContent = (D.source || "") + (MODE ? "；" + D.trans_source : "");
+}
 async function load() {
   const id = new URLSearchParams(location.search).get("id") || "guoqinlun";
   D = await (await fetch(`bank/${id}.json`)).json();
   $("title").textContent = D.title; $("by").textContent = D.author; $("src").textContent = D.source || "";
-  S = [D.title.replace(/[（(].*$/, "") + "。" + D.author.replace(" · ", "，") + "。"];   // the spoken heading = first clip
-  const head = "过秦论。西汉，贾谊。"; if (D.title.startsWith("过秦论")) S[0] = head;
-  $("text").replaceChildren(...D.paras.map(p => { const el = document.createElement("p"); el.className = "para";
-    for (const s of p) { const sp = document.createElement("span"); sp.className = "s"; sp.dataset.i = S.length; S.push(s);
-      sp.innerHTML = noteHtml(s, D.notes || {}); el.append(sp); } return el; }));
-  document.querySelectorAll(".s").forEach(sp => sp.onclick = e => { if (e.target.classList.contains("n") || performance.now() - swiped < 400) return; stop(); at = +sp.dataset.i; play(); });
-  document.querySelectorAll("u.n").forEach(u => u.onclick = e => { e.stopPropagation(); const n = $("note"); n.textContent = `${u.dataset.k}：${D.notes[u.dataset.k]}`;
-    n.hidden = false; clearTimeout(n.t); n.t = setTimeout(() => n.hidden = true, 4000); });
+  if (!D.trans) $("mode").hidden = true;
+  render();
   const have = (await Promise.all(S.map(s => window.clip ? clip.has(s) : false))).filter(Boolean).length;
-  status(`共 ${S.length - 1} 句；${have === S.length ? "全部" : have + "/" + S.length + " 句"}为自然人声（阿里云 longanhuan，c16 预先合成）`);
+  status(`共 ${S.length - 1} 句；${have === S.length ? "全部" : have + "/" + S.length + " 句"}已预先合成（原文：阿里云 longanhuan；译文：本地 Kokoro）`);
   window.__ready = { sentences: S.length, clips: have };
 }
 function mark(show) { document.querySelectorAll(".s").forEach(sp => { const i = +sp.dataset.i; sp.classList.toggle("cur", i === at && (playing || show)); sp.classList.toggle("done", i < at); });
@@ -123,6 +138,8 @@ $("pause").onclick = () => stop();
 $("stop").onclick = () => { const was = playing; stop(); at = 0; mark(); $("page").scrollTo({ top: 0, behavior: "smooth" }); if (was) play(); };
 $("follow").onclick = () => { FOLLOWING = !FOLLOWING; $("follow").classList.toggle("on", FOLLOWING); $("follow").setAttribute("aria-pressed", FOLLOWING);
   status(FOLLOWING ? "跟读：每句读完停一下，请跟着读" : ""); };
+$("mode").onclick = () => { const was = playing; stop(); MODE = (MODE + 1) % 3; $("modeV").textContent = MODES[MODE]; at = 0; render(); mark(); $("page").scrollTo({ top: 0 });
+  status(["原文朗读", "现代汉语译文朗读", "对照：每句原文后读译文"][MODE]); if (was) play(); };
 const RATES = [0.8, 0.9, 1, 1.1];
 $("rate").onclick = () => { RATE = RATES[(RATES.indexOf(RATE) + 1) % RATES.length]; $("rateV").textContent = RATE.toFixed(1) + "×"; };
 // one hand: swipe the text left = next sentence, right = previous (keeps playing if it was)
