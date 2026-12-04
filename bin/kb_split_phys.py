@@ -20,6 +20,7 @@ Physics specifics:
 - Formulas: inline LaTeX $...$; units upright (\\mathrm{m/s}), vectors \\vec{}; MathJax 3.2.2 core only.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -32,6 +33,11 @@ C.SUBJ_EN = "physics"
 C.NO_KEY = set()
 C.KEYS = {"bjgk-2016": "bjgk-2016-key", "bjgk-2019": "bjgk-2019-key", "bjgk-2020": "bjgk-2020-key",
           "bjgk-2022": "bjgk-2022-key"}
+# any Phase M mock source with a registered "<id>-key" sources row uses it as its separate key (xc-qm-2019, 2026-12-04)
+for _l in (S.KB / "physics" / "sources.jsonl").read_text().splitlines():
+    _id = json.loads(_l)["id"] if _l.strip() else ""
+    if _id.endswith("-key") and re.match(r"^(hd|xc)-(ym|em|qm)-\d{4}$", _id[:-4]):
+        C.KEYS.setdefault(_id[:-4], _id)
 C.PAPERS = [f"bjgk-{y}" for y in range(2016, 2026)]
 C.BOOKS = [f"tb-{e}-{b}" for e in ("pep", "jk") for b in ("bx1", "bx2", "bx3", "xb1", "xb2", "xb3")]
 C.PHOTO_PAGES = {}
