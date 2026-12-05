@@ -5,7 +5,7 @@ h1{font-size:20px;margin:4px 0}.hint{color:#555;font-size:14px;margin:4px 0 10px
 .row{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #eee}
 .row.done{opacity:.4}.row.done a{text-decoration:line-through}
 .n{width:28px;color:#888}a{color:#0a5ad4;text-decoration:none}a.hit{font-weight:600}.sub{font-size:13px;color:#666;margin-top:3px}.sub a{color:#0a5ad4}
-input{width:26px;height:26px}#cov{border-collapse:collapse;font-size:14px;margin:4px 0 10px}#cov td,#cov th{border:1px solid #ddd;padding:3px 7px;text-align:center}#bar{position:sticky;top:0;background:#fff;padding:6px 0;font-weight:600}
+input{width:26px;height:26px}a.free{color:#0a7a2f;font-weight:600}#cov{border-collapse:collapse;font-size:14px;margin:4px 0 10px}#cov td,#cov th{border:1px solid #ddd;padding:3px 7px;text-align:center}#bar{position:sticky;top:0;background:#fff;padding:6px 0;font-weight:600}
 .row.kb{opacity:.35;background:#f4f4f4}.row.kb a{text-decoration:line-through;color:#666}</style></head><body>
 <h1>模拟卷补齐清单（海淀/西城 2016–2025，二模→一模→期末）</h1><div id="head" class="hint" style="font-weight:600;color:#222"></div>
 <div class="hint">按 二模 → 一模 → 期末、2025 → 2016 排序，这张清单是 12 月 3 日列出的当时还缺的 87 份卷子（2016–2019 理综是一份卷，括号里是当时缺的科目）；之后入库的会变灰划线（位置不变）。下表和这一行都是打开页面时按题库实时统计的。<br>一模搜“学年 高三下学期”、期末搜“学年 高三上学期 期末”（学科网的分类）。每行都能直接点：粗体 = 已找到学科网这份卷子的直达页（✓ 后面是页面标题，核对一下再付费）；其余行直达学科网该科“区+年份+一模/二模/期末”的分类列表，在列表里点“精品解析”那份。下载好的文件直接发到飞书群「忆秦娥」。勾选只存在这台设备的浏览器里。</div><table id="cov"></table>
@@ -41,8 +41,11 @@ function draw(){bar.textContent='本清单 87 份：已入库 '+INKB.size+' · �
  const a=document.createElement('a');a.target='_blank';a.rel='noopener';const L=(LINKS[r.n]||{}),sf=(L.soft||[])[0];
  const cs=catSubs(r);a.href=sf?sf.u:titleUrl(r);a.textContent=r.subj+' · '+r.dist+' '+r.rnd+' '+r.year;if(sf){a.title=sf.t;a.className='hit'}
  const x=document.createElement('div');x.className='sub';
+ // owner 12-05 02:22Z (translated) 'keep digging for the links search cannot find': alt entries with .free = a verified free
+ // download (file fetched from c16 and checked: right paper, questions + answers) -> one green line on top of the row
+ const fr=(L.alt||[]).filter(o=>o.free);for(const o of fr){const t=document.createElement('a');t.href=o.u;t.target='_blank';t.className='free';t.textContent='⬇ '+o.t;x.append(t,document.createElement('br'))}
  if(sf){const t=document.createElement('div');t.textContent='✓ '+sf.t;x.append(t)}
- const more=[...(L.soft||[]).slice(1,3).map(o=>['学科网',o]),...(L.alt||[]).slice(0,2).map(o=>[new URL(o.u).hostname.replace(/^www\./,''),o])];
+ const more=[...(L.soft||[]).slice(1,3).map(o=>['学科网',o]),...(L.alt||[]).filter(o=>!o.free).slice(0,2).map(o=>[new URL(o.u).hostname.replace(/^www\./,''),o])];
  if(!sf&&r.title){const t=document.createElement('div');t.textContent='→ 学科网搜索“'+r.title+'”，在结果里选“精品解析”';x.append(t);const m=document.createElement('a');m.href=catUrl(r,cs[0]);m.target='_blank';m.textContent='分类页';x.append(m,' · ')}
  if(!sf){const t=document.createElement('div');t.textContent='→ 学科网按标题搜：“'+zxTitle(r)+'”，选标题带“精品解析”的那份';x.append(t);for(const s of cs.slice(1)){const m=document.createElement('a');m.href=titleUrl(r,s);m.target='_blank';m.textContent=s+'：按标题搜';x.append(m,' · ')}{const m=document.createElement('a');m.href=catUrl(r,cs[0]);m.target='_blank';m.textContent='备用：'+(r.rnd==='一模'?'期中':r.rnd)+'分类页';x.append(m,' · ')}for(const s of cs.slice(1)){const m=document.createElement('a');m.href=catUrl(r,s);m.target='_blank';m.textContent=s+'分类页';x.append(m,' · ')}}
  const q=document.createElement('a');q.href=zxUrl(r);q.target='_blank';q.textContent='关键词搜索';x.append(q);
