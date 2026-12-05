@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<script src="boot.js"></script>
+<title>地理空间索引 · 动画讲解</title>
+<!-- share:begin (bin/pageicons.py; owner 11-30 02:02Z: a one-character icon per page for WeChat link cards) -->
+<meta property="og:title" content="地理空间索引 · 动画讲解">
+<meta property="og:description" content="地理空间索引动画讲解：电子围栏、地理哈希、S2 覆盖、射线法与 Doris 索引，配语音和公式">
+<meta property="og:image" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/icon/geo.png">
+<meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
+<meta property="og:url" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/geo.html">
+<meta property="og:type" content="website">
+<meta name="description" content="地理空间索引动画讲解：电子围栏、地理哈希、S2 覆盖、射线法与 Doris 索引，配语音和公式">
+<link rel="icon" type="image/png" href="icon/geo-180.png">
+<link rel="apple-touch-icon" href="icon/geo-180.png">
+<!-- share:end -->
+<!-- owner 2026-12-05T11:34Z (Lark group oc_08aad, translated): "combine our geo index engine (C++, the doris commits on
+     GitHub) with the study example that explains a solid-geometry problem with voice and LaTeX: use WebGL as the render
+     engine, render formulas and key code (syntax highlighted), voice in step with the animation, real map data and
+     geometry to demonstrate the core algorithms; explain everything this group discussed about geo indexing; send the
+     link, it must play in Feishu or a browser, and make a WeChat share icon".  Data: lab/geo/data.json from
+     bin/geo_lesson.py (DataV GeoAtlas Beijing districts, Natural Earth land, s2sphere covering -- every number shown is
+     computed there).  Steps + narration: lab/geo-steps.js.  three.js 0.170 (vendored), MathJax 3 (vendored), clips via
+     lab/clip.js (prerendered on c16). -->
+<link rel="stylesheet" href="icons.css">
+<style>
+:root { color-scheme: light dark; }
+html, body { margin: 0; height: 100%; font: 17px system-ui; }
+#wrap { display: grid; grid-template-rows: auto 1fr auto; height: 100%; max-width: 80rem; margin: 0 auto; }
+header { padding: .35rem .8rem; display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+h1 { font-size: 1.1rem; margin: .1rem 0; } #ttl { font-size: .95rem; opacity: .8; }
+#view { position: relative; min-height: 0; overflow: hidden; } canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.lbl { position: absolute; font: 600 14px system-ui; pointer-events: none; transform: translate(-50%, -50%); white-space: nowrap;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; color: #111; }
+.lbl.big { font-size: 17px; color: #b91c1c; }
+footer { padding: .35rem .8rem .6rem; } #sub { min-height: 3em; font-size: 1rem; line-height: 1.5; text-align: center; font-weight: 500; touch-action: pan-y; }
+.row { display: flex; gap: .1rem; flex-wrap: wrap; align-items: center; justify-content: center; }
+#step { font-size: .85rem; opacity: .7; margin-left: .3rem; } #hint { font-size: .7rem; opacity: .55; text-align: center; }
+#pane { position: absolute; top: .5rem; right: .5rem; width: min(46%, 30rem); max-height: calc(100% - 1rem); overflow: auto;
+  padding: .5rem .75rem; border-radius: .8rem; background: rgba(255,255,255,.72); color: #111; font-size: .95rem; line-height: 1.4;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 2px 14px #0002; }
+#pane .hd { display: flex; align-items: center; justify-content: space-between; gap: .5rem; } #pane h3 { margin: 0; font-size: .9rem; opacity: .75; }
+#pane .ln { margin: .2rem 0; overflow-x: auto; overflow-y: hidden; } #pane.min .body { display: none; } #pane .tog { min-width: 2rem; min-height: 2rem; padding: 0; flex: none; }
+pre.code { margin: .4rem 0 0; padding: .45rem .55rem; border-radius: .5rem; background: #0f172a; color: #e2e8f0; font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace;
+  overflow-x: auto; white-space: pre; }
+.k { color: #f472b6; } .s { color: #a3e635; } .c { color: #94a3b8; font-style: italic; } .n { color: #fbbf24; } .f { color: #60a5fa; } .t { color: #2dd4bf; }
+#legend { position: absolute; left: .5rem; bottom: .5rem; font-size: .75rem; background: rgba(255,255,255,.75); color: #111; padding: .25rem .5rem; border-radius: .5rem; }
+#legend span { display: inline-block; width: .8rem; height: .8rem; border-radius: .2rem; vertical-align: -2px; margin: 0 .2rem 0 .5rem; }
+#legend span:first-child { margin-left: 0; }
+@media (max-width: 640px) { #pane { width: auto; left: .5rem; max-height: 34%; font-size: .8rem; padding: .35rem .55rem; } #pane .ln { margin: .1rem 0; } }
+summary { font-size: .8rem; opacity: .75; cursor: pointer; margin-top: .3rem; }
+@media (prefers-color-scheme: dark) { #pane, #legend { background: rgba(20,24,36,.7); color: #eee; } .lbl { color: #eee; text-shadow: 0 0 3px #000, 0 0 3px #000; } }
+[hidden] { display: none !important; }
+</style>
+<div id="wrap">
+<header><h1>地理空间索引 · 动画讲解</h1><span id="ttl"></span></header>
+<div id="view"><canvas id="cv"></canvas><div id="legend" hidden></div>
+<div id="pane"><div class="hd"><h3 id="ptitle"></h3><button class="lk tog" id="tog" aria-label="收起"><i class="i i-panel-top-close"></i></button></div><div class="body" id="pbody"></div></div></div>
+<footer>
+<div id="sub"></div>
+<div class="row"><button class="lk" id="prev" aria-label="上一步"><i class="i i-chevron-left"></i></button><button class="lk" id="play" aria-label="播放讲解"><i class="i i-play"></i></button><button class="lk" id="pause" hidden aria-label="暂停"><i class="i i-pause"></i></button><button class="lk" id="next" aria-label="下一步"><i class="i i-chevron-right"></i></button>
+<button class="lk" id="reset" aria-label="视角复位"><i class="i i-locate"></i></button><span id="step"></span></div>
+<div id="hint">拖动平移/旋转 · 双指缩放 · 点画面 播放/暂停 · 字幕左右滑 换步</div>
+</footer></div>
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, svg: { fontCache: "global" }, startup: { typeset: false } };</script>
+<script src="./vendor/mathjax@3.2.2/tex-svg.js" async></script>
+<script src="clip.js"></script>
+<script src="geo-steps.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "./vendor/three@0.170.0/OrbitControls.js";
+const $ = id => document.getElementById(id), STEPS = window.GEO_STEPS;
+const D = await (await fetch("geo/data.json")).json();
+const DUR = await fetch("geo/dur.json").then(r => r.ok ? r.json() : []).catch(() => []);
+// ---- projection: local equirectangular in km around Haidian's centroid (x east, y north)
+const [LON0, LAT0] = D.origin, KX = 111.32 * Math.cos(LAT0 * Math.PI / 180), KY = 110.57;
+const xy = (lon, lat) => [(lon - LON0) * KX, (lat - LAT0) * KY];
+const V = (lon, lat, z = 0) => { const [x, y] = xy(lon, lat); return new THREE.Vector3(x, y, z); };
+const C = { hd: 0xdc2626, in: 0x16a34a, bd: 0xf59e0b, out: 0x94a3b8, blue: 0x2563eb, grid: 0x64748b, violet: 0x7c3aed };
+const cv = $("cv"), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+const view = $("view");
+// map scene (orthographic, pan/zoom) and globe scene (perspective, rotate)
+const mapScene = new THREE.Scene(), globeScene = new THREE.Scene();
+const ocam = new THREE.OrthographicCamera(-1, 1, 1, -1, -100, 100), pcam = new THREE.PerspectiveCamera(35, 1, .1, 100);
+const octl = new OrbitControls(ocam, cv); octl.enableRotate = false; octl.screenSpacePanning = true;
+octl.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN }; octl.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_PAN };
+const pctl = new OrbitControls(pcam, cv); pctl.enablePan = false; pctl.minDistance = 1.6; pctl.maxDistance = 8;
+pcam.position.set(-1.2, 2.1, -3.2); pctl.update();
+globeScene.add(new THREE.AmbientLight(0xffffff, 1.4)); const dl = new THREE.DirectionalLight(0xffffff, 1.2); dl.position.set(-3, 4, -2); globeScene.add(dl);
+const lmat = (c, o = 1) => new THREE.LineBasicMaterial({ color: c, transparent: o < 1, opacity: o });
+const fmat = (c, o) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, side: THREE.DoubleSide, depthWrite: false });
+function line(pts, c, o = 1, z = 0, closed = true) { const g = new THREE.BufferGeometry().setFromPoints(pts.map(p => V(p[0], p[1], z)));
+  return new (closed ? THREE.LineLoop : THREE.Line)(g, lmat(c, o)); }
+// thick polyline as a ribbon mesh (WebGL lineWidth is 1 on iPad)
+function ribbon(pts, c, w, z = .3, closed = true) {
+  const P = pts.map(p => V(p[0], p[1], z)); if (closed) P.push(P[0]); const pos = [], idx = [];
+  for (let i = 0; i < P.length; i++) { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)];
+    const d = new THREE.Vector3().subVectors(b, a).normalize(), n = new THREE.Vector3(-d.y, d.x, 0).multiplyScalar(w / 2);
+    pos.push(P[i].x + n.x, P[i].y + n.y, z, P[i].x - n.x, P[i].y - n.y, z);
+    if (i) { const k = 2 * i; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+  return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); }
+function quads(list, z = 0) {      // list of [[x0,y0],[x1,y1],[x2,y2],[x3,y3], color, opacity] -> one mesh per color group
+  const grp = new THREE.Group(), by = new Map();
+  for (const q of list) { const k = q[4] + "/" + q[5]; by.has(k) || by.set(k, []); by.get(k).push(q); }
+  for (const [k, qs] of by) { const pos = [];
+    for (const q of qs) { const v = q.slice(0, 4).map(p => V(p[0], p[1], z)); for (const i of [0, 1, 2, 0, 2, 3]) pos.push(v[i].x, v[i].y, z); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    const [c, o] = k.split("/"); grp.add(new THREE.Mesh(g, fmat(+c, +o)));
+    const lp = []; for (const q of qs) { const v = q.slice(0, 4).map(p => V(p[0], p[1], z + .01)); for (let i = 0; i < 4; i++) lp.push(v[i], v[(i + 1) % 4]); }
+    grp.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(lp), lmat(+c, .9))); }
+  return grp; }
+const boxq = (b, c, o) => [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]], c, o];
+const cellq = (cell, o = .35) => [...cell.v, cell.s === "i" ? C.in : C.bd, o];
+function dots(list, r = .35) {        // [[lon,lat,color]] -> instanced circles
+  const g = new THREE.CircleGeometry(r, 10), m = new THREE.MeshBasicMaterial({ color: 0xffffff }), mesh = new THREE.InstancedMesh(g, m, list.length);
+  const o = new THREE.Object3D(), col = new THREE.Color();
+  list.forEach((p, i) => { o.position.copy(V(p[0], p[1], .5)); o.updateMatrix(); mesh.setMatrixAt(i, o.matrix); mesh.setColorAt(i, col.set(p[2])); });
+  return mesh; }
+// ---- layers (map)
+const L = {}, labels = [];
+function tag(text, lon, lat, big = false) { const d = document.createElement("div"); d.className = "lbl" + (big ? " big" : ""); d.textContent = text; view.append(d);
+  const t = { d, p: V(lon, lat, 0), layer: null }; labels.push(t); return t; }
+function layer(name, obj, tags = []) { L[name] = obj; obj.visible = false; mapScene.add(obj); tags.forEach(t => t.layer = name); return obj; }
+{ const g = new THREE.Group();
+  for (const d of D.districts) { for (const r of d.r) g.add(line(r, C.grid, .55, -.2));
+    if (d.n !== "海淀区") { const r = d.r.reduce((a, b) => a.length > b.length ? a : b); const cx = r.reduce((s, p) => s + p[0], 0) / r.length, cy = r.reduce((s, p) => s + p[1], 0) / r.length; tag(d.n, cx, cy).layer = "districts"; } }
+  layer("districts", g); }
+layer("hd", ribbon(D.haidian, C.hd, .35), [tag("海淀区", 116.2, 40.02, true)]);
+{ const b = D.bbox; layer("bbox", new THREE.Group().add(quads([boxq(b, C.blue, .10)], -.1)), [tag("外接矩形 901 km²", (b[0] + b[2]) / 2, b[3] + .012)]); }
+// sample points: grey (step 1/2) and classified (step 12)
+layer("points", dots(D.points.map(p => [p[0], p[1], p[3] ? 0x475569 : 0x94a3b8]), .28));
+layer("pointsCls", dots(D.points.map(p => [p[0], p[1], p[2] === "i" ? 0x15803d : p[2] === "b" ? 0xd97706 : 0xcbd5e1]), .3));
+// rays
+{ const g = new THREE.Group(), tg = [];
+  D.rays.forEach((r, k) => { const end = D.bbox[2] + .04, c = r.inside ? C.in : C.blue;
+    g.add(ribbon([r.p, [end, r.p[1]]], c, .18, .6, false));
+    const m = new THREE.Mesh(new THREE.CircleGeometry(.7, 20), new THREE.MeshBasicMaterial({ color: c })); m.position.copy(V(r.p[0], r.p[1], .7)); g.add(m);
+    for (const x of r.x) { const s = new THREE.Mesh(new THREE.RingGeometry(.45, .75, 20), new THREE.MeshBasicMaterial({ color: 0x111827 })); s.position.copy(V(x[0], x[1], .8)); g.add(s); }
+    tg.push(tag(`${k ? "西山外" : "北大"}：穿过 ${r.x.length} 次 → ${r.inside ? "内" : "外"}`, r.p[0], r.p[1] + .018)); });
+  layer("rays", g, tg); }
+// segment crossing demo near the boundary: A-B a polygon edge piece, C-D a cell edge
+{ const b = D.bbox, A = [b[0] + .06, b[1] + .05], B = [b[0] + .20, b[3] - .04], mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
+  const Cp = [mx - .09, my + .03], Dp = [mx + .09, my - .03], g = new THREE.Group();
+  g.add(ribbon([A, B], 0x111827, .5, .6, false)); g.add(ribbon([Cp, Dp], C.blue, .5, .6, false));
+  for (const q of [A, B, Cp, Dp]) { const m = new THREE.Mesh(new THREE.CircleGeometry(.8, 20), new THREE.MeshBasicMaterial({ color: 0x111827 })); m.position.copy(V(q[0], q[1], .7)); g.add(m); }
+  layer("cross", g, [tag("A", A[0] - .012, A[1]), tag("B", B[0] - .012, B[1]), tag("C", Cp[0] - .012, Cp[1]), tag("D", Dp[0] + .012, Dp[1])]); }
+// geohash demo: bisection boxes converging on Peking University
+{ const g = new THREE.Group(), q = D.gh_demo; let lo = [D.bbox[0], D.bbox[2]], la = [D.bbox[1], D.bbox[3]], even = true; const qs = [];
+  for (let i = 0; i < 12; i++) { const r = even ? lo : la, v = even ? q.lon : q.lat, mid = (r[0] + r[1]) / 2; v >= mid ? r[0] = mid : r[1] = mid; even = !even;
+    qs.push([[lo[0], la[0]], [lo[1], la[0]], [lo[1], la[1]], [lo[0], la[1]], i % 2 ? C.violet : C.blue, .06 + i * .02]); }
+  g.add(quads(qs, .1)); const m = new THREE.Mesh(new THREE.CircleGeometry(.5, 20), new THREE.MeshBasicMaterial({ color: C.hd })); m.position.copy(V(q.lon, q.lat, .8)); g.add(m);
+  layer("ghdemo", g, [tag(`北大东门 → ${q.h}`, q.lon, q.lat + .02)]); }
+layer("gh5", quads(D.gh5.filter(c => c.s === "i").map(c => boxq(c.b, C.in, .28)), .05));
+layer("gh6", quads(D.gh6.map(c => boxq(c.b, c.s === "i" ? C.in : C.bd, .35)), .08));
+// geohash seam: Z-order path over the precision-5 cells in code order
+{ const cs = [...D.gh5].sort((a, b) => a.h < b.h ? -1 : 1), g = new THREE.Group();
+  g.add(quads(cs.map(c => boxq(c.b, c.s === "i" ? C.in : C.bd, .18)), .05));
+  g.add(ribbon(cs.map(c => [(c.b[0] + c.b[2]) / 2, (c.b[1] + c.b[3]) / 2]), C.violet, .2, .4, false));
+  layer("ghseam", g, [tag("Z 序：按编码顺序连线，会跳", D.bbox[0] + .05, D.bbox[3] + .02)]); }
+{ const g = new THREE.Group(), path = D.hilbert; g.userData.path = path;
+  const l = ribbon(path, C.violet, .32, .4, false); g.add(l); g.userData.line = l;
+  for (const k of [0, path.length - 1]) { const m = new THREE.Mesh(new THREE.CircleGeometry(.7, 20), new THREE.MeshBasicMaterial({ color: C.violet })); m.position.copy(V(path[k][0], path[k][1], .5)); g.add(m); }
+  layer("hilbert", g, [tag(`希尔伯特曲线：${path.length} 个 12 级格子`, D.bbox[0] + .06, D.bbox[3] + .02)]); }
+{ const g = new THREE.Group(); g.userData.waves = D.s2_waves.map((w, k) => { const q = quads(w.map(c => cellq(c)), .05 + k * .01); q.visible = false; g.add(q); return q; });
+  layer("s2waves", g, [tag("", D.bbox[0] + .05, D.bbox[3] + .02)]); L.s2waves.userData.tag = labels[labels.length - 1]; }
+layer("s2fine", quads(D.s2_fine.map(c => cellq(c, .3)), .05), [tag(`13 级：内 ${D.s2_fine.filter(c => c.s === "i").length} · 边界 ${D.s2_fine.filter(c => c.s === "b").length}`, D.bbox[0] + .05, D.bbox[3] + .02)]);
+const last = D.s2_waves[D.s2_waves.length - 1];
+layer("s2cover", quads(last.map(c => cellq(c, .22)), .04));
+// ranges: the 64 cells coloured by merged BIGINT range (adjacent on the Hilbert curve -> same colour)
+{ const pal = [0x2563eb, 0xdb2777, 0x059669, 0xd97706, 0x7c3aed, 0x0891b2, 0xdc2626, 0x65a30d, 0x9333ea, 0x0d9488, 0xea580c, 0x4f46e5];
+  layer("ranges", quads(last.map(c => [...c.v, pal[c.r % pal.length], .42]), .06), [tag(`64 格 → ${D.s2_cover.ranges16} 个 BETWEEN 区间`, D.bbox[0] + .05, D.bbox[3] + .02)]); }
+// geodesic bulge: the Doris bench "city" polygon top edge, planar vs great circle (bulge exaggerated x200, drawn to scale label)
+{ const g = new THREE.Group(), a = [116.2, 40.05], b = [116.55, 40.05], pts = [];
+  for (let t = 0; t <= 40; t++) { const u = t / 40, lon = a[0] + (b[0] - a[0]) * u; pts.push([lon, 40.05 + 4 * u * (1 - u) * D.bulge_m / 111320 * 200]); }
+  g.add(ribbon([a, b], C.blue, .35, .5, false)); g.add(ribbon(pts, C.violet, .35, .6, false));
+  layer("bulge", g, [tag(`大圆弧向北鼓出 ${D.bulge_m} m（图中放大 200 倍）`, 116.375, 40.12), tag("经纬度直线", 116.375, 40.035)]); }
+// BKD: a 1-D block tree drawn under the map as bars of sorted cell ids; query ranges highlight leaves
+{ const g = new THREE.Group(), W = 64, x0 = -32, y0 = -20;
+  for (let lv = 0; lv < 5; lv++) { const n = 1 << lv; for (let j = 0; j < n; j++) { const w = W / n;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w - .4, 2.2), fmat(lv === 4 ? C.grid : 0x334155, lv === 4 ? .35 : .18)); m.position.set(x0 + w * (j + .5), 11 - lv * 3.8, .3); m.userData = { lv, j }; g.add(m); } }
+  g.userData.nodes = g.children.slice(); const q = new THREE.Mesh(new THREE.PlaneGeometry(W * .32, .8), new THREE.MeshBasicMaterial({ color: C.hd })); q.position.set(x0 + W * .46, -8, .3); g.add(q);
+  const bg = new THREE.Mesh(new THREE.PlaneGeometry(72, 38), fmat(0xffffff, .85)); bg.position.set(0, 0, .1); g.add(bg);
+  const t1 = tag("BKD：每个节点记 [min, max]，按查询区间剪枝", 0, 0), t2 = tag("查询区间 [lo, hi]", 0, 0), t3 = tag("灰=跳过 · 绿=整块收下 · 橙=逐值比较", 0, 0);
+  t1.p = new THREE.Vector3(0, 15.5, 1); t2.p = new THREE.Vector3(x0 + W * .46, -10.5, 1); t3.p = new THREE.Vector3(0, -17.5, 1);
+  layer("bkd", g, [t1, t2, t3]); }
+// bench bars
+{ const g = new THREE.Group(), rows = [["城市", 2033, 274, 204], ["细长", 2156, 1515, 199], ["凹形", 2285, 727, 607]], tg = [];
+  rows.forEach((r, k) => { const y = 14 - k * 12; [[r[1], 0x94a3b8, "全表"], [r[2], C.blue, "bbox"], [r[3], C.in, "索引"]].forEach(([v, c, nm], j) => {
+      const w = v / 2285 * 40, m = new THREE.Mesh(new THREE.PlaneGeometry(w, 2.4), new THREE.MeshBasicMaterial({ color: c })); m.position.set(-20 + w / 2, y - j * 3, .9); g.add(m);
+      const t = tag(`${nm} ${v} ms`, 0, 0); t.p = new THREE.Vector3(-20 + w + 6, y - j * 3, 1); tg.push(t); });
+    const t = tag(r[0], 0, 0, true); t.p = new THREE.Vector3(-29, y - 3, 1); tg.push(t); });
+  const bg = new THREE.Mesh(new THREE.PlaneGeometry(76, 40), fmat(0xffffff, .88)); bg.position.set(0, 1, .8); g.add(bg); layer("bench", g, tg); }
+// ---- globe: land outlines + S2 level-2 grid
+{ const R = 1, g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.SphereGeometry(R * .995, 64, 48), new THREE.MeshPhongMaterial({ color: 0xdbeafe })));
+  const s = (lon, lat) => { const a = lon * Math.PI / 180, b = lat * Math.PI / 180; return new THREE.Vector3(Math.cos(b) * Math.cos(a), Math.sin(b), -Math.cos(b) * Math.sin(a)).multiplyScalar(R * 1.001); };
+  for (const r of D.world) g.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(r.map(p => s(p[0], p[1]))), lmat(0x334155)));
+  const fc = [0xdc2626, 0x2563eb, 0x16a34a, 0xd97706, 0x7c3aed, 0x0891b2];
+  for (const c of D.s2_grid2) g.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(c.p.map(p => new THREE.Vector3(p[0], p[2], -p[1]).multiplyScalar(1.004))), lmat(fc[c.f], .9)));
+  const bj = new THREE.Mesh(new THREE.SphereGeometry(.025, 12, 8), new THREE.MeshBasicMaterial({ color: C.hd })); bj.position.copy(s(116.3, 39.95)); g.add(bj);
+  const cube = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.155, 1.155, 1.155)), lmat(0x0f172a, .5)); g.add(cube);
+  globeScene.add(g); L.globe = g; L.grid2 = cube; }
+// ---- view fitting
+let mode = "map";
+function fit() { const r = view.getBoundingClientRect(), a = r.width / Math.max(1, r.height), b = D.bbox;
+  const [x0, y0] = xy(b[0], b[1]), [x1, y1] = xy(b[2], b[3]); const narrow = r.width < 640;
+  let w = (x1 - x0) * 1.25, h = (y1 - y0) * 1.25; if (!narrow) w *= 1.9;      // room for the formula pane on the right
+  if (w / h > a) h = w / a; else w = h * a;
+  if (narrow) h *= 1.6, w = h * a;
+  const cx = narrow ? (x0 + x1) / 2 : (x0 + x1) / 2 + w * .2, cy = narrow ? (y0 + y1) / 2 + h * .17 : (y0 + y1) / 2;
+  Object.assign(ocam, { left: -w / 2, right: w / 2, top: h / 2, bottom: -h / 2 }); ocam.position.set(cx, cy, 50); ocam.zoom = 1; ocam.updateProjectionMatrix();
+  octl.target.set(cx, cy, 0); octl.update(); }
+function place() {     // the chart layers (BKD, bench) are drawn ~72 x 40 units around 0; fit them in the free part of the view
+  const W = (ocam.right - ocam.left) / ocam.zoom, H = (ocam.top - ocam.bottom) / ocam.zoom, narrow = view.getBoundingClientRect().width < 640;
+  const cx = ocam.position.x + (narrow ? 0 : -W * .23), cy = ocam.position.y + (narrow ? -H * .2 : 0), sc = Math.min((narrow ? .92 : .5) * W / 72, (narrow ? .5 : .85) * H / 40);
+  for (const k of ["bkd", "bench"]) { L[k].position.set(cx, cy, 0); L[k].scale.setScalar(sc); }
+  for (const t of labels) if (t.layer === "bkd" || t.layer === "bench") { t.p = (t.p0 ||= t.p.clone()).clone().multiplyScalar(sc).add(new THREE.Vector3(cx, cy, 0)); } }
+function size() { const r = view.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); pcam.aspect = r.width / Math.max(1, r.height); pcam.updateProjectionMatrix(); fit(); }
+addEventListener("resize", size);
+// ---- tiny syntax highlighter (cpp / python / sql / java)
+const KW = { cpp: "bool|int|for|if|return|const|auto|double|true|false|struct|void|while|else", python: "def|for|in|if|else|return|True|False|not|and|or",
+  sql: "CREATE|TABLE|NOT|NULL|AS|INDEX|USING|INVERTED|DUPLICATE|KEY|DISTRIBUTED|BY|HASH|BUCKETS|SELECT|FROM|WHERE|BIGINT|DOUBLE", java: "return|new|class|public|private|if|for|this" };
+const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+function hl(src, lang) {      // one left-to-right tokenizer: comment | string | number | word
+  const kw = new Set(KW[lang].split("|")), cmt = lang === "python" ? "#" : lang === "sql" ? "--" : "//";
+  const re = new RegExp(`(${cmt.replace(/[/]/g, "\\/")}.*$)|('[^']*'|"[^"]*")|(\\b\\d+(?:\\.\\d+)?\\b)|([A-Za-z_]\\w*)`, "gm");
+  let out = "", at = 0;
+  for (const m of src.matchAll(re)) { out += esc(src.slice(at, m.index)); at = m.index + m[0].length; const t = esc(m[0]);
+    if (m[1]) out += `<span class="c">${t}</span>`; else if (m[2]) out += `<span class="s">${t}</span>`; else if (m[3]) out += `<span class="n">${t}</span>`;
+    else if (kw.has(m[4])) out += `<span class="k">${t}</span>`; else if (/^(S2|St[A-Z]|Rule)/.test(m[4])) out += `<span class="t">${t}</span>`;
+    else if (src[at] === "(") out += `<span class="f">${t}</span>`; else out += t; }
+  return out + esc(src.slice(at)); }
+// ---- steps
+let i = 0, stepT0 = performance.now(), mjOk = 0, mjErr = 0;
+const LEG = { gh6: [["内部", C.in], ["边界", C.bd]], s2waves: [["内部", C.in], ["边界", C.bd]], s2fine: [["内覆盖", C.in], ["边界带", C.bd]],
+  pointsCls: [["免检命中", 0x15803d], ["需复查", 0xd97706], ["直接丢弃", 0xcbd5e1]], ranges: [["同色 = 一个连续区间", C.blue]], bbox: [["外接矩形", C.blue], ["海淀区", C.hd]] };
+const hex = c => "#" + c.toString(16).padStart(6, "0");
+function apply() {
+  const s = STEPS[i]; mode = s.view; stepT0 = performance.now();
+  for (const k in L) if (k !== "globe" && k !== "grid2") L[k].visible = s.show.includes(k);
+  for (const t of labels) t.d.hidden = mode !== "map" || !s.show.includes(t.layer);
+  $("sub").textContent = s.say; $("step").textContent = `第 ${i + 1} / ${STEPS.length} 步`; $("ttl").textContent = s.title; $("ptitle").textContent = s.title;
+  const leg = s.show.map(k => LEG[k]).find(Boolean); $("legend").hidden = !leg || mode !== "map";
+  if (leg) $("legend").innerHTML = leg.map(([n, c]) => `<span style="background:${hex(c)}"></span>${n}`).join("");
+  octl.enabled = mode === "map"; pctl.enabled = mode === "globe"; place(); pane(i);
+}
+async function pane(k) { const s = STEPS[k], b = $("pbody");
+  b.replaceChildren(...s.tex.map(t => { const d = document.createElement("div"); d.className = "ln"; d.textContent = "\\(" + t + "\\)"; return d; }));
+  if (s.code) { const det = document.createElement("details"), sm = document.createElement("summary"), pre = document.createElement("pre");
+    sm.textContent = "关键代码"; pre.className = "code"; pre.innerHTML = hl(s.code.src, s.code.lang); det.append(sm, pre);
+    det.open = view.getBoundingClientRect().width >= 640; b.append(det); }
+  try { await (window.MathJax?.startup?.promise ?? Promise.reject(new Error("no MathJax"))); MathJax.typesetClear?.([b]); await MathJax.typesetPromise([b]);
+    const e = b.querySelectorAll("mjx-merror,[data-mjx-error]").length; mjErr += e; mjOk += s.tex.length - e; } catch {} }
+$("tog").onclick = () => { const p = $("pane"); p.classList.toggle("min"); $("tog").innerHTML = `<i class="i i-panel-top-${p.classList.contains("min") ? "open" : "close"}"></i>`; };
+// ---- per-frame animation synced to the step clock (clip length from geo/dur.json, else 14 s)
+function animate() {
+  const s = STEPS[i], T = (DUR[i] || 14) * 1000, u = Math.min(1, (performance.now() - stepT0) / T);
+  if (L.hilbert.visible) { const n = L.hilbert.userData.path.length; L.hilbert.userData.line.geometry.setDrawRange(0, 6 * Math.max(1, Math.round((n - 1) * Math.min(1, u * 1.4)))); }
+  if (L.s2waves.visible) { const ws = L.s2waves.userData.waves, k = Math.min(ws.length - 1, Math.floor(u * ws.length * 1.15)); ws.forEach((w, j) => w.visible = j === k);
+    const cnt = D.s2_waves[k], t = L.s2waves.userData.tag; t.d.textContent = `第 ${k} 轮：${cnt.length} 格（内 ${cnt.filter(c => c.s === "i").length} · 边界 ${cnt.filter(c => c.s === "b").length}）`; }
+  if (L.gh6.visible) { const f = Math.min(1, Math.max(0, u * 8 - .3)); L.gh6.children.forEach(m => m.material.opacity = (m.type === "Mesh" ? .35 : .9) * f); }
+  if (L.bkd.visible) { const q = [.3, .62]; for (const m of L.bkd.userData.nodes) { const { lv, j } = m.userData, n = 1 << lv, a = j / n, b = (j + 1) / n, act = u * 5 > lv;
+      const st = b <= q[0] || a >= q[1] ? "skip" : a >= q[0] && b <= q[1] ? "all" : "part";
+      m.material.color.set(!act ? 0x334155 : st === "skip" ? 0xcbd5e1 : st === "all" ? C.in : C.bd); m.material.opacity = act ? .75 : .15; } }
+  if (mode === "globe") L.globe.rotation.y += .002;
+}
+let frames = 0, t0 = performance.now();
+renderer.setAnimationLoop(() => { animate();
+  if (mode === "map") { octl.update(); renderer.render(mapScene, ocam);
+    const r = view.getBoundingClientRect(); for (const t of labels) { if (t.d.hidden) continue; const v = t.p.clone().project(ocam);
+      t.d.style.left = ((v.x + 1) / 2 * r.width) + "px"; t.d.style.top = ((1 - v.y) / 2 * r.height) + "px"; } }
+  else { pctl.update(); renderer.render(globeScene, pcam); }
+  frames++; });
+// ---- narration (prerendered clips, lab/clip.js); a step advances when its line ends
+let playing = false, ended = false, token = 0; const spoken = [];
+async function say(k) { const my = ++token; const src = window.clip ? await clip.play(STEPS[k].say, { rate: 1 }) : "none"; spoken.push(src);
+  if (!playing || my !== token) return; if (i + 1 < STEPS.length) { i++; apply(); say(i); } else stop(true); }
+function go(k) { i = Math.max(0, Math.min(STEPS.length - 1, k)); apply(); if (playing) say(i); }
+function stop(done) { playing = false; token++; window.clip?.stop(); $("pause").hidden = true; $("play").hidden = false; ended = done; $("play").innerHTML = `<i class="i i-${done ? "repeat" : "play"}"></i>`; if (done) report(); }
+$("play").onclick = () => { window.clip?.unlock(); playing = true; $("play").hidden = true; $("pause").hidden = false; if (ended) { i = 0; ended = false; } apply(); say(i); };
+$("pause").onclick = () => stop(false);
+$("prev").onclick = () => go(i - 1); $("next").onclick = () => go(i + 1);
+$("reset").onclick = () => { fit(); pcam.position.set(-1.2, 2.1, -3.2); pctl.update(); };
+{ let g = null; const on = (el, f) => { el.addEventListener("pointerdown", e => { if (e.isPrimary && !e.target.closest("button,#pane")) g = { x: e.clientX, y: e.clientY, t: performance.now(), el }; }, true);
+    el.addEventListener("pointerup", e => { if (!g || g.el !== el) return; const dx = e.clientX - g.x, dy = e.clientY - g.y, dt = performance.now() - g.t; g = null; f(dx, dy, dt); }, true); };
+  on(view, (dx, dy, dt) => { if (Math.abs(dx) < 6 && Math.abs(dy) < 6 && dt < 350) (playing ? $("pause") : $("play")).onclick(); });
+  on($("sub"), (dx, dy, dt) => { if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy) && dt < 800) go(i + (dx < 0 ? 1 : -1)); }); }
+async function report() { const secs = (performance.now() - t0) / 1000;
+  try { await fetch("/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "runtime", page: "lab/geo", timestamp: new Date().toISOString(),
+    userAgent: navigator.userAgent, renderer: "three.js webgl", container: /MicroMessenger/i.test(navigator.userAgent) ? "wechat" : /Lark|Feishu/i.test(navigator.userAgent) ? "lark" : "browser",
+    metrics: { steps: STEPS.length, spoken: spoken.length, clips: spoken.filter(s => s === "clip").length, fps: Math.round(frames / secs) }, status: "complete" }) }); } catch {} }
+size(); apply();
+addEventListener("resize", place);
+window.__narration = STEPS.map(s => s.say); window.__ready = { webgl: renderer.capabilities.isWebGL2 ? 2 : 1, steps: STEPS.length, layers: Object.keys(L).length };
+window.__mj = () => ({ ok: mjOk, err: mjErr }); window.__go = go;
+</script>
+</html>
