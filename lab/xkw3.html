@@ -34,11 +34,13 @@ function zxTitle(r,s){if(r.title&&!s)return r.title;const d='北京市'+r.dist+'
  return r.rnd==='一模'?(r.dist==='海淀'?d+(y-1)+'-'+y+'学年高三下学期期中'+lz+z:d+y+'届高三一模'+lz+z):r.rnd==='期末'?d+(y-1)+'-'+y+'学年高三上学期期末'+lz+z:d+y+'届高三二模'+lz+z}
 function titleUrl(r,s){return 'https://search.zxxk.com/doc/?kw='+encodeURIComponent(zxTitle(r,s))}
 function catSubs(r){const m=(r.subj||'').match(/语文|数学|英语|物理|化学|生物/g);return m&&m.length?m:['物理','化学','生物']}
+// owner 12-05 05:54Z asked whether the ticks mean downloaded-but-not-uploaded: the tick is a localStorage mark only, so the bar
+// now counts rows not in the kb and says how many of them are ticked on this device.
 // owner 12-05 05:25Z (translated) 'count what is filed, give me an updated download page': filed rows (live INKB) are hidden
 // by default so the list is just what is still to download; the bar link toggles them back (state kept in localStorage)
 const MISS={};// row -> subjects still missing when part of a lizong row is filed (live)
 let SHOWKB=localStorage.getItem('xkw-showkb')==='1';
-function draw(){const left=ROWS.filter(r=>!INKB.has(r.n)&&!done.has(r.n)).length;bar.textContent='还要下载 '+left+' 份（本清单 87 份，已入库 '+INKB.size+'）'+(done.size?' · 本机已勾选 '+[...done].filter(n=>!INKB.has(n)).length:'')+' · ';
+function draw(){const left=ROWS.filter(r=>!INKB.has(r.n)&&!done.has(r.n)).length;const tk=[...done].filter(n=>!INKB.has(n)).length;bar.textContent='还没入库 '+(ROWS.length-INKB.size)+' 份'+(tk?'（其中 '+tk+' 份你在这台设备上勾过，勾选只存在本机、不会上传；文件发到群里入库后才会变灰）':'')+' · 已入库 '+INKB.size+' · ';
  {const t=document.createElement('a');t.href='#';t.textContent=SHOWKB?'隐藏已入库的':'显示已入库的';t.onclick=e=>{e.preventDefault();SHOWKB=!SHOWKB;localStorage.setItem('xkw-showkb',SHOWKB?'1':'0');draw()};bar.append(t)}
  list.innerHTML='';for(const r of ROWS){if(INKB.has(r.n)&&!SHOWKB)continue;const d=document.createElement('div');d.className='row'+(INKB.has(r.n)?' kb':done.has(r.n)?' done':'');
  const c=document.createElement('input');c.type='checkbox';c.checked=done.has(r.n);
