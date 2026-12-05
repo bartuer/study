@@ -43,7 +43,7 @@ function draw(){bar.textContent='本清单 87 份：已入库 '+INKB.size+' · �
  const x=document.createElement('div');x.className='sub';
  // owner 12-05 02:22Z (translated) 'keep digging for the links search cannot find': alt entries with .free = a verified free
  // download (file fetched from c16 and checked: right paper, questions + answers) -> one green line on top of the row
- const fr=(L.alt||[]).filter(o=>o.free);for(const o of fr){const t=document.createElement('a');t.href=o.u;t.target='_blank';t.className='free';t.textContent='⬇ '+o.t;x.append(t,document.createElement('br'))}
+ const fr=(L.alt||[]).filter(o=>o.free);for(const o of fr){const t=document.createElement(o.got?'span':'a');if(!o.got){t.href=o.u;t.target='_blank';t.className='free'}else t.style.color='#0a7a2f';t.textContent=(o.got?'✓ ':'⬇ ')+o.t;x.append(t,document.createElement('br'))}
  if(sf){const t=document.createElement('div');t.textContent='✓ '+sf.t;x.append(t)}
  const more=[...(L.soft||[]).slice(1,3).map(o=>['学科网',o]),...(L.alt||[]).filter(o=>!o.free).slice(0,2).map(o=>[new URL(o.u).hostname.replace(/^www\./,''),o])];
  if(!sf&&r.title){const t=document.createElement('div');t.textContent='→ 学科网搜索“'+r.title+'”，在结果里选“精品解析”';x.append(t);const m=document.createElement('a');m.href=catUrl(r,cs[0]);m.target='_blank';m.textContent='分类页';x.append(m,' · ')}
