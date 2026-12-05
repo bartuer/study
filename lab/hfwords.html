@@ -26,8 +26,8 @@
      goes to POST /attempt (who.js) with deck "hfwords", so progress shows up with the other decks.
      owner 13:35Z (translated): "also add phrases; do not show the Chinese at first; after 认识/不认识, split the known
      and unknown words into two groups, then systematically give the words to memorise".  -> 单词 / 短语 tabs; Chinese
-     hidden until tapped; groups 未标 / 不认识 / 认识; 开始背 drills the 不认识 group in rounds of 10 (a card leaves the
-     round after 记住了 twice and moves to 认识; 没记住 puts it back later in the round). -->
+     hidden until tapped; groups 未标 / 不认识 / 认识; 开始背 -> pick a group (不认识 / 未标 / 认识 = re-learn), rounds of 10
+     distinct cards, each shown once (owner 13:45Z: no repeats in a round, re-learn learned words). -->
 <style>
 :root { color-scheme: light dark; --bg:#f6f4ef; --card:#fffdf9; --ink:#1d1d1f; --mute:#86868b; --line:#0000001a; --accent:#e8590c; --ok:#2f9e44; --bad:#e03131; }
 @media (prefers-color-scheme: dark) { :root { --bg:#111214; --card:#1c1d21; --ink:#f2f2f4; --mute:#8e8e93; --line:#ffffff1f; } }
@@ -128,7 +128,7 @@ select, .pill { font: inherit; font-size: .85rem; color: var(--ink); background:
     const all = items().filter(inPaper), r = all.filter(x => mark[id(x)] === "right").length, w = all.filter(x => mark[id(x)] === "wrong").length;
     $("#gnew").textContent = all.length - r - w; $("#gwrong").textContent = w; $("#gright").textContent = r;
     $("#nw").textContent = D.words.length; $("#np").textContent = D.phrases.length;
-    $("#go").textContent = w ? `开始背（${w}）` : "开始背";
+    $("#go").textContent = "开始背";
   }
   function draw() {
     const ws = items().filter(x => inPaper(x) && (group === "all" || (group === "new" ? !mark[id(x)] : mark[id(x)] === group)));
@@ -154,30 +154,42 @@ select, .pill { font: inherit; font-size: .85rem; color: var(--ink); background:
     }
   }
   function log(x, right, mode) { try { if (window.who) { const k = who.card(kind === "w" ? "hfwords" : "hfphrases", "card", x.w || x.p, mode); if (right) k.tap(x.w || x.p, true); else { k.tap("?", false); k.skip(); } } } catch (e) {} }
-  // drill: rounds of 10 from the 不认识 group (then 未标 when 不认识 is empty); a card needs 记住了 twice to leave the round
-  let Q = [], need = {}, total = 0;
-  function startDrill() {
-    let pool = items().filter(x => inPaper(x) && mark[id(x)] === "wrong");
-    if (!pool.length) pool = items().filter(x => inPaper(x) && !mark[id(x)]);
-    if (!pool.length) { alert("这一组都认识了！换一份试卷或切到短语。"); return; }
-    pool = pool.sort(() => Math.random() - .5).slice(0, 10);
-    Q = pool.slice(); need = {}; for (const x of pool) need[id(x)] = 2; total = pool.length * 2;
-    $("#drill").classList.add("on"); document.body.style.overflow = "hidden"; next();
+  // drill (owner 13:45Z, translated: "no word repeated within one round, and let me choose to re-learn words already learned"):
+  // a round = 10 DISTINCT cards from the chosen group, each shown once; 记住了 -> 认识, 没记住 -> 不认识; the end screen
+  // lists the ones missed and offers the next round from any group (不认识 / 未标 / 认识 = re-learn).
+  let Q = [], seen = 0, size = 0, ok = [], miss = [];
+  const GN = { wrong: "不认识", new: "未标", right: "认识（复习）" };
+  const pool = g => items().filter(x => inPaper(x) && (g === "new" ? !mark[id(x)] : mark[id(x)] === g));
+  function chooser(msg) {
+    $("#drill").classList.add("on"); document.body.style.overflow = "hidden";
+    $("#dprog").style.width = "0"; $("#dtxt").textContent = "";
+    $("#dcard").innerHTML = `<div class="zh" style="font-weight:600">${msg || "背哪一组？"}</div><div style="color:var(--mute);font-size:.85rem">每轮 10 个，不重复；记住的进「认识」，没记住的进「不认识」</div>`;
+    $("#dbtns").innerHTML = ["wrong", "new", "right"].map(g => { const n = pool(g).length;
+      return `<button data-pick="${g}" ${n ? "" : "disabled style='opacity:.4'"} class="${g === "wrong" ? "bad" : g === "right" ? "ok" : ""}" style="grid-column:1/-1">${GN[g]}（${n}）</button>`; }).join("");
+    $("#dbtns").querySelectorAll("[data-pick]").forEach(b => b.onclick = () => round(b.dataset.pick));
   }
-  function left() { return Object.values(need).reduce((a, b) => a + b, 0); }
+  function round(g) {
+    Q = pool(g).sort(() => Math.random() - .5).slice(0, 10); size = Q.length; seen = 0; ok = []; miss = [];
+    if (!size) return chooser("这一组没有了，换一组？"); next();
+  }
   function next() {
-    $("#dprog").style.width = (100 * (total - left()) / total) + "%";
-    if (!Q.length) { $("#dcard").innerHTML = `<div class="w">这一轮背完了 🎉</div><div class="zh">记住的 ${Object.keys(need).length} 个已移到「认识」</div>`;
-      $("#dtxt").textContent = ""; $("#dbtns").innerHTML = `<button class="show" id="again">再来一轮</button>`; $("#again").onclick = startDrill; return; }
-    const x = Q.shift(), F = face(x); $("#dtxt").textContent = `还剩 ${new Set(Q.map(id).concat(id(x))).size} 个`;
+    $("#dprog").style.width = (100 * seen / size) + "%";
+    if (!Q.length) {
+      $("#dtxt").textContent = "";
+      chooser(); $("#dcard").innerHTML = `<div class="w">这一轮完成</div><div class="zh">记住 ${ok.length} 个 · 没记住 ${miss.length} 个</div>`
+        + (miss.length ? `<div style="color:var(--mute);font-size:.9rem;margin-top:.4rem">没记住：${miss.map(x => esc(x.w || x.p)).join("，")}</div>` : "")
+        + `<div style="color:var(--mute);font-size:.85rem;margin-top:.6rem">下一轮背哪一组？</div>`;
+      return;
+    }
+    const x = Q.shift(), F = face(x); seen++; $("#dtxt").textContent = `${seen} / ${size}`;
     $("#dcard").innerHTML = `<div class="head" style="justify-content:center">${F.top}</div>${F.en}`;
     $("#dbtns").innerHTML = `<button class="show" id="show">想好了，看中文</button>`;
     $("#show").onclick = () => { $("#dcard").innerHTML += F.hid;
       $("#dbtns").innerHTML = `<button class="bad" id="no">没记住</button><button class="ok" id="yes">记住了</button>`;
-      $("#yes").onclick = () => { const k = id(x); need[k]--; log(x, true, "quiz");
-        if (need[k] > 0) Q.splice(Math.min(Q.length, 3 + Math.floor(Math.random() * 3)), 0, x); else { mark[k] = "right"; save(); } next(); };
-      $("#no").onclick = () => { const k = id(x); need[k] = 2; mark[k] = "wrong"; save(); log(x, false, "quiz"); Q.splice(Math.min(Q.length, 2), 0, x); next(); }; };
+      $("#yes").onclick = () => { mark[id(x)] = "right"; save(); log(x, true, "quiz"); ok.push(x); next(); };
+      $("#no").onclick = () => { mark[id(x)] = "wrong"; save(); log(x, false, "quiz"); miss.push(x); next(); }; };
   }
+  const startDrill = () => chooser();
   $("#dx").onclick = () => { $("#drill").classList.remove("on"); document.body.style.overflow = ""; draw(); };
   $("#go").onclick = startDrill;
   document.querySelectorAll("[data-kind]").forEach(b => b.onclick = () => { kind = b.dataset.kind; document.querySelectorAll("[data-kind]").forEach(x => x.classList.toggle("on", x === b)); draw(); scrollTo(0, 0); });
