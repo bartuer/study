@@ -274,8 +274,9 @@
     :test_tool: =python3 bin/kb.py check english --items= -> 0 schema errors, 0 duplicate ids, render 0 errors,
       blind check >= 95 %.
 
-* TODO Phase E -- cross-verified answers, knowledge tags, quality (English) [4/5]
+* DONE Phase E -- cross-verified answers, knowledge tags, quality (English) [5/5]
   :room: done 20261201T091748Z-02b5f6 ref=8813e8d (worker report; flipped by orch c16_chhk_lark 2026-12-02) -- E.1-E.4 only; E.5 waits on plan 06 Phase K
+  :room: done 20261202T163315Z-a4c79f ref=4ec66ce (worker report; flipped by orch c16_chhk_lark 2026-12-05) -- E.5 steps+clusters, kb.py cluster --check PASS
   :orch_ruling: 2026-12-02T12:15Z hitl 20261202T120646Z-1627e5 (c16_chhk_lark): (a) -- kb.py --answers excludes verify.status=unanswerable ONLY when needs_review, quality < 0.8 (never served) and type listening / stem cites audio-video; excluded count printed per subject; any other unanswerable still fails.  The 111 listening/Listen-Watch items become a C.4 follow-up (tapescripts/audio), per Context: listening audio is LFS 'when found'.
   :after: B,D
   - [X] E.1 Answers + solutions = CROSS-VERIFICATION: attach the official key / book solution; ask 2 DIFFERENT
@@ -290,7 +291,7 @@
   - [X] E.3 Dedup: normalised-stem hash across all sources; reprints get =same_as= (to the higher source_rank).
   - [X] E.4 =quality= per item (Context "Item quality"); =bin/kb.py coverage english= lists high-weight knowledge
         points with < 3 items of quality >= 0.8 -- the gap list that drives the next source search.
-  - [ ] E.5 Steps + clusters for this subject: =bin/kb.py steps english=, =embed english=, =cluster english= (plan 06 Phase K
+  - [X] E.5 Steps + clusters for this subject: =bin/kb.py steps english=, =embed english=, =cluster english= (plan 06 Phase K
         tools, must be DONE there first) -> cluster table + =lab/kb/english-steps.html=.
     :test_tool: =python3 bin/kb.py check english --answers= -> 0 items without answer, 0 shown answers not
       cross-verified, agreement rate + needs_review count + share with >= 2 methods printed, quality histogram,
