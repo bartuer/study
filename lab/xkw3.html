@@ -8,7 +8,7 @@ h1{font-size:20px;margin:4px 0}.hint{color:#555;font-size:14px;margin:4px 0 10px
 input{width:26px;height:26px}a.free{color:#0a7a2f;font-weight:600}#cov{border-collapse:collapse;font-size:14px;margin:4px 0 10px}#cov td,#cov th{border:1px solid #ddd;padding:3px 7px;text-align:center}#bar{position:sticky;top:0;background:#fff;padding:6px 0;font-weight:600}
 .row.kb{opacity:.35;background:#f4f4f4}.row.kb a{text-decoration:line-through;color:#666}</style></head><body>
 <h1>模拟卷补齐清单（海淀/西城 2016–2025，二模→一模→期末）</h1><div id="head" class="hint" style="font-weight:600;color:#222"></div>
-<div class="hint">按 二模 → 一模 → 期末、2025 → 2016 排序，这张清单是 12 月 3 日列出的当时还缺的 87 份卷子（2016–2019 理综是一份卷，括号里是当时缺的科目）；之后入库的会变灰划线（位置不变）。下表和这一行都是打开页面时按题库实时统计的。<br>一模搜“学年 高三下学期”、期末搜“学年 高三上学期 期末”（学科网的分类）。每行都能直接点：粗体 = 已找到学科网这份卷子的直达页（✓ 后面是页面标题，核对一下再付费）；其余行直达学科网该科“区+年份+一模/二模/期末”的分类列表，在列表里点“精品解析”那份。下载好的文件直接发到飞书群「忆秦娥」。勾选只存在这台设备的浏览器里。</div><table id="cov"></table>
+<div class="hint">按 二模 → 一模 → 期末、2025 → 2016 排序，这张清单是 12 月 3 日列出的当时还缺的 87 份卷子（2016–2019 理综是一份卷，括号里是当时缺的科目）；已入库的默认隐藏（顶部可切换显示），下面只剩还要下载的。下表和这一行都是打开页面时按题库实时统计的。<br>一模搜“学年 高三下学期”、期末搜“学年 高三上学期 期末”（学科网的分类）。每行都能直接点：粗体 = 已找到学科网这份卷子的直达页（✓ 后面是页面标题，核对一下再付费）；其余行直达学科网该科“区+年份+一模/二模/期末”的分类列表，在列表里点“精品解析”那份。下载好的文件直接发到飞书群「忆秦娥」。勾选只存在这台设备的浏览器里。</div><table id="cov"></table>
 <div id="bar"></div><div id="list"></div>
 <script>const XC={'语文':26,'数学':27,'英语':28,'物理':29,'化学':30,'生物':31};
 function zxUrl(r){const m=(r.subj||r.title||'').match(/语文|数学|英语|物理|化学|生物/g)||[];const c=m.length===1?XC[m[0]]:0;
@@ -34,12 +34,17 @@ function zxTitle(r,s){if(r.title&&!s)return r.title;const d='北京市'+r.dist+'
  return r.rnd==='一模'?(r.dist==='海淀'?d+(y-1)+'-'+y+'学年高三下学期期中'+lz+z:d+y+'届高三一模'+lz+z):r.rnd==='期末'?d+(y-1)+'-'+y+'学年高三上学期期末'+lz+z:d+y+'届高三二模'+lz+z}
 function titleUrl(r,s){return 'https://search.zxxk.com/doc/?kw='+encodeURIComponent(zxTitle(r,s))}
 function catSubs(r){const m=(r.subj||'').match(/语文|数学|英语|物理|化学|生物/g);return m&&m.length?m:['物理','化学','生物']}
-function draw(){bar.textContent='本清单 87 份：已入库 '+INKB.size+' · 还要下载 '+ROWS.filter(r=>!INKB.has(r.n)&&!done.has(r.n)).length+(done.size?' · 本机已勾选 '+[...done].filter(n=>!INKB.has(n)).length:'');
- list.innerHTML='';for(const r of ROWS){const d=document.createElement('div');d.className='row'+(INKB.has(r.n)?' kb':done.has(r.n)?' done':'');
+// owner 12-05 05:25Z (translated) 'count what is filed, give me an updated download page': filed rows (live INKB) are hidden
+// by default so the list is just what is still to download; the bar link toggles them back (state kept in localStorage)
+const MISS={};// row -> subjects still missing when part of a lizong row is filed (live)
+let SHOWKB=localStorage.getItem('xkw-showkb')==='1';
+function draw(){const left=ROWS.filter(r=>!INKB.has(r.n)&&!done.has(r.n)).length;bar.textContent='还要下载 '+left+' 份（本清单 87 份，已入库 '+INKB.size+'）'+(done.size?' · 本机已勾选 '+[...done].filter(n=>!INKB.has(n)).length:'')+' · ';
+ {const t=document.createElement('a');t.href='#';t.textContent=SHOWKB?'隐藏已入库的':'显示已入库的';t.onclick=e=>{e.preventDefault();SHOWKB=!SHOWKB;localStorage.setItem('xkw-showkb',SHOWKB?'1':'0');draw()};bar.append(t)}
+ list.innerHTML='';for(const r of ROWS){if(INKB.has(r.n)&&!SHOWKB)continue;const d=document.createElement('div');d.className='row'+(INKB.has(r.n)?' kb':done.has(r.n)?' done':'');
  const c=document.createElement('input');c.type='checkbox';c.checked=done.has(r.n);
  c.onchange=()=>{c.checked?done.add(r.n):done.delete(r.n);localStorage.setItem(KEY,JSON.stringify([...done]));draw()};
  const a=document.createElement('a');a.target='_blank';a.rel='noopener';const L=(LINKS[r.n]||{}),sf=(L.soft||[])[0];
- const cs=catSubs(r);a.href=sf?sf.u:titleUrl(r);a.textContent=r.subj+' · '+r.dist+' '+r.rnd+' '+r.year;if(sf){a.title=sf.t;a.className='hit'}
+ const cs=catSubs(r);a.href=sf?sf.u:titleUrl(r);a.textContent=(MISS[r.n]?'理综（还缺'+MISS[r.n].join('/')+'）':r.subj)+' · '+r.dist+' '+r.rnd+' '+r.year;if(sf){a.title=sf.t;a.className='hit'}
  const x=document.createElement('div');x.className='sub';
  // owner 12-05 02:22Z (translated) 'keep digging for the links search cannot find': alt entries with .free = a verified free
  // download (file fetched from c16 and checked: right paper, questions + answers) -> one green line on top of the row
@@ -61,7 +66,7 @@ const XS={'语文':'chinese','数学':'math','英语':'english','物理':'physic
 function xkeys(r){const s=(r.subj||r.title||'').match(/语文|数学|英语|物理|化学|生物/g)||[];const d=XD[r.dist],k=XR[r.rnd];if(!d||!k||!r.year)return[];return [...new Set(s)].map(x=>XS[x]+':'+d+'-'+k+'-'+r.year);}
 (function(){const ks=[...new Set(ROWS.flatMap(xkeys))];if(!ks.length)return;
  fetch('../xkw-status?k='+encodeURIComponent(ks.join(',')),{cache:'no-store'}).then(x=>x.json()).then(j=>{const it=j.items||{};
-  for(const r of ROWS){const k=xkeys(r);if(!k.length)continue;if(k.every(x=>(it[x]||0)>0)){INKB.add(r.n);if(typeof PART!=='undefined')delete PART[r.n];}else INKB.delete(r.n);}
+  for(const r of ROWS){const k=xkeys(r);if(!k.length)continue;if(k.every(x=>(it[x]||0)>0)){INKB.add(r.n);if(typeof PART!=='undefined')delete PART[r.n];}else{INKB.delete(r.n);const RS=Object.fromEntries(Object.entries(XS).map(([a,b])=>[b,a])),m=k.filter(x=>!((it[x]||0)>0)).map(x=>RS[x.split(':')[0]]);if(m.length<k.length)MISS[r.n]=m;}}
   draw();}).catch(()=>{});})();
 
 // coverage of all 360 slots (6 subjects x 2 districts x 3 rounds x 2016-2025), live from /xkw-status
