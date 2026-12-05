@@ -50,6 +50,19 @@ every visible word label, and asks clip.audit() which have no clip in lab/tts/in
 /tmp/check_audio.<page>.json -- feed them to bin/tts.py --lines (Chinese) / bin/tts-en.cjs (English), rerun, then
 announce.  Only ONE process writes lab/tts/index.json at a time: say so in room study before running a renderer.
 
+## R-STUDY-VOICE -- narration uses a high-quality voice, never local Kokoro (HARD RULE)
+
+:USER_VERBATIM_2026-12-05T12:16Z (translated from Chinese): "I see the voice is fixed now.  Remember: never use this
+depressing voice again.  We have very high-quality voices, why not use them?"
+Why: lab/geo.html shipped with Kokoro v1.1-zh because the owner's Aliyun voice (longanhuan_v3.6) answered 429
+"token-plan 1-month quota exhausted" -- falling back to Kokoro was the wrong fallback.
+Order: (1) `bin/tts.py --engine ali` (owner's pick, longanhuan_v3.6); (2) when Aliyun fails (quota / 4xx / 5xx),
+`bin/tts.py --engine edge` (Microsoft neural zh-CN-XiaoxiaoNeural, reads embedded English such as S2 / Elasticsearch);
+(3) never Kokoro or another local model for owner-facing narration.  Kokoro stays only for bulk word-card clips that
+already use it.
+Observable: every clip a lesson / explanation page plays has `engine` starting `aliyun:` or `edge:` in
+lab/tts/index.json (check with the page's narration list before announcing the link).
+
 ## R-STUDY-STYLE -- one look for every card page: lab/cards.css (HARD RULE)
 
 :USER_VERBATIM_2026-11-30 (translated): 00:49Z "Beautify the card; it should display well on a narrow iPhone.  Buttons

@@ -76,24 +76,51 @@ def ali_tts(text, voice=ALI_VOICE, k=None):
     return urllib.request.urlopen(r["output"]["audio"]["url"], timeout=60).read()   # OSS link expires -> download now
 
 
-def lines_mode_ali(lines, voice=ALI_VOICE, jobs=1):
+EDGE_VOICE = "zh-CN-XiaoxiaoNeural"
+
+
+def edge_tts_bytes(text, voice=EDGE_VOICE, rate="+0%"):
+    """Microsoft Edge neural voice via the edge-tts package (/tmp/tts-venv, pip edge-tts) -> mp3 bytes.  Owner 12-05 12:12Z
+    (translated) 'the voice quality must improve' on lab/geo.html while the Aliyun token plan is 429 until 12-29: a neural
+    zh voice that also reads embedded English terms (S2, Elasticsearch) that Kokoro's lexicon drops."""
+    import asyncio, edge_tts
+    async def go():
+        buf = bytearray()
+        async for ch in edge_tts.Communicate(text, voice, rate=rate).stream():
+            if ch["type"] == "audio": buf += ch["data"]
+        return bytes(buf)
+    for t in range(3):
+        try:
+            b = asyncio.run(go())
+            if b: return b
+        except Exception as e:
+            err = e
+        time.sleep(2 + 3 * t)
+    raise RuntimeError(f"edge-tts failed: {err if 'err' in dir() else 'empty audio'}")
+
+
+def lines_mode_ali(lines, voice=ALI_VOICE, jobs=1, engine="ali"):
     """same lab/tts/<sha1>.m4a + index.json contract as lines_mode; engine recorded per clip.  --jobs N renders N clips at
     once (MEASURED 02:31Z: 1 -> 18 clips/min, 6 -> 90 clips/min, p50 3.5 s per clip either way); the index is re-read and
     written once at the end, so run one tts.py at a time (two writers lose entries -- seen 00:40Z)."""
     from concurrent.futures import ThreadPoolExecutor
     out = Path(os.environ.get("TTS_OUT") or ROOT / "lab/tts"); out.mkdir(parents=True, exist_ok=True)   # TTS_OUT = staging dir
     idx_f = out / "index.json"; idx = json.loads(idx_f.read_text()) if idx_f.exists() else {}
-    k_ali, t0, eng = ali_key(), time.time(), f"aliyun:{ALI_MODEL}:{voice}"
+    if engine == "edge":
+        voice = voice if voice != ALI_VOICE else EDGE_VOICE
+        k_ali, t0, eng = None, time.time(), f"edge:{voice}"
+    else:
+        k_ali, t0, eng = ali_key(), time.time(), f"aliyun:{ALI_MODEL}:{voice}"
     todo = list(dict.fromkeys(l for l in lines if not ((out / f"{key(l)}.m4a").exists() and idx.get(key(l), {}).get("engine") == eng)))
 
     def one(line):
         k = key(line); dst = out / f"{k}.m4a"; tmp = out / f"{k}.mp3"
-        if dst.exists():   # a crashed earlier run may have left the clip without its index row: index it, do not re-synthesise
+        if dst.exists() and engine != "edge":   # a crashed earlier run may have left the clip without its index row: index it, do not re-synthesise
             d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(dst)],
                                      capture_output=True, text=True).stdout.strip() or 0)
             return k, {"text": line, "engine": eng, "lang": "zh", "seconds": round(d, 2)}
         try:
-            tmp.write_bytes(ali_tts(line, voice, k_ali))
+            tmp.write_bytes(edge_tts_bytes(line, voice) if engine == "edge" else ali_tts(line, voice, k_ali))
         except Exception as e:   # MEASURED 11-30 08:05Z: one bad line ("]") -> HTTP 400 killed a 2046-line run and its index write
             print(f"tts: skip {line[:40]!r}: {str(e)[:80]}", file=sys.stderr); return None
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(tmp), "-c:a", "aac", "-b:a", "64k", str(dst)], check=True)
@@ -108,7 +135,7 @@ def lines_mode_ali(lines, voice=ALI_VOICE, jobs=1):
     idx.update(res)
     idx_f.write_text(json.dumps(idx, ensure_ascii=False, indent=1) + "\n")
     secs = sum(v["seconds"] for _, v in res)
-    print(f"tts: {len(res)} new aliyun clips ({secs:.1f} s audio) in {time.time() - t0:.1f} s, jobs {jobs}; index {len(idx)} -> {out}")
+    print(f"tts: {len(res)} new {engine} clips ({secs:.1f} s audio) in {time.time() - t0:.1f} s, jobs {jobs}; index {len(idx)} -> {out}")
 
 
 def lines_mode(lines, sid, speed):
@@ -134,15 +161,15 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--text"); g.add_argument("--file", type=Path); g.add_argument("--lines", type=Path)
     ap.add_argument("--jobs", type=int, default=1, help="ali: clips rendered at once (6 -> ~90 clips/min)")
-    ap.add_argument("--engine", choices=["ali", "kokoro"], default="ali",
-                    help="ali = Aliyun qwen-audio-3.0-tts-plus longanhuan_v3.6 (owner 15:18Z pick, default); kokoro = local Kokoro v1.1-zh")
+    ap.add_argument("--engine", choices=["ali", "kokoro", "edge"], default="ali",
+                    help="ali = Aliyun qwen-audio-3.0-tts-plus longanhuan_v3.6 (owner 15:18Z pick, default); kokoro = local Kokoro v1.1-zh; edge = Microsoft Edge neural zh-CN-XiaoxiaoNeural (owner 12-05 12:12Z voice quality, Aliyun 429)")
     ap.add_argument("--voice", default=ALI_VOICE)
     ap.add_argument("--sid", type=int, default=4, help="speaker id: 3-57 zh female, 58-102 zh male (default 4 = zf_002: lowest ASR round-trip error of 10 tried, 11:58Z)")
     ap.add_argument("--speed", type=float, default=1.0)
     a = ap.parse_args()
     if a.lines:
         L = json.loads(a.lines.read_text(encoding="utf-8"))
-        return lines_mode_ali(L, a.voice, a.jobs) if a.engine == "ali" else lines_mode(L, a.sid, a.speed)
+        return lines_mode_ali(L, a.voice, a.jobs, a.engine) if a.engine in ("ali", "edge") else lines_mode(L, a.sid, a.speed)
     text = a.text if a.text is not None else a.file.read_text(encoding="utf-8")
     a.out.mkdir(parents=True, exist_ok=True)
     tts, man, t0 = engine(), [], time.time()

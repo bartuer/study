@@ -66,5 +66,7 @@
       u.onstart = () => onstart?.(); u.onend = () => res("tts"); u.onerror = () => res("tts"); speechSynthesis.speak(u);
     });
   }
-  window.clip = { has, play, stop, unlock, ready, preload, audit };
+  // setRate(r): change the speed of the clip that is playing now (lab/geo.html speed button, owner 12-05 12:19Z)
+  function setRate(r) { if (audio) { audio.playbackRate = r; audio.preservesPitch = true; } }
+  window.clip = { has, play, stop, unlock, ready, preload, audit, setRate };
 })();
