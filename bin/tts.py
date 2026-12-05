@@ -67,8 +67,8 @@ ALI_PAYG_URL = "https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechS
 
 
 def ali_payg_key():
-    """pay-as-you-go Bailian key (owner 12-05 12:22Z: the token-plan quota is too small; chathook
-    .github/REPL/fix.archive/aliyun.tts.payg.md + aliyun_tts_payg.sh install) -> None until the owner installs it."""
+    """pay-as-you-go Bailian key (owner 12-05 12:22Z: the token-plan quota is too small;
+    .github/REPL/fix.archive/54.aliyun.tts.payg.md + bin/aliyun_tts_payg.sh install) -> None until the owner installs it."""
     f = ROOT / ".api_key/ali_payg.md"
     if not f.exists(): return None
     L = [l.strip() for l in f.read_text().splitlines() if l.strip()]
