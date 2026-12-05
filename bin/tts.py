@@ -63,16 +63,39 @@ def ali_key():
     return L[L.index("key:") + 1]
 
 
+ALI_PAYG_URL = "https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer"
+
+
+def ali_payg_key():
+    """pay-as-you-go Bailian key (owner 12-05 12:22Z: the token-plan quota is too small; chathook
+    .github/REPL/fix.archive/aliyun.tts.payg.md + aliyun_tts_payg.sh install) -> None until the owner installs it."""
+    f = ROOT / ".api_key/ali_payg.md"
+    if not f.exists(): return None
+    L = [l.strip() for l in f.read_text().splitlines() if l.strip()]
+    return L[L.index("key:") + 1]
+
+
 def ali_tts(text, voice=ALI_VOICE, k=None):
+    """pay-as-you-go key first (no monthly cap), then the token-plan key."""
+    pk = ali_payg_key()
+    if pk:
+        try:
+            return _ali_tts(text, voice, pk, ALI_PAYG_URL)
+        except Exception as e:
+            print(f"tts: aliyun pay-as-you-go failed ({str(e)[:80]}), trying the token plan", file=sys.stderr)
+    return _ali_tts(text, voice, k, ALI_URL)
+
+
+def _ali_tts(text, voice=ALI_VOICE, k=None, url=ALI_URL):
     """owner 15:18Z (translated) 'female voice G sounds best' (G = longanhuan_v3.6, Aliyun qwen-audio-3.0-tts-plus): -> mp3 bytes.
     MEASURED 15:11-15:14Z: 56-185 chars in 3.8-7.5 s (API + OSS download); ASR round-trip CER 0.08 on the poem
     explanation (Kokoro 0.22).  Only text the brain authors goes here -- never student data."""
     import urllib.request
     body = json.dumps({"model": ALI_MODEL, "input": {"text": text, "voice": voice, "format": "mp3", "sample_rate": 24000}}).encode()
-    req = urllib.request.Request(ALI_URL, body, {"Authorization": "Bearer " + (k or ali_key()), "Content-Type": "application/json"})
+    req = urllib.request.Request(url, body, {"Authorization": "Bearer " + (k or ali_key()), "Content-Type": "application/json"})
     r = json.load(urllib.request.urlopen(req, timeout=120))
     if "output" not in r:
-        raise SystemExit(f"tts: aliyun {r.get('code')} {r.get('message')}")
+        raise RuntimeError(f"tts: aliyun {r.get('code')} {r.get('message')}")
     return urllib.request.urlopen(r["output"]["audio"]["url"], timeout=60).read()   # OSS link expires -> download now
 
 
