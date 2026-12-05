@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<script src="boot.js"></script>
+<script src="who.js"></script>
+<title>高考阅读高频词</title>
+<!-- share:begin (bin/pageicons.py; owner 11-30 02:02Z: a one-character icon per page for WeChat link cards) -->
+<meta property="og:title" content="高考阅读高频词">
+<meta property="og:description" content="高考阅读高频词：近三年北京高考阅读里难但常考的 245 个词，A–Z，纯文字卡片">
+<meta property="og:image" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/icon/hfwords.png">
+<meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
+<meta property="og:url" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/hfwords.html">
+<meta property="og:type" content="website">
+<meta name="description" content="高考阅读高频词：近三年北京高考阅读里难但常考的 245 个词，A–Z，纯文字卡片">
+<link rel="icon" type="image/png" href="icon/hfwords-180.png">
+<link rel="apple-touch-icon" href="icon/hfwords-180.png">
+<!-- share:end -->
+<!-- owner 12-05 12:56Z (translated): "Replace the word cards with high-frequency words, NOT as pictures, so memorising is
+     more focused; the words must be more precise and more frequent.  About 50 high-frequency words per reading / paper,
+     memorised in one go; the high-frequency words of the last three years of gaokao English reading as word cards, about
+     200-300.  Sorted A-Z, marked noun / verb / part of speech / derived meanings.  High-frequency does not mean words
+     that appear all the time (is, the) but words that are hard yet come up often in exams."
+     Data: data/hfwords.json (bin/hfwords.py).  Text-only cards: word + IPA + pos + Chinese, tap to see derivatives,
+     collocations and the real gaokao sentence.  Filter by letter or by paper (~50 words each).  Self-check: 认识 / 不认识
+     goes to POST /attempt (who.js) with deck "hfwords", so progress shows up with the other decks. -->
+<style>
+:root { color-scheme: light dark; --bg:#f6f4ef; --card:#fffdf9; --ink:#1d1d1f; --mute:#86868b; --line:#0000001a; --accent:#e8590c; --ok:#2f9e44; --bad:#e03131; }
+@media (prefers-color-scheme: dark) { :root { --bg:#111214; --card:#1c1d21; --ink:#f2f2f4; --mute:#8e8e93; --line:#ffffff1f; } }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 16px -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif; }
+#app { max-width: 46rem; margin: 0 auto; padding: max(.7rem, env(safe-area-inset-top)) .9rem 3rem; }
+h1 { font-size: 1.05rem; margin: .2rem 0 .2rem; } h1 small { color: var(--mute); font-weight: 400; font-size: .8rem; }
+.intro { font-size: .75rem; color: var(--mute); line-height: 1.5; margin: 0 0 .6rem; }
+.bar { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; margin: .35rem 0; }
+select { font-size: 16px !important; }
+select, .pill { font: inherit; font-size: .85rem; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .35rem .75rem; }
+.pill { cursor: pointer; } .pill.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+#az { display: flex; flex-wrap: wrap; gap: .2rem; margin: .3rem 0 .6rem; }
+#az a { min-width: 1.75rem; text-align: center; font-size: .8rem; padding: .25rem 0; border-radius: .4rem; color: var(--mute); text-decoration: none; border: 1px solid transparent; }
+#az a.on { color: var(--ink); border-color: var(--line); } #az a.cur { background: var(--accent); color: #fff; }
+.letter { position: sticky; top: 0; background: var(--bg); font-weight: 700; color: var(--accent); padding: .45rem 0 .25rem; font-size: 1rem; z-index: 1; }
+.card { background: var(--card); border-radius: 1rem; box-shadow: 0 1px 2px #0000000d, 0 6px 18px #00000012; padding: .8rem 1rem; margin: 0 0 .55rem; }
+.head { display: flex; align-items: baseline; gap: .55rem; flex-wrap: wrap; cursor: pointer; }
+.w { font-size: 1.45rem; font-weight: 700; letter-spacing: .01em; }
+.ipa { color: var(--mute); font-size: .85rem; }
+.pos { font-size: .7rem; font-weight: 600; padding: .05rem .4rem; border-radius: .35rem; border: 1px solid var(--line); color: var(--mute); }
+.pos.n { color: #1971c2; border-color: #1971c255; } .pos.v { color: #c2255c; border-color: #c2255c55; } .pos.adj { color: #2f9e44; border-color: #2f9e4455; } .pos.adv { color: #9c36b5; border-color: #9c36b555; }
+.freq { margin-left: auto; font-size: .7rem; color: var(--mute); }
+.zh { font-size: 1.05rem; margin: .35rem 0 0; line-height: 1.5; }
+.hide .zh, .hide .more { filter: blur(6px); }
+.more { margin-top: .45rem; font-size: .85rem; line-height: 1.55; display: none; }
+.open .more { display: block; }
+.more .lab { color: var(--mute); font-size: .72rem; margin-right: .3rem; }
+.ex { margin-top: .35rem; padding-left: .6rem; border-left: 3px solid var(--line); }
+.ex .en { font-style: italic; } .ex .src { color: var(--mute); font-size: .7rem; }
+.ex b { color: var(--accent); font-style: normal; }
+.acts { display: flex; gap: .4rem; margin-top: .5rem; }
+.acts button { font: inherit; font-size: .8rem; color: var(--mute); background: none; border: 1px solid var(--line); border-radius: 999px; padding: .25rem .8rem; cursor: pointer; }
+.acts button.ok.on { color: #fff; background: var(--ok); border-color: var(--ok); } .acts button.bad.on { color: #fff; background: var(--bad); border-color: var(--bad); }
+#stat { font-size: .78rem; color: var(--mute); }
+</style>
+<div id="app">
+  <h1>高考阅读高频词 <small id="count"></small></h1>
+  <p class="intro">近三年（2023–2025）北京高考英语阅读里的「难但常考」词：英语里不算常见（不是 is、the 这类），却在近十年北京高考和海淀、西城模拟卷中反复出现。按 A–Z 排列；点单词看衍生词、搭配和高考原句。选一份试卷，可以只背这份卷子里的约 50 个词。</p>
+  <div class="bar">
+    <select id="paper"><option value="">全部 A–Z</option></select>
+    <span class="pill" id="mode" title="遮住中文自测">遮住中文</span>
+    <span class="pill" id="only">只看不认识</span>
+    <span id="stat"></span>
+  </div>
+  <div id="az"></div>
+  <div id="list"></div>
+</div>
+<script>
+(async function () {
+  const D = await (await fetch("../data/hfwords.json", { cache: "no-cache" })).json();
+  const $ = s => document.querySelector(s), list = $("#list"), az = $("#az");
+  const KEY = "hfwords.mark", mark = JSON.parse(localStorage.getItem(KEY) || "{}");
+  let paper = "", hide = false, only = false;
+  const sel = $("#paper");
+  const cnt = D.papers.map((p, i) => [i, D.words.filter(w => w.p.includes(i)).length]);
+  // gaokao first (newest first), then mocks newest first
+  cnt.sort((a, b) => { const A = D.papers[a[0]].id, B = D.papers[b[0]].id, ga = A.startsWith("bjgk"), gb = B.startsWith("bjgk");
+    return ga !== gb ? (ga ? -1 : 1) : (B.match(/\d{4}/)[0] - A.match(/\d{4}/)[0]) || A.localeCompare(B); });
+  for (const [i, n] of cnt) { const o = document.createElement("option"); o.value = i; o.textContent = `${D.papers[i].name}（${n} 词）`; sel.append(o); }
+  const posCls = p => p.startsWith("n") ? "n" : p.startsWith("v") ? "v" : p.startsWith("adj") ? "adj" : p.startsWith("adv") ? "adv" : "";
+  const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+  function hl(sent, w) { const stem = w.length > 5 ? w.slice(0, w.length - 2) : w;
+    return esc(sent).replace(new RegExp(`\\b(${stem.replace(/[^a-z]/g, "")}[a-z]*)`, "i"), "<b>$1</b>"); }
+  function draw() {
+    const ws = D.words.filter(w => (paper === "" || w.p.includes(+paper)) && (!only || mark[w.w] === "wrong"));
+    $("#count").textContent = `${ws.length} / ${D.n} 词`;
+    const known = D.words.filter(w => mark[w.w] === "right").length, unk = D.words.filter(w => mark[w.w] === "wrong").length;
+    $("#stat").textContent = known + unk ? `认识 ${known} · 不认识 ${unk}` : "";
+    list.innerHTML = ""; az.innerHTML = ""; let cur = "";
+    const letters = new Set(ws.map(w => w.w[0]));
+    for (const L of "abcdefghijklmnopqrstuvwxyz") { const a = document.createElement("a"); a.textContent = L.toUpperCase();
+      if (letters.has(L)) { a.className = "on"; a.href = "#L-" + L; } az.append(a); }
+    for (const w of ws) {
+      if (w.w[0] !== cur) { cur = w.w[0]; const h = document.createElement("div"); h.className = "letter"; h.id = "L-" + cur; h.textContent = cur.toUpperCase(); list.append(h); }
+      const c = document.createElement("div"); c.className = "card" + (hide ? " hide" : "");
+      c.innerHTML = `<div class="head"><span class="w">${esc(w.w)}</span><span class="ipa">${esc(w.ipa)}</span>`
+        + (w.pos || []).map(p => `<span class="pos ${posCls(p)}">${esc(p)}</span>`).join("")
+        + `<span class="freq">${w.df} 份卷 · 高考 ${w.gk.length} 年</span></div>`
+        + `<div class="zh">${esc(w.zh)}</div>`
+        + `<div class="more">`
+        + (w.fam.length ? `<div><span class="lab">衍生</span>${w.fam.map(esc).join("；")}</div>` : "")
+        + (w.col.length ? `<div><span class="lab">搭配</span>${w.col.map(esc).join("；")}</div>` : "")
+        + `<div class="ex"><div class="en">${hl(w.ex, w.w)}</div><div>${esc(w.exzh)}</div><div class="src">${esc(w.exsrc)} 北京高考英语</div></div></div>`
+        + `<div class="acts"><button class="ok${mark[w.w] === "right" ? " on" : ""}">认识</button><button class="bad${mark[w.w] === "wrong" ? " on" : ""}">不认识</button></div>`;
+      c.querySelector(".head").onclick = () => { c.classList.toggle("open"); c.classList.remove("hide"); };
+      c.querySelector(".zh").onclick = () => c.classList.remove("hide");
+      const rec = right => { mark[w.w] = right ? "right" : "wrong"; localStorage.setItem(KEY, JSON.stringify(mark));
+        try { if (window.who) { const k = who.card("hfwords", "card", w.w, "learn"); if (right) k.tap(w.w, true); else { k.tap("?", false); k.skip(); } } } catch (e) {}
+        c.querySelector(".ok").classList.toggle("on", right); c.querySelector(".bad").classList.toggle("on", !right);
+        const known = D.words.filter(x => mark[x.w] === "right").length, unk = D.words.filter(x => mark[x.w] === "wrong").length;
+        $("#stat").textContent = `认识 ${known} · 不认识 ${unk}`; };
+      c.querySelector(".ok").onclick = () => rec(true); c.querySelector(".bad").onclick = () => rec(false);
+      list.append(c);
+    }
+  }
+  sel.onchange = () => { paper = sel.value; draw(); scrollTo(0, 0); };
+  $("#mode").onclick = e => { hide = !hide; e.target.classList.toggle("on", hide); draw(); };
+  $("#only").onclick = e => { only = !only; e.target.classList.toggle("on", only); draw(); };
+  const q = new URLSearchParams(location.search).get("paper");
+  if (q) { const i = D.papers.findIndex(p => p.id === q); if (i >= 0) { paper = String(i); sel.value = paper; } }
+  draw();
+})();
+</script>
