@@ -4,18 +4,22 @@
 // pages become the row's direct link, free mirrors (gaokzx, jingyou, ...) are kept as alternatives.
 //   CHROMIUM=... node bin/xkw_find.cjs [--from N --to M] [--refine]   -> lab/xkw3-links.json (merged, re-runnable)
 //   --engine so: query so.com (360) instead of cn.bing (bing answered c16 with empty pages 12-04)
+//   --rows 18,20 --deep --out F: chosen rows, new query wordings, results merged into F (shard, then merge)
 //   --refine: only rows with no zxxk soft page yet, zxxk-title-worded + site: queries, keeps earlier alt links
 const fs = require('fs'), path = require('path');
 const {chromium} = require(process.env.PLAYWRIGHT_CORE || '/tmp/node_modules/playwright-core');
-const LAB = path.join(__dirname, '..', 'lab'), OUT = path.join(LAB, 'xkw3-links.json');
+const LAB = path.join(__dirname, '..', 'lab'), OUTI = process.argv.indexOf('--out'), OUT = OUTI > 0 ? process.argv[OUTI + 1] : path.join(LAB, 'xkw3-links.json');
 const html = fs.readFileSync(path.join(LAB, 'xkw3.html'), 'utf8');
 const i = html.indexOf('const ROWS=') + 'const ROWS='.length;
 let depth = 0, j = i; for (; j < html.length; j++) { if (html[j] === '[') depth++; if (html[j] === ']' && --depth === 0) break; }
 const ROWS = JSON.parse(html.slice(i, j + 1));
 const arg = k => { const x = process.argv.indexOf(k); return x > 0 ? +process.argv[x + 1] : null; };
 const FROM = arg('--from') || 1, TO = arg('--to') || 1e9;
+// --rows 18,20,21: only these rows; --deep: new wordings (year-first, 第一次模拟, 学年度, per-subject lizong) beyond --refine
+const RI = process.argv.indexOf('--rows'), ONLY = RI > 0 ? new Set(process.argv[RI + 1].split(',').map(Number)) : null;
+const DEEP = process.argv.includes('--deep');
 const SUBJ = ['语文', '数学', '英语', '物理', '化学', '生物'];
-const FREE = /gaokzx\.com|jingyou|zhongkaozx|bjeea|koolearn|xdf\.cn|eol\.cn|gaokao\.com/;
+const FREE = /wenku\.so\.com\/d\/|gaokzx\.com|jingyou|zhongkaozx|bjeea|koolearn|xdf\.cn|eol\.cn|gaokao\.com/;
 function want(r) {
   const y = +r.year, subs = (r.subj.match(/语文|数学|英语|物理|化学|生物/g) || []), lz = /理综/.test(r.subj);
   return {y, subs, lz, dist: r.dist + '区'};
@@ -42,6 +46,15 @@ function queries(r) {
   const w = want(r), s = w.lz ? '理综' + (w.subs.length === 1 ? w.subs[0] : '') : w.subs.join('');
   const qm = r.rnd === '期末' ? `${w.y - 1}-${w.y}学年高三上学期期末` : `${w.y}届高三${r.rnd}`;
   const base = [`学科网 精品解析 北京市${w.dist}${qm}${s}试题`, `zxxk 北京市${w.dist}${qm} ${s}`];
+  if (DEEP) {   // owner 12-05 01:47Z 'crawl the rest again for more direct download links' (translated)
+    const subs = w.lz ? w.subs : [w.subs.join('')], d = '北京市' + w.dist, out = [];
+    for (const z of subs) {
+      if (r.rnd === '期末') out.push(`${d}${w.y}届高三上学期期末考试${z}试题`, `${d}${w.y - 1}-${w.y}学年度第一学期期末 高三${z}`, `${w.y}北京${r.dist}高三期末${z} 学科网`);
+      else if (r.rnd === '一模') out.push(`${d}${w.y}届高三下学期第一次模拟考试${z}`, `${d}${w.y}届高三第一次模拟${w.lz ? '理综' : ''}${z}`, `${w.y}北京${r.dist}高三一模${z} 学科网`, `${d}${w.y}届高三4月统一练习${z}`);
+      else out.push(`${d}${w.y}届高三第二次模拟${z}`, `${w.y}北京${r.dist}高三二模${z} 学科网`);
+    }
+    return out;
+  }
   if (!REFINE) return base;
   // owner 12-04 01:02Z 'the new download list must have direct links' (translated): rows with no zxxk soft page get
   // site-restricted variants in zxxk's own title wording (yimo = second-semester midterm / April, qimo = first-semester final, lizong split by subject)
@@ -58,10 +71,10 @@ const ENGINE = (process.argv.indexOf('--engine') > 0 ? process.argv[process.argv
   const b = await chromium.launch({executablePath: process.env.CHROMIUM});
   const p = await b.newPage({userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', locale: 'zh-CN'});
   for (const r of ROWS) {
-    if (r.n < FROM || r.n > TO) continue;
+    if (r.n < FROM || r.n > TO || (ONLY && !ONLY.has(r.n))) continue;
     const prev = (db.rows || {})[r.n];
     if (REFINE && prev && prev.soft && prev.soft.length) continue;
-    const rec = REFINE && prev ? {soft: [], alt: prev.alt || [], q: prev.q || []} : {soft: [], alt: [], q: []};
+    const rec = (REFINE || DEEP) && prev ? {soft: [], alt: prev.alt || [], q: prev.q || []} : {soft: [], alt: [], q: []};
     for (const q of queries(r)) {
       rec.q.push(q);
       for (let k = 0; k < 3; k++) try {
