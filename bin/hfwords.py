@@ -79,3 +79,7 @@ print(len(papers),len(R));
 for n in (200,250,280): print(n, R[min(n,len(R))-1]['df'])
 print([r['w'] for r in R[:280]][::7])
 
+
+# phrases (owner 13:35Z): gpt-6-sol lists each bjgk 2023-25 paper's useful phrases (/workspace/m09/hf/phr_raw.json); each
+# phrase is counted across the 69 papers with an inflection + sb./sth. placeholder regex (see rx() in the 12-05 session);
+# 104 kept by hand (exam-useful, mostly df >= 3) -> data/hfwords.json "phrases" with zh / note / example by gpt-6-sol.

@@ -7,12 +7,12 @@
 <title>高考阅读高频词</title>
 <!-- share:begin (bin/pageicons.py; owner 11-30 02:02Z: a one-character icon per page for WeChat link cards) -->
 <meta property="og:title" content="高考阅读高频词">
-<meta property="og:description" content="高考阅读高频词：近三年北京高考阅读里难但常考的 245 个词，A–Z，纯文字卡片">
+<meta property="og:description" content="高考阅读高频词：近三年北京高考阅读里难但常考的 245 个单词 + 104 个短语，先想再看中文，不认识的集中背">
 <meta property="og:image" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/icon/hfwords.png">
 <meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
 <meta property="og:url" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/hfwords.html">
 <meta property="og:type" content="website">
-<meta name="description" content="高考阅读高频词：近三年北京高考阅读里难但常考的 245 个词，A–Z，纯文字卡片">
+<meta name="description" content="高考阅读高频词：近三年北京高考阅读里难但常考的 245 个单词 + 104 个短语，先想再看中文，不认识的集中背">
 <link rel="icon" type="image/png" href="icon/hfwords-180.png">
 <link rel="apple-touch-icon" href="icon/hfwords-180.png">
 <!-- share:end -->
@@ -23,7 +23,11 @@
      that appear all the time (is, the) but words that are hard yet come up often in exams."
      Data: data/hfwords.json (bin/hfwords.py).  Text-only cards: word + IPA + pos + Chinese, tap to see derivatives,
      collocations and the real gaokao sentence.  Filter by letter or by paper (~50 words each).  Self-check: 认识 / 不认识
-     goes to POST /attempt (who.js) with deck "hfwords", so progress shows up with the other decks. -->
+     goes to POST /attempt (who.js) with deck "hfwords", so progress shows up with the other decks.
+     owner 13:35Z (translated): "also add phrases; do not show the Chinese at first; after 认识/不认识, split the known
+     and unknown words into two groups, then systematically give the words to memorise".  -> 单词 / 短语 tabs; Chinese
+     hidden until tapped; groups 未标 / 不认识 / 认识; 开始背 drills the 不认识 group in rounds of 10 (a card leaves the
+     round after 记住了 twice and moves to 认识; 没记住 puts it back later in the round). -->
 <style>
 :root { color-scheme: light dark; --bg:#f6f4ef; --card:#fffdf9; --ink:#1d1d1f; --mute:#86868b; --line:#0000001a; --accent:#e8590c; --ok:#2f9e44; --bad:#e03131; }
 @media (prefers-color-scheme: dark) { :root { --bg:#111214; --card:#1c1d21; --ink:#f2f2f4; --mute:#8e8e93; --line:#ffffff1f; } }
@@ -31,100 +35,158 @@
 html, body { margin: 0; background: var(--bg); color: var(--ink); font: 16px -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif; }
 #app { max-width: 46rem; margin: 0 auto; padding: max(.7rem, env(safe-area-inset-top)) .9rem 3rem; }
 h1 { font-size: 1.05rem; margin: .2rem 0 .2rem; } h1 small { color: var(--mute); font-weight: 400; font-size: .8rem; }
-.intro { font-size: .75rem; color: var(--mute); line-height: 1.5; margin: 0 0 .6rem; }
+.intro { font-size: .75rem; color: var(--mute); line-height: 1.5; margin: 0 0 .5rem; }
 .bar { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; margin: .35rem 0; }
 select { font-size: 16px !important; }
 select, .pill { font: inherit; font-size: .85rem; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .35rem .75rem; }
-.pill { cursor: pointer; } .pill.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.pill { cursor: pointer; user-select: none; } .pill.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.pill.go { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+.pill b { font-weight: 600; margin-left: .2rem; }
 #az { display: flex; flex-wrap: wrap; gap: .2rem; margin: .3rem 0 .6rem; }
 #az a { min-width: 1.75rem; text-align: center; font-size: .8rem; padding: .25rem 0; border-radius: .4rem; color: var(--mute); text-decoration: none; border: 1px solid transparent; }
-#az a.on { color: var(--ink); border-color: var(--line); } #az a.cur { background: var(--accent); color: #fff; }
+#az a.on { color: var(--ink); border-color: var(--line); }
 .letter { position: sticky; top: 0; background: var(--bg); font-weight: 700; color: var(--accent); padding: .45rem 0 .25rem; font-size: 1rem; z-index: 1; }
 .card { background: var(--card); border-radius: 1rem; box-shadow: 0 1px 2px #0000000d, 0 6px 18px #00000012; padding: .8rem 1rem; margin: 0 0 .55rem; }
 .head { display: flex; align-items: baseline; gap: .55rem; flex-wrap: wrap; cursor: pointer; }
-.w { font-size: 1.45rem; font-weight: 700; letter-spacing: .01em; }
+.w { font-size: 1.45rem; font-weight: 700; letter-spacing: .01em; } .ph .w { font-size: 1.2rem; }
 .ipa { color: var(--mute); font-size: .85rem; }
 .pos { font-size: .7rem; font-weight: 600; padding: .05rem .4rem; border-radius: .35rem; border: 1px solid var(--line); color: var(--mute); }
 .pos.n { color: #1971c2; border-color: #1971c255; } .pos.v { color: #c2255c; border-color: #c2255c55; } .pos.adj { color: #2f9e44; border-color: #2f9e4455; } .pos.adv { color: #9c36b5; border-color: #9c36b555; }
 .freq { margin-left: auto; font-size: .7rem; color: var(--mute); }
 .zh { font-size: 1.05rem; margin: .35rem 0 0; line-height: 1.5; }
-.hide .zh, .hide .more { filter: blur(6px); }
-.more { margin-top: .45rem; font-size: .85rem; line-height: 1.55; display: none; }
-.open .more { display: block; }
+.peek { margin-top: .35rem; font-size: .8rem; color: var(--mute); border: 1px dashed var(--line); border-radius: .6rem; padding: .3rem .6rem; cursor: pointer; display: none; }
+.card.closed .peek { display: inline-block; } .card.closed .zh, .card.closed .more, .card.closed .exzh { display: none; }
+.more { margin-top: .45rem; font-size: .85rem; line-height: 1.55; }
 .more .lab { color: var(--mute); font-size: .72rem; margin-right: .3rem; }
-.ex { margin-top: .35rem; padding-left: .6rem; border-left: 3px solid var(--line); }
+.ex { margin-top: .35rem; padding-left: .6rem; border-left: 3px solid var(--line); font-size: .88rem; line-height: 1.5; }
 .ex .en { font-style: italic; } .ex .src { color: var(--mute); font-size: .7rem; }
 .ex b { color: var(--accent); font-style: normal; }
 .acts { display: flex; gap: .4rem; margin-top: .5rem; }
-.acts button { font: inherit; font-size: .8rem; color: var(--mute); background: none; border: 1px solid var(--line); border-radius: 999px; padding: .25rem .8rem; cursor: pointer; }
+.acts button { font: inherit; font-size: .8rem; color: var(--mute); background: none; border: 1px solid var(--line); border-radius: 999px; padding: .3rem .9rem; cursor: pointer; }
 .acts button.ok.on { color: #fff; background: var(--ok); border-color: var(--ok); } .acts button.bad.on { color: #fff; background: var(--bad); border-color: var(--bad); }
-#stat { font-size: .78rem; color: var(--mute); }
+#drill { position: fixed; inset: 0; background: var(--bg); z-index: 20; display: none; flex-direction: column; padding: max(.8rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom)); }
+#drill.on { display: flex; }
+#drill .top { display: flex; align-items: center; gap: .5rem; font-size: .85rem; color: var(--mute); max-width: 40rem; width: 100%; margin: 0 auto; }
+#drill .prog { flex: 1; height: .35rem; background: var(--line); border-radius: 1rem; overflow: hidden; } #drill .prog i { display: block; height: 100%; background: var(--ok); width: 0; transition: width .3s; }
+#dcard { flex: 1; max-width: 40rem; width: 100%; margin: .8rem auto; background: var(--card); border-radius: 1.4rem; box-shadow: 0 1px 2px #0000000d, 0 12px 32px #0000001a; padding: 1.2rem; display: flex; flex-direction: column; justify-content: center; gap: .6rem; text-align: center; overflow: auto; }
+#dcard .w { font-size: clamp(1.8rem, 9vw, 2.6rem); }
+#dcard .zh { font-size: 1.25rem; } #dcard .ex { text-align: left; }
+#dbtns { max-width: 40rem; width: 100%; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+#dbtns button { font: 600 1.05rem system-ui, sans-serif; padding: .85rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+#dbtns .ok { background: var(--ok); color: #fff; border-color: var(--ok); } #dbtns .bad { background: var(--bad); color: #fff; border-color: var(--bad); }
+#dbtns .show { grid-column: 1 / -1; background: var(--ink); color: var(--bg); }
+.empty { color: var(--mute); font-size: .9rem; padding: 1.2rem 0; text-align: center; }
 </style>
 <div id="app">
   <h1>高考阅读高频词 <small id="count"></small></h1>
-  <p class="intro">近三年（2023–2025）北京高考英语阅读里的「难但常考」词：英语里不算常见（不是 is、the 这类），却在近十年北京高考和海淀、西城模拟卷中反复出现。按 A–Z 排列；点单词看衍生词、搭配和高考原句。选一份试卷，可以只背这份卷子里的约 50 个词。</p>
+  <p class="intro">近三年（2023–2025）北京高考英语阅读里「难但常考」的单词和短语：不是 is、the 这类常见词，而是在近十年北京高考和海淀、西城模拟卷里反复出现的。先看英文、自己想意思，再点开看中文；标「认识 / 不认识」以后，点「开始背」集中背不认识的。</p>
   <div class="bar">
-    <select id="paper"><option value="">全部 A–Z</option></select>
-    <span class="pill" id="mode" title="遮住中文自测">遮住中文</span>
-    <span class="pill" id="only">只看不认识</span>
-    <span id="stat"></span>
+    <span class="pill on" data-kind="w">单词 <b id="nw"></b></span><span class="pill" data-kind="p">短语 <b id="np"></b></span>
+    <select id="paper"><option value="">全部试卷</option></select>
+  </div>
+  <div class="bar">
+    <span class="pill on" data-g="all">全部</span><span class="pill" data-g="new">未标 <b id="gnew"></b></span><span class="pill" data-g="wrong">不认识 <b id="gwrong"></b></span><span class="pill" data-g="right">认识 <b id="gright"></b></span>
+    <span class="pill go" id="go">开始背</span>
   </div>
   <div id="az"></div>
   <div id="list"></div>
 </div>
+<div id="drill"><div class="top"><span class="ghost" id="dx" style="cursor:pointer;font-size:1.1rem">✕</span><div class="prog"><i id="dprog"></i></div><span id="dtxt"></span></div>
+  <div id="dcard"></div><div id="dbtns"></div></div>
 <script>
 (async function () {
   const D = await (await fetch("../data/hfwords.json", { cache: "no-cache" })).json();
   const $ = s => document.querySelector(s), list = $("#list"), az = $("#az");
-  const KEY = "hfwords.mark", mark = JSON.parse(localStorage.getItem(KEY) || "{}");
-  let paper = "", hide = false, only = false;
+  const KEY = "hfwords.mark", mark = JSON.parse(localStorage.getItem(KEY) || "{}");   // id -> right | wrong
+  const save = () => localStorage.setItem(KEY, JSON.stringify(mark));
+  let kind = "w", group = "all", paper = "";
+  const items = () => kind === "w" ? D.words : D.phrases;
+  const id = x => (kind === "w" ? "w:" : "p:") + (x.w || x.p);
+  const inPaper = x => paper === "" || (x.w ? x.p : x.pp).includes(+paper);
   const sel = $("#paper");
-  const cnt = D.papers.map((p, i) => [i, D.words.filter(w => w.p.includes(i)).length]);
-  // gaokao first (newest first), then mocks newest first
+  const cnt = D.papers.map((p, i) => [i, D.words.filter(w => w.p.includes(i)).length, D.phrases.filter(w => w.pp.includes(i)).length]);
   cnt.sort((a, b) => { const A = D.papers[a[0]].id, B = D.papers[b[0]].id, ga = A.startsWith("bjgk"), gb = B.startsWith("bjgk");
     return ga !== gb ? (ga ? -1 : 1) : (B.match(/\d{4}/)[0] - A.match(/\d{4}/)[0]) || A.localeCompare(B); });
-  for (const [i, n] of cnt) { const o = document.createElement("option"); o.value = i; o.textContent = `${D.papers[i].name}（${n} 词）`; sel.append(o); }
+  for (const [i, n, m] of cnt) { const o = document.createElement("option"); o.value = i; o.textContent = `${D.papers[i].name}（${n} 词 · ${m} 短语）`; sel.append(o); }
   const posCls = p => p.startsWith("n") ? "n" : p.startsWith("v") ? "v" : p.startsWith("adj") ? "adj" : p.startsWith("adv") ? "adv" : "";
   const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
-  function hl(sent, w) { const stem = w.length > 5 ? w.slice(0, w.length - 2) : w;
-    return esc(sent).replace(new RegExp(`\\b(${stem.replace(/[^a-z]/g, "")}[a-z]*)`, "i"), "<b>$1</b>"); }
+  function hl(sent, x) {
+    if (x.w) { const stem = x.w.length > 5 ? x.w.slice(0, x.w.length - 2) : x.w; return esc(sent).replace(new RegExp(`\\b(${stem.replace(/[^a-z]/g, "")}[a-z]*)`, "i"), "<b>$1</b>"); }
+    const key = x.p.split(" ").filter(t => !/^(sb\.?|sth\.?|do|doing|be|one's|oneself|to|a|the)$/.test(t)).slice(0, 2);
+    let h = esc(sent); for (const k of key) h = h.replace(new RegExp(`\\b(${k.slice(0, Math.max(3, k.length - 2)).replace(/[^a-z]/gi, "")}[a-z]*)`, "i"), "<b>$1</b>"); return h; }
+  function face(x, big) {   // English part, then the hidden part
+    const top = x.w
+      ? `<span class="w">${esc(x.w)}</span><span class="ipa">${esc(x.ipa)}</span>` + (x.pos || []).map(p => `<span class="pos ${posCls(p)}">${esc(p)}</span>`).join("")
+      : `<span class="w">${esc(x.p)}</span>`;
+    const src = x.exsrc ? `<div class="src">${esc(x.exsrc)} 北京高考英语</div>` : "";
+    const more = x.w
+      ? (x.fam.length ? `<div><span class="lab">衍生</span>${x.fam.map(esc).join("；")}</div>` : "") + (x.col.length ? `<div><span class="lab">搭配</span>${x.col.map(esc).join("；")}</div>` : "")
+      : (x.note ? `<div><span class="lab">用法</span>${esc(x.note)}</div>` : "");
+    return { top, en: `<div class="ex"><div class="en">${hl(x.ex, x)}</div>${src}</div>`, hid: `<div class="zh">${esc(x.zh)}</div><div class="more">${more}</div><div class="ex exzh">${esc(x.exzh)}</div>` };
+  }
+  function counts() {
+    const all = items().filter(inPaper), r = all.filter(x => mark[id(x)] === "right").length, w = all.filter(x => mark[id(x)] === "wrong").length;
+    $("#gnew").textContent = all.length - r - w; $("#gwrong").textContent = w; $("#gright").textContent = r;
+    $("#nw").textContent = D.words.length; $("#np").textContent = D.phrases.length;
+    $("#go").textContent = w ? `开始背（${w}）` : "开始背";
+  }
   function draw() {
-    const ws = D.words.filter(w => (paper === "" || w.p.includes(+paper)) && (!only || mark[w.w] === "wrong"));
-    $("#count").textContent = `${ws.length} / ${D.n} 词`;
-    const known = D.words.filter(w => mark[w.w] === "right").length, unk = D.words.filter(w => mark[w.w] === "wrong").length;
-    $("#stat").textContent = known + unk ? `认识 ${known} · 不认识 ${unk}` : "";
-    list.innerHTML = ""; az.innerHTML = ""; let cur = "";
-    const letters = new Set(ws.map(w => w.w[0]));
+    const ws = items().filter(x => inPaper(x) && (group === "all" || (group === "new" ? !mark[id(x)] : mark[id(x)] === group)));
+    $("#count").textContent = `${ws.length} 个`;
+    counts(); list.innerHTML = ""; az.innerHTML = ""; let cur = "";
+    const first = x => (x.w || x.p.replace(/^(be|a|an|the) /, ""))[0];
+    const letters = new Set(ws.map(first));
     for (const L of "abcdefghijklmnopqrstuvwxyz") { const a = document.createElement("a"); a.textContent = L.toUpperCase();
       if (letters.has(L)) { a.className = "on"; a.href = "#L-" + L; } az.append(a); }
-    for (const w of ws) {
-      if (w.w[0] !== cur) { cur = w.w[0]; const h = document.createElement("div"); h.className = "letter"; h.id = "L-" + cur; h.textContent = cur.toUpperCase(); list.append(h); }
-      const c = document.createElement("div"); c.className = "card" + (hide ? " hide" : "");
-      c.innerHTML = `<div class="head"><span class="w">${esc(w.w)}</span><span class="ipa">${esc(w.ipa)}</span>`
-        + (w.pos || []).map(p => `<span class="pos ${posCls(p)}">${esc(p)}</span>`).join("")
-        + `<span class="freq">${w.df} 份卷 · 高考 ${w.gk.length} 年</span></div>`
-        + `<div class="zh">${esc(w.zh)}</div>`
-        + `<div class="more">`
-        + (w.fam.length ? `<div><span class="lab">衍生</span>${w.fam.map(esc).join("；")}</div>` : "")
-        + (w.col.length ? `<div><span class="lab">搭配</span>${w.col.map(esc).join("；")}</div>` : "")
-        + `<div class="ex"><div class="en">${hl(w.ex, w.w)}</div><div>${esc(w.exzh)}</div><div class="src">${esc(w.exsrc)} 北京高考英语</div></div></div>`
-        + `<div class="acts"><button class="ok${mark[w.w] === "right" ? " on" : ""}">认识</button><button class="bad${mark[w.w] === "wrong" ? " on" : ""}">不认识</button></div>`;
-      c.querySelector(".head").onclick = () => { c.classList.toggle("open"); c.classList.remove("hide"); };
-      c.querySelector(".zh").onclick = () => c.classList.remove("hide");
-      const rec = right => { mark[w.w] = right ? "right" : "wrong"; localStorage.setItem(KEY, JSON.stringify(mark));
-        try { if (window.who) { const k = who.card("hfwords", "card", w.w, "learn"); if (right) k.tap(w.w, true); else { k.tap("?", false); k.skip(); } } } catch (e) {}
-        c.querySelector(".ok").classList.toggle("on", right); c.querySelector(".bad").classList.toggle("on", !right);
-        const known = D.words.filter(x => mark[x.w] === "right").length, unk = D.words.filter(x => mark[x.w] === "wrong").length;
-        $("#stat").textContent = `认识 ${known} · 不认识 ${unk}`; };
+    if (!ws.length) list.innerHTML = `<div class="empty">${group === "wrong" ? "还没有标「不认识」的。先在「全部」或「未标」里逐个标一下。" : group === "right" ? "还没有标「认识」的。" : "这里没有了。"}</div>`;
+    for (const x of ws) {
+      const f = first(x); if (f !== cur) { cur = f; const h = document.createElement("div"); h.className = "letter"; h.id = "L-" + cur; h.textContent = cur.toUpperCase(); list.append(h); }
+      const F = face(x), c = document.createElement("div"); c.className = "card closed" + (x.w ? "" : " ph");
+      c.innerHTML = `<div class="head">${F.top}<span class="freq">${x.df} 份卷</span></div>${F.en}<span class="peek">想一想，点这里看中文</span>${F.hid}`
+        + `<div class="acts"><button class="ok${mark[id(x)] === "right" ? " on" : ""}">认识</button><button class="bad${mark[id(x)] === "wrong" ? " on" : ""}">不认识</button></div>`;
+      const open = () => c.classList.remove("closed");
+      c.querySelector(".peek").onclick = open; c.querySelector(".head").onclick = () => c.classList.toggle("closed");
+      const k = id(x), rec = right => { mark[k] = right ? "right" : "wrong"; save(); log(x, right, "learn");
+        c.querySelector(".ok").classList.toggle("on", right); c.querySelector(".bad").classList.toggle("on", !right); counts();
+        if (group !== "all") setTimeout(() => { c.remove(); }, 250); };
       c.querySelector(".ok").onclick = () => rec(true); c.querySelector(".bad").onclick = () => rec(false);
       list.append(c);
     }
   }
+  function log(x, right, mode) { try { if (window.who) { const k = who.card(kind === "w" ? "hfwords" : "hfphrases", "card", x.w || x.p, mode); if (right) k.tap(x.w || x.p, true); else { k.tap("?", false); k.skip(); } } } catch (e) {} }
+  // drill: rounds of 10 from the 不认识 group (then 未标 when 不认识 is empty); a card needs 记住了 twice to leave the round
+  let Q = [], need = {}, total = 0;
+  function startDrill() {
+    let pool = items().filter(x => inPaper(x) && mark[id(x)] === "wrong");
+    if (!pool.length) pool = items().filter(x => inPaper(x) && !mark[id(x)]);
+    if (!pool.length) { alert("这一组都认识了！换一份试卷或切到短语。"); return; }
+    pool = pool.sort(() => Math.random() - .5).slice(0, 10);
+    Q = pool.slice(); need = {}; for (const x of pool) need[id(x)] = 2; total = pool.length * 2;
+    $("#drill").classList.add("on"); document.body.style.overflow = "hidden"; next();
+  }
+  function left() { return Object.values(need).reduce((a, b) => a + b, 0); }
+  function next() {
+    $("#dprog").style.width = (100 * (total - left()) / total) + "%";
+    if (!Q.length) { $("#dcard").innerHTML = `<div class="w">这一轮背完了 🎉</div><div class="zh">记住的 ${Object.keys(need).length} 个已移到「认识」</div>`;
+      $("#dtxt").textContent = ""; $("#dbtns").innerHTML = `<button class="show" id="again">再来一轮</button>`; $("#again").onclick = startDrill; return; }
+    const x = Q.shift(), F = face(x); $("#dtxt").textContent = `还剩 ${new Set(Q.map(id).concat(id(x))).size} 个`;
+    $("#dcard").innerHTML = `<div class="head" style="justify-content:center">${F.top}</div>${F.en}`;
+    $("#dbtns").innerHTML = `<button class="show" id="show">想好了，看中文</button>`;
+    $("#show").onclick = () => { $("#dcard").innerHTML += F.hid;
+      $("#dbtns").innerHTML = `<button class="bad" id="no">没记住</button><button class="ok" id="yes">记住了</button>`;
+      $("#yes").onclick = () => { const k = id(x); need[k]--; log(x, true, "quiz");
+        if (need[k] > 0) Q.splice(Math.min(Q.length, 3 + Math.floor(Math.random() * 3)), 0, x); else { mark[k] = "right"; save(); } next(); };
+      $("#no").onclick = () => { const k = id(x); need[k] = 2; mark[k] = "wrong"; save(); log(x, false, "quiz"); Q.splice(Math.min(Q.length, 2), 0, x); next(); }; };
+  }
+  $("#dx").onclick = () => { $("#drill").classList.remove("on"); document.body.style.overflow = ""; draw(); };
+  $("#go").onclick = startDrill;
+  document.querySelectorAll("[data-kind]").forEach(b => b.onclick = () => { kind = b.dataset.kind; document.querySelectorAll("[data-kind]").forEach(x => x.classList.toggle("on", x === b)); draw(); scrollTo(0, 0); });
+  document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { group = b.dataset.g; document.querySelectorAll("[data-g]").forEach(x => x.classList.toggle("on", x === b)); draw(); scrollTo(0, 0); });
   sel.onchange = () => { paper = sel.value; draw(); scrollTo(0, 0); };
-  $("#mode").onclick = e => { hide = !hide; e.target.classList.toggle("on", hide); draw(); };
-  $("#only").onclick = e => { only = !only; e.target.classList.toggle("on", only); draw(); };
-  const q = new URLSearchParams(location.search).get("paper");
-  if (q) { const i = D.papers.findIndex(p => p.id === q); if (i >= 0) { paper = String(i); sel.value = paper; } }
-  draw();
+  // migrate 12-05 marks (keyed by bare word) to w:<word>
+  for (const k of Object.keys(mark)) if (!k.includes(":")) { mark["w:" + k] = mark[k]; delete mark[k]; } save();
+  const q = new URLSearchParams(location.search);
+  if (q.get("paper")) { const i = D.papers.findIndex(p => p.id === q.get("paper")); if (i >= 0) { paper = String(i); sel.value = paper; } }
+  if (q.get("kind") === "p") document.querySelector('[data-kind="p"]').click(); else draw();
 })();
 </script>
