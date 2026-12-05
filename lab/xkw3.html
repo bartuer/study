@@ -45,14 +45,15 @@ function draw(){const left=ROWS.filter(r=>!INKB.has(r.n)&&!done.has(r.n)).length
  list.innerHTML='';for(const r of ROWS){if(INKB.has(r.n)&&!SHOWKB)continue;const d=document.createElement('div');d.className='row'+(INKB.has(r.n)?' kb':done.has(r.n)?' done':'');
  const c=document.createElement('input');c.type='checkbox';c.checked=done.has(r.n);
  c.onchange=()=>{c.checked?done.add(r.n):done.delete(r.n);localStorage.setItem(KEY,JSON.stringify([...done]));draw()};
- const a=document.createElement('a');a.target='_blank';a.rel='noopener';const L=(LINKS[r.n]||{}),sf=(L.soft||[])[0];
+ const a=document.createElement('a');a.target='_blank';a.rel='noopener';const L=(LINKS[r.n]||{}),SF=(L.soft||[]).filter(o=>!o.wrong),sf=SF[0];
  const cs=catSubs(r);a.href=sf?sf.u:titleUrl(r);a.textContent=(MISS[r.n]?'理综（还缺'+MISS[r.n].join('/')+'）':r.subj)+' · '+r.dist+' '+r.rnd+' '+r.year;if(sf){a.title=sf.t;a.className='hit'}
  const x=document.createElement('div');x.className='sub';
+ // soft entries with .wrong (owner upload proved the page is another paper, e.g. row 32 soft/5290175 = 初三 not 高三) are skipped
  // owner 12-05 02:22Z (translated) 'keep digging for the links search cannot find': alt entries with .free = a verified free
  // download (file fetched from c16 and checked: right paper, questions + answers) -> one green line on top of the row
  const fr=(L.alt||[]).filter(o=>o.free);for(const o of fr){const t=document.createElement(o.got?'span':'a');if(!o.got){t.href=o.u;t.target='_blank';t.className='free'}else t.style.color='#0a7a2f';t.textContent=(o.got?'✓ ':'⬇ ')+o.t;x.append(t,document.createElement('br'))}
  if(sf){const t=document.createElement('div');t.textContent='✓ '+sf.t;x.append(t)}
- const more=[...(L.soft||[]).slice(1,3).map(o=>['学科网',o]),...(L.alt||[]).filter(o=>!o.free).slice(0,2).map(o=>[new URL(o.u).hostname.replace(/^www\./,''),o])];
+ const more=[...SF.slice(1,3).map(o=>['学科网',o]),...(L.alt||[]).filter(o=>!o.free).slice(0,2).map(o=>[new URL(o.u).hostname.replace(/^www\./,''),o])];
  if(!sf&&r.title){const t=document.createElement('div');t.textContent='→ 学科网搜索“'+r.title+'”，在结果里选“精品解析”';x.append(t);const m=document.createElement('a');m.href=catUrl(r,cs[0]);m.target='_blank';m.textContent='分类页';x.append(m,' · ')}
  if(!sf){const t=document.createElement('div');t.textContent='→ 学科网按标题搜：“'+zxTitle(r)+'”，选标题带“精品解析”的那份';x.append(t);for(const s of cs.slice(1)){const m=document.createElement('a');m.href=titleUrl(r,s);m.target='_blank';m.textContent=s+'：按标题搜';x.append(m,' · ')}{const m=document.createElement('a');m.href=catUrl(r,cs[0]);m.target='_blank';m.textContent='备用：'+(r.rnd==='一模'?'期中':r.rnd)+'分类页';x.append(m,' · ')}for(const s of cs.slice(1)){const m=document.createElement('a');m.href=catUrl(r,s);m.target='_blank';m.textContent=s+'分类页';x.append(m,' · ')}}
  const q=document.createElement('a');q.href=zxUrl(r);q.target='_blank';q.textContent='关键词搜索';x.append(q);
