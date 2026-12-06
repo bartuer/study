@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<script src="boot.js"></script>
+<title>两片曲面其实一样</title>
+<!-- share:begin (bin/pageicons.py; owner 11-30 02:02Z: a one-character icon per page for WeChat link cards) -->
+<meta property="og:title" content="两片曲面其实一样">
+<meta property="og:description" content="两片曲面其实一样：灯罩 = 椭球面 + 波浪接缝，三维动画把上片转 180° 正好盖住下片">
+<meta property="og:image" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/icon/twopieces.png">
+<meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
+<meta property="og:url" content="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/twopieces.html">
+<meta property="og:type" content="website">
+<meta name="description" content="两片曲面其实一样：灯罩 = 椭球面 + 波浪接缝，三维动画把上片转 180° 正好盖住下片">
+<link rel="icon" type="image/png" href="icon/twopieces-180.png">
+<link rel="apple-touch-icon" href="icon/twopieces-180.png">
+<!-- share:end -->
+<!-- owner 12-06 09:41Z: three photos of a pendant lamp whose shade is two curved panels joined along a wavy seam, and
+     (translated) "write down the surface equations, and use a 3D animation to show that the two pieces are actually the
+     same".  Model: the shade = ellipsoid x²/a²+y²/b²+z²/c²=1 (proportions read off the photos, not measured); the seam =
+     the curve φ = α·sin2θ in the ellipsoid's angle coordinates (two highs, two lows per turn, like a tennis ball).  Piece
+     A (above the seam) turned 180° about the x-axis, (x,y,z) -> (x,-y,-z) i.e. (θ,φ) -> (-θ,-φ), lands exactly on piece B,
+     so the two pieces are congruent.  The animation does that motion; sliders change a, b, c, α and the identity still
+     holds (it only needs an axis-aligned ellipsoid and an odd-in-θ, sin2θ-type seam). -->
+<style>
+:root { color-scheme: light dark; --bg:#f6f4ef; --card:#fffdf9; --ink:#1d1d1f; --mute:#86868b; --line:#0000001a; --a:#e8590c; --b:#1971c2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#111214; --card:#1c1d21; --ink:#f2f2f4; --mute:#8e8e93; --line:#ffffff1f; } }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 16px -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif; }
+#app { max-width: 60rem; margin: 0 auto; padding: max(.6rem, env(safe-area-inset-top)) .8rem 2rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+#app > * { min-width: 0; }
+@media (min-width: 900px) { #app { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } #eq { grid-row: span 2; } }
+h1 { font-size: 1.05rem; margin: .2rem 0; grid-column: 1 / -1; } h1 small { color: var(--mute); font-weight: 400; font-size: .8rem; }
+#view { position: relative; background: var(--card); border-radius: 1.1rem; box-shadow: 0 1px 2px #0000000d, 0 8px 24px #00000014; overflow: hidden; aspect-ratio: 1 / .85; touch-action: none; }
+#view canvas { display: block; width: 100%; height: 100%; }
+#cap { position: absolute; left: .8rem; right: .8rem; bottom: .6rem; font-size: .85rem; text-align: center; pointer-events: none; text-shadow: 0 0 6px var(--card); }
+.ctl { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.ctl button { font: inherit; font-size: .85rem; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .4rem .9rem; cursor: pointer; }
+.ctl button.go { background: var(--a); color: #fff; border-color: var(--a); font-weight: 600; }
+.sl { display: grid; grid-template-columns: 4.6rem 1fr 2.6rem; gap: .4rem; align-items: center; font-size: .8rem; color: var(--mute); margin-top: .3rem; }
+.sl input { width: 100%; }
+#eq { background: var(--card); border-radius: 1.1rem; padding: .9rem 1rem; box-shadow: 0 1px 2px #0000000d, 0 8px 24px #00000014; font-size: .92rem; line-height: 1.6; }
+#eq h2 { font-size: .9rem; margin: .7rem 0 .2rem; color: var(--mute); font-weight: 600; } #eq h2:first-child { margin-top: 0; }
+.A { color: var(--a); font-weight: 600; } .B { color: var(--b); font-weight: 600; }
+.note { font-size: .75rem; color: var(--mute); }
+mjx-container { font-size: 105% !important; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+</style>
+<div id="app">
+  <h1>两片曲面其实一样 <small>灯罩：椭球面 + 波浪接缝</small></h1>
+  <div>
+    <div id="view"><div id="cap"></div></div>
+    <div class="ctl" style="margin-top:.5rem">
+      <button class="go" id="play">▶ 演示：把上片转到下片</button>
+      <button id="back">复位</button>
+      <button id="ghost">叠在一起看</button>
+    </div>
+    <div class="sl"><span>长半轴 a</span><input id="sa" type="range" min="0.8" max="2.2" step="0.05" value="1.6"><span id="va"></span></div>
+    <div class="sl"><span>宽半轴 b</span><input id="sb" type="range" min="0.6" max="1.6" step="0.05" value="1"><span id="vb"></span></div>
+    <div class="sl"><span>高半轴 c</span><input id="sc" type="range" min="0.4" max="1.4" step="0.05" value="0.75"><span id="vc"></span></div>
+    <div class="sl"><span>接缝起伏 α</span><input id="sal" type="range" min="0" max="1.2" step="0.02" value="0.6"><span id="val"></span></div>
+  </div>
+  <div id="eq">
+    <h2>1. 灯罩的曲面（椭球面）</h2>
+    \[ \frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1 \]
+    参数形式（θ 绕一圈，φ 从下到上）：
+    \[ x=a\cos\varphi\cos\theta,\quad y=b\cos\varphi\sin\theta,\quad z=c\sin\varphi \]
+    \[ \theta\in[0,2\pi),\ \varphi\in\left[-\tfrac{\pi}{2},\tfrac{\pi}{2}\right] \]
+    <h2>2. 接缝曲线</h2>
+    \[ \varphi=\alpha\sin 2\theta \]
+    绕一圈起伏两次（两高两低），和网球的接缝一样。
+    <h2>3. 两片曲面</h2>
+    <span class="A">上片 A</span>：\( \varphi\ \ge\ \alpha\sin 2\theta \)<br>
+    <span class="B">下片 B</span>：\( \varphi\ \le\ \alpha\sin 2\theta \)
+    <h2>4. 为什么一样：绕 x 轴转 180°</h2>
+    \[ (x,y,z)\ \mapsto\ (x,-y,-z) \iff (\theta,\varphi)\ \mapsto\ (-\theta,-\varphi) \]
+    这个旋转把椭球面变成它自己。取 <span class="A">A</span> 上任一点，有 \( \varphi\ge\alpha\sin2\theta \)。转过去以后，新坐标 \( \theta'=-\theta,\ \varphi'=-\varphi \)：
+    \[ \varphi'=-\varphi\ \le\ -\alpha\sin2\theta=\alpha\sin(-2\theta)=\alpha\sin2\theta' \]
+    所以新点满足 <span class="B">B</span> 的条件。反过来也一样，所以 <span class="A">A</span> 转 180° 后正好和 <span class="B">B</span> 重合：<b>两片全等</b>，用同一张样板就能裁出来。
+    <p class="note">a、b、c、α 是照着照片估的，不是量出来的。拖动滑块换任何数值，结论都不变：只要曲面是坐标轴对齐的椭球，接缝是 \( \varphi=\alpha\sin2\theta \) 这一类曲线，就成立。球（a=b=c）就是网球的情形。</p>
+  </div>
+</div>
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, svg: { fontCache: "global" } };</script>
+<script src="./vendor/mathjax@3.2.2/tex-svg.js" async></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "./vendor/three@0.170.0/OrbitControls.js";
+const $ = id => document.getElementById(id), view = $("view"), cap = $("cap");
+const P = { a: 1.6, b: 1, c: .75, al: .6 };
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); view.prepend(renderer.domElement);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 1, .1, 100);
+cam.position.set(3.2, -4.6, 3.0); cam.up.set(0, 0, 1);
+const ctl = new OrbitControls(cam, renderer.domElement); ctl.enableDamping = true; ctl.target.set(0, 0, .3);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x887766, 1.1)); const dl = new THREE.DirectionalLight(0xffffff, 1.4); dl.position.set(3, -2, 5); scene.add(dl);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const matA = new THREE.MeshStandardMaterial({ color: css("--a"), side: THREE.DoubleSide, roughness: .6, transparent: true, opacity: 1 });
+const matB = new THREE.MeshStandardMaterial({ color: css("--b"), side: THREE.DoubleSide, roughness: .6, transparent: true, opacity: 1 });
+const pt = (th, ph) => new THREE.Vector3(P.a * Math.cos(ph) * Math.cos(th), P.b * Math.cos(ph) * Math.sin(th), P.c * Math.sin(ph));
+function piece(top) {   // A: φ from seam up to π/2; B: from -π/2 up to seam
+  const N = 160, M = 40, pos = [], idx = [];
+  for (let i = 0; i <= N; i++) { const th = 2 * Math.PI * i / N, s = P.al * Math.sin(2 * th);
+    for (let j = 0; j <= M; j++) { const u = j / M, ph = top ? s + u * (Math.PI / 2 - s) : -Math.PI / 2 + u * (s + Math.PI / 2); const p = pt(th, ph); pos.push(p.x, p.y, p.z); } }
+  for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const k = i * (M + 1) + j; idx.push(k, k + M + 1, k + 1, k + 1, k + M + 1, k + M + 2); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+function seamGeo() { const pts = []; for (let i = 0; i <= 240; i++) { const th = 2 * Math.PI * i / 240; pts.push(pt(th, P.al * Math.sin(2 * th)).multiplyScalar(1.004)); }
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 240, .018, 6, true); }
+const A = new THREE.Mesh(piece(true), matA), B = new THREE.Mesh(piece(false), matB);
+const seam = new THREE.Mesh(seamGeo(), new THREE.MeshBasicMaterial({ color: 0x444444 }));
+function netA() {   // coarse net of piece A: 24 meridians from the seam to the top + 6 latitude rings
+  const v = [], seg = (p, q) => v.push(p.x, p.y, p.z, q.x, q.y, q.z);
+  for (let i = 0; i < 24; i++) { const th = 2 * Math.PI * i / 24, s0 = P.al * Math.sin(2 * th);
+    for (let j = 0; j < 12; j++) seg(pt(th, s0 + j / 12 * (Math.PI / 2 - s0)), pt(th, s0 + (j + 1) / 12 * (Math.PI / 2 - s0))); }
+  for (let r = 0; r <= 5; r++) for (let i = 0; i < 120; i++) { const t0 = 2 * Math.PI * i / 120, t1 = 2 * Math.PI * (i + 1) / 120, f = r / 6;
+    const ph = th => { const s0 = P.al * Math.sin(2 * th); return s0 + f * (Math.PI / 2 - s0); }; seg(pt(t0, ph(t0)), pt(t1, ph(t1))); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(v, 3)); return g; }
+const wireA = new THREE.LineSegments(netA(), new THREE.LineBasicMaterial({ color: css("--a") }));
+wireA.scale.setScalar(1.006); wireA.visible = false;   // at the end A sits ON B (same depth): draw A as an orange net over blue B
+const pivot = new THREE.Group(); pivot.add(A, wireA); scene.add(pivot, B, seam);
+// x-axis of the turn, drawn while turning
+const axis = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, 5, 8), new THREE.MeshBasicMaterial({ color: 0x2f9e44 }));
+axis.rotation.z = Math.PI / 2; axis.visible = false; scene.add(axis);
+function rebuild() { A.geometry.dispose(); B.geometry.dispose(); seam.geometry.dispose(); A.geometry = piece(true); B.geometry = piece(false); seam.geometry = seamGeo();
+  wireA.geometry.dispose(); wireA.geometry = netA();
+  for (const [k, id] of [["a", "va"], ["b", "vb"], ["c", "vc"], ["al", "val"]]) $(id).textContent = (+P[k]).toFixed(2); }
+for (const [k, id] of [["a", "sa"], ["b", "sb"], ["c", "sc"], ["al", "sal"]]) $(id).oninput = e => { P[k] = +e.target.value; rebuild(); };
+rebuild();
+// animation: t 0..1 lift (z up), 1..2 rotate 180° about x, 2..3 lower onto B
+let t = 0, playing = false, ghost = false;
+const ease = u => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u);
+function pose() {
+  const lift = 1.4 * P.c + .6, up = ease(t) - ease(t - 2);
+  pivot.position.set(0, 0, lift * up); pivot.rotation.set(Math.PI * ease(t - 1), 0, 0);
+  axis.visible = t > .9 && t < 2.1; axis.position.z = lift * up;
+  seam.visible = t < .05 || t > 2.95;
+  cap.innerHTML = t < .05 ? '<span class="A">上片 A</span> 和 <span class="B">下片 B</span> 沿接缝拼成灯罩'
+    : t < 1 ? '把 <span class="A">A</span> 拿起来…' : t < 2 ? '绕 x 轴（绿线）转 180°：(x,y,z)→(x,−y,−z)'
+    : t < 2.95 ? '放下…' : '<span class="A">A</span> 正好盖住 <span class="B">B</span>：两片一模一样';
+  const done = t > 2.95; A.visible = !done; wireA.visible = done;
+  B.material.opacity = done && ghost ? .45 : 1;
+}
+let last = performance.now();
+function frame(now) { const dt = (now - last) / 1000; last = now;
+  if (playing) { t = Math.min(3, t + dt * .55); if (t >= 3) playing = false; }
+  pose(); ctl.update(); renderer.render(scene, cam); requestAnimationFrame(frame); }
+function size() { const r = view.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+new ResizeObserver(size).observe(view); size(); requestAnimationFrame(frame);
+$("play").onclick = () => { if (t >= 3) t = 0; playing = true; };
+$("back").onclick = () => { t = 0; playing = false; ghost = false; $("ghost").textContent = "叠在一起看"; };
+$("ghost").onclick = () => { ghost = !ghost; if (ghost && t < 3) { t = 3; playing = false; } $("ghost").textContent = ghost ? "不叠" : "叠在一起看"; };
+setTimeout(() => { if (t === 0 && !playing) playing = true; }, 1200);
+</script>
