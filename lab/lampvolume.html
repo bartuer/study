@@ -1,4 +1,5 @@
 <!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="boot.js"></script>
 <title>灯罩的体积怎么求：切片积分</title>
 <meta property="og:title" content="灯罩的体积怎么求"><meta property="og:description" content="把椭球切成薄片，截面是椭圆，积分得 V = 4/3·π·abc；三维动画 + 语音讲解">
 <!-- owner 12-06 12:32Z '@爆炸头零号 如何求体积？用三维动画加高质量音频讲解' (translated: how do we get the volume? explain with a
@@ -32,6 +33,7 @@ input[type=range]{width:110px}
  <span id="vol"></span></div>
 <ol id="steps"></ol>
 <div class="note">a、b、c 照着照片估（a=1.6，b=1，c=0.75），和 <a href="twopieces.html">两片曲面其实一样</a> 那页用的是同一个椭球。语音是预先合成的（微软晓晓），每一步点一下就能单独听。</div>
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, svg: { fontCache: "global" } };</script>
 <script src="./vendor/mathjax@3.2.2/tex-svg.js" async></script>
 <script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
 <script type="module">
@@ -57,6 +59,23 @@ const clips = await Promise.all(S.map(async s => "tts/" + await key(s[0]) + ".m4
 // steps list
 const ol = $("steps");
 S.forEach((s, i) => { const li = document.createElement("li"); li.innerHTML = `${i + 1}. ${s[0]}<div class="m">\\[${s[1]}\\]</div>`; li.onclick = () => go(i, true); ol.append(li); });
+// owner 12-06 12:55Z "Latex没有渲染" (screenshot: raw \[..\] in the step list, in-app webview): the list is built by this
+// module after MathJax (async) may already have run its startup typeset, so nothing re-typesets it.  Typeset it
+// explicitly once MathJax is ready (poll: in Feishu/WeChat webviews the async script can land late).
+(function typesetSteps(tries = 0) {
+  const MJ = window.MathJax;
+  if (MJ && MJ.typesetPromise && MJ.startup && MJ.startup.promise) { MJ.startup.promise.then(() => MJ.typesetPromise([ol])).catch(() => {}); return; }
+  if (tries < 100) setTimeout(() => typesetSteps(tries + 1), 150);
+})();
+// fallback: MathJax (2 MB) sometimes never arrives in the Lark/WeChat webview (lab/reports 11-30: tex-svg.js load
+// error in Lark).  After 6 s, any step still showing raw TeX gets its prerendered SVG from lampvolume-math.json
+// (rendered by the same MathJax in headless Chromium, glyphs inlined, ~75 KB).
+setTimeout(async () => {
+  const raw = [...ol.querySelectorAll(".m")].map((m, i) => [m, i]).filter(([m]) => !m.querySelector("mjx-container"));
+  if (!raw.length) return;
+  try { const svgs = await (await fetch("lampvolume-math.json", { cache: "force-cache" })).json();
+    for (const [m, i] of raw) if (svgs[i]) { m.innerHTML = svgs[i]; const v = m.querySelector("svg"); if (v) { v.style.maxWidth = "100%"; v.style.height = "auto"; v.style.display = "block"; v.style.margin = ".2rem auto"; } } } catch (e) {}
+}, 6000);
 // three.js scene
 const view = $("view"), renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(2, devicePixelRatio)); view.prepend(renderer.domElement);
