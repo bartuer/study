@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两片马鞍面其实是同一个曲面</title>
+<style>
+body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#111;color:#eee}
+#cv{display:block;width:100vw;height:62vh;touch-action:none}
+#p{padding:8px 14px 18px;max-width:760px}
+h1{font-size:18px;margin:6px 0}
+.a{color:#ffb347}.b{color:#6fc3ff}
+button{font-size:15px;padding:6px 12px;margin:4px 6px 4px 0;border-radius:6px;border:1px solid #555;background:#222;color:#eee}
+#st{color:#aaa}
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
+<script src="./vendor/mathjax@3.2.2/tex-svg.js" async></script>
+</head><body>
+<canvas id="cv"></canvas>
+<div id="p">
+<h1>灯罩的两片曲面：同一个马鞍面</h1>
+<div><span class="a">■ 上片</span>：\(z=\dfrac{x^{2}-y^{2}}{c}\)，沿 \(x\) 方向（长边）两端翘起、中间凹下。</div>
+<div><span class="b">■ 下片</span>：\(z=\dfrac{y^{2}-x^{2}}{c}=-\dfrac{x^{2}-y^{2}}{c}\)，同样沿长边放置，但上下翻转（两端下垂）。</div>
+<div>为什么一样：把下片绕长轴（\(x\) 轴）翻转 180°，即 \((x,y,z)\to(x,-y,-z)\)，下片方程变为 \(-z=-\dfrac{x^{2}-(-y)^{2}}{c}\)，即 \(z=\dfrac{x^{2}-y^{2}}{c}\)，正好是上片的方程；两片的轮廓也关于 \(x\) 轴对称，所以翻过来后完全重合——两片是同一个形状，只是一片正放、一片倒挂。</div>
+<div>另一个角度：马鞍面上下翻转等于水平转 90°（\((x,y)\to(-y,x)\) 也把 \(y^{2}-x^{2}\) 变成 \(x^{2}-y^{2}\)），所以整张马鞍面“正放”和“倒放”是同一个曲面；把坐标轴转 45° 还可写成 \(z=\dfrac{2xy}{c}\)。</div>
+<div><button id="go">▶ 演示：下片翻转 180° 重合</button><button id="back">↺ 回到灯罩摆法</button><button id="full">显示整个马鞍面</button> <span id="st"></span></div>
+<div style="color:#999;font-size:13px">注：方程是按照片判断的形状模型（马鞍面，长:宽:高≈4:1.5:1，取 c=1.6），不是实测尺寸。拖动可旋转视角，双指缩放。</div>
+</div>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "./vendor/three@0.170.0/OrbitControls.js";
+const cv = document.getElementById("cv"), st = document.getElementById("st");
+const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+R.setPixelRatio(Math.min(devicePixelRatio, 2));
+const S = new THREE.Scene(); S.background = new THREE.Color(0x111111);
+const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 100); cam.position.set(5.5, -6.5, 4.2); cam.up.set(0, 0, 1);
+const ctl = new OrbitControls(cam, cv); ctl.enableDamping = true;
+S.add(new THREE.AmbientLight(0xffffff, 0.55)); R.sortObjects = true; const L = new THREE.DirectionalLight(0xffffff, 1.1); L.position.set(3, -4, 6); S.add(L);
+const C = 1.6, A = 2.0, B = 0.75;   // half length, half width: 4 : 1.5
+const f = (x, y) => (x * x - y * y) / C;
+// one sheet over the elongated domain |x|<=A, |y|<=B*sqrt(1-(x/A)^2*0.6) (lens-shaped outline like the shade)
+function sheet(sign, color) {
+  const nu = 80, nv = 24, pos = [], idx = [];
+  for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) {
+    const x = -A + 2 * A * i / nu, w = B * Math.sqrt(Math.max(0.05, 1 - 0.85 * (x / A) ** 2)), y = -w + 2 * w * j / nv;
+    pos.push(x, y, sign * f(x, y));
+  }
+  for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = i * (nv + 1) + j, b = a + nv + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity: 0.85, roughness: 0.6 }));
+  const w = new THREE.LineSegments(new THREE.WireframeGeometry(g), new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.12 }));
+  m.add(w); return m;
+}
+const up = sheet(1, 0xffb347), down = sheet(-1, 0x6fc3ff);
+const OFF = -1.6; down.position.z = OFF;   // hung below, like the shade
+S.add(up, down);
+// whole saddle, faint
+const pg = new THREE.PlaneGeometry(5, 5, 60, 60); const pp = pg.attributes.position;
+for (let i = 0; i < pp.count; i++) pp.setZ(i, f(pp.getX(i), pp.getY(i)));
+pg.computeVertexNormals();
+const whole = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({ color: 0x888888, wireframe: true, transparent: true, opacity: 0.18 }));
+whole.visible = false; S.add(whole);
+S.add(new THREE.AxesHelper(2.6));
+let t = 0, dir = 0;
+const ease = u => u < .5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2;
+function place() { const e = ease(t); down.rotation.x = e * Math.PI; down.position.z = OFF * (1 - e);
+  const done = t >= 1; up.material.opacity = done ? 0 : 0.85; up.material.depthWrite = !done;
+  up.children[0].material.color.set(done ? 0xff8c00 : 0x000000); up.children[0].material.opacity = done ? 0.9 : 0.12;
+  down.children[0].visible = !done; up.renderOrder = done ? 1 : 0;
+  st.textContent = t >= 1 ? "已完全重合：下片翻转后就是上片（橙色网格=上片位置）" : t <= 0 ? "" : `翻转 ${Math.round(e * 180)}°`; }
+document.getElementById("go").onclick = () => { dir = 1; };
+document.getElementById("back").onclick = () => { dir = -1; };
+document.getElementById("full").onclick = () => { whole.visible = !whole.visible; };
+function size() { const w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+addEventListener("resize", size); size();
+let last = performance.now();
+R.setAnimationLoop(now => { const dt = (now - last) / 1000; last = now;
+  if (dir) { t = Math.min(1, Math.max(0, t + dir * dt / 2.5)); if (t === 0 || t === 1) dir = 0; }
+  place(); ctl.update(); R.render(S, cam); });
+setTimeout(() => { dir = 1; }, 1200);   // play once on open
+</script>
+</body></html>
