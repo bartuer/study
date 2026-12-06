@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>灯罩的体积怎么求：切片积分</title>
+<meta property="og:title" content="灯罩的体积怎么求"><meta property="og:description" content="把椭球切成薄片，截面是椭圆，积分得 V = 4/3·π·abc；三维动画 + 语音讲解">
+<!-- owner 12-06 12:32Z '@爆炸头零号 如何求体积？用三维动画加高质量音频讲解' (translated: how do we get the volume? explain with a
+     3D animation and high-quality audio), follow-up to lab/twopieces.html (c16_yiqine_4, 09:41Z lamp photos): the shade is the
+     ellipsoid x²/a²+y²/b²+z²/c²=1, a,b,c read off the photos (1.6, 1, 0.75).  Method: slicing (Cavalieri) -- the cross-section
+     at height z is an ellipse with semi-axes a·√(1-z²/c²), b·√(1-z²/c²), area πab(1-z²/c²); V = ∫_{-c}^{c} that dz = 4/3·πabc.
+     10 narrated steps; each step = one prerendered clip in lab/tts/<sha1(line)[:16]>.m4a (bin/tts.py --engine edge, Microsoft
+     zh-CN-XiaoxiaoNeural: Aliyun answered 429 quota at 12:3xZ) + one scene state.  Play runs all steps in order, the scene
+     follows the audio; tap a step to jump. -->
+<style>
+:root{--a:#e8590c;--b:#1c7ed6;--s:#f4c430}
+body{font:16px -apple-system,sans-serif;margin:0;color:#222;background:#fafafa}
+header{padding:10px 14px 4px}h1{font-size:20px;margin:0}small{color:#666;font-weight:400}
+#view{position:relative;height:min(58vh,520px);background:#fff;border-top:1px solid #eee;border-bottom:1px solid #eee;touch-action:none}
+#view canvas{width:100%;height:100%;display:block}
+#hud{position:absolute;left:10px;top:8px;right:10px;font-size:15px;pointer-events:none}
+#bar{display:flex;gap:8px;align-items:center;padding:8px 12px;flex-wrap:wrap}
+button{font:inherit;padding:8px 14px;border:1px solid #bbb;border-radius:8px;background:#fff;min-height:40px}
+button.on{background:#222;color:#fff}
+#steps{list-style:none;margin:0;padding:0 12px 12px}
+#steps li{padding:8px 10px;margin:4px 0;border-radius:8px;background:#fff;border:1px solid #eee;cursor:pointer;line-height:1.5}
+#steps li.cur{border-color:#222;background:#fff8e6}
+#steps .m{color:#333;margin-top:4px;overflow-x:auto}
+.note{color:#666;font-size:13px;padding:0 14px 16px}
+input[type=range]{width:110px}
+</style></head><body>
+<header><h1>灯罩的体积怎么求 <small>切片 → 截面是椭圆 → 积分</small></h1></header>
+<div id="view"><div id="hud"></div></div>
+<div id="bar"><button id="play">▶ 播放讲解</button><button id="pause">⏸</button>
+ <label>切片数 <input id="n" type="range" min="4" max="60" value="12"> <span id="nv">12</span></label>
+ <span id="vol"></span></div>
+<ol id="steps"></ol>
+<div class="note">a、b、c 照着照片估（a=1.6，b=1，c=0.75），和 <a href="twopieces.html">两片曲面其实一样</a> 那页用的是同一个椭球。语音是预先合成的（微软晓晓），每一步点一下就能单独听。</div>
+<script src="./vendor/mathjax@3.2.2/tex-svg.js" async></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three@0.170.0/three.module.min.js" } }</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "./vendor/three@0.170.0/OrbitControls.js";
+const $ = id => document.getElementById(id);
+const a = 1.6, b = 1, c = .75;
+// [narration line (must equal the rendered clip text), math, scene state]
+const S = [
+ ["灯罩的外形可以看成一个椭球面，三个半轴分别是 a、b、c。我们来求它围住的体积。", "\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}=1", "shell"],
+ ["思路是：用一组水平的平面去切它，把整个立体切成很多很薄的片。", "\\text{用平面 } z=z_0 \\text{ 去切}", "plane"],
+ ["在高度 z 处切一刀，截面是一个椭圆。它的两条半轴，是 a 和 b 分别乘以根号下，一减 z 方除以 c 方。", "a\\sqrt{1-\\tfrac{z^2}{c^2}},\\quad b\\sqrt{1-\\tfrac{z^2}{c^2}}", "section"],
+ ["椭圆的面积等于派乘两条半轴，所以截面面积是，派 a b 乘以，一减 z 方除以 c 方。", "S(z)=\\pi ab\\left(1-\\frac{z^2}{c^2}\\right)", "sweep"],
+ ["每一个薄片的体积，约等于截面面积乘以厚度 d z。把这些薄片从负 c 一直加到 c，就得到体积。", "V\\approx\\sum S(z_i)\\,\\Delta z", "slices"],
+ ["片切得越薄，加起来就越接近真实的体积，这就是定积分。", "V=\\int_{-c}^{c} S(z)\\,dz", "refine"],
+ ["算一下这个积分：派 a b 乘以，二 c 减去三分之二 c，结果是三分之四派 a b c。", "V=\\pi ab\\left(2c-\\tfrac{2}{3}c\\right)=\\tfrac{4}{3}\\pi abc", "solid"],
+ ["检验一下：当 a、b、c 都等于 R 时，椭球就变成球，体积正是我们熟悉的三分之四派 R 立方。", "a=b=c=R\\ \\Rightarrow\\ V=\\tfrac{4}{3}\\pi R^3", "sphere"],
+ ["还有一种更快的看法：椭球就是一个单位球，在三个方向分别拉长 a 倍、b 倍、c 倍，体积也就跟着乘以 a b c。", "V=abc\\cdot\\tfrac{4}{3}\\pi\\cdot 1^3", "stretch"],
+ ["按照片估计的尺寸，a 等于一点六，b 等于一，c 等于零点七五，体积大约是五点零三。", "V=\\tfrac{4}{3}\\pi\\cdot1.6\\cdot1\\cdot0.75\\approx5.03", "solid"],
+];
+async function key(t) { const h = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(t)); return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 16); }
+const clips = await Promise.all(S.map(async s => "tts/" + await key(s[0]) + ".m4a"));
+// steps list
+const ol = $("steps");
+S.forEach((s, i) => { const li = document.createElement("li"); li.innerHTML = `${i + 1}. ${s[0]}<div class="m">\\[${s[1]}\\]</div>`; li.onclick = () => go(i, true); ol.append(li); });
+// three.js scene
+const view = $("view"), renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); view.prepend(renderer.domElement);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 1, .1, 100);
+cam.position.set(3.4, -4.4, 2.6); cam.up.set(0, 0, 1);
+const ctl = new OrbitControls(cam, renderer.domElement); ctl.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x887766, 1.1)); const dl = new THREE.DirectionalLight(0xffffff, 1.3); dl.position.set(3, -2, 5); scene.add(dl);
+const shellMat = new THREE.MeshStandardMaterial({ color: 0xf1e6c8, side: THREE.DoubleSide, transparent: true, opacity: .35, roughness: .7, depthWrite: false });
+const shell = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 32), shellMat); shell.rotation.x = Math.PI / 2; shell.scale.set(a, b, c);
+const solid = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 32), new THREE.MeshStandardMaterial({ color: 0x1c7ed6, roughness: .5 }));
+solid.rotation.x = Math.PI / 2;
+const planeM = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 3.2), new THREE.MeshBasicMaterial({ color: 0x888888, transparent: true, opacity: .18, side: THREE.DoubleSide, depthWrite: false }));
+const disc = new THREE.Mesh(new THREE.CircleGeometry(1, 72), new THREE.MeshBasicMaterial({ color: 0xe8590c, side: THREE.DoubleSide }));
+const slices = new THREE.Group();
+scene.add(shell, solid, planeM, disc, slices);
+function buildSlices(n) {
+  slices.clear(); const dz = 2 * c / n;
+  for (let i = 0; i < n; i++) { const zm = -c + (i + .5) * dz, f = Math.sqrt(Math.max(0, 1 - zm * zm / (c * c)));
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, dz * .92, 48), new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(.08 + .5 * i / n, .65, .55), roughness: .6 }));
+    m.rotation.x = Math.PI / 2; m.scale.set(a * f, 1, b * f); m.position.z = zm; slices.add(m); }
+  let sum = 0; for (let i = 0; i < n; i++) { const zm = -c + (i + .5) * dz; sum += Math.PI * a * b * (1 - zm * zm / (c * c)) * dz; }
+  $("vol").textContent = `${n} 片之和 ≈ ${sum.toFixed(3)}，精确值 ${(4 / 3 * Math.PI * a * b * c).toFixed(3)}`;
+}
+let N = 12; buildSlices(N);
+$("n").oninput = e => { N = +e.target.value; $("nv").textContent = N; buildSlices(N); };
+// scene states
+let mode = "shell", t0 = performance.now();
+function setMode(m) { mode = m; t0 = performance.now(); if (m === "refine") { N = 4; } }
+function frame(now) {
+  const t = (now - t0) / 1000, show = (o, v) => o.visible = v;
+  show(shell, mode !== "solid" && mode !== "sphere" && mode !== "stretch"); show(solid, ["solid", "sphere", "stretch"].includes(mode));
+  show(planeM, ["plane", "section", "sweep"].includes(mode)); show(disc, ["section", "sweep"].includes(mode)); show(slices, ["slices", "refine"].includes(mode));
+  let z = 0;
+  if (mode === "plane") z = c * .9 * Math.sin(t * 1.2);
+  if (mode === "section") z = .35;
+  if (mode === "sweep") z = c * .97 * Math.sin(t * .9);
+  planeM.position.z = z; const f = Math.sqrt(Math.max(0, 1 - z * z / (c * c))); disc.scale.set(Math.max(1e-3, a * f), Math.max(1e-3, b * f), 1); disc.position.z = z;
+  if (mode === "refine") { const n = Math.min(60, 4 + Math.floor(t * 7)); if (n !== N) { N = n; $("n").value = n; $("nv").textContent = n; buildSlices(n); } }
+  if (mode === "sphere") { const u = Math.min(1, t / 2), R = .95; solid.scale.set(a + (R - a) * u, c + (R - c) * u, b + (R - b) * u); }
+  else if (mode === "stretch") { const u = Math.min(1, Math.max(0, (t - .6) / 2.4)); solid.scale.set(.8 + (a - .8) * u, .8 + (c - .8) * u, .8 + (b - .8) * u); }
+  else solid.scale.set(a, c, b);
+  $("hud").textContent = mode === "section" || mode === "sweep" ? `z = ${z.toFixed(2)}，截面面积 S(z) = ${(Math.PI * a * b * f * f).toFixed(2)}` : "";
+  ctl.update(); renderer.render(scene, cam); requestAnimationFrame(frame);
+}
+function size() { const r = view.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+new ResizeObserver(size).observe(view); size(); requestAnimationFrame(frame);
+// narration
+const audio = new Audio(); let cur = -1, chain = false;
+function go(i, single) {
+  cur = i; chain = !single || chain; [...ol.children].forEach((li, k) => li.classList.toggle("cur", k === i));
+  ol.children[i].scrollIntoView({ block: "nearest", behavior: "smooth" });
+  setMode(S[i][2]); audio.src = clips[i]; audio.play().catch(() => {}); $("play").classList.add("on");
+}
+audio.onended = () => { if (chain && cur < S.length - 1) go(cur + 1); else { chain = false; $("play").classList.remove("on"); } };
+$("play").onclick = () => { chain = true; go(cur < 0 || cur >= S.length - 1 ? 0 : cur); };
+$("pause").onclick = () => { audio.pause(); chain = false; $("play").classList.remove("on"); };
+window.__lampvolume = { S, clips };
+</script></body></html>
