@@ -512,9 +512,10 @@ Reply JSON {{"exact": true|false, "problems": ["..."]}}.
 
 
 def page_png(pdf, page, dpi=110):
-    tmp = Path(tempfile.mkdtemp(prefix="kbblind."))
-    subprocess.run(["pdftoppm", "-f", str(page), "-l", str(page), "-r", str(dpi), "-png", str(pdf), str(tmp / "p")], check=True)
-    return next(tmp.glob("*.png")).read_bytes()
+    with tempfile.TemporaryDirectory(prefix="kbblind.") as d:  # mkdtemp leaked 27k dirs / 13.7G -> c16 /tmp full
+        tmp = Path(d)
+        subprocess.run(["pdftoppm", "-f", str(page), "-l", str(page), "-r", str(dpi), "-png", str(pdf), str(tmp / "p")], check=True)
+        return next(tmp.glob("*.png")).read_bytes()
 
 
 def blind(subject, n=20, sources=None, seed=1):
