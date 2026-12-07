@@ -5,6 +5,7 @@
     python3 bin/kb_order.py student --user U --subject S [--repo R]   # A.2 student orders -> <repo>/orders/<U>/<S>.jsonl
     python3 bin/kb_order.py check   <subject>                         # A test tool (schema, exam coverage, selftest student)
     python3 bin/kb_order.py fill    <subject> --mode R [--n 30]       # B.1 fill orders by retrieval (the zujuan baseline)
+    python3 bin/kb_order.py fill    <subject> --mode V|S [--n 30] [--jobs 6]   # C.1 / C.2 generate + plan 13 gates
 
 An order (schema kb/schema/order.schema.json) = target knowledge points, target method / step cluster, item type,
 difficulty band, time band, and WHY (exam weight, or the student's weak evidence).  Phase A only writes orders; filling
@@ -39,6 +40,7 @@ import random
 import re
 import sys
 import tempfile
+import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -270,8 +272,8 @@ def fill(subject, mode="R", n=30, out=None, quiet=False):
     nothing fits; the pick among them is mastery.probe_pick's head (information per minute on the student's model; a
     fresh model for exam orders).  Per fill we record the item's deciding step (see `deciding`) and whether it lies in
     the order's target cluster -- the share is the baseline S mode must beat."""
-    if mode != "R":
-        raise SystemExit(f"fill --mode {mode}: Phase C (V / S) is not built yet")
+    if mode in ("V", "S"):
+        return fill_gen(subject, mode, n, out, quiet)
     with tempfile.TemporaryDirectory(prefix="kborder.") as tmp:
         simulate_selftest(subject, tmp)
         so, _, _ = student("_selftest", subject, tmp, ":memory:", write=False, quiet=True)
@@ -339,6 +341,398 @@ def fill(subject, mode="R", n=30, out=None, quiet=False):
         print(f"fill {subject} --mode {mode}: {len(filled)}/{len(rows)} filled; deciding step in target cluster "
               f"{len(hit)}/{len(filled)} = {sh:.1%} (target cluster anywhere in the solution {len(anyc)}/{len(filled)}) -> {out}")
     return rows, errs
+
+
+# ---- C: fill by variant (V) and by step transform (S), through plan 13's gates ------------------------------------------
+S_PROMPT = """You are a senior setter of the Beijing gaokao {zh} ({subject}) paper.  Write ONE new question by STEP
+TRANSFORM: take the real question below and its solution's chain of steps, keep that chain, and rewrite the stem (new
+numbers, a new context or a changed condition) so that the TARGET STEP is the one that decides the answer -- a student
+who cannot do that step cannot get the answer, and the other steps are routine.
+
+=== TARGET STEP (step cluster "{cname}") ===
+In the real solution: step {tk}: {ttext}
+Other steps in the same cluster, for its meaning: {examples}
+
+=== THE REAL QUESTION (source) ===
+{real}
+
+=== ITS SOLUTION, STEP BY STEP ===
+{chain}
+
+=== RULES ===
+- Keep the knowledge points ({kps}), the question type ({type}), about the same number of steps ({steps}, +-1), the
+  same score per part ({scores}) and the difficulty.  The solution must contain the target step's move.
+- Change the stem: new numbers AND at least one of context / function family / condition.  A copy with only the numbers
+  changed is rejected -- this holds for EVERY part, part (1) included: do not reuse the real question's opener or
+  first-part wording.  No figure may be required: describe everything needed in the text.
+- Already written from this source (do NOT repeat these; choose a different context / condition):
+{avoid}
+- The answer must be exact and unique.  For a choice question give 4 options A-D with exactly one correct.
+- Write in Chinese, math in LaTeX inside $...$ like a printed paper.
+Return JSON only:
+{{"stem": "<shared stem (for one part: the whole question without the options)>",
+ "parts": [{{"stem": "<this part's own question; empty string when the question has one part>",
+            "choices": ["A. ...", "B. ...", "C. ...", "D. ..."] (choice only, else []),
+            "answer": "<final answer only>", "score": <points>,
+            "solution_steps": ["<step 1>", "<step 2>", ...]}}],
+ "target_step": {{"part": <part number>, "step": <1-based index of the target move in THAT part's solution_steps>}},
+ "rubric": [{{"part": 1, "points": <points>, "step": <1-based index into THAT part's own solution_steps (numbering restarts at 1 in every part)>, "what": "<the scoring point>"}}],
+ "knowledge": ["<knowledge id from the list above>", ...],
+ "context": "pure|applied", "varied": "<what was changed relative to the real question>"}}
+"""
+
+SPLIT_PROMPT = """Split the solution below into steps: one step = one reasoning move (one transformation, one judgement, one
+computation or one conclusion).  Keep the solution's own wording and formulas, <= 120 characters per step.
+Return JSON only: {{"steps": ["<step 1>", "<step 2>", ...]}}
+=== QUESTION ===
+{q}
+=== SOLUTION ===
+{sol}"""
+
+
+class Centroids:
+    """text-view step clusters as bge-m3 centroids, built from the cached step vectors (kb/<subject>/emb/cache, plan 06
+    K.2); assign(texts) embeds new step texts on the K.2 hosts and returns the nearest best-layer cluster per text --
+    the same nearest-centroid rule kb_embed.assign_near gave the bank's noise steps."""
+    def __init__(self, subject):
+        import glob
+        import hashlib
+        import numpy as np
+        self.np, self.subject = np, subject
+        cache = {}
+        for d in [kb.KB / subject / "emb" / "cache", Path("/workspace/study/kb") / subject / "emb" / "cache"]:
+            for f in glob.glob(str(d / "*.keys.json")):
+                arr = None
+                for i, k in enumerate(json.loads(Path(f).read_text())):
+                    if k not in cache:
+                        if arr is None:
+                            arr = np.load(f.replace(".keys.json", ".npy"))
+                        cache[k] = arr[i]
+            if len(cache) > 100000:   # a full K.2 cache (a fresh clone's cache holds only this run's new texts)
+                break
+        text = {}
+        for ln in (kb.KB / subject / "steps.jsonl").read_text().splitlines():
+            r = json.loads(ln)
+            for so in r.get("solutions") or []:
+                for x in so.get("steps") or []:
+                    text[f"{r['item']}#s{so['i']}.{x['k']}"] = x["text"]
+        sums, cnt = {}, Counter()
+        for ln in (kb.KB / subject / "step_clusters.jsonl").read_text().splitlines():
+            r = json.loads(ln)
+            c, t = r.get("text"), text.get(r["step"])
+            if not c or t is None:
+                continue
+            v = cache.get(hashlib.sha1(t.encode("utf-8")).hexdigest())
+            if v is None:
+                continue
+            sums[c] = sums.get(c, 0) + v.astype(np.float32); cnt[c] += 1
+        self.ids = sorted(sums)
+        if not self.ids:
+            raise SystemExit(f"Centroids: no cached step vectors for {subject} (run kb.py embed {subject})")
+        C = np.stack([sums[c] for c in self.ids]); C /= np.linalg.norm(C, axis=1, keepdims=True) + 1e-9
+        self.C = C
+        self.names = {r["id"]: r["name"] for r in map(json.loads, (kb.KB / subject / "clusters.jsonl").read_text().splitlines())
+                      if r["view"] == "text"}
+
+    def assign(self, texts):
+        if not texts:
+            return []
+        import kb_embed as E
+        V = E._embed_texts(self.subject, list(texts)).astype(self.np.float32)
+        V /= self.np.linalg.norm(V, axis=1, keepdims=True) + 1e-9
+        return [self.ids[j] for j in (V @ self.C.T).argmax(1)]
+
+
+def _gen_rows(subject, oid, mode, k, g, model, dt, bp, src_item, tc, tstep):
+    """setter reply -> item rows under <subject>.gen.ord.<order>-<mode><k> (plan 13 row shape + fill provenance)"""
+    import kb_generate as G
+    rows = G.to_rows(subject, bp, k, g, model, dt) if bp else []
+    if not bp:   # no blueprint for the source (not a bjgk item): same row shape, built here
+        parts = g.get("parts") or []
+        for n, p in enumerate(parts, 1):
+            stem = (g.get("stem") or "").strip(); ps = (p.get("stem") or "").strip()
+            stem = (ps or stem) if len(parts) > 1 else (stem + "\n" + ps).strip()
+            steps = [str(x) for x in p.get("solution_steps") or []]
+            rows.append({"id": "", "knowledge": [x for x in (g.get("knowledge") or []) if isinstance(x, str)],
+                         "time_s": float(src_item.get("time_s") or 120), "answer": str(p.get("answer") or ""), "stem": stem,
+                         "type": src_item.get("type") or "open", "choices": [str(c) for c in p.get("choices") or []],
+                         "score": float(p.get("score") or 0),
+                         "solutions": [{"src": "llm-checked", "model": model, "method": "setter", "text": "\n".join(steps)}],
+                         "source": "generated", "year": src_item.get("year"), "region": "beijing", "tags": ["generated"],
+                         "gen": {"blueprint": None, "k": k, "part": n, "parts": len(parts), "setter": model, "steps": len(steps),
+                                 "rubric": [r for r in g.get("rubric") or [] if r.get("part") == n],
+                                 "shared_stem": (g.get("stem") or "").strip() if len(parts) > 1 else "", "context": g.get("context"),
+                                 "varied": g.get("varied"), "gen_s": round(dt, 1), "status": "generated"}})
+    base = f"{subject}.gen.ord.{re.sub(r'[^A-Za-z0-9-]', '', oid.split('.ord.', 1)[1].replace('.', '-'))}-{mode.lower()}{k}"
+    for n, r in enumerate(rows, 1):
+        r["id"] = base if len(rows) == 1 else f"{base}.{n}"
+        r["gen"].update(order_id=oid, fill_mode=mode, target_cluster=tc, status="generated")
+        if mode == "S":
+            r["gen"].update(transformed_from=src_item["id"], target_step=tstep)
+    return rows
+
+
+def _g_target(rows, sols, tc, cent, subject):
+    """the S-mode extra gate: BOTH cold solvers' solutions, split into steps, must have a step in the target cluster"""
+    import kb_generate as G
+    import kb_verify as kv
+    out, info = [], {}
+    q = "\n".join(([rows[0]["gen"].get("shared_stem")] if rows[0]["gen"].get("shared_stem") else []) + [r["stem"] for r in rows])
+    for m in (G.SOLVER_A, G.SOLVER_B):
+        sol = "\n\n".join(str(((sols.get(r["id"]) or {}).get(m) or {}).get("solution") or "") for r in rows).strip()
+        if not sol:
+            out.append(f"target: {m} wrote no solution"); continue
+        sp = kv.chat(kb_steps_model(), SPLIT_PROMPT.format(q=q[:3000], sol=sol[:5000]), timeout=600, tries=3)
+        st = [str(x) for x in (sp.get("steps") or []) if str(x).strip()]
+        cl = cent.assign(st) if st else []
+        info[m] = {"steps": len(st), "hits": [i + 1 for i, c in enumerate(cl) if c == tc]}
+        if tc not in cl:
+            out.append(f"target: {m}'s solution ({len(st)} steps) has no step in {tc}")
+    return out, info
+
+
+def kb_steps_model():
+    import kb_steps as KS
+    return KS.STEPPER
+
+
+def fill_gen(subject, mode, n=30, out=None, quiet=False, jobs=6):
+    """C.1 (V) / C.2 (S): the same n orders as fill R (selftest student orders first, then exam orders).
+    V: the plan 13 blueprint whose knowledge covers the order's point best (same type when one exists) -> one candidate
+       from plan 13's setter prompt.
+    S: the source = a real item (quality >= .8, verified steps) with a step in the order's target cluster, preferring
+       one whose knowledge meets the order's and the order's type; the setter keeps its step chain and makes that step
+       decide the answer.
+    Gates, in plan 13's order, first failure ends the candidate: 1 schema, 2 dist (blueprint of the source; skipped and
+    recorded when the source has none), 3 novelty, 4 cold two-solver solve; S adds 5 target: both solvers' steps hit
+    the target cluster.  All rows go to kb/<subject>/generated/ord.<mode>.jsonl with status accepted / rejected:<gate>;
+    accepted rows get source_rank 5, quality 0.8, generated_from = the blueprint (V) or the source item (S)."""
+    import numpy as np
+    import kb_blueprint as BP
+    import kb_embed as E
+    import kb_generate as G
+    import kb_verify as kv
+    from concurrent.futures import ThreadPoolExecutor
+    from kb import validator
+    t0 = time.time()
+    with tempfile.TemporaryDirectory(prefix="kborder.") as tmp:
+        simulate_selftest(subject, tmp)
+        so, _, _ = student("_selftest", subject, tmp, ":memory:", write=False, quiet=True)
+    p = kb.KB / subject / "orders.jsonl"
+    ex = [json.loads(l) for l in p.read_text().splitlines()] if p.exists() else []
+    orders = (so + ex)[:n]
+    items = G.real_items(subject); pas = kv.passages(subject); K = G.knowledge(subject)
+    bps = G.jl(kb.KB / subject / "blueprints.jsonl"); bp_of = {i: b for b in bps for i in b["from"]}
+    TR = G.type_ranges(subject); V = validator("item")
+    steps, freq = step_index(subject)
+    generic = generic_methods({i: Counter(m_ for _, m_, _ in st) for i, st in steps.items()}, len(items))
+    raw = {}
+    for ln in (kb.KB / subject / "steps.jsonl").read_text().splitlines():
+        r = json.loads(ln)
+        if r.get("solutions"):
+            raw[r["item"]] = r["solutions"][0]["steps"]
+    cnames = {r["id"]: r["name"] for r in map(json.loads, (kb.KB / subject / "clusters.jsonl").read_text().splitlines()) if r["view"] == "text"}
+    by_cluster = defaultdict(list)
+    for iid, st in steps.items():
+        for k_, _, c in st:
+            if c:
+                by_cluster[c].append((iid, k_))
+    fout = G.gen_dir(subject) / f"ord.{mode}.jsonl"
+    old = {r["id"] for r in G.jl(fout)}
+
+    def plan_one(o):
+        tc, tsrc = target_cluster(o, steps, freq, generic)
+        oset = set(o["knowledge"])
+        if mode == "V":
+            cand = [b for b in bps if oset & {k for k, _ in b["knowledge"]}]
+            if not cand:
+                return o, None, None, tc, None, "no blueprint shares a knowledge point"
+            b = max(cand, key=lambda b: (b["type"] == o["type"], sum(w for k, w in b["knowledge"] if k in oset), -abs(b["position"])))
+            return o, b, None, tc, None, None
+        if not tc:
+            return o, None, None, tc, None, "order has no target cluster"
+        cand = [(i, k_) for i, k_ in by_cluster.get(tc, []) if i in items and (items[i].get("quality") or 0) >= .8
+                and i not in set(o["why"].get("evidence", [])) and i in raw]
+        if not cand:
+            return o, None, None, tc, None, f"no bank item has a step in {tc}"
+        def rank(x):
+            it = items[x[0]]; d = deciding(steps.get(x[0], []), freq, generic) or {}
+            return (bool(oset & set(it.get("knowledge") or [])), it.get("type") == o["type"], d.get("cluster") == tc,
+                    x[0] in bp_of, -len(raw[x[0]]))
+        src, k_ = max(cand, key=rank)
+        return o, bp_of.get(src), items[src], tc, k_, None
+
+    planned = [plan_one(o) for o in orders]
+
+    def gen_one(pl):
+        o, bp, src, tc, tk, why = pl
+        if why:
+            return o, [], why, tc
+        t1 = time.time()
+        if mode == "V":   # avoid what plan 13's candidates of this blueprint already did; part (1) must differ too
+            prev = [r["gen"].get("varied") or "" for r in G.jl(G.bp_file(subject, bp)) if r["gen"].get("part") == 1]
+            prev.append("part (1) is not the real question's opener with new numbers (MEASURED 12-07: 3/3 first V candidates "
+                        "failed novelty at 0.96-0.98 on part (1) alone) -- give part (1) its own condition or quantity")
+            prompt = G.gen_prompt(subject, bp, items, pas, K, prev)
+        else:
+            chain = "\n".join(f"{x['k'] + 1}. {x['text']}" for x in raw[src["id"]])
+            ex_ = [steps_text for steps_text in (next((y["text"] for y in raw.get(i, []) if y["k"] == kk), None)
+                                                for i, kk in by_cluster[tc][:40]) if steps_text][:4]
+            # MEASURED 12-07 S run: 21/28 rejected:novelty (12 vs bank, 9 vs plan 13 candidates, sim 0.915+) -> same avoid
+            # list as V: plan 13's candidates of this blueprint
+            prev_s = [r["gen"].get("varied") or "" for r in G.jl(G.bp_file(subject, bp)) if r["gen"].get("part") == 1] if bp else []
+            # the blueprint is whole-question (all parts); g_dist counts its knowledge range, so the setter gets those
+            # points, not only the source part's (MEASURED 12-07: 22/28 S rejected:dist with 1-3 points vs range (4, 17))
+            kps = ", ".join(f"{k} {K.get(k, {}).get('name', '')}" for k in ([x[0] for x in (bp or {}).get("knowledge") or []] or src.get("knowledge") or []))
+            bpx = bp or {"parts": 1, "steps": len(raw[src["id"]]), "rubric": [{"part": 1, "points": src.get("score") or 0}]}
+            prompt = S_PROMPT.format(zh=kv.SUBJECT_ZH[subject], subject=subject, cname=cnames.get(tc, tc), tk=tk + 1,
+                                     ttext=next((y["text"] for y in raw[src["id"]] if y["k"] == tk), ""), examples=" | ".join(ex_),
+                                     real=G.real_text({"from": [src["id"]]}, items, pas) or (src.get("stem") or ""), chain=chain,
+                                     kps=kps, type=src.get("type"), steps=bpx["steps"],
+                                     avoid="\n".join(f"  * {v[:200]}" for v in prev_s) or "  (none)",
+                                     scores=", ".join(f"part {r['part']}: {r.get('points')}" for r in bpx["rubric"]))
+        g = kv.chat(G.SETTER, prompt, timeout=900, tries=3)
+        if not g.get("parts") and not g.get("error"):   # one retry: MEASURED 12-07 smoke, the setter answered without "parts" once
+            g = kv.chat(G.SETTER, prompt, timeout=900, tries=3)
+        if g.get("error") or not g.get("parts"):
+            return o, [], f"setter failed: {str(g.get('error') or 'no parts')[:100]}", tc
+        rows = _gen_rows(subject, o["id"], mode, 1, g, G.SETTER, time.time() - t1, bp, src or {}, tc, g.get("target_step"))
+        for r in rows:
+            r["gen"]["blueprint"] = bp["id"] if bp else None
+        return o, rows, None, tc
+
+    with ThreadPoolExecutor(max(1, jobs)) as exr:
+        made = list(exr.map(gen_one, [pl for pl in planned]))
+    # gates 1 + 2
+    stage = {}
+    for o, rows, why, tc in made:
+        if why:
+            stage[o["id"]] = ("not-generated", [why]); continue
+        bp = next((b for b in bps if b["id"] == rows[0]["gen"].get("blueprint")), None)
+        f = G.g_schema(rows, bp, V) if bp else [x for r in rows for x in
+                                                 [f"{r['id']}: schema {e.message[:100]}" for e in V.iter_errors({k: v for k, v in r.items() if k != "gen"})]
+                                                 + ([f"{r['id']}: empty stem or answer"] if not r["stem"] or not r["answer"] else [])
+                                                 + ([f"{r['id']}: choice needs >= 4 options and a letter answer"]
+                                                    if r["type"] == "choice" and (len(r["choices"]) < 4 or not kv.norm_choice(r["answer"])) else [])]
+        bad_k = [k for r in rows for k in r["knowledge"] if k not in K]
+        if bad_k:
+            f.append(f"knowledge not in tree: {bad_k[:3]}")
+        if f:
+            stage[o["id"]] = ("rejected:schema", f); continue
+        if bp:
+            f = G.g_dist(rows, bp, TR, K)
+            if f:
+                stage[o["id"]] = ("rejected:dist", f); continue
+            stage[o["id"]] = ("pass2", [])
+        else:
+            stage[o["id"]] = ("pass2", ["dist: skipped (source has no blueprint)"])
+    rows_of = {o["id"]: rows for o, rows, _, _ in made}
+    # gate 3 novelty (bank + plan 13's accepted candidates + earlier accepted in this run)
+    thr = json.loads((G.gen_dir(subject) / "novelty.json").read_text())["threshold"]
+    todo = [i for i, v in stage.items() if v[0] == "pass2"]
+    if todo:
+        bank = BP.S.items(subject); bpas = BP._passages(subject)
+        acc13 = [r for rows in G.candidates(subject).values() for r in rows if r["gen"].get("status") == "accepted"
+                 and not r["gen"].get("order_id")]
+        btxt = [BP.full_stem(x, bpas) for x in bank] + [G.full_stem(r) for r in acc13]
+        ctxt = [G.full_stem(r) for i in todo for r in rows_of[i]]
+        Mx = E._embed_texts(subject, btxt + ctxt).astype(np.float32)
+        Mx /= np.linalg.norm(Mx, axis=1, keepdims=True) + 1e-9
+        Bm, Cm = Mx[:len(btxt)], Mx[len(btxt):]
+        names = [x["id"] for x in bank] + [r["id"] for r in acc13]
+        sims = Cm @ Bm.T; j = 0; acc = []
+        for i in todo:
+            nr = len(rows_of[i]); s = sims[j:j + nr]; cv = Cm[j:j + nr]; j += nr
+            best = float(s.max()); near = names[int(s.max(axis=0).argmax())]
+            for r, row in zip(rows_of[i], s):
+                r["gen"]["novelty"] = {"max_sim": round(float(row.max()), 4), "nearest": names[int(row.argmax())]}
+            if best >= thr:
+                stage[i] = ("rejected:novelty", [f"max sim {best:.3f} >= {thr} to {near}"]); continue
+            if acc and float((cv @ np.array(acc).T).max()) >= thr:
+                stage[i] = ("rejected:novelty", ["too close to an earlier candidate of this run"]); continue
+            stage[i] = ("pass3", stage[i][1]); acc += list(cv)
+    # gate 4 solve, gate 5 target (S)
+    t4 = [i for i, v in stage.items() if v[0] == "pass3"]
+    cent = Centroids(subject) if mode == "S" and t4 else None
+    tc_of = {o["id"]: tc for o, _, _, tc in made}
+
+    def solve(i):
+        f, sols = G.g_solve(rows_of[i])
+        if f:
+            errs = [x for x in f if "gave no answer" in x]
+            return i, ("rejected:solve-error" if errs and len(errs) == len(f) else "rejected:solve", f), sols, None
+        if mode == "S":
+            ft, info = _g_target(rows_of[i], sols, tc_of[i], cent, subject)
+            if ft:
+                return i, ("rejected:target", ft), sols, info
+            return i, ("accepted", []), sols, info
+        return i, ("accepted", []), sols, None
+    with ThreadPoolExecutor(max(1, jobs)) as exr:
+        for i, st, sols, info in exr.map(solve, t4):
+            stage[i] = st
+            for r in rows_of[i]:
+                for m_, a in (sols.get(r["id"]) or {}).items():
+                    r["gen"].setdefault("solves", {})[m_] = {"answer": a.get("answer"), "error": a.get("error")}
+                if info:
+                    r["gen"]["target_hits"] = info
+                if st[0] == "accepted":
+                    r["solutions"] = r["solutions"][:1] + [{"src": "llm-checked", "model": m_, "method": "cold solve",
+                                                            "text": str((sols[r["id"]][m_] or {}).get("solution") or "")[:4000]}
+                                                           for m_ in (G.SOLVER_A, G.SOLVER_B) if r["id"] in sols]
+    # write
+    gates = ["schema", "dist", "novelty", "solve"] + (["target"] if mode == "S" else [])
+    out_rows = []
+    for o, rows, why, tc in made:
+        st, reasons = stage[o["id"]]
+        if st in ("pass2", "pass3"):
+            st = "rejected:solve-error"
+        failed = st.split(":", 1)[1] if st.startswith("rejected:") else None
+        if failed == "solve-error":
+            failed = "solve"
+        gs = {}
+        for g_ in gates:
+            if st == "accepted":
+                gs[g_] = "pass"
+            elif failed in gates:
+                gs[g_] = "pass" if gates.index(g_) < gates.index(failed) else "fail" if g_ == failed else "not-run"
+        if "dist: skipped (source has no blueprint)" in reasons or (st == "accepted" and not rows[0]["gen"].get("blueprint") if rows else False):
+            gs["dist"] = "skipped"
+        for r in rows:
+            r["gen"]["status"] = st
+            r["gen"]["why"] = reasons[:8]
+            r["gen"]["gates"] = gs
+            if st == "accepted":
+                r.update(source_rank=5, answer_src="llm-checked", quality=0.8,
+                         generated_from=(rows[0]["gen"].get("blueprint") if mode == "V" else rows[0]["gen"]["transformed_from"]))
+                r["tags"] = sorted(set(r.get("tags", [])) | {"generated", f"fill-{mode}"})
+            else:
+                r["tags"] = sorted(set(r.get("tags", [])) | {"generated-rejected"})
+            if r["id"] not in old:
+                out_rows.append(r)
+    with open(fout, "a", encoding="utf-8") as fh:
+        for r in out_rows:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    # report
+    stc = Counter(stage[o["id"]][0] for o in orders)
+    gen = sum(1 for o, rows, _, _ in made if rows)
+    acc = [o for o in orders if stage[o["id"]][0] == "accepted"]
+    passed = {g_: 0 for g_ in gates}
+    for o, rows, _, _ in made:
+        if not rows:
+            continue
+        gs = rows[0]["gen"].get("gates") or {}
+        for g_ in gates:
+            passed[g_] += gs.get(g_) in ("pass", "skipped")
+    bad_acc = sum(1 for o, rows, _, _ in made for r in rows if r["gen"]["status"] == "accepted"
+                  and any(v not in ("pass", "skipped") for v in (r["gen"].get("gates") or {}).values()))
+    if not quiet:
+        for o, rows, why, tc in made:
+            st, rs = stage[o["id"]]
+            print(f"  {o['id']:28s} {o['why']['kind']:12s} {st:22s} " + (rows[0]['id'] if rows else "") + (f"  {rs[0][:110]}" if rs and st != 'accepted' else ""))
+        print(f"fill {subject} --mode {mode}: orders {len(orders)}, generated {gen}, accepted {len(acc)}/{gen} "
+              f"(not generated {stc['not-generated']}); per gate pass: " + ", ".join(f"{g_} {passed[g_]}/{gen}" for g_ in gates)
+              + f"; accepted items failing a gate: {bad_acc}; {time.time() - t0:.0f} s -> {fout.relative_to(ROOT) if str(fout).startswith(str(ROOT)) else fout}")
+    return made, bad_acc
 
 
 # ---- check: schema + exam coverage + simulated selftest student -----------------------------------------------------

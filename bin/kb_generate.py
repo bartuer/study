@@ -225,6 +225,8 @@ def candidates(subject):
     """-> {(blueprint, k): [rows]} over kb/<subject>/generated/*.jsonl (rows of one candidate = its parts)"""
     C = defaultdict(list)
     for f in sorted(gen_dir(subject).glob("*.jsonl")):
+        if f.name.startswith("ord."):   # plan 14 V/S fills (kb_order.py fill_gen): gated there, keyed by order, not by blueprint
+            continue
         for r in jl(f):
             C[(r["gen"]["blueprint"], r["gen"]["k"])].append(r)
     return C
@@ -396,6 +398,8 @@ def verify(subject, jobs=6):
                 r["tags"] = sorted(set(r.get("tags", [])) | {"generated-rejected"})
     by_file = defaultdict(list)
     for f in sorted(gen_dir(subject).glob("*.jsonl")):
+        if f.name.startswith("ord."):
+            continue
         for r in jl(f):
             by_file[f].append(r["id"])
     rows_by_id = {r["id"]: r for rows in C.values() for r in rows}
