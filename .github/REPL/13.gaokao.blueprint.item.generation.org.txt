@@ -41,6 +41,11 @@
     done.  Blueprints use K's steps/methods when present and fall back to knowledge ids + score + time without them.
   - Bandwidth: fleet RPM budget raised 41 -> 400 at 15:17Z (cluster 1867922d, 0 upstream 429); fleet uses ~27 rpm.
 
+* EXECUTING 2026-12-07T09:34Z (orch c16_yiqine_1, owner 12-07 '/exec_plan in parallel in large room like topic')
+  - Room =topic= tree: ROOT 20261207T093415Z-2e0cc4.  The box pins (c00/c01/c03/c05) found no worker: ODSP boxes are
+    rl429-gated (shared Scenario RPM spent, dispatcher log 10:25Z) -> chain re-posted unpinned 10:29Z:
+    B 20261207T102919Z-e68aec -> G 20261207T102940Z-613e74 -> J 20261207T102946Z-ef4677 -> Z 20261207T102953Z-9ed791.
+
 * Goal [0/5]
   :USER_VERBATIM_2026-12-02T16:06:49Z: (translated from Chinese) "The key is: once we have collected so many real
     papers and answers, can we use models to simulate questions that are very much like gaokao questions?  The

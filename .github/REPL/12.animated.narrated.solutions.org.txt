@@ -44,19 +44,23 @@
     14 %, solid 9 %, stats 8 %, plane 7 %) and proposed LLM -> solid-steps-format steps, 3D for solid, JSXGraph 2D
     for functions / conics, auto-check of coordinates against the stem.
 
-* Goal [0/5]
+* EXECUTING 2026-12-07T09:34Z (orch c16_yiqine_1, owner 12-07 '/exec_plan in parallel in large room like topic')
+  - Room =topic= tree: ROOT 20261207T093402Z-eec49e; A e68df1, B 3040c7, C 6f3ac2 done; D fce886 (c16_yiqine_7), E 042b75
+    (c16_yiqine_3) claimed; F f12d7d open (deps A-E).
+
+* Goal [3/5]
   Owner 2026-12-02T13:57-13:58Z (translated from Chinese): "At least the real exam questions should have an
   animated explanation with synthesized voice -- or the high-quality hard questions we pick, including the good
   ones among the mock questions -- or at least some mature, stable, modular system that generates the solutions."
   Earlier the same day 12:15Z (translated from Chinese): "Can our math solutions be done like the solid-geometry /
   pyramid question last time, with full LaTeX formulas and animation?"
 
-  - [ ] G1 ONE lesson format + ONE player page: =lab/lesson.html?id=<item id>= plays any lesson file
+  - [X] G1 ONE lesson format + ONE player page: =lab/lesson.html?id=<item id>= plays any lesson file
     =lab/lesson/<subject>/<item id>.json= (steps: say / tex / show / figure ops) -- solid-steps.js expressed in it
     plays identically (same clips, same steps).
-  - [ ] G2 a generator =bin/lesson.py gen <item id>= turns a kb item + its verified solution into a lesson file
+  - [X] G2 a generator =bin/lesson.py gen <item id>= turns a kb item + its verified solution into a lesson file
     and NEVER publishes one that fails =bin/lesson.py check= (G3).
-  - [ ] G3 an automatic check per lesson: every step's LaTeX typesets (MathJax 0 errors); the final step's answer
+  - [X] G3 an automatic check per lesson: every step's LaTeX typesets (MathJax 0 errors); the final step's answer
     equals the kb answer (same judge as kb_verify); every figure op names defined objects and, for geometry, the
     coordinates satisfy the stem's stated conditions (lengths, perpendiculars, midpoints) within 1e-6; every say
     line has a clip; check_mobile 6/6 views.
@@ -82,38 +86,41 @@
     questions are out of scope for animation (a narrated walk-through of the passage evidence only, Phase E decides).
   - Narration lines are Chinese, short, one idea per line; LaTeX in =tex=, not in =say= (clips speak words).
 
-* TODO Phase A -- lesson format + player (solid-steps.js ported, plays identically) [0/3]
-  - [ ] A.1 =lab/lesson/schema.json= (JSON Schema): ={id, subject, kind: solid3d|plane2d|text, objects: {...},
+* DONE Phase A -- lesson format + player (solid-steps.js ported, plays identically) [3/3]
+  :room: done 20261207T093410Z-e68df1 ref=1f392765 (c16_12_e68df1; fix.archive/55; flipped by orch c16_yiqine_1 2026-12-07)
+  - [X] A.1 =lab/lesson/schema.json= (JSON Schema): ={id, subject, kind: solid3d|plane2d|text, objects: {...},
     steps: [{title, say, tex: [..], show: [..], focus?}]}= -- the fields solid-steps.js already has (PT / OBJ / BASE /
     SHOW / TEX / STEPS / TITLES), nothing more.
-  - [ ] A.2 =lab/lesson.html= + =lab/lesson.js=: load =?id=, pick the renderer by =kind= (three.js solid from
+  - [X] A.2 =lab/lesson.html= + =lab/lesson.js=: load =?id=, pick the renderer by =kind= (three.js solid from
     solid.html, =lab/mathlib/jsx.js= for plane2d, none for text), same step engine (clip end -> next step, pause,
     replay, swipe), MathJax pane, subtitle.  Publish =window.__narration= for check_audio.
-  - [ ] A.3 =lab/lesson/math/li5.p3.json= = solid-steps.js converted; it plays with the SAME clip keys.
+  - [X] A.3 =lab/lesson/math/li5.p3.json= = solid-steps.js converted; it plays with the SAME clip keys.
     - :test_tool: =node lab/check_audio.cjs --only lesson.html?id=li5.p3= -> 7/7 clips;
       =node lab/check_mobile.cjs --only "lesson.html?id=li5.p3"= -> 6/6 views; MathJax errors 0.
 
-* TODO Phase B -- generator + checker [0/4]
+* DONE Phase B -- generator + checker [4/4]
+  :room: done 20261207T093410Z-3040c7 ref=9282bb21 (c16_12_3040c7; fix.archive/57); orch re-ran lesson.py selftest 3/3 caught, 2026-12-07
   :after: A
-  - [ ] B.1 =bin/lesson.py gen ID [--model opus-5-5]=: prompt = item stem + figures + its verified solution(s) +
+  - [X] B.1 =bin/lesson.py gen ID [--model opus-5-5]=: prompt = item stem + figures + its verified solution(s) +
     the schema + li5.p3 as the one worked example; the model writes the lesson JSON (it explains the KNOWN
     solution, it does not re-solve).  Output to =lab/lesson/<subject>/<id>.json=.
-  - [ ] B.2 =bin/lesson.py check ID=: (1) schema valid; (2) every =tex= typesets (node + MathJax, no browser);
+  - [X] B.2 =bin/lesson.py check ID=: (1) schema valid; (2) every =tex= typesets (node + MathJax, no browser);
     (3) last step's stated answer == kb answer (=kb_verify.same=); (4) every =show= key exists in =objects=;
     (5) geometry: recompute the stem's numeric conditions from =objects= coordinates (lengths, dot products for
     perpendicular, midpoints) -- the model lists them as =asserts= in the lesson, the checker evaluates each.
     Exit 0 only when all pass; prints one line per failure.
-  - [ ] B.3 one fix round: on a check failure, =gen= is re-run once with the failure lines appended; a second
+  - [X] B.3 one fix round: on a check failure, =gen= is re-run once with the failure lines appended; a second
     failure -> =lab/lesson/<subject>/failed.jsonl= with the reason (never published).
-  - [ ] B.4 voice: =bin/lesson.py voice ID...= collects every =say= line not in =lab/tts/index.json= and renders it
+  - [X] B.4 voice: =bin/lesson.py voice ID...= collects every =say= line not in =lab/tts/index.json= and renders it
     with =bin/tts.py --engine ali --lines F --jobs 6= (announce the index writer in room topic first).
     - :test_tool: =python3 bin/lesson.py check= on 5 hand-picked items (1 solid, 1 conic, 1 function, 1 sequence,
       1 physics motion) -> 5/5 pass; a deliberately broken lesson (wrong answer, undefined object, wrong length)
       -> 3/3 caught.
 
-* TODO Phase C -- pilot: 20 math bjgk questions, owner sample [0/2]
+* TODO Phase C -- pilot: 20 math bjgk questions, owner sample [1/2]
+  :room: done 20261207T093411Z-6f3ac2 ref=0bd079ef (c16_yiqine_5); orch re-ran =lesson.py check --all math --only pilot= -> 20/20 pass.  C.2 asked the owner in Lark (om_x100b7e5cd3db44a8b4a077ebe02af51); gate still open -- Phase D/E claimed and running before the answer (risk: a style change redoes their lessons).
   :after: B
-  - [ ] C.1 20 bjgk math questions stratified by the measured mix (6 algebra, 6 function, 3 analytic, 2 solid,
+  - [X] C.1 20 bjgk math questions stratified by the measured mix (6 algebra, 6 function, 3 analytic, 2 solid,
     2 stats, 1 plane): gen + check + voice; record pass rate, fix rounds, wall time and model cost per lesson.
   - [ ] C.2 send the owner 3 lesson links (one 3D, one 2D, one text) in the owner study Lark group and ask: format OK to
     scale?  :interrupt: (owner decides the style before 400 more are generated)

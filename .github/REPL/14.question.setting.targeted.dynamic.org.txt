@@ -37,6 +37,11 @@
     seeds; the diagnostic upper bound with method units is 16/20 at 2 probes (fix.archive/49).  K.4 (=fail_step= from
     the student page) is not built.
 
+* EXECUTING 2026-12-07T09:34Z (orch c16_yiqine_1, owner 12-07 '/exec_plan in parallel in large room like topic')
+  - Room =topic= tree: ROOT 20261207T093425Z-4ffe4c; A (6e0c86) and B (d9da94) done.  Re-wired 10:30Z so C waits for plan 13 G
+    (V/S fill calls 13's generator + gates, Dependencies): C 20261207T103009Z-c2b432 (--deps 14/B + 13/G 613e74) ->
+    D 20261207T103024Z-03b347 (owner :interrupt: on the table) -> E 20261207T103031Z-f1013c -> Z 20261207T103038Z-a34eb5.
+
 * Goal [0/5]
   :USER_VERBATIM_2026-12-03T00:31:31Z: (translated from Chinese) "Is it that zujuan (the paper-assembly site) roughly
     only implements cutting the original questions apart and then putting questions together into a new paper?  But we
@@ -116,19 +121,21 @@
    :rejected: S mode by editing the stem text only -- the target step must be verified in the two solvers' steps.
    :rejected: start with all six subjects -- math only until G3 is measured; other subjects follow the same phases.
 
-* TODO Phase A -- question orders (exam side + student side), math [0/2]
+* DONE Phase A -- question orders (exam side + student side), math [2/2]
+  :room: done 20261207T094447Z-6e0c86 ref=5877ab0d hskb 1b45f904 (c16_yiqine_4; fix.archive/56); orch re-ran =kb_order.py check math= -> 0 problems, 2026-12-07
   :needs: {"tier":"wsl","box":"c03"}
-  - [ ] A.1 =bin/kb_order.py exam math=: orders from the real-paper knowledge weights (type, difficulty and time mix
+  - [X] A.1 =bin/kb_order.py exam math=: orders from the real-paper knowledge weights (type, difficulty and time mix
         as in the real papers) -> =kb/math/orders.jsonl=.
-  - [ ] A.2 =bin/kb_order.py student --user U --subject math=: orders from =weak= + =weak-clusters= with the
+  - [X] A.2 =bin/kb_order.py student --user U --subject math=: orders from =weak= + =weak-clusters= with the
         evidence list; =check= validates both kinds.
     :test_tool: =python3 bin/kb_order.py check math= -> 0 schema errors; every point with exam weight > 0 has an
       exam order; the selftest student's weak points and weak clusters each have >= 1 order.
 
-* TODO Phase B -- fill by retrieval (the zujuan baseline) [0/1]
+* DONE Phase B -- fill by retrieval (the zujuan baseline) [1/1]
+  :room: done 20261207T100843Z-d9da94 ref=3a46ad4c (c16_14_d9da94; fix.archive/58); orch re-ran fill R --n 30 -> 30/30 filled, deciding step in target cluster 0/30 (the baseline S must beat; 28/30 targets reachable by some bank item).
   :after: A
   :needs: {"tier":"wsl","box":"c03"}
-  - [ ] B.1 =bin/kb_order.py fill math --mode R=: best unseen bank item per order; record per order whether its
+  - [X] B.1 =bin/kb_order.py fill math --mode R=: best unseen bank item per order; record per order whether its
         deciding step lies in the target cluster (from steps.jsonl) -- the measured share is the baseline S must beat.
     :test_tool: =python3 bin/kb_order.py fill math --mode R --n 30= -> filled count, share of fills whose deciding step
       is in the target cluster (printed).
