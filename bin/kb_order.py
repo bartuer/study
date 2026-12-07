@@ -4,6 +4,7 @@
     python3 bin/kb_order.py exam    <subject>                         # A.1 exam orders -> kb/<subject>/orders.jsonl
     python3 bin/kb_order.py student --user U --subject S [--repo R]   # A.2 student orders -> <repo>/orders/<U>/<S>.jsonl
     python3 bin/kb_order.py check   <subject>                         # A test tool (schema, exam coverage, selftest student)
+    python3 bin/kb_order.py fill    <subject> --mode R [--n 30]       # B.1 fill orders by retrieval (the zujuan baseline)
 
 An order (schema kb/schema/order.schema.json) = target knowledge points, target method / step cluster, item type,
 difficulty band, time band, and WHY (exam weight, or the student's weak evidence).  Phase A only writes orders; filling
@@ -218,6 +219,128 @@ def student(user, subject, repo=M.REPO, db=None, write=True, quiet=False):
     return orders, M.weak_points(m), wc
 
 
+# ---- B.1 fill by retrieval (R) -------------------------------------------------------------------------------------
+def step_index(subject):
+    """(item -> [(k, method, text cluster)] of solution 0, method -> bank frequency) from steps.jsonl + step_clusters.jsonl"""
+    cl = {}
+    for ln in (kb.KB / subject / "step_clusters.jsonl").read_text().splitlines():
+        r = json.loads(ln)
+        if "#s0." in r["step"]:
+            cl[r["step"]] = r.get("text_near") or r.get("text")
+    steps, freq = {}, Counter()
+    for ln in (kb.KB / subject / "steps.jsonl").read_text().splitlines():
+        r = json.loads(ln)
+        sols = r.get("solutions") or []
+        if not sols:
+            continue
+        st = [(s["k"], s.get("method"), cl.get(f"{r['item']}#s0.{s['k']}")) for s in sols[0].get("steps", [])]
+        steps[r["item"]] = st
+        freq.update({m for _, m, _ in st if m})
+    return steps, freq
+
+
+def deciding(st, freq, generic):
+    """The DECIDING step of a solution: the step whose method is the most specific one (lowest bank frequency, generic
+    methods skipped); a tie goes to the later step (nearer the answer).  None when every step is generic."""
+    cand = [(freq[m], -k, k, m, c) for k, m, c in st if m and m not in generic]
+    if not cand:
+        return None
+    _, _, k, m, c = min(cand)
+    return {"k": k, "method": m, "cluster": c}
+
+
+def target_cluster(o, steps, freq, generic):
+    """weak-cluster order: its cluster.  Exam order (cluster null): the text cluster most of its real evidence items'
+    steps with the order's method fall in (else their deciding steps' clusters) -- target_src says which."""
+    if o.get("cluster"):
+        return o["cluster"], "order"
+    c = Counter(cc for i in o["why"].get("evidence", []) for _, m, cc in steps.get(i, []) if cc and m == o.get("method"))
+    if c:
+        return c.most_common(1)[0][0], "evidence-method"
+    c = Counter((deciding(steps.get(i, []), freq, generic) or {}).get("cluster") for i in o["why"].get("evidence", []))
+    c.pop(None, None)
+    return (c.most_common(1)[0][0], "evidence-deciding") if c else (None, "none")
+
+
+def fill(subject, mode="R", n=30, out=None, quiet=False):
+    """B.1: fill n orders by retrieval.  Orders = the simulated selftest student's orders (weak-cluster, weak-point:
+    the targeted side) first, then exam orders, in file order.  R = what an assembly site does: candidates are unseen
+    bank items (quality >= .8, not the student's seen items, not the order's evidence, not filled earlier in this run)
+    that share a knowledge point with the order and avoid its stem clusters; type, then time band, are relaxed only when
+    nothing fits; the pick among them is mastery.probe_pick's head (information per minute on the student's model; a
+    fresh model for exam orders).  Per fill we record the item's deciding step (see `deciding`) and whether it lies in
+    the order's target cluster -- the share is the baseline S mode must beat."""
+    if mode != "R":
+        raise SystemExit(f"fill --mode {mode}: Phase C (V / S) is not built yet")
+    with tempfile.TemporaryDirectory(prefix="kborder.") as tmp:
+        simulate_selftest(subject, tmp)
+        so, _, _ = student("_selftest", subject, tmp, ":memory:", write=False, quiet=True)
+        m, items, byid, weight, seen = M.kb_model("_selftest", subject, tmp, ":memory:")
+    p = kb.KB / subject / "orders.jsonl"
+    ex = [json.loads(l) for l in p.read_text().splitlines()] if p.exists() else []
+    orders = (so + ex)[:n]
+    steps, freq = step_index(subject)
+    generic = generic_methods({i: Counter(m_ for _, m_, _ in st) for i, st in steps.items()}, len(items))
+    stem = stem_clusters(subject)
+    know = kb.read_knowledge(subject)
+    pool = [it for it in items if (it.get("quality") or 0) >= .8 and it.get("knowledge") and it.get("time_s")
+            and all(x in m.p for x in it["knowledge"])]
+    used, rows = set(), []
+    for o in orders:
+        model = m if o["why"]["kind"] != "exam" else M.PointModel([k["id"] for k in know])
+        skip = (seen if o["why"]["kind"] != "exam" else set()) | used | set(o["why"].get("evidence", []))
+        base = [it for it in pool if it["id"] not in skip and set(it["knowledge"]) & set(o["knowledge"])
+                and stem.get(it["id"]) not in set(o.get("avoid_stem_clusters") or [])]
+        lo, hi = o["time_s"]
+        tiers = [("type+time", [it for it in base if it.get("type") == o["type"] and lo - 30 <= it["time_s"] <= hi + 30]),
+                 ("type", [it for it in base if it.get("type") == o["type"]]), ("knowledge", base)]
+        relax, pick = "none", None
+        for relax, cand in tiers:
+            got = M.probe_pick(model, cand, weight, 10 ** 6, (), shortlist=12) if cand else []
+            if got:
+                pick = got[0]
+                break
+        tc, tsrc = target_cluster(o, steps, freq, generic)
+        f = {"mode": "R", "item": None, "relaxed": None, "target_cluster": tc, "target_src": tsrc}
+        if pick:
+            used.add(pick["id"])
+            d = deciding(steps.get(pick["id"], []), freq, generic)
+            f.update(item=pick["id"], relaxed=relax if relax != "type+time" else None, deciding=d, has_steps=pick["id"] in steps,
+                     in_target=bool(d and tc and d["cluster"] == tc),
+                     target_any_step=bool(tc and any(c == tc for _, _, c in steps.get(pick["id"], []))))
+        rows.append(dict(o, fill=f))
+    import jsonschema
+    v = jsonschema.Draft202012Validator(json.loads((kb.KB / "schema" / "order.schema.json").read_text()))
+    errs = [f"{o['id']}: {e.message[:120]}" for o in rows for e in v.iter_errors(o)]
+    out = Path(out or ROOT / "run" / "orders" / f"{subject}.fill-{mode}.jsonl")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("".join(json.dumps(o, ensure_ascii=False) + "\n" for o in rows))
+    filled = [o for o in rows if o["fill"]["item"]]
+    hit = [o for o in filled if o["fill"]["in_target"]]
+    dec = {i: deciding(st, freq, generic) for i, st in steps.items()}
+    reach = Counter(d["cluster"] for i, d in dec.items() if d and (byid.get(i, {}).get("quality") or 0) >= .8)
+    anyc = [o for o in filled if o["fill"]["target_any_step"]]
+    if not quiet:
+        for kind in ("weak-cluster", "weak-point", "exam"):
+            k = [o for o in rows if o["why"]["kind"] == kind]
+            if k:
+                kf = [o for o in k if o["fill"]["item"]]
+                print(f"  {kind:12s} orders {len(k):3d} filled {len(kf):3d}  deciding step in target cluster "
+                      f"{sum(o['fill']['in_target'] for o in kf):3d}  target cluster anywhere in solution "
+                      f"{sum(o['fill']['target_any_step'] for o in kf):3d}")
+        print(f"  relaxed: {dict(Counter(o['fill']['relaxed'] for o in filled))}; target_src: "
+              f"{dict(Counter(o['fill']['target_src'] for o in rows))}; schema errors {len(errs)}")
+        for e in errs[:10]:
+            print("  ERR", e)
+        print(f"  fills with solution steps {sum(o['fill']['has_steps'] for o in filled)}/{len(filled)}; orders whose target "
+              f"cluster is the deciding step of >= 1 bank item (R could have hit it) "
+              f"{sum(1 for o in rows if reach.get(o['fill']['target_cluster']))}/{len(rows)}")
+        sh = len(hit) / len(filled) if filled else 0
+        print(f"fill {subject} --mode {mode}: {len(filled)}/{len(rows)} filled; deciding step in target cluster "
+              f"{len(hit)}/{len(filled)} = {sh:.1%} (target cluster anywhere in the solution {len(anyc)}/{len(filled)}) -> {out}")
+    return rows, errs
+
+
 # ---- check: schema + exam coverage + simulated selftest student -----------------------------------------------------
 def simulate_selftest(subject, repo, seed=14):
     """write a seeded weak student's answers as event rows under <repo>/events/_selftest/ (a scratch dir)."""
@@ -328,7 +451,10 @@ def check(subject, quiet=False):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["exam", "student", "check"])
+    ap.add_argument("cmd", choices=["exam", "student", "check", "fill"])
+    ap.add_argument("--mode", default="R", choices=["R", "V", "S"])
+    ap.add_argument("--n", type=int, default=30)
+    ap.add_argument("--out")
     ap.add_argument("subject_pos", nargs="?")
     ap.add_argument("--subject")
     ap.add_argument("--user")
@@ -344,5 +470,8 @@ if __name__ == "__main__":
         if not a.user:
             ap.error("--user is required")
         student(a.user, subj, a.repo, a.db)
+    elif a.cmd == "fill":
+        _, e = fill(subj, a.mode, a.n, a.out)
+        sys.exit(1 if e else 0)
     else:
         sys.exit(1 if check(subj) else 0)
