@@ -1,0 +1,58 @@
+{
+ "id": "math.bjgk.2018-li.q6",
+ "subject": "math",
+ "kind": "text",
+ "title": "2018 北京卷 第6题 · 向量与充要条件",
+ "stem": "设 a，b 均为单位向量，则“|a - 3b| = |3a + b|”是“a ⊥ b”的（ ）。A. 充分而不必要条件；B. 必要而不充分条件；C. 充分必要条件；D. 既不充分也不必要条件",
+ "steps": [
+  {
+   "title": "读题",
+   "say": "已知 a 和 b 都是单位向量。要判断：a 减三 b 的模等于三 a 加 b 的模，是 a 垂直于 b 的什么条件。",
+   "tex": [
+    "|\\vec a|=|\\vec b|=1",
+    "|\\vec a-3\\vec b|=|3\\vec a+\\vec b|\\ \\text{与}\\ \\vec a\\perp\\vec b\\ \\text{的关系}"
+   ]
+  },
+  {
+   "title": "平方展开一",
+   "say": "模不好直接比较，先平方。a 减三 b 的模的平方，等于 a 的模方，减六倍 a 点乘 b，加九倍 b 的模方，也就是十减六倍 a 点乘 b。",
+   "tex": [
+    "|\\vec a-3\\vec b|^2=|\\vec a|^2-6\\vec a\\cdot\\vec b+9|\\vec b|^2",
+    "=10-6\\vec a\\cdot\\vec b"
+   ]
+  },
+  {
+   "title": "平方展开二",
+   "say": "同样，三 a 加 b 的模的平方，等于九倍 a 的模方，加六倍 a 点乘 b，加 b 的模方，也就是十加六倍 a 点乘 b。",
+   "tex": [
+    "|3\\vec a+\\vec b|^2=9|\\vec a|^2+6\\vec a\\cdot\\vec b+|\\vec b|^2",
+    "=10+6\\vec a\\cdot\\vec b"
+   ]
+  },
+  {
+   "title": "等价转化",
+   "say": "模都是非负数，所以两个模相等，当且仅当它们的平方相等。也就是十减六倍 a 点乘 b 等于十加六倍 a 点乘 b，化简得 a 点乘 b 等于零。",
+   "tex": [
+    "|\\vec a-3\\vec b|=|3\\vec a+\\vec b|",
+    "\\Leftrightarrow 10-6\\vec a\\cdot\\vec b=10+6\\vec a\\cdot\\vec b",
+    "\\Leftrightarrow \\vec a\\cdot\\vec b=0"
+   ]
+  },
+  {
+   "title": "联系垂直",
+   "say": "对于单位向量，它们都不是零向量，所以数量积为零，恰好等价于 a 垂直于 b。",
+   "tex": [
+    "\\vec a\\cdot\\vec b=0\\Leftrightarrow\\vec a\\perp\\vec b"
+   ]
+  },
+  {
+   "title": "得出结论",
+   "say": "每一步都是双向等价，所以前者既能推出 a 垂直于 b，也能由 a 垂直于 b 推出。因此是充分必要条件，选 C。",
+   "tex": [
+    "|\\vec a-3\\vec b|=|3\\vec a+\\vec b|\\Leftrightarrow\\vec a\\perp\\vec b",
+    "\\text{充分必要条件，选 C}"
+   ]
+  }
+ ],
+ "answer": "C"
+}

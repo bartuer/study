@@ -1,0 +1,55 @@
+{
+ "id": "math.bjgk.2021.q2",
+ "subject": "math",
+ "kind": "text",
+ "title": "2021北京卷第2题 · 复数除法",
+ "stem": "若复数 z 满足 (1-i)·z=2，则 z=（ ）  A. -1-i  B. -1+i  C. 1-i  D. 1+i",
+ "steps": [
+  {
+   "title": "读题",
+   "say": "已知一减 i 乘以 z 等于二，要求复数 z。先把 z 单独表示出来，z 等于二除以一减 i。",
+   "tex": [
+    "(1-\\mathrm{i})\\cdot z=2",
+    "\\Rightarrow\\ z=\\dfrac{2}{1-\\mathrm{i}}"
+   ]
+  },
+  {
+   "title": "分母共轭化",
+   "say": "分母里有 i，要把它变成实数。办法是分子分母同时乘以分母的共轭复数，也就是一加 i。",
+   "tex": [
+    "z=\\dfrac{2(1+\\mathrm{i})}{(1-\\mathrm{i})(1+\\mathrm{i})}"
+   ]
+  },
+  {
+   "title": "化简分母",
+   "say": "分母用平方差公式，得到一减 i 的平方。因为 i 的平方等于负一，所以分母等于二。",
+   "tex": [
+    "(1-\\mathrm{i})(1+\\mathrm{i})=1-\\mathrm{i}^2=1-(-1)=2"
+   ]
+  },
+  {
+   "title": "求出 z",
+   "say": "于是 z 等于二乘以一加 i，再除以二，约掉二，得到 z 等于一加 i。",
+   "tex": [
+    "z=\\dfrac{2(1+\\mathrm{i})}{2}=1+\\mathrm{i}"
+   ]
+  },
+  {
+   "title": "代入检验",
+   "say": "也可以把选项代回去检验。A 得负二，B 得二 i，C 得负二 i，都不等于二；只有 D，一减 i 乘一加 i 恰好等于二。",
+   "tex": [
+    "A:\\ (1-\\mathrm{i})(-1-\\mathrm{i})=-2,\\quad B:\\ (1-\\mathrm{i})(-1+\\mathrm{i})=2\\mathrm{i}",
+    "C:\\ (1-\\mathrm{i})^2=-2\\mathrm{i},\\quad D:\\ (1-\\mathrm{i})(1+\\mathrm{i})=2\\ \\checkmark"
+   ]
+  },
+  {
+   "title": "答案",
+   "say": "所以 z 等于一加 i，答案选 D。",
+   "tex": [
+    "z=1+\\mathrm{i}",
+    "\\text{故选 } D"
+   ]
+  }
+ ],
+ "answer": "D"
+}

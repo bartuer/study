@@ -68,7 +68,8 @@ def lesson_path(iid, subject=None):
 
 
 def all_lessons():
-    return sorted(p.stem for p in LESSON.glob("*/*.json"))
+    """lesson files only: pick lists (a JSON object with "ids", e.g. math/pilot.json) are not lessons."""
+    return sorted(p.stem for p in LESSON.glob("*/*.json") if "." in p.stem)
 
 
 # ---- check (B.2) -----------------------------------------------------------------------------------------------------
@@ -444,6 +445,9 @@ def main():
     g = sp.add_parser("gen"); g.add_argument("ids", nargs="+"); g.add_argument("--model", default="opus-5-5")
     g.add_argument("--force", action="store_true"); g.add_argument("--jobs", type=int, default=3)
     c = sp.add_parser("check"); c.add_argument("ids", nargs="*"); c.add_argument("--clips", action="store_true")
+    c.add_argument("--all", metavar="SUBJECT", help="every lesson of SUBJECT (with --only: of that pick list)")
+    c.add_argument("--only", metavar="LIST", help="lab/lesson/<SUBJECT>/<LIST>.json pick list, e.g. pilot (plan 12 C.1); "
+                   "a listed id without a lesson file counts as a failure")
     s = sp.add_parser("selftest"); s.add_argument("id", nargs="?", default="math.bjgk.2026.q14")
     v = sp.add_parser("voice"); v.add_argument("ids", nargs="+"); v.add_argument("--engine", choices=["ali", "edge"], default="ali")
     v.add_argument("--no-announce", action="store_true")
@@ -457,7 +461,12 @@ def main():
             print(f"gen {iid}: {st} ({dt:.0f} s)" + "".join(f"\n  {x}" for x in fails[:12]))
         return 0 if all(st != "fail" for _, st, _, _ in res) else 1
     if a.cmd == "check":
-        ids = a.ids or all_lessons()
+        if a.all and a.only:
+            ids = json.loads((LESSON / a.all / f"{a.only}.json").read_text())["ids"]
+        elif a.all:
+            ids = [i for i in all_lessons() if i.startswith(a.all + ".") or (LESSON / a.all / f"{i}.json").exists()]
+        else:
+            ids = a.ids or all_lessons()
         ok = 0
         for iid in ids:
             p = lesson_path(iid)

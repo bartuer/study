@@ -1,0 +1,408 @@
+{
+ "id": "math.bjgk.2026.q18.1",
+ "subject": "math",
+ "kind": "solid3d",
+ "title": "2026 北京卷 第18题 · 直三棱柱中线面平行",
+ "stem": "如图，在直三棱柱 ABC-A1B1C1 中，D、E 分别为 AC、A1B1 的中点，AB = AC = 2，角 BAC = 90°，BB1 = √2。求证：DE ∥ 平面 BCC1B1。",
+ "objects": {
+  "points": {
+   "A": [
+    0,
+    0,
+    0
+   ],
+   "B": [
+    2,
+    0,
+    0
+   ],
+   "C": [
+    0,
+    2,
+    0
+   ],
+   "A1": [
+    0,
+    0,
+    1.4142135623730951
+   ],
+   "B1": [
+    2,
+    0,
+    1.4142135623730951
+   ],
+   "C1": [
+    0,
+    2,
+    1.4142135623730951
+   ],
+   "D": [
+    0,
+    1,
+    0
+   ],
+   "E": [
+    1,
+    0,
+    1.4142135623730951
+   ],
+   "F": [
+    1,
+    0,
+    0
+   ]
+  },
+  "labels": [
+   "A",
+   "B",
+   "C",
+   "A1",
+   "B1",
+   "C1",
+   "D",
+   "E",
+   "F"
+  ],
+  "base": [
+   [
+    "seg",
+    "A",
+    "B"
+   ],
+   [
+    "seg",
+    "B",
+    "C"
+   ],
+   [
+    "seg",
+    "C",
+    "A"
+   ],
+   [
+    "seg",
+    "A1",
+    "B1"
+   ],
+   [
+    "seg",
+    "B1",
+    "C1"
+   ],
+   [
+    "seg",
+    "C1",
+    "A1"
+   ],
+   [
+    "seg",
+    "A",
+    "A1"
+   ],
+   [
+    "seg",
+    "B",
+    "B1"
+   ],
+   [
+    "seg",
+    "C",
+    "C1"
+   ],
+   [
+    "face",
+    [
+     "A",
+     "B",
+     "C"
+    ],
+    "#93c5fd",
+    0.18
+   ]
+  ],
+  "items": {
+   "D": [
+    "dot",
+    "D",
+    "#dc2626"
+   ],
+   "E": [
+    "dot",
+    "E",
+    "#dc2626"
+   ],
+   "DE": [
+    "seg",
+    "D",
+    "E",
+    "#dc2626",
+    2
+   ],
+   "BCh": [
+    "seg",
+    "B",
+    "C",
+    "#2563eb",
+    2
+   ],
+   "BB1h": [
+    "seg",
+    "B",
+    "B1",
+    "#16a34a",
+    2
+   ],
+   "side": [
+    "face",
+    [
+     "B",
+     "C",
+     "C1",
+     "B1"
+    ],
+    "#fca5a5",
+    0.3
+   ],
+   "F": [
+    "dot",
+    "F",
+    "#7c3aed"
+   ],
+   "DF": [
+    "seg",
+    "D",
+    "F",
+    "#7c3aed",
+    2
+   ],
+   "EF": [
+    "seg",
+    "E",
+    "F",
+    "#7c3aed",
+    2
+   ],
+   "DEF": [
+    "face",
+    [
+     "D",
+     "E",
+     "F"
+    ],
+    "#c4b5fd",
+    0.35
+   ]
+  },
+  "view": {
+   "home": [
+    6,
+    -5,
+    4
+   ],
+   "target": [
+    0.8,
+    0.8,
+    0.7
+   ]
+  }
+ },
+ "steps": [
+  {
+   "title": "已知与建系",
+   "say": "这是一个直三棱柱，底面是等腰直角三角形，AB 等于 AC 等于 2，角 BAC 是直角，侧棱长根号 2。以 A 为原点，AB、AC、AA1 分别为 x 轴、y 轴、z 轴建立空间直角坐标系。",
+   "tex": [
+    "AB\\perp AC,\\ AA_1\\perp\\text{平面}ABC",
+    "A(0,0,0),\\ B(2,0,0),\\ C(0,2,0)",
+    "A_1(0,0,\\sqrt2),\\ B_1(2,0,\\sqrt2)"
+   ],
+   "show": []
+  },
+  {
+   "title": "求向量DE",
+   "say": "D 是 AC 的中点，坐标零、一、零；E 是 A1B1 的中点，坐标一、零、根号 2。所以向量 DE 等于一、负一、根号 2。",
+   "tex": [
+    "D(0,1,0),\\quad E(1,0,\\sqrt2)",
+    "\\overrightarrow{DE}=(1,-1,\\sqrt2)"
+   ],
+   "show": [
+    "D",
+    "E",
+    "DE"
+   ]
+  },
+  {
+   "title": "平面内两向量",
+   "say": "在平面 BCC1B1 里取两个不共线的向量：向量 BC 等于负二、二、零，向量 BB1 等于零、零、根号 2。",
+   "tex": [
+    "\\overrightarrow{BC}=(-2,2,0)",
+    "\\overrightarrow{BB_1}=(0,0,\\sqrt2)"
+   ],
+   "show": [
+    "side",
+    "BCh",
+    "BB1h",
+    "DE"
+   ]
+  },
+  {
+   "title": "线性表示",
+   "say": "观察发现，向量 DE 等于负二分之一倍向量 BC，再加上向量 BB1。也就是说，DE 能用平面内这两个向量表示出来。",
+   "tex": [
+    "-\\frac12\\overrightarrow{BC}+\\overrightarrow{BB_1}=(1,-1,0)+(0,0,\\sqrt2)",
+    "=(1,-1,\\sqrt2)=\\overrightarrow{DE}"
+   ],
+   "show": [
+    "side",
+    "BCh",
+    "BB1h",
+    "D",
+    "E",
+    "DE"
+   ]
+  },
+  {
+   "title": "得出结论",
+   "say": "向量 BC 与 BB1 都在平面 BCC1B1 内，所以向量 DE 平行于这个平面。又因为点 D 不在该平面内，所以直线 DE 平行于平面 BCC1B1。",
+   "tex": [
+    "\\overrightarrow{BC},\\ \\overrightarrow{BB_1}\\subset\\text{平面}BCC_1B_1",
+    "D\\notin\\text{平面}BCC_1B_1",
+    "\\Rightarrow\\ DE\\parallel\\text{平面}BCC_1B_1"
+   ],
+   "show": [
+    "side",
+    "D",
+    "E",
+    "DE"
+   ]
+  },
+  {
+   "title": "另法：面面平行",
+   "say": "另一种方法：取 AB 中点 F。由中位线，DF 平行于 CB；在矩形 ABB1A1 中，EF 平行于 BB1。所以平面 DEF 平行于平面 BCC1B1，而 DE 在平面 DEF 内。",
+   "tex": [
+    "DF\\parallel CB,\\quad EF\\parallel BB_1",
+    "\\Rightarrow\\ \\text{平面}DEF\\parallel\\text{平面}BCC_1B_1",
+    "DE\\subset\\text{平面}DEF"
+   ],
+   "show": [
+    "F",
+    "DF",
+    "EF",
+    "DEF",
+    "side",
+    "BCh",
+    "BB1h",
+    "DE"
+   ]
+  },
+  {
+   "title": "答案",
+   "say": "综上，向量 DE 等于负二分之一倍向量 BC 加向量 BB1，所以 DE 平行于平面 BCC1B1，证毕。",
+   "tex": [
+    "\\overrightarrow{DE}=-\\frac12\\overrightarrow{BC}+\\overrightarrow{BB_1}",
+    "DE\\parallel\\text{平面}BCC_1B_1"
+   ],
+   "show": [
+    "side",
+    "DE",
+    "D",
+    "E"
+   ]
+  }
+ ],
+ "asserts": [
+  [
+   "len",
+   "A",
+   "B",
+   "2"
+  ],
+  [
+   "len",
+   "A",
+   "C",
+   "2"
+  ],
+  [
+   "angle",
+   "B",
+   "A",
+   "C",
+   "90"
+  ],
+  [
+   "len",
+   "B",
+   "B1",
+   "sqrt(2)"
+  ],
+  [
+   "mid",
+   "D",
+   "A",
+   "C"
+  ],
+  [
+   "mid",
+   "E",
+   "A1",
+   "B1"
+  ],
+  [
+   "mid",
+   "F",
+   "A",
+   "B"
+  ],
+  [
+   "perp",
+   "B",
+   "B1",
+   "A",
+   "B"
+  ],
+  [
+   "perp",
+   "B",
+   "B1",
+   "A",
+   "C"
+  ],
+  [
+   "par",
+   "A",
+   "A1",
+   "B",
+   "B1"
+  ],
+  [
+   "par",
+   "D",
+   "F",
+   "C",
+   "B"
+  ],
+  [
+   "par",
+   "E",
+   "F",
+   "B",
+   "B1"
+  ],
+  [
+   "eq",
+   "E.x-D.x",
+   "-(C.x-B.x)/2+(B1.x-B.x)"
+  ],
+  [
+   "eq",
+   "E.y-D.y",
+   "-(C.y-B.y)/2+(B1.y-B.y)"
+  ],
+  [
+   "eq",
+   "E.z-D.z",
+   "-(C.z-B.z)/2+(B1.z-B.z)"
+  ]
+ ],
+ "answer": "有 $\\overrightarrow{DE}=\\left( 1,-1,\\sqrt{2} \\right)$，而 $\\overrightarrow{BC}=\\left( -2,2,0 \\right)$，$\\overrightarrow{BB_1}=\\left( 0,0,\\sqrt{2} \\right)$，且 $\\overrightarrow{DE}=-\\frac{1}{2}\\overrightarrow{BC}+\\overrightarrow{BB_1}$.\n因为 $\\overrightarrow{BC}$ 与 $\\overrightarrow{BB_1}$ 都在平面 $BB_1C_1C$ 内，故 $\\overrightarrow{DE}$ 平行于该平面. 所以 $DE // \\text{平面}\\, BB_1C_1C$."
+}

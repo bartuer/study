@@ -1,0 +1,26 @@
+{
+ "plan": "12 C.1",
+ "note": "20 bjgk math items stratified by the measured Beijing mix (6 algebra, 6 function, 3 analytic, 2 solid, 2 stats, 1 plane); verified, quality>=0.9, not needs_review, one per year where possible, seed 12",
+ "ids": [
+  "math.bjgk.2026.q21.3",
+  "math.bjgk.2016-wen.q15.2",
+  "math.bjgk.2025.q21.1",
+  "math.bjgk.2021.q2",
+  "math.bjgk.2017-wen.q15.2",
+  "math.bjgk.2023.q1",
+  "math.bjgk.2023.q20.1",
+  "math.bjgk.2020.q21.2",
+  "math.bjgk.2025.q20.1",
+  "math.bjgk.2019-li.q6",
+  "math.bjgk.2016-wen.q4",
+  "math.bjgk.2018-li.q4",
+  "math.bjgk.2018-li.q7",
+  "math.bjgk.2016-li.q13",
+  "math.bjgk.2021.q20.2",
+  "math.bjgk.2026.q18.1",
+  "math.bjgk.2018-wen.q6",
+  "math.bjgk.2024.q4",
+  "math.bjgk.2016-li.q16.2",
+  "math.bjgk.2018-li.q6"
+ ]
+}

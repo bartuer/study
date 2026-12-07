@@ -1,0 +1,85 @@
+{
+ "id": "math.bjgk.2026.q21.3",
+ "subject": "math",
+ "kind": "text",
+ "title": "2026年北京卷第21题（3）· 数表性质P",
+ "stem": "设 A 是 m 行 n 列的数表，第 i 行第 j 列的数记为 a_ij，且 a_ij ∈ {-1, 1}（i=1,2,…,m；j=1,2,…,n）。若对任意的 k, l ∈ {1,2,…,m} 和 p, q ∈ {1,2,…,n}，当 l > k，q > p 且 (l-k)-(q-p) ∈ {-2, 2} 时，均有 a_kp + a_kq + a_lp + a_lq = 0，则称数表 A 具有性质 P。当 m = n = 6 时，若数表 A 具有性质 P，且 a_11 = 1，证明：a_ij = a_i1 · a_1j（i=1,2,…,6；j=1,2,…,6）。",
+ "steps": [
+  {
+   "title": "和为零变积为一",
+   "say": "先看性质P。四个数都是正一或负一，和为零，说明恰好两个一、两个负一，所以它们的乘积等于一。",
+   "tex": [
+    "a_{kp}+a_{kq}+a_{lp}+a_{lq}=0",
+    "\\Rightarrow\\ \\text{恰有两个}1\\text{、两个}-1",
+    "\\Rightarrow\\ a_{kp}a_{kq}a_{lp}a_{lq}=1\\quad(|(l-k)-(q-p)|=2)"
+   ],
+   "show": []
+  },
+  {
+   "title": "归一化",
+   "say": "令 b i j 等于 a i j 乘 a i 1 再乘 a 1 j。由 a 1 1 等于一，第一行和第一列的 b 全是一。只要证明所有 b 都等于一。",
+   "tex": [
+    "b_{ij}=a_{ij}a_{i1}a_{1j}",
+    "b_{i1}=b_{1j}=1",
+    "\\text{目标：}b_{ij}=1\\ \\Rightarrow\\ a_{ij}=a_{i1}a_{1j}"
+   ],
+   "show": []
+  },
+  {
+   "title": "b的矩形乘积",
+   "say": "在四个 b 相乘时，附加的行因子和列因子都恰好出现两次，平方等于一，所以 b 的矩形四角乘积同样等于一。",
+   "tex": [
+    "b_{kp}b_{kq}b_{lp}b_{lq}=a_{kp}a_{kq}a_{lp}a_{lq}\\cdot(\\pm1)^2\\cdots",
+    "\\Rightarrow\\ b_{kp}b_{kq}b_{lp}b_{lq}=1"
+   ],
+   "show": []
+  },
+  {
+   "title": "行方向周期3",
+   "say": "取第 i 行和第 i 加三行，第 j 列和第 j 加一列，三减一等于二，满足条件。于是 b i j 乘 b i 加三 j 与 j 无关，取 j 等于一得它为一。",
+   "tex": [
+    "(b_{ij}b_{i+3,j})(b_{i,j+1}b_{i+3,j+1})=1",
+    "\\Rightarrow\\ b_{ij}b_{i+3,j}=b_{i1}b_{i+3,1}=1",
+    "\\Rightarrow\\ b_{i+3,j}=b_{ij}"
+   ],
+   "show": []
+  },
+  {
+   "title": "列方向周期3",
+   "say": "同理，取相邻两行与相距三的两列，一减三等于负二。再利用第一行全是一，得到 b i j 加三 等于 b i j。整个表由左上角三乘三重复而成。",
+   "tex": [
+    "b_{i,j+3}=b_{ij}",
+    "\\text{左上角：}\\begin{pmatrix}1&1&1\\\\1&x&y\\\\1&z&w\\end{pmatrix}"
+   ],
+   "show": []
+  },
+  {
+   "title": "求z和w",
+   "say": "下面用行距二、列距四的矩形，二减四等于负二。取第一、三行与第一、五列，得 z 等于一；取第一、三行与第二、六列，得 z 乘 w 等于一，所以 w 等于一。",
+   "tex": [
+    "b_{11}b_{15}b_{31}b_{35}=1\\cdot1\\cdot1\\cdot z=1\\Rightarrow z=1",
+    "b_{12}b_{16}b_{32}b_{36}=1\\cdot1\\cdot z\\cdot w=1\\Rightarrow w=1"
+   ],
+   "show": []
+  },
+  {
+   "title": "求x和y",
+   "say": "取第二、四行与第一、五列，得 x 等于一；取第二、四行与第二、六列，得 x 乘 y 等于一，所以 y 等于一。",
+   "tex": [
+    "b_{21}b_{25}b_{41}b_{45}=1\\cdot x\\cdot1\\cdot1=1\\Rightarrow x=1",
+    "b_{22}b_{26}b_{42}b_{46}=x\\cdot y\\cdot1\\cdot1=1\\Rightarrow y=1"
+   ],
+   "show": []
+  },
+  {
+   "title": "结论",
+   "say": "所以所有 b i j 都等于一。两边同乘 a i 1 乘 a 1 j，就得到 a i j 等于 a i 1 乘 a 1 j，对 i、j 从一到六都成立，证毕。",
+   "tex": [
+    "b_{ij}=a_{ij}a_{i1}a_{1j}=1",
+    "\\Rightarrow\\ a_{ij}=a_{i1}a_{1j}\\quad(i,j=1,2,\\ldots,6)"
+   ],
+   "show": []
+  }
+ ],
+ "answer": "a_{ij}=a_{i1}a_{1j}（i,j=1,2,\\ldots,6）"
+}
