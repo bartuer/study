@@ -357,6 +357,63 @@ def kb_items(subject):
     return kb.read_items(subject), kb.read_knowledge(subject)
 
 
+# ---- plan 13 Phase Z: generated items in the student loop (G5) ---------------------------------------------------------
+GEN_MIN_N, GEN_TOL = 5, 0.2   # attempts before an observed difficulty counts; retire when outside the real range by > 0.2
+
+
+def gen_served(user):
+    """plan 13 J :interrupt: -- the owner reviews the G.3 samples and the J.2 blind sheet BEFORE any generated item is
+    served to a student.  Until then only synthetic users (_selftest, _sim...) get them; KB_GEN_SERVE=1 = owner approved."""
+    return user.startswith("_") or os.environ.get("KB_GEN_SERVE") == "1"
+
+
+def kb_generated(subject):
+    """accepted generated items (kb/<s>/generated/*.jsonl, gen.status accepted, source_rank 5) + blueprints by id"""
+    sys.path.insert(0, str(ROOT / "bin")); import kb  # noqa: E402
+    base = kb.KB / subject
+    gen = [r for f in sorted((base / "generated").glob("*.jsonl")) for _, r in kb.jsonl(f)
+           if (r.get("gen") or {}).get("status") == "accepted" and r.get("source_rank") == 5 and r.get("generated_from")]
+    bps = {r["id"]: r for _, r in kb.jsonl(base / "blueprints.jsonl")}
+    return gen, bps
+
+
+def observed_difficulty(con, ids):
+    """item -> (1 - right share, attempts) over ALL users' terminal kb events"""
+    if not ids:
+        return {}
+    q = con.execute("""SELECT card, count(*), count(*) FILTER (WHERE outcome = 'right') FROM events
+                       WHERE event IN ('answer','reveal','skip') AND card IN (SELECT unnest(?)) GROUP BY card""", [list(ids)])
+    return {c: (1 - r / n, n) for c, n, r in q.fetchall()}
+
+
+def gen_retired(gen, bps, con):
+    """G5: a generated item whose observed difficulty (>= GEN_MIN_N attempts) is outside its blueprint's real range by
+    > GEN_TOL is retired.  Real range = [min, max] observed difficulty of the blueprint's real items (>= GEN_MIN_N attempts
+    each); while they have none, the blueprint's paper-position difficulty (kb_blueprint.py, difficulty_src)."""
+    real_ids = {i for b in bps.values() for i in b.get("from", [])}
+    od = observed_difficulty(con, {r["id"] for r in gen} | real_ids)
+    out = {}
+    for r in gen:
+        d, n = od.get(r["id"], (None, 0))
+        if n < GEN_MIN_N:
+            continue
+        bp = bps.get(r["generated_from"]) or {}
+        rd = [od[i][0] for i in bp.get("from", []) if od.get(i, (0, 0))[1] >= GEN_MIN_N]
+        lo, hi = (min(rd), max(rd)) if rd else (bp.get("difficulty", d),) * 2
+        if d < lo - GEN_TOL or d > hi + GEN_TOL:
+            out[r["id"]] = f"observed {d:.2f} (n={n}) outside [{lo:.2f}, {hi:.2f}] +- {GEN_TOL}"
+    return out
+
+
+def gen_open(real_pool, gen, seen):
+    """serve rule: a generated item is eligible only AFTER real items of its points -- every one of its points has a real
+    item the user already attempted, or no unseen real item of that point is left in the pool."""
+    tried, left = set(), set()
+    for it in real_pool:
+        (tried if it["id"] in seen else left).update(it["knowledge"])
+    return [g for g in gen if g["id"] not in seen and all(x in tried or x not in left for x in g["knowledge"])]
+
+
 def kb_attempts(con, user, item_ids):
     q = con.execute("""SELECT card, outcome FROM events WHERE user = ? AND event IN ('answer','reveal','skip')
                        AND card IN (SELECT unnest(?)) ORDER BY ts""", [user, list(item_ids)])
@@ -393,16 +450,23 @@ def rel_weight(know, floor=.5, cap=2.0):
     return {k: min(max((v or 0) / mean, floor), cap) for k, v in w.items()}
 
 
-def kb_model(user, subject, repo=REPO, db=None):
+def kb_model(user, subject, repo=REPO, db=None, gen=False):
     """The user's PointModel over a subject's knowledge points, refit on every kb attempt (yqe events + unsynced
-    lab/attempts); returns (model, items, by id, weight, seen item ids)."""
+    lab/attempts); returns (model, items, by id, weight, seen item ids).  gen=True (probe / next_item, plan 13 Z): attempts
+    on generated items count too, and `items` = real items + the generated items open to this user now (gen_open, not
+    retired, gen_served)."""
     items, know = kb_items(subject)
-    byid = {it["id"]: it for it in items}
+    g, bps = kb_generated(subject) if gen else ([], {})
+    byid = {it["id"]: it for it in items + g}
     m = PointModel([k_["id"] for k_ in know]); seen = set()
     con = load(repo, db or ":memory:", quiet=True)
     for card, outcome in kb_attempts(con, user, byid):
         it = byid[card]; seen.add(card); m.update(it["knowledge"], it.get("difficulty"), outcome == "right")
     weight = rel_weight(know)
+    if g and gen_served(user):
+        gone = gen_retired(g, bps, con)
+        pool = [it for it in items if (it.get("quality") or 0) >= .8 and it.get("knowledge") and it.get("time_s")]
+        items = items + [x for x in gen_open(pool, g, seen) if x["id"] not in gone]
     return m, items, byid, weight, seen
 
 
@@ -414,7 +478,7 @@ def probe(user, subject, minutes, repo=REPO, db=None, quiet=False):
     """The next 30-min set.  Points the model already calls weak (P(weak) >= .5) come FIRST: one fresh item each, the
     best quality, a single-point item when one exists, shortest first -- practice on the weakness, from another
     question than the ones that exposed it.  The rest of the time = probe_pick (information per minute)."""
-    m, items, byid, weight, seen = kb_model(user, subject, repo, db)
+    m, items, byid, weight, seen = kb_model(user, subject, repo, db, gen=True)
     pool = [it for it in items if it["id"] not in seen and (it.get("quality") or 0) >= .8 and it.get("knowledge")
             and it.get("time_s") and all(x in m.p for x in it["knowledge"])]
     pick, used, targets = [], 0.0, weak_points(m)
@@ -434,10 +498,90 @@ def probe(user, subject, minutes, repo=REPO, db=None, quiet=False):
     return pick, out
 
 
+def probe_check(user, subject, minutes, pick, out, repo=REPO, db=None):
+    """Phase Z test tool: invariants of one probe set + (user _selftest) the generated-item loop on a scratch event repo:
+    (1) generated items exist; (2) set fits the minutes, quality >= .8; (3) every generated item served is open (its
+    points' real items came first) and not retired; (4) _selftest scratch: before any attempt no generated item is open,
+    after answering all real items of a point (wrong on one point) its generated items open and the weak point gets a
+    generated item, and a generated item answered wrong
+    GEN_MIN_N times (observed 1.0 vs an easier blueprint) is retired and no longer served."""
+    import tempfile
+    fails = []
+    g, bps = kb_generated(subject)
+    if not g:
+        fails.append("no accepted generated items in kb")
+    if out["time_s"] > minutes * 60:
+        fails.append(f"time_s {out['time_s']} > {minutes * 60}")
+    if pick and out["min_quality"] < .8:
+        fails.append(f"min_quality {out['min_quality']}")
+    m, items, byid, weight, seen = kb_model(user, subject, repo, db, gen=True)
+    opened = {it["id"] for it in items if it.get("generated_from")}
+    sg = [it["id"] for it in pick if it.get("generated_from")]
+    bad = [i for i in sg if i not in opened]
+    if bad:
+        fails.append(f"generated served before its real items / retired: {bad[:3]}")
+    if sg and not gen_served(user):
+        fails.append("generated items served to a real user before the owner review (J :interrupt:)")
+    rep = {"generated_accepted": len(g), "generated_open": len(opened), "generated_in_set": len(sg)}
+    if user == "_selftest" and g:
+        real, _ = kb_items(subject)
+        real = [it for it in real if (it.get("quality") or 0) >= .8 and it.get("knowledge") and it.get("time_s")]
+        byp = {}
+        for it in real:
+            for x in it["knowledge"]:
+                byp.setdefault(x, []).append(it)
+        # a blueprint with an easy position (difficulty <= .5) whose generated items have single-ish point sets
+        tgt = next(x for x in sorted(g, key=lambda r: (len(r["knowledge"]), r["id"]))
+                   if (bps.get(x["generated_from"]) or {}).get("difficulty", 1) <= .5 and all(k in byp for k in x["knowledge"]))
+        with tempfile.TemporaryDirectory(prefix="mastery-z.") as tmp:
+            d = Path(tmp) / "events" / "_selftest"; d.mkdir(parents=True)
+            rows, t = [], 0
+            def ans(card, ok):
+                nonlocal t
+                t += 1
+                rows.append({"id": f"z-{t:05d}", "ts": f"2026-12-07T11:{t // 60 % 60:02d}:{t % 60:02d}.000Z", "user": "_selftest",
+                             "device": "DSIMZ", "session": "SSIMZ", "page": "mastery.py", "seq": t, "deck": f"kb_{subject}",
+                             "form": "card", "card": card, "mode": "quiz", "event": "answer", "outcome": "right" if ok else "wrong"})
+                (d / "z.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+            _, it0, *_ = kb_model("_selftest", subject, tmp, ":memory:", gen=True)
+            s0 = [i for i in it0 if i.get("generated_from")]
+            if s0:
+                fails.append(f"scratch: {len(s0)} generated items open before any real attempt")
+            wk = tgt["knowledge"][0]            # every real item of the target's points answered; wrong on the 1st point
+            for x in tgt["knowledge"]:
+                for it in byp[x]:
+                    if not any(r["card"] == it["id"] for r in rows):
+                        ans(it["id"], wk not in it["knowledge"])
+            _, it1, _, _, seen1 = kb_model("_selftest", subject, tmp, ":memory:", gen=True)
+            o1 = {i["id"] for i in it1 if i.get("generated_from")}
+            if tgt["id"] not in o1:
+                fails.append(f"scratch: {tgt['id']} not open after its points' real items")
+            pk, _ = probe("_selftest", subject, minutes, tmp, ":memory:", quiet=True)
+            served = [i["id"] for i in pk if i.get("generated_from")]
+            if any(i not in o1 for i in served):
+                fails.append("scratch: a served generated item is not open")
+            if not served:
+                fails.append(f"scratch: weak point {wk} has no unseen real item left, yet no generated item was served")
+            for _ in range(GEN_MIN_N):                  # the target turns out much harder than its blueprint -> retire
+                ans(tgt["id"], False)
+            con = load(tmp, ":memory:", quiet=True)
+            gone = gen_retired(g, bps, con)
+            _, it2, *_ = kb_model("_selftest", subject, tmp, ":memory:", gen=True)
+            if tgt["id"] not in gone or any(i["id"] == tgt["id"] for i in it2):
+                fails.append(f"scratch: {tgt['id']} not retired after {GEN_MIN_N} wrong ({gone.get(tgt['id'])})")
+            rep.update(scratch_target=tgt["id"], scratch_real_answered=len(rows) - GEN_MIN_N, scratch_open=len(o1),
+                       scratch_weak=wk, scratch_served=served, scratch_retired=gone.get(tgt["id"]))
+    print(json.dumps(rep, ensure_ascii=False))
+    for f in fails:
+        print("  FAIL " + f, file=sys.stderr)
+    print("PROBE PASS" if not fails else "PROBE FAIL", file=sys.stderr)
+    return 0 if not fails else 1
+
+
 def next_item(user, subject, left_min, extra_seen=(), repo=REPO, db=None):
     """lab/item.html: the ONE next item of a sitting with `left_min` minutes left (probe_pick head; it depends on the
     last answer, as in the simulate), plus the user's current weak points.  None when nothing fits."""
-    m, items, byid, weight, seen = kb_model(user, subject, repo, db)
+    m, items, byid, weight, seen = kb_model(user, subject, repo, db, gen=True)
     pick = probe_pick(m, items, weight, left_min, seen | set(extra_seen))
     return (pick[0] if pick else None), [{"point": x, "p_weak": round(m.p[x], 3)} for x in weak_points(m)[:5]]
 
@@ -523,6 +667,7 @@ if __name__ == "__main__":
     elif a.cmd == "weak-clusters":
         weak_clusters(a.user, a.subject, a.view, a.repo, a.db, as_json=a.json)
     elif a.cmd == "probe":
-        probe(a.user, a.subject, a.minutes, a.repo, a.db)
+        pk, out = probe(a.user, a.subject, a.minutes, a.repo, a.db)
+        sys.exit(probe_check(a.user, a.subject, a.minutes, pk, out, a.repo, a.db))
     else:
         sys.exit(selftest(a.repo))

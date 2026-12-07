@@ -12,6 +12,7 @@ Plan 06 Phase A (owner 2026-11-30, translated from Chinese: "minimal item schema
     python3 bin/kb.py simulate [--points 40 --weak 3 --minutes 30 --probes 3 --seed 1]   # Phase A test tool (part 2)
     python3 bin/kb.py simulate --subject biology [--runs 20 --held 1 --slip 0]  # F.1: the same student over REAL items
     python3 bin/kb.py steps|embed|cluster <subject> [--check]    # plan 06 Phase K (bin/kb_steps.py, bin/kb_embed.py)
+    python3 bin/kb.py simulate --subject math --gen              # plan 13 Z: + accepted generated items (serve rule)
     python3 bin/kb.py simulate --subject math --weak method      # K.5: a METHOD weakness, old per-point vs step clusters
 
 Files per subject (Context "Layout"): kb/<s>/knowledge.jsonl, sources.jsonl, items/<source>.jsonl, passages.jsonl,
@@ -516,7 +517,8 @@ def selftest():
 
 
 # ---- simulate: a synthetic student with hidden weak points (Context "Probe selection") ---------------------------------
-def simulate_real(subject, weak_n=3, minutes=30, probes=3, seed=1, runs=20, held=1.0, slip=0.0, min_good=3, verbose=True):
+def simulate_real(subject, weak_n=3, minutes=30, probes=3, seed=1, runs=20, held=1.0, slip=0.0, min_good=3, verbose=True,
+                  gen=False):
     """Plan 09 F.1 (and 06-11 F.1): the same synthetic student, over a subject's REAL kb items -- the probe pool is what
     mastery.py probe serves (quality >= 0.8, >= 1 knowledge id, time_s set), the points are the subject's knowledge.jsonl,
     the weight is each point's `weight` (1.0 when unset).  The hidden weak points are drawn from the points with
@@ -533,23 +535,26 @@ def simulate_real(subject, weak_n=3, minutes=30, probes=3, seed=1, runs=20, held
         for x in it["knowledge"]:
             good[x] = good.get(x, 0) + 1
     testable = sorted(x for x in P if good.get(x, 0) >= min_good)
-    res = []
+    # plan 13 Z (--gen): accepted generated items join the pool under mastery's serve rule (open only after the real
+    # items of their points); testable / hidden weak points stay defined by REAL items so both runs draw the same students
+    g = [r for r in M.kb_generated(subject)[0] if all(x in weight for x in r["knowledge"]) and r.get("time_s")] if gen else []
+    res, gens = [], []
     for s in range(seed, seed + runs):
         rnd = random.Random(s)
         weak = set(rnd.sample(testable, weak_n))
-        m = M.PointModel(P); seen = set(); found = None; asked = 0; used = 0.0
+        m = M.PointModel(P); seen = set(); found = None; asked = 0; used = 0.0; ngen = 0
         for k in range(1, probes + 1):
             left = minutes * 60
             while True:
-                pick = M.probe_pick(m, items, weight, left / 60, seen)
+                pick = M.probe_pick(m, items + M.gen_open(items, g, seen) if g else items, weight, left / 60, seen)
                 if not pick:
                     break
-                it = pick[0]; left -= it["time_s"]; used += it["time_s"]
+                it = pick[0]; left -= it["time_s"]; used += it["time_s"]; ngen += bool(it.get("generated_from"))
                 ok = all(rnd.random() < (slip if x in weak else held) for x in it["knowledge"])
                 m.update(it["knowledge"], it.get("difficulty"), ok); seen.add(it["id"]); asked += 1
             if found is None and set(sorted(P, key=lambda x: -m.p[x])[:weak_n]) == weak:
                 found = k
-        res.append((found, asked, used))
+        res.append((found, asked, used)); gens.append(ngen)
     ok = all(f is not None and f <= probes for f, _, _ in res)
     if verbose:
         print(f"simulate {subject}: {len(P)} points ({len(testable)} with >= {min_good} good items), {len(items)} probe-able "
@@ -558,6 +563,10 @@ def simulate_real(subject, weak_n=3, minutes=30, probes=3, seed=1, runs=20, held
         print(f"  weak points found at probe: {[f for f, _, _ in res]}")
         print(f"  found {sum(f is not None for f, _, _ in res)}/{runs}; items asked per run: min {min(a for _, a, _ in res)} "
               f"max {max(a for _, a, _ in res)}; minutes used per run: max {max(u for _, _, u in res) / 60:.1f}")
+        if gen:
+            print(f"  generated: {len(g)} accepted in the pool (serve rule: after real items of their points); "
+                  f"served per run: {gens}")
+        print(f"  FOUND {sum(f is not None for f, _, _ in res)}/{runs}")
         print("SIMULATE PASS" if ok else "SIMULATE FAIL")
     return 0 if ok else 1
 
@@ -700,6 +709,7 @@ if __name__ == "__main__":
     ap.add_argument("--minutes", type=float, default=30); ap.add_argument("--probes", type=int, default=3); ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--runs", type=int, default=20); ap.add_argument("--held", type=float, default=1.0); ap.add_argument("--slip", type=float, default=0.0)
     ap.add_argument("--subject", choices=SUBJECTS)
+    ap.add_argument("--gen", action="store_true", help="plan 13 Z: accepted generated items join the probe pool (serve rule)")
     a = ap.parse_args()
     if a.cmd == "check":
         parts = [k for k in ("knowledge", "sources", "items", "answers") if getattr(a, k)] or ["knowledge", "sources", "items", "answers"]
@@ -723,6 +733,6 @@ if __name__ == "__main__":
     elif a.subject and a.weak == "method":
         sys.exit(simulate_method(a.subject, a.minutes, a.probes if a.probes != 3 else 2, a.seed, a.runs, a.held, a.slip))
     elif a.subject:
-        sys.exit(simulate_real(a.subject, int(a.weak), a.minutes, a.probes, a.seed, a.runs, a.held, a.slip))
+        sys.exit(simulate_real(a.subject, int(a.weak), a.minutes, a.probes, a.seed, a.runs, a.held, a.slip, gen=a.gen))
     else:
         sys.exit(simulate(a.points, int(a.weak), a.minutes, a.probes, a.seed, a.runs, a.held, a.slip))
