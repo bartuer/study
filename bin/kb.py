@@ -14,6 +14,7 @@ Plan 06 Phase A (owner 2026-11-30, translated from Chinese: "minimal item schema
     python3 bin/kb.py steps|embed|cluster <subject> [--check]    # plan 06 Phase K (bin/kb_steps.py, bin/kb_embed.py)
     python3 bin/kb.py simulate --subject math --gen              # plan 13 Z: + accepted generated items (serve rule)
     python3 bin/kb.py simulate --subject math --weak method      # K.5: a METHOD weakness, old per-point vs step clusters
+    python3 bin/kb.py simulate --subject math --weak method|point --fill R,RV,RVS --runs 20   # plan 14 D.1 (kb_order.simulate_fill)
 
 Files per subject (Context "Layout"): kb/<s>/knowledge.jsonl, sources.jsonl, items/<source>.jsonl, passages.jsonl,
 raw/<source>/ (LFS), ocr/<source>/.  Schemas: kb/schema/{item,knowledge,source}.schema.json (JSON Schema 2020-12).
@@ -710,6 +711,8 @@ if __name__ == "__main__":
     ap.add_argument("--runs", type=int, default=20); ap.add_argument("--held", type=float, default=1.0); ap.add_argument("--slip", type=float, default=0.0)
     ap.add_argument("--subject", choices=SUBJECTS)
     ap.add_argument("--gen", action="store_true", help="plan 13 Z: accepted generated items join the probe pool (serve rule)")
+    ap.add_argument("--fill", help="plan 14 D.1: comma list of arms R, RV, RVS (or one arm) -- bin/kb_order.py simulate_fill")
+    ap.add_argument("--top", type=int, default=3, help="--fill: suspected units ordered per sitting")
     a = ap.parse_args()
     if a.cmd == "check":
         parts = [k for k in ("knowledge", "sources", "items", "answers") if getattr(a, k)] or ["knowledge", "sources", "items", "answers"]
@@ -730,6 +733,12 @@ if __name__ == "__main__":
         if a.cmd == "steps":
             sys.exit(kb_steps.steps(a.args[0], a.limit))
         sys.exit(kb_steps.main_venv(a.cmd, a.args[0], ["--check"] if a.check else []))
+    elif a.subject and a.fill:
+        import kb_order
+        arms = [x for x in re.split(r"[,|]", a.fill) if x]
+        _, d = kb_order.simulate_fill(a.subject, "method" if a.weak == "method" else "point", arms, a.runs, a.seed,
+                                      a.probes if a.probes != 3 else 8, a.minutes, a.top)
+        sys.exit(0 if a.weak != "method" or d >= 4 else 1)
     elif a.subject and a.weak == "method":
         sys.exit(simulate_method(a.subject, a.minutes, a.probes if a.probes != 3 else 2, a.seed, a.runs, a.held, a.slip))
     elif a.subject:

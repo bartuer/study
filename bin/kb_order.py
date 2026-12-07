@@ -496,7 +496,7 @@ def kb_steps_model():
     return KS.STEPPER
 
 
-def fill_gen(subject, mode, n=30, out=None, quiet=False, jobs=6):
+def fill_gen(subject, mode, n=30, out=None, quiet=False, jobs=6, orders=None, fout=None):
     """C.1 (V) / C.2 (S): the same n orders as fill R (selftest student orders first, then exam orders).
     V: the plan 13 blueprint whose knowledge covers the order's point best (same type when one exists) -> one candidate
        from plan 13's setter prompt.
@@ -515,12 +515,13 @@ def fill_gen(subject, mode, n=30, out=None, quiet=False, jobs=6):
     from concurrent.futures import ThreadPoolExecutor
     from kb import validator
     t0 = time.time()
-    with tempfile.TemporaryDirectory(prefix="kborder.") as tmp:
-        simulate_selftest(subject, tmp)
-        so, _, _ = student("_selftest", subject, tmp, ":memory:", write=False, quiet=True)
-    p = kb.KB / subject / "orders.jsonl"
-    ex = [json.loads(l) for l in p.read_text().splitlines()] if p.exists() else []
-    orders = (so + ex)[:n]
+    if orders is None:   # Phase C: the selftest student's orders, then exam orders; Phase D passes its own (simulate_fill)
+        with tempfile.TemporaryDirectory(prefix="kborder.") as tmp:
+            simulate_selftest(subject, tmp)
+            so, _, _ = student("_selftest", subject, tmp, ":memory:", write=False, quiet=True)
+        p = kb.KB / subject / "orders.jsonl"
+        ex = [json.loads(l) for l in p.read_text().splitlines()] if p.exists() else []
+        orders = (so + ex)[:n]
     items = G.real_items(subject); pas = kv.passages(subject); K = G.knowledge(subject)
     bps = G.jl(kb.KB / subject / "blueprints.jsonl"); bp_of = {i: b for b in bps for i in b["from"]}
     TR = G.type_ranges(subject); V = validator("item")
@@ -537,7 +538,7 @@ def fill_gen(subject, mode, n=30, out=None, quiet=False, jobs=6):
         for k_, _, c in st:
             if c:
                 by_cluster[c].append((iid, k_))
-    fout = G.gen_dir(subject) / f"ord.{mode}.jsonl"
+    fout = Path(fout) if fout else G.gen_dir(subject) / f"ord.{mode}.jsonl"
     old = {r["id"] for r in G.jl(fout)}
 
     def plan_one(o):
@@ -733,6 +734,225 @@ def fill_gen(subject, mode, n=30, out=None, quiet=False, jobs=6):
               f"(not generated {stc['not-generated']}); per gate pass: " + ", ".join(f"{g_} {passed[g_]}/{gen}" for g_ in gates)
               + f"; accepted items failing a gate: {bad_acc}; {time.time() - t0:.0f} s -> {fout.relative_to(ROOT) if str(fout).startswith(str(ROOT)) else fout}")
     return made, bad_acc
+
+
+# ---- D.1 the experiment: targeted (V / S fills) vs retrieved (R) probes ---------------------------------------------
+def simulate_fill(subject, weak="method", fills=("R", "RV", "RVS"), runs=20, seed=1, probes=8, minutes=30, top=3,
+                  jobs=8, held=1.0, slip=0.0, marks=(2, 4, 8), out=None):
+    """Plan 14 D.1.  One simulated student per seed with a planted weakness, probed in 30-min sittings on the K.5
+    text-view step-cluster PointModel.  Every arm runs the SAME protocol; the arms differ only in how an order is filled:
+      sitting 1      the adaptive picker (mastery.probe_pick) over the bank, as kb.py simulate
+      sitting k >= 2 first the orders: one per top-`top` suspected unit (P(weak) above the prior = it has wrong-answer
+                     evidence) not ordered before, each filled and asked; then the picker fills the rest of the sitting
+      R    order filled by retrieval: the best unseen bank item with a step in the ordered cluster (probe_pick head)
+      RV   a plan 13 blueprint variant of the order (fill_gen mode V, plan 13 gates); R when no V fill was accepted
+      RVS  the step transform of the order (fill_gen mode S, plan 13 gates + target-step gate); then V; then R  The model update for a probe item uses its units:
+      bank / V item  the text clusters of its (source) solution-0 steps -- a variant keeps the blueprint's chain
+      S item         {target cluster} only: the claim under test is that the target step DECIDES the item
+    The student's answer never uses the claim: an item is wrong iff the planted method (weak=method) is among the methods
+    of its solution chain (S: the source item's chain, which the setter keeps; V: the blueprint's real items) -- or, for
+    weak=point, the planted knowledge point is among its knowledge ids -- with `slip` / `held` as in kb.py simulate.
+    So an S item whose kept chain fails on a non-target step pins the blame on the wrong cluster: the arm pays for it.
+    found(k) = after sitting k the top-ranked unit names the weakness (method: its dominant method_mix[0] is the planted
+    method, as K.5; point: it is the planted point, units = knowledge points then).  Fills are cached per (mode, cluster)
+    in run/orders/sim/ord.<mode>.jsonl and shared by all seeds (a re-run generates nothing new)."""
+    import kb_generate as G
+    base = kb.KB / subject
+    know = kb.read_knowledge(subject); weight = M.rel_weight(know)
+    sc = [json.loads(l) for l in (base / "step_clusters.jsonl").read_text().splitlines()]
+    cls = {r["id"]: r for r in map(json.loads, (base / "clusters.jsonl").read_text().splitlines())}
+    meth, cv = {}, {}
+    for r in sc:
+        if "#s0." not in r["step"]:
+            continue
+        meth.setdefault(r["item"], set()).add(r["method"])
+        c = r.get("text_near") or r["text"]
+        if c:
+            cv.setdefault(r["item"], set()).add(c)
+    items = [it for it in kb.read_items(subject) if (it.get("quality") or 0) >= .8 and it.get("knowledge") and it.get("time_s")
+             and all(x in weight for x in it["knowledge"]) and it["id"] in meth and cv.get(it["id"])]
+    byid = {it["id"]: it for it in items}
+    allitems = {it["id"]: it for it in kb.read_items(subject)}
+    names = {m["id"]: m["name"] for m in map(json.loads, (base / "methods.jsonl").read_text().splitlines())}
+    span = {}
+    for it in items:
+        for m_ in meth[it["id"]]:
+            span.setdefault(m_, [0, set()]); span[m_][0] += 1; span[m_][1].update(it["knowledge"])
+    eligible = sorted(m_ for m_, (n_, ks) in span.items() if m_ and 20 <= n_ <= .25 * len(items) and len(ks) >= 5)
+    cnt = Counter(x for it in items for x in it["knowledge"])
+    points_ok = sorted(x for x, n_ in cnt.items() if n_ >= 10)
+    dominant = {c: r["method_mix"][0][0] for c, r in cls.items() if r["view"] == "text" and r["best"] and r["method_mix"]}
+    bps = {b["id"]: b for b in G.jl(base / "blueprints.jsonl")}
+    unit = (lambda it: sorted(cv[it["id"]])) if weak == "method" else (lambda it: sorted(it["knowledge"]))
+    # probe_pick and PointModel read "knowledge" as the units of an item: set it to the arm's units (kps keeps the points)
+    bank = [dict(it, knowledge=unit(it), units=unit(it), meths=meth[it["id"]], kps=set(it["knowledge"]), src="bank") for it in items]
+    units_all = sorted({u for it in bank for u in it["units"]})
+
+    sim_dir = Path(out or ROOT / "run" / "orders" / "sim"); sim_dir.mkdir(parents=True, exist_ok=True)
+    cache = {"V": defaultdict(list), "S": defaultdict(list)}
+    status = {"V": {}, "S": {}}
+    calls = Counter()
+
+    def load(mode):
+        for r in G.jl(sim_dir / f"ord.{mode}.jsonl"):
+            c = r["gen"].get("target_cluster") or r["gen"]["order_id"].split(".sim.", 1)[-1]
+            key = r["gen"]["order_id"]
+            status[mode][key] = r["gen"]["status"]
+            if r["gen"]["status"] == "accepted":
+                cache[mode][key].append(r)
+    for mode in ("V", "S"):
+        load(mode)
+
+    def order_for(u):
+        """one order per suspected unit (a text cluster, or a knowledge point for weak=point)"""
+        ev = [it for it in items if u in (cv[it["id"]] if weak == "method" else it["knowledge"])]
+        ty = Counter(it.get("type") or "open" for it in ev).most_common(1)[0][0] if ev else "open"
+        ts = sorted(it["time_s"] for it in ev) or [240]
+        if weak == "method":
+            r = cls.get(u, {})
+            kp = [k for k, _ in (r.get("kp_mix") or [])[:2]]
+            mm = r.get("method_mix") or []
+            return {"id": f"{subject}.ord.sim.{u}", "subject": subject,
+                    "why": {"kind": "weak-cluster", "cluster": u, "name": r.get("name"), "evidence": []},
+                    "knowledge": kp, "method": mm[0][0] if mm else None, "cluster": u, "type": ty, "difficulty": [.3, .7],
+                    "difficulty_src": "simulate", "time_s": [ts[len(ts) // 4], ts[3 * len(ts) // 4]], "avoid_stem_clusters": [], "fill": None}
+        return {"id": f"{subject}.ord.sim.{u}", "subject": subject, "why": {"kind": "weak-point", "point": u, "evidence": []},
+                "knowledge": [u], "method": None, "cluster": None, "type": ty, "difficulty": [.3, .7], "difficulty_src": "simulate",
+                "time_s": [ts[len(ts) // 4], ts[3 * len(ts) // 4]], "avoid_stem_clusters": [], "fill": None}
+
+    def ensure(modes, us):
+        for mode in modes:
+            new = [order_for(u) for u in sorted(us) if f"{subject}.ord.sim.{u}" not in status[mode]]
+            if not new:
+                continue
+            with contextlib.redirect_stdout(io.StringIO()):
+                made, bad = fill_gen(subject, mode, len(new), quiet=True, jobs=jobs, orders=new, fout=sim_dir / f"ord.{mode}.jsonl")
+            for o, rows, why, tc in made:
+                status[mode][o["id"]] = rows[0]["gen"]["status"] if rows else "not-generated"
+                if rows:
+                    calls["setter"] += 1
+                    if rows[0]["gen"].get("gates", {}).get("novelty") == "pass":
+                        calls["solve"] += 2 * len(rows)
+                        if mode == "S" and rows[0]["gen"].get("gates", {}).get("solve") == "pass":
+                            calls["split"] += 2
+                if rows and rows[0]["gen"]["status"] == "accepted":
+                    cache[mode][o["id"]] = rows
+            print(f"    fill {mode}: {len(new)} new orders -> accepted "
+                  f"{sum(1 for o, rows, _, _ in made if rows and rows[0]['gen']['status'] == 'accepted')}", flush=True)
+
+    def gen_item(mode, rows):
+        """a whole accepted candidate (all its parts) as one probe item"""
+        g = rows[0]["gen"]
+        if mode == "S":
+            src = g.get("transformed_from")
+            ms = meth.get(src) or set()
+            kps = set(allitems.get(src, {}).get("knowledge") or []) | {k for r in rows for k in r["knowledge"]}
+            u = [g["target_cluster"]] if weak == "method" else sorted({k for r in rows for k in r["knowledge"]})
+        else:
+            b = bps.get(g.get("blueprint")) or {}
+            ms = set().union(*[meth.get(i, set()) for i in b.get("from", [])]) if b.get("from") else set()
+            kps = {k for r in rows for k in r["knowledge"]}
+            u = sorted(set().union(*[cv.get(i, set()) for i in b.get("from", [])])) if weak == "method" else sorted(kps)
+        u = [x for x in u if x in set(units_all)]
+        if not u or not ms:
+            return None
+        return {"id": rows[0]["id"].rsplit(".", 1)[0] if len(rows) > 1 else rows[0]["id"], "time_s": sum(r["time_s"] for r in rows),
+                "knowledge": u, "units": u, "meths": ms, "kps": kps, "quality": 0.8, "src": mode, "type": rows[0]["type"]}
+
+    plan = []
+    for s in range(seed, seed + runs):
+        rnd = random.Random(s)
+        plan.append(rnd.choice(eligible) if weak == "method" else rnd.choice(points_ok))
+    arms = {}
+    for arm in fills:
+        modes = [m_ for m_ in ("V", "S") if m_ in arm]
+        st = []
+        for k_, target in enumerate(plan):
+            st.append({"model": M.PointModel(units_all), "seen": set(), "rnd": random.Random((seed + k_) * 7919 + 1),
+                       "found": None, "asked": 0, "wrong": 0, "gen_asked": 0, "ordered": set(), "target": target})
+        for k in range(1, probes + 1):
+            # orders: from sitting 2 on, each seed's top-`top` suspected units (P(weak) above the prior, i.e. with wrong-answer
+            # evidence) not ordered before; every arm orders the same way, the arms differ only in how an order is filled
+            want = set()
+            for x in st:
+                x["new"] = []
+                if k == 1:
+                    continue
+                sus = [u for u in sorted(units_all, key=lambda u: (-x["model"].p[u], u))
+                       if x["model"].p[u] > M.PointModel.PRIOR + 1e-6 and u not in x["ordered"]][:top]
+                x["ordered"].update(sus); x["new"] = sus; want.update(sus)
+            if modes and want:
+                print(f"  {arm} sitting {k}: {len(want)} suspected units to order", flush=True)
+                ensure(modes, want)
+            for x in st:
+                if x["found"] is not None and k > max(marks):
+                    continue
+                left = minutes * 60
+                # 1) the orders of this sitting: RVS -> S fill, else V fill, else R; RV -> V, else R; R -> R.  R = the best
+                #    unseen bank item whose solution has a step in the ordered cluster (probe_pick head among those)
+                for u in x["new"]:
+                    it = None
+                    for m_ in [m for m in ("S", "V") if m in modes]:   # RVS: S first, V when S has no accepted fill
+                        if it is None:
+                            rows = cache[m_].get(f"{subject}.ord.sim.{u}")
+                            gi = gen_item(m_, rows) if rows else None
+                            if gi and gi["id"] not in x["seen"] and gi["time_s"] <= left:
+                                it = gi
+                    if it is None:
+                        cand = [b for b in bank if u in b["units"] and b["id"] not in x["seen"] and b["time_s"] <= left]
+                        got = M.probe_pick(x["model"], cand, {}, left / 60, x["seen"]) if cand else []
+                        it = got[0] if got else None
+                    if it is None:
+                        continue
+                    left -= it["time_s"]
+                    bad = (x["target"] in it["meths"]) if weak == "method" else (x["target"] in it["kps"])
+                    ok = x["rnd"].random() < (slip if bad else held)
+                    x["model"].update(it["units"], None, ok); x["seen"].add(it["id"])
+                    x["asked"] += 1; x["wrong"] += not ok; x["gen_asked"] += it["src"] != "bank"; x["order_asked"] = x.get("order_asked", 0) + 1
+                # 2) the rest of the sitting: the adaptive picker over the bank, as in kb.py simulate
+                pool = bank
+                while True:
+                    pick = M.probe_pick(x["model"], pool, {}, left / 60, x["seen"])
+                    if not pick:
+                        break
+                    it = pick[0]; left -= it["time_s"]
+                    bad = (x["target"] in it["meths"]) if weak == "method" else (x["target"] in it["kps"])
+                    ok = x["rnd"].random() < (slip if bad else held)
+                    x["model"].update(it["units"], None, ok); x["seen"].add(it["id"])
+                    x["asked"] += 1; x["wrong"] += not ok; x["gen_asked"] += it["src"] != "bank"
+                top1 = max(units_all, key=lambda u: (x["model"].p[u], u))
+                hit = dominant.get(top1) == x["target"] if weak == "method" else top1 == x["target"]
+                if x["found"] is None and hit:
+                    x["found"] = k
+        arms[arm] = st
+    # table
+    print(f"\nD.1 simulate {subject} --weak {weak}: {len(items)} bank items, units = "
+          f"{'text step clusters' if weak == 'method' else 'knowledge points'} ({len(units_all)}), {runs} seeds, "
+          f"{minutes:g}-min sittings, top-{top} suspected units ordered per sitting, student held {held} / weak {slip}")
+    print("  planted: " + ", ".join((names.get(t_, t_) if weak == "method" else t_) for t_ in plan))
+    gen_acc = {m_: sum(1 for v in status[m_].values() if v == "accepted") for m_ in ("V", "S")}
+    gen_all = {m_: len(status[m_]) for m_ in ("V", "S")}
+    hdr = "  arm   " + "".join(f"found<={m_:<3d}" for m_ in marks) + " items asked  order items  generated asked  wrong seen"
+    print(hdr)
+    res = {}
+    for arm, st in arms.items():
+        f = [x["found"] for x in st]
+        res[arm] = {m_: sum(1 for v in f if v is not None and v <= m_) for m_ in marks}
+        print(f"  {arm:5s} " + "".join(f"{res[arm][m_]:>2d}/{runs:<8d}" for m_ in marks) +
+              f" {sum(x['asked'] for x in st):>11d} {sum(x.get('order_asked', 0) for x in st):>12d} {sum(x['gen_asked'] for x in st):>16d} {sum(x['wrong'] for x in st):>11d}")
+        print(f"        found at sitting: {f}")
+    print(f"  fills (orders over all arms/seeds): V accepted {gen_acc['V']}/{gen_all['V']}, S accepted {gen_acc['S']}/{gen_all['S']}; "
+          f"model calls this run ~ setter {calls['setter']}, solve {calls['solve']}, split {calls['split']} (+ judge on non-letter answers)")
+    for arm in fills:
+        if arm != "R":
+            found = res[arm][max(marks)]
+            n_gen = sum(gen_acc[m_] for m_ in ("V", "S") if m_ in arm)
+            print(f"  {arm}: accepted generated items per weakness found (<= {max(marks)}): "
+                  f"{n_gen / found:.1f}" if found else f"  {arm}: no weakness found")
+    d = res.get("RVS", {}).get(2, 0) - res.get("R", {}).get(2, 0)
+    if weak == "method" and "RVS" in res and "R" in res:
+        print(f"  RVS - R at 2 sittings: {d:+d}/{runs} -> " + ("PASS (>= 4)" if d >= 4 else "FAIL (< 4)"))
+    return res, d
 
 
 # ---- check: schema + exam coverage + simulated selftest student -----------------------------------------------------
