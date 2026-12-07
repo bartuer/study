@@ -1,0 +1,5050 @@
+{
+ "plan": "12 E.1",
+ "rule": "E.1: non-bjgk items with quality >= 0.9 AND (question score >= 10 OR a knowledge id the student loop shows weak (see bin/lesson.py picks)",
+ "cap": 200,
+ "seed": 12,
+ "by_subject": {
+  "math": {
+   "eligible_items": 621,
+   "eligible_questions": 377,
+   "picked": 200,
+   "reasons": {
+    "score>=10": 200,
+    "weak-kp": 0,
+    "models-disagreed": 47
+   },
+   "weak_kp_from_users": 0
+  },
+  "physics": {
+   "eligible_items": 308,
+   "eligible_questions": 171,
+   "picked": 200,
+   "reasons": {
+    "score>=10": 200,
+    "weak-kp": 0,
+    "models-disagreed": 19
+   },
+   "weak_kp_from_users": 0
+  },
+  "chemtry": {
+   "eligible_items": 533,
+   "eligible_questions": 173,
+   "picked": 200,
+   "reasons": {
+    "score>=10": 200,
+    "weak-kp": 0,
+    "models-disagreed": 48
+   },
+   "weak_kp_from_users": 0
+  },
+  "biology": {
+   "eligible_items": 846,
+   "eligible_questions": 305,
+   "picked": 200,
+   "reasons": {
+    "score>=10": 200,
+    "weak-kp": 0,
+    "models-disagreed": 65
+   },
+   "weak_kp_from_users": 0
+  },
+  "chinese": {
+   "eligible_items": 194,
+   "eligible_questions": 159,
+   "picked": 194,
+   "reasons": {
+    "score>=10": 144,
+    "weak-kp": 0,
+    "models-disagreed": 54
+   },
+   "weak_kp_from_users": 0
+  },
+  "english": {
+   "eligible_items": 216,
+   "eligible_questions": 216,
+   "picked": 200,
+   "reasons": {
+    "score>=10": 93,
+    "weak-kp": 0,
+    "models-disagreed": 120
+   },
+   "weak_kp_from_users": 0
+  }
+ },
+ "ids": [
+  "math.xc-em.2021.q20.1",
+  "math.xc-em.2021.q20.2",
+  "math.xc-em.2021.q20.3",
+  "math.xc-ym.2023.q21.1",
+  "math.xc-ym.2023.q21.2",
+  "math.xc-ym.2023.q21.3",
+  "math.xc-em.2025.q21.1",
+  "math.xc-em.2025.q21.2",
+  "math.xc-em.2025.q21.3",
+  "math.xc-ym.2020.q20.1",
+  "math.xc-ym.2020.q20.3",
+  "math.hd-ym.2021.q19.2",
+  "math.hd-ym.2025.q21.1",
+  "math.hd-ym.2025.q21.2",
+  "math.hd-ym.2025.q21.3",
+  "math.hd-qm.2022.q18.1",
+  "math.hd-qm.2022.q18.2",
+  "math.hd-qm.2022.q18.3",
+  "math.xc-ym.2019-li.q16.1",
+  "math.xc-ym.2019-li.q16.2",
+  "math.xc-ym.2019-li.q16.3",
+  "math.xc-em.2017-li.q16.2",
+  "math.xc-em.2017-li.q16.3",
+  "math.xc-ym.2017-li.q19.1",
+  "math.xc-ym.2017-li.q19.2",
+  "math.xc-ym.2020.q19.1",
+  "math.xc-ym.2020.q19.2",
+  "math.hd-qm.2018-li.q19.1",
+  "math.hd-qm.2018-li.q19.2",
+  "math.hd-qm.2018-li.q19.3",
+  "math.hd-ym.2016-li.q17.1",
+  "math.hd-ym.2016-li.q17.2",
+  "math.hd-ym.2016-li.q17.3",
+  "math.xc-qm.2021.q18.1",
+  "math.xc-qm.2021.q18.2",
+  "math.xc-qm.2021.q18.3",
+  "math.xc-ym.2022.q17.1",
+  "math.xc-ym.2022.q17.2",
+  "math.hd-ym.2021.q18.1",
+  "math.hd-ym.2021.q18.2",
+  "math.hd-ym.2021.q18.3",
+  "math.xc-ym.2016-li.q17.1",
+  "math.xc-ym.2016-li.q17.2",
+  "math.xc-ym.2016-li.q17.3",
+  "math.xc-ym.2017-li.q16.2",
+  "math.hd-ym.2019-li.q17.1",
+  "math.hd-ym.2019-li.q17.2",
+  "math.hd-ym.2019-li.q17.3",
+  "math.hd-em.2020.q20.1",
+  "math.hd-em.2020.q20.2",
+  "math.xc-ym.2020.q16.1",
+  "math.xc-ym.2020.q16.2",
+  "math.hd-em.2021.q21.1",
+  "math.hd-em.2021.q21.2",
+  "math.hd-em.2021.q21.3",
+  "math.hd-em.2024.q17.1",
+  "math.hd-em.2024.q17.2",
+  "math.hd-ym.2024.q17.1",
+  "math.hd-qm.2023.q17.1",
+  "math.hd-em.2019-li.q17.1",
+  "math.hd-em.2019-li.q17.2",
+  "math.hd-em.2019-li.q17.3",
+  "math.hd-em.2018-li.q17.1",
+  "math.hd-em.2018-li.q17.2",
+  "math.hd-em.2018-li.q17.3",
+  "math.hd-em.2019-li.q19.1",
+  "math.hd-em.2019-li.q19.2",
+  "math.xc-em.2020.q16.1",
+  "math.xc-em.2020.q16.2",
+  "math.hd-em.2023.q18.1",
+  "math.xc-em.2017-li.q19.1",
+  "math.xc-em.2017-li.q19.2",
+  "math.hd-qm.2018-li.q16.1",
+  "math.hd-qm.2018-li.q16.2",
+  "math.hd-qm.2018-li.q16.3",
+  "math.xc-ym.2016-li.q20.1",
+  "math.xc-ym.2016-li.q20.2",
+  "math.xc-ym.2016-li.q20.3",
+  "math.hd-ym.2016-li.q20.1",
+  "math.hd-ym.2016-li.q20.3",
+  "math.xc-em.2021.q16.1",
+  "math.xc-em.2021.q16.2",
+  "math.hd-ym.2025.q16.1",
+  "math.hd-ym.2016-li.q15.1",
+  "math.xc-em.2017-li.q20.1",
+  "math.xc-em.2017-li.q20.2",
+  "math.xc-em.2017-li.q20.3",
+  "math.xc-em.2017-li.q17.1",
+  "math.xc-em.2017-li.q17.2",
+  "math.xc-em.2017-li.q17.3",
+  "math.xc-ym.2019-li.q20.1",
+  "math.xc-ym.2019-li.q20.2",
+  "math.xc-ym.2019-li.q20.3",
+  "math.gkb.2016.iiopenendedq47",
+  "math.gkb.2022.iiopenendedq121",
+  "math.gkb.2019.iopenendedqu75",
+  "math.xc-em.2023.q20.1",
+  "math.xc-em.2023.q20.2",
+  "math.hd-ym.2022.q20.1",
+  "math.hd-ym.2022.q20.2",
+  "math.xc-em.2025.q19.1",
+  "math.xc-em.2025.q19.2",
+  "math.hd-em.2024.q20.2",
+  "math.hd-ym.2025.q20.2",
+  "math.xc-qm.2022.q19.1",
+  "math.xc-qm.2022.q19.2",
+  "math.xc-qm.2022.q19.3",
+  "math.xc-ym.2022.q20.2",
+  "math.xc-qm.2021.q19.1",
+  "math.xc-qm.2021.q19.2",
+  "math.xc-ym.2022.q19.1",
+  "math.xc-ym.2022.q19.2",
+  "math.xc-em.2021.q21.1",
+  "math.xc-em.2021.q21.2",
+  "math.xc-em.2021.q21.3",
+  "math.xc-ym.2023.q19.1",
+  "math.xc-ym.2023.q19.2",
+  "math.xc-ym.2023.q19.3",
+  "math.hd-ym.2024.q20.1",
+  "math.hd-ym.2024.q20.2",
+  "math.hd-qm.2023.q20.1",
+  "math.hd-qm.2023.q20.2",
+  "math.xc-em.2022.q20.1",
+  "math.xc-ym.2024.q19.1",
+  "math.xc-ym.2024.q19.2",
+  "math.hd-ym.2024.q19.1",
+  "math.hd-ym.2024.q19.2",
+  "math.hd-qm.2024.q19.1",
+  "math.xc-qm.2022.q20.1",
+  "math.xc-qm.2022.q20.2",
+  "math.xc-ym.2023.q20.1",
+  "math.xc-ym.2023.q20.2",
+  "math.hd-qm.2025.q19.1",
+  "math.xc-em.2024.q19.1",
+  "math.xc-em.2024.q19.2",
+  "math.xc-em.2024.q19.3",
+  "math.hd-ym.2025.q19.1",
+  "math.hd-ym.2025.q19.2",
+  "math.xc-em.2023.q19.1",
+  "math.xc-em.2023.q19.2",
+  "math.xc-ym.2021.q19.2",
+  "math.xc-ym.2021.q19.3",
+  "math.hd-qm.2024.q21.3",
+  "math.xc-ym.2021.q21.1",
+  "math.xc-ym.2021.q21.2",
+  "math.xc-ym.2021.q21.3",
+  "math.hd-em.2020.q19.1",
+  "math.hd-em.2020.q19.2",
+  "math.xc-ym.2021.q20.2",
+  "math.xc-em.2022.q19.1",
+  "math.xc-ym.2025.q19.1",
+  "math.xc-ym.2025.q19.2",
+  "math.hd-qm.2024.q20.2",
+  "math.hd-ym.2024.q21.2",
+  "math.hd-ym.2024.q21.3",
+  "math.xc-ym.2024.q20.1",
+  "math.xc-ym.2024.q20.2",
+  "math.xc-ym.2024.q20.3",
+  "math.hd-ym.2022.q19.1",
+  "math.hd-ym.2022.q19.2",
+  "math.hd-ym.2022.q19.3",
+  "math.hd-em.2023.q20.1",
+  "math.xc-qm.2021.q20.1",
+  "math.xc-qm.2021.q20.2",
+  "math.hd-em.2021.q20.1",
+  "math.hd-em.2021.q20.2",
+  "math.hd-em.2021.q20.3",
+  "math.xc-em.2025.q20.1",
+  "math.xc-em.2025.q20.2",
+  "math.xc-em.2025.q20.3",
+  "math.xc-qm.2024.q21.1",
+  "math.xc-qm.2024.q21.2",
+  "math.xc-qm.2024.q21.3",
+  "math.xc-ym.2022.q21.2",
+  "math.hd-qm.2023.q21.1",
+  "math.hd-qm.2023.q21.2",
+  "math.hd-qm.2023.q21.3",
+  "math.xc-ym.2025.q21.1",
+  "math.xc-ym.2025.q21.2",
+  "math.xc-ym.2025.q21.3",
+  "math.xc-em.2023.q21.2",
+  "math.xc-em.2023.q21.3",
+  "math.xc-em.2021.q19.1",
+  "math.xc-em.2021.q19.2",
+  "math.xc-qm.2024.q19.1",
+  "math.xc-qm.2024.q19.2",
+  "math.xc-ym.2025.q20.1",
+  "math.xc-ym.2025.q20.2",
+  "math.xc-ym.2025.q20.3",
+  "math.hd-em.2024.q19.1",
+  "math.hd-em.2024.q19.2",
+  "math.xc-em.2024.q20.1",
+  "math.xc-em.2024.q20.2",
+  "math.hd-em.2025.q21.1",
+  "math.xc-em.2020.q19.1",
+  "math.xc-em.2020.q19.3",
+  "math.hd-em.2025.q20.1",
+  "math.hd-em.2025.q20.2",
+  "math.hd-qm.2025.q20.1",
+  "math.xc-qm.2023.q19.1",
+  "physics.hd-ym.2017.q23.1",
+  "physics.xc-ym.2019.q23.1",
+  "physics.xc-ym.2019.q23.2",
+  "physics.xc-ym.2019.q23.3",
+  "physics.hd-em.2016.q21.2",
+  "physics.hd-em.2016.q21.3",
+  "physics.hd-em.2016.q21.4",
+  "physics.hd-em.2016.q21.5",
+  "physics.hd-em.2016.q21.6",
+  "physics.xc-ym.2016.q21.1",
+  "physics.xc-ym.2016.q21.2",
+  "physics.xc-em.2017.q21.1",
+  "physics.xc-em.2017.q21.2",
+  "physics.hd-ym.2017.q21.1",
+  "physics.hd-ym.2017.q22.1",
+  "physics.hd-ym.2017.q22.2",
+  "physics.hd-ym.2017.q22.3",
+  "physics.hd-ym.2019.q22.1",
+  "physics.hd-ym.2019.q22.2",
+  "physics.hd-ym.2019.q22.3",
+  "physics.xc-qm.2019.q21.2",
+  "physics.hd-qm.2021.q12.1",
+  "physics.hd-qm.2021.q12.3",
+  "physics.hd-qm.2021.q12.4",
+  "physics.hd-qm.2021.q12.5",
+  "physics.hd-qm.2022.q12.1",
+  "physics.hd-qm.2022.q12.2",
+  "physics.hd-qm.2022.q12.3",
+  "physics.hd-qm.2022.q12.4",
+  "physics.xc-qm.2023.q20.3",
+  "physics.hd-em.2022.q16.1",
+  "physics.hd-em.2022.q16.2",
+  "physics.hd-em.2022.q16.3",
+  "physics.hd-em.2022.q16.4",
+  "physics.hd-em.2022.q16.5",
+  "physics.xc-em.2023.q19.1",
+  "physics.xc-em.2023.q19.2",
+  "physics.gkb.2020.openendedque43",
+  "physics.hd-ym.2019.q24.1",
+  "physics.hd-ym.2019.q24.2",
+  "physics.hd-em.2019.q24.1",
+  "physics.hd-ym.2016.q24.1",
+  "physics.hd-ym.2016.q24.2",
+  "physics.hd-em.2017.q24.1",
+  "physics.hd-em.2017.q24.2",
+  "physics.xc-ym.2019.q24.3",
+  "physics.hd-ym.2017.q24.1",
+  "physics.xc-em.2018.q24.1",
+  "physics.xc-em.2018.q24.2",
+  "physics.xc-ym.2018.q24.1",
+  "physics.hd-ym.2018.q24.3",
+  "physics.xc-ym.2016.q24.1",
+  "physics.xc-ym.2016.q24.2",
+  "physics.gkb.2017.openendedque29",
+  "physics.xc-em.2017.q24.1",
+  "physics.xc-em.2017.q24.3",
+  "physics.hd-ym.2016.q21.1",
+  "physics.hd-ym.2016.q21.2",
+  "physics.xc-ym.2017.q23.1",
+  "physics.xc-ym.2017.q23.2",
+  "physics.xc-ym.2017.q23.3",
+  "physics.hd-em.2017.q23.1",
+  "physics.hd-em.2017.q23.2",
+  "physics.xc-em.2018.q23.1",
+  "physics.xc-em.2018.q23.2",
+  "physics.xc-em.2018.q23.3",
+  "physics.hd-ym.2018.q23.1",
+  "physics.hd-ym.2018.q23.2",
+  "physics.hd-ym.2018.q23.3",
+  "physics.hd-ym.2019.q21.1",
+  "physics.hd-ym.2019.q21.2",
+  "physics.xc-ym.2016.q23.1",
+  "physics.xc-ym.2016.q23.2",
+  "physics.xc-ym.2019.q21.1",
+  "physics.xc-ym.2019.q21.2",
+  "physics.xc-ym.2019.q21.3",
+  "physics.xc-ym.2019.q21.4",
+  "physics.xc-ym.2019.q21.5",
+  "physics.hd-em.2017.q21.1",
+  "physics.hd-em.2019.q23.2",
+  "physics.hd-em.2019.q23.3",
+  "physics.hd-ym.2016.q23.1",
+  "physics.hd-ym.2016.q23.2",
+  "physics.hd-ym.2016.q23.3",
+  "physics.hd-em.2016.q23.1",
+  "physics.hd-em.2016.q23.2",
+  "physics.hd-em.2016.q23.3",
+  "physics.xc-ym.2017.q21.1",
+  "physics.xc-em.2017.q23.1",
+  "physics.xc-em.2017.q23.2",
+  "physics.gkb.2010.openendedque0",
+  "physics.hd-ym.2019.q23.1",
+  "physics.hd-ym.2019.q23.3",
+  "physics.xc-em.2018.q22.1",
+  "physics.xc-em.2018.q22.2",
+  "physics.xc-ym.2016.q22.1",
+  "physics.xc-ym.2016.q22.2",
+  "physics.hd-em.2017.q22.1",
+  "physics.hd-em.2017.q22.2",
+  "physics.hd-em.2017.q22.3",
+  "physics.xc-ym.2019.q22.1",
+  "physics.xc-ym.2019.q22.2",
+  "physics.xc-ym.2019.q22.3",
+  "physics.xc-em.2017.q22.1",
+  "physics.xc-em.2017.q22.2",
+  "physics.xc-em.2017.q22.3",
+  "physics.hd-ym.2016.q22.1",
+  "physics.hd-ym.2016.q22.2",
+  "physics.hd-ym.2016.q22.3",
+  "physics.hd-em.2019.q22.1",
+  "physics.xc-ym.2017.q22.1",
+  "physics.xc-ym.2017.q22.2",
+  "physics.xc-ym.2017.q22.3",
+  "physics.hd-em.2016.q22.1",
+  "physics.hd-em.2016.q22.2",
+  "physics.hd-em.2016.q22.3",
+  "physics.gkb.2015.openendedque17",
+  "physics.hd-ym.2018.q22.1",
+  "physics.hd-ym.2018.q22.2",
+  "physics.gkb.2010.openendedque1",
+  "physics.xc-ym.2021.q20.1",
+  "physics.xc-ym.2021.q20.2",
+  "physics.xc-ym.2021.q20.3",
+  "physics.xc-em.2024.q20.1",
+  "physics.xc-em.2024.q20.2",
+  "physics.hd-em.2021.q20.2",
+  "physics.hd-em.2021.q20.4",
+  "physics.xc-ym.2025.q20.3",
+  "physics.hd-em.2023.q20.2",
+  "physics.hd-em.2023.q20.3",
+  "physics.xc-ym.2024.q20.1",
+  "physics.xc-ym.2024.q20.2",
+  "physics.hd-em.2022.q20.1",
+  "physics.hd-em.2022.q20.2",
+  "physics.xc-qm.2024.q16.1",
+  "physics.xc-qm.2024.q16.2",
+  "physics.xc-qm.2024.q16.4",
+  "physics.hd-qm.2019.q18.1",
+  "physics.hd-qm.2019.q18.2",
+  "physics.hd-ym.2021.q20.2",
+  "physics.hd-qm.2023.q18.1",
+  "physics.hd-qm.2023.q18.2",
+  "physics.xc-em.2020.q20.1",
+  "physics.xc-em.2020.q20.2",
+  "physics.xc-em.2020.q20.3",
+  "physics.hd-qm.2020.q18.1",
+  "physics.hd-qm.2020.q18.2",
+  "physics.hd-qm.2022.q18.1",
+  "physics.hd-qm.2022.q18.2",
+  "physics.hd-qm.2021.q18.1",
+  "physics.hd-qm.2021.q18.2",
+  "physics.hd-ym.2020.q20.2",
+  "physics.xc-ym.2022.q20.1",
+  "physics.hd-em.2021.q16.5",
+  "physics.xc-qm.2016.q21.1",
+  "physics.xc-qm.2016.q21.3",
+  "physics.xc-em.2025.q20.1",
+  "physics.xc-em.2025.q20.2",
+  "physics.hd-em.2024.q20.1",
+  "physics.hd-em.2024.q20.2",
+  "physics.hd-em.2024.q20.3",
+  "physics.xc-qm.2019.q20.1",
+  "physics.xc-em.2023.q20.1",
+  "physics.hd-ym.2025.q20.1",
+  "physics.xc-qm.2024.q20.2",
+  "physics.gkb.2014.openendedque11",
+  "physics.gkb.2021.openendedque44",
+  "physics.gkb.2019.openendedque36",
+  "physics.gkb.2020.openendedque39",
+  "physics.gkb.2018.openendedque32",
+  "physics.gkb.2017.openendedque28",
+  "physics.xc-qm.2016.q19.1",
+  "physics.xc-qm.2016.q19.2",
+  "physics.xc-qm.2016.q19.3",
+  "physics.xc-qm.2016.q20.2",
+  "physics.hd-ym.2020.q16.3",
+  "physics.hd-ym.2020.q16.4",
+  "physics.hd-qm.2020.q12.1",
+  "physics.xc-ym.2022.q19.1",
+  "physics.xc-ym.2022.q19.2",
+  "physics.xc-em.2020.q19.1",
+  "physics.xc-em.2020.q19.2",
+  "physics.hd-qm.2017.q17.1",
+  "physics.hd-qm.2017.q17.2",
+  "physics.hd-qm.2019.q17.1",
+  "physics.hd-qm.2019.q17.2",
+  "physics.hd-ym.2020.q19.1",
+  "physics.hd-ym.2020.q19.2",
+  "physics.hd-ym.2023.q16.2",
+  "physics.hd-em.2021.q19.1",
+  "physics.hd-em.2021.q19.2",
+  "physics.hd-ym.2025.q19.1",
+  "physics.hd-ym.2025.q19.2",
+  "physics.xc-ym.2021.q19.1",
+  "physics.xc-ym.2025.q19.1",
+  "physics.xc-ym.2025.q19.2",
+  "physics.hd-qm.2017.q18.1",
+  "physics.hd-qm.2017.q18.2",
+  "physics.hd-ym.2023.q19.2",
+  "physics.xc-qm.2024.q19.2",
+  "chemtry.xc-ym.2017.q25.1",
+  "chemtry.xc-ym.2017.q25.2",
+  "chemtry.xc-ym.2017.q25.3",
+  "chemtry.xc-ym.2017.q25.4",
+  "chemtry.xc-ym.2017.q25.6",
+  "chemtry.xc-ym.2017.q25.7",
+  "chemtry.hd-ym.2024.q19.1",
+  "chemtry.hd-ym.2024.q19.8",
+  "chemtry.xc-em.2017.q8.5",
+  "chemtry.hd-em.2019.q28.1",
+  "chemtry.hd-em.2019.q28.2",
+  "chemtry.hd-em.2019.q28.3",
+  "chemtry.hd-em.2019.q28.4",
+  "chemtry.hd-em.2019.q28.5",
+  "chemtry.hd-em.2019.q28.7",
+  "chemtry.hd-ym.2016.q28.1",
+  "chemtry.hd-ym.2016.q28.2",
+  "chemtry.hd-ym.2016.q28.3",
+  "chemtry.hd-ym.2016.q28.4",
+  "chemtry.hd-ym.2016.q28.5",
+  "chemtry.gkb.2010.openendedque0",
+  "chemtry.xc-em.2017.q11.1",
+  "chemtry.xc-em.2017.q11.2",
+  "chemtry.xc-em.2017.q11.4",
+  "chemtry.xc-em.2017.q11.5",
+  "chemtry.xc-em.2017.q11.6",
+  "chemtry.hd-qm.2017.q15.1",
+  "chemtry.hd-qm.2017.q15.2",
+  "chemtry.hd-qm.2017.q15.3",
+  "chemtry.hd-qm.2017.q15.4",
+  "chemtry.hd-qm.2017.q15.5",
+  "chemtry.hd-qm.2017.q15.6",
+  "chemtry.hd-qm.2017.q15.7",
+  "chemtry.hd-qm.2017.q15.8",
+  "chemtry.xc-em.2022.q17.1",
+  "chemtry.xc-em.2022.q17.2",
+  "chemtry.xc-em.2022.q17.3",
+  "chemtry.xc-em.2022.q17.5",
+  "chemtry.xc-em.2022.q17.6",
+  "chemtry.xc-em.2022.q17.7",
+  "chemtry.hd-ym.2020.q19.2",
+  "chemtry.hd-ym.2020.q19.3",
+  "chemtry.hd-ym.2020.q19.4",
+  "chemtry.hd-ym.2020.q19.5",
+  "chemtry.hd-ym.2020.q19.7",
+  "chemtry.hd-em.2017.q26.2",
+  "chemtry.hd-em.2017.q26.3",
+  "chemtry.hd-em.2017.q26.4",
+  "chemtry.hd-qm.2024.q19.1",
+  "chemtry.hd-qm.2024.q19.2",
+  "chemtry.hd-qm.2024.q19.3",
+  "chemtry.hd-qm.2024.q19.5",
+  "chemtry.hd-qm.2024.q19.7",
+  "chemtry.xc-em.2017.q9.1",
+  "chemtry.xc-em.2017.q9.2",
+  "chemtry.xc-em.2017.q9.3",
+  "chemtry.xc-em.2017.q9.4",
+  "chemtry.gkb.2016.openendedque6",
+  "chemtry.gkb.2018.openendedque8",
+  "chemtry.xc-em.2018.q25.1",
+  "chemtry.xc-em.2018.q25.2",
+  "chemtry.xc-em.2018.q25.3",
+  "chemtry.xc-em.2018.q25.4",
+  "chemtry.xc-em.2018.q25.5",
+  "chemtry.xc-qm.2017.q22.1",
+  "chemtry.xc-qm.2017.q22.2",
+  "chemtry.xc-qm.2017.q22.3",
+  "chemtry.xc-qm.2017.q22.4",
+  "chemtry.xc-qm.2017.q22.5",
+  "chemtry.xc-qm.2017.q22.6",
+  "chemtry.xc-qm.2017.q22.7",
+  "chemtry.xc-ym.2019.q26.1",
+  "chemtry.xc-ym.2019.q26.2",
+  "chemtry.xc-ym.2019.q26.3",
+  "chemtry.xc-ym.2019.q26.4",
+  "chemtry.xc-ym.2019.q26.5",
+  "chemtry.hd-em.2020.q17.2",
+  "chemtry.hd-em.2020.q17.3",
+  "chemtry.hd-em.2020.q17.5",
+  "chemtry.hd-em.2020.q17.6",
+  "chemtry.hd-em.2020.q17.7",
+  "chemtry.xc-ym.2024.q16.4",
+  "chemtry.hd-qm.2021.q18.1",
+  "chemtry.hd-qm.2021.q18.2",
+  "chemtry.hd-qm.2021.q18.3",
+  "chemtry.hd-qm.2021.q18.4",
+  "chemtry.hd-qm.2021.q18.5",
+  "chemtry.hd-qm.2021.q18.6",
+  "chemtry.hd-qm.2021.q18.7",
+  "chemtry.hd-qm.2019.q15.1",
+  "chemtry.hd-qm.2019.q15.3",
+  "chemtry.hd-qm.2019.q15.4",
+  "chemtry.hd-qm.2016.q15.1",
+  "chemtry.hd-qm.2016.q15.2",
+  "chemtry.hd-qm.2016.q15.4",
+  "chemtry.hd-qm.2016.q15.5",
+  "chemtry.hd-qm.2016.q15.6",
+  "chemtry.hd-em.2021.q19.1",
+  "chemtry.hd-em.2021.q19.2",
+  "chemtry.hd-em.2021.q19.3",
+  "chemtry.hd-em.2021.q19.4",
+  "chemtry.hd-em.2021.q19.5",
+  "chemtry.hd-em.2021.q19.6",
+  "chemtry.hd-em.2022.q19.1",
+  "chemtry.hd-em.2022.q19.2",
+  "chemtry.hd-em.2022.q19.3",
+  "chemtry.hd-em.2022.q19.4",
+  "chemtry.hd-em.2022.q19.5",
+  "chemtry.hd-em.2022.q19.6",
+  "chemtry.hd-ym.2025.q19.1",
+  "chemtry.hd-ym.2025.q19.4",
+  "chemtry.hd-ym.2025.q19.5",
+  "chemtry.xc-qm.2017.q21.1",
+  "chemtry.xc-qm.2017.q21.2",
+  "chemtry.xc-qm.2017.q21.3",
+  "chemtry.xc-qm.2017.q21.4",
+  "chemtry.hd-em.2016.q27.2",
+  "chemtry.hd-em.2016.q27.3",
+  "chemtry.hd-em.2024.q17.1",
+  "chemtry.hd-em.2024.q17.2",
+  "chemtry.hd-em.2024.q17.3",
+  "chemtry.hd-em.2024.q17.5",
+  "chemtry.hd-em.2024.q17.7",
+  "chemtry.xc-em.2023.q17.2",
+  "chemtry.xc-em.2023.q17.3",
+  "chemtry.xc-em.2023.q17.4",
+  "chemtry.xc-em.2023.q17.6",
+  "chemtry.xc-ym.2021.q17.1",
+  "chemtry.xc-ym.2021.q17.2",
+  "chemtry.xc-ym.2021.q17.3",
+  "chemtry.xc-ym.2021.q17.5",
+  "chemtry.xc-ym.2021.q17.6",
+  "chemtry.xc-ym.2021.q17.7",
+  "chemtry.hd-qm.2021.q19.1",
+  "chemtry.hd-qm.2021.q19.2",
+  "chemtry.hd-qm.2021.q19.3",
+  "chemtry.hd-qm.2021.q19.4",
+  "chemtry.hd-qm.2021.q19.5",
+  "chemtry.hd-qm.2021.q19.6",
+  "chemtry.hd-ym.2025.q18.1",
+  "chemtry.hd-ym.2025.q18.5",
+  "chemtry.hd-ym.2025.q18.6",
+  "chemtry.hd-ym.2025.q17.1",
+  "chemtry.hd-ym.2025.q17.3",
+  "chemtry.hd-ym.2025.q17.4",
+  "chemtry.hd-ym.2025.q17.5",
+  "chemtry.hd-em.2024.q16.1",
+  "chemtry.hd-em.2024.q16.2",
+  "chemtry.hd-em.2024.q16.3",
+  "chemtry.hd-em.2024.q16.6",
+  "chemtry.xc-qm.2024.q16.1",
+  "chemtry.xc-qm.2024.q16.2",
+  "chemtry.xc-qm.2024.q16.3",
+  "chemtry.xc-qm.2024.q16.5",
+  "chemtry.hd-em.2022.q17.1",
+  "chemtry.hd-em.2022.q17.2",
+  "chemtry.hd-em.2022.q17.3",
+  "chemtry.hd-em.2022.q17.4",
+  "chemtry.hd-em.2022.q17.5",
+  "chemtry.hd-em.2022.q17.6",
+  "chemtry.xc-ym.2021.q15.1",
+  "chemtry.xc-ym.2017.q26.1",
+  "chemtry.xc-ym.2017.q26.2",
+  "chemtry.xc-ym.2017.q26.3",
+  "chemtry.xc-ym.2017.q26.4",
+  "chemtry.xc-ym.2017.q26.5",
+  "chemtry.xc-ym.2017.q26.6",
+  "chemtry.xc-em.2019.q8.1",
+  "chemtry.xc-em.2019.q8.2",
+  "chemtry.xc-em.2019.q8.3",
+  "chemtry.xc-em.2019.q8.4",
+  "chemtry.xc-em.2019.q8.6",
+  "chemtry.xc-em.2019.q8.7",
+  "chemtry.xc-em.2019.q8.8",
+  "chemtry.xc-ym.2019.q25.1",
+  "chemtry.xc-ym.2019.q25.2",
+  "chemtry.xc-ym.2019.q25.3",
+  "chemtry.xc-ym.2019.q25.4",
+  "chemtry.xc-ym.2019.q25.5",
+  "chemtry.xc-ym.2019.q25.6",
+  "chemtry.xc-ym.2019.q25.7",
+  "chemtry.xc-ym.2019.q25.8",
+  "chemtry.xc-ym.2019.q25.9",
+  "chemtry.hd-ym.2016.q25.1",
+  "chemtry.hd-ym.2016.q25.3",
+  "chemtry.hd-ym.2016.q25.6",
+  "chemtry.hd-ym.2016.q25.7",
+  "chemtry.hd-ym.2019.q25.1",
+  "chemtry.hd-ym.2019.q25.2",
+  "chemtry.hd-ym.2019.q25.3",
+  "chemtry.hd-ym.2019.q25.4",
+  "chemtry.hd-ym.2019.q25.5",
+  "chemtry.hd-ym.2019.q25.6",
+  "chemtry.hd-ym.2019.q25.7",
+  "chemtry.hd-ym.2019.q25.8",
+  "chemtry.hd-em.2017.q25.3",
+  "chemtry.hd-em.2017.q25.6",
+  "chemtry.hd-em.2017.q25.7",
+  "chemtry.hd-em.2018.q25.1",
+  "chemtry.hd-em.2018.q25.5",
+  "biology.xc-em.2016.q30.1",
+  "biology.xc-em.2016.q30.2",
+  "biology.hd-em.2017.q29.1",
+  "biology.hd-em.2017.q29.2",
+  "biology.hd-em.2017.q29.3",
+  "biology.hd-em.2017.q29.4",
+  "biology.hd-em.2016.q30.1",
+  "biology.hd-em.2016.q30.2",
+  "biology.hd-em.2016.q30.3",
+  "biology.hd-em.2016.q30.4",
+  "biology.xc-ym.2018.q30.1",
+  "biology.xc-ym.2018.q30.2",
+  "biology.xc-ym.2018.q30.3",
+  "biology.xc-ym.2018.q30.4",
+  "biology.hd-ym.2018.q30.1",
+  "biology.hd-ym.2018.q30.2",
+  "biology.hd-ym.2018.q30.3",
+  "biology.hd-ym.2018.q30.4",
+  "biology.hd-ym.2018.q30.5",
+  "biology.hd-ym.2019.q29.1",
+  "biology.hd-ym.2019.q29.2",
+  "biology.hd-ym.2019.q29.3",
+  "biology.hd-ym.2019.q29.4",
+  "biology.hd-ym.2017.q29.1",
+  "biology.hd-ym.2017.q29.2",
+  "biology.hd-ym.2017.q29.3",
+  "biology.xc-ym.2019.q31.1",
+  "biology.xc-ym.2019.q31.2",
+  "biology.xc-ym.2019.q31.3",
+  "biology.xc-ym.2019.q31.4",
+  "biology.xc-ym.2019.q31.5",
+  "biology.xc-ym.2019.q31.6",
+  "biology.xc-ym.2019.q29.1",
+  "biology.xc-ym.2019.q29.2",
+  "biology.xc-ym.2019.q29.3",
+  "biology.xc-ym.2019.q29.4",
+  "biology.xc-ym.2019.q29.5",
+  "biology.hd-ym.2019.q31.1",
+  "biology.hd-ym.2019.q31.2",
+  "biology.hd-ym.2019.q31.3",
+  "biology.xc-em.2019.q31.1",
+  "biology.xc-em.2019.q31.2",
+  "biology.xc-em.2019.q31.3",
+  "biology.xc-em.2019.q31.4",
+  "biology.hd-ym.2018.q31.1",
+  "biology.hd-ym.2018.q31.2",
+  "biology.hd-ym.2018.q31.3",
+  "biology.hd-ym.2018.q31.4",
+  "biology.hd-ym.2017.q31.2",
+  "biology.hd-ym.2017.q31.3",
+  "biology.hd-ym.2017.q31.4",
+  "biology.hd-ym.2017.q31.5",
+  "biology.hd-em.2016.q29.1",
+  "biology.hd-em.2016.q29.2",
+  "biology.hd-em.2016.q29.3",
+  "biology.hd-em.2016.q29.4",
+  "biology.hd-em.2016.q29.5",
+  "biology.hd-em.2016.q31.1",
+  "biology.hd-em.2016.q31.2",
+  "biology.hd-em.2016.q31.3",
+  "biology.xc-em.2018.q29.1",
+  "biology.xc-em.2018.q29.2",
+  "biology.xc-em.2018.q29.3",
+  "biology.xc-ym.2016.q31.1",
+  "biology.xc-ym.2016.q31.2",
+  "biology.xc-ym.2016.q31.3",
+  "biology.hd-em.2019.q29.3",
+  "biology.hd-em.2019.q29.4",
+  "biology.hd-ym.2018.q29.1",
+  "biology.hd-ym.2018.q29.2",
+  "biology.hd-ym.2018.q29.3",
+  "biology.gkb.2021.openendedque106",
+  "biology.xc-em.2020.q20.1",
+  "biology.xc-em.2020.q20.2",
+  "biology.xc-em.2020.q20.3",
+  "biology.hd-ym.2020.q19.1",
+  "biology.hd-ym.2020.q19.2",
+  "biology.hd-ym.2020.q19.3",
+  "biology.xc-em.2018.q31.1",
+  "biology.xc-em.2018.q31.2",
+  "biology.xc-em.2018.q31.3",
+  "biology.xc-em.2018.q31.4",
+  "biology.xc-ym.2025.q21.1",
+  "biology.xc-ym.2025.q21.3",
+  "biology.xc-ym.2025.q21.4",
+  "biology.xc-em.2020.q18.1",
+  "biology.xc-em.2020.q18.2",
+  "biology.xc-em.2020.q18.3",
+  "biology.xc-em.2020.q18.4",
+  "biology.hd-ym.2021.q19.1",
+  "biology.hd-ym.2021.q19.2",
+  "biology.hd-ym.2021.q19.3",
+  "biology.hd-ym.2021.q19.4",
+  "biology.xc-em.2024.q21.1",
+  "biology.xc-em.2024.q21.2",
+  "biology.xc-em.2024.q21.3",
+  "biology.xc-em.2024.q21.4",
+  "biology.hd-em.2020.q18.1",
+  "biology.hd-em.2020.q18.2",
+  "biology.hd-em.2020.q18.3",
+  "biology.xc-ym.2024.q18.1",
+  "biology.xc-ym.2024.q18.3",
+  "biology.xc-ym.2024.q18.4",
+  "biology.xc-ym.2024.q20.1",
+  "biology.xc-ym.2024.q20.3",
+  "biology.xc-ym.2024.q20.4",
+  "biology.xc-ym.2024.q20.5",
+  "biology.xc-ym.2024.q20.6",
+  "biology.hd-em.2025.q21.1",
+  "biology.hd-em.2025.q21.2",
+  "biology.hd-em.2025.q21.3",
+  "biology.hd-em.2025.q21.4",
+  "biology.hd-em.2021.q21.1",
+  "biology.hd-em.2021.q21.3",
+  "biology.hd-em.2021.q21.4",
+  "biology.hd-em.2021.q21.5",
+  "biology.hd-em.2025.q18.1",
+  "biology.hd-em.2025.q18.2",
+  "biology.hd-em.2025.q18.3",
+  "biology.hd-em.2025.q18.4",
+  "biology.hd-ym.2025.q21.1",
+  "biology.hd-ym.2025.q21.2",
+  "biology.hd-ym.2025.q21.3",
+  "biology.hd-ym.2025.q21.4",
+  "biology.hd-ym.2025.q21.5",
+  "biology.hd-ym.2021.q17.1",
+  "biology.hd-ym.2021.q17.2",
+  "biology.hd-ym.2021.q17.3",
+  "biology.hd-ym.2021.q17.4",
+  "biology.hd-ym.2021.q17.5",
+  "biology.hd-ym.2021.q17.6",
+  "biology.xc-em.2024.q19.1",
+  "biology.xc-em.2024.q19.2",
+  "biology.xc-em.2024.q19.3",
+  "biology.xc-em.2024.q19.4",
+  "biology.hd-ym.2025.q20.1",
+  "biology.hd-ym.2025.q20.2",
+  "biology.hd-ym.2025.q20.3",
+  "biology.hd-ym.2025.q20.5",
+  "biology.xc-ym.2025.q18.1",
+  "biology.xc-ym.2025.q18.2",
+  "biology.xc-ym.2025.q18.3",
+  "biology.xc-ym.2025.q18.4",
+  "biology.hd-em.2024.q20.1",
+  "biology.hd-em.2024.q20.2",
+  "biology.hd-em.2024.q20.3",
+  "biology.xc-ym.2020.q20.1",
+  "biology.xc-ym.2020.q20.3",
+  "biology.xc-ym.2020.q20.4",
+  "biology.hd-ym.2022.q21.1",
+  "biology.hd-ym.2022.q21.2",
+  "biology.hd-ym.2022.q21.3",
+  "biology.hd-em.2025.q16.1",
+  "biology.hd-em.2025.q16.2",
+  "biology.hd-em.2025.q16.3",
+  "biology.xc-ym.2021.q18.1",
+  "biology.xc-ym.2021.q18.4",
+  "biology.xc-ym.2021.q18.5",
+  "biology.hd-ym.2022.q18.1",
+  "biology.hd-ym.2022.q18.2",
+  "biology.hd-ym.2022.q18.3",
+  "biology.hd-ym.2022.q18.4",
+  "biology.xc-ym.2023.q21.1",
+  "biology.xc-ym.2023.q21.2",
+  "biology.xc-ym.2023.q21.3",
+  "biology.xc-ym.2023.q21.4",
+  "biology.xc-ym.2023.q21.5",
+  "biology.hd-em.2021.q16.1",
+  "biology.hd-em.2021.q16.2",
+  "biology.hd-em.2021.q16.3",
+  "biology.hd-em.2021.q16.4",
+  "biology.hd-em.2021.q16.5",
+  "biology.hd-qm.2023.q18.1",
+  "biology.hd-qm.2023.q18.2",
+  "biology.hd-qm.2023.q18.4",
+  "biology.xc-qm.2021.q20.1",
+  "biology.xc-qm.2021.q20.2",
+  "biology.xc-qm.2021.q20.4",
+  "biology.hd-ym.2024.q21.1",
+  "biology.hd-ym.2024.q21.2",
+  "biology.hd-ym.2024.q21.3",
+  "biology.hd-ym.2024.q21.4",
+  "biology.hd-ym.2024.q17.1",
+  "biology.hd-ym.2024.q17.2",
+  "biology.hd-ym.2024.q17.3",
+  "biology.hd-ym.2024.q17.4",
+  "biology.hd-em.2023.q20.1",
+  "biology.hd-em.2023.q20.2",
+  "biology.hd-em.2023.q20.3",
+  "biology.hd-em.2023.q20.4",
+  "biology.xc-qm.2022.q18.1",
+  "biology.xc-qm.2022.q18.3",
+  "biology.xc-qm.2022.q18.4",
+  "biology.xc-em.2024.q20.1",
+  "biology.xc-em.2024.q20.2",
+  "biology.xc-em.2024.q20.3",
+  "biology.xc-em.2024.q20.4",
+  "biology.hd-ym.2025.q16.1",
+  "biology.hd-ym.2025.q16.3",
+  "biology.gkb.2011.openendedque2",
+  "chinese.hd-em.2017.w2",
+  "chinese.hd-qm.2023.q20.1",
+  "chinese.hd-qm.2023.q20.2",
+  "chinese.hd-qm.2023.q20.3",
+  "chinese.xc-em.2022.q23",
+  "chinese.hd-ym.2016.w2",
+  "chinese.hd-qm.2024.w2",
+  "chinese.hd-qm.2016.w2",
+  "chinese.xc-qm.2025.w1",
+  "chinese.xc-em.2017.w2",
+  "chinese.hd-qm.2023.q22",
+  "chinese.xc-em.2018.w2",
+  "chinese.xc-qm.2019.w2",
+  "chinese.hd-ym.2017.w2",
+  "chinese.xc-ym.2025.w2",
+  "chinese.hd-qm.2022.w2",
+  "chinese.xc-qm.2022.w2",
+  "chinese.hd-qm.2019.w2",
+  "chinese.xc-em.2025.w2",
+  "chinese.hd-ym.2021.w2",
+  "chinese.hd-ym.2023.w1",
+  "chinese.xc-ym.2022.w2",
+  "chinese.hd-em.2025.w2",
+  "chinese.hd-ym.2020.w2",
+  "chinese.xc-em.2024.w2",
+  "chinese.hd-ym.2024.w2",
+  "chinese.xc-em.2022.w2",
+  "chinese.xc-qm.2024.w2",
+  "chinese.hd-em.2020.w2",
+  "chinese.xc-ym.2017.w2",
+  "chinese.hd-em.2019.w2",
+  "chinese.xc-qm.2017.w2",
+  "chinese.xc-qm.2025.w2",
+  "chinese.hd-em.2022.w2",
+  "chinese.hd-ym.2025.w1",
+  "chinese.xc-ym.2019.w2",
+  "chinese.xc-ym.2018.w2",
+  "chinese.xc-ym.2021.w2",
+  "chinese.xc-ym.2024.w2",
+  "chinese.hd-em.2022.w1",
+  "chinese.hd-qm.2017.w2",
+  "chinese.hd-qm.2023.q21",
+  "chinese.hd-qm.2025.q24",
+  "chinese.xc-em.2016.w2",
+  "chinese.hd-em.2021.w2",
+  "chinese.hd-ym.2022.w2",
+  "chinese.xc-em.2022.w1",
+  "chinese.hd-em.2016.w2",
+  "chinese.hd-em.2023.w2",
+  "chinese.hd-ym.2019.w2",
+  "chinese.xc-qm.2023.w2",
+  "chinese.hd-em.2018.w2",
+  "chinese.hd-qm.2021.w2",
+  "chinese.xc-ym.2023.w2",
+  "chinese.hd-qm.2019.q6.1",
+  "chinese.hd-qm.2019.q6.2",
+  "chinese.hd-ym.2017.w1",
+  "chinese.hd-ym.2019.q12.1",
+  "chinese.hd-ym.2019.q12.2",
+  "chinese.hd-ym.2019.q12.3",
+  "chinese.hd-qm.2024.q15.1",
+  "chinese.hd-qm.2024.q15.2",
+  "chinese.hd-qm.2024.q15.3",
+  "chinese.hd-ym.2022.w1",
+  "chinese.hd-qm.2023.q11.2",
+  "chinese.hd-qm.2016.w1",
+  "chinese.hd-qm.2022.q15.1",
+  "chinese.hd-qm.2022.q15.2",
+  "chinese.hd-ym.2024.w1",
+  "chinese.xc-em.2022.q22",
+  "chinese.xc-em.2024.q15.1",
+  "chinese.xc-em.2024.q15.2",
+  "chinese.xc-em.2024.q15.3",
+  "chinese.xc-ym.2024.w1",
+  "chinese.xc-qm.2018.w1",
+  "chinese.hd-em.2023.w1",
+  "chinese.hd-qm.2025.q21",
+  "chinese.hd-em.2023.q16.1",
+  "chinese.hd-em.2023.q16.2",
+  "chinese.xc-ym.2025.q15.1",
+  "chinese.xc-ym.2025.q15.2",
+  "chinese.xc-ym.2016.w1",
+  "chinese.xc-qm.2024.w1",
+  "chinese.hd-qm.2022.w1",
+  "chinese.xc-em.2023.q15.1",
+  "chinese.xc-em.2023.q15.2",
+  "chinese.xc-qm.2019.q17.1",
+  "chinese.xc-qm.2019.q17.2",
+  "chinese.xc-qm.2019.q17.3",
+  "chinese.xc-qm.2019.q17.4",
+  "chinese.xc-qm.2019.q17.5",
+  "chinese.hd-ym.2020.w1",
+  "chinese.xc-em.2022.q21",
+  "chinese.hd-em.2018.w1",
+  "chinese.xc-qm.2024.q11.1",
+  "chinese.xc-qm.2024.q11.2",
+  "chinese.xc-qm.2024.q11.3",
+  "chinese.hd-em.2022.q23",
+  "chinese.xc-qm.2025.q21",
+  "chinese.xc-qm.2025.q22",
+  "chinese.hd-em.2016.w1",
+  "chinese.hd-qm.2017.w1",
+  "chinese.xc-qm.2025.q23",
+  "chinese.hd-em.2022.q21",
+  "chinese.hd-ym.2025.q22",
+  "chinese.xc-em.2025.q15.1",
+  "chinese.xc-em.2025.q15.2",
+  "chinese.hd-ym.2016.q14.1",
+  "chinese.hd-ym.2016.q14.2",
+  "chinese.xc-ym.2025.w1",
+  "chinese.hd-em.2025.w1",
+  "chinese.hd-ym.2024.q11.1",
+  "chinese.hd-ym.2024.q11.2",
+  "chinese.hd-em.2020.w1",
+  "chinese.hd-em.2025.q11.1",
+  "chinese.hd-em.2025.q11.2",
+  "chinese.hd-em.2025.q11.3",
+  "chinese.hd-em.2019.w1",
+  "chinese.xc-qm.2017.w1",
+  "chinese.hd-ym.2025.q21",
+  "chinese.xc-ym.2017.w1",
+  "chinese.hd-em.2024.w1",
+  "chinese.hd-ym.2022.q11.1",
+  "chinese.hd-ym.2022.q11.2",
+  "chinese.xc-ym.2024.q15.1",
+  "chinese.xc-ym.2024.q15.2",
+  "chinese.xc-ym.2024.q15.5",
+  "chinese.xc-ym.2024.q15.6",
+  "chinese.hd-ym.2025.q23",
+  "chinese.hd-ym.2023.q22",
+  "chinese.xc-qm.2023.q15.1",
+  "chinese.xc-qm.2023.q15.2",
+  "chinese.xc-ym.2020.w1",
+  "chinese.hd-qm.2023.q18.1",
+  "chinese.hd-qm.2023.q18.2",
+  "chinese.xc-ym.2022.q11.1",
+  "chinese.xc-ym.2022.q11.2",
+  "chinese.hd-em.2024.q15.1",
+  "chinese.hd-em.2024.q15.2",
+  "chinese.hd-qm.2025.q11.1",
+  "chinese.hd-qm.2025.q11.2",
+  "chinese.hd-qm.2025.q11.3",
+  "chinese.xc-ym.2023.q15.1",
+  "chinese.xc-ym.2023.q15.2",
+  "chinese.xc-ym.2025.q14.1",
+  "chinese.xc-ym.2019.q17.4",
+  "chinese.hd-qm.2023.q15.1",
+  "chinese.hd-ym.2018.q14.1",
+  "chinese.xc-ym.2020.q11",
+  "chinese.xc-em.2020.q11",
+  "chinese.hd-ym.2018.q18.3",
+  "chinese.xc-em.2024.q20.2",
+  "chinese.xc-em.2020.q18",
+  "chinese.xc-ym.2025.q13",
+  "chinese.xc-ym.2020.q14",
+  "chinese.hd-qm.2023.q13",
+  "chinese.xc-em.2017.q17.1",
+  "chinese.xc-qm.2016.q19",
+  "chinese.hd-qm.2019.q21",
+  "chinese.xc-qm.2024.q5",
+  "chinese.hd-em.2021.q20",
+  "chinese.hd-qm.2024.q10.1",
+  "chinese.hd-em.2021.q15",
+  "chinese.hd-ym.2018.q22",
+  "chinese.xc-qm.2024.q20.1",
+  "chinese.hd-qm.2021.q12.2",
+  "chinese.hd-ym.2020.q16",
+  "chinese.xc-ym.2016.q21",
+  "chinese.hd-em.2023.q21.1",
+  "chinese.xc-qm.2019.q13",
+  "chinese.xc-em.2016.q18",
+  "chinese.hd-qm.2016.q7",
+  "chinese.hd-em.2023.q7",
+  "chinese.xc-qm.2019.q3",
+  "chinese.xc-ym.2018.q9",
+  "chinese.hd-qm.2016.q18",
+  "chinese.hd-ym.2020.q18",
+  "chinese.hd-qm.2025.q16",
+  "chinese.xc-em.2019.q12",
+  "chinese.xc-em.2025.q4",
+  "chinese.hd-em.2024.q8",
+  "chinese.hd-qm.2022.q17",
+  "chinese.hd-em.2017.q15",
+  "chinese.hd-em.2024.q7",
+  "chinese.hd-em.2018.q11",
+  "chinese.hd-ym.2018.q12",
+  "chinese.xc-ym.2018.q13",
+  "chinese.hd-em.2021.q17",
+  "chinese.hd-qm.2016.q2",
+  "chinese.xc-em.2018.q7",
+  "chinese.xc-qm.2025.q15.3",
+  "chinese.hd-ym.2023.q20.1",
+  "chinese.xc-em.2022.q16",
+  "chinese.xc-qm.2020.q10",
+  "english.xc-qm.2024.w1",
+  "english.xc-qm.2022.w1",
+  "english.hd-qm.2017.w2",
+  "english.hd-em.2021.w1",
+  "english.xc-ym.2022.w1",
+  "english.xc-em.2020.w2",
+  "english.xc-em.2023.w1",
+  "english.xc-qm.2017.w1",
+  "english.hd-ym.2019.w1",
+  "english.hd-em.2017.w1",
+  "english.xc-em.2018.w1",
+  "english.hd-em.2018.w1",
+  "english.xc-qm.2018.w1",
+  "english.hd-ym.2022.w1",
+  "english.hd-qm.2022.w1",
+  "english.xc-qm.2023.w1",
+  "english.hd-qm.2021.w1",
+  "english.hd-ym.2023.w1",
+  "english.xc-em.2017.w2",
+  "english.hd-em.2024.w1",
+  "english.hd-ym.2024.w1",
+  "english.hd-ym.2018.w2",
+  "english.xc-em.2024.w1",
+  "english.xc-qm.2021.w1",
+  "english.xc-qm.2020.w2",
+  "english.xc-ym.2024.w1",
+  "english.hd-em.2025.w1",
+  "english.xc-ym.2016.w2",
+  "english.xc-em.2018.w2",
+  "english.hd-ym.2025.w1",
+  "english.hd-ym.2017.w2",
+  "english.hd-qm.2023.w1",
+  "english.hd-qm.2024.w1",
+  "english.hd-em.2019.w2",
+  "english.xc-ym.2021.w1",
+  "english.hd-qz-2024.w1",
+  "english.xc-qm.2016.w1",
+  "english.hd-em.2020.w1",
+  "english.hd-ym.2020.w1",
+  "english.xc-qm.2019.w1",
+  "english.xc-em.2017.w1",
+  "english.xc-ym.2016.w1",
+  "english.xc-qm.2020.w1",
+  "english.xc-ym.2020.w1",
+  "english.xc-em.2020.w1",
+  "english.xc-ym.2017.w1",
+  "english.hd-ym.2018.w1",
+  "english.hd-em.2016.w1",
+  "english.gkb.2016.languagecloz4",
+  "english.gkb.2015.languagecloz2",
+  "english.gkb.2018.languagecloz12",
+  "english.gkb.2022.languagecloz21",
+  "english.gkb.2020.languagecloz16",
+  "english.gkb.2017.languagecloz8",
+  "english.gkb.2017.languagecloz9",
+  "english.gkb.2020.languagecloz18",
+  "english.gkb.2014.languagecloz0",
+  "english.gkb.2016.languagecloz6",
+  "english.gkb.2019.languagecloz15",
+  "english.gkb.2021.languagecloz20",
+  "english.gkb.2018.languagecloz11",
+  "english.gkb.2019.languagecloz14",
+  "english.gkb.2014.languagecloz1",
+  "english.gkb.2016.languagecloz5",
+  "english.gkb.2018.languagecloz10",
+  "english.gkb.2020.languagecloz17",
+  "english.gkb.2022.languagecloz22",
+  "english.gkb.2017.languagecloz7",
+  "english.gkb.2016.languageerro7",
+  "english.gkb.2019.languageerro18",
+  "english.gkb.2017.languageerro12",
+  "english.gkb.2013.languageerro1",
+  "english.gkb.2020.languageerro21",
+  "english.gkb.2020.languageerro20",
+  "english.gkb.2022.languageerro25",
+  "english.gkb.2020.languageerro19",
+  "english.gkb.2017.languageerro11",
+  "english.gkb.2017.languageerro10",
+  "english.gkb.2015.languageerro5",
+  "english.gkb.2016.languageerro8",
+  "english.gkb.2014.languageerro4",
+  "english.gkb.2022.languageerro24",
+  "english.gkb.2015.languageerro6",
+  "english.gkb.2016.languageerro9",
+  "english.gkb.2013.languageerro2",
+  "english.gkb.2021.languageerro23",
+  "english.gkb.2019.languageerro16",
+  "english.gkb.2021.languageerro22",
+  "english.gkb.2012.languageerro0",
+  "english.gkb.2018.languageerro14",
+  "english.gkb.2018.languageerro13",
+  "english.gkb.2014.languageerro3",
+  "english.gkb.2019.languageerro17",
+  "english.hd-em.2024.q43",
+  "english.hd-ym.2024.q43",
+  "english.xc-em.2020.q43",
+  "english.xc-qm.2025.q32",
+  "english.hd-ym.2022.q30",
+  "english.hd-em.2024.q34",
+  "english.hd-em.2021.q35",
+  "english.xc-qm.2018.q69",
+  "english.hd-ym.2018.q51",
+  "english.hd-qm.2024.q29",
+  "english.xc-qm.2024.q37",
+  "english.hd-ym.2018.q44",
+  "english.xc-em.2025.q35",
+  "english.hd-ym.2025.q30",
+  "english.xc-ym.2021.q33",
+  "english.xc-em.2025.q29",
+  "english.xc-ym.2020.q46",
+  "english.hd-em.2018.q55",
+  "english.xc-qm.2023.q35",
+  "english.xc-qm.2021.q41",
+  "english.hd-em.2022.q31",
+  "english.xc-ym.2025.q35",
+  "english.xc-ym.2023.q28",
+  "english.hd-em.2020.q48",
+  "english.xc-qm.2016.q66",
+  "english.xc-qm.2023.q22",
+  "english.hd-ym.2018.q47",
+  "english.xc-ym.2021.q35",
+  "english.hd-qm.2024.q32",
+  "english.xc-ym.2024.q38",
+  "english.xc-qm.2025.q31",
+  "english.hd-qm.2019.q65",
+  "english.hd-ym.2024.q34",
+  "english.hd-qz-2024.q31",
+  "english.xc-qm.2018.q63",
+  "english.gkb.2020.readingcomp96",
+  "english.gkb.2022.clozetest24",
+  "english.gkb.2014.readingcomp38",
+  "english.gkb.2011.readingcomp12",
+  "english.gkb.2010.readingcomp0",
+  "english.xc-qm.2018.q1",
+  "english.xc-em.2016.q1",
+  "english.xc-qm.2018.q10",
+  "english.xc-qm.2022.q20",
+  "english.xc-qm.2016.q44",
+  "english.hd-em.2016.q16",
+  "english.hd-ym.2016.q4",
+  "english.xc-ym.2017.q19",
+  "english.hd-ym.2018.q19",
+  "english.xc-ym.2019.q15",
+  "english.xc-ym.2017.q13",
+  "english.xc-ym.2017.q12",
+  "english.xc-em.2016.q5",
+  "english.xc-ym.2017.q8",
+  "english.xc-qm.2018.q7",
+  "english.hd-ym.2019.q21",
+  "english.xc-em.2016.q14",
+  "english.hd-em.2022.q10",
+  "english.hd-ym.2016.q2",
+  "english.hd-ym.2020.q30",
+  "english.xc-qm.2023.q18",
+  "english.hd-em.2016.q15",
+  "english.xc-ym.2017.q3",
+  "english.xc-em.2018.q21",
+  "english.xc-ym.2017.q5",
+  "english.hd-ym.2024.q3",
+  "english.xc-qm.2018.q14",
+  "english.xc-ym.2017.q4",
+  "english.xc-qm.2018.q8",
+  "english.xc-em.2022.q12",
+  "english.xc-em.2016.q8",
+  "english.hd-ym.2017.q1",
+  "english.hd-em.2016.q52",
+  "english.xc-qm.2022.q12",
+  "english.xc-ym.2019.q13",
+  "english.hd-ym.2016.q8",
+  "english.hd-ym.2016.q14",
+  "english.hd-ym.2016.q17",
+  "english.xc-qm.2018.q6",
+  "english.xc-qm.2022.q14",
+  "english.xc-ym.2017.q11",
+  "english.xc-ym.2017.q7",
+  "english.hd-em.2016.q7",
+  "english.hd-ym.2016.q1",
+  "english.xc-ym.2017.q14",
+  "english.hd-qm.2018.q19",
+  "english.hd-ym.2020.q27",
+  "english.xc-qm.2018.q40",
+  "english.xc-em.2016.q12",
+  "english.hd-qz-2024.q20",
+  "english.hd-em.2016.q14",
+  "english.hd-em.2017.q20",
+  "english.hd-em.2023.q10",
+  "english.xc-em.2018.q20",
+  "english.xc-qm.2018.q15",
+  "english.xc-ym.2017.q6",
+  "english.xc-qm.2018.q2",
+  "english.hd-ym.2016.q6",
+  "english.hd-ym.2016.q13",
+  "english.xc-qm.2018.q3",
+  "english.hd-ym.2016.q10",
+  "english.xc-ym.2017.q9",
+  "english.hd-em.2016.q8",
+  "english.xc-ym.2017.q10",
+  "english.xc-em.2016.q9",
+  "english.hd-ym.2018.q31",
+  "english.xc-ym.2017.q18"
+ ],
+ "why": {
+  "math.xc-em.2021.q20.1": [
+   "score>=10"
+  ],
+  "math.xc-em.2021.q20.2": [
+   "score>=10"
+  ],
+  "math.xc-em.2021.q20.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-ym.2023.q21.1": [
+   "score>=10"
+  ],
+  "math.xc-ym.2023.q21.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-ym.2023.q21.3": [
+   "score>=10"
+  ],
+  "math.xc-em.2025.q21.1": [
+   "score>=10"
+  ],
+  "math.xc-em.2025.q21.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-em.2025.q21.3": [
+   "score>=10"
+  ],
+  "math.xc-ym.2020.q20.1": [
+   "score>=10"
+  ],
+  "math.xc-ym.2020.q20.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-ym.2021.q19.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-ym.2025.q21.1": [
+   "score>=10"
+  ],
+  "math.hd-ym.2025.q21.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-ym.2025.q21.3": [
+   "score>=10"
+  ],
+  "math.hd-qm.2022.q18.1": [
+   "score>=10"
+  ],
+  "math.hd-qm.2022.q18.2": [
+   "score>=10"
+  ],
+  "math.hd-qm.2022.q18.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-ym.2019-li.q16.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-ym.2019-li.q16.2": [
+   "score>=10"
+  ],
+  "math.xc-ym.2019-li.q16.3": [
+   "score>=10"
+  ],
+  "math.xc-em.2017-li.q16.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-em.2017-li.q16.3": [
+   "score>=10"
+  ],
+  "math.xc-ym.2017-li.q19.1": [
+   "score>=10"
+  ],
+  "math.xc-ym.2017-li.q19.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-ym.2020.q19.1": [
+   "score>=10"
+  ],
+  "math.xc-ym.2020.q19.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-qm.2018-li.q19.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-qm.2018-li.q19.2": [
+   "score>=10"
+  ],
+  "math.hd-qm.2018-li.q19.3": [
+   "score>=10"
+  ],
+  "math.hd-ym.2016-li.q17.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-ym.2016-li.q17.2": [
+   "score>=10"
+  ],
+  "math.hd-ym.2016-li.q17.3": [
+   "score>=10"
+  ],
+  "math.xc-qm.2021.q18.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-qm.2021.q18.2": [
+   "score>=10"
+  ],
+  "math.xc-qm.2021.q18.3": [
+   "score>=10"
+  ],
+  "math.xc-ym.2022.q17.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-ym.2022.q17.2": [
+   "score>=10"
+  ],
+  "math.hd-ym.2021.q18.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-ym.2021.q18.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-ym.2021.q18.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-ym.2016-li.q17.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-ym.2016-li.q17.2": [
+   "score>=10"
+  ],
+  "math.xc-ym.2016-li.q17.3": [
+   "score>=10"
+  ],
+  "math.xc-ym.2017-li.q16.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-ym.2019-li.q17.1": [
+   "score>=10"
+  ],
+  "math.hd-ym.2019-li.q17.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-ym.2019-li.q17.3": [
+   "score>=10"
+  ],
+  "math.hd-em.2020.q20.1": [
+   "score>=10"
+  ],
+  "math.hd-em.2020.q20.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-ym.2020.q16.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-ym.2020.q16.2": [
+   "score>=10"
+  ],
+  "math.hd-em.2021.q21.1": [
+   "score>=10"
+  ],
+  "math.hd-em.2021.q21.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-em.2021.q21.3": [
+   "score>=10"
+  ],
+  "math.hd-em.2024.q17.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-em.2024.q17.2": [
+   "score>=10"
+  ],
+  "math.hd-ym.2024.q17.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-qm.2023.q17.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-em.2019-li.q17.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-em.2019-li.q17.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-em.2019-li.q17.3": [
+   "score>=10"
+  ],
+  "math.hd-em.2018-li.q17.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-em.2018-li.q17.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-em.2018-li.q17.3": [
+   "score>=10"
+  ],
+  "math.hd-em.2019-li.q19.1": [
+   "score>=10"
+  ],
+  "math.hd-em.2019-li.q19.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-em.2020.q16.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-em.2020.q16.2": [
+   "score>=10"
+  ],
+  "math.hd-em.2023.q18.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-em.2017-li.q19.1": [
+   "score>=10"
+  ],
+  "math.xc-em.2017-li.q19.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-qm.2018-li.q16.1": [
+   "score>=10"
+  ],
+  "math.hd-qm.2018-li.q16.2": [
+   "score>=10"
+  ],
+  "math.hd-qm.2018-li.q16.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-ym.2016-li.q20.1": [
+   "score>=10"
+  ],
+  "math.xc-ym.2016-li.q20.2": [
+   "score>=10"
+  ],
+  "math.xc-ym.2016-li.q20.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-ym.2016-li.q20.1": [
+   "score>=10"
+  ],
+  "math.hd-ym.2016-li.q20.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-em.2021.q16.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-em.2021.q16.2": [
+   "score>=10"
+  ],
+  "math.hd-ym.2025.q16.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.hd-ym.2016-li.q15.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-em.2017-li.q20.1": [
+   "score>=10"
+  ],
+  "math.xc-em.2017-li.q20.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-em.2017-li.q20.3": [
+   "score>=10"
+  ],
+  "math.xc-em.2017-li.q17.1": [
+   "score>=10"
+  ],
+  "math.xc-em.2017-li.q17.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-em.2017-li.q17.3": [
+   "score>=10"
+  ],
+  "math.xc-ym.2019-li.q20.1": [
+   "score>=10"
+  ],
+  "math.xc-ym.2019-li.q20.2": [
+   "score>=10"
+  ],
+  "math.xc-ym.2019-li.q20.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.gkb.2016.iiopenendedq47": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.gkb.2022.iiopenendedq121": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.gkb.2019.iopenendedqu75": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "math.xc-em.2023.q20.1": [
+   "score>=10"
+  ],
+  "math.xc-em.2023.q20.2": [
+   "score>=10"
+  ],
+  "math.hd-ym.2022.q20.1": [
+   "score>=10"
+  ],
+  "math.hd-ym.2022.q20.2": [
+   "score>=10"
+  ],
+  "math.xc-em.2025.q19.1": [
+   "score>=10"
+  ],
+  "math.xc-em.2025.q19.2": [
+   "score>=10"
+  ],
+  "math.hd-em.2024.q20.2": [
+   "score>=10"
+  ],
+  "math.hd-ym.2025.q20.2": [
+   "score>=10"
+  ],
+  "math.xc-qm.2022.q19.1": [
+   "score>=10"
+  ],
+  "math.xc-qm.2022.q19.2": [
+   "score>=10"
+  ],
+  "math.xc-qm.2022.q19.3": [
+   "score>=10"
+  ],
+  "math.xc-ym.2022.q20.2": [
+   "score>=10"
+  ],
+  "math.xc-qm.2021.q19.1": [
+   "score>=10"
+  ],
+  "math.xc-qm.2021.q19.2": [
+   "score>=10"
+  ],
+  "math.xc-ym.2022.q19.1": [
+   "score>=10"
+  ],
+  "math.xc-ym.2022.q19.2": [
+   "score>=10"
+  ],
+  "math.xc-em.2021.q21.1": [
+   "score>=10"
+  ],
+  "math.xc-em.2021.q21.2": [
+   "score>=10"
+  ],
+  "math.xc-em.2021.q21.3": [
+   "score>=10"
+  ],
+  "math.xc-ym.2023.q19.1": [
+   "score>=10"
+  ],
+  "math.xc-ym.2023.q19.2": [
+   "score>=10"
+  ],
+  "math.xc-ym.2023.q19.3": [
+   "score>=10"
+  ],
+  "math.hd-ym.2024.q20.1": [
+   "score>=10"
+  ],
+  "math.hd-ym.2024.q20.2": [
+   "score>=10"
+  ],
+  "math.hd-qm.2023.q20.1": [
+   "score>=10"
+  ],
+  "math.hd-qm.2023.q20.2": [
+   "score>=10"
+  ],
+  "math.xc-em.2022.q20.1": [
+   "score>=10"
+  ],
+  "math.xc-ym.2024.q19.1": [
+   "score>=10"
+  ],
+  "math.xc-ym.2024.q19.2": [
+   "score>=10"
+  ],
+  "math.hd-ym.2024.q19.1": [
+   "score>=10"
+  ],
+  "math.hd-ym.2024.q19.2": [
+   "score>=10"
+  ],
+  "math.hd-qm.2024.q19.1": [
+   "score>=10"
+  ],
+  "math.xc-qm.2022.q20.1": [
+   "score>=10"
+  ],
+  "math.xc-qm.2022.q20.2": [
+   "score>=10"
+  ],
+  "math.xc-ym.2023.q20.1": [
+   "score>=10"
+  ],
+  "math.xc-ym.2023.q20.2": [
+   "score>=10"
+  ],
+  "math.hd-qm.2025.q19.1": [
+   "score>=10"
+  ],
+  "math.xc-em.2024.q19.1": [
+   "score>=10"
+  ],
+  "math.xc-em.2024.q19.2": [
+   "score>=10"
+  ],
+  "math.xc-em.2024.q19.3": [
+   "score>=10"
+  ],
+  "math.hd-ym.2025.q19.1": [
+   "score>=10"
+  ],
+  "math.hd-ym.2025.q19.2": [
+   "score>=10"
+  ],
+  "math.xc-em.2023.q19.1": [
+   "score>=10"
+  ],
+  "math.xc-em.2023.q19.2": [
+   "score>=10"
+  ],
+  "math.xc-ym.2021.q19.2": [
+   "score>=10"
+  ],
+  "math.xc-ym.2021.q19.3": [
+   "score>=10"
+  ],
+  "math.hd-qm.2024.q21.3": [
+   "score>=10"
+  ],
+  "math.xc-ym.2021.q21.1": [
+   "score>=10"
+  ],
+  "math.xc-ym.2021.q21.2": [
+   "score>=10"
+  ],
+  "math.xc-ym.2021.q21.3": [
+   "score>=10"
+  ],
+  "math.hd-em.2020.q19.1": [
+   "score>=10"
+  ],
+  "math.hd-em.2020.q19.2": [
+   "score>=10"
+  ],
+  "math.xc-ym.2021.q20.2": [
+   "score>=10"
+  ],
+  "math.xc-em.2022.q19.1": [
+   "score>=10"
+  ],
+  "math.xc-ym.2025.q19.1": [
+   "score>=10"
+  ],
+  "math.xc-ym.2025.q19.2": [
+   "score>=10"
+  ],
+  "math.hd-qm.2024.q20.2": [
+   "score>=10"
+  ],
+  "math.hd-ym.2024.q21.2": [
+   "score>=10"
+  ],
+  "math.hd-ym.2024.q21.3": [
+   "score>=10"
+  ],
+  "math.xc-ym.2024.q20.1": [
+   "score>=10"
+  ],
+  "math.xc-ym.2024.q20.2": [
+   "score>=10"
+  ],
+  "math.xc-ym.2024.q20.3": [
+   "score>=10"
+  ],
+  "math.hd-ym.2022.q19.1": [
+   "score>=10"
+  ],
+  "math.hd-ym.2022.q19.2": [
+   "score>=10"
+  ],
+  "math.hd-ym.2022.q19.3": [
+   "score>=10"
+  ],
+  "math.hd-em.2023.q20.1": [
+   "score>=10"
+  ],
+  "math.xc-qm.2021.q20.1": [
+   "score>=10"
+  ],
+  "math.xc-qm.2021.q20.2": [
+   "score>=10"
+  ],
+  "math.hd-em.2021.q20.1": [
+   "score>=10"
+  ],
+  "math.hd-em.2021.q20.2": [
+   "score>=10"
+  ],
+  "math.hd-em.2021.q20.3": [
+   "score>=10"
+  ],
+  "math.xc-em.2025.q20.1": [
+   "score>=10"
+  ],
+  "math.xc-em.2025.q20.2": [
+   "score>=10"
+  ],
+  "math.xc-em.2025.q20.3": [
+   "score>=10"
+  ],
+  "math.xc-qm.2024.q21.1": [
+   "score>=10"
+  ],
+  "math.xc-qm.2024.q21.2": [
+   "score>=10"
+  ],
+  "math.xc-qm.2024.q21.3": [
+   "score>=10"
+  ],
+  "math.xc-ym.2022.q21.2": [
+   "score>=10"
+  ],
+  "math.hd-qm.2023.q21.1": [
+   "score>=10"
+  ],
+  "math.hd-qm.2023.q21.2": [
+   "score>=10"
+  ],
+  "math.hd-qm.2023.q21.3": [
+   "score>=10"
+  ],
+  "math.xc-ym.2025.q21.1": [
+   "score>=10"
+  ],
+  "math.xc-ym.2025.q21.2": [
+   "score>=10"
+  ],
+  "math.xc-ym.2025.q21.3": [
+   "score>=10"
+  ],
+  "math.xc-em.2023.q21.2": [
+   "score>=10"
+  ],
+  "math.xc-em.2023.q21.3": [
+   "score>=10"
+  ],
+  "math.xc-em.2021.q19.1": [
+   "score>=10"
+  ],
+  "math.xc-em.2021.q19.2": [
+   "score>=10"
+  ],
+  "math.xc-qm.2024.q19.1": [
+   "score>=10"
+  ],
+  "math.xc-qm.2024.q19.2": [
+   "score>=10"
+  ],
+  "math.xc-ym.2025.q20.1": [
+   "score>=10"
+  ],
+  "math.xc-ym.2025.q20.2": [
+   "score>=10"
+  ],
+  "math.xc-ym.2025.q20.3": [
+   "score>=10"
+  ],
+  "math.hd-em.2024.q19.1": [
+   "score>=10"
+  ],
+  "math.hd-em.2024.q19.2": [
+   "score>=10"
+  ],
+  "math.xc-em.2024.q20.1": [
+   "score>=10"
+  ],
+  "math.xc-em.2024.q20.2": [
+   "score>=10"
+  ],
+  "math.hd-em.2025.q21.1": [
+   "score>=10"
+  ],
+  "math.xc-em.2020.q19.1": [
+   "score>=10"
+  ],
+  "math.xc-em.2020.q19.3": [
+   "score>=10"
+  ],
+  "math.hd-em.2025.q20.1": [
+   "score>=10"
+  ],
+  "math.hd-em.2025.q20.2": [
+   "score>=10"
+  ],
+  "math.hd-qm.2025.q20.1": [
+   "score>=10"
+  ],
+  "math.xc-qm.2023.q19.1": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2017.q23.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "physics.xc-ym.2019.q23.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "physics.xc-ym.2019.q23.2": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2019.q23.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "physics.hd-em.2016.q21.2": [
+   "score>=10"
+  ],
+  "physics.hd-em.2016.q21.3": [
+   "score>=10"
+  ],
+  "physics.hd-em.2016.q21.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "physics.hd-em.2016.q21.5": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "physics.hd-em.2016.q21.6": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "physics.xc-ym.2016.q21.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "physics.xc-ym.2016.q21.2": [
+   "score>=10"
+  ],
+  "physics.xc-em.2017.q21.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "physics.xc-em.2017.q21.2": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2017.q21.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "physics.hd-ym.2017.q22.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "physics.hd-ym.2017.q22.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "physics.hd-ym.2017.q22.3": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2019.q22.1": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2019.q22.2": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2019.q22.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "physics.xc-qm.2019.q21.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "physics.hd-qm.2021.q12.1": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2021.q12.3": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2021.q12.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "physics.hd-qm.2021.q12.5": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2022.q12.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "physics.hd-qm.2022.q12.2": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2022.q12.3": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2022.q12.4": [
+   "score>=10"
+  ],
+  "physics.xc-qm.2023.q20.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "physics.hd-em.2022.q16.1": [
+   "score>=10"
+  ],
+  "physics.hd-em.2022.q16.2": [
+   "score>=10"
+  ],
+  "physics.hd-em.2022.q16.3": [
+   "score>=10"
+  ],
+  "physics.hd-em.2022.q16.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "physics.hd-em.2022.q16.5": [
+   "score>=10"
+  ],
+  "physics.xc-em.2023.q19.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "physics.xc-em.2023.q19.2": [
+   "score>=10"
+  ],
+  "physics.gkb.2020.openendedque43": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "physics.hd-ym.2019.q24.1": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2019.q24.2": [
+   "score>=10"
+  ],
+  "physics.hd-em.2019.q24.1": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2016.q24.1": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2016.q24.2": [
+   "score>=10"
+  ],
+  "physics.hd-em.2017.q24.1": [
+   "score>=10"
+  ],
+  "physics.hd-em.2017.q24.2": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2019.q24.3": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2017.q24.1": [
+   "score>=10"
+  ],
+  "physics.xc-em.2018.q24.1": [
+   "score>=10"
+  ],
+  "physics.xc-em.2018.q24.2": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2018.q24.1": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2018.q24.3": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2016.q24.1": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2016.q24.2": [
+   "score>=10"
+  ],
+  "physics.gkb.2017.openendedque29": [
+   "score>=10"
+  ],
+  "physics.xc-em.2017.q24.1": [
+   "score>=10"
+  ],
+  "physics.xc-em.2017.q24.3": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2016.q21.1": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2016.q21.2": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2017.q23.1": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2017.q23.2": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2017.q23.3": [
+   "score>=10"
+  ],
+  "physics.hd-em.2017.q23.1": [
+   "score>=10"
+  ],
+  "physics.hd-em.2017.q23.2": [
+   "score>=10"
+  ],
+  "physics.xc-em.2018.q23.1": [
+   "score>=10"
+  ],
+  "physics.xc-em.2018.q23.2": [
+   "score>=10"
+  ],
+  "physics.xc-em.2018.q23.3": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2018.q23.1": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2018.q23.2": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2018.q23.3": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2019.q21.1": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2019.q21.2": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2016.q23.1": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2016.q23.2": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2019.q21.1": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2019.q21.2": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2019.q21.3": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2019.q21.4": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2019.q21.5": [
+   "score>=10"
+  ],
+  "physics.hd-em.2017.q21.1": [
+   "score>=10"
+  ],
+  "physics.hd-em.2019.q23.2": [
+   "score>=10"
+  ],
+  "physics.hd-em.2019.q23.3": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2016.q23.1": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2016.q23.2": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2016.q23.3": [
+   "score>=10"
+  ],
+  "physics.hd-em.2016.q23.1": [
+   "score>=10"
+  ],
+  "physics.hd-em.2016.q23.2": [
+   "score>=10"
+  ],
+  "physics.hd-em.2016.q23.3": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2017.q21.1": [
+   "score>=10"
+  ],
+  "physics.xc-em.2017.q23.1": [
+   "score>=10"
+  ],
+  "physics.xc-em.2017.q23.2": [
+   "score>=10"
+  ],
+  "physics.gkb.2010.openendedque0": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2019.q23.1": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2019.q23.3": [
+   "score>=10"
+  ],
+  "physics.xc-em.2018.q22.1": [
+   "score>=10"
+  ],
+  "physics.xc-em.2018.q22.2": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2016.q22.1": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2016.q22.2": [
+   "score>=10"
+  ],
+  "physics.hd-em.2017.q22.1": [
+   "score>=10"
+  ],
+  "physics.hd-em.2017.q22.2": [
+   "score>=10"
+  ],
+  "physics.hd-em.2017.q22.3": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2019.q22.1": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2019.q22.2": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2019.q22.3": [
+   "score>=10"
+  ],
+  "physics.xc-em.2017.q22.1": [
+   "score>=10"
+  ],
+  "physics.xc-em.2017.q22.2": [
+   "score>=10"
+  ],
+  "physics.xc-em.2017.q22.3": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2016.q22.1": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2016.q22.2": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2016.q22.3": [
+   "score>=10"
+  ],
+  "physics.hd-em.2019.q22.1": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2017.q22.1": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2017.q22.2": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2017.q22.3": [
+   "score>=10"
+  ],
+  "physics.hd-em.2016.q22.1": [
+   "score>=10"
+  ],
+  "physics.hd-em.2016.q22.2": [
+   "score>=10"
+  ],
+  "physics.hd-em.2016.q22.3": [
+   "score>=10"
+  ],
+  "physics.gkb.2015.openendedque17": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2018.q22.1": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2018.q22.2": [
+   "score>=10"
+  ],
+  "physics.gkb.2010.openendedque1": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2021.q20.1": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2021.q20.2": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2021.q20.3": [
+   "score>=10"
+  ],
+  "physics.xc-em.2024.q20.1": [
+   "score>=10"
+  ],
+  "physics.xc-em.2024.q20.2": [
+   "score>=10"
+  ],
+  "physics.hd-em.2021.q20.2": [
+   "score>=10"
+  ],
+  "physics.hd-em.2021.q20.4": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2025.q20.3": [
+   "score>=10"
+  ],
+  "physics.hd-em.2023.q20.2": [
+   "score>=10"
+  ],
+  "physics.hd-em.2023.q20.3": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2024.q20.1": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2024.q20.2": [
+   "score>=10"
+  ],
+  "physics.hd-em.2022.q20.1": [
+   "score>=10"
+  ],
+  "physics.hd-em.2022.q20.2": [
+   "score>=10"
+  ],
+  "physics.xc-qm.2024.q16.1": [
+   "score>=10"
+  ],
+  "physics.xc-qm.2024.q16.2": [
+   "score>=10"
+  ],
+  "physics.xc-qm.2024.q16.4": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2019.q18.1": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2019.q18.2": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2021.q20.2": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2023.q18.1": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2023.q18.2": [
+   "score>=10"
+  ],
+  "physics.xc-em.2020.q20.1": [
+   "score>=10"
+  ],
+  "physics.xc-em.2020.q20.2": [
+   "score>=10"
+  ],
+  "physics.xc-em.2020.q20.3": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2020.q18.1": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2020.q18.2": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2022.q18.1": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2022.q18.2": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2021.q18.1": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2021.q18.2": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2020.q20.2": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2022.q20.1": [
+   "score>=10"
+  ],
+  "physics.hd-em.2021.q16.5": [
+   "score>=10"
+  ],
+  "physics.xc-qm.2016.q21.1": [
+   "score>=10"
+  ],
+  "physics.xc-qm.2016.q21.3": [
+   "score>=10"
+  ],
+  "physics.xc-em.2025.q20.1": [
+   "score>=10"
+  ],
+  "physics.xc-em.2025.q20.2": [
+   "score>=10"
+  ],
+  "physics.hd-em.2024.q20.1": [
+   "score>=10"
+  ],
+  "physics.hd-em.2024.q20.2": [
+   "score>=10"
+  ],
+  "physics.hd-em.2024.q20.3": [
+   "score>=10"
+  ],
+  "physics.xc-qm.2019.q20.1": [
+   "score>=10"
+  ],
+  "physics.xc-em.2023.q20.1": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2025.q20.1": [
+   "score>=10"
+  ],
+  "physics.xc-qm.2024.q20.2": [
+   "score>=10"
+  ],
+  "physics.gkb.2014.openendedque11": [
+   "score>=10"
+  ],
+  "physics.gkb.2021.openendedque44": [
+   "score>=10"
+  ],
+  "physics.gkb.2019.openendedque36": [
+   "score>=10"
+  ],
+  "physics.gkb.2020.openendedque39": [
+   "score>=10"
+  ],
+  "physics.gkb.2018.openendedque32": [
+   "score>=10"
+  ],
+  "physics.gkb.2017.openendedque28": [
+   "score>=10"
+  ],
+  "physics.xc-qm.2016.q19.1": [
+   "score>=10"
+  ],
+  "physics.xc-qm.2016.q19.2": [
+   "score>=10"
+  ],
+  "physics.xc-qm.2016.q19.3": [
+   "score>=10"
+  ],
+  "physics.xc-qm.2016.q20.2": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2020.q16.3": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2020.q16.4": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2020.q12.1": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2022.q19.1": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2022.q19.2": [
+   "score>=10"
+  ],
+  "physics.xc-em.2020.q19.1": [
+   "score>=10"
+  ],
+  "physics.xc-em.2020.q19.2": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2017.q17.1": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2017.q17.2": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2019.q17.1": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2019.q17.2": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2020.q19.1": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2020.q19.2": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2023.q16.2": [
+   "score>=10"
+  ],
+  "physics.hd-em.2021.q19.1": [
+   "score>=10"
+  ],
+  "physics.hd-em.2021.q19.2": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2025.q19.1": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2025.q19.2": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2021.q19.1": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2025.q19.1": [
+   "score>=10"
+  ],
+  "physics.xc-ym.2025.q19.2": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2017.q18.1": [
+   "score>=10"
+  ],
+  "physics.hd-qm.2017.q18.2": [
+   "score>=10"
+  ],
+  "physics.hd-ym.2023.q19.2": [
+   "score>=10"
+  ],
+  "physics.xc-qm.2024.q19.2": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2017.q25.1": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2017.q25.2": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2017.q25.3": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2017.q25.4": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2017.q25.6": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2017.q25.7": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-ym.2024.q19.1": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2024.q19.8": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.xc-em.2017.q8.5": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-em.2019.q28.1": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2019.q28.2": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2019.q28.3": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2019.q28.4": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2019.q28.5": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2019.q28.7": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-ym.2016.q28.1": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2016.q28.2": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2016.q28.3": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2016.q28.4": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2016.q28.5": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.gkb.2010.openendedque0": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.xc-em.2017.q11.1": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2017.q11.2": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2017.q11.4": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2017.q11.5": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.xc-em.2017.q11.6": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2017.q15.1": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2017.q15.2": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2017.q15.3": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2017.q15.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-qm.2017.q15.5": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2017.q15.6": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2017.q15.7": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2017.q15.8": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2022.q17.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.xc-em.2022.q17.2": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2022.q17.3": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2022.q17.5": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2022.q17.6": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2022.q17.7": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2020.q19.2": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2020.q19.3": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2020.q19.4": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2020.q19.5": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2020.q19.7": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-em.2017.q26.2": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2017.q26.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-em.2017.q26.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-qm.2024.q19.1": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2024.q19.2": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2024.q19.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-qm.2024.q19.5": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2024.q19.7": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2017.q9.1": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2017.q9.2": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2017.q9.3": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2017.q9.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.gkb.2016.openendedque6": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.gkb.2018.openendedque8": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.xc-em.2018.q25.1": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2018.q25.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.xc-em.2018.q25.3": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2018.q25.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.xc-em.2018.q25.5": [
+   "score>=10"
+  ],
+  "chemtry.xc-qm.2017.q22.1": [
+   "score>=10"
+  ],
+  "chemtry.xc-qm.2017.q22.2": [
+   "score>=10"
+  ],
+  "chemtry.xc-qm.2017.q22.3": [
+   "score>=10"
+  ],
+  "chemtry.xc-qm.2017.q22.4": [
+   "score>=10"
+  ],
+  "chemtry.xc-qm.2017.q22.5": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.xc-qm.2017.q22.6": [
+   "score>=10"
+  ],
+  "chemtry.xc-qm.2017.q22.7": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.xc-ym.2019.q26.1": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2019.q26.2": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2019.q26.3": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2019.q26.4": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2019.q26.5": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-em.2020.q17.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-em.2020.q17.3": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2020.q17.5": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2020.q17.6": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-em.2020.q17.7": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2024.q16.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-qm.2021.q18.1": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2021.q18.2": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2021.q18.3": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2021.q18.4": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2021.q18.5": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2021.q18.6": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2021.q18.7": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-qm.2019.q15.1": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2019.q15.3": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2019.q15.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-qm.2016.q15.1": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2016.q15.2": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2016.q15.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-qm.2016.q15.5": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-qm.2016.q15.6": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2021.q19.1": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2021.q19.2": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2021.q19.3": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2021.q19.4": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2021.q19.5": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2021.q19.6": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-em.2022.q19.1": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2022.q19.2": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2022.q19.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-em.2022.q19.4": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2022.q19.5": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-em.2022.q19.6": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2025.q19.1": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2025.q19.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-ym.2025.q19.5": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.xc-qm.2017.q21.1": [
+   "score>=10"
+  ],
+  "chemtry.xc-qm.2017.q21.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.xc-qm.2017.q21.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.xc-qm.2017.q21.4": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2016.q27.2": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2016.q27.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-em.2024.q17.1": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2024.q17.2": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2024.q17.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-em.2024.q17.5": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2024.q17.7": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2023.q17.2": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2023.q17.3": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2023.q17.4": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2023.q17.6": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.xc-ym.2021.q17.1": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2021.q17.2": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2021.q17.3": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2021.q17.5": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2021.q17.6": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.xc-ym.2021.q17.7": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2021.q19.1": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2021.q19.2": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2021.q19.3": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2021.q19.4": [
+   "score>=10"
+  ],
+  "chemtry.hd-qm.2021.q19.5": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-qm.2021.q19.6": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2025.q18.1": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2025.q18.5": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2025.q18.6": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-ym.2025.q17.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-ym.2025.q17.3": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2025.q17.4": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2025.q17.5": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-em.2024.q16.1": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2024.q16.2": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2024.q16.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-em.2024.q16.6": [
+   "score>=10"
+  ],
+  "chemtry.xc-qm.2024.q16.1": [
+   "score>=10"
+  ],
+  "chemtry.xc-qm.2024.q16.2": [
+   "score>=10"
+  ],
+  "chemtry.xc-qm.2024.q16.3": [
+   "score>=10"
+  ],
+  "chemtry.xc-qm.2024.q16.5": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-em.2022.q17.1": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2022.q17.2": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2022.q17.3": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2022.q17.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.hd-em.2022.q17.5": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2022.q17.6": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.xc-ym.2021.q15.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chemtry.xc-ym.2017.q26.1": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2017.q26.2": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2017.q26.3": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2017.q26.4": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2017.q26.5": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2017.q26.6": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2019.q8.1": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2019.q8.2": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2019.q8.3": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2019.q8.4": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2019.q8.6": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2019.q8.7": [
+   "score>=10"
+  ],
+  "chemtry.xc-em.2019.q8.8": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2019.q25.1": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2019.q25.2": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2019.q25.3": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2019.q25.4": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2019.q25.5": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2019.q25.6": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2019.q25.7": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2019.q25.8": [
+   "score>=10"
+  ],
+  "chemtry.xc-ym.2019.q25.9": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2016.q25.1": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2016.q25.3": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2016.q25.6": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2016.q25.7": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2019.q25.1": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2019.q25.2": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2019.q25.3": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2019.q25.4": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2019.q25.5": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2019.q25.6": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2019.q25.7": [
+   "score>=10"
+  ],
+  "chemtry.hd-ym.2019.q25.8": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2017.q25.3": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2017.q25.6": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2017.q25.7": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2018.q25.1": [
+   "score>=10"
+  ],
+  "chemtry.hd-em.2018.q25.5": [
+   "score>=10"
+  ],
+  "biology.xc-em.2016.q30.1": [
+   "score>=10"
+  ],
+  "biology.xc-em.2016.q30.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-em.2017.q29.1": [
+   "score>=10"
+  ],
+  "biology.hd-em.2017.q29.2": [
+   "score>=10"
+  ],
+  "biology.hd-em.2017.q29.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-em.2017.q29.4": [
+   "score>=10"
+  ],
+  "biology.hd-em.2016.q30.1": [
+   "score>=10"
+  ],
+  "biology.hd-em.2016.q30.2": [
+   "score>=10"
+  ],
+  "biology.hd-em.2016.q30.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-em.2016.q30.4": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2018.q30.1": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2018.q30.2": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2018.q30.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-ym.2018.q30.4": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2018.q30.1": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2018.q30.2": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2018.q30.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-ym.2018.q30.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-ym.2018.q30.5": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2019.q29.1": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2019.q29.2": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2019.q29.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-ym.2019.q29.4": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2017.q29.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-ym.2017.q29.2": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2017.q29.3": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2019.q31.1": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2019.q31.2": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2019.q31.3": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2019.q31.4": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2019.q31.5": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-ym.2019.q31.6": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2019.q29.1": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2019.q29.2": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2019.q29.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-ym.2019.q29.4": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2019.q29.5": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2019.q31.1": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2019.q31.2": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2019.q31.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-em.2019.q31.1": [
+   "score>=10"
+  ],
+  "biology.xc-em.2019.q31.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-em.2019.q31.3": [
+   "score>=10"
+  ],
+  "biology.xc-em.2019.q31.4": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2018.q31.1": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2018.q31.2": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2018.q31.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-ym.2018.q31.4": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2017.q31.2": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2017.q31.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-ym.2017.q31.4": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2017.q31.5": [
+   "score>=10"
+  ],
+  "biology.hd-em.2016.q29.1": [
+   "score>=10"
+  ],
+  "biology.hd-em.2016.q29.2": [
+   "score>=10"
+  ],
+  "biology.hd-em.2016.q29.3": [
+   "score>=10"
+  ],
+  "biology.hd-em.2016.q29.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-em.2016.q29.5": [
+   "score>=10"
+  ],
+  "biology.hd-em.2016.q31.1": [
+   "score>=10"
+  ],
+  "biology.hd-em.2016.q31.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-em.2016.q31.3": [
+   "score>=10"
+  ],
+  "biology.xc-em.2018.q29.1": [
+   "score>=10"
+  ],
+  "biology.xc-em.2018.q29.2": [
+   "score>=10"
+  ],
+  "biology.xc-em.2018.q29.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-ym.2016.q31.1": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2016.q31.2": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2016.q31.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-em.2019.q29.3": [
+   "score>=10"
+  ],
+  "biology.hd-em.2019.q29.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-ym.2018.q29.1": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2018.q29.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-ym.2018.q29.3": [
+   "score>=10"
+  ],
+  "biology.gkb.2021.openendedque106": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-em.2020.q20.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-em.2020.q20.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-em.2020.q20.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-ym.2020.q19.1": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2020.q19.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-ym.2020.q19.3": [
+   "score>=10"
+  ],
+  "biology.xc-em.2018.q31.1": [
+   "score>=10"
+  ],
+  "biology.xc-em.2018.q31.2": [
+   "score>=10"
+  ],
+  "biology.xc-em.2018.q31.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-em.2018.q31.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-ym.2025.q21.1": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2025.q21.3": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2025.q21.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-em.2020.q18.1": [
+   "score>=10"
+  ],
+  "biology.xc-em.2020.q18.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-em.2020.q18.3": [
+   "score>=10"
+  ],
+  "biology.xc-em.2020.q18.4": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2021.q19.1": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2021.q19.2": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2021.q19.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-ym.2021.q19.4": [
+   "score>=10"
+  ],
+  "biology.xc-em.2024.q21.1": [
+   "score>=10"
+  ],
+  "biology.xc-em.2024.q21.2": [
+   "score>=10"
+  ],
+  "biology.xc-em.2024.q21.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-em.2024.q21.4": [
+   "score>=10"
+  ],
+  "biology.hd-em.2020.q18.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-em.2020.q18.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-em.2020.q18.3": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2024.q18.1": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2024.q18.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-ym.2024.q18.4": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2024.q20.1": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2024.q20.3": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2024.q20.4": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2024.q20.5": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-ym.2024.q20.6": [
+   "score>=10"
+  ],
+  "biology.hd-em.2025.q21.1": [
+   "score>=10"
+  ],
+  "biology.hd-em.2025.q21.2": [
+   "score>=10"
+  ],
+  "biology.hd-em.2025.q21.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-em.2025.q21.4": [
+   "score>=10"
+  ],
+  "biology.hd-em.2021.q21.1": [
+   "score>=10"
+  ],
+  "biology.hd-em.2021.q21.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-em.2021.q21.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-em.2021.q21.5": [
+   "score>=10"
+  ],
+  "biology.hd-em.2025.q18.1": [
+   "score>=10"
+  ],
+  "biology.hd-em.2025.q18.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-em.2025.q18.3": [
+   "score>=10"
+  ],
+  "biology.hd-em.2025.q18.4": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2025.q21.1": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2025.q21.2": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2025.q21.3": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2025.q21.4": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2025.q21.5": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-ym.2021.q17.1": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2021.q17.2": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2021.q17.3": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2021.q17.4": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2021.q17.5": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-ym.2021.q17.6": [
+   "score>=10"
+  ],
+  "biology.xc-em.2024.q19.1": [
+   "score>=10"
+  ],
+  "biology.xc-em.2024.q19.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-em.2024.q19.3": [
+   "score>=10"
+  ],
+  "biology.xc-em.2024.q19.4": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2025.q20.1": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2025.q20.2": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2025.q20.3": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2025.q20.5": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-ym.2025.q18.1": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2025.q18.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-ym.2025.q18.3": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2025.q18.4": [
+   "score>=10"
+  ],
+  "biology.hd-em.2024.q20.1": [
+   "score>=10"
+  ],
+  "biology.hd-em.2024.q20.2": [
+   "score>=10"
+  ],
+  "biology.hd-em.2024.q20.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-ym.2020.q20.1": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2020.q20.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-ym.2020.q20.4": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2022.q21.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-ym.2022.q21.2": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2022.q21.3": [
+   "score>=10"
+  ],
+  "biology.hd-em.2025.q16.1": [
+   "score>=10"
+  ],
+  "biology.hd-em.2025.q16.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-em.2025.q16.3": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2021.q18.1": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2021.q18.4": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2021.q18.5": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-ym.2022.q18.1": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2022.q18.2": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2022.q18.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-ym.2022.q18.4": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2023.q21.1": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2023.q21.2": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2023.q21.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-ym.2023.q21.4": [
+   "score>=10"
+  ],
+  "biology.xc-ym.2023.q21.5": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-em.2021.q16.1": [
+   "score>=10"
+  ],
+  "biology.hd-em.2021.q16.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-em.2021.q16.3": [
+   "score>=10"
+  ],
+  "biology.hd-em.2021.q16.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-em.2021.q16.5": [
+   "score>=10"
+  ],
+  "biology.hd-qm.2023.q18.1": [
+   "score>=10"
+  ],
+  "biology.hd-qm.2023.q18.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-qm.2023.q18.4": [
+   "score>=10"
+  ],
+  "biology.xc-qm.2021.q20.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-qm.2021.q20.2": [
+   "score>=10"
+  ],
+  "biology.xc-qm.2021.q20.4": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2024.q21.1": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2024.q21.2": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2024.q21.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-ym.2024.q21.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-ym.2024.q17.1": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2024.q17.2": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2024.q17.3": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2024.q17.4": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-em.2023.q20.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-em.2023.q20.2": [
+   "score>=10"
+  ],
+  "biology.hd-em.2023.q20.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-em.2023.q20.4": [
+   "score>=10"
+  ],
+  "biology.xc-qm.2022.q18.1": [
+   "score>=10"
+  ],
+  "biology.xc-qm.2022.q18.3": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-qm.2022.q18.4": [
+   "score>=10"
+  ],
+  "biology.xc-em.2024.q20.1": [
+   "score>=10"
+  ],
+  "biology.xc-em.2024.q20.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.xc-em.2024.q20.3": [
+   "score>=10"
+  ],
+  "biology.xc-em.2024.q20.4": [
+   "score>=10"
+  ],
+  "biology.hd-ym.2025.q16.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "biology.hd-ym.2025.q16.3": [
+   "score>=10"
+  ],
+  "biology.gkb.2011.openendedque2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chinese.hd-em.2017.w2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chinese.hd-qm.2023.q20.1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chinese.hd-qm.2023.q20.2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chinese.hd-qm.2023.q20.3": [
+   "score>=10"
+  ],
+  "chinese.xc-em.2022.q23": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "chinese.hd-ym.2016.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2024.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2016.w2": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2025.w1": [
+   "score>=10"
+  ],
+  "chinese.xc-em.2017.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2023.q22": [
+   "score>=10"
+  ],
+  "chinese.xc-em.2018.w2": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2019.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2017.w2": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2025.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2022.w2": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2022.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2019.w2": [
+   "score>=10"
+  ],
+  "chinese.xc-em.2025.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2021.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2023.w1": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2022.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2025.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2020.w2": [
+   "score>=10"
+  ],
+  "chinese.xc-em.2024.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2024.w2": [
+   "score>=10"
+  ],
+  "chinese.xc-em.2022.w2": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2024.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2020.w2": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2017.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2019.w2": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2017.w2": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2025.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2022.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2025.w1": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2019.w2": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2018.w2": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2021.w2": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2024.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2022.w1": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2017.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2023.q21": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2025.q24": [
+   "score>=10"
+  ],
+  "chinese.xc-em.2016.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2021.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2022.w2": [
+   "score>=10"
+  ],
+  "chinese.xc-em.2022.w1": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2016.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2023.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2019.w2": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2023.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2018.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2021.w2": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2023.w2": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2019.q6.1": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2019.q6.2": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2017.w1": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2019.q12.1": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2019.q12.2": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2019.q12.3": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2024.q15.1": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2024.q15.2": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2024.q15.3": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2022.w1": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2023.q11.2": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2016.w1": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2022.q15.1": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2022.q15.2": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2024.w1": [
+   "score>=10"
+  ],
+  "chinese.xc-em.2022.q22": [
+   "score>=10"
+  ],
+  "chinese.xc-em.2024.q15.1": [
+   "score>=10"
+  ],
+  "chinese.xc-em.2024.q15.2": [
+   "score>=10"
+  ],
+  "chinese.xc-em.2024.q15.3": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2024.w1": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2018.w1": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2023.w1": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2025.q21": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2023.q16.1": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2023.q16.2": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2025.q15.1": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2025.q15.2": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2016.w1": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2024.w1": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2022.w1": [
+   "score>=10"
+  ],
+  "chinese.xc-em.2023.q15.1": [
+   "score>=10"
+  ],
+  "chinese.xc-em.2023.q15.2": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2019.q17.1": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2019.q17.2": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2019.q17.3": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2019.q17.4": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2019.q17.5": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2020.w1": [
+   "score>=10"
+  ],
+  "chinese.xc-em.2022.q21": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2018.w1": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2024.q11.1": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2024.q11.2": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2024.q11.3": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2022.q23": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2025.q21": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2025.q22": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2016.w1": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2017.w1": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2025.q23": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2022.q21": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2025.q22": [
+   "score>=10"
+  ],
+  "chinese.xc-em.2025.q15.1": [
+   "score>=10"
+  ],
+  "chinese.xc-em.2025.q15.2": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2016.q14.1": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2016.q14.2": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2025.w1": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2025.w1": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2024.q11.1": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2024.q11.2": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2020.w1": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2025.q11.1": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2025.q11.2": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2025.q11.3": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2019.w1": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2017.w1": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2025.q21": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2017.w1": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2024.w1": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2022.q11.1": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2022.q11.2": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2024.q15.1": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2024.q15.2": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2024.q15.5": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2024.q15.6": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2025.q23": [
+   "score>=10"
+  ],
+  "chinese.hd-ym.2023.q22": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2023.q15.1": [
+   "score>=10"
+  ],
+  "chinese.xc-qm.2023.q15.2": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2020.w1": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2023.q18.1": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2023.q18.2": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2022.q11.1": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2022.q11.2": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2024.q15.1": [
+   "score>=10"
+  ],
+  "chinese.hd-em.2024.q15.2": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2025.q11.1": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2025.q11.2": [
+   "score>=10"
+  ],
+  "chinese.hd-qm.2025.q11.3": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2023.q15.1": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2023.q15.2": [
+   "score>=10"
+  ],
+  "chinese.xc-ym.2025.q14.1": [
+   "models-disagreed"
+  ],
+  "chinese.xc-ym.2019.q17.4": [
+   "models-disagreed"
+  ],
+  "chinese.hd-qm.2023.q15.1": [
+   "models-disagreed"
+  ],
+  "chinese.hd-ym.2018.q14.1": [
+   "models-disagreed"
+  ],
+  "chinese.xc-ym.2020.q11": [
+   "models-disagreed"
+  ],
+  "chinese.xc-em.2020.q11": [
+   "models-disagreed"
+  ],
+  "chinese.hd-ym.2018.q18.3": [
+   "models-disagreed"
+  ],
+  "chinese.xc-em.2024.q20.2": [
+   "models-disagreed"
+  ],
+  "chinese.xc-em.2020.q18": [
+   "models-disagreed"
+  ],
+  "chinese.xc-ym.2025.q13": [
+   "models-disagreed"
+  ],
+  "chinese.xc-ym.2020.q14": [
+   "models-disagreed"
+  ],
+  "chinese.hd-qm.2023.q13": [
+   "models-disagreed"
+  ],
+  "chinese.xc-em.2017.q17.1": [
+   "models-disagreed"
+  ],
+  "chinese.xc-qm.2016.q19": [
+   "models-disagreed"
+  ],
+  "chinese.hd-qm.2019.q21": [
+   "models-disagreed"
+  ],
+  "chinese.xc-qm.2024.q5": [
+   "models-disagreed"
+  ],
+  "chinese.hd-em.2021.q20": [
+   "models-disagreed"
+  ],
+  "chinese.hd-qm.2024.q10.1": [
+   "models-disagreed"
+  ],
+  "chinese.hd-em.2021.q15": [
+   "models-disagreed"
+  ],
+  "chinese.hd-ym.2018.q22": [
+   "models-disagreed"
+  ],
+  "chinese.xc-qm.2024.q20.1": [
+   "models-disagreed"
+  ],
+  "chinese.hd-qm.2021.q12.2": [
+   "models-disagreed"
+  ],
+  "chinese.hd-ym.2020.q16": [
+   "models-disagreed"
+  ],
+  "chinese.xc-ym.2016.q21": [
+   "models-disagreed"
+  ],
+  "chinese.hd-em.2023.q21.1": [
+   "models-disagreed"
+  ],
+  "chinese.xc-qm.2019.q13": [
+   "models-disagreed"
+  ],
+  "chinese.xc-em.2016.q18": [
+   "models-disagreed"
+  ],
+  "chinese.hd-qm.2016.q7": [
+   "models-disagreed"
+  ],
+  "chinese.hd-em.2023.q7": [
+   "models-disagreed"
+  ],
+  "chinese.xc-qm.2019.q3": [
+   "models-disagreed"
+  ],
+  "chinese.xc-ym.2018.q9": [
+   "models-disagreed"
+  ],
+  "chinese.hd-qm.2016.q18": [
+   "models-disagreed"
+  ],
+  "chinese.hd-ym.2020.q18": [
+   "models-disagreed"
+  ],
+  "chinese.hd-qm.2025.q16": [
+   "models-disagreed"
+  ],
+  "chinese.xc-em.2019.q12": [
+   "models-disagreed"
+  ],
+  "chinese.xc-em.2025.q4": [
+   "models-disagreed"
+  ],
+  "chinese.hd-em.2024.q8": [
+   "models-disagreed"
+  ],
+  "chinese.hd-qm.2022.q17": [
+   "models-disagreed"
+  ],
+  "chinese.hd-em.2017.q15": [
+   "models-disagreed"
+  ],
+  "chinese.hd-em.2024.q7": [
+   "models-disagreed"
+  ],
+  "chinese.hd-em.2018.q11": [
+   "models-disagreed"
+  ],
+  "chinese.hd-ym.2018.q12": [
+   "models-disagreed"
+  ],
+  "chinese.xc-ym.2018.q13": [
+   "models-disagreed"
+  ],
+  "chinese.hd-em.2021.q17": [
+   "models-disagreed"
+  ],
+  "chinese.hd-qm.2016.q2": [
+   "models-disagreed"
+  ],
+  "chinese.xc-em.2018.q7": [
+   "models-disagreed"
+  ],
+  "chinese.xc-qm.2025.q15.3": [
+   "models-disagreed"
+  ],
+  "chinese.hd-ym.2023.q20.1": [
+   "models-disagreed"
+  ],
+  "chinese.xc-em.2022.q16": [
+   "models-disagreed"
+  ],
+  "chinese.xc-qm.2020.q10": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2024.w1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "english.xc-qm.2022.w1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "english.hd-qm.2017.w2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "english.hd-em.2021.w1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "english.xc-ym.2022.w1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "english.xc-em.2020.w2": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "english.xc-em.2023.w1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "english.xc-qm.2017.w1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "english.hd-ym.2019.w1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "english.hd-em.2017.w1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "english.xc-em.2018.w1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "english.hd-em.2018.w1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "english.xc-qm.2018.w1": [
+   "score>=10",
+   "models-disagreed"
+  ],
+  "english.hd-ym.2022.w1": [
+   "score>=10"
+  ],
+  "english.hd-qm.2022.w1": [
+   "score>=10"
+  ],
+  "english.xc-qm.2023.w1": [
+   "score>=10"
+  ],
+  "english.hd-qm.2021.w1": [
+   "score>=10"
+  ],
+  "english.hd-ym.2023.w1": [
+   "score>=10"
+  ],
+  "english.xc-em.2017.w2": [
+   "score>=10"
+  ],
+  "english.hd-em.2024.w1": [
+   "score>=10"
+  ],
+  "english.hd-ym.2024.w1": [
+   "score>=10"
+  ],
+  "english.hd-ym.2018.w2": [
+   "score>=10"
+  ],
+  "english.xc-em.2024.w1": [
+   "score>=10"
+  ],
+  "english.xc-qm.2021.w1": [
+   "score>=10"
+  ],
+  "english.xc-qm.2020.w2": [
+   "score>=10"
+  ],
+  "english.xc-ym.2024.w1": [
+   "score>=10"
+  ],
+  "english.hd-em.2025.w1": [
+   "score>=10"
+  ],
+  "english.xc-ym.2016.w2": [
+   "score>=10"
+  ],
+  "english.xc-em.2018.w2": [
+   "score>=10"
+  ],
+  "english.hd-ym.2025.w1": [
+   "score>=10"
+  ],
+  "english.hd-ym.2017.w2": [
+   "score>=10"
+  ],
+  "english.hd-qm.2023.w1": [
+   "score>=10"
+  ],
+  "english.hd-qm.2024.w1": [
+   "score>=10"
+  ],
+  "english.hd-em.2019.w2": [
+   "score>=10"
+  ],
+  "english.xc-ym.2021.w1": [
+   "score>=10"
+  ],
+  "english.hd-qz-2024.w1": [
+   "score>=10"
+  ],
+  "english.xc-qm.2016.w1": [
+   "score>=10"
+  ],
+  "english.hd-em.2020.w1": [
+   "score>=10"
+  ],
+  "english.hd-ym.2020.w1": [
+   "score>=10"
+  ],
+  "english.xc-qm.2019.w1": [
+   "score>=10"
+  ],
+  "english.xc-em.2017.w1": [
+   "score>=10"
+  ],
+  "english.xc-ym.2016.w1": [
+   "score>=10"
+  ],
+  "english.xc-qm.2020.w1": [
+   "score>=10"
+  ],
+  "english.xc-ym.2020.w1": [
+   "score>=10"
+  ],
+  "english.xc-em.2020.w1": [
+   "score>=10"
+  ],
+  "english.xc-ym.2017.w1": [
+   "score>=10"
+  ],
+  "english.hd-ym.2018.w1": [
+   "score>=10"
+  ],
+  "english.hd-em.2016.w1": [
+   "score>=10"
+  ],
+  "english.gkb.2016.languagecloz4": [
+   "score>=10"
+  ],
+  "english.gkb.2015.languagecloz2": [
+   "score>=10"
+  ],
+  "english.gkb.2018.languagecloz12": [
+   "score>=10"
+  ],
+  "english.gkb.2022.languagecloz21": [
+   "score>=10"
+  ],
+  "english.gkb.2020.languagecloz16": [
+   "score>=10"
+  ],
+  "english.gkb.2017.languagecloz8": [
+   "score>=10"
+  ],
+  "english.gkb.2017.languagecloz9": [
+   "score>=10"
+  ],
+  "english.gkb.2020.languagecloz18": [
+   "score>=10"
+  ],
+  "english.gkb.2014.languagecloz0": [
+   "score>=10"
+  ],
+  "english.gkb.2016.languagecloz6": [
+   "score>=10"
+  ],
+  "english.gkb.2019.languagecloz15": [
+   "score>=10"
+  ],
+  "english.gkb.2021.languagecloz20": [
+   "score>=10"
+  ],
+  "english.gkb.2018.languagecloz11": [
+   "score>=10"
+  ],
+  "english.gkb.2019.languagecloz14": [
+   "score>=10"
+  ],
+  "english.gkb.2014.languagecloz1": [
+   "score>=10"
+  ],
+  "english.gkb.2016.languagecloz5": [
+   "score>=10"
+  ],
+  "english.gkb.2018.languagecloz10": [
+   "score>=10"
+  ],
+  "english.gkb.2020.languagecloz17": [
+   "score>=10"
+  ],
+  "english.gkb.2022.languagecloz22": [
+   "score>=10"
+  ],
+  "english.gkb.2017.languagecloz7": [
+   "score>=10"
+  ],
+  "english.gkb.2016.languageerro7": [
+   "score>=10"
+  ],
+  "english.gkb.2019.languageerro18": [
+   "score>=10"
+  ],
+  "english.gkb.2017.languageerro12": [
+   "score>=10"
+  ],
+  "english.gkb.2013.languageerro1": [
+   "score>=10"
+  ],
+  "english.gkb.2020.languageerro21": [
+   "score>=10"
+  ],
+  "english.gkb.2020.languageerro20": [
+   "score>=10"
+  ],
+  "english.gkb.2022.languageerro25": [
+   "score>=10"
+  ],
+  "english.gkb.2020.languageerro19": [
+   "score>=10"
+  ],
+  "english.gkb.2017.languageerro11": [
+   "score>=10"
+  ],
+  "english.gkb.2017.languageerro10": [
+   "score>=10"
+  ],
+  "english.gkb.2015.languageerro5": [
+   "score>=10"
+  ],
+  "english.gkb.2016.languageerro8": [
+   "score>=10"
+  ],
+  "english.gkb.2014.languageerro4": [
+   "score>=10"
+  ],
+  "english.gkb.2022.languageerro24": [
+   "score>=10"
+  ],
+  "english.gkb.2015.languageerro6": [
+   "score>=10"
+  ],
+  "english.gkb.2016.languageerro9": [
+   "score>=10"
+  ],
+  "english.gkb.2013.languageerro2": [
+   "score>=10"
+  ],
+  "english.gkb.2021.languageerro23": [
+   "score>=10"
+  ],
+  "english.gkb.2019.languageerro16": [
+   "score>=10"
+  ],
+  "english.gkb.2021.languageerro22": [
+   "score>=10"
+  ],
+  "english.gkb.2012.languageerro0": [
+   "score>=10"
+  ],
+  "english.gkb.2018.languageerro14": [
+   "score>=10"
+  ],
+  "english.gkb.2018.languageerro13": [
+   "score>=10"
+  ],
+  "english.gkb.2014.languageerro3": [
+   "score>=10"
+  ],
+  "english.gkb.2019.languageerro17": [
+   "score>=10"
+  ],
+  "english.hd-em.2024.q43": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2024.q43": [
+   "models-disagreed"
+  ],
+  "english.xc-em.2020.q43": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2025.q32": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2022.q30": [
+   "models-disagreed"
+  ],
+  "english.hd-em.2024.q34": [
+   "models-disagreed"
+  ],
+  "english.hd-em.2021.q35": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2018.q69": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2018.q51": [
+   "models-disagreed"
+  ],
+  "english.hd-qm.2024.q29": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2024.q37": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2018.q44": [
+   "models-disagreed"
+  ],
+  "english.xc-em.2025.q35": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2025.q30": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2021.q33": [
+   "models-disagreed"
+  ],
+  "english.xc-em.2025.q29": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2020.q46": [
+   "models-disagreed"
+  ],
+  "english.hd-em.2018.q55": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2023.q35": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2021.q41": [
+   "models-disagreed"
+  ],
+  "english.hd-em.2022.q31": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2025.q35": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2023.q28": [
+   "models-disagreed"
+  ],
+  "english.hd-em.2020.q48": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2016.q66": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2023.q22": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2018.q47": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2021.q35": [
+   "models-disagreed"
+  ],
+  "english.hd-qm.2024.q32": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2024.q38": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2025.q31": [
+   "models-disagreed"
+  ],
+  "english.hd-qm.2019.q65": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2024.q34": [
+   "models-disagreed"
+  ],
+  "english.hd-qz-2024.q31": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2018.q63": [
+   "models-disagreed"
+  ],
+  "english.gkb.2020.readingcomp96": [
+   "models-disagreed"
+  ],
+  "english.gkb.2022.clozetest24": [
+   "models-disagreed"
+  ],
+  "english.gkb.2014.readingcomp38": [
+   "models-disagreed"
+  ],
+  "english.gkb.2011.readingcomp12": [
+   "models-disagreed"
+  ],
+  "english.gkb.2010.readingcomp0": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2018.q1": [
+   "models-disagreed"
+  ],
+  "english.xc-em.2016.q1": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2018.q10": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2022.q20": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2016.q44": [
+   "models-disagreed"
+  ],
+  "english.hd-em.2016.q16": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2016.q4": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2017.q19": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2018.q19": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2019.q15": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2017.q13": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2017.q12": [
+   "models-disagreed"
+  ],
+  "english.xc-em.2016.q5": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2017.q8": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2018.q7": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2019.q21": [
+   "models-disagreed"
+  ],
+  "english.xc-em.2016.q14": [
+   "models-disagreed"
+  ],
+  "english.hd-em.2022.q10": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2016.q2": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2020.q30": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2023.q18": [
+   "models-disagreed"
+  ],
+  "english.hd-em.2016.q15": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2017.q3": [
+   "models-disagreed"
+  ],
+  "english.xc-em.2018.q21": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2017.q5": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2024.q3": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2018.q14": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2017.q4": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2018.q8": [
+   "models-disagreed"
+  ],
+  "english.xc-em.2022.q12": [
+   "models-disagreed"
+  ],
+  "english.xc-em.2016.q8": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2017.q1": [
+   "models-disagreed"
+  ],
+  "english.hd-em.2016.q52": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2022.q12": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2019.q13": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2016.q8": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2016.q14": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2016.q17": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2018.q6": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2022.q14": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2017.q11": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2017.q7": [
+   "models-disagreed"
+  ],
+  "english.hd-em.2016.q7": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2016.q1": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2017.q14": [
+   "models-disagreed"
+  ],
+  "english.hd-qm.2018.q19": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2020.q27": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2018.q40": [
+   "models-disagreed"
+  ],
+  "english.xc-em.2016.q12": [
+   "models-disagreed"
+  ],
+  "english.hd-qz-2024.q20": [
+   "models-disagreed"
+  ],
+  "english.hd-em.2016.q14": [
+   "models-disagreed"
+  ],
+  "english.hd-em.2017.q20": [
+   "models-disagreed"
+  ],
+  "english.hd-em.2023.q10": [
+   "models-disagreed"
+  ],
+  "english.xc-em.2018.q20": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2018.q15": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2017.q6": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2018.q2": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2016.q6": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2016.q13": [
+   "models-disagreed"
+  ],
+  "english.xc-qm.2018.q3": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2016.q10": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2017.q9": [
+   "models-disagreed"
+  ],
+  "english.hd-em.2016.q8": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2017.q10": [
+   "models-disagreed"
+  ],
+  "english.xc-em.2016.q9": [
+   "models-disagreed"
+  ],
+  "english.hd-ym.2018.q31": [
+   "models-disagreed"
+  ],
+  "english.xc-ym.2017.q18": [
+   "models-disagreed"
+  ]
+ }
+}

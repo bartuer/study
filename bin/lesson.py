@@ -5,6 +5,8 @@
     python3 bin/lesson.py check [ID...] [--clips]                    # B.2: exit 0 only when every lesson passes
     python3 bin/lesson.py selftest [ID]                              # B.2 gate: 3 broken copies of ID -> 3/3 caught
     python3 bin/lesson.py voice ID... [--engine ali|edge] [--no-announce]   # B.4: render the say lines with no clip
+    python3 bin/lesson.py picks [--cap 200] [--seed 12]                   # E.1: lab/lesson/picks.json (hard + good non-bjgk)
+    python3 bin/lesson.py report [--picks] [--subject S]                 # D/E test_tool: questions, passing, failed + reasons
 
 gen (B.1): the prompt is the item stem (+ choices, shared stem, figure crops) + its verified solutions + the schema +
 lab/lesson/math/li5.p3.json as the one worked example.  The model EXPLAINS the known solution, it does not re-solve.
@@ -438,6 +440,156 @@ def voice(ids, engine, announce):
     return 1 if miss else 0
 
 
+# ---- picks (E.1) + report (D / E test_tool) --------------------------------------------------------------------------
+PICKS = LESSON / "picks.json"
+SUBJECTS = ["math", "physics", "chemtry", "biology", "chinese", "english"]
+
+
+def qid_of(iid):
+    """the printed question an item belongs to: math.hd-ym.2017-li.q18.2 -> math.hd-ym.2017-li.q18"""
+    return re.sub(r"(\.q\d+)\.\d+$", r"\1", iid)
+
+
+def _quality(it):
+    q = it.get("quality")
+    return (q.get("score") if isinstance(q, dict) else q) or 0
+
+
+def weak_points(subject):
+    """plan 12 E.1 'the student-loop data shows low mastery on their knowledge ids': knowledge ids a REAL user (not a
+    _selftest / _e2e / _check / _dbg account) got wrong first, from the same DuckDB as bin/mastery.py.  -> {kid: n wrong}"""
+    try:
+        import mastery as M
+        con = M.load(M.REPO, ":memory:", quiet=True)
+        rows = con.execute("""SELECT card, outcome FROM events WHERE event IN ('answer','reveal','skip')
+                              AND card LIKE ? AND user NOT LIKE '\\_%' ESCAPE '\\' AND user NOT IN ('test_bot')""",
+                           [subject + ".%"]).fetchall()
+    except Exception:  # noqa: BLE001 -- no event store on this box: the criterion simply selects nothing
+        return {}
+    kb_item(subject + ".x")
+    byid = _items.get(subject, {})
+    out = {}
+    for card, outcome in rows:
+        it = byid.get(card)
+        if it and outcome != "right":
+            for k in it.get("knowledge") or []:
+                out[k] = out.get(k, 0) + 1
+    return out
+
+
+def picks(cap=200, seed=12):
+    """E.1: non-bjgk items with quality >= 0.9 AND (question score >= 10 OR a knowledge id the student loop shows weak
+    OR the two solver models disagreed before verification: verify.agree < 2), verified or official-only, not
+    needs_review, not a same_as duplicate.  Unit = the printed question (all its sub-questions together); per subject
+    at most `cap` items, filled question by question in rank order: reasons count, then question score, then mock
+    (hd-/xc-) before other sources, ties by a seeded hash.  Chinese / English picks are text-kind walk-throughs."""
+    import hashlib
+    out = {"plan": "12 E.1", "rule": picks.__doc__.split("\n")[0].strip() + " (see bin/lesson.py picks)", "cap": cap,
+           "seed": seed, "by_subject": {}, "ids": []}
+    for s in SUBJECTS:
+        kb_item(s + ".x"); byid = _items.get(s, {})
+        weak = weak_points(s)
+        qscore, rows = {}, []
+        for iid, it in byid.items():
+            if (it.get("source") or "").startswith("bjgk"):
+                continue
+            qscore[qid_of(iid)] = qscore.get(qid_of(iid), 0) + float(it.get("score") or 0)
+        for iid, it in byid.items():
+            src = it.get("source") or ""
+            v = it.get("verify") or {}
+            if src.startswith("bjgk") or _quality(it) < 0.9 or it.get("needs_review") or it.get("same_as"):
+                continue
+            if v.get("status") not in ("verified", "official-only") or not it.get("answer") or it.get("answer") == "pending":
+                continue
+            why = []
+            if qscore[qid_of(iid)] >= 10:
+                why.append("score>=10")
+            if any(k in weak for k in it.get("knowledge") or []):
+                why.append("weak-kp")
+            if v.get("agree") is not None and v.get("agree") < 2:
+                why.append("models-disagreed")
+            if why:
+                rows.append((iid, why))
+        groups = {}
+        for iid, why in rows:
+            groups.setdefault(qid_of(iid), []).append((iid, why))
+        rank = lambda q: (-max(len(w) for _, w in groups[q]), -qscore[q], not (byid[groups[q][0][0]].get("source") or "")[:3] in ("hd-", "xc-"),
+                          hashlib.sha1(f"{seed}{q}".encode()).hexdigest())
+        chosen = []
+        for q in sorted(groups, key=rank):
+            g = sorted(groups[q])
+            if len(chosen) + len(g) > cap:
+                continue
+            chosen += g
+        out["by_subject"][s] = {"eligible_items": len(rows), "eligible_questions": len(groups), "picked": len(chosen),
+                                "reasons": {r: sum(r in w for _, w in chosen) for r in ("score>=10", "weak-kp", "models-disagreed")},
+                                "weak_kp_from_users": len(weak)}
+        out["ids"] += [i for i, _ in chosen]
+        out.setdefault("why", {}).update({i: w for i, w in chosen})
+    PICKS.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    for s, r in out["by_subject"].items():
+        print(f"picks {s:8s} eligible {r['eligible_items']:4d} items / {r['eligible_questions']:4d} questions -> picked {r['picked']:3d}  {r['reasons']}")
+    print(f"picks: {len(out['ids'])} items -> {PICKS.relative_to(ROOT)}")
+    return 0
+
+
+def failed_reasons(subject):
+    """last failed.jsonl row per id (a later pass supersedes it: the lesson file exists)"""
+    f, out = LESSON / subject / "failed.jsonl", {}
+    if f.exists():
+        for l in f.read_text().splitlines():
+            try:
+                r = json.loads(l); out[r["id"]] = r.get("reasons") or []
+            except Exception:  # noqa: BLE001
+                pass
+    return out
+
+
+def report(use_picks=False, subject=None, clips=False):
+    """D/E test_tool.  Without --picks: per subject, the bjgk items (G4 scope) -> lesson passing / failing check /
+    failed in gen (failed.jsonl, with reasons) / not generated.  With --picks: the same over lab/lesson/picks.json."""
+    if use_picks:
+        if not PICKS.exists():
+            print("report: no lab/lesson/picks.json (run: bin/lesson.py picks)"); return 1
+        ids = json.loads(PICKS.read_text())["ids"]
+    else:
+        ids = []
+        for s in SUBJECTS:
+            kb_item(s + ".x")
+            ids += sorted(i for i, it in _items.get(s, {}).items() if (it.get("source") or "").startswith("bjgk"))
+    by = {}
+    for iid in ids:
+        by.setdefault(iid.split(".")[0], []).append(iid)
+    total = {"items": 0, "pass": 0, "fail": 0, "gen_failed": 0, "missing": 0}
+    print(f"report {'picks' if use_picks else 'bjgk'}: subject  items  pass  fail(check)  failed(gen)  not-generated")
+    for s in SUBJECTS:
+        if subject and s != subject or s not in by:
+            continue
+        fr = failed_reasons(s); n = {"items": len(by[s]), "pass": 0, "fail": 0, "gen_failed": 0, "missing": 0}; lines = []
+        for iid in by[s]:
+            p = lesson_path(iid, s)
+            if p.exists():
+                f = check(json.loads(p.read_text()), iid, clips)
+                if f:
+                    n["fail"] += 1; lines.append(f"  FAIL {iid}: " + "; ".join(f)[:200])
+                else:
+                    n["pass"] += 1
+            elif iid in fr:
+                n["gen_failed"] += 1; lines.append(f"  GENFAIL {iid}: " + "; ".join(fr[iid])[:200])
+            else:
+                n["missing"] += 1
+        print(f"report {s:8s} {n['items']:5d} {n['pass']:5d} {n['fail']:6d} {n['gen_failed']:12d} {n['missing']:14d}")
+        for l in lines[:40]:
+            print(l)
+        if len(lines) > 40:
+            print(f"  ... {len(lines) - 40} more")
+        for k in total:
+            total[k] += n[k]
+    print(f"report total: {total['items']} items, {total['pass']} passing, {total['fail']} failing check, "
+          f"{total['gen_failed']} failed in gen (reasons above), {total['missing']} not generated yet")
+    return 0
+
+
 # ---- main ------------------------------------------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -451,6 +603,9 @@ def main():
     s = sp.add_parser("selftest"); s.add_argument("id", nargs="?", default="math.bjgk.2026.q14")
     v = sp.add_parser("voice"); v.add_argument("ids", nargs="+"); v.add_argument("--engine", choices=["ali", "edge"], default="ali")
     v.add_argument("--no-announce", action="store_true")
+    pk = sp.add_parser("picks"); pk.add_argument("--cap", type=int, default=200); pk.add_argument("--seed", type=int, default=12)
+    r = sp.add_parser("report"); r.add_argument("--picks", action="store_true"); r.add_argument("--subject")
+    r.add_argument("--clips", action="store_true")
     a = ap.parse_args()
     if a.cmd == "gen":
         from concurrent.futures import ThreadPoolExecutor
@@ -481,6 +636,10 @@ def main():
         return selftest(a.id)
     if a.cmd == "voice":
         return voice(a.ids, a.engine, not a.no_announce)
+    if a.cmd == "picks":
+        return picks(a.cap, a.seed)
+    if a.cmd == "report":
+        return report(a.picks, a.subject, a.clips)
 
 
 if __name__ == "__main__":
