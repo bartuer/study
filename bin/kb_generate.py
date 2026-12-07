@@ -97,10 +97,19 @@ Method sequence the solution should follow: {methods}
   the step count ({steps} steps in total, +-1), the score per part ({scores}) and the difficulty.
 - VARY at least one of: the context (pure / applied), the numbers, the function family or figure, the order in which the
   knowledge points combine.  A copy of the real question with only the numbers changed is rejected.
-- Use only knowledge from the Beijing high-school syllabus.  No figure may be required: if the real question has a
-  figure, describe everything needed in the text (coordinates, lengths, positions).
+- Use only knowledge from the Beijing high-school syllabus.
 - The answer must be exact and unique.  For a choice question give 4 options A-D with exactly one correct.
 - Write in Chinese, math in LaTeX inside $...$ like a printed paper.
+=== STYLE OF THE BEIJING PAPER (plan 13 Phase H: a blind judge caught model-written items by these habits) ===
+{figure_rule}
+- Economical wording: no longer than the real question (about {real_len} characters); state each condition once; no
+  redundant or decorative conditions, no restating what follows from the others, no procedural walk-throughs.
+- Natural context: when applied, use an ordinary situation of the real paper (survey, sales, test scores, travel);
+  never invent indices, units, rules or games.  Pure questions stay pure.
+- Round numbers by construction: choose the data so that answers and intermediate values are small integers or simple
+  fractions / radicals (like $\\frac{{3}}{{2}}$, $2\\sqrt3$); no reverse-engineered values such as $\\frac{{23}}{{26}}$,
+  $\\frac{{\\sqrt{{57}}}}{{2}}$, $12e^{{-2}}$, and no decimals with 3+ digits.
+{typeset}
 {avoid}
 Return JSON only:
 {{"stem": "<shared stem of the question (for one part: the whole question without the options)>",
@@ -111,8 +120,19 @@ Return JSON only:
             "solution_steps": ["<step 1>", "<step 2>", ...]}}],
  "rubric": [{{"part": 1, "points": <points>, "step": <1-based index of the solution step that earns them>, "what": "<the scoring point>"}}],
  "knowledge": ["<knowledge id from the list above>", ...],
+ "figure": null or {{"kind": "<three-view|flowchart|function-graph|geometry|solid|statistics-chart|table>",
+            "data": <the figure as structured data a renderer can draw: vertices / edges / views / nodes / points>,
+            "caption": "<short caption, Chinese>"}},
  "context": "pure|applied", "varied": "<what was changed relative to the real question>"}}
 """
+TYPESET = ("- Typesetting: $\\frac$ (never \\dfrac, \\tfrac, \\displaystyle), no \\left / \\right; a fill-in blank is ____ "
+           "(never \\underline or \\qquad); a choice stem ends with \uff08 \uff09; numeric options in ascending order; Chinese "
+           "full-width punctuation (\uff0c\uff1b\uff1a\uff08\uff09) and the sentence end \"\uff0e\" -- never \"\u3002\", never an "
+           "ASCII period after Chinese text.")
+FIG_YES = ("- Figure: the real question has a figure.  Keep it a FIGURE: put the drawing into \"figure\" as structured data and "
+           "refer to it in the stem the way the paper does (如图所示 / 如图), stating in words only what the printed paper states "
+           "-- never describe a three-view, a solid, arcs or a flowchart vertex by vertex in the stem.")
+FIG_NO = ("- Figure: the real question has no figure; set \"figure\": null and do not ask for one.")
 
 
 def real_text(bp, items, pas):
@@ -139,7 +159,16 @@ def gen_prompt(subject, bp, items, pas, K, avoid):
     return GEN_PROMPT.format(zh=ZH[subject], subject=subject, bp=json.dumps(small, ensure_ascii=False), kps=kps,
                              methods=" -> ".join(bp.get("method_names") or bp.get("methods") or []),
                              real=real_text(bp, items, pas), parts=bp["parts"], type=bp["type"], steps=bp["steps"],
-                             scores=scores, avoid=av)
+                             scores=scores, avoid=av, figure_rule=FIG_YES if has_figure(bp, items) else FIG_NO, typeset=TYPESET,
+                             real_len=len(real_blind(bp, items, pas)))
+
+
+def has_figure(bp, items):
+    return any(items.get(i, {}).get("figures") for i in bp["from"])
+
+
+def real_blind(bp, items, pas):
+    return blind_text(bp["from"], items, pas)
 
 
 def to_rows(subject, bp, k, g, model, dt):
@@ -168,8 +197,31 @@ def to_rows(subject, bp, k, g, model, dt):
                              "steps": len(steps), "rubric": [r for r in g.get("rubric") or [] if r.get("part") == n],
                              "shared_stem": (g.get("stem") or "").strip() if len(parts) > 1 else "",
                              "context": g.get("context"), "varied": g.get("varied"), "gen_s": round(dt, 1),
-                             "status": "generated"}})
-    return rows
+                             "figure": g.get("figure") if isinstance(g.get("figure"), dict) else None,
+                             "style": STYLE_V, "status": "generated"}})
+    return norm_rows(rows)
+
+
+def set_one(prompt):
+    """one setter call; when the reply's outer JSON does not decode (raw LaTeX backslashes -- MEASURED Phase H: 10/99
+    "no parts", first_json then found only the inner figure object), repair the escapes like chat_json does"""
+    g = kv.chat(SETTER, prompt, timeout=900, tries=3)
+    if isinstance(g, dict) and g.get("parts"):
+        return g
+    txt = kv.chat(SETTER, prompt, js=False, timeout=900, tries=3)
+    if not isinstance(txt, str):
+        return g if isinstance(g, dict) else {"error": "setter returned nothing"}
+    fixed = re.sub(r'\\(?!["\\/bfnrtu])', r"\\\\", txt)
+    fixed = re.sub(r'\\([bfnrt])(?=[a-zA-Z])', r"\\\\\1", fixed)
+    dec = json.JSONDecoder(strict=False)
+    for m in re.finditer(r"\{", fixed):
+        try:
+            v, _ = dec.raw_decode(fixed, m.start())
+        except ValueError:
+            continue
+        if isinstance(v, dict) and v.get("parts"):
+            return v
+    return g if isinstance(g, dict) else {"error": "no parts"}
 
 
 def generate(subject, per=3, limit=None, dry=False, jobs=6, only=None):
@@ -193,7 +245,7 @@ def generate(subject, per=3, limit=None, dry=False, jobs=6, only=None):
             if k in ks:
                 continue
             t0 = time.time()
-            g = kv.chat(SETTER, gen_prompt(subject, bp, items, pas, K, avoid), timeout=900, tries=3)
+            g = set_one(gen_prompt(subject, bp, items, pas, K, avoid))
             if g.get("error") or not g.get("parts"):
                 print(f"  {bp['id']} g{k}: setter failed {str(g.get('error') or 'no parts')[:120]}", flush=True)
                 continue
@@ -211,6 +263,167 @@ def generate(subject, per=3, limit=None, dry=False, jobs=6, only=None):
             n += c
     print(f"G.1 {subject}: {n} new candidates over {len(bps)} blueprints (--per {per}) with {SETTER} in {time.time() - t0:.0f} s")
     return 0
+
+
+# ---- gate 5: style (plan 13 Phase H; fix.archive/60 give-aways) ---------------------------------------------------------
+STYLE_V = 2   # 1 = Phase G prompt (no style rules); 2 = Phase H prompt (Beijing typesetting, figures as data, economy)
+COORD = re.compile(r"\(\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?(?:\s*,\s*-?\d+(?:\.\d+)?)?\s*\)")
+CJK_ASCII_PERIOD = re.compile(r"[\u4e00-\u9fff\uff09]\.(?:\s|$)")
+
+
+BLANK = r"\\underline\{(?:\\q?quad|\\hspace\{[^{}]*\}|\\[ ,;]|~|\s)*\}"
+
+
+def fix_ctrl(t):
+    """undo JSON escapes that ate a LaTeX backslash: "\frac" decodes as form feed + "rac", "\times" as tab + "imes"
+    (MEASURED Phase H: 114 \x0crac + 17 \t.. fields over kb/math/generated, 18 accepted Phase G/H candidates; a blind
+    judge called it 'corrupted fraction command')"""
+    if not t:
+        return t
+    t = re.sub(r"\x0c(?=[a-zA-Z])", r"\\f", t)
+    t = re.sub(r"\x08(?=[a-zA-Z])", r"\\b", t)
+    t = re.sub(r"\t(?=[a-zA-Z])", r"\\t", t)
+    return re.sub(r"\r(?=[a-zA-Z])", r"\\r", t)
+
+
+def style_norm(t):
+    """Beijing typesetting, deterministic (gate 5 then checks what is left): \\frac, ____ blanks, full-width ( ) choice parens,
+    no \\left / \\right, sentence end U+FF0E, no ASCII period after Chinese"""
+    if not t:
+        return t
+    t = fix_ctrl(t)
+    t = re.sub(r"\\[dt]frac", r"\\frac", t)
+    t = re.sub(r"\\displaystyle\s*", "", t)
+    t = re.sub(r"\$\s*" + BLANK + r"\s*\$", "____", t)       # $\underline{\qquad}$ -> ____
+    t = re.sub(r"\s*" + BLANK + r"\s*\$", "$____", t)         # $a=\underline{\qquad}$ -> $a=$____
+    t = re.sub(r"\$\s*" + BLANK + r"\s*", "____$", t)
+    t = re.sub(BLANK, "____", t)
+    t = re.sub(r"\$\$", "", t)
+    t = re.sub(r"[（(]\s*\$?\s*\\q?quad\s*\$?\s*[）)]", "（ ）", t)
+    t = re.sub(r"\\(?:left|right)\s*\.", "", t)
+    t = re.sub(r"\\(?:left|right)(?=\s*(?:[()\[\]|]|\\[{}|]|\\[lr]?[av]ert|\\langle|\\rangle))", "", t)
+    t = t.replace("\u3002", "\uff0e")
+    t = re.sub(r"(?<=[\u4e00-\u9fff\uff09])\.(?=\s|$)", "\uff0e", t)
+    t = re.sub(r"(?<=\$)\.(?=\s*$|\s*\n)", "\uff0e", t)
+    return t
+
+
+def norm_rows(rows):
+    """style_norm the reader-visible text of one candidate; sort numeric options ascending and remap the answer letter"""
+    for r in rows:
+        r["answer"] = fix_ctrl(r["answer"])
+        for x in r.get("solutions") or []:
+            x["text"] = fix_ctrl(x.get("text") or "")
+        r["stem"] = style_norm(r["stem"]); r["choices"] = [style_norm(c) for c in r["choices"]]
+        if r["gen"].get("shared_stem"):
+            r["gen"]["shared_stem"] = style_norm(r["gen"]["shared_stem"])
+        if r["type"] == "choice" and len(r["choices"]) == 4:
+            v = [option_value(c) for c in r["choices"]]
+            a = kv.norm_choice(r["answer"])
+            if all(x is not None for x in v) and v != sorted(v) and len(a) == 1 and len(set(v)) == 4:
+                body = [re.sub(r"^[A-D]\s*[.\uff0e\u3001]\s*", "", c) for c in r["choices"]]
+                order = sorted(range(4), key=lambda i: v[i])
+                r["choices"] = [f"{'ABCD'[j]}. {body[i]}" for j, i in enumerate(order)]
+                r["answer"] = "ABCD"[order.index("ABCD".index(a))]
+    return rows
+
+
+def option_value(c):
+    """'B. $-\\frac{3}{2}$' -> -1.5; None when the option is not a plain number"""
+    v = re.sub(r"^[A-D]\s*[.\uff0e\u3001]\s*", "", c).strip().strip("$").strip()
+    v = re.sub(r"\\[dt]?frac", r"\\frac", v)
+    m = re.fullmatch(r"(-?)\\frac\{?(\d+)\}?\{?(\d+)\}?", v)
+    if m:
+        return (-1 if m[1] else 1) * int(m[2]) / int(m[3])
+    return float(v) if re.fullmatch(r"-?\d+(?:\.\d+)?", v) else None
+
+
+def g_style(rows, bp, real_len, real_fig):
+    """gate 5, regex only (no model).  Each rule is a judge give-away from fix.archive/60, calibrated on the 307 real
+    Beijing questions (fix.archive/61: share of real questions each rule would reject)."""
+    f = []
+    if (rows[0]["gen"].get("style") or 1) < STYLE_V:
+        return [f"setter prompt v{rows[0]['gen'].get('style') or 1} predates the style rules (v{STYLE_V})"]
+    pre = rows[0]["gen"].get("shared_stem") or ""
+    txt = "\n".join([pre] + [r["stem"] for r in rows] + [c for r in rows for c in r["choices"]])
+    if re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", txt + "".join(r["answer"] for r in rows)):
+        f.append("control character (a LaTeX backslash eaten by a JSON escape)")
+    if re.search(r"\\(?:dfrac|tfrac|displaystyle)", txt):
+        f.append("\\dfrac / \\tfrac / \\displaystyle (the paper prints \\frac)")
+    if re.search(r"\\left\b|\\right\b", txt):
+        f.append("\\left / \\right")
+    if re.search(r"\\underline", txt):
+        f.append("\\underline / \\qquad blank (the paper prints ____)")
+    if "\u3002" in txt:
+        f.append("sentence end \u3002 (the paper prints \uff0e)")
+    if CJK_ASCII_PERIOD.search(txt):
+        f.append("ASCII period after Chinese text")
+    if "\uff0e" in txt and "\u3002" in txt:
+        f.append("mixed sentence ends")
+    for r in rows:
+        if r["type"] == "blank" and "____" not in r["stem"] and "____" not in pre:
+            f.append(f"{r['id']}: blank without ____")
+        if r["type"] == "choice":
+            v = [option_value(c) for c in r["choices"]]
+            if all(x is not None for x in v) and v != sorted(v):
+                f.append(f"{r['id']}: numeric options not ascending")
+    if re.search(r"\d+\.\d{3,}", txt):
+        f.append("decimal with 3+ digits")
+    for m in re.finditer(r"\\frac\{?(\d+)\}?\{?(\d+)\}?", txt):
+        if int(m[2]) >= 20 and int(m[2]) not in (25, 50, 100, 1000) or int(m[1]) >= 100:
+            f.append(f"awkward fraction {m[0]}"); break
+    for m in re.finditer(r"\\sqrt\{?(\d+)\}?", txt):
+        n = int(m[1])
+        if n > 30 and int(n ** 0.5) ** 2 != n:
+            f.append(f"awkward radical {m[0]}"); break
+    n_co = len(COORD.findall(txt))
+    if n_co > 4:
+        f.append(f"{n_co} coordinate tuples (figure written out as prose)")
+    if len(blind_text(rows)) > max(1.5 * real_len, real_len + 120):
+        f.append(f"length {len(blind_text(rows))} > 1.5 x the real question ({real_len})")
+    fig = rows[0]["gen"].get("figure")
+    if real_fig and not fig:
+        f.append("the real question has a figure but the candidate has no figure data")
+    if fig and not re.search(r"\u56fe", txt):
+        f.append("figure data but the stem never refers to the figure")
+    return f
+
+
+def real_rows(bp, items, pas):
+    """the real question of a blueprint in candidate-row shape (for calibrating gate 5 on real items)"""
+    parts = [items[i] for i in bp["from"] if i in items]
+    pre = (pas.get(parts[0].get("passage") or "", {}).get("text") or "") if parts else ""
+    return [{"id": it["id"], "answer": it.get("answer") or "", "stem": it.get("stem") or "", "choices": list(it.get("choices") or []), "type": it.get("type"),
+             "gen": {"shared_stem": pre, "style": STYLE_V, "figure": {"kind": "real"} if it.get("figures") else None}}
+            for it in parts]
+
+
+def style_calibrate(subject):
+    """gate 5 on the real questions (must be ~all pass) and on the current candidates (style version ignored)"""
+    bps = {b["id"]: b for b in jl(KB / subject / "blueprints.jsonl")}
+    items = real_items(subject); pas = {p["id"]: p for p in jl(KB / subject / "passages.jsonl")}
+    rl = {k: len(real_blind(b, items, pas)) for k, b in bps.items()}
+    rf = {k: has_figure(b, items) for k, b in bps.items()}
+
+    def rule(x):
+        return re.sub(r"^\S+: ", "", re.sub(r"\d+", "N", x.split(" (")[0]))[:60]
+    out = {}
+    for name, sets in (("real", [real_rows(b, items, pas) for b in bps.values()]),
+                       ("accepted", [r for r in candidates(subject).values() if r[0]["gen"]["status"] == "accepted"])):
+        c = Counter(); bad = 0
+        for rows in sets:
+            bp = bps[rows[0]["gen"].get("blueprint") or rows[0]["id"].replace(".bjgk.", ".bp.bjgk-", 1).rsplit(".", 1)[0]] \
+                if rows[0]["gen"].get("blueprint") else next(b for b in bps.values() if rows[0]["id"] in b["from"])
+            rr = norm_rows([json.loads(json.dumps(dict(r, gen=dict(r["gen"], style=STYLE_V)), ensure_ascii=False)) for r in rows])
+            for r in rr:
+                r.setdefault("answer", "")
+            f = g_style(rr, bp, rl[bp["id"]], rf[bp["id"]] and name == "accepted")
+            bad += bool(f)
+            for x in set(rule(y) for y in f):
+                c[x] += 1
+        out[name] = {"n": len(sets), "fail": bad, "rules": dict(c.most_common())}
+        print(f"gate 5 on {name}: {bad}/{len(sets)} fail; " + "; ".join(f"{k} {v}" for k, v in c.most_common()))
+    return out
 
 
 # ---- G.2 verify --------------------------------------------------------------------------------------------------------
@@ -309,6 +522,8 @@ def g_solve(rows):
         if r["gen"].get("shared_stem"):
             it["stem"] = r["gen"]["shared_stem"] + "\n" + r["stem"]
         q = kv.item_text(it, pas)
+        if r["gen"].get("figure"):   # the figure the paper would print, as data (the solver cannot see a drawing)
+            q += "\n\n【图 / figure (data)】\n" + json.dumps(r["gen"]["figure"], ensure_ascii=False)[:3000]
         res = {}
         for m, meth in ((SOLVER_A, "A"), (SOLVER_B, "B")):
             a = chat_json(m, kv.SOLVE_PROMPT.format(zh=ZH[r["id"].split(".")[0]], subject=r["id"].split(".")[0], method=kv.METHOD[meth], q=q))
@@ -332,20 +547,30 @@ def verify(subject, jobs=6):
     V = validator("item"); K = knowledge(subject); TR = type_ranges(subject)
     bps = {b["id"]: b for b in jl(KB / subject / "blueprints.jsonl")}
     C = candidates(subject)
+    for rows in C.values():   # Beijing typesetting + LaTeX escape repair, idempotent (also repairs rows written before H)
+        norm_rows(rows)
     thr = json.loads((gen_dir(subject) / "novelty.json").read_text())["threshold"]
     cnt = Counter(); t0 = time.time()
-    # gates 1 + 2 (no model)
+    items = real_items(subject); pas_r = {p["id"]: p for p in jl(KB / subject / "passages.jsonl")}
+    RL = {k: len(real_blind(b, items, pas_r)) for k, b in bps.items()}; RF = {k: has_figure(b, items) for k, b in bps.items()}
+    # gates 1 + 2 + 5 (no model; gate 5 style runs before the novelty embedding and the solve calls because it is cheap)
     stage = {}
     for key, rows in C.items():
         bp = bps[key[0]]
         st = rows[0]["gen"].get("status", "generated")
+        if st == "accepted":   # Phase H: accepted rows are re-checked against gate 5 (style rules added after G)
+            f = g_style(rows, bp, RL[bp["id"]], RF[bp["id"]])
+            stage[key] = ("rejected:style", f) if f else st; continue
         if st != "generated" and not st.startswith("rejected:solve-error"):
             stage[key] = st; continue
         f = g_schema(rows, bp, V)
         if f:
             stage[key] = ("rejected:schema", f); continue
         f = g_dist(rows, bp, TR, K)
-        stage[key] = ("rejected:dist", f) if f else ("pass2", [])
+        if f:
+            stage[key] = ("rejected:dist", f); continue
+        f = g_style(rows, bp, RL[bp["id"]], RF[bp["id"]])
+        stage[key] = ("rejected:style", f) if f else ("pass2", [])
     # gate 3: novelty vs the bank (+ earlier accepted candidates)
     bank = BP.S.items(subject); pas = BP._passages(subject)
     btxt = [BP.full_stem(x, pas) for x in bank]
@@ -396,6 +621,8 @@ def verify(subject, jobs=6):
                                                        for m in (SOLVER_A, SOLVER_B) if key in sol]
             elif st.startswith("rejected"):
                 r["tags"] = sorted(set(r.get("tags", [])) | {"generated-rejected"})
+                for k_ in ("source_rank", "answer_src", "quality", "generated_from"):   # a once-accepted row is no longer served
+                    r.pop(k_, None)
     by_file = defaultdict(list)
     for f in sorted(gen_dir(subject).glob("*.jsonl")):
         if f.name.startswith("ord."):
@@ -412,9 +639,9 @@ def report_counts(subject, t0=None):
     C = candidates(subject)
     st = Counter(rows[0]["gen"]["status"] for rows in C.values())
     n = len(C)
-    order = ["rejected:schema", "rejected:dist", "rejected:novelty", "rejected:solve", "rejected:solve-error"]
+    order = ["rejected:schema", "rejected:dist", "rejected:style", "rejected:novelty", "rejected:solve", "rejected:solve-error"]
     left = n; line = []
-    for g, name in zip(order[:4], ["1 schema", "2 dist", "3 novelty", "4 solve"]):
+    for g, name in zip(order[:5], ["1 schema", "2 dist", "5 style", "3 novelty", "4 solve"]):
         left -= st[g] + (st["rejected:solve-error"] if g == "rejected:solve" else 0)
         line.append(f"gate {name}: {left}/{n} pass")
     print(f"G.2 {subject}: generated {n} candidates ({sum(len(r) for r in C.values())} part rows); " + "; ".join(line))
@@ -425,11 +652,13 @@ def report_counts(subject, t0=None):
     V = validator("item"); K = knowledge(subject); TR = type_ranges(subject)
     bps = {b["id"]: b for b in jl(KB / subject / "blueprints.jsonl")}
     thr = json.loads((gen_dir(subject) / "novelty.json").read_text())["threshold"]
+    items = real_items(subject); pas_r = {p["id"]: p for p in jl(KB / subject / "passages.jsonl")}
     bad = 0
     for k, rows in C.items():
         if rows[0]["gen"]["status"] != "accepted":
             continue
-        f = g_schema(rows, bps[k[0]], V) + g_dist(rows, bps[k[0]], TR, K)
+        b = bps[k[0]]
+        f = g_schema(rows, b, V) + g_dist(rows, b, TR, K) + g_style(rows, b, len(real_blind(b, items, pas_r)), has_figure(b, items))
         f += [f"{r['id']}: novelty {r['gen']['novelty']['max_sim']}" for r in rows if (r["gen"].get("novelty") or {}).get("max_sim", 1) >= thr]
         f += [f"{r['id']}: solve missing" for r in rows if len([1 for a in (r["gen"].get("solves") or {}).values() if a.get("answer")]) < 2]
         f += [f"{r['id']}: source_rank/generated_from" for r in rows if r.get("source_rank") != 5 or r.get("generated_from") != k[0]]
@@ -651,6 +880,8 @@ document.getElementById('res').textContent={json.dumps(T["result"])}.replace('{{
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a and a[0] == "style":
+        sys.exit(style_calibrate(a[1]) and 0)
     if a and a[0] in ("verify", "report", "blind"):
         ap = argparse.ArgumentParser(); ap.add_argument("cmd"); ap.add_argument("subject"); ap.add_argument("--jobs", type=int, default=6)
         ap.add_argument("--n", type=int, default=40); ap.add_argument("--seed", type=int, default=13); ap.add_argument("--judge")
