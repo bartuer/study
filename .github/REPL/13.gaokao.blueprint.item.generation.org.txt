@@ -45,6 +45,8 @@
   - Room =topic= tree: ROOT 20261207T093415Z-2e0cc4.  The box pins (c00/c01/c03/c05) found no worker: ODSP boxes are
     rl429-gated (shared Scenario RPM spent, dispatcher log 10:25Z) -> chain re-posted unpinned 10:29Z:
     B 20261207T102919Z-e68aec -> G 20261207T102940Z-613e74 -> J 20261207T102946Z-ef4677 -> Z 20261207T102953Z-9ed791.
+  - 15:43Z: J failed twice (setter style) -> H 20261207T154327Z-8fa32e -> J 20261207T154334Z-ff5493 -> Z
+    20261207T154340Z-46cc1e (old J ef4677 / Z 9ed791 closed).  Plan 14 C c2b432 (deps 13/G) claimed by c16_yiqine_3 14:49Z.
 
 * Goal [3/5]
   :USER_VERBATIM_2026-12-02T16:06:49Z: (translated from Chinese) "The key is: once we have collected so many real
