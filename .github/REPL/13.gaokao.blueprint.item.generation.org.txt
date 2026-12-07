@@ -46,7 +46,7 @@
     rl429-gated (shared Scenario RPM spent, dispatcher log 10:25Z) -> chain re-posted unpinned 10:29Z:
     B 20261207T102919Z-e68aec -> G 20261207T102940Z-613e74 -> J 20261207T102946Z-ef4677 -> Z 20261207T102953Z-9ed791.
 
-* Goal [1/5]
+* Goal [3/5]
   :USER_VERBATIM_2026-12-02T16:06:49Z: (translated from Chinese) "The key is: once we have collected so many real
     papers and answers, can we use models to simulate questions that are very much like gaokao questions?  The
     integration, the time, the scoring rubric, and so on."
@@ -57,11 +57,11 @@
         shape (the score points of the official solution), difficulty position in the paper.
     :test_tool: =python3 bin/kb_blueprint.py check math= -> one blueprint per bjgk item, 0 schema errors, every
       blueprint has >= 1 knowledge id, score, time_s and a rubric with points summing to the score.
-  - [ ] G2 GENERATE: for each blueprint, N new items that keep the blueprint (same knowledge combination, step count,
+  - [X] G2 GENERATE: for each blueprint, N new items that keep the blueprint (same knowledge combination, step count,
         score, time, rubric shape) with a different context, numbers or point combination.
     :test_tool: =python3 bin/kb_generate.py math --per 3 --dry-run= prints the prompt for 1 blueprint; the real run
       writes =kb/math/generated/<blueprint>.jsonl= with 3 candidates each.
-  - [ ] G3 VERIFY: a candidate enters the bank only when all gates pass -- (a) correct: opus-5-5 and gemini-4-neon
+  - [X] G3 VERIFY: a candidate enters the bank only when all gates pass -- (a) correct: opus-5-5 and gemini-4-neon
         solve it independently and agree, plus sympy for math expressions; (b) gaokao-like: its knowledge count, step
         count and time sit inside the real-item distribution for its blueprint type; (c) novel: max stem similarity to
         every bank item < the threshold measured in B.3; (d) rubric: score points sum to the score and each maps to a
@@ -131,20 +131,36 @@
     :test_tool: =python3 bin/kb_blueprint.py check math= -> 0 problems; summary table printed; threshold + the two
       distributions in fix.archive.
 
-* TODO Phase G -- generate + verify, math pilot [0/3]
+* DONE Phase G -- generate + verify, math pilot [3/3]
   :after: B
   :needs: {"tier":"wsl","box":"c01"}
-  - [ ] G.1 =bin/kb_generate.py math --per 3=: 3 candidates per blueprint (opus-5-5 as setter), each with stem,
+  - [X] G.1 =bin/kb_generate.py math --per 3=: 3 candidates per blueprint (opus-5-5 as setter), each with stem,
         answer, step solution and rubric; written to =kb/math/generated/=.
-  - [ ] G.2 =bin/kb_generate.py verify math=: gates 1-4 in order; solver B = gemini-4-neon, solver A = opus-5-5 run
+  - [X] G.2 =bin/kb_generate.py verify math=: gates 1-4 in order; solver B = gemini-4-neon, solver A = opus-5-5 run
         cold (no access to the setter's answer); accepted items get =source_rank 5=, =generated_from=, quality.
-  - [ ] G.3 report per gate: generated, passed each gate, accepted; 20 accepted + 10 rejected samples for a human look
+  - [X] G.3 report per gate: generated, passed each gate, accepted; 20 accepted + 10 rejected samples for a human look
         in =lab/kb/gen-samples-math.html=.
+    :ORCH_VERIFIED_2026-12-07T15:50Z: (c16_yiqine_1, worktree at origin 30814fad, hskb eddf5336) kb_generate verify math ->
+      916 candidates; gates schema 910, dist 899, novelty 502, solve 476; accepted 476/916, 0 accepted failing a gate;
+      kb.py check math --items -> 0 problems (5818 TeX items, 0 render errors).  Worker c16_yiqine_5, room 613e74, study f3d3c373.
     :test_tool: =python3 bin/kb_generate.py verify math= -> per-gate counts, 0 accepted items failing a gate;
       =python3 bin/kb.py check math --items= -> 0 problems with generated items present.
 
-* TODO Phase J -- blind indistinguishability check [0/2]
+* Phase H -- setter style fix (J feedback) [0/2]
   :after: G
+  Added by the orch 2026-12-07T15:50Z: J ran twice (c16_yiqine_7 8f6e053a, c16_13_ef4677) and FAILS -- judge
+  gpt-6.1-sol accuracy 67.5 % (5 reruns 60-72.5, mean 65.5 %; gemini-4-neon 97.5 % but it recalls the public papers).
+  The judge's give-aways (fix.archive/60) are setter style, so the fix is in generation, not in J.
+  - [ ] H.1 setter style rules in =bin/kb_generate.py=: keep figures as figure data (no coordinate prose for
+        three-views / arcs), =\frac= not =\dfrac=, sorted numeric options, =____= blanks, no =\underline=, Chinese
+        punctuation, round numbers, no redundant conditions; plus a cheap regex/LLM style gate (gate 5) in verify;
+        regenerate + reverify the accepted set.
+  - [ ] H.2 rerun =python3 bin/kb_generate.py blind math --n 40= 5 seeds with gpt-6.1-sol; report the mean.
+    :test_tool: =python3 bin/kb_generate.py verify math= -> 0 accepted failing a gate (gate 5 included); blind mean
+      over 5 seeds <= 60 %.
+
+* TODO Phase J -- blind indistinguishability check [0/2]
+  :after: H
   :needs: {"tier":"wsl","box":"c03"}
   - [ ] J.1 =bin/kb_generate.py blind math --n 40=: 20 accepted generated + 20 held-out real items, shuffled; a judge
         model (not the setter) guesses real vs generated with a reason; print accuracy + confusion.
