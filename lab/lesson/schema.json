@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "lab/lesson/schema.json",
   "title": "lesson -- one narrated, animated solution played by lab/lesson.html?id=<id> (plan 12 A.1)",
-  "description": "The fields lab/solid-steps.js already has, as data: objects.points = PT, objects.labels = LABELS, objects.base = BASE, objects.items = OBJ; steps[i].title / say / tex / show = TITLES[i] / STEPS[i] / TEX[i] / SHOW[i].  say is the narration text and the clip key (sha1(say)[:16], lab/clip.js); LaTeX goes in tex, never in say.",
+  "description": "The fields lab/solid-steps.js already has, as data: objects.points = PT, objects.labels = LABELS, objects.base = BASE, objects.items = OBJ; steps[i].title / say / tex / show = TITLES[i] / STEPS[i] / TEX[i] / SHOW[i].  say is the narration text and the clip key (sha1(say)[:16], lab/clip.js); LaTeX goes in tex, never in say.  answer + asserts are what bin/lesson.py check verifies (plan 12 B.2); the player ignores them.",
   "type": "object",
   "required": [
     "id",
@@ -107,6 +107,10 @@
               "maxItems": 3
             }
           }
+        },
+        "axis": {
+          "type": "boolean",
+          "description": "plane2d: draw the x / y axes (function graphs, conics)"
         }
       }
     },
@@ -148,6 +152,33 @@
             "description": "optional: the key of the object this step is about"
           }
         }
+      }
+    },
+    "answer": {
+      "type": "string",
+      "description": "the final answer the last step states; bin/lesson.py check compares it with the kb answer (kb_verify.same)"
+    },
+    "asserts": {
+      "type": "array",
+      "description": "numeric conditions of the stem recomputed from objects.points by bin/lesson.py check (|lhs-rhs| <= 1e-6): [\"len\",A,B,v] |AB|=v; [\"perp\",A,B,C,D] AB.CD=0; [\"par\",A,B,C,D] AB x CD=0; [\"mid\",M,A,B]; [\"on\",P,A,B] P on line AB; [\"angle\",A,B,C,deg] angle ABC; [\"oncurve\",curveKey,P] P on that curve item; [\"val\",\"f(x)\",x,y] f(x)=y; [\"eq\",lhs,rhs] any expression over A.x / A.y / A.z, dist(A,B), dot(A,B,C,D), sqrt, sin, cos, tan, log, exp, abs, pi",
+      "items": {
+        "type": "array",
+        "minItems": 3,
+        "prefixItems": [
+          {
+            "enum": [
+              "len",
+              "perp",
+              "par",
+              "mid",
+              "on",
+              "angle",
+              "oncurve",
+              "val",
+              "eq"
+            ]
+          }
+        ]
       }
     }
   },
