@@ -46,13 +46,13 @@
     rl429-gated (shared Scenario RPM spent, dispatcher log 10:25Z) -> chain re-posted unpinned 10:29Z:
     B 20261207T102919Z-e68aec -> G 20261207T102940Z-613e74 -> J 20261207T102946Z-ef4677 -> Z 20261207T102953Z-9ed791.
 
-* Goal [0/5]
+* Goal [1/5]
   :USER_VERBATIM_2026-12-02T16:06:49Z: (translated from Chinese) "The key is: once we have collected so many real
     papers and answers, can we use models to simulate questions that are very much like gaokao questions?  The
     integration, the time, the scoring rubric, and so on."
   :USER_VERBATIM_2026-12-02T16:10:31Z: (translated from Chinese) "Take this blueprint idea (think of it as the plan,
     or the planned structure, for setting a question) and write a new plan, using our org_plan skill."
-  - [ ] G1 BLUEPRINT: every real Beijing math item has a blueprint in =kb/math/blueprints.jsonl=: knowledge points
+  - [X] G1 BLUEPRINT: every real Beijing math item has a blueprint in =kb/math/blueprints.jsonl=: knowledge points
         (and their combination), methods + step count (from Phase K when present), item type, score, time_s, rubric
         shape (the score points of the official solution), difficulty position in the paper.
     :test_tool: =python3 bin/kb_blueprint.py check math= -> one blueprint per bjgk item, 0 schema errors, every
@@ -118,15 +118,16 @@
    :rejected: generating whole mock papers first -- items must pass gates one by one before any paper assembly.
    :rejected: one model generates and grades its own items -- the solve gate uses two different models.
 
-* TODO Phase B -- blueprints from real math items [0/3]
+* DONE Phase B -- blueprints from real math items [3/3]
   :needs: {"tier":"wsl","box":"c00"}
-  - [ ] B.1 =bin/kb_blueprint.py build math=: one blueprint per bjgk question (sub-questions grouped as parts), fields
+  - [X] B.1 =bin/kb_blueprint.py build math=: one blueprint per bjgk question (sub-questions grouped as parts), fields
         as in Context; methods/steps from Phase K when =kb/math/steps= exists, else from one step-split prompt on the
         verified solution (same prompt Phase K uses).
-  - [ ] B.2 =bin/kb_blueprint.py check math= (schema, score sums, knowledge ids in the tree) and a per-type summary
+  - [X] B.2 =bin/kb_blueprint.py check math= (schema, score sums, knowledge ids in the tree) and a per-type summary
         table: count, knowledge count, steps, time_s, score (min / median / max).
-  - [ ] B.3 novelty threshold: embed all math stems, measure the similarity of known reprint pairs (=same_as=) and of
+  - [X] B.3 novelty threshold: embed all math stems, measure the similarity of known reprint pairs (=same_as=) and of
         random pairs; set the threshold between them and record both distributions.
+    :ORCH_VERIFIED_2026-12-07T14:25Z: (c16_yiqine_1, worktree at origin e905c8c3, hskb 47302de9) kb_blueprint check math -> 0 problem(s); 307 blueprints / 436 items, steps from phase-K 307/307; threshold 0.892 (reprint 122 pairs median 0.9967, random 50000 pairs p99.9 0.8107); fix.archive/59.  Worker c16_yiqine_7, room e68aec.
     :test_tool: =python3 bin/kb_blueprint.py check math= -> 0 problems; summary table printed; threshold + the two
       distributions in fix.archive.
 
