@@ -42,19 +42,19 @@
   - Student side already built (plan 05): =lab/who.js= + POST /attempt + =bin/attempts.py sync= -> yqe
     attempts/<user>/<yyyy-mm>.jsonl; =bin/mastery.py= -> =yqe/mastery.duckdb= (word mastery + review deck).
 
-* TODO Goal [0/6]
+* TODO Goal [4/6]
   :USER_VERBATIM_2026-11-30T16:10Z: (translated from Chinese where marked) "the goal is to setup repo as foundation to build
     full digitalised, with schema database link with student test output and fast loop to find weakness and set goal
     to improve, like cluster repo hill climb process, the source like digital PDF of textbook, (translated:) 'Three
     Years of Real Papers, Five Years of Mock Papers' [5-3], or the open source data source you just mentioned ...
     we build up the knowledge with git lfs check in, all test question should have unique id, link to knowledge,
     time, answer, this is minimal schema, we can have more information like hardness, the score distribution..."
-  - [ ] G1 KNOWLEDGE: the Mathematics knowledge tree is in =kb/math/knowledge.jsonl=, built from the teaching syllabus
+  - [X] G1 KNOWLEDGE: the Mathematics knowledge tree is in =kb/math/knowledge.jsonl=, built from the teaching syllabus
         (curriculum standard 2017 ed., 2020 rev.) AND the exam syllabus / exam specification; every point carries its
         required level and its exam weight (10-year Beijing frequency); every textbook section maps to >= 1 point.
     :test_tool: =python3 bin/kb.py check math --knowledge= -> PASS, N points, M sections, 0 orphans, every point has
       level + weight.
-  - [ ] G2 SOURCES: every source in =kb/math/sources.jsonl= -- digital PDF, scanned PDF, photo, structured database
+  - [X] G2 SOURCES: every source in =kb/math/sources.jsonl= -- digital PDF, scanned PDF, photo, structured database
         (Beijing gaokao 2016-2025 (10 years), textbooks, 5-3 the owner supplies, open data) -- is in LFS with sha256 and its kind, or
         =unavailable= with a reason; coverage per knowledge point is reported (no source covers everything).
   - [X] C.4 Link harvest (the crawl grows): pull every URL out of each fetched file (PDF link annotations, URLs in the
@@ -71,7 +71,7 @@
           status (skipped rows a reason); the last round added 0 in-scope sources or depth 3 is recorded.
     :test_tool: =python3 bin/kb.py check math --sources= -> 0 rows without (sha256 and lfs path) or reason;
       =bin/kb.py coverage math= -> items per knowledge point, points with < 3 good items listed.
-  - [ ] G3 ITEMS: every question in a fetched source is an item with the MINIMAL schema (id, knowledge[], time,
+  - [X] G3 ITEMS: every question in a fetched source is an item with the MINIMAL schema (id, knowledge[], time,
         answer) plus stem, source, figure paths; ids unique across all of kb; duplicates (5-3 reprints real papers)
         linked by =same_as=.
   - [ ] D.3 Schema round (after all crawled data is normalised into JSON): measure fill rate per field over every
@@ -82,7 +82,7 @@
         :test_tool: the round file exists with the fill-rate table; =python3 bin/kb.py selftest= and every subject's
           =check --items= still pass after the bump.
     :test_tool: =python3 bin/kb.py check math --items= -> 0 schema errors, 0 duplicate ids, render check 0 errors.
-  - [ ] G4 ANSWERS: every item has an answer CROSS-VERIFIED by independent solutions (official / book + AI solutions
+  - [X] G4 ANSWERS: every item has an answer CROSS-VERIFIED by independent solutions (official / book + AI solutions
         by different methods must agree; disagreement = =needs_review=, never shown as an answer); several methods are
         kept to encourage new approaches; numeric/symbolic LLM answers re-checked by sympy.
     :test_tool: =python3 bin/kb.py check math --answers= -> 0 items without answer, 0 llm answers without a check.
@@ -97,6 +97,7 @@
         student's failed steps aggregate into concept/method clusters across different questions, and the probe
         attacks a weak cluster from another angle.
     :test_tool: Phase K test tool (=bin/kb.py simulate --weak method= ranks the planted method first).
+  :MEASURED_2026-12-07T10:35Z: (c16_yiqine_1, owner 12-07 'update status after git pull latest; crawling work has basically finished') on hskb 5942a831, study 16e1c922: kb check math --knowledge/--sources/--items/--answers all 0 problems; 5557 items; coverage 107/109 points >=3 good items; bin/mastery.py probe 30 min PASS (<=1800 s, min quality >= 0.8); kb.py simulate 11/20 @3 probes, 15/20 @4 (FAIL); selftest PASS; links.jsonl 9891 rows, all statused; steps/clusters present, cluster --check PASS; schema round not written.  Mock-paper collection closed 12-06: 360/360 slots.
 * Dependencies
   - Plan 06 Phase A (the shared foundation: private =kb= repo, schema, =bin/kb.py=, mastery join).  This IS plan 06: Phase A below; B and C wait for it.
   - =/tmp/tts-venv= Python (PIL, opencv); add =duckdb=, =jsonschema=, =sympy= (pip) where missing.
