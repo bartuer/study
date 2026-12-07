@@ -45,8 +45,10 @@
     for functions / conics, auto-check of coordinates against the stem.
 
 * EXECUTING 2026-12-07T09:34Z (orch c16_yiqine_1, owner 12-07 '/exec_plan in parallel in large room like topic')
-  - Room =topic= tree: ROOT 20261207T093402Z-eec49e; A e68df1, B 3040c7, C 6f3ac2 done; D fce886 (c16_yiqine_7), E 042b75
-    (c16_yiqine_3) claimed; F f12d7d open (deps A-E).
+  - Room =topic= tree: ROOT 20261207T093402Z-eec49e; A e68df1, B 3040c7, C 6f3ac2 done.  D (fce886), E (042b75), F (f12d7d)
+    CLOSED and HELD 10:44Z: both workers stopped on the C.2 owner gate (D: ~650 bjgk lessons would be redone on a style
+    change).  Gate = hitl 20261207T104247Z-aba722 (Lark om_x100b7e5cd3db44a8b4a077ebe02af51).  E.1 done (study 3dcbacf6,
+    =lab/lesson/picks.json= 1194 picks; report bjgk 25/2123 passing).  Orch re-posts D, E.2, F when the owner answers.
 
 * Goal [3/5]
   Owner 2026-12-02T13:57-13:58Z (translated from Chinese): "At least the real exam questions should have an
@@ -135,9 +137,9 @@
     - :test_tool: =python3 bin/lesson.py report= -> per subject: questions, lessons passing, failed with reasons;
       G4 holds when every bjgk question is either passing or listed.
 
-* TODO Phase E -- hard + good mock questions (pick list) [0/2]
+* TODO Phase E -- hard + good mock questions (pick list) [1/2]
   :after: C
-  - [ ] E.1 pick list =lab/lesson/picks.json=: non-bjgk items with quality >= 0.9 AND (score >= 10 OR the
+  - [X] E.1 pick list =lab/lesson/picks.json=: non-bjgk items with quality >= 0.9 AND (score >= 10 OR the
     student-loop data shows low mastery on their knowledge ids OR two models disagreed before verification) --
     capped at 200 per subject; Chinese / English: narrated evidence walk-through only (text kind).
   - [ ] E.2 gen + check + voice the pick list.
