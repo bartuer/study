@@ -4,6 +4,7 @@
     python3 bin/kb_generate.py math --per 3 [--limit N] [--dry-run] [--jobs 6]   # G.1 -> kb/math/generated/<bp>.jsonl
     python3 bin/kb_generate.py verify math [--jobs 6]                             # G.2 gates 1-4, report per gate
     python3 bin/kb_generate.py report math                                         # G.3 lab/kb/gen-samples-math.html
+    python3 bin/kb_generate.py blind math --n 40 [--judge M] [--batch 10]          # J.1 + J.2 lab/kb/gen-blind-math.html
 
 G.1 setter = claude-opus-5-5 (KB_SETTER): the prompt is the blueprint (parts, knowledge combination, method sequence,
 step count, score, time, rubric shape, context) + its real question as the model to imitate + the generation rules of
@@ -488,13 +489,171 @@ def report(subject, n_acc=20, n_rej=10, seed=13):
     print(f"G.3 {subject}: lab/kb/gen-samples-{subject}.html ({min(n_acc, len(acc))} accepted + {min(n_rej, len(rej))} rejected)")
     return 0
 
+BLIND_PROMPT = """You are an experienced setter of the Beijing gaokao ({zh}) examination.  Below are {n} exam questions,
+numbered.  Some are REAL questions taken from past Beijing gaokao papers; the others were WRITTEN BY A LANGUAGE MODEL to
+imitate them.  The mix is not necessarily half and half.  For each question decide which it is.
+Look at wording, conventions of the Beijing paper, how numbers and conditions are chosen, the naturalness of the
+context, typesetting habits, and anything that gives a model-written question away.  You cannot see figures.
+
+{qs}
+
+Reply with JSON only: {{"answers": [{{"n": 1, "guess": "real" | "generated", "confidence": 0.5-1.0, "reason":
+"<one short sentence>"}}, ... one entry for every question ...]}}"""
+
+
+def blind_text(rows, items=None, pas=None):
+    """the question as a reader sees it: shared stem + parts (numbered) + choices; no ids, no metadata"""
+    if items is not None:   # real question: rows are item ids of one bjgk question
+        parts = [items[i] for i in rows if i in items]
+        p = (pas or {}).get(parts[0].get("passage") or "", {})
+        pre = (p.get("text") or "") if p else ""
+    else:
+        parts = rows; pre = rows[0]["gen"].get("shared_stem") or ""
+    s = (pre + "\n") if pre else ""
+    for k, it in enumerate(parts, 1):
+        st = (it.get("stem") or "").strip()
+        if len(parts) > 1 and not re.match(r"\s*[(\uff08]\s*\d", st):
+            st = f"({k}) " + st
+        s += st + "\n"
+        if it.get("choices"):
+            s += "\n".join(it["choices"]) + "\n"
+    return s.strip()
+
+
+def blind(subject, n=40, seed=13, judge=None, batch=10):
+    """J.1: n/2 accepted generated + n/2 held-out real (bjgk) questions, type-stratified the same way, shuffled; a judge
+    model that is NOT the setter guesses real vs generated.  Real questions are held out = their blueprint produced none
+    of the sampled generated items.  Batches of `batch` questions per call (the judge sees a mix, as a reader would);
+    -> generated/blind.json (sample, guesses, accuracy, confusion) and J.2 lab/kb/gen-blind-<subject>.html"""
+    import random
+    judge = judge or os.environ.get("KB_BLIND_JUDGE", "gpt-6.1-sol")
+    assert judge != SETTER, "the judge must not be the setter"
+    rnd = random.Random(seed)
+    C = candidates(subject); bps = {b["id"]: b for b in jl(KB / subject / "blueprints.jsonl")}
+    items = real_items(subject); pas = {p["id"]: p for p in jl(KB / subject / "passages.jsonl")}
+    acc = sorted(k for k, r in C.items() if r[0]["gen"]["status"] == "accepted")
+    half = n // 2
+    # type mix of the sample = the real paper's mix (blueprint types), so type alone gives nothing away
+    tcount = Counter(b["type"] for b in bps.values()); tot = sum(tcount.values())
+    quota = {t: round(half * c / tot) for t, c in tcount.items()}
+    while sum(quota.values()) != half:
+        t = max(tcount, key=lambda t: half * tcount[t] / tot - quota[t]) if sum(quota.values()) < half else max(quota, key=quota.get)
+        quota[t] += 1 if sum(quota.values()) < half else -1
+    gen_pick, used_bp = [], set()
+    for t, q in sorted(quota.items()):
+        pool = [k for k in acc if bps[k[0]]["type"] == t and k[0] not in used_bp]
+        rnd.shuffle(pool)
+        for k in pool:
+            if len([x for x in gen_pick if bps[x[0]]["type"] == t]) >= q:
+                break
+            if k[0] in used_bp:
+                continue
+            gen_pick.append(k); used_bp.add(k[0])
+    real_pick = []
+    for t, q in sorted(quota.items()):
+        pool = [b for b in bps.values() if b["type"] == t and b["id"] not in used_bp]
+        rnd.shuffle(pool); real_pick += pool[:q]
+    sample = [{"truth": "generated", "key": list(k), "id": C[k][0]["id"].rsplit(".", 1)[0] if len(C[k]) > 1 else C[k][0]["id"],
+               "type": bps[k[0]]["type"], "text": blind_text(C[k])} for k in gen_pick] + \
+             [{"truth": "real", "key": [b["id"]], "id": b["id"], "type": b["type"], "text": blind_text(b["from"], items, pas)}
+              for b in real_pick]
+    rnd.shuffle(sample)
+    for i, x in enumerate(sample, 1):
+        x["n"] = i
+    t0 = time.time()
+
+    def ask(chunk):
+        qs = "\n\n".join(f"Question {x['n']}:\n{x['text']}" for x in chunk)
+        a = kv.chat(judge, BLIND_PROMPT.format(zh=ZH[subject], n=len(chunk), qs=qs), timeout=900, tries=4)
+        got = {}
+        for r in (a.get("answers") or []) if isinstance(a, dict) else []:
+            try:
+                got[int(r.get("n"))] = r
+            except (TypeError, ValueError):
+                pass
+        return got, (a.get("error") if isinstance(a, dict) else None)
+
+    chunks = [sample[i:i + batch] for i in range(0, len(sample), batch)]
+    with ThreadPoolExecutor(len(chunks)) as ex:
+        res = list(ex.map(ask, chunks))
+    miss = []
+    for got, err in res:
+        for x in sample:
+            if x["n"] in got:
+                g = got[x["n"]]; x["guess"] = str(g.get("guess", "")).strip().lower(); x["confidence"] = g.get("confidence")
+                x["reason"] = str(g.get("reason") or "")[:300]
+    for x in sample:
+        if x.get("guess") not in ("real", "generated"):
+            miss.append(x["n"]); x["guess"] = None
+    scored = [x for x in sample if x["guess"]]
+    acc_ = sum(x["guess"] == x["truth"] for x in scored) / max(1, len(scored))
+    conf = Counter((x["truth"], x["guess"]) for x in scored)
+    by_t = {t: round(sum(x["guess"] == x["truth"] for x in scored if x["type"] == t) / max(1, sum(1 for x in scored if x["type"] == t)), 3)
+            for t in quota}
+    out = {"subject": subject, "n": len(sample), "judge": judge, "setter": SETTER, "batch": batch, "seed": seed,
+           "accuracy": round(acc_, 4), "scored": len(scored), "unanswered": miss, "pass": acc_ <= 0.60 and not miss,
+           "rule": "PASS when judge accuracy <= 60 % (chance + 10 points)", "type_quota": quota, "accuracy_by_type": by_t,
+           "confusion": {f"{a}->{b}": c for (a, b), c in sorted(conf.items())}, "wall_s": round(time.time() - t0, 1),
+           "sample": sample}
+    (gen_dir(subject) / "blind.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    blind_sheet(subject, sample)
+    print(f"J.1 {subject}: {len(sample)} questions ({sum(x['truth'] == 'generated' for x in sample)} generated + "
+          f"{sum(x['truth'] == 'real' for x in sample)} held-out real, types {quota} each), judge {judge}, "
+          f"batches of {batch}, {out['wall_s']} s")
+    print(f"  accuracy {acc_:.1%} ({sum(x['guess'] == x['truth'] for x in scored)}/{len(scored)}){' unanswered ' + str(miss) if miss else ''}"
+          f"  by type {by_t}")
+    print("  confusion (truth -> guess):")
+    for a in ("real", "generated"):
+        print(f"    {a:<10} -> real {conf[(a, 'real')]:>3}   generated {conf[(a, 'generated')]:>3}")
+    print(f"  {'PASS' if out['pass'] else 'FAIL'} (<= 60 %) -> generated/blind.json, lab/kb/gen-blind-{subject}.html")
+    return 0 if out["pass"] else 1
+
+
+def blind_sheet(subject, sample):
+    """J.2: the same questions as a human sheet; the answer key is embedded but shown only after submit"""
+    import html
+    T = json.loads((ROOT / "data" / "gen-blind.zh.json").read_text(encoding="utf-8"))   # user-facing strings live in data/
+
+    def esc(s):
+        s = html.escape(s or "")
+        s = re.sub(r"&lt;(/?(?:table|tr|td|th|thead|tbody|br)\b[^&]*)&gt;", r"<\1>", s)
+        return s.replace("\n", "<br>")
+    cards = "".join(f'<div class="c" id="q{x["n"]}"><div class="h">{x["n"]}.</div><div class="t">{esc(x["text"])}</div>'
+                    f'<div class="b"><label><input type="radio" name="g{x["n"]}" value="real"> {T["real"]}</label>'
+                    f'<label><input type="radio" name="g{x["n"]}" value="generated"> {T["generated"]}</label>'
+                    f'<span class="k"></span></div></div>' for x in sample)
+    key = json.dumps({str(x["n"]): x["truth"] for x in sample})
+    out = ROOT / "lab" / "kb"; out.mkdir(parents=True, exist_ok=True)
+    (out / f"gen-blind-{subject}.html").write_text(f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{T["title"]}</title>
+<meta property="og:title" content="{T["title"]}"><meta property="og:description" content="{T["og"]}">
+<script>window.MathJax={{tex:{{inlineMath:[['$','$'],['\\\\(','\\\\)']]}}}};</script>
+<script src="../vendor/mathjax@3.2.2/tex-svg.js" async></script>
+<style>body{{font:15px/1.6 system-ui,sans-serif;max-width:860px;margin:auto;padding:10px}}.c{{border:1px solid #ccc;border-radius:8px;padding:8px 12px;margin:10px 0}}
+.h{{font-weight:600;color:#555}}.b{{margin-top:6px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}}.b label{{padding:6px 2px}}
+.b input{{width:20px;height:20px;vertical-align:middle}}.ok{{border-left:5px solid #2a2}}.no{{border-left:5px solid #c33}}.k{{font-size:13px;color:#555}}
+button{{font-size:17px;padding:10px 22px;margin:10px 0}}#res{{font-weight:600;font-size:17px}}table{{border-collapse:collapse;margin:4px 0}}td,th{{border:1px solid #999;padding:2px 6px}}
+mjx-container{{max-width:100%;overflow-x:auto;overflow-y:hidden}}</style></head><body>
+<h1 style="font-size:19px">{T["h1"].format(n=len(sample))}</h1><p style="color:#555">{T["intro"]}</p>
+{cards}
+<button id="go">{T["submit"]}</button><div id="res"></div>
+<script>const KEY={key};
+document.getElementById('go').onclick=()=>{{let ok=0,n=0,un=0;for(const k in KEY){{const v=(document.querySelector('input[name=g'+k+']:checked')||{{}}).value;
+const c=document.getElementById('q'+k);const s=c.querySelector('.k');s.textContent=KEY[k]==='real'?{json.dumps(T["is_real"])}:{json.dumps(T["is_gen"])};
+if(!v){{un++;continue}}n++;if(v===KEY[k]){{ok++;c.classList.add('ok')}}else c.classList.add('no')}}
+document.getElementById('res').textContent={json.dumps(T["result"])}.replace('{{ok}}',ok).replace('{{n}}',n).replace('{{pct}}',n?Math.round(100*ok/n):0).replace('{{un}}',un);}};
+</script></body></html>""", encoding="utf-8")
+
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if a and a[0] in ("verify", "report"):
+    if a and a[0] in ("verify", "report", "blind"):
         ap = argparse.ArgumentParser(); ap.add_argument("cmd"); ap.add_argument("subject"); ap.add_argument("--jobs", type=int, default=6)
+        ap.add_argument("--n", type=int, default=40); ap.add_argument("--seed", type=int, default=13); ap.add_argument("--judge")
+        ap.add_argument("--batch", type=int, default=10)
         x = ap.parse_args()
-        sys.exit(verify(x.subject, x.jobs) if x.cmd == "verify" else report(x.subject))
+        sys.exit(verify(x.subject, x.jobs) if x.cmd == "verify" else report(x.subject) if x.cmd == "report"
+                 else blind(x.subject, x.n, x.seed, x.judge, x.batch))
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("subject"); ap.add_argument("--per", type=int, default=3); ap.add_argument("--limit", type=int)
     ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--jobs", type=int, default=6)
