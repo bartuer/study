@@ -19,7 +19,7 @@ VENDOR = ROOT / "lab/vendor/lucide@1.84.0"          # gitignored: codepoints.jso
 SRC = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/icf/package/font/lucide.woff2")
 ICONS = ["play", "pause", "chevron-left", "chevron-right", "volume-2", "rotate-ccw", "rotate-3d", "locate", "x",
          "refresh-cw", "panel-top-close", "panel-top-open", "languages", "gauge", "check", "list", "hand", "move-3d",
-         "info", "repeat", "mic", "list-restart", "shapes", "box", "toy-brick", "image"]
+         "info", "repeat", "mic", "list-restart", "shapes", "box", "toy-brick", "image", "printer"]
 
 
 def main():

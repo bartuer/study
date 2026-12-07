@@ -34,3 +34,4 @@
 .i-box::before { content: "\e061"; }
 .i-toy-brick::before { content: "\e347"; }
 .i-image::before { content: "\e0f6"; }
+.i-printer::before { content: "\e141"; }
