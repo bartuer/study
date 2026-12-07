@@ -115,12 +115,40 @@ def check(subject, parts=("knowledge", "sources", "items", "answers"), kb=None, 
                         errs.append(f"{where}: unknown knowledge point {k}")
                 if "answers" in parts and list(parts) != ["answers"] and (not str(r.get("answer", "")).strip() or not r.get("solutions")):
                     errs.append(f"{where}: no answer or no solution")
+    if "items" in parts and (base / "generated").exists():
+        # plan 13 G5: accepted generated items (kb/<subject>/generated/*.jsonl, gen.status == accepted) meet the item schema,
+        # carry source_rank 5 + generated_from, use tree knowledge ids, and never reuse a bank id; rejected rows are not served
+        ng = 0
+        for f in sorted((base / "generated").glob("*.jsonl")):
+            for n, r in jsonl(f):
+                if (r.get("gen") or {}).get("status") != "accepted":
+                    continue
+                ng += 1; where = f"{subject}/generated/{f.name}:{n}"
+                for e in vi.iter_errors({k: v for k, v in r.items() if k not in ("gen", "generated_from")}):
+                    errs.append(f"{where}: {e.message[:120]}")
+                i = r.get("id", "")
+                if not i.startswith(subject + ".gen."):
+                    errs.append(f"{where}: generated id {i!r} not under {subject}.gen.")
+                if i in ids:
+                    errs.append(f"{where}: duplicate id {i}")
+                ids.add(i)
+                if r.get("source_rank") != 5 or not r.get("generated_from"):
+                    errs.append(f"{where}: accepted generated item without source_rank 5 / generated_from")
+                for k in r.get("knowledge", []):
+                    if know and k not in know:
+                        errs.append(f"{where}: unknown knowledge point {k}")
+                if not str(r.get("answer", "")).strip() or not r.get("solutions"):
+                    errs.append(f"{where}: no answer or no solution")
+        if not quiet and ng:
+            print(f"generated: {ng} accepted items checked")
     if "items" in parts and (base / "items").exists():
         errs += blind_gate(subject, base, quiet)
     if list(parts) == ["answers"] and (base / "items").exists():
         errs += answers_gate(subject, base, quiet)
     if render or list(parts) == ["items"]:   # --items alone = the Phase D gate, which includes the render check
-        rs = [r for r in read_items(subject, kb) if r.get("stem") and "$" in r["stem"] + "".join(r.get("choices", []))]
+        gen = [r for f in sorted((kb / subject / "generated").glob("*.jsonl")) for _, r in jsonl(f)
+               if (r.get("gen") or {}).get("status") == "accepted"] if (kb / subject / "generated").exists() else []
+        rs = [r for r in read_items(subject, kb) + gen if r.get("stem") and "$" in r["stem"] + "".join(r.get("choices", []))]
         bad = render_check([{"id": r["id"], "stem": r["stem"] + " " + " ".join(r.get("choices", []))} for r in rs])
         if not quiet:
             print(f"render: {len(rs)} items with TeX, {len(bad)} errors")
@@ -329,16 +357,37 @@ const { chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');
 """
 
 
+def render_check_node(items):
+    """same TeX spans as RENDER_JS, typeset by node MathJax 3.2.2 without a browser (bin/lesson_tex.cjs).  MEASURED 12-07
+    on c16: headless chromium hangs to the 300 s timeout even for one '$x^2$' (/tmp tmpfs near full), so --items could
+    never finish there; KB_RENDER=node (or the browser timing out) uses this path."""
+    pat = re.compile(r"(?<!\\)\$\$([\s\S]+?)(?<!\\)\$\$|(?<!\\)\$([^$]+?)(?<!\\)\$|\\\(([\s\S]+?)\\\)")
+    lines = [[it["id"], m.group(1) or m.group(2) or m.group(3)] for it in items for m in pat.finditer(it["stem"])]
+    env = dict(os.environ); env.setdefault("MATHJAX_FULL", "/tmp/node_modules/mathjax-full")
+    p = subprocess.run(["node", str(ROOT / "bin/lesson_tex.cjs")], input=json.dumps(lines, ensure_ascii=False),
+                       capture_output=True, text=True, env=env, timeout=1800)
+    try:
+        return [f"render {i}: {t[:40]} ({e[:60]})" for i, t, e in json.loads(p.stdout.strip().splitlines()[-1])]
+    except Exception:
+        return [f"render: no result ({p.stderr.strip()[-120:]})"]
+
+
 def render_check(items):
     if not items:
         return []
+    if os.environ.get("KB_RENDER") == "node":
+        return render_check_node(items)
     env = dict(os.environ)
     env.setdefault("PLAYWRIGHT_CORE", "/tmp/node_modules/playwright-core")
     env.setdefault("CHROMIUM", "/root/.cache/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell")
     d = Path(tempfile.mkdtemp(prefix="kbrender.")); (d / "r.cjs").write_text(RENDER_JS)
     (d / "s.json").write_text(json.dumps([[it["id"], it["stem"]] for it in items], ensure_ascii=False))
-    p = subprocess.run(["node", str(d / "r.cjs"), str(d / "s.json"), str(ROOT / "lab/vendor/mathjax@3.2.2/tex-svg.js")],
-                       capture_output=True, text=True, env=env, timeout=300)
+    try:
+        p = subprocess.run(["node", str(d / "r.cjs"), str(d / "s.json"), str(ROOT / "lab/vendor/mathjax@3.2.2/tex-svg.js")],
+                           capture_output=True, text=True, env=env, timeout=300)
+    except subprocess.TimeoutExpired:
+        print("render: headless chromium timed out after 300 s -> node MathJax (bin/lesson_tex.cjs)")
+        return render_check_node(items)
     try:
         return [f"render {x}" for x in json.loads(p.stdout.strip().splitlines()[-1])]
     except Exception:
