@@ -138,12 +138,19 @@
     - :test_tool: =python3 bin/kb_drift.py profile math && python3 bin/kb_drift.py diff math= -> 15 profiles,
       10 science-line pairs + 4 li/wen pairs; the MEASURED Jaccard table reproduced to 2 decimals.
 
-* TODO Phase B -- returning questions across years [0/2]
-  :after: A
-  - [ ] B.1 =bin/kb_drift.py returns math=: candidate pairs (later year, earlier year) over ALL real papers (li, wen,
+* DONE Phase B -- returning questions across years [2/2]
+  :room: done 20261208T141922Z-70929f (c16_yiqine_1) study 39b94a8a, hskb 84593ff3, fix.archive/64.  Author re-ran
+    =returns math= at origin 2026-12-08T14:35Z (judge cache, 0 new calls): 185 candidate pairs = varied 41,
+    same-blueprint 95, false-match 49, reprint 0; hand sample 20/20 (precision 1.00).  Author spot-check of 4 more
+    varied pairs (2023 q12 <- 2017-li q9 hyperbola eccentricity; 2024 q5 <- 2016-li q4 vector condition necessary /
+    sufficient; 2025 q1 <- 2023 q1 inequality-set intersection; 2017-li q3 <- 2016-li q3 flowchart): 4/4 agree.
+    Key change recorded in fix.archive/64: exact method-sequence equality matched 0 pairs, loosened to type + L3 set
+    + step band + method Jaccard >= 0.5; leaf-knowledge Jaccard >= 0.5 is a free pre-filter (varied recall 38/41,
+    0 false-match) for Phase C.
+  - [X] B.1 =bin/kb_drift.py returns math=: candidate pairs (later year, earlier year) over ALL real papers (li, wen,
         unified) by the match keys in Context; one judge call labels each pair reprint / varied / same-blueprint /
         false-match with a one-line reason.  -> =kb/math/drift/returns.jsonl=.
-  - [ ] B.2 a side-by-side page (both stems, both method chains, the label) in =lab/drift.html=; hand-check 20
+  - [X] B.2 a side-by-side page (both stems, both method chains, the label) in =lab/drift.html=; hand-check 20
         random labelled pairs.
     - :test_tool: =python3 bin/kb_drift.py returns math= -> pair counts per label and per year gap; precision of the
       judge labels on the 20-pair hand sample >= 0.8 (recorded in fix.archive).
