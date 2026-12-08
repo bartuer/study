@@ -1,0 +1,194 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 15 gaokao.paper.drift.timeline
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey
+  the rules defined in this project's per-repo instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  Both auto-load into every GHCP CLI session.  Read the current
+  rules there and follow them.  This plan intentionally does
+  not restate any rule -- the per-repo instructions are the
+  single source of truth.
+
+* Execution environment
+  This plan runs on a multi-machine environment described in:
+
+    - ${FLEET_HOME:-$HOME/.fleet}/cluster.md
+
+  Read it before executing.  Where it defines parallelism, it
+  outranks subagent fan-out.  This plan does not restate it.
+
+* MEASURED 2026-12-08T08:00Z (author c16_yiqine_5)
+  - =cli -r= header: "ASK 0 HITL 2 PERM 0 ERR 0 STALL 147 IDLE 7 DEAD 0 GONE 0|208 live/33 box".
+  - c16 study pool: c16_yiqine_1/3/4/7 WAIT (plans 13/14 done or failed), c16_yiqine_5 BUSY (this plan),
+    c16_chhk_lark BUSY (chat).  No live session works on a year-over-year comparison of real papers; ODSP boxes are
+    STALL (rl429-gated since 12-07, plan 13/14 EXECUTING notes), so phases are unpinned and run on c16.
+  - Group to JOIN (do not create one): room =topic= on hub c16wsl (plans 06-14 post there).
+  - Real Beijing gaokao (bjgk) papers in kb (hskb caf8fd25):
+    - math: 15 papers.  2016-2019 have two papers each (=bjgk-YYYY-li= science, =bjgk-YYYY-wen= liberal arts);
+      2020-2026 one unified paper (=bjgk-YYYY=).  28-30 items each, 150 points (2025 sums to 147.96: its part scores
+      are split estimates 7.08 / 4.72, rounding only).
+    - physics, chemtry, biology: one paper per year 2016-2025 (=bjgk-YYYY=); steps.jsonl exists for math (all
+      items) and chemtry (2656 rows), not yet for physics / biology.
+  - Year-over-year overlap of the science line (li 2016-19, then unified), measured on knowledge ids cut to level 3
+    (=math.K.a.b.c=) and on solution-0 method ids (steps.jsonl), Jaccard:
+    | pair           | knowledge L3 | method |
+    | 2016li-2017li  | 0.88 | 0.64 |
+    | 2017li-2018li  | 0.83 | 0.58 |
+    | 2018li-2019li  | 0.79 | 0.53 |
+    | 2019li-2020    | 0.83 | 0.59 |
+    | 2020-2021      | 0.94 | 0.71 |
+    | 2021-2022      | 1.00 | 0.57 |
+    | 2022-2023      | 0.83 | 0.64 |
+    | 2023-2024      | 0.94 | 0.65 |
+    | 2024-2025      | 1.00 | 0.60 |
+    | 2025-2026      | 0.80 | 0.66 |
+    li vs wen of the same year: knowledge 0.67-0.88, method 0.49-0.67.  Knowledge points are near-constant at level 3;
+    the year-to-year change lives in the methods and in how points combine.
+  - Repeats: 25 bjgk math items carry =same_as=, all li<->wen pairs of the SAME year (2017-2019); no cross-year link
+    exists yet.  Plan 13 B.3 novelty data (=math/generated/novelty.json=, bge-m3): 30.5 % of bjgk items have a
+    non-reprint nearest neighbour above the 0.892 threshold -- candidates for "the same question, varied, again".
+  - Syllabus: =math/syllabi.jsonl= = curriculum standard 2017/2020 (current), gaokao evaluation system 2019, national
+    exam syllabus (discontinued after 2019, last edition old curriculum).  Level-3 points used only 2020+ (science
+    line): =math.K.5.1= modelling / inquiry -- the new curriculum shows; none used only 2016-19.
+
+* Goal [0/4]
+  :USER_VERBATIM_2026-12-08T07:48:01Z: (translated from Chinese) "I looked: the varied questions are fine.  The key
+    is how to find the knowledge points that need questions; once the point is found, the question is easy to set.
+    But the knowledge-point clustering makes it hard to find at retrieval time, so your suggestion is that we only
+    search the bank, i.e. our 26,000 questions.  Then we can rank them by relevance, by year, by the nature of the
+    exam -- a rank.  Another direction well worth researching is to compare the real papers year by year: e.g. how
+    2023 differs from 2024, 2024 from 2025.  We look at their overlap -- knowledge-point overlap, method overlap --
+    and can even find examples of the same question that came back again after being varied.  Then we can estimate
+    that, along the time axis, how the exam sets its questions changes in a predictable way.  Write a new org_plan to
+    track how the real papers change along the timeline; note that the syllabus and the knowledge points differ from
+    year to year, and that for about 5 years Beijing set separate science and liberal-arts math papers, so those years
+    have two real papers.  Give priority to the science papers."
+  - [ ] G1 TIMELINE: one per-paper profile for every real paper (math science line first), and a per-year-pair diff:
+        knowledge overlap (level 3 and leaf, score-weighted), method overlap, item-type / score / position mix,
+        points and methods that enter or leave -- with the syllabus era of each year recorded.
+    :test_tool: =python3 bin/kb_drift.py profile math && python3 bin/kb_drift.py diff math= -> one row per paper,
+      one row per adjacent pair of the science line (2016li..2019li, 2020..2026) and per li/wen year; the numbers
+      above (MEASURED) reproduced; 0 schema errors in =kb/math/drift/*.jsonl=.
+  - [ ] G2 RETURNS: cross-year "came back varied" pairs -- a later real item whose stem or solution chain matches an
+        earlier real item (same knowledge combination + same method sequence, or stem similarity over the novelty
+        threshold), each pair labelled reprint / varied / same-blueprint / false-match by a model and checked by hand
+        on a sample.
+    :test_tool: =python3 bin/kb_drift.py returns math= -> candidate pairs with labels; precision on a 20-pair hand
+      sample >= 0.8; the pair list in =kb/math/drift/returns.jsonl= and on a page with both stems side by side.
+  - [ ] G3 PREDICTABLE (measured, not assumed): a forecast of year Y's paper from years < Y (point and method shares,
+        returning blueprints) beats the naive "same as last year" baseline on held-out years 2023-2026.
+    :test_tool: =python3 bin/kb_drift.py backtest math --from 2023= -> per held-out year: forecast vs naive error on
+      point shares (L1 distance) and recall of the methods / returning items that actually appeared; PASS when the
+      forecast beats naive in >= 3 of 4 years.  A FAIL is a result: record it.
+  - [ ] G4 RANK: bank retrieval (the 26k items) ranked by relevance to a target point, year recency, exam nature
+        (real gaokao > district mock > textbook) and the forecast weight of G3, served by the existing probe path.
+    :test_tool: =python3 bin/kb_drift.py rank math --point <id> --n 10= -> ranked list with the score parts; the
+      plan 14 R arm re-run with this rank (=kb.py simulate --subject math --weak method --fill R --runs 20=) is not
+      worse than fix.archive/62's R row.
+
+* Dependencies
+  - Plans 06-11 Phase D/E/K: items with knowledge ids, verified answers, steps (math done; chemtry steps present;
+    physics / biology steps missing -- G1 for them uses knowledge only until plan 07/09 K lands).
+  - Plan 13 Phase B: =blueprints.jsonl= (method sequence per real question) and the bge-m3 novelty threshold.
+  - Embeddings: =bin/kb_embed.py= (bge-m3 on the K.2 hosts, cached in =kb/<subject>/emb/cache=).
+  - Models via each box's lserver for the G2 pair labels (one judge call per candidate pair).
+
+* Context
+** What "the same question came back varied" means here
+   - reprint: same stem up to wording (the li/wen same-year pairs already carry =same_as=).
+   - varied: same knowledge combination and method sequence (blueprint-equal within +-1 step), different numbers /
+     context / function family -- the plan 13 generation rules, applied by the real setter.
+   - same-blueprint: same blueprint shape (type, position band, points, steps) but a different method chain.
+   - The match keys, cheapest first: (1) blueprint equality (knowledge L3 set + method sequence), (2) stem embedding
+     similarity >= novelty threshold, (3) solution-chain step-cluster Jaccard; a model labels only the candidates.
+** Eras the comparison must respect
+   - 2016-2019: separate li (science) / wen (liberal arts) math papers -- the only split years kb holds (the owner's
+     "about 5 years" includes earlier years not in kb); national exam syllabus in force until 2019.
+   - 2020-2026: one unified paper (=bjgk-2020= is titled "Mathematics 2020", no li/wen).
+   - Curriculum per year (old curriculum vs standard 2017/2020 rev.) is NOT assumed: A.1 records it per paper from
+     =syllabi.jsonl= and the paper's own header, "unknown" when neither says; =math.K.5.1= (modelling, 2020+ only) is
+     the one measured marker so far.
+   - A diff across an era boundary is reported with the boundary marked, never silently pooled.
+** Priority
+   - Math science line first (li 2016-2019 + unified 2020-2026 = 11 papers); wen papers as a side line (li vs wen
+     same year, and wen 2016-19 as its own short series); then physics, chemistry, biology (10 papers each).
+** Placement
+   - kiss: one script =bin/kb_drift.py= (profile, diff, returns, backtest, rank), outputs under
+     =kb/<subject>/drift/=; a report page =lab/drift.html= for the owner.  No service.
+   - Phase G2 fires one judge call per candidate pair (~hundreds); the rest is local arithmetic.
+   :rejected: re-clustering knowledge points for this plan -- the comparison is on the existing tree ids (cut to
+     level 3) and on method ids, which the owner and the tree already share; plan 14 D showed clusters blur methods.
+
+* TODO Phase A -- profiles and year-pair diffs (math science line) [0/2]
+  - [ ] A.1 =bin/kb_drift.py profile math=: per paper: era, line (li / wen / unified), items, score, type mix,
+        score-weighted knowledge shares (leaf and level 3), method shares (solution 0), position of each point.
+        -> =kb/math/drift/profiles.jsonl=.
+  - [ ] A.2 =bin/kb_drift.py diff math=: per adjacent pair of the science line and per li/wen year: Jaccard and
+        score-weighted overlap of knowledge (L3, leaf) and methods, entering / leaving points and methods, type /
+        position shifts; era boundary flagged.  -> =kb/math/drift/diffs.jsonl= + a table on =lab/drift.html=.
+    - :test_tool: =python3 bin/kb_drift.py profile math && python3 bin/kb_drift.py diff math= -> 15 profiles,
+      10 science-line pairs + 4 li/wen pairs; the MEASURED Jaccard table reproduced to 2 decimals.
+
+* TODO Phase B -- returning questions across years [0/2]
+  :after: A
+  - [ ] B.1 =bin/kb_drift.py returns math=: candidate pairs (later year, earlier year) over ALL real papers (li, wen,
+        unified) by the match keys in Context; one judge call labels each pair reprint / varied / same-blueprint /
+        false-match with a one-line reason.  -> =kb/math/drift/returns.jsonl=.
+  - [ ] B.2 a side-by-side page (both stems, both method chains, the label) in =lab/drift.html=; hand-check 20
+        random labelled pairs.
+    - :test_tool: =python3 bin/kb_drift.py returns math= -> pair counts per label and per year gap; precision of the
+      judge labels on the 20-pair hand sample >= 0.8 (recorded in fix.archive).
+
+* TODO Phase C -- is the drift predictable? [0/1]
+  :after: B
+  - [ ] C.1 =bin/kb_drift.py backtest math --from 2023=: for each held-out year Y in 2023-2026, forecast Y's point and
+        method shares from years < Y (exponentially weighted trend + returning-blueprint rate from Phase B) and
+        compare with the naive forecast "Y = Y-1".  Report L1 error on point shares, recall of the methods that
+        appear in Y, and recall of Y's items that are B returns of an earlier item.
+    - :test_tool: the backtest table printed and recorded in fix.archive; PASS when the forecast beats naive in
+      >= 3 of 4 held-out years.  A FAIL is a result too: record it.
+    :interrupt: the owner reads the backtest and decides whether the forecast weight joins the Phase D rank.
+
+* TODO Phase D -- rank the bank by relevance, year and exam nature [0/1]
+  :after: A
+  - [ ] D.1 =bin/kb_drift.py rank math --point P --n N=: score = relevance to P (knowledge share of P in the item,
+        method match) x recency (year) x exam nature (bjgk 1.0 > district mock > textbook, the =source_rank= scale)
+        (the forecast weight of P from Phase C is added only after the owner's yes at C.1 -- D does not wait for C);
+        feed it to =mastery.probe_pick= as a tie-break and to =kb_order.fill --mode R=.
+    - :test_tool: =python3 bin/kb_drift.py rank math --point math.K.6.2.4 --n 10= prints the ranked list with the
+      score parts; =python3 bin/kb.py simulate --subject math --weak method --fill R --runs 20= not worse than the R
+      row of fix.archive/62 (found <= 8: 7/20).
+
+* TODO Phase E -- the other science subjects [0/1]
+  :after: B
+  - [ ] E.1 run A + B for physics, chemtry, biology (one paper per year 2016-2025; knowledge only where steps.jsonl
+        is missing); note the 2020/2021 curriculum boundary per subject.
+    - :test_tool: =python3 bin/kb_drift.py diff physics|chemtry|biology= -> 9 adjacent pairs each, 0 schema errors;
+      =returns= pair counts per subject.
+
+* TODO Phase Z -- integrate (E2E): timeline report for the owner [0/1]
+  :after: A,B,C,D,E
+  - [ ] Z.1 =lab/drift.html=: per subject the year-pair table, the entering / leaving points and methods, the returns
+        with both stems side by side, the backtest result; one PDF of it for the owner (same print path as
+        =lab/report14d=); the owner looks at it in the study Lark group.
+    - :test_tool: =node lab/check_mobile.cjs --only drift.html= 6/6 views, 0 JS errors; every Goal :test_tool: above
+      re-run green (or its FAIL recorded).
+
+* Main Loop
+  - (R) run the phase's :test_tool:, read what is wrong or missing.
+  - (E) fix =bin/kb_drift.py= or the inputs it reads; never rewrite items (plans 06-11 own them).
+  - (P) re-run the :test_tool:, read the table.
+  - (L) until it passes, or the FAIL is recorded (Phase C).
+
+* References
+  - Plan 13 (=.github/REPL/13.gaokao.blueprint.item.generation.org.txt=): blueprints, novelty threshold (B.3).
+  - Plan 14 (=.github/REPL/14.question.setting.targeted.dynamic.org.txt=) and fix.archive/62: targeted generation
+    did not beat retrieval (method-impure clusters) -- the reason this plan ranks the bank instead.
+  - Plan 06 Phase K: =kb/math/steps.jsonl=, =methods.jsonl= (method ids used by the method overlap).
+  - (link "/workspace/study/bin/mastery.py" 1): =probe_pick=; (link "/workspace/study/bin/kb_order.py" 1): =fill --mode R=.
+  - =kb/math/syllabi.jsonl=: the curriculum / syllabus sources per era.
