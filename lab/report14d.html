@@ -1,0 +1,128 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>计划 14 阶段 D 详细报告：针对性出题 vs 题库检索</title>
+<!-- owner 12-08 02:02Z (translated from Chinese): "make this report more detailed, with real examples; if the questions need
+     to be a PDF, generate a PDF -- I want to look at it".  Report on plan 14 Phase D (fix.archive/62).  Every example is
+     a real record: fills from hskb ff89b42a math/generated/sim/ord.{V,S}.jsonl, the walk-through from a replay of
+     kb_order.simulate_fill with trace=[] on the cached fills (0 model calls; seed 8 and seed 2, arms R and RVS, the same
+     found-at sittings as the 12-07 run).  report14d.pdf is rendered from this page by headless Chromium (A4). -->
+<style>
+@page{size:A4;margin:16mm 16mm 15mm}
+body{font:10.5pt/1.7 "PingFang SC","Microsoft YaHei",sans-serif;color:#111;max-width:178mm;margin:auto;padding:6mm 3mm}
+h1{font-size:15pt;margin:0 0 1mm}h2{font-size:12.5pt;margin:6mm 0 2mm;border-bottom:1px solid #999;padding-bottom:1mm}
+h3{font-size:11pt;margin:4mm 0 1mm}
+.sub{color:#555;font-size:9.5pt}
+.box{border:1px solid #bbb;border-radius:2mm;padding:2mm 3.5mm;margin:2mm 0;break-inside:avoid}
+.box.ok{border-left:4px solid #2f9e44}.box.bad{border-left:4px solid #e03131}.box.src{background:#f6f6f6}
+.tag{display:inline-block;font-size:8.5pt;border:1px solid #888;border-radius:1mm;padding:0 1.5mm;margin-right:1.5mm;color:#333}
+table{border-collapse:collapse;font-size:9.5pt;margin:2mm 0}td,th{border:1px solid #888;padding:.8mm 2.2mm;text-align:center}
+th{background:#eee}
+.l{text-align:left}
+.kv{color:#555;font-size:9pt}
+ol,ul{margin:1mm 0;padding-left:6mm}
+.big{font-size:11.5pt;font-weight:600}
+.pb{break-before:page}
+</style>
+<script>window.MathJax = { tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] }, svg: { fontCache: "global" } };</script>
+<script src="./vendor/mathjax@3.2.2/tex-svg.js" async></script>
+</head><body>
+<h1>计划 14 阶段 D：针对性出题能不能比“从题库挑题”更快找出弱点？</h1>
+<div class="sub">详细报告 · 数学 · 2026-12-08 · 数据：hskb ff89b42a，study fix.archive/62；文中所有题目、数字都来自实验的真实记录</div>
+
+<h2>一、结论</h2>
+<p class="big">没有更快。在 2 轮（每轮 30 分钟）之内，三种做法都一个弱点也没找到（0/20）；8 轮之内，“生成题”这一组和“只挑题”一样，都是 7/20。</p>
+<p>问题不在题出得好不好，而在<b>诊断单位</b>：系统把“解题步骤的聚类”当作弱点单位，但一个聚类里混着好几种方法。题目出得再准，系统也只能说“这个聚类有问题”，说不出“是哪种方法有问题”。如果直接用“方法”作为诊断单位，只用题库题，2 轮就能找到 16/20。</p>
+
+<h2>二、实验怎么做</h2>
+<ul>
+<li><b>模拟学生</b>：20 个，每人埋一个“方法”弱点（例如“等差等比性质”“作差比较法”）。凡是解题过程中用到这个方法的题，他一定做错；其余的题一定做对。</li>
+<li><b>系统看不到答案的原因</b>，只看到对错。它维护 271 个“步骤聚类”的怀疑概率，每题做完更新一次。</li>
+<li><b>找到</b>的标准：怀疑概率最高的那个聚类里，占比最大的方法正好是埋下的那个。</li>
+<li><b>三种做法</b>（只有“下单补题”这一步不同，其余完全一样）：
+ <ul>
+ <li><b>R</b>：从题库里挑一道含有这个聚类步骤的题；</li>
+ <li><b>RV</b>：先按“蓝图”生成一道变式题（计划 13 的出题+四道关卡），没通过就退回 R；</li>
+ <li><b>RVS</b>：先把一道真题“步骤改写”，让目标步骤决定答案，再加一道关卡，检查两个独立解题模型的步骤里都确实出现了目标聚类；不行再 V，再 R。</li>
+ </ul></li>
+<li>第 1 轮由自适应选题器从题库出题；从第 2 轮起，先给怀疑最大的前 3 个聚类各“下一单”，再由选题器补满 30 分钟。</li>
+</ul>
+
+<h2>三、结果</h2>
+<table>
+<tr><th>做法</th><th>2 轮内找到</th><th>4 轮内</th><th>8 轮内</th><th>共出题</th><th>其中下单题</th><th>其中生成题</th><th>学生答错</th></tr>
+<tr><td>R 只挑题</td><td>0/20</td><td>3/20</td><td>7/20</td><td>1300</td><td>129</td><td>0</td><td>107</td></tr>
+<tr><td>RV 加变式题</td><td>0/20</td><td>2/20</td><td>4/20</td><td>1225</td><td>147</td><td>53</td><td>111</td></tr>
+<tr><td>RVS 再加改写题</td><td>0/20</td><td>3/20</td><td>7/20</td><td>1254</td><td>127</td><td>82</td><td>95</td></tr>
+</table>
+<p class="kv">通过标准：RVS 在 2 轮内比 R 多找到至少 4 个；实际多 0 个，未通过。为这个实验共下单 237 次，生成并采用 97 道新题（变式 49/130，改写 48/107），模型调用约 850 次，耗时约 3 小时 40 分；只跑 R 只要 6.5 分钟。</p>
+<p class="kv">每个学生在第几轮被找到（“-”= 8 轮内没找到）：<br>
+R　　3 - 5 5 - - - 3 - - - - 6 - - - - - 8 3<br>
+RV　 - - - - - - - 3 - - - - 7 - - - - 7 - 3<br>
+RVS 4 - 8 8 - - - 3 - - - - 7 - - - 8 4 - -</p>
+
+<h2 class="pb">四、实例一：一个学生从头到尾（第 8 号学生，弱点 = 等差等比性质）</h2>
+<p>这是“找到了”的例子。两种做法都在第 3 轮找到，生成题没有让它提前。</p>
+<table>
+<tr><th>轮</th><th class="l">发生了什么</th><th>累计出题 / 答错</th><th class="l">系统最怀疑的聚类</th></tr>
+<tr><td>1</td><td class="l">选题器从题库出 10 题，恰好没有用到“等差等比性质”的，全对</td><td>10 / 0</td><td class="l">无（都在先验 0.075）</td></tr>
+<tr><td>2</td><td class="l">因为第 1 轮没有错题，没有任何聚类被怀疑，<b>一单也下不出去</b>；选题器又出 9 题，全对</td><td>19 / 0</td><td class="l">无</td></tr>
+<tr><td>3</td><td class="l">选题器出到 2 道数列题，答错</td><td>28 / 2</td><td class="l">“等差数列的判定与基本量”<br>概率 0.60，主方法正是等差等比性质 → <b>找到</b></td></tr>
+<tr><td>4</td><td class="l">开始下单。R：挑到题库题“等额本金还款每期是否成等差数列”，答错；RVS：同一单也是题库题（该聚类没有通过的改写题），另一单用了改写题（见下），答对</td><td>36 / 4–5</td><td class="l">同上，概率升到 0.92</td></tr>
+</table>
+<p>要点：<b>针对性下单只能在出现错题之后开始</b>。第 1 轮没错题，第 2 轮就无单可下，所以“2 轮内”这个指标对任何做法都几乎不可能达到。</p>
+
+<h3>第 4 轮 RVS 用到的一道改写题（已通过全部关卡）</h3>
+<div class="box src"><span class="tag">原题</span><span class="tag">2019 高考 填空</span>记 $S_n$ 为等比数列 $\{a_n\}$ 的前 $n$ 项和．若 $a_1=1$，$S_3=\frac34$，则 $S_4=$______．</div>
+<div class="box ok"><span class="tag">改写题</span><span class="tag">目标聚类：数形结合比较大小</span>已知等比数列 $\{a_n\}$ 的第 $3$ 项 $a_3=9$，其前 $3$ 项的和为 $\frac{27}{4}$，则该数列的前 $5$ 项和 $S_5=$______．
+<div class="kv">答案 $\frac{99}{4}$（由 $\frac{1+q+q^2}{q^2}=\frac34$ 得 $q=-2$，$a_1=\frac94$）。</div></div>
+<p>这道题明明是等比数列，学生却<b>答对了</b>，因为原题的解题步骤被标成“设元表示、公式代入、等价变形化简、配方”，没有一步标成“等差等比性质”。这暴露了第二个问题：<b>方法标签本身不稳定</b>，同类题有时标“等差等比性质”，有时标“公式代入”。</p>
+
+<h2>五、实例二：永远找不到的学生（第 2 号学生，弱点 = 作差比较法）</h2>
+<p>8 轮共出 65 题，只答错 1 题，三种做法都没找到。原因：271 个聚类里，没有一个以“作差比较法”为主；它在任何聚类里的占比最高只有 7%（“代入条件化简与判界”）。<b>按“找到”的定义，这个学生无论出什么题都不可能被找到。</b>20 个学生里有 6 个属于这种情况。</p>
+
+<h2 class="pb">六、生成的题目实例</h2>
+<h3>1. 通过的改写题（S）</h3>
+<div class="box src"><span class="tag">原题</span><span class="tag">2024 北京 第 2 题</span>若复数 $z$ 满足 $\frac{z}{\mathrm i}=-1-\mathrm i$，则 $z=$（　）</div>
+<div class="box ok"><span class="tag">改写题</span><span class="tag">目标：复数代数变形与运算，第 1 步</span>已知复数 $z$ 的共轭复数为 $\overline z$，且 $\frac{\overline z}{1+2\mathrm i}=1-\mathrm i$，则 $z=$（　）<br>
+A. $3+\mathrm i$　B. $3-\mathrm i$　C. $-1+\mathrm i$　D. $-1-\mathrm i$
+<div class="kv">答案 B。$\overline z=(1-\mathrm i)(1+2\mathrm i)=3+\mathrm i$，所以 $z=3-\mathrm i$。干扰项：A 忘记取共轭；C 把 $\mathrm i^2$ 当成 $1$；D 两个错误都犯。</div></div>
+
+<div class="box src"><span class="tag">原题</span><span class="tag">2017 北京文 第 15 题(1)</span>求 $\{a_n\}$ 的通项公式．</div>
+<div class="box ok"><span class="tag">改写题</span><span class="tag">目标：等比数列的识别与基本量，第(2)问第 3 步</span>（1）求 $\{a_n\}$ 的通项公式，并证明 $\{a_n\}$ 是等差数列；（2）设 $c_n=a_n b_{2n-1}$，求数列 $\{c_n\}$ 的前 $n$ 项和 $T_n$．
+<div class="kv">答案 $a_n=2n-1$；$T_n=(n-1)\cdot 3^n+1$（错位相减）。</div></div>
+
+<h3>2. 通过的变式题（V，按蓝图出题，不对应某一步）</h3>
+<div class="box src"><span class="tag">蓝图来源</span><span class="tag">2019 北京理 第 1 题</span>已知复数 $z=2+\mathrm i$，则 $z\cdot\overline z=$（　）</div>
+<div class="box ok"><span class="tag">变式题</span>下列各式的运算结果为实数的是（　）<br>
+A. $(1+\mathrm i)^2$　B. $\mathrm i(1+\mathrm i)$　C. $(1+\mathrm i)^3$　D. $(1+\mathrm i)^4$
+<div class="kv">答案 D：$(1+\mathrm i)^2=2\mathrm i$，$(1+\mathrm i)^4=-4$。</div></div>
+
+<h3>3. 被拒的题和原因（关卡在起作用）</h3>
+<div class="box bad"><span class="tag">拒：太像已有题</span>下列各式的运算结果为纯虚数的是（　）A. $\mathrm i(1+\mathrm i)$　B. $\mathrm i(1-\mathrm i)$　C. $(1+\mathrm i)^2$　D. $(1+\mathrm i)(1-\mathrm i)$
+<div class="kv">与题库中 2017 年一道题的相似度 0.949，超过阈值 0.892。变式题因为太像而被拒的有 125/297，是变式题最主要的损失。</div></div>
+<div class="box bad"><span class="tag">拒：没有命中目标步骤</span>已知集合 $A=\{x\in\mathbf Z\mid x-1&lt;2x\le x+3\}$，$B=\{x\mid x=2k,k\in\mathbf Z\}$，则 $A\cap B=$（　）
+A. $\{2\}$　B. $\{0,2\}$　C. $\{0,2,4\}$　D. $\{0,1,2,3\}$
+<div class="kv">题本身是对的（答案 B，两个模型都解对了），但目标聚类是“确定正确选项”（选择题最后一步），两个模型的解答里都没有一步落进这个聚类。改写题因此被拒的有 40/143。</div></div>
+<div class="box bad"><span class="tag">拒：两个模型对不上答案</span>已知平面 $\alpha,\beta,\gamma$ 两两垂直，$l=\alpha\cap\beta$，$m=\beta\cap\gamma$，$n=\gamma\cap\alpha$。空间中一点 $P$ 到三个平面的距离分别为 $1,2,2$。求证：$l,m,n$ 交于一点 $O$，且 $|PO|=3$。
+<div class="kv">题目没有问题，但这是证明题，模型回答“证明见解答”，与出题者写的结论文字比不上。这类“证明题按文字比对”造成的误拒，需要改成“由第三个模型判断解答是否正确”。</div></div>
+<div class="box bad"><span class="tag">拒：步数超出蓝图范围</span>（2025 北京第 21 题的改写，平方和链问题）新题解答 39 步，原题蓝图 48 步，超出允许的 ±1 步。</div>
+
+<h2>七、为什么没有更快（都是测出来的）</h2>
+<ol>
+<li><b>诊断单位混了方法。</b>271 个最佳聚类中，占比最大的方法平均只占一半（中位数 0.50），134 个低于一半。例如“复数代数变形与运算”这个聚类：等价变形化简 40%、复数运算 40%、公式代入 9%。系统怀疑这个聚类时，说不清学生是哪一种方法不会。改写题瞄准的那些聚类更杂，主方法中位数只占 41%。</li>
+<li><b>针对性来得晚一轮。</b>下单要有怀疑对象，怀疑要有错题，所以第 2 轮是第一次能针对的机会（实例一里连第 2 轮都没有）。到第 4 轮、第 8 轮，RVS 和 R 仍然一样（3/20、7/20）。</li>
+<li><b>生成会丢掉一半的单。</b>变式题采用 38%，改写题采用 45%；没生成成的单退回题库挑题，所以几组实际出的题大部分相同。</li>
+<li><b>变式题反而更差（RV 4/20 &lt; R 7/20）。</b>变式题保留整个蓝图的解题链，一道题牵涉 13–26 个聚类，答错一次，怀疑被摊到很多聚类上；题库挑题本来就是按目标聚类挑的，反而更集中。</li>
+<li><b>6/20 的弱点在定义上就找不到</b>（实例二），因为没有任何聚类以它为主。</li>
+</ol>
+
+<h2>八、建议（由便宜到贵）</h2>
+<ol>
+<li><b>直接用“方法”作诊断单位</b>，不用步骤聚类。同样的学生、只用题库题，2 轮找到 16/20（计划 06 K.5 实测）。这一步不需要生成任何题。</li>
+<li><b>改写题记下“目标步骤”</b>，学生做错时把错算在这一步上，而不是整道题（需要计划 06 的 K.4：记录学生错在第几步）。</li>
+<li><b>在同一轮内下单</b>：第 1 轮出现第一道错题就马上补一道针对题（这就是阶段 E 的“动态出题”），而不是等到下一轮。</li>
+<li>修好证明题的判分（第三个模型判断解答对不对），可以多救回一部分被误拒的好题。</li>
+</ol>
+<p><b>需要您决定：</b>阶段 E（动态出题）是否继续做？我的建议是先做第 1 条（改诊断单位，成本最低、效果已测到 16/20），再用新的单位重跑阶段 D，看生成题是否还能带来额外提升，然后再决定阶段 E。</p>
+<div class="kv" style="margin-top:4mm">附：生成题全集在 hskb math/generated/sim/ord.V.jsonl（297 条）和 ord.S.jsonl（143 条），每条都带关卡结果和拒绝原因；实验代码 study bin/kb_order.py simulate_fill，用缓存重放不调用模型。</div>
+<script>window.__paperReady=false;(function w(){const M=window.MathJax;if(M&&M.startup&&M.startup.promise)M.startup.promise.then(()=>M.typesetPromise()).then(()=>window.__paperReady=true);else setTimeout(w,100);})();</script>
+</body></html>

@@ -738,8 +738,9 @@ def fill_gen(subject, mode, n=30, out=None, quiet=False, jobs=6, orders=None, fo
 
 # ---- D.1 the experiment: targeted (V / S fills) vs retrieved (R) probes ---------------------------------------------
 def simulate_fill(subject, weak="method", fills=("R", "RV", "RVS"), runs=20, seed=1, probes=8, minutes=30, top=3,
-                  jobs=8, held=1.0, slip=0.0, marks=(2, 4, 8), out=None):
-    """Plan 14 D.1.  One simulated student per seed with a planted weakness, probed in 30-min sittings on the K.5
+                  jobs=8, held=1.0, slip=0.0, marks=(2, 4, 8), out=None, trace=None):
+    """Plan 14 D.1.  trace: a list -> one dict per asked item (arm, seed, sitting, unit, src, id, ok, top1 after) for the
+    owner report (fix.archive/63); a re-run with the cached fills makes 0 model calls.  One simulated student per seed with a planted weakness, probed in 30-min sittings on the K.5
     text-view step-cluster PointModel.  Every arm runs the SAME protocol; the arms differ only in how an order is filled:
       sitting 1      the adaptive picker (mastery.probe_pick) over the bank, as kb.py simulate
       sitting k >= 2 first the orders: one per top-`top` suspected unit (P(weak) above the prior = it has wrong-answer
@@ -864,11 +865,12 @@ def simulate_fill(subject, weak="method", fills=("R", "RV", "RVS"), runs=20, see
         rnd = random.Random(s)
         plan.append(rnd.choice(eligible) if weak == "method" else rnd.choice(points_ok))
     arms = {}
+    k_i = lambda x: x["k_i"]   # noqa: E731 -- seed index of a student state, for the trace
     for arm in fills:
         modes = [m_ for m_ in ("V", "S") if m_ in arm]
         st = []
         for k_, target in enumerate(plan):
-            st.append({"model": M.PointModel(units_all), "seen": set(), "rnd": random.Random((seed + k_) * 7919 + 1),
+            st.append({"k_i": k_, "model": M.PointModel(units_all), "seen": set(), "rnd": random.Random((seed + k_) * 7919 + 1),
                        "found": None, "asked": 0, "wrong": 0, "gen_asked": 0, "ordered": set(), "target": target})
         for k in range(1, probes + 1):
             # orders: from sitting 2 on, each seed's top-`top` suspected units (P(weak) above the prior, i.e. with wrong-answer
@@ -909,6 +911,9 @@ def simulate_fill(subject, weak="method", fills=("R", "RV", "RVS"), runs=20, see
                     ok = x["rnd"].random() < (slip if bad else held)
                     x["model"].update(it["units"], None, ok); x["seen"].add(it["id"])
                     x["asked"] += 1; x["wrong"] += not ok; x["gen_asked"] += it["src"] != "bank"; x["order_asked"] = x.get("order_asked", 0) + 1
+                    if trace is not None:
+                        trace.append({"arm": arm, "seed": seed + k_i(x), "sitting": k, "order": u, "src": it["src"], "id": it["id"],
+                                      "units": list(it["units"]), "bad": bad, "ok": ok, "target": x["target"]})
                 # 2) the rest of the sitting: the adaptive picker over the bank, as in kb.py simulate
                 pool = bank
                 while True:
@@ -922,6 +927,9 @@ def simulate_fill(subject, weak="method", fills=("R", "RV", "RVS"), runs=20, see
                     x["asked"] += 1; x["wrong"] += not ok; x["gen_asked"] += it["src"] != "bank"
                 top1 = max(units_all, key=lambda u: (x["model"].p[u], u))
                 hit = dominant.get(top1) == x["target"] if weak == "method" else top1 == x["target"]
+                if trace is not None:
+                    trace.append({"arm": arm, "seed": seed + k_i(x), "sitting": k, "top1": top1, "p": round(x["model"].p[top1], 3),
+                                  "dominant": dominant.get(top1), "hit": hit, "asked": x["asked"], "wrong": x["wrong"]})
                 if x["found"] is None and hit:
                     x["found"] = k
         arms[arm] = st
