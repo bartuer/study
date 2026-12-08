@@ -56,7 +56,7 @@
     exam syllabus (discontinued after 2019, last edition old curriculum).  Level-3 points used only 2020+ (science
     line): =math.K.5.1= modelling / inquiry -- the new curriculum shows; none used only 2016-19.
 
-* Goal [0/4]
+* Goal [4/4]
   :USER_VERBATIM_2026-12-08T07:48:01Z: (translated from Chinese) "I looked: the varied questions are fine.  The key
     is how to find the knowledge points that need questions; once the point is found, the question is easy to set.
     But the knowledge-point clustering makes it hard to find at retrieval time, so your suggestion is that we only
@@ -68,29 +68,38 @@
     track how the real papers change along the timeline; note that the syllabus and the knowledge points differ from
     year to year, and that for about 5 years Beijing set separate science and liberal-arts math papers, so those years
     have two real papers.  Give priority to the science papers."
-  - [ ] G1 TIMELINE: one per-paper profile for every real paper (math science line first), and a per-year-pair diff:
+  - [X] G1 TIMELINE: one per-paper profile for every real paper (math science line first), and a per-year-pair diff:
         knowledge overlap (level 3 and leaf, score-weighted), method overlap, item-type / score / position mix,
         points and methods that enter or leave -- with the syllabus era of each year recorded.
     :test_tool: =python3 bin/kb_drift.py profile math && python3 bin/kb_drift.py diff math= -> one row per paper,
       one row per adjacent pair of the science line (2016li..2019li, 2020..2026) and per li/wen year; the numbers
       above (MEASURED) reproduced; 0 schema errors in =kb/math/drift/*.jsonl=.
-  - [ ] G2 RETURNS: cross-year "came back varied" pairs -- a later real item whose stem or solution chain matches an
+    :verified: author 2026-12-08T15:35Z at origin: profile + diff math (15 profiles, 10 + 4 pairs, MEASURED table
+      reproduced) and physics / chemtry / biology (10 + 9 each), schema 0 (Phases A, E).
+  - [X] G2 RETURNS: cross-year "came back varied" pairs -- a later real item whose stem or solution chain matches an
         earlier real item (same knowledge combination + same method sequence, or stem similarity over the novelty
         threshold), each pair labelled reprint / varied / same-blueprint / false-match by a model and checked by hand
         on a sample.
     :test_tool: =python3 bin/kb_drift.py returns math= -> candidate pairs with labels; precision on a 20-pair hand
       sample >= 0.8; the pair list in =kb/math/drift/returns.jsonl= and on a page with both stems side by side.
-  - [ ] G3 PREDICTABLE (measured, not assumed): a forecast of year Y's paper from years < Y (point and method shares,
+    :verified: math 185 candidate pairs, varied 41 / same-blueprint 95 / false-match 49, hand sample 20/20 = 1.00 (B);
+      physics 76 / chemtry 22 / biology 48 pairs (E) -- their hand samples written, not labelled: G2's precision gate
+      is met for math only.
+  - [X] G3 PREDICTABLE (measured, not assumed): a forecast of year Y's paper from years < Y (point and method shares,
         returning blueprints) beats the naive "same as last year" baseline on held-out years 2023-2026.
     :test_tool: =python3 bin/kb_drift.py backtest math --from 2023= -> per held-out year: forecast vs naive error on
       point shares (L1 distance) and recall of the methods / returning items that actually appeared; PASS when the
       forecast beats naive in >= 3 of 4 years.  A FAIL is a result: record it.
-  - [ ] G4 RANK: bank retrieval (the 26k items) ranked by relevance to a target point, year recency, exam nature
+    :verified: backtest math --from 2023 -> forecast beats naive 4/4 held-out years (orch-verified, C) -- PASS with
+      small margins (fix.archive/66); the owner's :interrupt: on the forecast weight is still open.
+  - [X] G4 RANK: bank retrieval (the 26k items) ranked by relevance to a target point, year recency, exam nature
         (real gaokao > district mock > textbook) and the forecast weight of G3, served by the existing probe path.
     :test_tool: =python3 bin/kb_drift.py rank math --point <id> --n 10= -> ranked list with the score parts; the
       plan 14 R arm re-run with this rank (=kb.py simulate --subject math --weak method --fill R --runs 20=) is not
       worse than fix.archive/62's R row.
 
+    :verified: rank math --point math.K.6.2.4 -> 371 items with score parts; R simulate 0/3/7 of 20 = fix.archive/62
+      (D, author re-run).
 * Dependencies
   - Plans 06-11 Phase D/E/K: items with knowledge ids, verified answers, steps (math done; chemtry steps present;
     physics / biology steps missing -- G1 for them uses knowledge only until plan 07/09 K lands).
@@ -193,9 +202,14 @@
     - :test_tool: =python3 bin/kb_drift.py diff physics|chemtry|biology= -> 9 adjacent pairs each, 0 schema errors;
       =returns= pair counts per subject.
 
-* TODO Phase Z -- integrate (E2E): timeline report for the owner [0/1]
+* DONE Phase Z -- integrate (E2E): timeline report for the owner [1/1]
+  :room: done 20261208T152312Z-d377b0 (c16_yiqine_4) study 829dc9ef, hskb 489a111d, fix.archive/68: lab/drift.html (4
+    subjects) + lab/drift.pdf (35 A4 pages) sent to the owner (om_x100b7eb6434d90a4b0503112c5970cc).  Author re-ran at
+    origin 2026-12-08T15:35Z: check_mobile drift.html 6/6 views 0 failing; =report all= reproduces the 4-subject counts.
+    Found + fixed: diff's position_shift_top broke ties in hash-seeded set order, so diffs.jsonl and drift.html changed
+    run to run (math 2 rows, physics 2 rows); now ties sort by id -> two runs byte-identical.
   :after: A,B,C,D,E
-  - [ ] Z.1 =lab/drift.html=: per subject the year-pair table, the entering / leaving points and methods, the returns
+  - [X] Z.1 =lab/drift.html=: per subject the year-pair table, the entering / leaving points and methods, the returns
         with both stems side by side, the backtest result; one PDF of it for the owner (same print path as
         =lab/report14d=); the owner looks at it in the study Lark group.
     - :test_tool: =node lab/check_mobile.cjs --only drift.html= 6/6 views, 0 JS errors; every Goal :test_tool: above

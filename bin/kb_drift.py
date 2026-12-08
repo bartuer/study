@@ -232,7 +232,7 @@ def diff(subject):
         a, b = by[a_], by[b_]
         shift = {k: round(b["position_l3_mean"][k] - a["position_l3_mean"][k], 3)
                  for k in set(a["position_l3_mean"]) & set(b["position_l3_mean"])}
-        big = sorted(shift.items(), key=lambda kv: -abs(kv[1]))[:5]
+        big = sorted(shift.items(), key=lambda kv: (-abs(kv[1]), kv[0]))[:5]   # ties by id: stable across runs (set order is hash-seeded)
         tA = {k: v / a["score"] for k, v in a["type_score"].items()}; tB = {k: v / b["score"] for k, v in b["type_score"].items()}
         out.append({
             "kind": kind, "a": a_, "b": b_, "year_a": a["year"], "year_b": b["year"], "line_a": a["line"], "line_b": b["line"],
