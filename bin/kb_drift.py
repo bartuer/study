@@ -337,7 +337,6 @@ def _qtext(bp, items, pas, limit=1400):
     return "\n".join(t)[:limit]
 
 
-<<<<<<< Updated upstream
 def _qhtml(bp, items, pas, subject, limit=2400):
     """Z.1 fix (owner 12-08 15:28Z / 15:31Z, translated: "much LaTeX is not rendered; some tables run off the screen;
     the images do not show"): the question as HTML -- text escaped, $..$ left for MathJax, the item's own <table>/<tr>/
@@ -371,27 +370,6 @@ def _qhtml(bp, items, pas, subject, limit=2400):
         if name not in shown:
             h += f'\n<img loading="lazy" alt="" src="../kb/{subject}/{html.escape(f)}">'
     return h.replace("\n", "<br>")
-=======
-def _qhtml(bp, items, pas, subject, limit=1400):
-    """_qtext as page HTML (owner 12-08 15:31Z, translated: "the rendering is broken too -- the pictures do not show"):
-    a stem's ![](images/x.jpg) points into the item's OCR folder; figures[] holds the kb-relative path (as lab/item.html),
-    so it becomes <img src="../kb/<subject>/<figure>">; an unresolvable reference is dropped, never printed raw.  TeX
-    stays as text for MathJax on the page."""
-    import re
-    xs = [items[i] for i in bp["from"] if i in items]
-    figs = [f for x in xs for f in _list(x.get("figures"))]
-    used = set()
-
-    def img(m):
-        name = m.group(1).split("/")[-1]
-        f = next((f for f in figs if f.endswith("/" + name)), None)
-        if not f:
-            return ""
-        used.add(f)
-        return f'<img src="../kb/{subject}/{html.escape(f)}" alt="图" loading="lazy">'
-    h = re.sub(r"!\[[^\]]*\]\(([^)]+)\)", img, html.escape(_qtext(bp, items, pas, limit)))
-    return h + "".join(f'<img src="../kb/{subject}/{html.escape(f)}" alt="图" loading="lazy">' for f in dict.fromkeys(figs) if f not in used)
->>>>>>> Stashed changes
 
 
 def _ans(bp, items):
@@ -724,17 +702,6 @@ def backtest(subject, start=2023, lams=(0.3, 0.5, 0.7, 0.85, 1.0), val=(2020, 20
     return 0 if w >= 3 else 1
 
 
-MJ_JS = r"""<script>window.MathJax={tex:{inlineMath:[["$","$"],["\\(","\\)"]]},svg:{fontCache:"global"},startup:{typeset:false}};
-// owner 12-08 15:31Z: typeset each pair when it is opened (hundreds of closed pairs: typesetting all at load is slow on an iPad);
-// print / PDF opens every pair first, so typeset everything then; window.__drift_ready for lab/print_pdf.cjs
-window.__drift_ready=false;
-function _ts(el){return window.MathJax&&MathJax.typesetPromise?MathJax.typesetPromise(el?[el]:undefined).catch(()=>{}):Promise.resolve()}
-document.addEventListener("toggle",e=>{const d=e.target;if(d.open&&!d.dataset.ts&&d.querySelector(".q")){d.dataset.ts=1;_ts(d)}},true);
-addEventListener("beforeprint",()=>_ts());
-window.__drift_all=()=>{document.querySelectorAll("details").forEach(d=>{d.open=true;d.dataset.ts=1});return _ts().then(()=>{window.__drift_ready=true})};</script>
-<script src="vendor/mathjax@3.2.2/tex-svg.js" async></script>"""
-
-
 # ---- Z.1 the owner's report: every subject on one page (reads the drift/*.jsonl outputs, no model calls) -----------
 Z_SUBJECTS = ("math", "physics", "chemtry", "biology")
 
@@ -800,13 +767,8 @@ def report(subjects=Z_SUBJECTS, rank_point="math.K.6.2.4", out=None):
             mb = " → ".join(M.get(m, {}).get("name") or m for m in b.get("methods") or [])
             rb += (f'<details class="ret {r["label"]}"><summary>{esc(r["paper_b"][5:])} {T["q"].format(b["position"])} ← {esc(r["paper_a"][5:])} '
                    f'{T["q"].format(a["position"])} <span class="{cls}">{T["lab"][r["label"]]}</span></summary><div class="sbs">'
-<<<<<<< Updated upstream
                    f'<div><b>{a["year"]}</b><div class="stem">{_qhtml(a, items, pas, s)}</div>' + (f'<p class="hint">{esc(ma)}</p>' if ma else "") + '</div>'
                    f'<div><b>{b["year"]}</b><div class="stem">{_qhtml(b, items, pas, s)}</div>' + (f'<p class="hint">{esc(mb)}</p>' if mb else "") + '</div></div>'
-=======
-                   f'<div><b>{a["year"]}</b><div class="q">{_qhtml(a, items, pas, s)}</div>' + (f'<p class="hint">{esc(ma)}</p>' if ma else "") + '</div>'
-                   f'<div><b>{b["year"]}</b><div class="q">{_qhtml(b, items, pas, s)}</div>' + (f'<p class="hint">{esc(mb)}</p>' if mb else "") + '</div></div>'
->>>>>>> Stashed changes
                    f'<p class="hint">{esc(r.get("reason") or "")} ({T["sim"]} {r["stem_sim"]:.2f})</p></details>')
         hand = (T["hand_ok"].format(ok=sum(r["hand"] == r["label"] for r in hd), n=len(hd)) if hd else T["hand_none"])
         sec = (f'<section id="{s}"><h2>{T["subj"][s]}</h2>'
@@ -846,14 +808,9 @@ th{background:#f4f4f4}tr.li-wen td{background:#fafaf0}tr.era td{border-top:3px s
 span.in,span.out{display:inline-block;margin:2px;padding:1px 6px;border-radius:10px;font-size:13px}span.in{background:#e6f4ea}span.out{background:#fdecea}
 details{margin:6px 0;border-bottom:1px solid #eee;padding:4px 0}summary{cursor:pointer;padding:4px 0}
 .sbs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}@media(max-width:600px){.sbs{grid-template-columns:minmax(0,1fr)}}
-<<<<<<< Updated upstream
 .sbs .stem{word-break:break-word;font:13px/1.6 system-ui,sans-serif;background:#fafafa;padding:6px;margin:4px 0;overflow-x:auto}
 .stem table{font-size:12px;margin:4px 0}.stem img{max-width:100%;height:auto;display:block;margin:4px 0}.stem td,.stem th{white-space:normal;padding:2px 4px}mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
 mjx-container[display="true"]{margin:4px 0!important}
-=======
-.sbs .q{white-space:pre-wrap;word-break:break-word;font:13px/1.5 system-ui,sans-serif;background:#fafafa;padding:6px;margin:4px 0;overflow-x:auto}
-.sbs .q img{display:block;max-width:100%;height:auto;margin:4px 0}.sbs .q mjx-container{white-space:normal}
->>>>>>> Stashed changes
 nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0}nav a{padding:3px 0}button.pr{font:inherit;padding:6px 14px;border-radius:999px;border:1px solid #ccc;background:#fff;cursor:pointer}
 @media print{@page{size:A4;margin:14mm}button.pr,nav{display:none}details{border:0;margin:2px 0;padding:0}details>summary{list-style:none;font-weight:600}body{max-width:none;font-size:12.5px}
 details.ret.same-blueprint>:not(summary){display:none}details.ret.same-blueprint>summary{font-weight:400}
@@ -876,7 +833,6 @@ startup:{{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>{{window.__m
 <h2>{T["z_summary"]}</h2><div class="tw"><table><tr>""" + "".join(f"<th>{T[c]}</th>" for c in ("c_subject", "c_papers", "c_pairs_n", "c_k3_mean", "c_m_mean", "c_varied", "c_sameb")) + f"""</tr>{st}</table></div>
 {btx}{rkx}{"".join(secs)}
 <script>addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true))</script>
-{MJ_JS}
 <!-- print: reprint / varied pairs in full (both stems); same-blueprint pairs as one line each (their stems on the page) --></body></html>"""
     p = Path(out or ROOT / "lab" / "drift.html")
     if p.exists():   # keep the share tags bin/pageicons.py wrote between the markers (a rerun must not drop them)
