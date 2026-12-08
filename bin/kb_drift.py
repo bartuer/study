@@ -547,10 +547,119 @@ def rank_key(subject, points):
     return out
 
 
+# ---- C.1 backtest: is the year-to-year drift predictable? ----------------------------------------------------------
+def _ewma(series, lam):
+    """series: [(year, {key: share})] oldest first -> {key: share}, weight lam**(age in years), renormalised"""
+    last = series[-1][0]; acc = Counter(); tot = 0.0
+    for y, sh in series:
+        w = lam ** (last - y); tot += w
+        for k, v in sh.items():
+            acc[k] += w * v
+    return {k: v / tot for k, v in acc.items()}
+
+
+def _l1(a, b):
+    return round(sum(abs(a.get(k, 0) - b.get(k, 0)) for k in set(a) | set(b)), 4)
+
+
+def _topk(sh, k):
+    return set(sorted(sh, key=lambda x: (-sh[x], x))[:k])
+
+
+def backtest(subject, start=2023, lams=(0.3, 0.5, 0.7, 0.85, 1.0), val=(2020, 2021, 2022)):
+    """C.1.  Science line only (li 2016-2019, unified 2020+; wen excluded -- plan 15 priority).  For each held-out year
+    Y >= start, forecast Y from the papers of years < Y and compare with the naive forecast "Y = Y-1":
+      knowledge  L1 distance of score-weighted shares, level 3 (primary) and leaf
+      methods    recall of Y's methods by a set of the same size as Y-1's method set (forecast: top-k by share)
+      returns    recall of Y's returning questions (Phase B labels varied / reprint, later year == Y): the earlier
+                 question of the pair must be in the predicted set -- naive = Y-1's questions; forecast = the same number
+                 of earlier questions ranked by how often their leaf-knowledge set recurred in the years before Y
+                 (count of later years sharing >= 50 % of the leaf set, fix.archive/64's free pre-filter), decayed by age
+    Forecast = exponentially weighted average of all earlier years' shares, weight lam**age.  lam is chosen on the
+    validation years `val` (all < start) by the same L1 on level 3, never on a held-out year; lam = 0 would be naive.
+    PASS when the forecast beats naive on the primary metric (L1 level 3) in >= 3 of the held-out years."""
+    prof = {r["paper"]: r for r in jl(KB / subject / "drift" / "profiles.jsonl")}
+    sci = sorted([r for r in prof.values() if r["line"] in ("li", "unified")], key=lambda r: r["year"])
+    by_year = {r["year"]: r for r in sci}
+    years = sorted(by_year)
+    ret = [r for r in jl(KB / subject / "drift" / "returns.jsonl") if r.get("label") in ("varied", "reprint")]
+    B = {b["id"]: b for b in jl(KB / subject / "blueprints.jsonl")}
+    items = {}
+    for f in (KB / subject / "items").glob("bjgk-*.jsonl"):
+        for x in jl(f):
+            items[x["id"]] = x
+
+    def leafset(bid):
+        return frozenset(k for i in B.get(bid, {}).get("from", []) for k in _list(items.get(i, {}).get("knowledge")))
+
+    def l3err(Y, lam):
+        past = [(y, by_year[y]["knowledge_l3_share"]) for y in years if y < Y]
+        return _l1(_ewma(past, lam), by_year[Y]["knowledge_l3_share"])
+
+    # choose lam on the validation years (each forecast from its own past), never on held-out years
+    vscore = {lam: sum(l3err(Y, lam) for Y in val if Y in by_year) for lam in lams}
+    lam = min(vscore, key=lambda x: (vscore[x], x))
+    print(f"C.1 backtest {subject}: science line {years[0]}-{years[-1]} ({len(years)} papers), held out {start}-{years[-1]}; "
+          f"lam chosen on validation {list(val)}: " + ", ".join(f"{k} -> {v:.3f}" for k, v in vscore.items()) + f"  => lam {lam}")
+    rows = []
+    for Y in [y for y in years if y >= start]:
+        P = by_year[Y]; prev = by_year[max(y for y in years if y < Y)]
+        past = [(y, by_year[y]) for y in years if y < Y]
+        r = {"year": Y, "prev": prev["paper"]}
+        for key, name in (("knowledge_l3_share", "l3"), ("knowledge_leaf_share", "leaf")):
+            fc = _ewma([(y, p[key]) for y, p in past], lam)
+            r[f"{name}_forecast"] = _l1(fc, P[key]); r[f"{name}_naive"] = _l1(prev[key], P[key])
+        act = set(P["method_share"]); k = len(prev["method_share"])
+        fc = _ewma([(y, p["method_share"]) for y, p in past], lam)
+        r["meth_k"] = k
+        r["meth_forecast"] = round(len(_topk(fc, k) & act) / len(act), 3)
+        r["meth_naive"] = round(len(set(prev["method_share"]) & act) / len(act), 3)
+        # returning questions of Y (pairs whose later question is in Y's paper); earlier must be in the predicted set
+        tgt = [x for x in ret if x["paper_b"] == P["paper"]]
+        later_q = {x["later"] for x in tgt}
+        earlier_bp = [b for b in B.values() if b["year"] < Y and b.get("source") in prof]
+        prev_bp = [b["id"] for b in earlier_bp if b["source"] == prev["paper"]]
+        n = len(prev_bp)
+        rec = Counter()
+        for b in earlier_bp:
+            ls = leafset(b["id"])
+            if not ls:
+                continue
+            for c in earlier_bp:
+                if c["year"] > b["year"] and c["year"] < Y:
+                    lc = leafset(c["id"])
+                    if lc and len(ls & lc) / len(ls | lc) >= .5:
+                        rec[b["id"]] += lam ** (Y - 1 - c["year"])
+        fc_set = set(sorted(rec, key=lambda i: (-rec[i], -B[i]["year"], i))[:n])
+        hit = lambda S: sum(1 for q in later_q if any(x["earlier"] in S for x in tgt if x["later"] == q))
+        r["ret_n"] = len(later_q); r["ret_set"] = n
+        r["ret_forecast"] = hit(fc_set); r["ret_naive"] = hit(set(prev_bp))
+        r["beats_l3"] = r["l3_forecast"] < r["l3_naive"]
+        rows.append(r)
+    print(f"  {'year':<6}{'L1 L3 fc':>10}{'naive':>8}{'L1 leaf fc':>12}{'naive':>8}{'meth rec fc':>13}{'naive':>8}"
+          f"{'returns fc':>12}{'naive':>7}  beats (L3)")
+    for r in rows:
+        print(f"  {r['year']:<6}{r['l3_forecast']:>10.3f}{r['l3_naive']:>8.3f}{r['leaf_forecast']:>12.3f}{r['leaf_naive']:>8.3f}"
+              f"{r['meth_forecast']:>13.3f}{r['meth_naive']:>8.3f}{str(r['ret_forecast']) + '/' + str(r['ret_n']):>12}"
+              f"{str(r['ret_naive']) + '/' + str(r['ret_n']):>7}  {'yes' if r['beats_l3'] else 'no'}")
+    w = sum(r["beats_l3"] for r in rows)
+    sec = {m: sum(r[f"{m}_forecast"] < r[f"{m}_naive"] for r in rows) for m in ("leaf",)}
+    sec.update({m: sum(r[f"{m}_forecast"] > r[f"{m}_naive"] for r in rows) for m in ("meth", "ret")})
+    print(f"  forecast beats naive on L1 level 3 in {w}/{len(rows)} held-out years -> " + ("PASS (>= 3)" if w >= 3 else "FAIL (< 3)"))
+    print(f"  secondary, years the forecast is strictly better: leaf L1 {sec['leaf']}/{len(rows)}, method recall {sec['meth']}/{len(rows)}, "
+          f"returns recall {sec['ret']}/{len(rows)}")
+    d = KB / subject / "drift"
+    (d / "backtest.json").write_text(json.dumps({"subject": subject, "line": "science (li 2016-2019 + unified)", "lam": lam,
+                                                 "validation": {str(k): v for k, v in vscore.items()}, "rows": rows,
+                                                 "beats_l3": w, "pass": w >= 3}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return 0 if w >= 3 else 1
+
+
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["profile", "diff", "returns", "rank"])
+    ap.add_argument("cmd", choices=["profile", "diff", "returns", "rank", "backtest"])
+    ap.add_argument("--from", dest="start", type=int, default=2023)
     ap.add_argument("subject")
     ap.add_argument("--judge", default="gpt-6.1-sol")
     ap.add_argument("--jobs", type=int, default=8)
@@ -563,4 +672,6 @@ if __name__ == "__main__":
         sys.exit(0 if rank(a.subject, a.point, a.n) else 1)
     if a.cmd == "returns":
         sys.exit(returns(a.subject, a.judge, a.jobs))
+    if a.cmd == "backtest":
+        sys.exit(backtest(a.subject, a.start))
     sys.exit(profile(a.subject) if a.cmd == "profile" else diff(a.subject))
