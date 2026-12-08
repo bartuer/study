@@ -182,9 +182,13 @@
       score parts; =python3 bin/kb.py simulate --subject math --weak method --fill R --runs 20= not worse than the R
       row of fix.archive/62 (found <= 8: 7/20).
 
-* TODO Phase E -- the other science subjects [0/1]
-  :after: B
-  - [ ] E.1 run A + B for physics, chemtry, biology (one paper per year 2016-2025; knowledge only where steps.jsonl
+* DONE Phase E -- the other science subjects [1/1]
+  :room: done 20261208T150405Z-ca7e96 (c16_15_20b0ae) study 4359bea1, hskb 84eb72ca, fix.archive/67; author re-ran at
+    origin 2026-12-08T15:20Z: profile + diff physics / chemtry / biology -> 10 profiles + 9 science-line pairs each,
+    schema 0; returns from the judge cache -> physics 76 pairs (varied 4, same-blueprint 70, false 2), chemtry 22
+    (2 / 18 / 2), biology 48 (0 / 40 / 8), math unchanged (185, varied 41); kb outputs byte-identical.  Outside math the
+    chain key needs >= 2 clusters (chemtry 917 -> 22 candidates); biology 2023-2025 missing scores imputed per era.
+  - [X] E.1 run A + B for physics, chemtry, biology (one paper per year 2016-2025; knowledge only where steps.jsonl
         is missing); note the 2020/2021 curriculum boundary per subject.
     - :test_tool: =python3 bin/kb_drift.py diff physics|chemtry|biology= -> 9 adjacent pairs each, 0 schema errors;
       =returns= pair counts per subject.
