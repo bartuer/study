@@ -4,6 +4,10 @@
     python3 bin/kb_drift.py profile math    # A.1 -> kb/math/drift/profiles.jsonl (one row per real paper)
     python3 bin/kb_drift.py diff math       # A.2 -> kb/math/drift/diffs.jsonl (adjacent science-line pairs + li/wen
                                             #       pairs of the same year) + lab/drift.html (the year-pair table)
+    python3 bin/kb_drift.py returns math [--judge gpt-6.1-sol] [--jobs 8]
+                                            # B.1 -> kb/math/drift/returns.jsonl: cross-year (later, earlier) real
+                                            #       question pairs by the match keys, one judge label per pair;
+                                            #       B.2 side-by-side section on lab/drift.html + kb/math/drift/sample20.json
 
 Reads kb/<subject>/items/bjgk-*.jsonl, steps.jsonl, knowledge.jsonl, methods.jsonl, sources.jsonl (read-only; plans
 06-11 own them).  Writes only kb/<subject>/drift/ and lab/drift.html.
@@ -267,10 +271,182 @@ details{{margin:6px 0;border-bottom:1px solid #eee;padding:4px 0}}summary{{curso
 {prow}</table></div></body></html>""", encoding="utf-8")
 
 
+# ---- B: returning questions across years ------------------------------------------------------------------------
+# Match keys (plan 15 Context), cheapest first, over blueprint pairs (one blueprint = one real question, its parts
+# grouped) of DIFFERENT years, all lines (li, wen, unified):
+#   bp     blueprint equality: same type, same level-3 knowledge set, step count within max(1, 20 %), method Jaccard
+#          >= 0.5 (MEASURED 12-08: exact method-sequence equality matched 0 cross-year pairs -- the step split names
+#          methods per solution, so "same sequence" is too strict; 109 pairs pass this looser key)
+#   sim    max part-stem cosine (bge-m3, full_stem) >= the plan 13 novelty threshold (generated/novelty.json, 0.892)
+#   chain  solution-chain text step-cluster Jaccard >= 0.5 (64 pairs; 0.4 adds 3)
+# A judge model labels each candidate: reprint / varied / same-blueprint / false-match + a one-line reason.
+LABELS = ("reprint", "varied", "same-blueprint", "false-match")
+JUDGE = """You compare two questions from the Beijing gaokao (mathematics), from different years. Decide how the later one
+relates to the earlier one.  Labels:
+  reprint         the same question up to wording (same numbers / functions / figure, maybe reordered options)
+  varied          the same knowledge combination AND the same solution method sequence, with different numbers, context,
+                  function family or condition -- "the same question came back, varied"
+  same-blueprint  same item type, position band and knowledge area, but the solution method chain differs (a different
+                  question in the same slot of the paper)
+  false-match     the two are not related beyond the broad topic
+Look at what a student must DO to solve each, not at shared words.  Answer JSON only:
+{{"label": "reprint|varied|same-blueprint|false-match", "reason": "<one sentence, Chinese>"}}
+
+=== EARLIER ({ya}, {pa}) ===
+{sa}
+methods: {ma}
+=== LATER ({yb}, {pb}) ===
+{sb}
+methods: {mb}"""
+
+
+def _qtext(bp, items, pas, limit=1400):
+    xs = [items[i] for i in bp["from"] if i in items]
+    if not xs:
+        return ""
+    pre = pas.get(xs[0].get("passage") or "", "")
+    t = ([pre] if pre else []) + [(x.get("stem") or "") + ("\n" + " ".join(_list(x.get("choices"))) if x.get("choices") else "") for x in xs]
+    return "\n".join(t)[:limit]
+
+
+def _ans(bp, items):
+    return " | ".join(str(items[i].get("answer") or "")[:120] for i in bp["from"] if i in items)
+
+
+def returns(subject, judge="gpt-6.1-sol", jobs=8, sample=20, seed=15):
+    import itertools
+    import random
+    from concurrent.futures import ThreadPoolExecutor
+    import numpy as np
+    import kb_blueprint as BP
+    import kb_embed as E
+    import kb_verify as kv
+    B = jl(KB / subject / "blueprints.jsonl")
+    items = {}
+    for f in (KB / subject / "items").glob("bjgk-*.jsonl"):
+        for x in jl(f):
+            items[x["id"]] = x
+    pas = BP._passages(subject)
+    M = {r["id"]: r.get("name") or r["id"] for r in jl(KB / subject / "methods.jsonl")}
+    thr = json.loads((KB / subject / "generated" / "novelty.json").read_text())["threshold"]
+    ids = [i for b in B for i in b["from"]]
+    V = E._embed_texts(subject, [BP.full_stem(items[i], pas) for i in ids]).astype(np.float32)
+    V /= np.linalg.norm(V, axis=1, keepdims=True) + 1e-9
+    ix = {i: k for k, i in enumerate(ids)}
+    chain = defaultdict(set)
+    for r in jl(KB / subject / "step_clusters.jsonl"):
+        if "#s0." in r["step"] and r["item"] in ix:
+            c = r.get("text_near") or r.get("text")
+            if c:
+                chain[r["item"]].add(c)
+    l3s = lambda b: {l3(k) for k, _ in b["knowledge"]}   # noqa: E731
+    jac = lambda a, b: len(a & b) / len(a | b) if a | b else 0.0   # noqa: E731
+    cand = []
+    for a, b in itertools.combinations(B, 2):
+        if a["year"] == b["year"]:
+            continue
+        if a["year"] > b["year"]:
+            a, b = b, a
+        sim = max(float(V[ix[i]] @ V[ix[j]]) for i in a["from"] for j in b["from"])
+        kj, mj = jac(l3s(a), l3s(b)), jac(set(a["methods"]), set(b["methods"]))
+        cj = jac(set().union(*[chain[i] for i in a["from"]]), set().union(*[chain[i] for i in b["from"]]))
+        keys = [k for k, v in (("bp", a["type"] == b["type"] and l3s(a) == l3s(b) and mj >= 0.5
+                                and abs(a["steps"] - b["steps"]) <= max(1, 0.2 * max(a["steps"], b["steps"]))),
+                               ("sim", sim >= thr), ("chain", cj >= 0.5)) if v]
+        if keys:
+            cand.append({"earlier": a["id"], "later": b["id"], "year_a": a["year"], "year_b": b["year"], "gap": b["year"] - a["year"],
+                         "paper_a": a["source"], "paper_b": b["source"], "type": b["type"], "keys": keys, "stem_sim": round(sim, 4),
+                         "knowledge_l3_jaccard": round(kj, 3), "method_jaccard": round(mj, 3), "chain_jaccard": round(cj, 3)})
+    print(f"B.1 {subject}: {len(B)} real questions, {len(cand)} cross-year candidate pairs "
+          f"(bp {sum('bp' in c['keys'] for c in cand)}, sim>={thr} {sum('sim' in c['keys'] for c in cand)}, "
+          f"chain {sum('chain' in c['keys'] for c in cand)}); judge {judge}", flush=True)
+    by = {b["id"]: b for b in B}
+    old = {(r["earlier"], r["later"]): r for r in jl(KB / subject / "drift" / "returns.jsonl") if r.get("judge") == judge and r.get("label")}
+
+    def lab(c):
+        k = (c["earlier"], c["later"])
+        if k in old:
+            return dict(c, label=old[k]["label"], reason=old[k]["reason"], judge=judge)
+        a, b = by[c["earlier"]], by[c["later"]]
+        pr = JUDGE.format(ya=a["year"], pa=a["source"], sa=_qtext(a, items, pas), ma=" -> ".join(M.get(m, m) for m in a["methods"]),
+                          yb=b["year"], pb=b["source"], sb=_qtext(b, items, pas), mb=" -> ".join(M.get(m, m) for m in b["methods"]))
+        r = kv.chat(judge, pr, timeout=600, tries=3)
+        r = r if isinstance(r, dict) else {}
+        lb = (r.get("label") or "").strip()
+        return dict(c, label=lb if lb in LABELS else None, reason=r.get("reason") or r.get("error"), judge=judge)
+    with ThreadPoolExecutor(jobs) as ex:
+        out = list(ex.map(lab, cand))
+    out.sort(key=lambda r: (r["year_b"], r["later"], r["year_a"], r["earlier"]))
+    d = KB / subject / "drift"; d.mkdir(exist_ok=True)
+    (d / "returns.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
+    lc = Counter(r["label"] for r in out)
+    print("  labels: " + ", ".join(f"{k} {lc.get(k, 0)}" for k in LABELS) + f", unlabelled {lc.get(None, 0)}")
+    print(f"  {'gap':>4} " + "".join(f"{k:>15}" for k in LABELS))
+    for g in sorted({r["gap"] for r in out}):
+        cg = Counter(r["label"] for r in out if r["gap"] == g)
+        print(f"  {g:>4} " + "".join(f"{cg.get(k, 0):>15}" for k in LABELS))
+    yc = defaultdict(Counter)
+    for r in out:
+        yc[r["paper_b"]][r["label"]] += 1
+    print("  per later paper (reprint+varied / candidates): " + ", ".join(f"{p[5:]} {c['reprint'] + c['varied']}/{sum(c.values())}" for p, c in sorted(yc.items())))
+    lab_ok = [r for r in out if r["label"]]
+    sm = random.Random(seed).sample(lab_ok, min(sample, len(lab_ok)))
+    smp = [dict(r, earlier_text=_qtext(by[r["earlier"]], items, pas), later_text=_qtext(by[r["later"]], items, pas),
+                earlier_answer=_ans(by[r["earlier"]], items), later_answer=_ans(by[r["later"]], items),
+                earlier_methods=[M.get(m, m) for m in by[r["earlier"]]["methods"]], later_methods=[M.get(m, m) for m in by[r["later"]]["methods"]],
+                hand=None, hand_note=None) for r in sm]
+    hp = d / "sample20.json"
+    if hp.exists():                                   # keep hand labels already recorded for the same pairs
+        prev = {(r["earlier"], r["later"]): r for r in json.loads(hp.read_text())}
+        for r in smp:
+            p_ = prev.get((r["earlier"], r["later"])) or {}
+            r["hand"], r["hand_note"] = p_.get("hand"), p_.get("hand_note")
+    hp.write_text(json.dumps(smp, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    done = [r for r in smp if r["hand"]]
+    if done:
+        ok = sum(r["hand"] == r["label"] for r in done)
+        print(f"  hand sample: {ok}/{len(done)} judge labels agree = precision {ok / len(done):.2f} "
+              f"({'PASS' if ok / len(done) >= 0.8 else 'FAIL'} >= 0.8)")
+    else:
+        print(f"  hand sample: {len(smp)} pairs written to {hp.relative_to(KB.parent)} (hand labels not yet recorded)")
+    returns_page(subject, out, by, items, pas, M)
+    return 0
+
+
+def returns_page(subject, out, by, items, pas, M):
+    """B.2: replace / append the side-by-side block (<!-- returns:begin -->) on lab/drift.html; diff rewrites the rest"""
+    T = json.loads((ROOT / "data" / "drift.zh.json").read_text(encoding="utf-8"))
+    p = ROOT / "lab" / "drift.html"
+    h = p.read_text(encoding="utf-8") if p.exists() else "<html><body></body></html>"
+    h = h.split("<!-- returns:begin -->")[0].replace("</body></html>", "")
+    order = {"reprint": 0, "varied": 1, "same-blueprint": 2, "false-match": 3, None: 4}
+    rows = sorted(out, key=lambda r: (order[r["label"]], -r["year_b"], -r["stem_sim"]))
+    cnt = Counter(r["label"] for r in out)
+    blk = (f'<!-- returns:begin --><h2>{T["h_returns"]}</h2><p class="hint">{T["returns_intro"]}</p><p>'
+           + " · ".join(f'{T["lab"][k]} {cnt.get(k, 0)}' for k in LABELS) + "</p>")
+    for r in rows:
+        if r["label"] not in ("reprint", "varied", "same-blueprint"):
+            continue
+        a, b = by[r["earlier"]], by[r["later"]]
+        cls = "in" if r["label"] in ("reprint", "varied") else "out"
+        blk += (f'<details><summary>{html.escape(r["paper_b"][5:])} {T["q"].format(b["position"])} ← {html.escape(r["paper_a"][5:])} '
+                f'{T["q"].format(a["position"])} <span class="{cls}">{T["lab"][r["label"]]}</span></summary><div class="sbs">'
+                f'<div><b>{a["year"]}</b><pre>{html.escape(_qtext(a, items, pas))}</pre><p class="hint">{html.escape(" → ".join(M.get(m, m) for m in a["methods"]))}</p></div>'
+                f'<div><b>{b["year"]}</b><pre>{html.escape(_qtext(b, items, pas))}</pre><p class="hint">{html.escape(" → ".join(M.get(m, m) for m in b["methods"]))}</p></div></div>'
+                f'<p class="hint">{html.escape(r["reason"] or "")} ({T["sim"]} {r["stem_sim"]:.2f})</p></details>')
+    css = ("<style>.sbs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}@media(max-width:600px){.sbs{grid-template-columns:minmax(0,1fr)}}"
+           ".sbs pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 system-ui,sans-serif;background:#fafafa;padding:6px;margin:4px 0}</style>")
+    p.write_text(h + css + blk + "</body></html>", encoding="utf-8")
+
+
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["profile", "diff"])
+    ap.add_argument("cmd", choices=["profile", "diff", "returns"])
     ap.add_argument("subject")
+    ap.add_argument("--judge", default="gpt-6.1-sol")
+    ap.add_argument("--jobs", type=int, default=8)
     a = ap.parse_args()
+    if a.cmd == "returns":
+        sys.exit(returns(a.subject, a.judge, a.jobs))
     sys.exit(profile(a.subject) if a.cmd == "profile" else diff(a.subject))
