@@ -3,6 +3,16 @@
 #+TITLE: 13 gaokao.blueprint.item.generation
 #+STARTUP: overview
 
+* ORCH_VERIFIED_2026-12-08T03:40Z (c16_yiqine_1, worktree at origin e21937c8, hskb ff89b42a)
+  - H (room 8fa32e, study 2ace8ce4): kb_generate verify math -> 1785 candidates; schema 1776, dist 1753, style 1264,
+    novelty 507, solve 463; accepted 463, 0 accepted failing a gate (gate 5 included).
+  - J (room ff5493, c16_yiqine_4, study 552ba14a): blind gpt-6.1-sol 5 seeds 55.0/55.0/67.5/42.5/52.5 -> mean 54.5 %
+    <= 60 % PASS (fix.archive/62.blind.rerun).  J.2 sheet lab/kb/gen-blind-math.html (40 cards).
+  - Z (room 46cc1e, study 4d707a86): mastery.py probe --user _selftest --subject math --minutes 30 -> PROBE PASS with
+    587 accepted generated rows (serve rule: generated after real items; retired outside range +- 0.2 after 5
+    attempts); kb.py simulate math 11/20 = with --gen 11/20 (unchanged).  Serving to real students stays behind the
+    owner gate KB_GEN_SERVE until the J :interrupt: review below.
+
 * Dev process setup
   Before executing ANY work item in this plan, open and obey
   the rules defined in this project's per-repo instructions:
@@ -48,7 +58,7 @@
   - 15:43Z: J failed twice (setter style) -> H 20261207T154327Z-8fa32e -> J 20261207T154334Z-ff5493 -> Z
     20261207T154340Z-46cc1e (old J ef4677 / Z 9ed791 closed).  Plan 14 C c2b432 (deps 13/G) claimed by c16_yiqine_3 14:49Z.
 
-* Goal [3/5]
+* DONE Goal [5/5]
   :USER_VERBATIM_2026-12-02T16:06:49Z: (translated from Chinese) "The key is: once we have collected so many real
     papers and answers, can we use models to simulate questions that are very much like gaokao questions?  The
     integration, the time, the scoring rubric, and so on."
@@ -70,11 +80,11 @@
         step.  Failures are kept with the failing gate, never served.
     :test_tool: =python3 bin/kb_generate.py verify math= -> per-gate pass counts, accepted / generated, 0 accepted
       items failing any gate.
-  - [ ] G4 INDISTINGUISHABLE: on a blind mix of accepted generated items and held-out real items, a judge model (and a
+  - [X] G4 INDISTINGUISHABLE: on a blind mix of accepted generated items and held-out real items, a judge model (and a
         human spot check of 20) cannot tell them apart better than chance + 10 points.
     :test_tool: =python3 bin/kb_generate.py blind math --n 40= -> judge accuracy and confusion table; PASS when
       accuracy <= 60 %; the 20-item human sheet is written to =lab/kb/gen-blind-math.html=.
-  - [ ] G5 CALIBRATED: accepted items carry =source_rank 5= (generated) and =generated_from= (blueprint id); probes
+  - [X] G5 CALIBRATED: accepted items carry =source_rank 5= (generated) and =generated_from= (blueprint id); probes
         serve them only after real items of the same point, and a generated item whose observed difficulty (from
         attempts) is outside its blueprint's real range by > 0.2 is retired.
     :test_tool: =python3 bin/kb.py check math --items= stays 0 problems with generated items present; =python3
@@ -148,34 +158,34 @@
     :test_tool: =python3 bin/kb_generate.py verify math= -> per-gate counts, 0 accepted items failing a gate;
       =python3 bin/kb.py check math --items= -> 0 problems with generated items present.
 
-* Phase H -- setter style fix (J feedback) [0/2]
+* DONE Phase H -- setter style fix (J feedback) [2/2]
   :after: G
   Added by the orch 2026-12-07T15:50Z: J ran twice (c16_yiqine_7 8f6e053a, c16_13_ef4677) and FAILS -- judge
   gpt-6.1-sol accuracy 67.5 % (5 reruns 60-72.5, mean 65.5 %; gemini-4-neon 97.5 % but it recalls the public papers).
   The judge's give-aways (fix.archive/60) are setter style, so the fix is in generation, not in J.
-  - [ ] H.1 setter style rules in =bin/kb_generate.py=: keep figures as figure data (no coordinate prose for
+  - [X] H.1 setter style rules in =bin/kb_generate.py=: keep figures as figure data (no coordinate prose for
         three-views / arcs), =\frac= not =\dfrac=, sorted numeric options, =____= blanks, no =\underline=, Chinese
         punctuation, round numbers, no redundant conditions; plus a cheap regex/LLM style gate (gate 5) in verify;
         regenerate + reverify the accepted set.
-  - [ ] H.2 rerun =python3 bin/kb_generate.py blind math --n 40= 5 seeds with gpt-6.1-sol; report the mean.
+  - [X] H.2 rerun =python3 bin/kb_generate.py blind math --n 40= 5 seeds with gpt-6.1-sol; report the mean.
     :test_tool: =python3 bin/kb_generate.py verify math= -> 0 accepted failing a gate (gate 5 included); blind mean
       over 5 seeds <= 60 %.
 
-* TODO Phase J -- blind indistinguishability check [0/2]
+* DONE Phase J -- blind indistinguishability check [2/2]
   :after: H
   :needs: {"tier":"wsl","box":"c03"}
-  - [ ] J.1 =bin/kb_generate.py blind math --n 40=: 20 accepted generated + 20 held-out real items, shuffled; a judge
+  - [X] J.1 =bin/kb_generate.py blind math --n 40=: 20 accepted generated + 20 held-out real items, shuffled; a judge
         model (not the setter) guesses real vs generated with a reason; print accuracy + confusion.
-  - [ ] J.2 the same 20+20 as a human sheet =lab/kb/gen-blind-math.html= for the owner (answer key hidden until
+  - [X] J.2 the same 20+20 as a human sheet =lab/kb/gen-blind-math.html= for the owner (answer key hidden until
         submitted).
     :test_tool: judge accuracy <= 60 % = PASS; the sheet renders with 40 items.
     :interrupt: the owner reviews the 20 accepted samples (G.3) and the blind sheet (J.2) before any generated item
       is served to a student.
 
-* TODO Phase Z -- integrate (E2E): generated items in the student loop [0/1]
+* DONE Phase Z -- integrate (E2E): generated items in the student loop [1/1]
   :after: J
   :needs: {"tier":"wsl","box":"c05"}
-  - [ ] Z.1 serve rule: probes use generated items only after real items of the same point; difficulty-from-attempts
+  - [X] Z.1 serve rule: probes use generated items only after real items of the same point; difficulty-from-attempts
         retires out-of-range items; Goal G1-G5 test tools all green; fix.archive note with counts (blueprints,
         generated, accepted per gate, blind accuracy).
     :test_tool: =python3 bin/mastery.py probe --user _selftest --subject math --minutes 30= PASS with generated items

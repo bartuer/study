@@ -3,6 +3,12 @@
 #+TITLE: 14 question.setting.targeted.dynamic
 #+STARTUP: overview
 
+* ORCH_VERIFIED_2026-12-08T03:40Z (c16_yiqine_1, worktree at origin e21937c8, hskb ff89b42a)
+  - C (room c2b432, c16_yiqine_3, study 7f50525f): fill V --n 30 accepted 10/30, S --n 30 accepted 3/28, 0 accepted
+    failing a gate; kb check math --items 0 problems.  kb_order check math -> 0 problems (orch rerun) => G1, G2 [X].
+  - D (room 03b347, c16_yiqine_5, study 1f348df7): RVS - R at 2 sittings +0/20 -> G3 FAIL, recorded in
+    fix.archive/62.targeted.vs.retrieved; detailed owner report lab/report14d.pdf (orch, e21937c8).  G3 stays [ ].
+
 * Dev process setup
   Before executing ANY work item in this plan, open and obey
   the rules defined in this project's per-repo instructions:
@@ -42,7 +48,7 @@
     (V/S fill calls 13's generator + gates, Dependencies): C 20261207T103009Z-c2b432 (--deps 14/B + 13/G 613e74) ->
     D 20261207T103024Z-03b347 (owner :interrupt: on the table) -> E 20261207T103031Z-f1013c -> Z 20261207T103038Z-a34eb5.
 
-* Goal [0/5]
+* TODO Goal [2/5]
   :USER_VERBATIM_2026-12-03T00:31:31Z: (translated from Chinese) "Is it that zujuan (the paper-assembly site) roughly
     only implements cutting the original questions apart and then putting questions together into a new paper?  But we
     have a problem-solving AI, and we also have the ability, after breaking each question down into steps, to imitate
@@ -51,13 +57,13 @@
     points.  Based on this idea, add a plan in the study repo: how to set questions.  This is a topic well worth
     researching: setting questions both by exam point / knowledge point and by the student's weak points, even
     achieving some degree of dynamic question setting."
-  - [ ] G1 ORDER: one "question order" format says WHAT to ask before HOW: target knowledge points, target method /
+  - [X] G1 ORDER: one "question order" format says WHAT to ask before HOW: target knowledge points, target method /
         step cluster, difficulty, time, item type, and why (exam weight, or the student's weak evidence).  Orders are
         produced from the exam side (knowledge weights of the real Beijing papers) and from the student side (weak
         points + weak step clusters).
     :test_tool: =python3 bin/kb_order.py check math= -> exam orders cover every point with exam weight > 0; for the
       selftest student every weak point / weak cluster has >= 1 order; 0 schema errors.
-  - [ ] G2 THREE WAYS TO FILL AN ORDER, same gates: (R) retrieve an existing item (what zujuan does); (V) a blueprint
+  - [X] G2 THREE WAYS TO FILL AN ORDER, same gates: (R) retrieve an existing item (what zujuan does); (V) a blueprint
         variant (plan 13); (S) a step transform: take a real item whose solution passes through the target step
         cluster, keep its step chain, rewrite the stem so the target step is the one that decides the answer (new
         numbers / context / condition).  V and S items pass plan 13's acceptance gates before use.
@@ -140,24 +146,29 @@
     :test_tool: =python3 bin/kb_order.py fill math --mode R --n 30= -> filled count, share of fills whose deciding step
       is in the target cluster (printed).
 
-* TODO Phase C -- fill by variant and by step transform [0/2]
+* DONE Phase C -- fill by variant and by step transform [2/2]
   :after: B
   :needs: {"tier":"wsl","box":"c05"}
-  - [ ] C.1 V mode: call plan 13's generator on the order's blueprint; plan 13 gates.
-  - [ ] C.2 S mode: step transform as in Context; plan 13 gates + the target-step gate; accepted items to
+  - [X] C.1 V mode: call plan 13's generator on the order's blueprint; plan 13 gates.
+  - [X] C.2 S mode: step transform as in Context; plan 13 gates + the target-step gate; accepted items to
         =kb/math/generated/= with =order_id=, =fill_mode=, =transformed_from=.
     :test_tool: =python3 bin/kb_order.py fill math --mode V --n 30= and =--mode S --n 30= -> per-gate pass counts,
       accepted / generated per mode, 0 accepted items failing a gate; =python3 bin/kb.py check math --items= 0 problems.
 
-* TODO Phase D -- the experiment: targeted vs retrieved [0/1]
+* DONE Phase D -- the experiment: targeted vs retrieved [1/1] -- result FAIL (+0/20), recorded
   :after: C
   :needs: {"tier":"wsl","box":"c08"}
-  - [ ] D.1 =bin/kb.py simulate --subject math --weak point|method --fill R|RV|RVS --runs 20=: same seeds and probe
+  - [X] D.1 =bin/kb.py simulate --subject math --weak point|method --fill R|RV|RVS --runs 20=: same seeds and probe
         budget per arm; the simulated student fails the target step cluster and reports its fail_step.  fix.archive
         note with the table (found within 2 / 4 / 8 probes per arm, items generated per weakness found, model calls).
     :test_tool: the table printed and recorded; PASS when RVS beats R on the method weakness by >= 4/20 seeds at 2
       probes.  A FAIL is a result too: record it and stop before Phase E.
     :interrupt: the owner reads the D.1 table and decides whether dynamic setting (Phase E) is worth building.
+    :ORCH_NOTE_2026-12-08T03:40Z: STILL OPEN.  Owner 12-08 02:02Z (translated from Chinese): "make this report more
+      detailed, with real examples; if the questions need a PDF, generate the PDF -- I need to look at it" -> detailed
+      report lab/report14d.{html,pdf} (study e21937c8) sent 03:31Z with the recommendation: method ids as the units
+      first (K.5 oracle 16/20 at 2 sittings, bank items only), re-run D, then decide E.  E f1013c and Z a34eb5 closed
+      as HELD; the orch reposts them when the owner rules.
 
 * TODO Phase E -- dynamic session [0/1]
   :after: D
