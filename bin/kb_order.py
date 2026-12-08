@@ -35,6 +35,7 @@ import argparse
 import contextlib
 import io
 import json
+import os
 import math
 import random
 import re
@@ -264,6 +265,19 @@ def target_cluster(o, steps, freq, generic):
     return (c.most_common(1)[0][0], "evidence-deciding") if c else (None, "none")
 
 
+
+_RK = {}
+
+
+def _rank_for(subject, points):
+    """plan 15 D.1: {item id: rank score} for an order's knowledge points (kb_drift.rank_key), cached per point set"""
+    key = (subject, tuple(sorted(points or [])))
+    if key not in _RK:
+        import kb_drift
+        _RK[key] = kb_drift.rank_key(subject, key[1]) if key[1] else {}
+    return _RK[key]
+
+
 def fill(subject, mode="R", n=30, out=None, quiet=False):
     """B.1: fill n orders by retrieval.  Orders = the simulated selftest student's orders (weak-cluster, weak-point:
     the targeted side) first, then exam orders, in file order.  R = what an assembly site does: candidates are unseen
@@ -297,8 +311,9 @@ def fill(subject, mode="R", n=30, out=None, quiet=False):
         tiers = [("type+time", [it for it in base if it.get("type") == o["type"] and lo - 30 <= it["time_s"] <= hi + 30]),
                  ("type", [it for it in base if it.get("type") == o["type"]]), ("knowledge", base)]
         relax, pick = "none", None
+        rk = _rank_for(subject, o["knowledge"])   # plan 15 D: relevance x recency x exam nature, tie-break
         for relax, cand in tiers:
-            got = M.probe_pick(model, cand, weight, 10 ** 6, (), shortlist=12) if cand else []
+            got = M.probe_pick(model, cand, weight, 10 ** 6, (), shortlist=12, rank=rk) if cand else []
             if got:
                 pick = got[0]
                 break
@@ -738,7 +753,7 @@ def fill_gen(subject, mode, n=30, out=None, quiet=False, jobs=6, orders=None, fo
 
 # ---- D.1 the experiment: targeted (V / S fills) vs retrieved (R) probes ---------------------------------------------
 def simulate_fill(subject, weak="method", fills=("R", "RV", "RVS"), runs=20, seed=1, probes=8, minutes=30, top=3,
-                  jobs=8, held=1.0, slip=0.0, marks=(2, 4, 8), out=None, trace=None):
+                  jobs=8, held=1.0, slip=0.0, marks=(2, 4, 8), out=None, trace=None, use_rank=None):
     """Plan 14 D.1.  trace: a list -> one dict per asked item (arm, seed, sitting, unit, src, id, ok, top1 after) for the
     owner report (fix.archive/63); a re-run with the cached fills makes 0 model calls.  One simulated student per seed with a planted weakness, probed in 30-min sittings on the K.5
     text-view step-cluster PointModel.  Every arm runs the SAME protocol; the arms differ only in how an order is filled:
@@ -758,6 +773,8 @@ def simulate_fill(subject, weak="method", fills=("R", "RV", "RVS"), runs=20, see
     method, as K.5; point: it is the planted point, units = knowledge points then).  Fills are cached per (mode, cluster)
     in run/orders/sim/ord.<mode>.jsonl and shared by all seeds (a re-run generates nothing new)."""
     import kb_generate as G
+    if use_rank is None:   # plan 15 D: the R fill ranks its candidates by kb_drift.rank (KB_ORDER_RANK=0 -> the 14/D baseline)
+        use_rank = os.environ.get("KB_ORDER_RANK", "1") != "0"
     base = kb.KB / subject
     know = kb.read_knowledge(subject); weight = M.rel_weight(know)
     sc = [json.loads(l) for l in (base / "step_clusters.jsonl").read_text().splitlines()]
@@ -902,7 +919,8 @@ def simulate_fill(subject, weak="method", fills=("R", "RV", "RVS"), runs=20, see
                                 it = gi
                     if it is None:
                         cand = [b for b in bank if u in b["units"] and b["id"] not in x["seen"] and b["time_s"] <= left]
-                        got = M.probe_pick(x["model"], cand, {}, left / 60, x["seen"]) if cand else []
+                        rk = _rank_for(subject, order_for(u)["knowledge"]) if use_rank else None
+                        got = M.probe_pick(x["model"], cand, {}, left / 60, x["seen"], rank=rk) if cand else []
                         it = got[0] if got else None
                     if it is None:
                         continue

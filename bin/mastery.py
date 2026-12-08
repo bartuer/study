@@ -306,24 +306,27 @@ def _H(q):
     return 0.0 if q <= 0 or q >= 1 else -(q * _m.log2(q) + (1 - q) * _m.log2(1 - q))
 
 
-def probe_pick(model, items, weight, minutes, seen=(), shortlist=12):
+def probe_pick(model, items, weight, minutes, seen=(), shortlist=12, rank=None):
     """Context 'Probe selection' = information per minute.  Adaptive: the head of the returned list is the item with
     the largest EXPECTED drop of the weighted entropy of its points' weak/held state (both outcomes refit, weighted by
     the model's P(right)) per time_s; the tail is filled greedily by outcome entropy H(P(item right)) / time_s, spread
     over the subject, until sum(time_s) would pass `minutes`.  Call it again after each answer (the page does; so does
     kb.py simulate) -- MEASURED in simulate, re-picking after each answer finds 3 weak points of 40 in <= 3 probes on
-    40/40 seeds, a fixed 30-min list 29/40 (the next item must depend on the last answer, as in any group test)."""
+    40/40 seeds, a fixed 30-min list 29/40 (the next item must depend on the last answer, as in any group test).
+    rank: optional {item id: score} (plan 15 D, kb_drift.rank_key -- relevance x recency x exam nature) used ONLY as a
+    tie-break: among items of equal information per minute the higher-ranked one comes first."""
     cand = [it for it in items if it["id"] not in seen and (it.get("quality") or 0) >= .8   # None = not verified yet (Phase M in flight)
             and it["knowledge"] and all(x in model.p for x in it["knowledge"]) and it["time_s"] <= minutes * 60]
     if not cand:
         return []
     def w(x):
         return weight.get(x, 1.0)
-    cheap = sorted(cand, key=lambda it: -max(w(x) for x in it["knowledge"]) * _H(model.q(it["knowledge"])) / it["time_s"])
+    rk = (lambda it: -(rank or {}).get(it["id"], 0.0))
+    cheap = sorted(cand, key=lambda it: (-max(w(x) for x in it["knowledge"]) * _H(model.q(it["knowledge"])) / it["time_s"], rk(it)))
     # second shortlist: the items whose points are still most UNKNOWN per second (the upper bound of the entropy drop).
     # MEASURED plan 09 F.1 on the real Biology bank (1390 items, 54-450 s): the outcome-entropy list alone kept re-testing
     # cleared points with cheap 54 s items, so a weak point reachable only by 180 s items stayed untested (16/20 seeds).
-    unk = sorted(cand, key=lambda it: -sum(w(x) * model.u(x) for x in it["knowledge"]) / it["time_s"])
+    unk = sorted(cand, key=lambda it: (-sum(w(x) * model.u(x) for x in it["knowledge"]) / it["time_s"], rk(it)))
     short = list({id(it): it for it in cheap[:shortlist] + unk[:shortlist]}.values())
     head, hs = None, -1.0
     for it in short:
@@ -332,7 +335,7 @@ def probe_pick(model, items, weight, minutes, seen=(), shortlist=12):
             mm = PointModel([]); mm.p = dict(model.p); mm.att = model.att + [(tuple(ks), ok)]; mm.fit(5)
             after += pr * sum(w(x) * mm.u(x) for x in ks)
         sc = (sum(w(x) * model.u(x) for x in ks) - after) / it["time_s"]
-        if sc > hs:
+        if (sc > hs) if not rank else (sc > hs + 1e-12 or (head is not None and abs(sc - hs) <= 1e-12 and rk(it) < rk(head))):
             head, hs = it, sc
     picked, used, hits = [head], head["time_s"], {x: 1 for x in head["knowledge"]}
     rest = [it for it in cheap if it is not head]
@@ -343,7 +346,7 @@ def probe_pick(model, items, weight, minutes, seen=(), shortlist=12):
                 continue
             sc = max(w(x) for x in it["knowledge"]) * _H(model.q(it["knowledge"])) / it["time_s"] \
                 / (1 + sum(hits.get(x, 0) for x in it["knowledge"]))
-            if sc > bs:
+            if (sc > bs) if not rank else (sc > bs + 1e-12 or (best is not None and abs(sc - bs) <= 1e-12 and rk(it) < rk(best))):
                 best, bs = it, sc
         if not best:
             return picked

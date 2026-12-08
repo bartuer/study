@@ -8,6 +8,10 @@
                                             # B.1 -> kb/math/drift/returns.jsonl: cross-year (later, earlier) real
                                             #       question pairs by the match keys, one judge label per pair;
                                             #       B.2 side-by-side section on lab/drift.html + kb/math/drift/sample20.json
+    python3 bin/kb_drift.py rank math --point math.K.6.2.4 [--n 10]
+                                            # D.1 the bank ranked for one point (relevance x recency x exam
+                                            #       nature) with the score parts; rank_key() feeds mastery.probe_pick
+                                            #       (tie-break) and kb_order fill --mode R
 
 Reads kb/<subject>/items/bjgk-*.jsonl, steps.jsonl, knowledge.jsonl, methods.jsonl, sources.jsonl (read-only; plans
 06-11 own them).  Writes only kb/<subject>/drift/ and lab/drift.html.
@@ -439,14 +443,124 @@ def returns_page(subject, out, by, items, pas, M):
     p.write_text(h + css + blk + "</body></html>", encoding="utf-8")
 
 
+# ---- D.1 rank the bank: relevance x recency x exam nature ----------------------------------------------------------
+# exam nature on the source_rank scale of the item schema (1 = real gaokao ... 6): the owner's order is real gaokao >
+# district mock > textbook (12-08 07:48Z).  The national banks (gkb/gkbu/gkmm, rank 5) are real papers of OTHER
+# provinces: below the Beijing mocks, as their source_rank says.
+NATURE = {1: 1.0, 2: .9, 3: .6, 4: .85, 5: .5, 6: .4}
+HALF_LIFE_Y = 8          # recency halves every 8 years (2016 -> .42 of 2026); the bank spans 2010-2026
+UNDATED = .6             # textbook exercises carry no year: a curriculum-standard item, as current as a 2020 paper
+GENERIC_SHARE = .25      # a method used by > 25 % of all items says nothing about a point (as kb_order.generic_methods)
+TOP_METHODS = 3          # a point's signature = its 3 most frequent specific methods in the real (bjgk) items
+_RANK = {}
+
+
+def _rank_index(subject):
+    """per subject, once: knowledge tree, item -> solution-0 method Counter, generic methods, per point signature"""
+    if subject in _RANK:
+        return _RANK[subject]
+    sys.path.insert(0, str(ROOT / "bin")); import kb  # noqa: E402
+    items = kb.read_items(subject, KB)
+    par = {k["id"]: k.get("parent") for k in jl(KB / subject / "knowledge.jsonl")}
+    meth = {}
+    for i, r in _steps(subject).items():
+        sols = r.get("solutions") or []
+        if sols:
+            meth[i] = Counter(x.get("method") for x in sols[0].get("steps", []) if x.get("method"))
+    use = Counter(m for c in meth.values() for m in c)
+    generic = {m for m, n in use.items() if n > GENERIC_SHARE * len(items)}
+    sig = defaultdict(Counter)
+    for it in items:
+        if it.get("source_rank") == 1:
+            for x in it.get("knowledge") or []:
+                for m, n in meth.get(it["id"], {}).items():
+                    if m not in generic:
+                        sig[x][m] += n
+    ix = {"items": items, "par": par, "meth": meth, "generic": generic,
+          "sig": {x: [m for m, _ in c.most_common(TOP_METHODS)] for x, c in sig.items()}}
+    _RANK[subject] = ix
+    return ix
+
+
+def _related(x, p, par):
+    """1.0 = the tag is P; .5 = the tag is P's ancestor-free relative (a child of P, or P's parent / sibling)"""
+    if x == p:
+        return 1.0
+    if par.get(x) == p or par.get(p) == x or (par.get(x) and par.get(x) == par.get(p)):
+        return .5
+    return 0.0
+
+
+def rank_score(it, point, ix, now=2026):
+    """score parts of one item for one point; score = relevance x recency x nature (0 when relevance is 0)"""
+    ks = it.get("knowledge") or []
+    rel_k = max((_related(x, point, ix["par"]) for x in ks), default=0.0) / max(1, len(ks))
+    sig = ix["sig"].get(point) or []
+    mc = ix["meth"].get(it["id"]) or Counter()
+    spec = sum(n for m, n in mc.items() if m not in ix["generic"])
+    m_match = (sum(mc[m] for m in sig) / spec) if (sig and spec) else 0.0
+    rel = rel_k * (.5 + .5 * m_match)
+    y = it.get("year")
+    rec = .5 ** ((now - y) / HALF_LIFE_Y) if isinstance(y, int) else UNDATED
+    nat = NATURE.get(it.get("source_rank") or 6, .4)
+    return {"score": round(rel * rec * nat, 5), "relevance": round(rel, 4), "knowledge_share": round(rel_k, 4),
+            "method_match": round(m_match, 4), "recency": round(rec, 4), "year": y, "nature": nat,
+            "source_rank": it.get("source_rank")}
+
+
+def rank(subject, point, n=10, min_quality=.8, quiet=False):
+    ix = _rank_index(subject)
+    if point not in ix["par"]:
+        print(f"rank: unknown point {point}"); return []
+    rows = []
+    for it in ix["items"]:
+        if (it.get("quality") or 0) < min_quality or it.get("same_as"):
+            continue
+        sc = rank_score(it, point, ix)
+        if sc["score"] > 0:
+            rows.append(dict(sc, id=it["id"], type=it.get("type"), time_s=it.get("time_s")))
+    rows.sort(key=lambda r: (-r["score"], -r["relevance"], r["id"]))
+    if not quiet:
+        K = {k["id"]: k for k in jl(KB / subject / "knowledge.jsonl")}
+        M = {m["id"]: m for m in jl(KB / subject / "methods.jsonl")}
+        sig = ix["sig"].get(point) or []
+        sg = ", ".join(f"{m} {M.get(m, {}).get('name_en', '')}" for m in sig)
+        print(f"rank {subject} {point} ({K[point].get('name_en') or K[point].get('name')}): {len(rows)} relevant items "
+              f"(quality >= {min_quality}); signature methods: {sg}")
+        print(f"  score = relevance x recency x nature;  relevance = knowledge_share x (0.5 + 0.5 x method_match);  "
+              f"recency = 0.5^((2026-year)/{HALF_LIFE_Y}) (undated {UNDATED});  nature by source_rank {NATURE}")
+        print(f"  {'#':>2} {'score':>7} {'relev':>6} {'k_shr':>6} {'m_mat':>6} {'recen':>6} {'year':>5} {'natur':>6}  item")
+        for i, r in enumerate(rows[:n], 1):
+            print(f"  {i:>2} {r['score']:7.4f} {r['relevance']:6.3f} {r['knowledge_share']:6.3f} {r['method_match']:6.3f} "
+                  f"{r['recency']:6.3f} {str(r['year'] or '-'):>5} {r['nature']:6.2f}  {r['id']} ({r['type']}, {r['time_s']:g} s)")
+    return rows
+
+
+def rank_key(subject, points):
+    """item id -> best rank score over `points` (for mastery.probe_pick's tie-break and kb_order fill --mode R)"""
+    ix = _rank_index(subject)
+    out = {}
+    for it in ix["items"]:
+        b = max((rank_score(it, p, ix)["score"] for p in points), default=0.0)
+        if b:
+            out[it["id"]] = b
+    return out
+
+
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["profile", "diff", "returns"])
+    ap.add_argument("cmd", choices=["profile", "diff", "returns", "rank"])
     ap.add_argument("subject")
     ap.add_argument("--judge", default="gpt-6.1-sol")
     ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--point")
+    ap.add_argument("--n", type=int, default=10)
     a = ap.parse_args()
+    if a.cmd == "rank":
+        if not a.point:
+            ap.error("rank needs --point")
+        sys.exit(0 if rank(a.subject, a.point, a.n) else 1)
     if a.cmd == "returns":
         sys.exit(returns(a.subject, a.judge, a.jobs))
     sys.exit(profile(a.subject) if a.cmd == "profile" else diff(a.subject))
