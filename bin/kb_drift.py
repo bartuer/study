@@ -37,6 +37,7 @@ import html
 import re
 import json
 import os
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -845,10 +846,100 @@ startup:{{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>{{window.__m
     return 0
 
 
+MOCK_RE = re.compile(r"^(hd|xc)-(qm|em|ym)-(\d{4})(-li)?$")   # Haidian / Xicheng end-of-term, first and second mock, science line (wen / mn excluded)
+
+
+def mocks(subject, start=2019, end=2026):
+    """owner 12-08 15:14/15:22: do 3 years of district mocks (6 a year) break the real-paper ceiling -- on leaf knowledge
+    AND on methods (item 3; needs the mocks split into steps, plan 06 K.1).  For each target year Y of the science line:
+    source A = the 3 prior real papers, B = the 18 Haidian/Xicheng mocks of years Y-3..Y-1, A+B pooled (score-weighted);
+    coverage = share of Y's score on ids the source has seen; overlap = sum min of the two score-share vectors (1 - TV).
+    Methods are canonical (same_as) ids of the item's sol0 steps; generic 'answer/check' math.M.47 is reported both ways."""
+    import kb_blueprint as BP
+    S = _steps(subject); canon = {r["id"]: r.get("same_as", r["id"]) for r in jl(KB / subject / "methods.jsonl")}
+    GEN = {"math.M.47"}
+
+    def prof(its, drop):
+        kl, mm = Counter(), Counter(); n = ns = 0
+        for x in its:
+            sc = float(x.get("score") or 0) or 1.0; n += 1
+            tags = _list(x.get("knowledge"))
+            for k in tags:
+                kl[k] += sc / len(tags)
+            st = [t for t in BP.sol0(S.get(x["id"])).get("steps", []) if t.get("method")] if x["id"] in S else []
+            st = [t for t in st if canon.get(t["method"], t["method"]) not in drop] or st
+            if st:
+                ns += 1
+                for t in st:
+                    mm[canon.get(t["method"], t["method"])] += sc / len(st)
+        return {"leaf": _shares(kl), "method": _shares(mm), "items": n, "with_steps": ns}
+
+    real = papers(subject)
+    sci = {year_of(p): its for p, its in real.items() if line_of(p, subject) in ("li", "unified")}
+    mk = defaultdict(list)
+    for f in sorted((KB / subject / "items").glob("*.jsonl")):
+        m = MOCK_RE.match(f.stem)
+        if m:
+            mk[int(m.group(3))].append(f.stem)
+
+    def pool(ps):   # equal weight per paper: average of share vectors
+        acc = {"leaf": Counter(), "method": Counter()}
+        for d in acc:
+            qs = [q for q in ps if q[d]]   # a paper with no steps yet has no method vector: it does not dilute the pool
+            for q in qs:
+                for k, v in q[d].items():
+                    acc[d][k] += v / len(qs)
+        return {d: dict(c) for d, c in acc.items()}
+
+    def cov(src, tgt):
+        return round(sum(v for k, v in tgt.items() if k in src), 4)
+
+    out = []
+    for drop, tag in ((set(), "all"), (GEN, "no-M47")):
+        for Y in range(start, end + 1):
+            if Y not in sci or not all(y in sci for y in range(Y - 3, Y)):
+                continue
+            T = prof(sci[Y], drop)
+            A = [prof(sci[y], drop) for y in range(Y - 3, Y)]
+            mp = [p for y in range(Y - 3, Y) for p in mk.get(y, [])]
+            B = [prof(jl(KB / subject / "items" / f"{p}.jsonl"), drop) for p in mp]
+            same = [prof(jl(KB / subject / "items" / f"{p}.jsonl"), drop) for p in mk.get(Y, [])]
+            row = {"target": Y, "methods": tag, "real_papers": 3, "mock_papers": len(mp), "same_year_mocks": len(same),
+                   "mock_items": sum(b["items"] for b in B), "mock_items_with_steps": sum(b["with_steps"] for b in B)}
+            for d in ("leaf", "method"):
+                a, b, ab = pool(A)[d], pool(B)[d] if B else {}, pool(A + B)[d]
+                row[d] = {"cov_real3": cov(a, T[d]), "cov_real3_mocks": cov(ab, T[d]), "cov_mocks": cov(b, T[d]),
+                          "ovl_real3": _w(a, T[d]), "ovl_real3_mocks": _w(ab, T[d]), "ovl_mocks": _w(b, T[d]),
+                          "ovl_mocks_vs_real3": _w(a, b),
+                          "ovl_same_year_mocks": _w(pool(same)[d], T[d]) if same else None,
+                          "only_in_mocks": sorted(k for k in T[d] if k in b and k not in a)}
+            out.append(row)
+    d_ = KB / subject / "drift"; d_.mkdir(exist_ok=True)
+    (d_ / "mocks.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
+    import statistics as st_
+    for tag in ("all", "no-M47"):
+        rows = [r for r in out if r["methods"] == tag]
+        print(f"mocks {subject} (methods: {tag}) -- {len(rows)} target years, steps on "
+              f"{sum(r['mock_items_with_steps'] for r in rows)}/{sum(r['mock_items'] for r in rows)} mock items (with repeats)")
+        print(f"  {'Y':<6}{'dim':<8}{'cov R3':>8}{'cov R3+M':>9}{'ovl R3':>8}{'ovl R3+M':>9}{'ovl M':>7}{'M~R3':>7}{'sameY M':>8}")
+        for r in rows:
+            for d in ("leaf", "method"):
+                x = r[d]
+                print(f"  {r['target']:<6}{d:<8}{x['cov_real3']:>8.2f}{x['cov_real3_mocks']:>9.2f}{x['ovl_real3']:>8.2f}"
+                      f"{x['ovl_real3_mocks']:>9.2f}{x['ovl_mocks']:>7.2f}{x['ovl_mocks_vs_real3']:>7.2f}{_f(x['ovl_same_year_mocks']):>8}")
+        for d in ("leaf", "method"):
+            def ms(k):
+                v = [r[d][k] for r in rows if r[d][k] is not None]
+                return f"{st_.mean(v):.3f}+-{st_.pstdev(v):.3f}" if v else "-"
+            print(f"  mean {d:<7} cov R3 {ms('cov_real3')}  R3+M {ms('cov_real3_mocks')}  | ovl R3 {ms('ovl_real3')}  R3+M {ms('ovl_real3_mocks')}"
+                  f"  M {ms('ovl_mocks')}  M~R3 {ms('ovl_mocks_vs_real3')}  sameY-M {ms('ovl_same_year_mocks')}")
+    return 0
+
+
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["profile", "diff", "returns", "rank", "backtest", "report"])
+    ap.add_argument("cmd", choices=["profile", "diff", "returns", "rank", "backtest", "report", "mocks"])
     ap.add_argument("--from", dest="start", type=int, default=2023)
     ap.add_argument("subject")
     ap.add_argument("--judge", default="gpt-6.1-sol")
@@ -864,6 +955,8 @@ if __name__ == "__main__":
         sys.exit(returns(a.subject, a.judge, a.jobs))
     if a.cmd == "backtest":
         sys.exit(backtest(a.subject, a.start))
+    if a.cmd == "mocks":
+        sys.exit(mocks(a.subject))
     if a.cmd == "report":   # subject "all" = math physics chemtry biology
         sys.exit(report(Z_SUBJECTS if a.subject == "all" else tuple(a.subject.split(","))))
     sys.exit(profile(a.subject) if a.cmd == "profile" else diff(a.subject))
