@@ -8,6 +8,8 @@
                                             # B.1 -> kb/math/drift/returns.jsonl: cross-year (later, earlier) real
                                             #       question pairs by the match keys, one judge label per pair;
                                             #       B.2 side-by-side section on lab/drift.html + kb/math/drift/sample20.json
+    python3 bin/kb_drift.py report all      # Z.1 -> lab/drift.html (every subject: pairs, returns side by side,
+                                            #       backtest, rank rule); PDF: node lab/print_pdf.cjs drift.html
     python3 bin/kb_drift.py rank math --point math.K.6.2.4 [--n 10]
                                             # D.1 the bank ranked for one point (relevance x recency x exam
                                             #       nature) with the score parts; rank_key() feeds mastery.probe_pick
@@ -263,9 +265,8 @@ def diff(subject):
               f"{_f(r['method_jaccard']):>8}{_f(r['method_canon_jaccard']):>9}{r['knowledge_l3_weighted']:>8.2f}{_f(r['method_weighted'] if r['method_jaccard'] is not None else None):>8}"
               f"  {len(r['l3_enter']):>3} {len(r['l3_leave']):>3} {len(r['method_enter']):>5} {len(r['method_leave']):>5}")
     errs = check(subject, prof, out)
-    if subject == "math":
-        page(subject, prof, out, K, M)
-    print(f"  schema: {errs} error(s)" + ("; page lab/drift.html" if subject == "math" else "; page: math only (plan 15 Z adds the other subjects)"))
+    report()   # Z.1: the page shows every subject; rebuilt from the drift files after each diff / returns
+    print(f"  schema: {errs} error(s); page lab/drift.html")
     return 1 if errs else 0
 
 
@@ -293,47 +294,6 @@ def check(subject, prof, diffs):
             if r[f] and abs(s - 1) > 0.01:
                 print(f"  schema: {r['paper']}: {f} sums to {s:.3f}"); n += 1
     return n
-
-
-def page(subject, prof, diffs, K, M):
-    T = json.loads((ROOT / "data" / "drift.zh.json").read_text(encoding="utf-8"))   # user-facing strings live in data/
-
-    def kn(k):
-        return html.escape(K.get(k, {}).get("name") or k)
-
-    def mn(m):
-        return html.escape(M.get(m, {}).get("name") or m)
-
-    def tag(ids, f, cls):
-        return " ".join(f'<span class="{cls}">{f(i)}</span>' for i in ids) or "-"
-    rows = ""
-    for r in diffs:
-        nm = f"{r['a'][5:]} → {r['b'][5:]}"
-        rows += (f'<tr class="{r["kind"]}{" era" if r["era_boundary"] else ""}"><td>{html.escape(nm)}</td>'
-                 f'<td>{r["knowledge_l3_jaccard"]:.2f}</td><td>{r["knowledge_leaf_jaccard"]:.2f}</td><td>{r["method_jaccard"]:.2f}</td>'
-                 f'<td>{r["knowledge_l3_weighted"]:.2f}</td><td>{r["method_weighted"]:.2f}</td></tr>')
-    det = ""
-    for r in diffs:
-        nm = f"{r['a'][5:]} → {r['b'][5:]}"
-        det += (f'<details><summary>{html.escape(nm)}{T["boundary"] if r["era_boundary"] else ""}</summary>'
-                f'<p><b>{T["l3_enter"]}</b> {tag(r["l3_enter"], kn, "in")}</p><p><b>{T["l3_leave"]}</b> {tag(r["l3_leave"], kn, "out")}</p>'
-                f'<p><b>{T["m_enter"]}</b> {tag(r["method_enter"], mn, "in")}</p><p><b>{T["m_leave"]}</b> {tag(r["method_leave"], mn, "out")}</p></details>')
-    prow = "".join(f'<tr><td>{p["paper"][5:]}</td><td>{T["line"][p["line"]]}</td><td>{p["items"]}</td><td>{p["score"]:g}</td>'
-                   f'<td>{len(p["knowledge_l3"])}</td><td>{len(p["knowledge_leaf"])}</td><td>{len(p["methods"])}</td></tr>' for p in prof)
-    (ROOT / "lab" / "drift.html").write_text(f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>{T["title"]}</title>
-<meta property="og:title" content="{T["title"]}"><meta property="og:description" content="{T["og"]}">
-<style>body{{font:15px/1.6 system-ui,sans-serif;max-width:900px;margin:auto;padding:10px}}h1{{font-size:20px}}h2{{font-size:17px;margin-top:22px}}
-.tw{{overflow-x:auto}}table{{border-collapse:collapse;font-size:14px}}td,th{{border:1px solid #ccc;padding:4px 8px;text-align:center;white-space:nowrap}}
-th{{background:#f4f4f4}}tr.li-wen td{{background:#fafaf0}}tr.era td{{border-top:3px solid #c33}}.hint{{color:#555;font-size:14px}}
-span.in,span.out{{display:inline-block;margin:2px;padding:1px 6px;border-radius:10px;font-size:13px}}span.in{{background:#e6f4ea}}span.out{{background:#fdecea}}
-details{{margin:6px 0;border-bottom:1px solid #eee;padding:4px 0}}summary{{cursor:pointer;padding:4px 0}}</style></head><body>
-<h1>{T["h1"]}</h1><p class="hint">{T["intro"]}</p>
-<h2>{T["h_pairs"]}</h2><div class="tw"><table><tr><th>{T["c_pair"]}</th><th>{T["c_k3"]}</th><th>{T["c_kleaf"]}</th><th>{T["c_m"]}</th><th>{T["c_k3w"]}</th><th>{T["c_mw"]}</th></tr>
-{rows}</table></div><p class="hint">{T["legend"]}</p>
-<h2>{T["h_detail"]}</h2>{det}
-<h2>{T["h_papers"]}</h2><div class="tw"><table><tr><th>{T["c_paper"]}</th><th>{T["c_line"]}</th><th>{T["c_items"]}</th><th>{T["c_score"]}</th><th>{T["c_nk3"]}</th><th>{T["c_nleaf"]}</th><th>{T["c_nm"]}</th></tr>
-{prow}</table></div></body></html>""", encoding="utf-8")
 
 
 # ---- B: returning questions across years ------------------------------------------------------------------------
@@ -490,35 +450,8 @@ def returns(subject, judge="gpt-6.1-sol", jobs=8, sample=20, seed=15):
               f"({'PASS' if ok / len(done) >= 0.8 else 'FAIL'} >= 0.8)")
     else:
         print(f"  hand sample: {len(smp)} pairs written to {hp.relative_to(KB.parent)} (hand labels not yet recorded)")
-    if subject == "math":
-        returns_page(subject, out, by, items, pas, M)
+    report()   # Z.1: lab/drift.html (all subjects, returns side by side) from the drift files
     return 0
-
-
-def returns_page(subject, out, by, items, pas, M):
-    """B.2: replace / append the side-by-side block (<!-- returns:begin -->) on lab/drift.html; diff rewrites the rest"""
-    T = json.loads((ROOT / "data" / "drift.zh.json").read_text(encoding="utf-8"))
-    p = ROOT / "lab" / "drift.html"
-    h = p.read_text(encoding="utf-8") if p.exists() else "<html><body></body></html>"
-    h = h.split("<!-- returns:begin -->")[0].replace("</body></html>", "")
-    order = {"reprint": 0, "varied": 1, "same-blueprint": 2, "false-match": 3, None: 4}
-    rows = sorted(out, key=lambda r: (order[r["label"]], -r["year_b"], -r["stem_sim"]))
-    cnt = Counter(r["label"] for r in out)
-    blk = (f'<!-- returns:begin --><h2>{T["h_returns"]}</h2><p class="hint">{T["returns_intro"]}</p><p>'
-           + " · ".join(f'{T["lab"][k]} {cnt.get(k, 0)}' for k in LABELS) + "</p>")
-    for r in rows:
-        if r["label"] not in ("reprint", "varied", "same-blueprint"):
-            continue
-        a, b = by[r["earlier"]], by[r["later"]]
-        cls = "in" if r["label"] in ("reprint", "varied") else "out"
-        blk += (f'<details><summary>{html.escape(r["paper_b"][5:])} {T["q"].format(b["position"])} ← {html.escape(r["paper_a"][5:])} '
-                f'{T["q"].format(a["position"])} <span class="{cls}">{T["lab"][r["label"]]}</span></summary><div class="sbs">'
-                f'<div><b>{a["year"]}</b><pre>{html.escape(_qtext(a, items, pas))}</pre><p class="hint">{html.escape(" → ".join(M.get(m, m) for m in a["methods"]))}</p></div>'
-                f'<div><b>{b["year"]}</b><pre>{html.escape(_qtext(b, items, pas))}</pre><p class="hint">{html.escape(" → ".join(M.get(m, m) for m in b["methods"]))}</p></div></div>'
-                f'<p class="hint">{html.escape(r["reason"] or "")} ({T["sim"]} {r["stem_sim"]:.2f})</p></details>')
-    css = ("<style>.sbs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}@media(max-width:600px){.sbs{grid-template-columns:minmax(0,1fr)}}"
-           ".sbs pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 system-ui,sans-serif;background:#fafafa;padding:6px;margin:4px 0}</style>")
-    p.write_text(h + css + blk + "</body></html>", encoding="utf-8")
 
 
 # ---- D.1 rank the bank: relevance x recency x exam nature ----------------------------------------------------------
@@ -733,10 +666,141 @@ def backtest(subject, start=2023, lams=(0.3, 0.5, 0.7, 0.85, 1.0), val=(2020, 20
     return 0 if w >= 3 else 1
 
 
+# ---- Z.1 the owner's report: every subject on one page (reads the drift/*.jsonl outputs, no model calls) -----------
+Z_SUBJECTS = ("math", "physics", "chemtry", "biology")
+
+
+def report(subjects=Z_SUBJECTS, rank_point="math.K.6.2.4", out=None):
+    """Z.1: lab/drift.html = summary over subjects, then per subject the year-pair table, entering / leaving points and
+    methods, the returning questions side by side (reprint / varied / same-blueprint), the math backtest and the bank
+    rank rule with one example.  Strings in data/drift.zh.json.  Print to PDF with lab/print_pdf.cjs (A4)."""
+    import kb_blueprint as BP
+    T = json.loads((ROOT / "data" / "drift.zh.json").read_text(encoding="utf-8"))
+    esc = html.escape
+    summ, secs = [], []
+    for s in subjects:
+        d = KB / s / "drift"
+        prof, diffs, ret = jl(d / "profiles.jsonl"), jl(d / "diffs.jsonl"), jl(d / "returns.jsonl")
+        if not prof:
+            continue
+        K = {r["id"]: r for r in jl(KB / s / "knowledge.jsonl")}
+        M = {r["id"]: r for r in jl(KB / s / "methods.jsonl")}
+        kn = lambda k: esc(K.get(k, {}).get("name") or k)   # noqa: E731
+        mn = lambda m: esc(M.get(m, {}).get("name") or m)   # noqa: E731
+        tag = lambda ids, f, c: " ".join(f'<span class="{c}">{f(i)}</span>' for i in ids) or "-"   # noqa: E731
+        has_m = any(r.get("method_jaccard") is not None for r in diffs)
+        sci = [r for r in diffs if r["kind"] == "science"]
+        mean = lambda xs: sum(xs) / len(xs) if xs else None   # noqa: E731
+        lc = Counter(r.get("label") for r in ret)
+        hs = json.loads((d / "sample20.json").read_text()) if (d / "sample20.json").exists() else []
+        hd = [r for r in hs if r.get("hand")]
+        summ.append((s, len(prof), len(sci), mean([r["knowledge_l3_jaccard"] for r in sci]),
+                     mean([r["method_jaccard"] for r in sci if r.get("method_jaccard") is not None]), lc.get("varied", 0) + lc.get("reprint", 0),
+                     lc.get("same-blueprint", 0)))
+        rows = ""
+        for r in diffs:
+            nm = f"{r['a'][5:]} → {r['b'][5:]}"
+            f2 = lambda v: "-" if v is None else f"{v:.2f}"   # noqa: E731
+            rows += (f'<tr class="{r["kind"]}{" era" if r["era_boundary"] else ""}"><td>{esc(nm)}</td><td>{f2(r["knowledge_l3_jaccard"])}</td>'
+                     f'<td>{f2(r["knowledge_leaf_jaccard"])}</td><td>{f2(r.get("method_jaccard"))}</td><td>{f2(r["knowledge_l3_weighted"])}</td>'
+                     f'<td>{f2(r.get("method_weighted") if r.get("method_jaccard") is not None else None)}</td></tr>')
+        det = ""
+        for r in diffs:
+            nm = f"{r['a'][5:]} → {r['b'][5:]}"
+            det += (f'<details><summary>{esc(nm)}{T["boundary"] if r["era_boundary"] else ""}</summary>'
+                    f'<p><b>{T["l3_enter"]}</b> {tag(r["l3_enter"], kn, "in")}</p><p><b>{T["l3_leave"]}</b> {tag(r["l3_leave"], kn, "out")}</p>'
+                    + (f'<p><b>{T["m_enter"]}</b> {tag(r["method_enter"], mn, "in")}</p><p><b>{T["m_leave"]}</b> {tag(r["method_leave"], mn, "out")}</p>' if has_m else "")
+                    + "</details>")
+        # returning questions, both stems side by side
+        B = jl(KB / s / "blueprints.jsonl") or BP.rows(s)
+        by = {b["id"]: b for b in B}
+        items = {}
+        for f in (KB / s / "items").glob("bjgk-*.jsonl"):
+            for x in jl(f):
+                items[x["id"]] = x
+        pas = BP._passages(s)
+        order = {"reprint": 0, "varied": 1, "same-blueprint": 2}
+        show = sorted([r for r in ret if r.get("label") in order], key=lambda r: (order[r["label"]], -r["year_b"], -r["stem_sim"]))
+        rb = ""
+        for r in show:
+            a, b = by.get(r["earlier"]), by.get(r["later"])
+            if not a or not b:
+                continue
+            cls = "in" if r["label"] in ("reprint", "varied") else "out"
+            ma = " → ".join(M.get(m, {}).get("name") or m for m in a.get("methods") or [])
+            mb = " → ".join(M.get(m, {}).get("name") or m for m in b.get("methods") or [])
+            rb += (f'<details class="ret {r["label"]}"><summary>{esc(r["paper_b"][5:])} {T["q"].format(b["position"])} ← {esc(r["paper_a"][5:])} '
+                   f'{T["q"].format(a["position"])} <span class="{cls}">{T["lab"][r["label"]]}</span></summary><div class="sbs">'
+                   f'<div><b>{a["year"]}</b><pre>{esc(_qtext(a, items, pas))}</pre>' + (f'<p class="hint">{esc(ma)}</p>' if ma else "") + '</div>'
+                   f'<div><b>{b["year"]}</b><pre>{esc(_qtext(b, items, pas))}</pre>' + (f'<p class="hint">{esc(mb)}</p>' if mb else "") + '</div></div>'
+                   f'<p class="hint">{esc(r.get("reason") or "")} ({T["sim"]} {r["stem_sim"]:.2f})</p></details>')
+        hand = (T["hand_ok"].format(ok=sum(r["hand"] == r["label"] for r in hd), n=len(hd)) if hd else T["hand_none"])
+        sec = (f'<section id="{s}"><h2>{T["subj"][s]}</h2>'
+               + (f'<p class="hint">{T["no_method"]}</p>' if not has_m else "")
+               + f'<h3>{T["h_pairs"]}</h3><div class="tw"><table><tr><th>{T["c_pair"]}</th><th>{T["c_k3"]}</th><th>{T["c_kleaf"]}</th><th>{T["c_m"]}</th>'
+               f'<th>{T["c_k3w"]}</th><th>{T["c_mw"]}</th></tr>{rows}</table></div>'
+               f'<h3>{T["h_detail"]}</h3>{det}'
+               f'<h3>{T["h_returns"]}</h3><p>' + " · ".join(f'{T["lab"][k]} {lc.get(k, 0)}' for k in LABELS) + f'。{hand}</p>{rb}</section>')
+        secs.append(sec)
+    # summary table
+    f2 = lambda v: "-" if v is None else f"{v:.2f}"   # noqa: E731
+    st = "".join(f'<tr><td><a href="#{s}">{T["subj"][s]}</a></td><td>{n}</td><td>{np_}</td><td>{f2(k)}</td><td>{f2(m)}</td><td>{v}</td><td>{sb}</td></tr>'
+                 for s, n, np_, k, m, v, sb in summ)
+    # backtest (math)
+    bt = KB / "math" / "drift" / "backtest.json"
+    btx = ""
+    if bt.exists():
+        b = json.loads(bt.read_text())
+        tr = "".join(f'<tr><td>{r["year"]}</td><td>{r["l3_forecast"]:.3f}</td><td>{r["l3_naive"]:.3f}</td><td>{r["leaf_forecast"]:.3f}</td>'
+                     f'<td>{r["leaf_naive"]:.3f}</td><td>{r["meth_forecast"]:.2f}</td><td>{r["meth_naive"]:.2f}</td>'
+                     f'<td>{r["ret_forecast"]}/{r["ret_n"]}</td><td>{r["ret_naive"]}/{r["ret_n"]}</td><td>{T["yes"] if r["beats_l3"] else T["no"]}</td></tr>'
+                     for r in b["rows"])
+        btx = (f'<section id="backtest"><h2>{T["h_backtest"]}</h2><p class="hint">{T["backtest_intro"]}</p><div class="tw"><table><tr>'
+               + "".join(f"<th>{T[c]}</th>" for c in ("c_year", "c_fc", "c_naive", "c_leaf_fc", "c_leaf_naive", "c_mrec", "c_mrec_naive", "c_ret", "c_ret_naive", "c_beats"))
+               + f'</tr>{tr}</table></div><p>{T["backtest_verdict"].format(w=b["beats_l3"], n=len(b["rows"]), v=T["pass"] if b["pass"] else T["fail"])}</p></section>')
+    # rank rule + example
+    rk = rank("math", rank_point, 3, quiet=True)
+    Km = {r["id"]: r for r in jl(KB / "math" / "knowledge.jsonl")}
+    rrows = "".join(f'<tr><td>{i}</td><td>{esc(r["id"].split(".", 1)[1])}</td><td>{r["score"]:.3f}</td><td>{r["relevance"]:.2f}</td>'
+                    f'<td>{r["recency"]:.2f}</td><td>{r["nature"]:.2f}</td></tr>' for i, r in enumerate(rk[:3], 1))
+    rkx = (f'<section id="rank"><h2>{T["h_rank"]}</h2><p class="hint">{T["rank_intro"]}</p><p><b>{esc(Km.get(rank_point, {}).get("name") or rank_point)}</b></p>'
+           f'<div class="tw"><table><tr>' + "".join(f"<th>{T[c]}</th>" for c in ("c_rank", "c_item", "c_score_r", "c_rel", "c_rec", "c_nat"))
+           + f'</tr>{rrows}</table></div></section>')
+    css = """body{font:15px/1.6 system-ui,"PingFang SC",sans-serif;max-width:900px;margin:auto;padding:10px;color:#111}h1{font-size:20px}h2{font-size:18px;margin-top:26px;border-bottom:1px solid #ccc}
+h3{font-size:16px;margin-top:16px}.tw{overflow-x:auto}table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #ccc;padding:4px 7px;text-align:center;white-space:nowrap}
+th{background:#f4f4f4}tr.li-wen td{background:#fafaf0}tr.era td{border-top:3px solid #c33}.hint{color:#555;font-size:14px}
+span.in,span.out{display:inline-block;margin:2px;padding:1px 6px;border-radius:10px;font-size:13px}span.in{background:#e6f4ea}span.out{background:#fdecea}
+details{margin:6px 0;border-bottom:1px solid #eee;padding:4px 0}summary{cursor:pointer;padding:4px 0}
+.sbs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}@media(max-width:600px){.sbs{grid-template-columns:minmax(0,1fr)}}
+.sbs pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 system-ui,sans-serif;background:#fafafa;padding:6px;margin:4px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0}nav a{padding:3px 0}button.pr{font:inherit;padding:6px 14px;border-radius:999px;border:1px solid #ccc;background:#fff;cursor:pointer}
+@media print{@page{size:A4;margin:14mm}button.pr,nav{display:none}details{border:0;margin:2px 0;padding:0}details>summary{list-style:none;font-weight:600}body{max-width:none;font-size:12.5px}
+details.ret.same-blueprint>:not(summary){display:none}details.ret.same-blueprint>summary{font-weight:400}}"""
+    nav = " ".join(f'<a href="#{s}">{T["subj"][s]}</a>' for s, *_ in summ) + f' <a href="#backtest">{T["h_backtest"].split("（")[0]}</a> <a href="#rank">{T["h_rank"].split("（")[0]}</a>'
+    page_ = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="boot.js"></script><title>{T["z_title"]}</title>
+<!-- share:begin -->
+<!-- share:end -->
+<!-- plan 15 Z.1 (bin/kb_drift.py report): every subject's year-pair diffs, returning questions side by side, the math backtest and
+     the bank rank rule, from kb/<subject>/drift/*.jsonl; lab/drift.pdf is printed from this page (lab/print_pdf.cjs, A4). -->
+<style>{css}</style></head><body>
+<h1>{T["z_h1"]}</h1><p class="hint">{T["z_intro"]}</p><p class="hint">{T["z_line_note"]} {T["legend"]}</p>
+<nav>{nav}</nav> <button class="pr" onclick="print()">{T["print"]}</button>
+<h2>{T["z_summary"]}</h2><div class="tw"><table><tr>""" + "".join(f"<th>{T[c]}</th>" for c in ("c_subject", "c_papers", "c_pairs_n", "c_k3_mean", "c_m_mean", "c_varied", "c_sameb")) + f"""</tr>{st}</table></div>
+{btx}{rkx}{"".join(secs)}
+<script>addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true))</script>
+<!-- print: reprint / varied pairs in full (both stems); same-blueprint pairs as one line each (their stems on the page) --></body></html>"""
+    p = Path(out or ROOT / "lab" / "drift.html")
+    p.write_text(page_, encoding="utf-8")
+    print(f"Z.1 report: {len(summ)} subjects -> {p} ({len(page_) // 1024} KB); " + ", ".join(
+        f"{s} {n} papers / {np_} pairs / returns varied {v} same-blueprint {sb}" for s, n, np_, k, m, v, sb in summ))
+    return 0
+
+
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["profile", "diff", "returns", "rank", "backtest"])
+    ap.add_argument("cmd", choices=["profile", "diff", "returns", "rank", "backtest", "report"])
     ap.add_argument("--from", dest="start", type=int, default=2023)
     ap.add_argument("subject")
     ap.add_argument("--judge", default="gpt-6.1-sol")
@@ -752,4 +816,6 @@ if __name__ == "__main__":
         sys.exit(returns(a.subject, a.judge, a.jobs))
     if a.cmd == "backtest":
         sys.exit(backtest(a.subject, a.start))
+    if a.cmd == "report":   # subject "all" = math physics chemtry biology
+        sys.exit(report(Z_SUBJECTS if a.subject == "all" else tuple(a.subject.split(","))))
     sys.exit(profile(a.subject) if a.cmd == "profile" else diff(a.subject))
