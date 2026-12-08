@@ -124,11 +124,15 @@
    :rejected: re-clustering knowledge points for this plan -- the comparison is on the existing tree ids (cut to
      level 3) and on method ids, which the owner and the tree already share; plan 14 D showed clusters blur methods.
 
-* TODO Phase A -- profiles and year-pair diffs (math science line) [0/2]
-  - [ ] A.1 =bin/kb_drift.py profile math=: per paper: era, line (li / wen / unified), items, score, type mix,
+* DONE Phase A -- profiles and year-pair diffs (math science line) [2/2]
+  :room: done 20261208T140853Z-dd0fdb (c16_yiqine_7) study 7bf9386b, hskb 0e793535; author re-ran profile + diff at
+    origin 2026-12-08T14:16Z -> 15 profiles, 10 science-line + 4 li/wen pairs, MEASURED Jaccard table reproduced
+    to 2 decimals (K L3 0.79-1.00, method 0.53-0.71), schema 0 errors.  Also measured: leaf-level knowledge overlap
+    only 0.41-0.65 (the year-to-year change shows below level 3); the only era-marked pair is 2019-li -> 2020.
+  - [X] A.1 =bin/kb_drift.py profile math=: per paper: era, line (li / wen / unified), items, score, type mix,
         score-weighted knowledge shares (leaf and level 3), method shares (solution 0), position of each point.
         -> =kb/math/drift/profiles.jsonl=.
-  - [ ] A.2 =bin/kb_drift.py diff math=: per adjacent pair of the science line and per li/wen year: Jaccard and
+  - [X] A.2 =bin/kb_drift.py diff math=: per adjacent pair of the science line and per li/wen year: Jaccard and
         score-weighted overlap of knowledge (L3, leaf) and methods, entering / leaving points and methods, type /
         position shifts; era boundary flagged.  -> =kb/math/drift/diffs.jsonl= + a table on =lab/drift.html=.
     - :test_tool: =python3 bin/kb_drift.py profile math && python3 bin/kb_drift.py diff math= -> 15 profiles,
