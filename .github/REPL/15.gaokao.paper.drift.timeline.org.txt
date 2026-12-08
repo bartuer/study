@@ -155,19 +155,26 @@
     - :test_tool: =python3 bin/kb_drift.py returns math= -> pair counts per label and per year gap; precision of the
       judge labels on the 20-pair hand sample >= 0.8 (recorded in fix.archive).
 
-* TODO Phase C -- is the drift predictable? [0/1]
-  :after: B
-  - [ ] C.1 =bin/kb_drift.py backtest math --from 2023=: for each held-out year Y in 2023-2026, forecast Y's point and
+* DONE Phase C -- is the drift predictable? [1/1]
+  :room: done 20261208T143840Z-33de30 (c16_yiqine_5) study 304a29c7, hskb 3c4963c4, fix.archive/66; verified
+    independently by orch c16_yiqine_3 at origin in a clean worktree (14:39Z): lam 0.5 chosen on 2020-2022, L1 level-3
+    forecast < naive 4/4 (0.239/0.274, 0.163/0.187, 0.190/0.249, 0.433/0.455) -> PASS.  Margins 0.02-0.06; a plain
+    all-years mean is about as good (better in 2025/2026); returning questions not forecastable (1/9 either way).
+  - [X] C.1 =bin/kb_drift.py backtest math --from 2023=: for each held-out year Y in 2023-2026, forecast Y's point and
         method shares from years < Y (exponentially weighted trend + returning-blueprint rate from Phase B) and
         compare with the naive forecast "Y = Y-1".  Report L1 error on point shares, recall of the methods that
         appear in Y, and recall of Y's items that are B returns of an earlier item.
     - :test_tool: the backtest table printed and recorded in fix.archive; PASS when the forecast beats naive in
       >= 3 of 4 held-out years.  A FAIL is a result too: record it.
     :interrupt: the owner reads the backtest and decides whether the forecast weight joins the Phase D rank.
+      (asked in the study Lark group 2026-12-08T14:39Z, om_x100b7eb5297848a4cff924d0b165513; still open)
 
-* TODO Phase D -- rank the bank by relevance, year and exam nature [0/1]
-  :after: A
-  - [ ] D.1 =bin/kb_drift.py rank math --point P --n N=: score = relevance to P (knowledge share of P in the item,
+* DONE Phase D -- rank the bank by relevance, year and exam nature [1/1]
+  :room: done 20261208T143531Z-d4e63f (c16_yiqine_4) study 713540e6, fix.archive/65; author re-ran both checks at origin
+    2026-12-08T14:50Z: =rank math --point math.K.6.2.4 --n 10= -> 371 items, #1 math.bjgk.2024.q20.1 0.841 with score
+    parts; =simulate --weak method --fill R --runs 20= -> 0/20, 3/20, 7/20 = fix.archive/62 R row (not worse).
+    Forecast weight not included (waits on C.1's owner answer).
+  - [X] D.1 =bin/kb_drift.py rank math --point P --n N=: score = relevance to P (knowledge share of P in the item,
         method match) x recency (year) x exam nature (bjgk 1.0 > district mock > textbook, the =source_rank= scale)
         (the forecast weight of P from Phase C is added only after the owner's yes at C.1 -- D does not wait for C);
         feed it to =mastery.probe_pick= as a tie-break and to =kb_order.fill --mode R=.
