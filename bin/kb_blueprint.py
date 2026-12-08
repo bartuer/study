@@ -60,6 +60,28 @@ def _list(v):
 
 
 def build(subject):
+    out = rows(subject)
+    p = KB / subject / "blueprints.jsonl"
+    p.write_text("".join(json.dumps(b, ensure_ascii=False) + "\n" for b in out), encoding="utf-8")
+    print(f"B.1 {subject}: {len(out)} blueprints from {sum(len(b['from']) for b in out)} bjgk items -> {p.relative_to(KB.parent)}")
+    return 0
+
+
+def sol0(r):
+    """the solution whose steps stand for the item: solution 0, unless it is an official answer of <= 1 step (chemtry's
+    official solutions are mostly the bare option letter, MEASURED 12-08: 168/312 bjgk rows) -- then the first solution
+    with more steps.  math solution 0 is never src=official, so math is unchanged."""
+    sols = (r or {}).get("solutions") or [{}]
+    s0 = sols[0]
+    if s0.get("src") == "official" and len(s0.get("steps") or []) <= 1:
+        for s in sols[1:]:
+            if len(s.get("steps") or []) > 1:
+                return s
+    return s0
+
+
+def rows(subject):
+    """B.1 blueprint rows (one per bjgk question), not written -- build() writes them; plan 15 E reads them in memory"""
     its = [x for x in S.items(subject) if x["id"].startswith(f"{subject}.bjgk.")]
     steps = {}
     for r in S.jl(KB / subject / "steps.jsonl"):
@@ -80,7 +102,7 @@ def build(subject):
         kp = Counter(); meth = []; nsteps = 0; rubric = []; tagged = []
         for pi, x in parts:
             r = steps.get(x["id"])
-            sol = (r or {}).get("solutions", [{}])[0] if r else {}
+            sol = sol0(r) if r else {}
             pm = []
             for st in sol.get("steps", []):
                 m = canon.get(st.get("method"), st.get("method"))
@@ -119,10 +141,7 @@ def build(subject):
             "context": "applied" if APPLIED.search(stem) else "pure", "context_src": "keyword",
             "steps_src": "phase-K" if any(x["id"] in steps for _, x in parts) else "none",
         })
-    p = KB / subject / "blueprints.jsonl"
-    p.write_text("".join(json.dumps(b, ensure_ascii=False) + "\n" for b in out), encoding="utf-8")
-    print(f"B.1 {subject}: {len(out)} blueprints from {len(its)} bjgk items -> {p.relative_to(KB.parent)}")
-    return 0
+    return out
 
 
 REQ = {"id": str, "from": list, "source": str, "year": int, "type": str, "position": int, "parts": int, "score": float,

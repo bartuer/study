@@ -60,9 +60,13 @@ def l3(k):
     return ".".join(k.split(".")[:4])
 
 
-def line_of(src):
+def line_of(src, subject="math"):
+    """math: li / wen 2016-2019 (two papers), unified 2020+.  physics / chemtry / biology: one paper per year; 2016-2019 it
+    is the subject's part of the science-combined paper (lizong) -> "li", 2020+ the stand-alone paper -> "unified"."""
     p = src.split("-")
-    return p[2] if len(p) > 2 else "unified"
+    if len(p) > 2:
+        return p[2]
+    return "li" if subject != "math" and year_of(src) <= 2019 else "unified"
 
 
 def year_of(src):
@@ -78,7 +82,50 @@ def papers(subject):
     for f in sorted((KB / subject / "items").glob("bjgk-*.jsonl")):
         for x in jl(f):
             P[x["source"]].append(x)
-    return dict(sorted(P.items(), key=lambda kv: (year_of(kv[0]), line_of(kv[0]))))
+    return dict(sorted(P.items(), key=lambda kv: (year_of(kv[0]), line_of(kv[0], subject))))
+
+
+def _qkey(iid):
+    return iid.split(".")[3]
+
+
+def scores(subject, P):
+    """{item id: (score, imputed?)}.  Plan 15 E (MEASURED 12-08): biology bjgk-2023 has no item score at all, 2024/2025
+    score only the 15 choice items, 2016 q29 is blank; physics / chemtry are complete.  A missing score is imputed:
+    the paper total = the median total of the complete papers of the same era (2016-2019 vs 2020+); each unscored
+    question gets the median score of the same question number in the complete papers of that era, then all unscored
+    questions are rescaled so the paper sums to its total; a question's score is split equally over its parts."""
+    def qtot(its):
+        q = defaultdict(float)
+        for x in its:
+            q[_qkey(x["id"])] += float(x.get("score") or 0)
+        return q
+    full = {src: its for src, its in P.items() if all(x.get("score") is not None for x in its)}
+    out = {}
+    for src, its in P.items():
+        if src in full:
+            out.update({x["id"]: (float(x["score"]), False) for x in its}); continue
+        era = era_of(year_of(src))
+        peers = [s for s in full if era_of(year_of(s)) == era and line_of(s, subject) == line_of(src, subject)]
+        total = sorted(sum(qtot(full[s]).values()) for s in peers)[len(peers) // 2] if peers else None
+        known = {x["id"]: float(x["score"]) for x in its if x.get("score") is not None}
+        parts = defaultdict(list)
+        for x in its:
+            if x["id"] not in known:
+                parts[_qkey(x["id"])].append(x["id"])
+        guess = {}
+        for q in parts:
+            v = sorted(qtot(full[s])[q] for s in peers if q in qtot(full[s]))
+            guess[q] = v[len(v) // 2] if v else None
+        dflt = [g for g in guess.values() if g]
+        for q in guess:
+            guess[q] = guess[q] or (sum(dflt) / len(dflt) if dflt else 1.0)
+        f = ((total - sum(known.values())) / sum(guess.values())) if total and sum(guess.values()) else 1.0
+        out.update({i: (v, False) for i, v in known.items()})
+        for q, ids in parts.items():
+            for i in ids:
+                out[i] = (round(guess[q] * f / len(ids), 4), True)
+    return out
 
 
 def _steps(subject):
@@ -98,32 +145,36 @@ def _shares(c):
 
 
 def profile(subject):
-    P = papers(subject); S = _steps(subject)
+    import kb_blueprint as BP
+    P = papers(subject); S = _steps(subject); SC = scores(subject, P)
     canon = {r["id"]: r.get("same_as", r["id"]) for r in jl(KB / subject / "methods.jsonl")}
     src_title = {r["id"]: r.get("title") for r in jl(KB / subject / "sources.jsonl")}
     out = []
     for src, its in P.items():
         kl, k3, mm = Counter(), Counter(), Counter()
         pos = defaultdict(list); tm = Counter(); ts = Counter(); nsteps = 0; with_steps = 0
-        nq = max(_qnum(x["id"]) for x in its)
+        nq = max(_qnum(x["id"]) for x in its); nimp = 0
         for x in its:
-            sc = float(x.get("score") or 0)
+            sc, imp = SC[x["id"]]; nimp += imp
             tags = _list(x.get("knowledge"))
             for k in tags:
                 kl[k] += sc / len(tags); k3[l3(k)] += sc / len(tags)
                 pos[l3(k)].append(_qnum(x["id"]))
             tm[x.get("type")] += 1; ts[x.get("type")] += sc
             r = S.get(x["id"])
-            st = (r or {}).get("solutions", [{}])[0].get("steps", []) if r else []
+            st = BP.sol0(r).get("steps", []) if r else []
             if st:
                 with_steps += 1; nsteps += len(st)
                 for s in st:
                     mm[s["method"]] += sc / len(st)
         y = year_of(src)
         out.append({
-            "paper": src, "subject": subject, "year": y, "line": line_of(src), "era": era_of(y),
+            "paper": src, "subject": subject, "year": y, "line": line_of(src, subject), "era": era_of(y),
             "era_src": "paper header (li/wen/unified) + syllabi.jsonl moe-dagang discontinued after 2019",
-            "title": src_title.get(src), "items": len(its), "questions": nq, "score": round(sum(float(x.get("score") or 0) for x in its), 2),
+            "title": src_title.get(src), "items": len(its), "questions": len({_qkey(x["id"]) for x in its}),
+            "q_first": min(_qnum(x["id"]) for x in its), "q_last": nq,
+            "score": round(sum(SC[x["id"]][0] for x in its), 2), "score_given": round(sum(float(x.get("score") or 0) for x in its), 2),
+            "items_score_imputed": nimp, "methods_src": "steps.jsonl solution 0" if with_steps else "none (no steps.jsonl rows)",
             "items_with_steps": with_steps, "steps": nsteps,
             "type_count": dict(tm), "type_score": {k: round(v, 2) for k, v in ts.items()},
             "knowledge_l3": sorted(k3), "knowledge_leaf": sorted(kl), "methods": sorted(mm),
@@ -135,11 +186,16 @@ def profile(subject):
     d = KB / subject / "drift"; d.mkdir(exist_ok=True)
     (d / "profiles.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
     print(f"A.1 {subject}: {len(out)} profiles -> {(d / 'profiles.jsonl').relative_to(KB.parent)}")
-    print(f"  {'paper':<16}{'line':<9}{'era':<6}{'items':>6}{'score':>8}{'L3':>5}{'leaf':>6}{'meth':>6}  types")
+    print(f"  {'paper':<16}{'line':<9}{'era':<6}{'items':>6}{'q#':>8}{'score':>8}{'given':>7}{'imp':>4}{'L3':>5}{'leaf':>6}{'meth':>6}  types")
     for r in out:
-        print(f"  {r['paper']:<16}{r['line']:<9}{r['year'] <= 2019 and 'old' or 'new':<6}{r['items']:>6}{r['score']:>8}"
+        print(f"  {r['paper']:<16}{r['line']:<9}{r['year'] <= 2019 and 'old' or 'new':<6}{r['items']:>6}{str(r['q_first']) + '-' + str(r['q_last']):>8}"
+              f"{r['score']:>8}{r['score_given']:>7}{r['items_score_imputed']:>4}"
               f"{len(r['knowledge_l3']):>5}{len(r['knowledge_leaf']):>6}{len(r['methods']):>6}  {r['type_count']}")
     return 0
+
+
+def _f(v):
+    return "-" if v is None else f"{v:.2f}"
 
 
 def _j(a, b):
@@ -178,6 +234,7 @@ def diff(subject):
         tA = {k: v / a["score"] for k, v in a["type_score"].items()}; tB = {k: v / b["score"] for k, v in b["type_score"].items()}
         out.append({
             "kind": kind, "a": a_, "b": b_, "year_a": a["year"], "year_b": b["year"], "line_a": a["line"], "line_b": b["line"],
+            "methods_src": "steps" if a["methods"] or b["methods"] else "none",
             "era_boundary": a["era"] != b["era"],
             "knowledge_l3_jaccard": _j(a["knowledge_l3"], b["knowledge_l3"]),
             "knowledge_leaf_jaccard": _j(a["knowledge_leaf"], b["knowledge_leaf"]),
@@ -203,11 +260,12 @@ def diff(subject):
     for r in out:
         nm = f"{r['a'][5:]}-{r['b'][5:]}"
         print(f"  {nm:<22}{'|' if r['era_boundary'] else '':<5}{r['knowledge_l3_jaccard']:>6.2f}{r['knowledge_leaf_jaccard']:>8.2f}"
-              f"{r['method_jaccard']:>8.2f}{r['method_canon_jaccard']:>9.2f}{r['knowledge_l3_weighted']:>8.2f}{r['method_weighted']:>8.2f}"
+              f"{_f(r['method_jaccard']):>8}{_f(r['method_canon_jaccard']):>9}{r['knowledge_l3_weighted']:>8.2f}{_f(r['method_weighted'] if r['method_jaccard'] is not None else None):>8}"
               f"  {len(r['l3_enter']):>3} {len(r['l3_leave']):>3} {len(r['method_enter']):>5} {len(r['method_leave']):>5}")
     errs = check(subject, prof, out)
-    page(subject, prof, out, K, M)
-    print(f"  schema: {errs} error(s); page lab/drift.html")
+    if subject == "math":
+        page(subject, prof, out, K, M)
+    print(f"  schema: {errs} error(s)" + ("; page lab/drift.html" if subject == "math" else "; page: math only (plan 15 Z adds the other subjects)"))
     return 1 if errs else 0
 
 
@@ -224,6 +282,9 @@ def check(subject, prof, diffs):
         for r in rows:
             for k, t in req.items():
                 v = r.get(k)
+                if v is None and k.startswith("method_") and k.endswith(("jaccard", "weighted")) and not r.get("method_enter") \
+                        and not r.get("method_leave") and r.get("methods_src") == "none":
+                    continue                              # no steps.jsonl for the subject: methods are not measured
                 if v is None or not (isinstance(v, t) or (t is float and isinstance(v, int) and not isinstance(v, bool))):
                     print(f"  schema: {r.get('paper') or r.get('a')}: {k} missing or not {t.__name__}"); n += 1
     for r in prof:
@@ -285,7 +346,8 @@ details{{margin:6px 0;border-bottom:1px solid #eee;padding:4px 0}}summary{{curso
 #   chain  solution-chain text step-cluster Jaccard >= 0.5 (64 pairs; 0.4 adds 3)
 # A judge model labels each candidate: reprint / varied / same-blueprint / false-match + a one-line reason.
 LABELS = ("reprint", "varied", "same-blueprint", "false-match")
-JUDGE = """You compare two questions from the Beijing gaokao (mathematics), from different years. Decide how the later one
+SUBJ_EN = {"math": "mathematics", "physics": "physics", "chemtry": "chemistry", "biology": "biology"}
+JUDGE = """You compare two questions from the Beijing gaokao ({subj}), from different years. Decide how the later one
 relates to the earlier one.  Labels:
   reprint         the same question up to wording (same numbers / functions / figure, maybe reordered options)
   varied          the same knowledge combination AND the same solution method sequence, with different numbers, context,
@@ -295,6 +357,7 @@ relates to the earlier one.  Labels:
   false-match     the two are not related beyond the broad topic
 Look at what a student must DO to solve each, not at shared words.  Answer JSON only:
 {{"label": "reprint|varied|same-blueprint|false-match", "reason": "<one sentence, Chinese>"}}
+(When "methods" is empty, the solution chain was not split for this subject: judge the method from the question itself.)
 
 === EARLIER ({ya}, {pa}) ===
 {sa}
@@ -325,25 +388,34 @@ def returns(subject, judge="gpt-6.1-sol", jobs=8, sample=20, seed=15):
     import kb_blueprint as BP
     import kb_embed as E
     import kb_verify as kv
-    B = jl(KB / subject / "blueprints.jsonl")
+    B = jl(KB / subject / "blueprints.jsonl") or BP.rows(subject)   # plan 15 E: no blueprints.jsonl outside math -> in memory
     items = {}
     for f in (KB / subject / "items").glob("bjgk-*.jsonl"):
         for x in jl(f):
             items[x["id"]] = x
     pas = BP._passages(subject)
     M = {r["id"]: r.get("name") or r["id"] for r in jl(KB / subject / "methods.jsonl")}
-    thr = json.loads((KB / subject / "generated" / "novelty.json").read_text())["threshold"]
+    nv = KB / subject / "generated" / "novelty.json"   # plan 15 E: only math has one -> math's bge-m3 threshold
+    thr = json.loads((nv if nv.exists() else KB / "math" / "generated" / "novelty.json").read_text())["threshold"]
+    has_steps = any(b["methods"] for b in B)
     ids = [i for b in B for i in b["from"]]
     V = E._embed_texts(subject, [BP.full_stem(items[i], pas) for i in ids]).astype(np.float32)
     V /= np.linalg.norm(V, axis=1, keepdims=True) + 1e-9
     ix = {i: k for k, i in enumerate(ids)}
     chain = defaultdict(set)
+    # the solution blueprints use (BP.sol0: chemtry official 1-step answers skipped); a chain of < 2 clusters is no chain
+    # (plan 15 E, MEASURED: chemtry 173/310 bjgk solution-0 chains are one "state the answer" step -> 901 chain pairs).
+    # math keeps Phase B's key (cmin 1) so B's 185 pairs stay reproducible; cmin 2 on math would give 150 pairs
+    # (varied 41 -> 41, same-blueprint 95 -> 91, false-match 49 -> 18) -- a Phase B decision, not E's.
+    cmin = 1 if subject == "math" else 2
+    si = {r["item"]: BP.sol0(r).get("i", 0) for r in jl(KB / subject / "steps.jsonl")}
     for r in jl(KB / subject / "step_clusters.jsonl"):
-        if "#s0." in r["step"] and r["item"] in ix:
+        if f"#s{si.get(r['item'], 0)}." in r["step"] and r["item"] in ix:
             c = r.get("text_near") or r.get("text")
             if c:
                 chain[r["item"]].add(c)
     l3s = lambda b: {l3(k) for k, _ in b["knowledge"]}   # noqa: E731
+    leafs = lambda b: {k for k, _ in b["knowledge"]}   # noqa: E731
     jac = lambda a, b: len(a & b) / len(a | b) if a | b else 0.0   # noqa: E731
     cand = []
     for a, b in itertools.combinations(B, 2):
@@ -353,9 +425,14 @@ def returns(subject, judge="gpt-6.1-sol", jobs=8, sample=20, seed=15):
             a, b = b, a
         sim = max(float(V[ix[i]] @ V[ix[j]]) for i in a["from"] for j in b["from"])
         kj, mj = jac(l3s(a), l3s(b)), jac(set(a["methods"]), set(b["methods"]))
-        cj = jac(set().union(*[chain[i] for i in a["from"]]), set().union(*[chain[i] for i in b["from"]]))
-        keys = [k for k, v in (("bp", a["type"] == b["type"] and l3s(a) == l3s(b) and mj >= 0.5
-                                and abs(a["steps"] - b["steps"]) <= max(1, 0.2 * max(a["steps"], b["steps"]))),
+        ca, cb = set().union(*[chain[i] for i in a["from"]]), set().union(*[chain[i] for i in b["from"]])
+        cj = jac(ca, cb) if min(len(ca), len(cb)) >= cmin else 0.0
+        # no steps.jsonl (physics, biology): bp = same type + same L3 set + leaf Jaccard >= .5 (fix.archive/64's
+        # pre-filter: varied recall 38/41, 0 false-match on math) instead of the method / step-band test
+        bp = (a["type"] == b["type"] and l3s(a) == l3s(b)
+              and (mj >= 0.5 and abs(a["steps"] - b["steps"]) <= max(1, 0.2 * max(a["steps"], b["steps"])) if has_steps
+                   else jac(leafs(a), leafs(b)) >= 0.5))
+        keys = [k for k, v in (("bp", bp),
                                ("sim", sim >= thr), ("chain", cj >= 0.5)) if v]
         if keys:
             cand.append({"earlier": a["id"], "later": b["id"], "year_a": a["year"], "year_b": b["year"], "gap": b["year"] - a["year"],
@@ -372,7 +449,7 @@ def returns(subject, judge="gpt-6.1-sol", jobs=8, sample=20, seed=15):
         if k in old:
             return dict(c, label=old[k]["label"], reason=old[k]["reason"], judge=judge)
         a, b = by[c["earlier"]], by[c["later"]]
-        pr = JUDGE.format(ya=a["year"], pa=a["source"], sa=_qtext(a, items, pas), ma=" -> ".join(M.get(m, m) for m in a["methods"]),
+        pr = JUDGE.format(subj=SUBJ_EN.get(subject, subject), ya=a["year"], pa=a["source"], sa=_qtext(a, items, pas), ma=" -> ".join(M.get(m, m) for m in a["methods"]),
                           yb=b["year"], pb=b["source"], sb=_qtext(b, items, pas), mb=" -> ".join(M.get(m, m) for m in b["methods"]))
         r = kv.chat(judge, pr, timeout=600, tries=3)
         r = r if isinstance(r, dict) else {}
@@ -413,7 +490,8 @@ def returns(subject, judge="gpt-6.1-sol", jobs=8, sample=20, seed=15):
               f"({'PASS' if ok / len(done) >= 0.8 else 'FAIL'} >= 0.8)")
     else:
         print(f"  hand sample: {len(smp)} pairs written to {hp.relative_to(KB.parent)} (hand labels not yet recorded)")
-    returns_page(subject, out, by, items, pas, M)
+    if subject == "math":
+        returns_page(subject, out, by, items, pas, M)
     return 0
 
 
