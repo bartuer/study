@@ -12,6 +12,19 @@ const path = require('path');
   p.on('pageerror', e => errs.push(e.message));
   await p.goto(`${base}/lab/${page}`, { waitUntil: 'networkidle' });
   await p.evaluate(() => document.querySelectorAll('details').forEach(d => (d.open = true)));
+  // a page that loads MathJax sets window.__mathReady when typesetting is done (owner 12-08 15:28Z, translated: "many LaTeX
+  // not rendered" in drift.pdf -- it printed before MathJax ran); pages without MathJax print as before
+  // lazy images inside the just-opened <details> are not fetched until scrolled to: load them all before printing
+  await p.evaluate(async () => {
+    const im = [...document.images]; im.forEach(i => { i.loading = 'eager'; });
+    await Promise.all(im.map(i => i.complete && i.naturalWidth ? 0 : new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 15000); })));
+  });
+  const hasMJ = await p.evaluate(() => !!window.MathJax);
+  if (hasMJ) {
+    await p.waitForFunction(() => window.__mathReady === true, null, { timeout: 120000 });
+    const bad = await p.evaluate(() => document.querySelectorAll('mjx-merror').length);
+    console.log('print_pdf: MathJax ready,', await p.evaluate(() => document.querySelectorAll('mjx-container').length), 'formulas,', bad, 'errors');
+  }
   await p.emulateMedia({ media: 'print' });
   await p.pdf({ path: out, format: 'A4', preferCSSPageSize: true, printBackground: true });
   console.log('print_pdf:', page, '->', out, errs.length ? 'ERRORS ' + JSON.stringify(errs) : '0 page errors');

@@ -34,6 +34,7 @@ Definitions (the plan's MEASURED table is reproduced with them, to 2 decimals):
                  after 2019); a pair that crosses the boundary carries era_boundary = true."""
 import ast
 import html
+import re
 import json
 import os
 import sys
@@ -334,6 +335,41 @@ def _qtext(bp, items, pas, limit=1400):
     pre = pas.get(xs[0].get("passage") or "", "")
     t = ([pre] if pre else []) + [(x.get("stem") or "") + ("\n" + " ".join(_list(x.get("choices"))) if x.get("choices") else "") for x in xs]
     return "\n".join(t)[:limit]
+
+
+def _qhtml(bp, items, pas, subject, limit=2400):
+    """Z.1 fix (owner 12-08 15:28Z / 15:31Z, translated: "much LaTeX is not rendered; some tables run off the screen;
+    the images do not show"): the question as HTML -- text escaped, $..$ left for MathJax, the item's own <table>/<tr>/
+    <td>/<br> markup kept (wrapped so it scrolls), markdown images ![](images/X.jpg) -> <img> at the item's figure path
+    under /kb/<subject>/ (OCR images live in kb/<subject>/ocr/<source>/[paper/]auto/images/, figures[] holds the path)."""
+    xs = [items[i] for i in bp["from"] if i in items]
+    if not xs:
+        return ""
+    fig = {}
+    for x in xs:
+        for f in x.get("figures") or []:
+            fig[f.rsplit("/", 1)[-1]] = f
+    pre = pas.get(xs[0].get("passage") or "", "")
+    parts = ([pre] if pre else []) + [(x.get("stem") or "") + ("\n" + "\n".join(_list(x.get("choices"))) if x.get("choices") else "") for x in xs]
+    t = "\n".join(parts)[:limit]
+    h = html.escape(t)
+    h = re.sub(r"&lt;(/?(?:table|tr|td|th|thead|tbody|br)\b[^&]*)&gt;", r"<\1>", h)
+    h = re.sub(r"(<table\b)", r'<div class="tw">\1', h)
+    h = h.replace("</table>", "</table></div>")
+
+    def img(m):
+        name = m.group(1).rsplit("/", 1)[-1]
+        src = fig.get(name)
+        if not src:   # not in figures[]: the OCR images dir of the item's source
+            src = f"ocr/{xs[0].get('source')}/paper/auto/images/{name}"
+        return f'<img loading="lazy" alt="" src="../kb/{subject}/{html.escape(src)}">'
+    h = re.sub(r"!\[[^\]]*\]\(([^)\s]+)\)", img, h)
+    # math items keep their figure in figures[] only (raw/dx-*/qN_fig1.png), no markdown image in the stem
+    shown = set(re.findall(r'src="\.\./kb/[^"]*/([^/"]+)"', h))
+    for name, f in fig.items():
+        if name not in shown:
+            h += f'\n<img loading="lazy" alt="" src="../kb/{subject}/{html.escape(f)}">'
+    return h.replace("\n", "<br>")
 
 
 def _ans(bp, items):
@@ -731,8 +767,8 @@ def report(subjects=Z_SUBJECTS, rank_point="math.K.6.2.4", out=None):
             mb = " → ".join(M.get(m, {}).get("name") or m for m in b.get("methods") or [])
             rb += (f'<details class="ret {r["label"]}"><summary>{esc(r["paper_b"][5:])} {T["q"].format(b["position"])} ← {esc(r["paper_a"][5:])} '
                    f'{T["q"].format(a["position"])} <span class="{cls}">{T["lab"][r["label"]]}</span></summary><div class="sbs">'
-                   f'<div><b>{a["year"]}</b><pre>{esc(_qtext(a, items, pas))}</pre>' + (f'<p class="hint">{esc(ma)}</p>' if ma else "") + '</div>'
-                   f'<div><b>{b["year"]}</b><pre>{esc(_qtext(b, items, pas))}</pre>' + (f'<p class="hint">{esc(mb)}</p>' if mb else "") + '</div></div>'
+                   f'<div><b>{a["year"]}</b><div class="stem">{_qhtml(a, items, pas, s)}</div>' + (f'<p class="hint">{esc(ma)}</p>' if ma else "") + '</div>'
+                   f'<div><b>{b["year"]}</b><div class="stem">{_qhtml(b, items, pas, s)}</div>' + (f'<p class="hint">{esc(mb)}</p>' if mb else "") + '</div></div>'
                    f'<p class="hint">{esc(r.get("reason") or "")} ({T["sim"]} {r["stem_sim"]:.2f})</p></details>')
         hand = (T["hand_ok"].format(ok=sum(r["hand"] == r["label"] for r in hd), n=len(hd)) if hd else T["hand_none"])
         sec = (f'<section id="{s}"><h2>{T["subj"][s]}</h2>'
@@ -772,13 +808,21 @@ th{background:#f4f4f4}tr.li-wen td{background:#fafaf0}tr.era td{border-top:3px s
 span.in,span.out{display:inline-block;margin:2px;padding:1px 6px;border-radius:10px;font-size:13px}span.in{background:#e6f4ea}span.out{background:#fdecea}
 details{margin:6px 0;border-bottom:1px solid #eee;padding:4px 0}summary{cursor:pointer;padding:4px 0}
 .sbs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}@media(max-width:600px){.sbs{grid-template-columns:minmax(0,1fr)}}
-.sbs pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 system-ui,sans-serif;background:#fafafa;padding:6px;margin:4px 0}
+.sbs .stem{word-break:break-word;font:13px/1.6 system-ui,sans-serif;background:#fafafa;padding:6px;margin:4px 0;overflow-x:auto}
+.stem table{font-size:12px;margin:4px 0}.stem img{max-width:100%;height:auto;display:block;margin:4px 0}.stem td,.stem th{white-space:normal;padding:2px 4px}mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container[display="true"]{margin:4px 0!important}
 nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0}nav a{padding:3px 0}button.pr{font:inherit;padding:6px 14px;border-radius:999px;border:1px solid #ccc;background:#fff;cursor:pointer}
 @media print{@page{size:A4;margin:14mm}button.pr,nav{display:none}details{border:0;margin:2px 0;padding:0}details>summary{list-style:none;font-weight:600}body{max-width:none;font-size:12.5px}
-details.ret.same-blueprint>:not(summary){display:none}details.ret.same-blueprint>summary{font-weight:400}}"""
+details.ret.same-blueprint>:not(summary){display:none}details.ret.same-blueprint>summary{font-weight:400}
+.tw{overflow:visible}table{width:100%;table-layout:auto;font-size:11px}td,th{white-space:normal;word-break:break-word;padding:2px 4px}
+.sbs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}mjx-container{overflow:visible}svg{max-width:100%}.stem img{max-height:60mm;break-inside:avoid}}
+@media(max-width:600px){td,th{white-space:normal;word-break:break-word}}"""
     nav = " ".join(f'<a href="#{s}">{T["subj"][s]}</a>' for s, *_ in summ) + f' <a href="#backtest">{T["h_backtest"].split("（")[0]}</a> <a href="#rank">{T["h_rank"].split("（")[0]}</a>'
     page_ = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="boot.js"></script><title>{T["z_title"]}</title>
+<script>window.MathJax={{tex:{{inlineMath:[['$','$'],['\\\\(','\\\\)']],displayMath:[['$$','$$'],['\\\\[','\\\\]']]}},svg:{{fontCache:'global'}},
+startup:{{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>{{window.__mathReady=true}})}}}};</script>
+<script src="vendor/mathjax@3.2.2/tex-svg.js" async></script>
 <!-- share:begin -->
 <!-- share:end -->
 <!-- plan 15 Z.1 (bin/kb_drift.py report): every subject's year-pair diffs, returning questions side by side, the math backtest and
@@ -791,6 +835,10 @@ details.ret.same-blueprint>:not(summary){display:none}details.ret.same-blueprint
 <script>addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true))</script>
 <!-- print: reprint / varied pairs in full (both stems); same-blueprint pairs as one line each (their stems on the page) --></body></html>"""
     p = Path(out or ROOT / "lab" / "drift.html")
+    if p.exists():   # keep the share tags bin/pageicons.py wrote between the markers (a rerun must not drop them)
+        m = re.search(r"<!-- share:begin.*?<!-- share:end -->", p.read_text(encoding="utf-8"), re.S)
+        if m:
+            page_ = re.sub(r"<!-- share:begin.*?<!-- share:end -->", lambda _: m.group(0), page_, count=1, flags=re.S)
     p.write_text(page_, encoding="utf-8")
     print(f"Z.1 report: {len(summ)} subjects -> {p} ({len(page_) // 1024} KB); " + ", ".join(
         f"{s} {n} papers / {np_} pairs / returns varied {v} same-blueprint {sb}" for s, n, np_, k, m, v, sb in summ))
