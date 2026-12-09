@@ -100,6 +100,27 @@ SEED = {"math": [
     ("物质分离提纯与检验", "separate, purify and test substances"), ("实验方案设计与控制变量", "design an experiment / control variables"),
     ("现象解释与原因分析", "explain an observation / give the reason"), ("逐项检验排除", "test each option and eliminate"),
     ("结论检验与作答", "check and state the answer"),
+    ],
+    # plan 16 B.1 (physics): one physics reasoning MOVE each -- a weakness in a move spans many knowledge points
+    "physics": [
+    ("提取题给信息", "extract the given information (text, figure, table)"), ("确定研究对象与过程", "choose the object / system and the process"),
+    ("建立物理模型", "build a physical model (point mass, ideal gas, uniform field ...)"), ("受力分析", "free-body / force analysis"),
+    ("运动过程分析", "analyse the motion stage by stage"), ("运动学公式计算", "kinematics equations"),
+    ("牛顿第二定律列式", "write Newton's second law"), ("整体法与隔离法", "whole-system vs isolated-body method"),
+    ("圆周运动向心力分析", "circular motion: centripetal force"), ("万有引力与天体运动", "gravitation / orbits"),
+    ("动能定理", "work-energy theorem"), ("机械能守恒与能量守恒", "conservation of mechanical / total energy"),
+    ("动量定理与动量守恒", "impulse-momentum / conservation of momentum"), ("功与功率计算", "work and power calculation"),
+    ("电场力与电场能分析", "electric force / field / potential energy"), ("带电粒子在场中运动", "charged particle in a field"),
+    ("电路分析与欧姆定律", "circuit analysis / Ohm's law"), ("电磁感应（楞次定律/法拉第定律）", "electromagnetic induction: Lenz / Faraday"),
+    ("安培力与洛伦兹力", "Ampere / Lorentz force"), ("交流电与变压器", "alternating current / transformer"),
+    ("振动与波的分析", "oscillation / wave analysis"), ("光的折射反射与干涉", "optics: reflection, refraction, interference"),
+    ("热学与气体状态方程", "thermodynamics / gas laws"), ("原子与原子核物理", "atomic / nuclear physics"),
+    ("图像分析（斜率/面积）", "read a graph: slope / area"), ("临界与极值条件分析", "critical / extreme condition"),
+    ("矢量合成与分解", "compose / resolve vectors"), ("对称与等效法", "symmetry / equivalence method"),
+    ("比例与估算", "proportion / order-of-magnitude estimate"), ("单位与量纲检验", "units / dimensional check"),
+    ("实验原理与器材选择", "experiment principle / choose apparatus"), ("实验数据处理与误差分析", "process data / error analysis"),
+    ("科学论证与解释现象", "argue scientifically / explain a phenomenon"), ("逐项检验排除", "test each option and eliminate"),
+    ("结论检验与作答", "check and state the answer"),
 ]}
 
 PROMPT = """You are a Beijing high-school {subj} teacher.  Split EVERY solution of the question below into steps: one
