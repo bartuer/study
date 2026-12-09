@@ -1,0 +1,186 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 16 question.bank.completion
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey
+  the rules defined in this project's per-repo instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  Both auto-load into every GHCP CLI session.  Read the current
+  rules there and follow them.  This plan intentionally does
+  not restate any rule -- the per-repo instructions are the
+  single source of truth.
+
+* Execution environment
+  This plan runs on a multi-machine environment described in:
+
+    - ${FLEET_HOME:-$HOME/.fleet}/cluster.md
+
+  Read it before executing.  Where it defines parallelism, it
+  outranks subagent fan-out.  This plan does not restate it.
+
+* MEASURED 2026-12-09T03:05Z (author c16_yiqine_5)
+  - =cli -r= header: "ASK 0 HITL 2 PERM 0 ERR 0 STALL 146 IDLE 7 DEAD 0 GONE 0|208 live/33 box".
+  - c16 study pool (c16_yiqine_1/3/4/7 WAIT between chat tasks, c16_yiqine_5 BUSY on this plan); ODSP boxes STALL and
+    rl429-gated since 12-07 (plans 13-15 ran unpinned on c16).  Group to JOIN: room =topic= on hub c16wsl.
+  - hskb origin (after a8376cdf math mock split), 26221 items.  Per item: knowledge ids 100 %, answer 100 %,
+    two-model verified 94.4 %, =needs_review= 2009.  The missing layer is the step split (plan 06 Phase K: steps,
+    methods, step clusters), which the method / drift / blueprint analyses need:
+    | subject | items | step split        | by paper kind (split / items)                                         | methods / clusters / blueprints |
+    | math    |  5557 | 5556 (100 %)      | real 436/436, mock 1793/1793, textbook 2312/2312, other-prov 923/924  | yes / yes / yes |
+    | physics |  3841 | 0                 | real 0/272, mock 0/1864, textbook 0/1420, other-prov 0/285            | no / no / no    |
+    | chemtry |  3858 | 2656 (69 %)       | real 312/312, mock 966/2168, textbook 1181/1181, other-prov 197/197   | yes / yes / no  |
+    | biology |  3830 | 0                 | real 0/309, mock 0/2228, textbook 0/984, other-prov 0/287, other 0/22 | no / no / no    |
+    | chinese |  1901 | 0                 | real 0/259, mock 0/1642                                               | no / no / no    |
+    | english |  7234 | 5317 (74 %)       | real 535/535, mock 1423/3296, textbook 3025/3025, other-prov 334/334, other 0/44 | yes / yes / no |
+    Missing: 12,692 items (physics 3841, biology 3830, chinese 1901, english 1917, chemtry 1202, math 1 =
+    math.gkb.2021.iopenendedqu107, has a solution, a failed split).
+  - Measured cost of the same work done before (fix.archive/53, chemtry K): K.1 split 2656 items in 63.6 min on c16
+    (gpt-6.1-sol, 20 workers, ~42 items/min, 0 fail); K.2 embed 70k step texts in 38 min on two bge-m3 hosts; K.3
+    cluster minutes + ~45 min naming.  Math mock split (a8376cdf): 1791 items, 0 fail.  So the whole gap is ~6 h of
+    K.1 calls at that rate plus per-subject embed / cluster.
+  - Owner decided 2026-12-09T00:01Z (fix.archive/69): leaf points and methods need NO further split; this plan
+    completes the bank at the current granularity.
+  - Plans 07 / 09 / 10 (physics, biology, chinese) still have Phase E open [4/5] (their E.5 = steps + clusters);
+    plans 08 / 11 (chemtry, english) closed E with partial mock coverage (papers filed after their K run).
+
+* Goal [0/4]
+  :USER_VERBATIM_2026-12-09T02:57:51Z: (translated from Chinese) "We need a plan to complete the construction of the
+    whole question bank."
+  :USER_VERBATIM_2026-12-08T15:35:02Z: (translated from Chinese) "Our whole bank is about 26,000 questions; the work of
+    splitting and answering all of them, by subject and paper type -- real papers, yimo, ermo, qimo.  Count the
+    completion rate.  If it is low, our bank building only set up a frame -- collecting and cutting questions -- and
+    the knowledge linking and verified solutions were not done.  We found recently that physics has much undone,
+    math too: only real papers, not the mocks."
+  :USER_VERBATIM_2026-12-09T00:01:47Z: (translated from Chinese) "We need the step solutions of the whole bank finished
+    before a firmer analysis.  For now the leaf points need no further split, right?  Methods need no further split
+    either."
+  - [ ] G1 STEPS: every item of all six subjects has a step split of its verified solution(s) with a method id per step
+        and step knowledge -- 26221 / 26221.
+    :test_tool: =python3 bin/kb_complete.py report= -> step split 100 % in every subject x paper-kind cell (real, mock,
+      textbook, other-province, other); 0 items whose =steps.jsonl= =sol_hash= is stale against the item's solutions.
+  - [ ] G2 METHODS + CLUSTERS: physics, biology, chinese get a method vocabulary (seed + appended), step embeddings and
+        step clusters (text / code / stem views) like math, chemtry, english; chemtry / english re-cluster with their
+        new mock steps.
+    :test_tool: =python3 bin/kb.py cluster <subject> --check= 0 problems for all six; =kb_complete.py report= shows
+      =step_clusters.jsonl= covering every split item.
+  - [ ] G3 ANSWERS SETTLED: every =needs_review= / disagree / unanswerable item is resolved (fixed against the official
+        key or re-solved) or carries a written reason it stays (e.g. listening audio, open essay); verified share >= 97 %
+        per subject.
+    :test_tool: =kb_complete.py report= -> per subject verified >= 97 %, =needs_review= without a reason = 0;
+      =python3 bin/kb_audit.py --strict= exits 0.
+  - [ ] G4 ANALYSES REBUILT on the complete bank: blueprints for physics / chemtry / biology real papers; plan 15 drift
+        (methods dimension) for physics / chemtry / biology; the completion table sent to the owner.
+    :test_tool: =python3 bin/kb_blueprint.py check <subject>= 0 problems for math, physics, chemtry, biology;
+      =python3 bin/kb_drift.py diff <subject>= method overlap present (not knowledge-only) for the three sciences.
+
+* Dependencies
+  - Plan 06 Phase K tools: =bin/kb_steps.py= (K.1 split, =SEED[subject]= method seeds), =bin/kb_embed.py= (K.2, bge-m3
+    on remote hosts, =KB_EMBED_HOSTS=; from c16 the default hosts were dark on 12-02 and c14:14,c15:14 worked --
+    fix.archive/53; SENSE them again before each embed), =kb.py cluster= (K.3, the /workspace/kbk venv with evoc); fix.archive/49 (math),
+    51 (english), 53 (chemtry) are the recipes.
+  - =bin/kb_verify.py= (solve / rejudge) and =bin/kb_audit.py= (plan of 12-06, the per-subject audit counters).
+  - Models via lserver: the stepper (=KB_STEPPER=, gpt-6.1-sol), the two cold solvers + judge of kb_verify.
+  - Plans 07-11: the subject plans own items/*.jsonl (one writer per kb file); this plan writes steps.jsonl,
+    methods.jsonl, emb/, clusters.jsonl, step_clusters.jsonl (plan 06 K owns their format) and the verify fields.
+
+* Context
+** Why steps are the missing layer
+   - Knowledge ids and verified answers exist for every item; the method dimension (fix.archive/62, 64, 66, 69),
+     blueprints (plan 13), the R/S fills (plan 14) and plan 15's method drift all read =steps.jsonl= /
+     =step_clusters.jsonl=.  Physics and biology analyses so far are knowledge-only for that reason.
+** Order (owner priority: real papers and mocks before textbooks; science before chinese)
+   1. physics, biology: seeds, then split real -> mock -> textbook -> other-province.
+   2. chemtry, english: split the mock papers filed after their K run (chemtry 1202, english 1873 + 44 other).
+   3. chinese: 1901 items, mostly reading / writing -- a seed of reading moves; essays get a one-step "write" split.
+   4. per subject after its split: embed + cluster (one host pair per subject run), then blueprints / drift.
+** Resumability
+   - =kb.py steps <subject>= skips items whose (item, sol_hash) is already in steps.jsonl, so every phase is safe to
+     re-run.  It has no =--sources= filter today; Phase A adds one (a source-prefix list, as kb_verify's) so a subject
+     can be split real -> mock -> textbook in order and across two workers.
+** Placement
+   - One subject per worker; split calls are the cost (~42 items/min per worker at 20 threads).  Respect rl429: two
+     subjects in parallel at most on c16 (fix.archive/53 ran one at 20 workers without 429) -- so the room chain is
+     A -> (B physics || D chemtry+english mocks) -> (C biology after B || E chinese after D); F (answers) runs beside
+     them (kb_verify, a different model budget line); G after B, C, D.
+   - kiss: no new pipeline.  One small reporter =bin/kb_complete.py report= (the table in MEASURED) is the only new code
+     besides the per-subject SEEDs.
+   :rejected: re-splitting math / chemtry / english items already split -- sol_hash unchanged means the split stands.
+   :rejected: finer leaves or methods -- owner 12-09 00:01Z, fix.archive/69.
+
+* TODO Phase A -- completion reporter + source filter for the splitter [0/2]
+  - [ ] A.0 =kb.py steps <subject> --sources a,b= (prefix list) in bin/kb_steps.py; default unchanged.
+  - [ ] A.1 =bin/kb_complete.py report [--json]=: per subject x paper kind: items, knowledge, answer, verified,
+        needs_review (with / without reason), step split, stale sol_hash, in step_clusters; totals; exit 1 when any
+        cell is below its goal.  Reuses kb_audit's readers.
+    - :test_tool: =python3 bin/kb_complete.py report= reproduces the MEASURED table (math 5556/5557, physics 0/3841,
+      chemtry 2656/3858, biology 0/3830, chinese 0/1901, english 5317/7234);
+      =python3 bin/kb.py steps math --sources gkb-2021= splits the one missing math item (5557/5557).
+
+* TODO Phase B -- physics steps + clusters [0/2]
+  :after: A
+  - [ ] B.1 =SEED["physics"]= (physics reasoning moves, as chemtry's 33); =kb.py steps physics= in the order real ->
+        mock -> textbook -> other-province (=--sources= shards if two workers).
+  - [ ] B.2 =kb.py embed physics= + =kb.py cluster physics= (+ naming); fix.archive note as 53.
+    - :test_tool: =kb_complete.py report= physics step split 3841/3841, step_clusters covering all;
+      =kb.py cluster physics --check= 0 problems.
+
+* TODO Phase C -- biology steps + clusters [0/2]
+  :after: B
+  - [ ] C.1 =SEED["biology"]=; =kb.py steps biology= real -> mock -> textbook -> other-province -> other.
+  - [ ] C.2 embed + cluster biology; fix.archive note.
+    - :test_tool: =kb_complete.py report= biology 3830/3830; =kb.py cluster biology --check= 0 problems.
+
+* TODO Phase D -- chemtry + english mock gaps, re-cluster [0/2]
+  :after: A
+  - [ ] D.1 =kb.py steps chemtry= (1202 mock items) and =kb.py steps english= (1873 mock + 44 other).
+  - [ ] D.2 embed the new steps (cache keeps the old vectors) and re-cluster both; note what moved.
+    - :test_tool: =kb_complete.py report= chemtry 3858/3858, english 7234/7234; cluster --check 0 for both.
+
+* TODO Phase E -- chinese steps + clusters [0/2]
+  :after: D
+  - [ ] E.1 =SEED["chinese"]= (reading moves: locate, summarise, infer the author's intent, analyse a device, compare,
+        explain a word in context, classical-text translation, poem imagery / emotion, essay: plan -> write);
+        =kb.py steps chinese=.
+  - [ ] E.2 embed + cluster chinese.
+    - :test_tool: =kb_complete.py report= chinese 1901/1901; =kb.py cluster chinese --check= 0 problems.
+
+* TODO Phase F -- settle the open answers [0/1]
+  :after: A
+  - [ ] F.1 per subject, walk =kb_audit.py <subject> --list needs_review= and disagree / unanswerable: compare with the
+        official key on the source page, fix the answer or re-solve (=kb_verify.py solve=), else write the reason it
+        stays (=review_reason= on the item -- the item schema allows extra fields; =kb_audit.py= counts a needs_review
+        item with a reason as settled); english listening without audio and open essays are the expected stays.
+    - :test_tool: =kb_complete.py report= verified >= 97 % per subject, needs_review without a reason 0;
+      =kb_audit.py --strict= exits 0.
+
+* TODO Phase G -- rebuild the analyses on the complete bank [0/1]
+  :after: B,C,D
+  - [ ] G.1 =kb_blueprint.py build physics|chemtry|biology= (real papers) and =kb_drift.py profile|diff= for the three
+        sciences with methods; one line per subject on what changed versus the knowledge-only run (fix.archive/67).
+    - :test_tool: =kb_blueprint.py check <subject>= 0 problems x4; =kb_drift.py diff physics|chemtry|biology= prints
+      method overlap for every pair.
+
+* TODO Phase Z -- integrate (E2E): the completed bank [0/1]
+  :after: A,B,C,D,E,F,G
+  - [ ] Z.1 re-run every Goal :test_tool:; send the owner the final completion table (subject x paper kind) in the
+        study Lark group; kb check 0 problems for all six subjects.
+    - :test_tool: =python3 bin/kb_complete.py report= exits 0 (every cell at goal); =python3 bin/kb.py check <subject>
+      --sources --answers= 0 problems x6.
+
+* Main Loop
+  - (R) =kb_complete.py report=: which cell is below goal.
+  - (E) run the phase that owns it (steps / embed / cluster / verify); fix the seed or the reader, never the items'
+    owners' fields.
+  - (P) re-run the report.
+  - (L) until every cell is at goal.
+
+* References
+  - Plan 06 Phase K (=.github/REPL/06.beijing.highschool.math.textbook.test.crawling.org.txt=), fix.archive/49, 51, 53.
+  - Plans 07-11 Phase E (E.5 = steps + clusters per subject).
+  - fix.archive/69 (granularity enough), 62 (method dimension), 64 / 66 / 67 (plan 15 drift).
+  - (link "/workspace/study/bin/kb_steps.py" 1), (link "/workspace/study/bin/kb_audit.py" 1),
+    (link "/workspace/study/bin/kb_verify.py" 1).
