@@ -47,6 +47,12 @@
   - Plans 07 / 09 / 10 (physics, biology, chinese) still have Phase E open [4/5] (their E.5 = steps + clusters);
     plans 08 / 11 (chemtry, english) closed E with partial mock coverage (papers filed after their K run).
 
+* EXECUTING 2026-12-09 (orch c16_yiqine_4, room topic)
+  - ROOT 20261209T034036Z-4d1b5d; A b5c637, B 1f4dd8, C d45631, D a02051, E 0010e0, F 1c5a8d (closed done 3a71b6 under
+    the amended gate).  Added 08:28Z: H 20261209T...-8ca261 (deps C,D,E,F), I 767576 (dep A).  G and Z withdrawn and
+    reposted with the new deps: G a8ee5d (B,C,D,H), Z 9a18d7 (A..I).  The room still ties ROOT to the old Z, so
+    =room tasks= shows ROOT final -- track plan 16 by Z 9a18d7.
+
 * Goal [0/4]
   :USER_VERBATIM_2026-12-09T02:57:51Z: (translated from Chinese) "We need a plan to complete the construction of the
     whole question bank."
