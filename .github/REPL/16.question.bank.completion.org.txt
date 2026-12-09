@@ -53,7 +53,7 @@
     reposted with the new deps: G a8ee5d (B,C,D,H), Z 9a18d7 (A..I).  The room still ties ROOT to the old Z, so
     =room tasks= shows ROOT final -- track plan 16 by Z 9a18d7.
 
-* Goal [0/4]
+* Goal [4/4]
   :USER_VERBATIM_2026-12-09T02:57:51Z: (translated from Chinese) "We need a plan to complete the construction of the
     whole question bank."
   :USER_VERBATIM_2026-12-08T15:35:02Z: (translated from Chinese) "Our whole bank is about 26,000 questions; the work of
@@ -64,25 +64,32 @@
   :USER_VERBATIM_2026-12-09T00:01:47Z: (translated from Chinese) "We need the step solutions of the whole bank finished
     before a firmer analysis.  For now the leaf points need no further split, right?  Methods need no further split
     either."
-  - [ ] G1 STEPS: every item of all six subjects has a current (not stale) step split of its verified solution(s) with a method id per step
+  - [X] G1 STEPS: every item of all six subjects has a current (not stale) step split of its verified solution(s) with a method id per step
         and step knowledge -- 26221 / 26221.
     :test_tool: =python3 bin/kb_complete.py report= -> step split 100 % in every subject x paper-kind cell (real, mock,
       textbook, other-province, other); 0 items whose =steps.jsonl= =sol_hash= is stale against the item's solutions.
-  - [ ] G2 METHODS + CLUSTERS: physics, biology, chinese get a method vocabulary (seed + appended), step embeddings and
+    :verified: 2026-12-09T16:10Z at origin (study f88db6be, hskb fd685c1d): split 26221/26221, stale 0 in every cell.
+  - [X] G2 METHODS + CLUSTERS: physics, biology, chinese get a method vocabulary (seed + appended), step embeddings and
         step clusters (text / code / stem views) like math, chemtry, english; chemtry / english re-cluster with their
         new mock steps.
     :test_tool: =python3 bin/kb.py cluster <subject> --check= 0 problems for all six; =kb_complete.py report= shows
       =step_clusters.jsonl= covering every split item.
-  - [ ] G3 ANSWERS SETTLED: every =needs_review= / disagree / unanswerable item is resolved (fixed against the official
+    :verified: =kb.py cluster <s> --check= CLUSTER CHECK PASS x6; clustered = split = items in every cell (math mocks
+      near-assigned, not re-fit -- fix.archive/76).
+  - [X] G3 ANSWERS SETTLED: every =needs_review= / disagree / unanswerable item is resolved (fixed against the official
         key or re-solved) or carries a written reason it stays (e.g. listening audio, open essay); verified share >= 97 %
         per subject.
     :test_tool: =kb_complete.py report= -> per subject verified >= 97 % of the two-model-checkable items (Phase F
       decision), =needs_review= without a reason = 0; =python3 bin/kb_audit.py --strict= exits 0 (after Phase I).
-  - [ ] G4 ANALYSES REBUILT on the complete bank: blueprints for physics / chemtry / biology real papers; plan 15 drift
+    :verified: verified / two-model-checkable 25183/25813 = 98 % (each subject 97-98 %; 408 nocheck = english listening
+      388 + open writing chinese 19, biology 1 -- the F gate applied to the same kinds); needs_review 2197, all with a
+      reason; =kb_audit.py --strict= exit 0.
+  - [X] G4 ANALYSES REBUILT on the complete bank: blueprints for physics / chemtry / biology real papers; plan 15 drift
         (methods dimension) for physics / chemtry / biology; the completion table sent to the owner.
     :test_tool: =python3 bin/kb_blueprint.py check <subject>= 0 problems for math, physics, chemtry, biology;
       =python3 bin/kb_drift.py diff <subject>= method overlap present (not knowledge-only) for the three sciences.
 
+    :verified: blueprint check 0 x4; drift method overlap on all 9 pairs per science; table sent to the owner (Z).
 * Dependencies
   - Plan 06 Phase K tools: =bin/kb_steps.py= (K.1 split, =SEED[subject]= method seeds), =bin/kb_embed.py= (K.2, bge-m3
     on remote hosts, =KB_EMBED_HOSTS=; from c16 the default hosts were dark on 12-02 and c14:14,c15:14 worked --
@@ -201,23 +208,26 @@
     - :test_tool: =kb_complete.py report= stale 0, split = clustered = items in every cell (english 7234/7234), english
       verified >= 97 % under the F gate; =kb.py cluster <subject> --check= still passes.
 
-* TODO Phase I -- OCR blind check of never-checked pdf items [0/1]
+* DONE Phase I -- OCR blind check of never-checked pdf items [1/1]
+  :room: done 20261209T145211Z-bdc4bf (c16_16_767576) study db5100ce, hskb fcd32b30, fix.archive/75.  Author re-ran at origin 2026-12-09T16:10Z (study f88db6be, hskb fd685c1d): =kb_audit.py --strict= exit 0 (not-blinded 0, every strict counter 0 x6).  12168 checked: 10861 exact on first look, 11782 after vision fixes, 386 tagged needs_review with a reason.
   :after: A
-  - [ ] I.1 =kb_split.py blind <subject> --n 9999= per subject (resumable; 12168 items at 08:35Z: english 4277, math 2257,
+  - [X] I.1 =kb_split.py blind <subject> --n 9999= per subject (resumable; 12168 items at 08:35Z: english 4277, math 2257,
         chemtry 1896, biology 1731, physics 1594, chinese 413); fix each MISS against the source page or tag it
         needs_review with a reason (as F).  Mostly textbook pdfs.
     - :test_tool: =kb_audit.py --strict= exits 0 (not-blinded 0 included).
 
-* TODO Phase G -- rebuild the analyses on the complete bank [0/1]
+* DONE Phase G -- rebuild the analyses on the complete bank [1/1]
+  :room: done 20261209T155651Z-eb16f2 (c16_yiqine_1) study f88db6be, hskb fd685c1d, fix.archive/77.  Author re-ran at origin 2026-12-09T16:10Z (study f88db6be, hskb fd685c1d): =kb_blueprint.py check= 0 problems x4 (math, physics, chemtry, biology); =kb_drift.py diff= prints method overlap on every pair for physics / chemtry / biology.
   :after: B,C,D,H
-  - [ ] G.1 =kb_blueprint.py build physics|chemtry|biology= (real papers) and =kb_drift.py profile|diff= for the three
+  - [X] G.1 =kb_blueprint.py build physics|chemtry|biology= (real papers) and =kb_drift.py profile|diff= for the three
         sciences with methods; one line per subject on what changed versus the knowledge-only run (fix.archive/67).
     - :test_tool: =kb_blueprint.py check <subject>= 0 problems x4; =kb_drift.py diff physics|chemtry|biology= prints
       method overlap for every pair.
 
-* TODO Phase Z -- integrate (E2E): the completed bank [0/1]
+* DONE Phase Z -- integrate (E2E): the completed bank [1/1]
+  :room: done 20261209T155938Z-05d7e2 (c16_yiqine_3); completion table sent to the owner.  Author re-ran at origin 2026-12-09T16:10Z (study f88db6be, hskb fd685c1d): =kb_complete.py report= exit 0, 0 cells below goal; =kb.py check <s> --sources --answers= 0 problems x6; cluster --check PASS x6.
   :after: A,B,C,D,E,F,G,H,I
-  - [ ] Z.1 re-run every Goal :test_tool:; send the owner the final completion table (subject x paper kind) in the
+  - [X] Z.1 re-run every Goal :test_tool:; send the owner the final completion table (subject x paper kind) in the
         study Lark group; kb check 0 problems for all six subjects.
     - :test_tool: =python3 bin/kb_complete.py report= exits 0 (every cell at goal); =python3 bin/kb.py check <subject>
       --sources --answers= 0 problems x6.
