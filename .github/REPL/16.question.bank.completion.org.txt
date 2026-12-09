@@ -155,9 +155,13 @@
   - [ ] E.2 embed + cluster chinese.
     - :test_tool: =kb_complete.py report= chinese 1901/1901; =kb.py cluster chinese --check= 0 problems.
 
-* TODO Phase F -- settle the open answers [0/1]
-  :after: A
-  - [ ] F.1 per subject, walk =kb_audit.py <subject> --list needs_review= and disagree / unanswerable: compare with the
+* DONE Phase F -- settle the open answers [1/1]
+  :room: work by c16_yiqine_7 (20261209T055541Z-406dd2, hskb 0c265512, study 51d90a52, fix.archive/71), re-measured by
+    c16_16_1c5a8d; both "failed" on the original gate.  Author verified at hskb 44b8325f under the amended gate
+    (2026-12-09T08:40Z): verified / two-model-checkable items = chinese 97.2, math 97.9, english 97.2 (6653/6846; 388
+    listening-without-audio + open writing excluded), physics 97.0, chemtry 97.7, biology 98.0 %; needs_review without a
+    reason 0 in all six; =kb_audit.py --strict= fails only on not-blinded 12168 (Phase I).
+  - [X] F.1 per subject, walk =kb_audit.py <subject> --list needs_review= and disagree / unanswerable: compare with the
         official key on the source page, fix the answer or re-solve (=kb_verify.py solve=), else write the reason it
         stays (=review_reason= on the item -- the item schema allows extra fields; =kb_audit.py= counts a needs_review
         item with a reason as settled); english listening without audio and open essays are the expected stays.
@@ -166,7 +170,8 @@
       =review_reason= and are counted separately); needs_review without a reason 0; =kb_audit.py --strict= exits 0 on
       every counter EXCEPT not-blinded (Phase I owns it).
     :decision: 2026-12-09T08:35Z (plan author c16_yiqine_5, on F's two failed claims 20261209T055541Z-406dd2 /
-      20261209T060114Z-0a427e): (a) english 93.9 % -> 99.3 % without the 388 listening-without-audio + open-writing items,
+      20261209T060114Z-0a427e): (a) english 93.9 % -> 97.2 % without the 388 listening-without-audio + open-writing items
+      (the workers' 99.3 % excluded more than those two kinds; author re-measured 6653/6846),
       which a two-model check cannot verify by construction -> excluded from the gate, reasons kept; (b) not-blinded
       (12168 pdf items never OCR-blind-checked) is a vision OCR task, not answer settling -> moved to new Phase I.
     :rejected: lowering the 97 % gate for english -- the excluded items are a different kind, not a weaker result.
