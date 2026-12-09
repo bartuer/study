@@ -1,0 +1,140 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="boot.js"></script>
+<title>乘积恒非负：零点重合（2012 浙江理 17）</title>
+<meta property="og:title" content="乘积恒非负：零点重合"><meta property="og:description" content="[(a−1)x−1](x²−ax−1)≥0 对 x>0 恒成立，求 a。不解 a，先求公共零点 x₀=2；动画 + 语音讲解，附历年同类题">
+<!-- owner 12-09 11:04Z (translated): "classify this question, link the knowledge points, find similar questions from past years,
+     and give a complete solution with voice and animation; it is a fill-in question, so no heavy algebra -- be creative."
+     The question is the owner's docx of 11:05Z (2012 Zhejiang science q17).  Creative route: the unknown is the common zero
+     x0, not a.  The line passes (0,-1) and (x0,0) -> slope a-1 = 1/x0; the parabola's roots multiply to -1 -> the other root
+     is -1/x0, so a = x0 - 1/x0; subtract -> x0 - 2/x0 = 1 -> x0 = 2, a = 3/2.  The canvas shows both graphs and a sign band
+     (green: product >= 0, red: < 0) while a moves.  Narration: lab/tts/<sha1(line)[:16]>.m4a, bin/tts.py --lines --engine
+     edge (zh-CN-XiaoxiaoNeural); math fallback SVGs: lab/zerofit-math.json. -->
+<style>
+body{font:16px -apple-system,sans-serif;margin:0;color:#222;background:#fafafa}
+header{padding:10px 14px 4px}h1{font-size:19px;margin:0}small{color:#666;font-weight:400}
+.q{margin:6px 14px;padding:8px 10px;background:#fff;border:1px solid #eee;border-radius:8px;line-height:1.6}
+#view{position:sticky;top:0;z-index:2;height:min(52vh,460px);background:#fff;border-top:1px solid #eee;border-bottom:1px solid #eee}
+#view canvas{width:100%;height:100%;display:block}
+#hud{position:absolute;left:10px;top:6px;right:10px;font-size:14px;pointer-events:none}
+#fx{position:absolute;left:6px;right:6px;bottom:6px;pointer-events:none;display:flex;justify-content:center}
+#fx .f{display:none;background:rgba(255,255,255,.92);border:1px solid #e3e3e3;border-radius:10px;padding:2px 10px;max-width:100%;overflow:hidden;box-shadow:0 2px 8px #0001}
+#fx .f.on{display:block}#fx svg{max-width:100%;height:auto}
+#bar{display:flex;gap:8px;align-items:center;padding:8px 12px;flex-wrap:wrap}
+button{font:inherit;padding:8px 14px;border:1px solid #bbb;border-radius:8px;background:#fff;min-height:40px}
+button.on{background:#222;color:#fff}
+input[type=range]{width:150px}
+#steps{list-style:none;margin:0;padding:0 12px 8px}
+#steps li{padding:8px 10px;margin:4px 0;border-radius:8px;background:#fff;border:1px solid #eee;cursor:pointer;line-height:1.55}
+#steps li.cur{border-color:#222;background:#fff8e6}
+#steps .m{color:#333;margin-top:4px;overflow-x:auto}
+h2{font-size:17px;margin:14px 14px 6px}
+.card{margin:6px 14px;padding:8px 10px;background:#fff;border:1px solid #eee;border-radius:8px;line-height:1.6;overflow-x:auto}
+.tag{display:inline-block;padding:1px 8px;margin:2px 4px 2px 0;border-radius:10px;background:#eef3ff;font-size:14px}
+.note{color:#666;font-size:13px;padding:4px 14px 18px}
+</style></head><body>
+<header><h1>乘积恒非负，求 a <small>零点重合 · 换个未知数</small></h1></header>
+<div class="q">设 a∈R，若 x>0 时均有 [(a−1)x−1](x²−ax−1) ≥ 0 成立，则 a = ____。<span style="color:#888">（2012 浙江理 17）</span></div>
+<div id="view"><div id="hud"></div><div id="fx"></div></div>
+<div id="bar"><button id="play">▶ 播放讲解</button><button id="pause">⏸</button>
+ <label>a = <input id="a" type="range" min="0.6" max="2.6" step="0.01" value="1.9"> <b id="av">1.90</b></label></div>
+<ol id="steps"></ol>
+<h2>题型归类</h2>
+<div class="card"><span class="tag">填空题</span><span class="tag">函数与不等式</span><span class="tag">恒成立求参数（唯一值）</span><span class="tag">模型：零点重合 / 穿根</span><br>
+知识点：一次函数与二次函数的图像；二次函数与一元二次方程的关系（根与系数关系）；函数的零点与变号；不等式恒成立。</div>
+<h2>历年同类题（题库里找到的）</h2>
+<div class="card"><b>西城 2023 二模 第 20(2) 题</b>　已知 f(x)=x²+ln(x+1)，若 (eˣ+a·cos x)·f(x) ≥ 0 恒成立，求 a。<br>
+同一个想法：f 在 x=0 处由负变正，另一个因式也必须在 x=0 处变号，所以 e⁰+a·cos0=0，a=−1（再验证）。</div>
+<div class="card"><b>2017 全国卷 III 理 21(1)</b>　f(x)=x−1−a·ln x ≥ 0，求 a。<br>
+"端点效应"的近亲：f(1)=0 已经贴着 0，要恒 ≥ 0，x=1 必须是最低点，f′(1)=0 ⇒ a=1。</div>
+<div class="card"><b>变式（自己试）</b>　若 x>0 时均有 [(a−2)x−1](x²−ax−1) ≥ 0，求 a。<br>
+<details><summary>答案</summary>同样设公共零点 x₀：斜率 a−2=1/x₀，a=x₀−1/x₀，相减得 x₀²−2x₀−2=0，x₀=1+√3，a=(3+√3)/2。</details></div>
+<div class="note">动画：蓝线是 f(x)=(a−1)x−1，橙色是 g(x)=x²−ax−1，底部色带是乘积的符号（绿 ≥ 0，红 &lt; 0）。拖动 a 自己看红色什么时候消失。语音是预先合成的（微软晓晓），每一步点一下就能单独听。</div>
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, svg: { fontCache: "global" } };</script>
+<script src="./vendor/mathjax@3.2.2/tex-svg.js" async></script>
+<script type="module">
+const $ = id => document.getElementById(id);
+// [narration line (= the clip text), formula, scene: {a: target a or "sweep", show: layers}]
+const S = [
+ ["先归类：这是一道恒成立求参数的填空题，答案是一个值。它考的不是计算，而是一个模型，叫零点重合。", "\\big[(a-1)x-1\\big]\\big(x^2-ax-1\\big)\\ge 0\\quad (x>0)", { a: 1.9, show: "fg" }],
+ ["把不等式翻译成符号：两个因式相乘大于等于零，意思是在 x 大于零的每一处，它们都不能一正一负。底部的色带，绿色表示乘积非负，红色表示乘积为负。", "f\\cdot g\\ge0\\iff f,\\ g\\ \\text{不能一正一负}", { a: 1.9, show: "fgband" }],
+ ["先看两条图像有什么共同点：x 等于零时，两个因式都等于负一。蓝色直线和橙色抛物线，从同一点零、负一出发。", "f(0)=g(0)=-1", { a: 1.9, show: "fgbandP" }],
+ ["抛物线开口向上，又从负一出发，所以在正半轴上一定恰好穿过 x 轴一次，记这个点为 x 零，抛物线在这里由负变正。", "g(x)=x^2-ax-1:\\ \\ g<0\\ \\text{在}\\ (0,x_0),\\ \\ g>0\\ \\text{在}\\ (x_0,+\\infty)", { a: 1.9, show: "fgbandPx0" }],
+ ["现在拖动 a 看看：只要直线的零点和抛物线的零点不重合，两个零点之间就会出现一段红色。要让红色消失，直线必须在同一点 x 零，同方向地由负变正。", "\\text{两个零点之间：一正一负}\\ \\Rightarrow\\ \\text{零点必须重合}", { a: "sweep", show: "fgbandPx0" }],
+ ["这里换一个思路：不去解 a，先求这个公共零点 x 零。直线经过零、负一和 x 零、零两点，所以它的斜率 a 减一，等于 x 零分之一。", "a-1=\\frac{0-(-1)}{x_0-0}=\\frac1{x_0}", { a: 1.5, show: "fgbandPx0slope" }],
+ ["再看抛物线：两根之积等于常数项负一，所以另一个根是负 x 零分之一；两根之和等于 a，于是 a 等于 x 零减 x 零分之一。", "x_0\\cdot\\Big(-\\frac1{x_0}\\Big)=-1,\\qquad a=x_0-\\frac1{x_0}", { a: 1.5, show: "fgbandPx0roots" }],
+ ["两式一减，a 消掉了：一等于 x 零减 x 零分之二，也就是 x 零的平方减 x 零减二等于零，x 零等于二。再代回，a 等于一加二分之一，等于二分之三。", "1=x_0-\\frac2{x_0}\\Rightarrow (x_0-2)(x_0+1)=0\\Rightarrow x_0=2,\\ a=\\frac32", { a: 1.5, show: "fgbandPx0" }],
+ ["检验：a 等于二分之三时，乘积等于 x 减二的平方，乘以二 x 加一，再除以四，对所有正数 x 都大于等于零，色带全绿。", "\\Big(\\tfrac x2-1\\Big)\\Big(x^2-\\tfrac32x-1\\Big)=\\frac{(x-2)^2(2x+1)}{4}\\ge0", { a: 1.5, show: "fgbandPx0" }],
+ ["考场上更快：既然公共零点是二，直接代 x 等于二，两个因式是二 a 减三和三减二 a，互为相反数，乘积等于负的二 a 减三的平方，要大于等于零，只能 a 等于二分之三。", "x=2:\\ (2a-3)(3-2a)=-(2a-3)^2\\ge0\\Rightarrow a=\\frac32", { a: 1.5, show: "fgbandPx0" }],
+ ["一句话带走：乘积恒非负，谁在变号，另一个就必须在同一点、同方向变号。西城二零二三年二模第二十题，用的是同一个想法。", "\\text{零点重合，方向一致}", { a: 1.5, show: "fgbandPx0" }],
+];
+async function key(t) { const hh = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(t)); return [...new Uint8Array(hh)].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 16); }
+const clips = await Promise.all(S.map(async s => "tts/" + await key(s[0]) + ".m4a"));
+const ol = $("steps"), fx = $("fx");
+S.forEach((s, i) => { const li = document.createElement("li"); li.innerHTML = `${i + 1}. ${s[0]}<div class="m">\\[${s[1]}\\]</div>`; li.onclick = () => go(i, true); ol.append(li);
+  const f = document.createElement("div"); f.className = "f" + (i ? "" : " on"); f.innerHTML = `\\[${s[1]}\\]`; fx.append(f); });
+// typeset the runtime-built math once MathJax is ready (the lampvolume recipe) ...
+(function ts(n = 0) { const MJ = window.MathJax;
+  if (MJ && MJ.typesetPromise && MJ.startup && MJ.startup.promise) { MJ.startup.promise.then(() => MJ.typesetPromise()).then(() => { window.__mathReady = true; }).catch(() => {}); return; }
+  if (n < 100) setTimeout(() => ts(n + 1), 150); })();
+// ... and if it never arrives (Lark webview), swap raw TeX for the prerendered SVGs of zerofit-math.json (index = step)
+setTimeout(async () => {
+  const raw = [...ol.querySelectorAll(".m"), ...fx.querySelectorAll(".f")].filter(m => !m.querySelector("mjx-container"));
+  if (!raw.length) return;
+  try { const svgs = await (await fetch("zerofit-math.json", { cache: "no-store" })).json();
+    for (const m of raw) { const i = m.closest("li") ? [...ol.children].indexOf(m.closest("li")) : [...fx.children].indexOf(m);
+      if (svgs[i]) { m.innerHTML = svgs[i]; const v = m.querySelector("svg"); if (v) { v.style.maxWidth = "100%"; v.style.height = "auto"; v.style.display = "block"; v.style.margin = ".2rem auto"; } } } } catch (e) {}
+}, 6000);
+// 2D canvas: x in [-0.6, 3.4], y in [-2.2, 2.2]
+const cv = document.createElement("canvas"); $("view").prepend(cv); const cx = cv.getContext("2d");
+let A = 1.9, target = 1.9, mode = S[0][2], t0 = performance.now(), W = 0, H = 0, dpr = 1;
+const X0 = -0.6, X1 = 3.4, Y0 = -2.2, Y1 = 2.2;
+const px = x => (x - X0) / (X1 - X0) * W, py = y => (Y1 - y) / (Y1 - Y0) * (H - 34);
+const f = (x, a) => (a - 1) * x - 1, g = (x, a) => x * x - a * x - 1, root = a => (a + Math.sqrt(a * a + 4)) / 2;
+function size() { const r = $("view").getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; }
+new ResizeObserver(size).observe($("view")); size();
+function curve(fn, col, lw) { cx.strokeStyle = col; cx.lineWidth = lw; cx.beginPath(); for (let i = 0; i <= 300; i++) { const x = X0 + (X1 - X0) * i / 300, y = fn(x); i ? cx.lineTo(px(x), py(y)) : cx.moveTo(px(x), py(y)); } cx.stroke(); }
+function dot(x, y, col, r = 5) { cx.fillStyle = col; cx.beginPath(); cx.arc(px(x), py(y), r, 0, 7); cx.fill(); }
+function label(s, x, y, col, al = "left") { cx.fillStyle = col; cx.font = "14px -apple-system,sans-serif"; cx.textAlign = al; cx.fillText(s, x, y); }
+function frame(now) {
+  if (mode.a === "sweep") { const t = (now - t0) / 1000; A = 1.5 + 0.55 * Math.sin(t * 1.1) * Math.max(0, 1 - t / 14); }
+  else if (!drag) A += (target - A) * 0.08;
+  $("a").value = A; $("av").textContent = A.toFixed(2);
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
+  const sh = mode.show, a = A, x0 = root(a), xf = a > 1 ? 1 / (a - 1) : null;
+  // grid + axes
+  cx.strokeStyle = "#eee"; cx.lineWidth = 1; for (let x = 0; x <= 3; x++) { cx.beginPath(); cx.moveTo(px(x), 0); cx.lineTo(px(x), H - 34); cx.stroke(); }
+  cx.strokeStyle = "#999"; cx.beginPath(); cx.moveTo(0, py(0)); cx.lineTo(W, py(0)); cx.moveTo(px(0), 0); cx.lineTo(px(0), H - 34); cx.stroke();
+  for (let x = 1; x <= 3; x++) label(String(x), px(x) + 3, py(0) + 15, "#999");
+  cx.fillStyle = "rgba(0,0,0,.04)"; cx.fillRect(0, 0, px(0), H - 34);   // x <= 0 is outside the condition
+  curve(x => g(x, a), "#e8590c", 2.5); curve(x => f(x, a), "#1c7ed6", 2.5);
+  label("g(x)=x²−ax−1", px(2.75), py(Math.min(1.9, g(2.75, a))) - 8, "#e8590c", "center");
+  label("f(x)=(a−1)x−1", px(3.0), py(Math.max(-2.0, Math.min(2.0, f(3.0, a)))) + 18, "#1c7ed6", "center");
+  if (sh.includes("P")) { dot(0, -1, "#222"); label("(0, −1)", px(0) + 8, py(-1) + 18, "#222"); }
+  if (sh.includes("x0")) { dot(x0, 0, "#e8590c"); label("x₀=" + x0.toFixed(2), px(x0), py(0) - 10, "#e8590c", "center");
+    if (xf !== null && xf < X1) { dot(xf, 0, "#1c7ed6", 4); if (Math.abs(xf - x0) > 0.05) label("f 的零点 " + xf.toFixed(2), px(xf), py(0) + 32, "#1c7ed6", "center"); } }
+  if (sh.includes("slope")) { cx.setLineDash([5, 4]); cx.strokeStyle = "#1c7ed6"; cx.beginPath(); cx.moveTo(px(0), py(-1)); cx.lineTo(px(x0), py(-1)); cx.lineTo(px(x0), py(0)); cx.stroke(); cx.setLineDash([]);
+    label("走 x₀", px(x0 / 2), py(-1) + 16, "#1c7ed6", "center"); label("升 1", px(x0) + 6, py(-0.5), "#1c7ed6"); }
+  if (sh.includes("roots")) { const r2 = -1 / x0; dot(r2, 0, "#e8590c", 4); label("−1/x₀", px(r2), py(0) + 18, "#e8590c", "center"); }
+  // sign band of f*g on x > 0
+  if (sh.includes("band")) { let bad = 0; const by = H - 26;
+    for (let i = 0; i < 240; i++) { const x = 0.0001 + (X1 - 0.0001) * i / 240, p = f(x, a) * g(x, a); cx.fillStyle = p >= -1e-9 ? "#40c057" : "#fa5252"; if (p < -1e-9) bad++; cx.fillRect(px(x), by, px(X1 / 240) - px(0) + 1, 14); }
+    label(bad ? "乘积有负的地方 ✗" : "乘积处处 ≥ 0 ✓", 10, by - 4, bad ? "#e03131" : "#2b8a3e"); }
+  $("hud").textContent = `a = ${a.toFixed(2)}` + (a > 1 ? `   f 的零点 ${(1 / (a - 1)).toFixed(2)}，g 的零点 ${x0.toFixed(2)}` : "   a ≤ 1：直线不上升，x 大时 f<0，g>0");
+  requestAnimationFrame(frame);
+}
+let drag = false;
+$("a").addEventListener("input", e => { drag = true; target = A = +e.target.value; mode = { ...mode, a: A }; });
+$("a").addEventListener("change", () => { drag = false; });
+requestAnimationFrame(frame);
+// narration: the formula on the canvas follows the step
+const audio = new Audio(); let cur = -1, chain = false;
+function go(i, single) {
+  cur = i; chain = !single || chain; [...ol.children].forEach((li, k) => li.classList.toggle("cur", k === i)); [...fx.children].forEach((el, k) => el.classList.toggle("on", k === i));
+  mode = S[i][2]; t0 = performance.now(); if (mode.a !== "sweep") target = mode.a;
+  audio.src = clips[i]; audio.play().catch(() => {}); $("play").classList.add("on");
+}
+audio.onended = () => { if (chain && cur < S.length - 1) go(cur + 1); else { chain = false; $("play").classList.remove("on"); } };
+$("play").onclick = () => { chain = true; go(cur < 0 || cur >= S.length - 1 ? 0 : cur); };
+$("pause").onclick = () => { audio.pause(); chain = false; $("play").classList.remove("on"); };
+window.__zerofit = { S, clips, f, g, root };
+</script></body></html>
