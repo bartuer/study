@@ -185,14 +185,17 @@
       (12168 pdf items never OCR-blind-checked) is a vision OCR task, not answer settling -> moved to new Phase I.
     :rejected: lowering the 97 % gate for english -- the excluded items are a different kind, not a weaker result.
 
-* TODO Phase H -- re-split stale items, cluster the math mocks, solve + split the 35 english gaps [0/2]
+* DONE Phase H -- re-split stale items, cluster the math mocks, solve + split the 35 english gaps [2/2]
   :after: C,D,E,F
-  - [ ] H.0 at 13:25Z the report's remaining non-answer cells are all H's: stale splits math 15 + physics 49 (C/D/E
+  :room: c16_yiqine_7 20261209T082730Z-8ca261, hskb 2268ab62, fix.archive/76: kb_complete 0 cells below goal (exit 0),
+    cluster --check PASS math/physics/english; new steps near-assigned by new =kb_steps.py assign-new= (assign_near
+    asserts step_clusters = flat_steps, so it cannot add rows).
+  - [X] H.0 at 13:25Z the report's remaining non-answer cells are all H's: stale splits math 15 + physics 49 (C/D/E
         left 0 stale in theirs); math mock 1793 + other-prov 1 split but NOT clustered (the a8376cdf mock split came
         after math's K.3) -> =kb_embed.assign_near math=; english 35 mock items with no solution text -> solve them
         (=kb_verify.py solve english --sources ...=) then split.  And =kb_complete.py= must apply the Phase F gate
         (english two-model-checkable denominator) so english/verified stops reporting 93.9 %.
-  - [ ] H.1 items whose solutions changed after their split (sol_hash stale: 863 at 08:35Z -- english 708, chemtry 91,
+  - [X] H.1 items whose solutions changed after their split (sol_hash stale: 863 at 08:35Z -- english 708, chemtry 91,
         physics 49, math 15; F re-solved many of them) get re-split: =kb.py steps <subject>= (it re-splits a changed
         sol_hash), then embed + =kb_embed.assign_near= for the new steps (no full re-cluster).
     - :test_tool: =kb_complete.py report= stale 0, split = clustered = items in every cell (english 7234/7234), english

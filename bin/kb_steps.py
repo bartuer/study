@@ -342,7 +342,7 @@ def main_venv(cmd, subject, extra=()):
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["steps", "embed", "cluster", "assign-near"])
+    ap.add_argument("cmd", choices=["steps", "embed", "cluster", "assign-near", "assign-new"])
     ap.add_argument("subject")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--check", action="store_true")
@@ -352,4 +352,5 @@ if __name__ == "__main__":
         sys.exit(steps(a.subject, a.limit, sources=a.sources and a.sources.split(",")))
     import kb_embed  # noqa: E402  (venv side)
     sys.exit(kb_embed.embed(a.subject) if a.cmd == "embed" else kb_embed.assign_near(a.subject) if a.cmd == "assign-near"
+             else kb_embed.assign_new(a.subject) if a.cmd == "assign-new"
              else kb_embed.cluster(a.subject, a.check))

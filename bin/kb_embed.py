@@ -305,6 +305,86 @@ def assign_near(subject):
     return 0
 
 
+def assign_new(subject):
+    """plan 16 H: steps that are not in step_clusters.jsonl yet (a later split, or a re-split after the item's solutions
+    changed) -> the nearest EXISTING best-layer cluster per view, no re-cluster: text = bge-m3 of the step text vs the
+    text-cluster centroids, code = the compact-id vector vs the code-cluster centroids, stem = bge-m3 of the item stem
+    vs the stem-cluster centroids.  Rows of steps that no longer exist are dropped, every other row is kept as is; new
+    rows carry "assigned": "near" (their label is a nearest-centroid assignment, not an HDBSCAN member), and the same
+    value in <view>_near.  Only the new texts are embedded (emb/cache)."""
+    flat, rows, its = S.flat_steps(subject)
+    f = KB / subject / "step_clusters.jsonl"
+    old = [json.loads(l) for l in f.read_text().splitlines()] if f.exists() else []
+    have = {r["step"]: r for r in old}
+    live = {x["step"] for x in flat}
+    # a re-split item keeps its step ids (#s<i>.<k>) but the text changed: treat every step of an item whose step text
+    # differs from what step_clusters recorded as new (step_clusters has no text, so: any item with a step id missing
+    # from step_clusters, or with a different step count, is re-assigned whole)
+    by_item_old = defaultdict(set)
+    for r in old:
+        by_item_old[r["item"]].add(r["step"])
+    by_item_new = defaultdict(set)
+    for x in flat:
+        by_item_new[x["item"]].add(x["step"])
+    redo = {i for i, st in by_item_new.items() if st != by_item_old.get(i)}
+    new = [x for x in flat if x["item"] in redo]
+    print(f"assign_new {subject}: {len(flat)} steps, {len(old)} rows; {len(new)} new/changed steps in {len(redo)} items", flush=True)
+    if not new:
+        return 0
+    rows_c = [json.loads(l) for l in (KB / subject / "clusters.jsonl").read_text().splitlines()]
+    best = {v: next(r["layer"] for r in rows_c if r["view"] == v and r["best"]) for v in ("text", "code", "stem")}
+    # centroids from the kept members (old rows, live steps only), per view
+    textmap = {x["step"]: x["text"] for x in flat}
+    kept = [r for r in old if r["step"] in live and r["item"] not in redo]
+    ixf = {x["step"]: j for j, x in enumerate(flat)}
+
+    def cents(key, vec_of):
+        lab = defaultdict(list)
+        for r in kept:
+            c = r.get(key)
+            if c:
+                lab[c].append(r["step"])
+        ids = sorted(lab)
+        C = np.vstack([vec_of(lab[c]).mean(0) for c in ids]).astype(np.float32)
+        C /= np.linalg.norm(C, axis=1, keepdims=True) + 1e-9
+        return ids, C
+    # text view: embed the needed step texts (cache keeps the old ones)
+    need = sorted({textmap[r["step"]] for r in kept if r.get("text")} | {x["text"] for x in new})
+    V = _embed_texts(subject, need).astype(np.float32)
+    V /= np.linalg.norm(V, axis=1, keepdims=True) + 1e-9
+    vt = {t: V[i] for i, t in enumerate(need)}
+    tid, TC = cents("text", lambda st: np.vstack([vt[textmap[s]] for s in st]))
+    # code view: the compact-id vectors of the whole current flat list
+    X, seqs, _ = codes(flat)
+    cid, CC = cents("code_cluster", lambda st: X[[ixf[s] for s in st]])
+    # stem view: item stems
+    stems_need = sorted({i for i in redo} | {r["item"] for r in kept if r.get("stem")})
+    stxt = {i: "\n".join([its[i].get("stem") or ""] + list(its[i].get("choices") or []))[:1200] for i in stems_need}
+    SV = _embed_texts(subject, [stxt[i] for i in stems_need]).astype(np.float32)
+    SV /= np.linalg.norm(SV, axis=1, keepdims=True) + 1e-9
+    sv = {i: SV[k] for k, i in enumerate(stems_need)}
+    slab = defaultdict(set)
+    for r in kept:
+        if r.get("stem"):
+            slab[r["stem"]].add(r["item"])
+    sid = sorted(slab); SC = np.vstack([np.vstack([sv[i] for i in slab[c]]).mean(0) for c in sid]).astype(np.float32)
+    SC /= np.linalg.norm(SC, axis=1, keepdims=True) + 1e-9
+    stem_of = {i: sid[int((sv[i] @ SC.T).argmax())] for i in redo}
+    out = []
+    for x in flat:
+        if x["item"] not in redo:
+            out.append(have[x["step"]]); continue
+        t = tid[int((vt[x["text"]] @ TC.T).argmax())]
+        c = cid[int((X[ixf[x["step"]]] @ CC.T).argmax())]
+        out.append({"step": x["step"], "item": x["item"], "method": x["method"], "kp": [a for a, _ in x["kp"]],
+                    "code": seqs[ixf[x["step"]]], "text": t, "code_cluster": c, "stem": stem_of[x["item"]],
+                    "text_near": t, "code_cluster_near": c, "assigned": "near"})
+    f.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
+    print(f"assign_new {subject}: wrote {len(out)} rows ({len(new)} assigned near; dropped {len(old) - (len(out) - len(new))} "
+          f"old rows of re-split / removed steps; items {len(redo)})", flush=True)
+    return 0
+
+
 def render(subject, fitted, flat, labels, rows_c):
     """lab/kb/<subject>-steps.html -- EAEval's datamapplot render, one card per step (question excerpt + step + method)"""
     import datamapplot

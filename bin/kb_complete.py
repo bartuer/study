@@ -9,7 +9,8 @@ steps.jsonl), stale split (the item's solutions changed since: sol_hash differs)
 Paper kind is read off the source id: bjgk* real, (hd|xc)-(qm|ym|em)-YYYY mock, tb-* textbook, gkb*/gkmm*
 other-province, the rest other.
 Exit 1 when any cell is below its goal (plan 16 Goal): split 100 % and 0 stale (G1), clusters cover every split item
-(G2), verified >= 97 % per subject and needs_review without a reason 0 (G3).
+(G2), verified >= 97 % per subject and needs_review without a reason 0 (G3).  The verified ratio leaves out "nocheck"
+items (review_kind listening / writing: english listening without audio, open writing), plan 16 Phase F gate.
 KB_DIR overrides the kb checkout (default <repo>/kb).
 """
 import glob
@@ -26,8 +27,9 @@ from kb_steps import sol_hash  # noqa: E402
 
 KINDS = ["real", "mock", "textbook", "other-prov", "other"]
 COLS = ["items", "knowledge", "answer", "verified", "official", "review", "review_noreason", "nosol", "split", "stale",
-        "clustered"]
+        "clustered", "nocheck"]
 VERIFIED_GOAL = 0.97
+NOCHECK = ("listening", "writing")   # review_kind values outside the verified gate (plan 16 F decision 08:35Z)
 
 
 def kind(source):
@@ -56,7 +58,11 @@ def subject_table(s):
             c["knowledge"] += bool(d.get("knowledge"))
             c["answer"] += bool(str(d.get("answer") or "").strip())
             v = d.get("verify"); v = v.get("status") if isinstance(v, dict) else v
-            c["verified"] += v == "verified"
+            # Phase F gate: items a two-model check cannot apply to (english listening without audio, open writing)
+            # carry review_kind listening / writing + a reason; they leave the verified ratio (both sides), counted apart
+            nock = d.get("review_kind") in NOCHECK
+            c["nocheck"] += nock
+            c["verified"] += v == "verified" and not nock
             c["official"] += v == "official-only"
             if "needs_review" in (d.get("tags") or []):
                 c["review"] += 1
@@ -78,8 +84,9 @@ def problems(s, t):
             out.append(f"{s}/{k}: {c['stale']} stale splits")
         if c["clustered"] < c["split"]:
             out.append(f"{s}/{k}: clustered {c['clustered']}/{c['split']}")
-    if tot["items"] and tot["verified"] / tot["items"] < VERIFIED_GOAL:
-        out.append(f"{s}: verified {tot['verified'] / tot['items']:.1%} < {VERIFIED_GOAL:.0%}")
+    den = tot["items"] - tot["nocheck"]
+    if den and tot["verified"] / den < VERIFIED_GOAL:
+        out.append(f"{s}: verified {tot['verified'] / den:.1%} < {VERIFIED_GOAL:.0%} (of {den} checkable)")
     if tot["review_noreason"]:
         out.append(f"{s}: {tot['review_noreason']} needs_review without a reason")
     return out
@@ -100,11 +107,11 @@ def report(subjects, as_json=False):
         print(json.dumps({"rows": rows, "problems": bad}, ensure_ascii=False, indent=1))
     else:
         pct = lambda a, b: f"{a}/{b} ({a / b:.0%})" if b else "-"  # noqa: E731
-        print("subject  kind        items  split              stale  clustered  verified           official  review(no reason)  nosol")
+        print("subject  kind        items  split              stale  clustered  verified           official  review(no reason)  nosol  nocheck")
         for r in rows:
             print(f"{r['subject']:8} {r['kind']:10} {r['items']:6}  {pct(r['split'], r['items']):18} {r['stale']:5}  "
-                  f"{r['clustered']:9}  {pct(r['verified'], r['items']):18} {r['official']:8}  "
-                  f"{r['review']:6} ({r['review_noreason']:4})      {r['nosol']:4}")
+                  f"{r['clustered']:9}  {pct(r['verified'], r['items'] - r['nocheck']):18} {r['official']:8}  "
+                  f"{r['review']:6} ({r['review_noreason']:4})      {r['nosol']:4}  {r['nocheck']:7}")
         print(f"\n{len(bad)} cells below goal" + ("".join(f"\n  {p}" for p in bad[:40]) if bad else ""))
     return 1 if bad else 0
 
