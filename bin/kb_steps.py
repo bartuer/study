@@ -121,6 +121,26 @@ SEED = {"math": [
     ("实验原理与器材选择", "experiment principle / choose apparatus"), ("实验数据处理与误差分析", "process data / error analysis"),
     ("科学论证与解释现象", "argue scientifically / explain a phenomenon"), ("逐项检验排除", "test each option and eliminate"),
     ("结论检验与作答", "check and state the answer"),
+],
+    "biology": [
+    ("提取题给信息", "extract the given information (text, figure, table)"), ("新情境信息迁移", "transfer textbook knowledge to a new context / passage"),
+    ("结构与功能相适应分析", "structure-function reasoning"), ("细胞结构与物质组成判断", "cell structure / molecular composition"),
+    ("物质跨膜运输分析", "transport across membranes"), ("酶与ATP分析", "enzymes / ATP"),
+    ("光合作用与细胞呼吸分析", "photosynthesis / cellular respiration"), ("细胞分裂过程分析（有丝/减数）", "cell division: mitosis / meiosis"),
+    ("细胞分化衰老与凋亡", "differentiation / ageing / apoptosis"), ("遗传规律与分离比推断", "Mendelian ratios: segregation / independent assortment"),
+    ("遗传系谱图分析", "pedigree analysis"), ("伴性遗传与连锁判断", "sex-linked inheritance / linkage"),
+    ("遗传概率计算", "genetic probability calculation"), ("DNA复制转录与翻译分析", "DNA replication / transcription / translation"),
+    ("基因表达调控与表观遗传", "gene regulation / epigenetics"), ("变异类型判断（突变/重组/染色体）", "classify a variation: mutation / recombination / chromosomal"),
+    ("进化与种群基因频率", "evolution / allele frequency"), ("神经调节分析", "nervous regulation: reflex arc, potentials, synapse"),
+    ("激素调节与反馈", "hormonal regulation / feedback"), ("免疫调节分析", "immune regulation"),
+    ("植物激素作用分析", "plant hormones"), ("内环境稳态分析", "homeostasis of the internal environment"),
+    ("种群与群落分析", "populations / communities"), ("生态系统能量流动与物质循环", "ecosystem energy flow / matter cycling"),
+    ("生态计算（能量传递/种群数量）", "ecological calculation: energy transfer / population size"), ("生物技术与工程原理", "biotechnology: gene / cell / fermentation engineering"),
+    ("实验目的与变量确定", "experiment aim / independent, dependent, controlled variables"), ("实验设计与对照设置", "design an experiment / set controls"),
+    ("预测实验结果与结论", "predict results and conclusions"), ("图表数据分析", "analyse a graph / table of data"),
+    ("构建模型与概念图", "build a model / concept map"), ("科学论证与解释现象", "argue scientifically / explain a phenomenon"),
+    ("社会责任与应用判断", "apply to health, environment, society"), ("逐项检验排除", "test each option and eliminate"),
+    ("结论检验与作答", "check and state the answer"),
 ]}
 
 PROMPT = """You are a Beijing high-school {subj} teacher.  Split EVERY solution of the question below into steps: one
