@@ -704,8 +704,10 @@ if __name__ == "__main__":
     ap.add_argument("cmd", choices=["check", "new-id", "load", "ocr", "selftest", "simulate", "coverage", "steps", "embed", "cluster"])
     ap.add_argument("--limit", type=int); ap.add_argument("--check", action="store_true")
     ap.add_argument("args", nargs="*")
-    for k in ("knowledge", "sources", "items", "answers", "render"):
+    for k in ("knowledge", "items", "answers", "render"):
         ap.add_argument(f"--{k}", action="store_true")
+    # check: --sources = the sources part (a bare flag); steps: --sources a,b = source-id prefixes to split (plan 16 A.0)
+    ap.add_argument("--sources", nargs="?", const=True, default=False)
     ap.add_argument("--out"); ap.add_argument("--points", type=int, default=40); ap.add_argument("--weak", default="3", help="N hidden weak points, or \"method\" (K.5)")
     ap.add_argument("--minutes", type=float, default=30); ap.add_argument("--probes", type=int, default=3); ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--runs", type=int, default=20); ap.add_argument("--held", type=float, default=1.0); ap.add_argument("--slip", type=float, default=0.0)
@@ -731,7 +733,7 @@ if __name__ == "__main__":
     elif a.cmd in ("steps", "embed", "cluster"):
         import kb_steps
         if a.cmd == "steps":
-            sys.exit(kb_steps.steps(a.args[0], a.limit))
+            sys.exit(kb_steps.steps(a.args[0], a.limit, sources=a.sources.split(",") if isinstance(a.sources, str) else None))
         sys.exit(kb_steps.main_venv(a.cmd, a.args[0], ["--check"] if a.check else []))
     elif a.subject and a.fill:
         import kb_order

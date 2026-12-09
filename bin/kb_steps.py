@@ -167,14 +167,17 @@ def add_method(subject, spec, example, vocab):
         return mid
 
 
-def steps(subject, limit=None, model=STEPPER, workers=WORKERS):
+def steps(subject, limit=None, model=STEPPER, workers=WORKERS, sources=None):
+    """K.1; plan 16 A.0: sources = source-id prefixes (e.g. ["bjgk", "hd-", "xc-"]) restricts the split to those papers,
+    so a subject can be split real -> mock -> textbook in order or sharded over two workers; None = every item"""
     sys.path.insert(0, str(ROOT / "bin")); import kb_verify as V  # noqa: E402  (chat(): lserver + 429 back-off)
     vocab = methods(subject)
     lv = leaves(subject); leaf_ids = {x["id"] for x in lv}
     tree = "\n".join(f"{x['id']} {x['name']}" for x in lv)
     out = KB / subject / "steps.jsonl"
     done = {(r["item"], r["sol_hash"]) for r in jl(out)}
-    todo = [it for it in items(subject) if it.get("solutions") and (it["id"], sol_hash(it)) not in done]
+    todo = [it for it in items(subject) if it.get("solutions") and (it["id"], sol_hash(it)) not in done
+            and (not sources or str(it.get("source") or "").startswith(tuple(sources)))]
     if limit:
         todo = todo[:limit]
     print(f"K.1 {subject}: {len(todo)} items to split with {model} ({len(done)} done, {len(vocab)} methods, {len(lv)} leaf points)", flush=True)
@@ -281,9 +284,10 @@ if __name__ == "__main__":
     ap.add_argument("subject")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--sources", help="steps: comma list of source-id prefixes (plan 16 A.0)")
     a = ap.parse_args()
     if a.cmd == "steps":
-        sys.exit(steps(a.subject, a.limit))
+        sys.exit(steps(a.subject, a.limit, sources=a.sources and a.sources.split(",")))
     import kb_embed  # noqa: E402  (venv side)
     sys.exit(kb_embed.embed(a.subject) if a.cmd == "embed" else kb_embed.assign_near(a.subject) if a.cmd == "assign-near"
              else kb_embed.cluster(a.subject, a.check))
