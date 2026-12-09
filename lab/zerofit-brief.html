@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>乘积恒非负：零点重合（简介）</title>
+<!-- owner 12-09 11:29Z (translated from Chinese): "write this summary up as a complete PDF, and make the link clickable" --
+     the 11:05Z group reply on lab/zerofit.html (2012 Zhejiang science q17, [(a-1)x-1](x^2-ax-1) >= 0 for x > 0 -> a = 3/2).
+     zerofit-brief.pdf is printed from this page (headless Chromium, A4; links stay live annotations).  Kin questions are
+     hskb items: math.xc-em.2023.q20.2 (answer a = -1) and 2017 national III sci 21(1).  The figure zerofit-fig.svg is
+     computed at a = 3/2; zerofit-qr.svg encodes the animated page URL. -->
+<style>
+@page{size:A4;margin:16mm 17mm 15mm}
+body{font:10.5pt/1.75 "PingFang SC","Microsoft YaHei",sans-serif;color:#111;max-width:176mm;margin:auto;padding:6mm 3mm}
+h1{font-size:16pt;margin:0 0 1mm}h2{font-size:12pt;margin:5mm 0 1.5mm;border-bottom:1px solid #999;padding-bottom:.8mm}
+.sub{color:#555;font-size:9.5pt}
+a{color:#1c56d6;text-decoration:underline;word-break:break-all}
+.top{display:flex;gap:5mm;align-items:center;border:1px solid #bbb;border-radius:2mm;padding:3mm 4mm;margin:3mm 0}
+.top img{width:28mm;height:28mm;flex:none}
+.box{border:1px solid #ccc;border-radius:2mm;padding:2mm 3.5mm;margin:2mm 0;break-inside:avoid}
+.ans{font-size:13pt;font-weight:600}
+.tag{display:inline-block;border:1px solid #888;border-radius:1mm;padding:0 1.5mm;margin:0 1mm .8mm 0;font-size:9pt}
+ol{margin:1mm 0;padding-left:6mm}li{margin:.6mm 0}
+.fig{text-align:center;margin:2mm 0}.fig img{width:120mm;max-width:100%}
+.kv{color:#555;font-size:9.5pt}
+.pb{break-before:page}
+</style>
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, svg: { fontCache: "global" } };</script>
+<script src="./vendor/mathjax@3.2.2/tex-svg.js" async></script>
+</head><body>
+<h1>乘积恒非负，求参数：零点重合</h1>
+<div class="sub">题目、归类、知识点、创新解法、历年同类题 · 2026-12-09</div>
+
+<div class="top"><img src="zerofit-qr.svg" alt="二维码"><div>
+<b>动画 + 语音讲解（点击打开，或手机扫码）：</b><br>
+<a href="https://2td98m2q-8088.jpe1.devtunnels.ms/lab/zerofit.html">https://2td98m2q-8088.jpe1.devtunnels.ms/lab/zerofit.html</a><br>
+<span class="kv">在动画里拖动 \(a\)：两个零点不重合时底部色带出现红色（乘积为负），\(a=1.5\) 时全绿。共 11 步语音（微软晓晓），每步可单独点播；公式钉在动画上不会滚走。</span></div></div>
+
+<h2>一、题目</h2>
+<div class="box">设 \(a\in\mathbf R\)，若 \(x>0\) 时均有 \(\big[(a-1)x-1\big]\big(x^2-ax-1\big)\ge 0\) 成立，则 \(a=\)______．
+<div class="ans" style="margin-top:1mm">答案：\(a=\dfrac32\)</div></div>
+
+<h2>二、归类与知识点</h2>
+<p><span class="tag">填空题</span><span class="tag">函数与不等式</span><span class="tag">不等式恒成立求参数（唯一值）</span><span class="tag">模型：零点重合、方向一致</span></p>
+<p>知识点：一次函数与二次函数的图像；二次函数与一元二次方程（根与系数的关系）；函数的零点与变号；不等式恒成立问题。</p>
+
+<h2>三、创新解法：换个未知数，不先解 \(a\)，先求公共零点 \(x_0\)</h2>
+<ol>
+<li><b>乘积 \(\ge 0\) ⇒ 两个因式不能一正一负。</b> 记 \(g(x)=x^2-ax-1\)，它过 \((0,-1)\)、开口向上，所以在正半轴上只穿过 \(x\) 轴一次，记交点为 \(x_0\)，并且在 \(x_0\) 处由负变正。于是直线 \(f(x)=(a-1)x-1\) 也必须在 \(x_0\) 处由负变正——<b>零点重合</b>。</li>
+<li><b>直线：</b> \(f\) 过 \((0,-1)\) 和 \((x_0,0)\)，斜率 \(a-1=\dfrac{1}{x_0}\)。</li>
+<li><b>抛物线：</b> 两根之积 \(=-1\)，所以另一根是 \(-\dfrac{1}{x_0}\)；两根之和 \(=a\)，所以 \(a=x_0-\dfrac{1}{x_0}\)。</li>
+<li><b>相减消去 \(a\)：</b> \(1=x_0-\dfrac{2}{x_0}\) ⇒ \(x_0^2-x_0-2=0\) ⇒ \(x_0=2\) ⇒ \(a=\dfrac32\)。</li>
+</ol>
+<p><b>检验：</b> \(a=\dfrac32\) 时，乘积 \(=\dfrac14(x-2)^2(2x+1)\ge 0\) 对一切 \(x>0\) 成立。✓</p>
+<div class="fig"><img src="zerofit-fig.svg" alt="a=3/2 时的图像"><div class="kv">\(a=\dfrac32\)：蓝线 \(f\) 与橙色抛物线 \(g\) 在 \(x_0=2\) 处同时由负变正，乘积处处非负。</div></div>
+<div class="box"><b>考场 10 秒版：</b> 代 \(x=2\)，两个因式分别是 \(2a-3\) 与 \(3-2a\)，乘积 \(=-(2a-3)^2\ge 0\) ⇒ \(a=\dfrac32\)。<br>
+<span class="kv">为什么偏偏是 \(x=2\)？因为它正是上面求出的公共零点 \(x_0\)。</span></div>
+<p><b>一句话带走：</b> 若 \(f(x)g(x)\ge 0\) 在区间上恒成立，且 \(g\) 在区间内部变号，则 \(f\) 必须在同一点、同一方向变号——<b>零点重合，方向一致</b>。</p>
+
+<h2>四、历年同类题（在题库 hskb 里找到的）</h2>
+<div class="box"><b>西城 2023 二模 第 20(2) 题</b>　已知 \(f(x)=x^2+\ln(x+1)\)，若 \(\big(\mathrm e^x+a\cos x\big)f(x)\ge 0\) 恒成立，求实数 \(a\)。<br>
+<span class="kv">同一个想法：\(f\) 在 \(x=0\) 处变号，另一个因式也必须在 \(x=0\) 处变号，所以 \(\mathrm e^0+a\cos 0=0\)，\(a=-1\)（再验证）。题库答案：\(a=-1\)。</span></div>
+<div class="box"><b>2017 全国卷 III 理 21(1)</b>　\(f(x)=x-1-a\ln x\ge 0\) 恒成立，求 \(a\)。<br>
+<span class="kv">“端点效应”的近亲：\(f(1)=0\)，已经贴着 0，要恒 \(\ge 0\)，\(x=1\) 必须是最低点，\(f'(1)=0\) ⇒ \(a=1\)。</span></div>
+<div class="box"><b>变式（自己试）</b>　若 \(x>0\) 时均有 \(\big[(a-2)x-1\big]\big(x^2-ax-1\big)\ge 0\)，求 \(a\)。<br>
+<span class="kv">答案：\(a=\dfrac{3+\sqrt3}{2}\)。设公共零点 \(x_0\)：斜率 \(a-2=\dfrac1{x_0}\)，\(a=x_0-\dfrac1{x_0}\)，相减得 \(x_0^2-2x_0-2=0\)，\(x_0=1+\sqrt3\)。</span></div>
+<p class="kv">注：题库里的北京高考卷没有与本题完全同型的“两个因式乘积恒非负”题；西城 2023 二模是最接近的一道。</p>
+<script>window.__paperReady=false;(function w(){const M=window.MathJax;if(M&&M.startup&&M.startup.promise)M.startup.promise.then(()=>M.typesetPromise()).then(()=>window.__paperReady=true);else setTimeout(w,100);})();</script>
+</body></html>
