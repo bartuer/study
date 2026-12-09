@@ -141,24 +141,27 @@
     - :test_tool: =kb_complete.py report= physics step split 3841/3841, step_clusters covering all;
       =kb.py cluster physics --check= 0 problems.
 
-* TODO Phase C -- biology steps + clusters [0/2]
+* DONE Phase C -- biology steps + clusters [2/2]
+  :room: done 20261209T110236Z-769f5b (c16_16_d45631) study dc0843c8, hskb 03a1a6ae, fix.archive/74.  Author re-ran at origin 2026-12-09T13:25Z (hskb 808367a1): report biology 3830/3830 split, 0 stale, 3830 clustered; =kb.py cluster biology --check= CLUSTER CHECK PASS.
   :after: B
-  - [ ] C.1 =SEED["biology"]=; =kb.py steps biology= real -> mock -> textbook -> other-province -> other.
-  - [ ] C.2 embed + cluster biology; fix.archive note.
+  - [X] C.1 =SEED["biology"]=; =kb.py steps biology= real -> mock -> textbook -> other-province -> other.
+  - [X] C.2 embed + cluster biology; fix.archive note.
     - :test_tool: =kb_complete.py report= biology 3830/3830; =kb.py cluster biology --check= 0 problems.
 
-* TODO Phase D -- chemtry + english mock gaps, re-cluster [0/2]
+* DONE Phase D -- chemtry + english mock gaps, re-cluster [2/2]
+  :room: done 20261209T092840Z-d21bef (c16_yiqine_1) study 875f9ca2, hskb 06768c76 + 42fed089, fix.archive/73.  Author re-ran at origin 2026-12-09T13:25Z (hskb 808367a1): report chemtry 3858/3858, english 7199/7234 (the 35 items with no solution text cannot be split -- Phase H), 0 stale, clustered = split; cluster --check PASS for both.  english/step_clusters.jsonl is 50.4 MB (GitHub warns over 50 MB).
   :after: A
-  - [ ] D.1 =kb.py steps chemtry= (1202 mock items) and =kb.py steps english= (1873 mock + 44 other).
-  - [ ] D.2 embed the new steps (cache keeps the old vectors) and re-cluster both; note what moved.
+  - [X] D.1 =kb.py steps chemtry= (1202 mock items) and =kb.py steps english= (1873 mock + 44 other).
+  - [X] D.2 embed the new steps (cache keeps the old vectors) and re-cluster both; note what moved.
     - :test_tool: =kb_complete.py report= chemtry 3858/3858, english 7234/7234; cluster --check 0 for both.
 
-* TODO Phase E -- chinese steps + clusters [0/2]
+* DONE Phase E -- chinese steps + clusters [2/2]
+  :room: done 20261209T131924Z-1da28f (c16_yiqine_3) study c03ba4ba, hskb dacaf563 + 808367a1, fix.archive/75.  Author re-ran at origin 2026-12-09T13:25Z (hskb 808367a1): report chinese 1901/1901 (real 259, mock 1642), 0 stale, 1901 clustered; =kb.py cluster chinese --check= CLUSTER CHECK PASS.
   :after: D
-  - [ ] E.1 =SEED["chinese"]= (reading moves: locate, summarise, infer the author's intent, analyse a device, compare,
+  - [X] E.1 =SEED["chinese"]= (reading moves: locate, summarise, infer the author's intent, analyse a device, compare,
         explain a word in context, classical-text translation, poem imagery / emotion, essay: plan -> write);
         =kb.py steps chinese=.
-  - [ ] E.2 embed + cluster chinese.
+  - [X] E.2 embed + cluster chinese.
     - :test_tool: =kb_complete.py report= chinese 1901/1901; =kb.py cluster chinese --check= 0 problems.
 
 * DONE Phase F -- settle the open answers [1/1]
@@ -182,12 +185,18 @@
       (12168 pdf items never OCR-blind-checked) is a vision OCR task, not answer settling -> moved to new Phase I.
     :rejected: lowering the 97 % gate for english -- the excluded items are a different kind, not a weaker result.
 
-* TODO Phase H -- re-split stale items (after F and every split phase) [0/1]
+* TODO Phase H -- re-split stale items, cluster the math mocks, solve + split the 35 english gaps [0/2]
   :after: C,D,E,F
+  - [ ] H.0 at 13:25Z the report's remaining non-answer cells are all H's: stale splits math 15 + physics 49 (C/D/E
+        left 0 stale in theirs); math mock 1793 + other-prov 1 split but NOT clustered (the a8376cdf mock split came
+        after math's K.3) -> =kb_embed.assign_near math=; english 35 mock items with no solution text -> solve them
+        (=kb_verify.py solve english --sources ...=) then split.  And =kb_complete.py= must apply the Phase F gate
+        (english two-model-checkable denominator) so english/verified stops reporting 93.9 %.
   - [ ] H.1 items whose solutions changed after their split (sol_hash stale: 863 at 08:35Z -- english 708, chemtry 91,
         physics 49, math 15; F re-solved many of them) get re-split: =kb.py steps <subject>= (it re-splits a changed
         sol_hash), then embed + =kb_embed.assign_near= for the new steps (no full re-cluster).
-    - :test_tool: =kb_complete.py report= stale 0 in every cell; =kb.py cluster <subject> --check= still passes.
+    - :test_tool: =kb_complete.py report= stale 0, split = clustered = items in every cell (english 7234/7234), english
+      verified >= 97 % under the F gate; =kb.py cluster <subject> --check= still passes.
 
 * TODO Phase I -- OCR blind check of never-checked pdf items [0/1]
   :after: A
