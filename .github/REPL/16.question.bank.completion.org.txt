@@ -111,14 +111,17 @@
    :rejected: re-splitting math / chemtry / english items already split -- sol_hash unchanged means the split stands.
    :rejected: finer leaves or methods -- owner 12-09 00:01Z, fix.archive/69.
 
-* TODO Phase A -- completion reporter + source filter for the splitter [0/2]
-  - [ ] A.0 =kb.py steps <subject> --sources a,b= (prefix list) in bin/kb_steps.py; default unchanged.
-  - [ ] A.1 =bin/kb_complete.py report [--json]=: per subject x paper kind: items, knowledge, answer, verified,
+* DONE Phase A -- completion reporter + source filter for the splitter [2/2]
+  - [X] A.0 =kb.py steps <subject> --sources a,b= (prefix list) in bin/kb_steps.py; default unchanged.
+  - [X] A.1 =bin/kb_complete.py report [--json]=: per subject x paper kind: items, knowledge, answer, verified,
         needs_review (with / without reason), step split, stale sol_hash, in step_clusters; totals; exit 1 when any
         cell is below its goal.  Reuses kb_audit's readers.
     - :test_tool: =python3 bin/kb_complete.py report= reproduces the MEASURED table (math 5556/5557, physics 0/3841,
       chemtry 2656/3858, biology 0/3830, chinese 0/1901, english 5317/7234);
       =python3 bin/kb.py steps math --sources gkb-2021= splits the one missing math item (5557/5557).
+    - DONE 2026-12-09 study c40d7a5b, hskb ee0d06f9 (fix.archive/70): the report reproduces MEASURED; the prefix is
+      =gkb-math= (gkb sources are per subject).  New: 190 stale splits (chemtry mock 59, english mock 131 -> D),
+      math mock 1793 split but unclustered (-> G2), 35 english items without solution text (-> F).
 
 * TODO Phase B -- physics steps + clusters [0/2]
   :after: A
