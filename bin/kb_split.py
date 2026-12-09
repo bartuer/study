@@ -533,6 +533,21 @@ def blind(subject, n=20, sources=None, seed=1):
         if s.get("kind") == "db" or not s.get("path", "").endswith(".pdf"):
             continue
         items = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
+        nopage = [i for i in items if not i.get("page") and i["id"] not in done_ids]
+        if nopage and n >= len(items):   # full check (plan 16 I): an item with no page cannot be compared -> a MISS
+            for it in nopage:            # row (fix() skips it: fixed_tried) + needs_review with a reason on the item
+                rows.append({"id": it["id"], "source": src, "page": None, "exact": False, "first_exact": False,
+                             "fixed_tried": True, "problems": ["no page: item not located in the source pdf (repage found none)"],
+                             "model": None, "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+                print(f"MISS {it['id']} no page -> needs_review")
+            for it in items:
+                if it in nopage:
+                    if "needs_review" not in it["tags"]:
+                        it["tags"].append("needs_review")
+                    it.setdefault("review_reason", "题目在原卷中未能定位到页码，无法与原页比对题干（识别检查未做）")
+            f.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in items), encoding="utf-8")
+            with open(out, "a", encoding="utf-8") as fh:
+                fh.write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows[-len(nopage):]))
         items = [i for i in items if i.get("page")]
         rnd = random.Random(f"{seed}{src}")
         for it in rnd.sample(items, min(n, len(items))):
@@ -562,13 +577,13 @@ def blind(subject, n=20, sources=None, seed=1):
         return {"id": it["id"], "source": it["source"], "page": it["page"], "exact": bool(r.get("exact")),
                 "first_exact": bool(r.get("exact")),
                 "problems": r.get("problems", []), "model": LMODEL if _route["to"] == "lserver" else MODEL, "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-    with ThreadPoolExecutor(int(os.environ.get("KB_BLIND_W", "8"))) as ex:
-        for r in ex.map(one, todo):
+    with ThreadPoolExecutor(int(os.environ.get("KB_BLIND_W", "8"))) as ex, open(out, "a", encoding="utf-8") as fh:
+        for r in ex.map(one, todo):   # appended per row: a long run (plan 16 I, 12k items) that dies keeps its verdicts
             if r is None:
                 continue
             rows.append(r)
-            print(("ok  " if r["exact"] else "MISS") + f" {r['id']} p{r['page']} {'; '.join(r['problems'])[:120]}")
-    out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n"); fh.flush()
+            print(("ok  " if r["exact"] else "MISS") + f" {r['id']} p{r['page']} {'; '.join(r['problems'])[:120]}", flush=True)
     ex_n = sum(r["exact"] for r in rows)
     print(f"blind check {subject}: {ex_n}/{len(rows)} exact = {100 * ex_n / max(1, len(rows)):.1f} %")
 
@@ -625,7 +640,9 @@ def fix(subject, seed=1, review=False):
             if it.get("choices"):
                 new["choices"] = r.get("choices") or it["choices"]
             new["page"] = pages[min(max(int(r.get("page_offset") or 0), 0), len(pages) - 1)]
-            new["tags"] = [t for t in it["tags"] if t != "needs_review"] + ["vision-fixed"]
+            rr = it.get("review_reason") or ""   # a needs_review for an ANSWER reason (disagree, no audio, open writing)
+            ocr_only = not rr or "题干识别检查" in rr   # survives a stem fix -- plan 16 I: 60 such tags were dropped
+            new["tags"] = [t for t in it["tags"] if t != "needs_review" or not ocr_only] + ["vision-fixed"]
         rc = {k: new.get(k) for k in ("stem", "choices", "figures") if new.get(k)}
         imgs = [page_png(pdf, new["page"])] + ([page_png(pdf, new["page"] + 1)] if new["page"] < npages else [])
         c2 = [{"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(x).decode()}} for x in imgs]
@@ -636,6 +653,8 @@ def fix(subject, seed=1, review=False):
             v = {"exact": False, "problems": [f"re-check call failed: {e}"]}
         if not v.get("exact") and "needs_review" not in new["tags"]:
             new["tags"].append("needs_review")
+        if not v.get("exact") and not new.get("review_reason"):   # plan 16 I: a review tag carries its reason
+            new["review_reason"] = "题干与原页比对（盲测 + 看图重读）仍有出入：" + "；".join(v.get("problems") or b["problems"])[:300]
         return b, new, bool(v.get("exact")), v.get("problems", [])
 
     with ThreadPoolExecutor(4) as ex:   # 8 hits the Token Plan 429 limit on vision calls
