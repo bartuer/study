@@ -80,9 +80,28 @@ def sol0(r):
     return s0
 
 
+def _imputed(subject, its):
+    """plan 16 G (MEASURED 12-09): biology bjgk-2023 has no item score, 2024/2025 score only the 15 choice items, 2016 q29
+    is blank -> 34 blueprints with score 0.  Use plan 15's imputation (kb_drift.scores: same-era median per question
+    number, rescaled to the paper total) for the unscored items only; the blueprint carries score_src = "imputed"."""
+    if all(_num(x.get("score")) is not None for x in its):
+        return {}
+    import kb_drift as D
+    P = defaultdict(list)
+    for x in its:
+        P[x["source"]].append(x)
+    return {i: v for i, (v, imputed) in D.scores(subject, dict(P)).items() if imputed}
+
+
+def _iscore(x, imp):
+    v = _num(x.get("score"))
+    return v if v is not None else imp.get(x["id"], 0.0)
+
+
 def rows(subject):
     """B.1 blueprint rows (one per bjgk question), not written -- build() writes them; plan 15 E reads them in memory"""
     its = [x for x in S.items(subject) if x["id"].startswith(f"{subject}.bjgk.")]
+    imp = _imputed(subject, its)
     steps = {}
     for r in S.jl(KB / subject / "steps.jsonl"):
         steps[r["item"]] = r                                   # latest row wins (as kb_steps.flat_steps)
@@ -116,14 +135,14 @@ def rows(subject):
                     meth.append(m)
             tagged += _list(x.get("knowledge"))
             dom = Counter(pm).most_common(1)[0][0] if pm else None
-            rubric.append({"part": pi or 1, "points": round(_num(x.get("score")) or 0, 2), "steps": len(sol.get("steps", [])),
+            rubric.append({"part": pi or 1, "points": round(_iscore(x, imp), 2), "steps": len(sol.get("steps", [])),
                            "method": dom, "step": mname.get(dom, dom)})
         if not kp:                                             # no Phase K row: fall back to the item tags, equal weight
             for k in tagged:
                 kp[k] += 1.0
         tot = sum(kp.values()) or 1.0
         knowledge = [[k, round(w / tot, 3)] for k, w in kp.most_common()]
-        score = round(sum(_num(x.get("score")) or 0 for _, x in parts), 2)
+        score = round(sum(_iscore(x, imp) for _, x in parts), 2)
         rubric_sum = round(sum(r_["points"] for r_ in rubric), 2)
         if abs(rubric_sum - score) > 0.005 and rubric:          # rounding of shared scores: put the cent on the last part
             rubric[-1]["points"] = round(rubric[-1]["points"] + score - rubric_sum, 2)
@@ -140,6 +159,7 @@ def rows(subject):
             "rubric": rubric, "difficulty": round((n - 1) / max(1, npos[src] - 1), 2), "difficulty_src": "paper-position",
             "context": "applied" if APPLIED.search(stem) else "pure", "context_src": "keyword",
             "steps_src": "phase-K" if any(x["id"] in steps for _, x in parts) else "none",
+            **({"score_src": "imputed"} if any(_num(x.get("score")) is None for _, x in parts) else {}),
         })
     return out
 
@@ -158,6 +178,7 @@ def check(subject):
     its = {x["id"]: x for x in S.items(subject)}
     tree = {x["id"] for x in S.jl(KB / subject / "knowledge.jsonl")}
     meths = {x["id"] for x in S.jl(KB / subject / "methods.jsonl")}
+    imp = _imputed(subject, [x for x in its.values() if x["id"].startswith(f"{subject}.bjgk.")])
     bj = {x for x in its if x.startswith(f"{subject}.bjgk.")}
     qs = {_qkey(x)[:2] for x in bj}
     probs = []
@@ -191,7 +212,7 @@ def check(subject):
         rs = round(sum(_num(r.get("points")) or 0 for r in b.get("rubric") or []), 2)
         if not b.get("rubric") or abs(rs - (_num(b.get("score")) or 0)) > 0.011:
             probs.append(f"{bid}: rubric points {rs} != score {b.get('score')}")
-        isc = round(sum(_num(its[i].get("score")) or 0 for i in b.get("from") or [] if i in its), 2)
+        isc = round(sum(_iscore(its[i], imp) for i in b.get("from") or [] if i in its), 2)
         if abs(isc - (_num(b.get("score")) or 0)) > 0.011:
             probs.append(f"{bid}: score {b.get('score')} != sum of its items {isc}")
     miss = sorted(bj - covered)
@@ -297,12 +318,20 @@ def novelty(subject, n_random=50000, seed=13):
         row[bad] = -1
         nn.append(float(row.max()))
     R, D = _dist(rsim), _dist(rnd)
-    # threshold rule: halfway between the reprint p5 (95 % of known reprints sit above) and the random p99.9
+    # threshold rule: halfway between the reprint p5 (95 % of known reprints sit above) and the random p99.9.
+    # plan 16 G (MEASURED 12-09): physics / chemtry carry no same_as pairs and biology only a handful, so there is no
+    # reprint distribution of their own -> borrow math's reprint p5 (same model, same full_stem text) and keep this
+    # subject's random p99.9; the rule string says so.
+    rule = "midpoint of reprint p5 and random p99.9"
+    if len(rsim) < 20:
+        mp = KB / "math" / "generated" / "novelty.json"
+        R = dict(R, p5=json.loads(mp.read_text())["reprint"]["p5"], borrowed="math") if mp.exists() else R
+        rule += f" (only {len(rsim)} reprint pairs here: reprint p5 borrowed from math)"
     thr = round((R["p5"] + D["p99.9"]) / 2, 3)
     caught = sum(1 for s in rsim if s >= thr) / max(1, len(rsim)); fp = sum(1 for s in rnd if s >= thr) / len(rnd)
     nnf = sum(1 for s in nn if s >= thr) / max(1, len(nn))
     j = {"subject": subject, "model": "BAAI/bge-m3 (CLS, L2) over full_stem() = shared passage + part stem + choices, first 1200 chars",
-         "items": len(ids), "threshold": thr, "rule": "midpoint of reprint p5 and random p99.9",
+         "items": len(ids), "threshold": thr, "rule": rule,
          "reprint": R, "random": D, "bjgk_nearest_non_reprint": _dist(nn),
          "at_threshold": {"reprints_caught": round(caught, 4), "random_flagged": round(fp, 5),
                           "bjgk_items_flagged_vs_nearest": round(nnf, 4)},
