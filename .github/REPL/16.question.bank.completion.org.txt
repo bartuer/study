@@ -253,9 +253,14 @@
   - [ ] P.2 one key reader for every Aliyun caller (tts, illus, kb_split): pay-as-you-go key + =dashscope.aliyuncs.com=
         first, the Token Plan key + its host second, a clear one-line message when both are out (=Arrearage= / quota),
         never a silent stop.
+    - note (author 06:55Z): bin/tts.py line ~59 MEASURED the Token Plan key gives 401 on dashscope.aliyuncs.com, so
+      the reader pairs each key with its own host; it never tries one key on the other host.
+    - :after: nothing -- P.2 and P.3 are one room task (they touch the same three callers); the owner's P.1 is not
+      a dependency, test with the key file missing.
   - [ ] P.3 a usage ledger: each paid call appends {ts, script, model, chars / tokens / images, est_cny} to
         =lab/usage/aliyun.jsonl= (gitignored); =bin/aliyun_tts_payg.sh usage= reports per month x service with the
-        price table of fix.archive/54 (recheck prices in the console before a big run).
+        price table of fix.archive/54 (recheck prices in the console before a big run).  Add =lab/usage/= to
+        =.gitignore= (MEASURED 06:55Z: not ignored yet).
     - :test_tool: with no pay-as-you-go key: =tts.py=, =illus.py=, =kb_split.py= each run one call on the Token Plan
       and log one ledger row; =aliyun_tts_payg.sh usage= prints a month x service table.  After P.1: =aliyun_tts_payg.sh
       test= PASS and the same three calls show =key=payg= in the ledger.
