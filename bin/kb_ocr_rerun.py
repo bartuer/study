@@ -41,20 +41,23 @@ def similar(a, b):
     return difflib.SequenceMatcher(None, x, y, autojunk=False).ratio() if x and y else 0.0
 
 
-def refix(it, rec, fx):
+def refix(it, rec, fx, loose=False):
     """fix-model output -> new record, or None when it is not a plausible re-read of the same question"""
     if not fx.get('found'):
         return None
     new = dict(rec)
     if fx.get('stem'):
-        if re.match(r'\s*(所以|因为|故|解[:：]|证明[:：]|答案)', fx['stem']) or similar(fx['stem'], it.get('stem')) < 0.5:
+        if re.match(r'\s*(所以|因为|故|解[:：]|证明[:：]|答案)', fx['stem']) or (not loose and similar(fx['stem'], it.get('stem')) < 0.5):
             return None
         new['stem'] = fx['stem']
-    if it.get('choices') and fx.get('choices'):
+    if fx.get('choices') and (it.get('choices') or ADD_CHOICES):
         new['choices'] = fx['choices']
     if rec.get('figures') and fx.get('figure_on_page') is False:
         new.pop('figures')
     return new
+
+
+ADD_CHOICES = False   # deep: a re-read may add choices the record lacks (blind: 'missing choices')
 
 
 ZH = json.loads((Path(__file__).resolve().parents[1] / 'data' / 'ocr-rerun.zh.json').read_text())
@@ -205,9 +208,111 @@ def run():
     print('done', round(time.time() - t0))
 
 
+DEEP_PROMPT = """You locate one question of a Chinese exam paper / textbook in the page images (pages {pages}) and return it
+exactly as printed.  Question id: {qid} (the trailing q-number or exercise number is the printed number).  The current
+record (possibly garbled by OCR, with an empty stem for passage items, wrong page, wrong or missing choices, or a figure
+that belongs to another question) and the problems a checker found are below.
+Rules: copy text exactly; a passage item (cloze, grammar fill, seven-choose-five, reading) keeps only its own
+question sentence (or empty stem for a pure cloze blank) and its own choices; a sub-question keeps only its own part
+plus its own choices (add the choices when the page prints them for this part); the stem is never a sentence from an
+answer key or solution.  Return JSON {{"found": true|false, "page_offset": <0-based image index of the stem>,
+"stem": "...", "choices": ["A. ...", ...], "figure_on_page": true|false}} -- figure_on_page = this question has its own
+figure on these pages.  found=false when it is not on these pages.
+=== PROBLEMS ===
+{problems}
+=== RECORD ===
+{rec}
+"""
+
+
+def windows(s, it, n):
+    """candidate page windows: the stored page, the pages of the nearest siblings in file order, OCR 3-gram ranks"""
+    f = KB / s / 'items' / f"{it['source']}.jsonl"
+    rows = jl(f)
+    i = next(k for k, r in enumerate(rows) if r['id'] == it['id'])
+    sib = []
+    for d in range(1, 8):
+        for j in (i - d, i + d):
+            if 0 <= j < len(rows) and rows[j].get('page') and 'needs_review' not in rows[j].get('tags', []):
+                sib.append(rows[j]['page'])
+    cand = []
+    for p in ([it['page']] if it.get('page') else []) + sib[:4] + rank_pages(s, it['source'], it.get('stem') or
+                                                                                ' '.join(it.get('choices') or []), None):
+        cand += [p, p + 1, p - 1]
+    seen, out = set(), []
+    for p in cand:
+        if 1 <= p <= n and p not in seen:
+            seen.add(p); out.append(p)
+    return [sorted(out[k:k + 3]) for k in range(0, min(len(out), 12), 3)]
+
+
+def deep_one(arg):
+    s, it, src = arg
+    pdf = KB / s / src['path']
+    n = npages(pdf)
+    rec = {k: it.get(k) for k in ('stem', 'choices', 'figures') if it.get(k)}
+    probs = [p for ev in it.get('review_rounds') or [] for p in ev.get('problems') or []][-4:] or [it.get('review_reason', '')]
+    res = {'id': it['id'], 'subject': s, 'source': it['source'], 'page0': it.get('page'), 'rounds': [], 'outcome': 'open',
+           'round': None, 'ts': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+    try:
+        for w, pages in enumerate(windows(s, it, n)):
+            for fixer, checkers in DEEP:
+                c = [img(pdf, p, 130) for p in pages]
+                c.append({"type": "text", "text": DEEP_PROMPT.format(pages=pages, qid=it['id'], problems='; '.join(probs)[:1500],
+                                                                     rec=json.dumps(rec, ensure_ascii=False))})
+                fx = call(fixer, c)
+                new = refix(it, rec, fx) if fx.get('found') else None
+                loose = False
+                if new is None and fx.get('found'):   # garbled / empty old stem: accept, but both checkers must agree
+                    new, loose = refix(it, rec, fx, loose=True), True
+                ev = {'round': w + 1, 'step': 'deep', 'model': fixer, 'pages': pages, 'found': new is not None, 'loose': loose}
+                if new is None:
+                    res['rounds'].append(ev)
+                    if not fx.get('found'):
+                        break   # not in this window: the next window, not the next fixer
+                    continue
+                np_ = pages[min(max(int(fx.get('page_offset') or 0), 0), len(pages) - 1)]
+                verdicts = []
+                for chk in checkers:
+                    ok, pr = check(chk, pdf, {k: v for k, v in new.items() if v}, np_, n)
+                    verdicts.append({'checker': chk, 'exact': ok, 'problems': pr})
+                ev.update({'page': np_, 'checks': verdicts, 'problems': [p for v in verdicts for p in v['problems']]})
+                res['rounds'].append(ev)
+                if sum(v['exact'] for v in verdicts) >= (len(verdicts) if loose else 1) and not any(
+                        not v['exact'] and NOTON.search(' '.join(v['problems'])) for v in verdicts):
+                    res.update(outcome='deep', round=w + 1, page=np_, rec=new)
+                    return res
+                if not any(NOTON.search(' '.join(v['problems'])) for v in verdicts):
+                    rec, probs = new, ev['problems'][:4]   # right place, text still off: the next fixer starts from it
+    except Exception as e:  # noqa: BLE001
+        res['outcome'] = 'error'; res['error'] = f'{type(e).__name__}: {str(e)[:200]}'
+    return res
+
+
+DEEP = [('claude-opus-5-5', ['gpt-6.1-sol', 'claude-sonnet-5-5']), ('gpt-6.1-sol', ['claude-opus-5-5', 'gemini-4-neon'])]
+
+
+def deep():
+    global ADD_CHOICES
+    ADD_CHOICES = True
+    out = W / 'ocr_deep.jsonl'
+    done = {r['id'] for r in jl(out) if r['outcome'] != 'error'}
+    todo = [(s, it, src) for s, it, b, src in population() if it['id'] not in done and str(src.get('path', '')).endswith('.pdf')]
+    lim = int(os.environ.get('KB_OCR_LIMIT', '0')) or None
+    only = os.environ.get('KB_OCR_ONLY')
+    if only:
+        todo = [t for t in todo if t[1]['id'] in only.split(',')]
+    todo = todo[:lim]
+    print(f'deep: {len(todo)} items', flush=True)
+    with ThreadPoolExecutor(int(os.environ.get('KB_OCR_W', '8'))) as ex, open(out, 'a') as fh:
+        for k, r in enumerate(ex.map(deep_one, todo), 1):
+            fh.write(json.dumps(r, ensure_ascii=False) + '\n'); fh.flush()
+            print(f"{k}/{len(todo)} {r['outcome']:6} w{r['round']} {r['id']} {r.get('error', '')}", flush=True)
+
+
 def latest():
     last = {}
-    for r in jl(OUT):
+    for r in jl(OUT) + jl(W / 'ocr_deep.jsonl'):
         if r['outcome'] != 'error' or r['id'] not in last:
             last[r['id']] = r
     return last
@@ -230,7 +335,7 @@ def apply():
                 r = last.get(it['id'])
                 if b and b.get('exact'):
                     out = 'stale'
-                elif r and r['outcome'] in ('reread', 'fixed', 'repage'):
+                elif r and r['outcome'] in ('reread', 'fixed', 'repage', 'deep'):
                     out = r['outcome']
                 else:
                     if r and r['outcome'] in ('open', 'error'):
@@ -245,7 +350,7 @@ def apply():
                             it['page'] = r.get('page') or it.get('page')
                         pr = [p for ev in r['rounds'] if ev.get('problems') for p in ev['problems']][-3:]
                         it['review_kind'] = 'ocr'
-                        it['review_reason'] = ZH['open'].format(n=sum(ev['step'] == 'blind' for ev in r['rounds'])) + \
+                        it['review_reason'] = ZH['open'].format(n=max(sum(ev['step'] == 'blind' for ev in r['rounds']), len({ev.get('model') for ev in r['rounds'] if ev.get('model')}))) + \
                             ('：' + '；'.join(pr)[:300] if pr else '')
                         dirty = True
                     continue
@@ -256,9 +361,13 @@ def apply():
                         it.update({k: v for k, v in r['rec'].items() if k in ('stem', 'choices')})
                         if it.get('figures') and 'figures' not in r['rec']:
                             it['figures_dropped'] = it.pop('figures')
+                    for k in r.get('drop') or []:   # hand patch: a spurious figure / choice list removed
+                        if it.get(k) is not None:
+                            it[k + '_dropped'] = it.pop(k)
+                    it.update(r.get('set') or {})
                     if r.get('page'):
                         it['page'] = r['page']
-                    if out in ('fixed', 'repage') and 'vision-fixed' not in it['tags']:
+                    if out in ('fixed', 'repage', 'deep') and 'vision-fixed' not in it['tags']:
                         it['tags'].append('vision-fixed')
                     it['review_rounds'] = r['rounds']
                     row = bi.get(it['id'])
@@ -296,4 +405,4 @@ def report():
 
 
 if __name__ == '__main__':
-    {'run': run, 'apply': apply, 'report': report}[sys.argv[1]]()
+    {'run': run, 'apply': apply, 'report': report, 'deep': deep}[sys.argv[1]]()
