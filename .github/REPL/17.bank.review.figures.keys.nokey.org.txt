@@ -1,0 +1,149 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 17 bank.review.figures.keys.nokey
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey
+  the rules defined in this project's per-repo instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  Both auto-load into every GHCP CLI session.  Read the current
+  rules there and follow them.  This plan intentionally does
+  not restate any rule -- the per-repo instructions are the
+  single source of truth.
+
+* Execution environment
+  This plan runs on a multi-machine environment described in:
+
+    - ${FLEET_HOME:-$HOME/.fleet}/cluster.md
+
+  Read it before executing.  Where it defines parallelism, it
+  outranks subagent fan-out.  This plan does not restate it.
+
+* Ask
+  :USER_VERBATIM_2026-12-10T19:57:01Z: (translated from Chinese) "Merge the three pieces of work we just started
+    (fixing figures, correcting errors, finding keys) into one new plan, and record how we do them.  We did bring the
+    2000-plus gaps down below 1000, right?"
+  :USER_VERBATIM_2026-12-10T19:58Z: (translated from Chinese) "Once the plan for the three pieces of work is made,
+    start them at the same time, and add a report every hour."
+  :USER_VERBATIM_2026-12-10T19:56Z: (translated from Chinese) "Yes -- real and mock papers: find them on the web;
+    textbooks: just use the strongest model."
+  :USER_VERBATIM_2026-12-10T19:18Z: (translated from Chinese) "There is no GPT-6.1 + Sonnet 5.5 combination; the
+    default combination should be Opus 5.5 and Neon."
+  :USER_VERBATIM_2026-12-10T19:48Z: (translated from Chinese) "When we have conclusive evidence that an official key
+    is wrong we should mark it, in red."
+
+* MEASURED 2026-12-10T20:25Z (author c16_yiqine_1, hskb 89dace83)
+  - =cli -r= header: "ASK 0 HITL 0 PERM 0 ERR 0 STALL 21 IDLE 0 DEAD 0 GONE 0|34 live/4 box".  c16 study pool:
+    yiqine_3/4/5/7 BUSY (4 on Phase C, 5 on Phase B), yiqine_1 authoring; group to JOIN: room =study= / =topic= on c16.
+  - needs_review (tag) over time, =kb_complete.py report= column "review" on hskb at each date:
+    | hskb                     | when (UTC)  | needs_review | what moved it                                     |
+    | 0c265512 (plan 16 F.1)   | 12-09 06:00 |         2011 |                                                   |
+    | fd685c1d (plan 16 G.1)   | 12-09 18:00 |         2197 | F settled answers, tagged the rest with a reason  |
+    | f18737b9                 | 12-10 06:00 |         1118 | OCR re-read: ocr needs_review 1172 -> 93 (fa/79)  |
+    | 8a74c616                 | 12-10 12:00 |         1025 | the last 70 OCR items fixed                       |
+    | 89dace83                 | 12-10 20:13 |         1019 | 6 key transcription slips re-read (fa/82)         |
+    So yes: 2197 -> 1019 (-54 %), all OCR so far.  The 1019 by review_kind:
+    | kind        | items | owner of the rest                                                                  |
+    | listening   |   321 | parked (owner 12-10): no audio in the bank; official key shown                     |
+    | writing     |    87 | parked: open writing has no single answer                                          |
+    | key-differs |   251 | Phase B                                                                            |
+    | no-key      |   220 | Phase C (215 textbook + 5 real/mock left after 6 found on the web)                 |
+    | figure      |   140 | Phase A                                                                            |
+    Gate of this plan: the 611 of A + B + C, not the 408 parked.
+  - figure 140, by what the record holds: textbook 94 (69 have the page image only, 18 a figure crop, 7 nothing),
+    mock 30, other-province 9, real 7.
+
+* Goal [0/4]
+  - [ ] G1 figure: every Phase A item is re-solved WITH its figure (crop, or page image, or a vector redraw) by the
+        opus-5-5 + neon pair and settles as verified / key-differs / no-key like any other item; =figure= kind -> 0
+        except items whose source has no figure at all (listed, reason written).
+  - [ ] G2 keys: each of the 251 key-differs ends in exactly one bucket -- (a) our transcription slip, fixed from the
+        source scan; (b) official key proven wrong, =key_wrong= set and shown in red; (c) model jitter, verified on
+        re-run; (d) still open, reason written.  No (b) without the evidence rule below.
+  - [ ] G3 no-key: the 11 real/mock items carry a key found on the web (two independent sources agree) or a written
+        "no key published"; the 215 textbook items carry a model-majority answer labelled unofficial, or stay open
+        with the per-try answers.
+  - [ ] G4 the owner gets an hourly progress report while A-C run, and a final table (needs_review by kind, before /
+        after) when Phase Z passes.
+
+* Method (how we do it -- the record the owner asked for)
+** Models
+   - Solver pair = claude-opus-5-5 + gemini-4-neon (fix.archive/47: 95.6-99.7 % on Beijing real papers when they
+     agree), the =kb_verify.py= default since study 9b82e8d5.  Key judge = opus-5-5; second judge gpt-6.1-sol only
+     when the two solvers split (it must differ from both).  gpt-6.1-sol alone never decides anything.
+   - Every solve gets the item's figures, the page image when there is no crop, and the shared stem (passage).
+** Evidence rule for "official key is wrong" (fix.archive/82)
+   - Models disagreeing with the key is a LEAD, never evidence.  MEASURED 12-10: of 13 items where 3 strong models
+     all disagreed with the stored key, most were OUR transcription slips (garbled OCR of an answer row, a key put
+     on the wrong sub-question), not wrong official keys.
+   - So, in order: (1) re-read the key on the source page image (2 vision models; the answer row, the explanation);
+     a mismatch with our record = slip, fix the record, no red.  (2) only if the source really says X: prove the
+     answer -- exact computation / enumeration / a construction checked by a program, or a step-by-step argument a
+     teacher can verify, and look the question up in another published key.  (3) then set
+     =key_wrong {official, answer, why, evidence}= on the item; item.html and problem.html show it in red.
+   - Real Beijing papers: no original official key found wrong so far (yiqine_4 19:50Z); suspicion there points at
+     our record first.
+** Figures (Phase A)
+   - If the item has a crop or page image, attach it and re-solve (most of the 140 were solved text-only).
+   - If the figure is missing / mis-cropped: re-crop from the page (=paper_middle.json= / =paper_layout.pdf= boxes).
+   - For print and the page, a vector redraw (lab/bank/sci9 recipe, fix.archive/81): vision describes -> model writes
+     SVG from image + description -> render -> vision judges original vs redraw -> regenerate with the judge's list;
+     analytic curves (sine, lines) are computed, not drawn.  Photos and pictures stay raster (=bin/vectorize.py= is
+     for generated art, not exam figures).
+** No-key (Phase C)
+   - Real / mock: search the web for the paper's published key; accept only when two independent sources agree;
+     check the stem matches (one found a stem typo, AgNO3 -> Ag2SO3).
+   - Textbook (e-textbooks print no keys): =bin/kb_nokey_rerun.py run 3= (opus + neon x 3) then =settle --write=:
+     majority >= 4 of 6 -> answer_src "model-majority", shown as unofficial; else stays open with the tries.
+
+* Phase A -- figures: re-solve the 140 with their figures [0/2]
+  :needs: {"tier":"wsl","box":"c16"}
+  - [ ] A.1 per item: attach crop / page image (re-crop when missing), re-solve with the pair, settle with
+        =kb_verify= rules; write review_reason for the ones whose source has no figure.
+  - [ ] A.2 vector redraws for the real-paper and mock figures that ship in a printed bank (sci9 recipe).
+    :test_tool: =KB_DIR=<hskb> python3 bin/kb_complete.py report= -> =figure= kind count, and a list of the left
+      items with reasons; 10 random settled items spot-checked by vision against the source page.
+
+* Phase B -- keys: classify the 251 key-differs [0/2]
+  :needs: {"tier":"wsl","box":"c16"}
+  - [ ] B.1 (running: c16_yiqine_5, room task 32def6, since 19:20Z) =bin/kb_keydiff_rerun.py 3= with the pair,
+        judge opus -> jitter vs stable disagreement (=bin/kb_keydiff_classify.py=).
+  - [ ] B.2 every stable disagreement through the evidence rule: slip -> fix from source; proven wrong ->
+        =key_wrong= (red); else open with a reason.
+    :test_tool: a table bucket (a)/(b)/(c)/(d) x subject x paper kind summing to 251; every (b) row has key_wrong
+      with =why= + =evidence=; =kb_audit.py --strict= exit 0.
+
+* Phase C -- no-key: web keys for real/mock, model majority for textbooks [0/2]
+  :needs: {"tier":"wsl","box":"c16"}
+  - [ ] C.1 (running: c16_yiqine_4, room task 0d03f8) 11 real/mock keys from the web: 6 found and written (hskb
+        40b7cd04, 58cc0032), 5 left.
+  - [ ] C.2 (running: c16_yiqine_4) 215 textbook items: =kb_nokey_rerun.py run 3= then =settle --write=.
+    :test_tool: =kb_complete.py report= no-key count; per item the source (web URL x2 / model-majority 4+ of 6 /
+      open + tries).
+
+* Phase R -- hourly report to the owner [0/1]
+  - [ ] R.1 every hour while A-C run: one short Chinese message in the owner's Lark group -- per phase done / left,
+        needs_review total, anything that needs the owner.  Read the counts with =kb_complete.py report= on hskb
+        origin, never by hand.  Stop when Phase Z passes.
+
+* Phase Z -- integrate (E2E): the reviewed bank [0/1]
+  :after: A,B,C
+  - [ ] Z.1 =kb_complete.py report= + =kb_audit.py --strict= on hskb origin; send the owner the before/after table
+        (needs_review by kind: 1019 at 89dace83 -> now) and the list of =key_wrong= items.
+    :test_tool: figure + key-differs + no-key = only items with a written reason; =kb_audit.py --strict= exit 0.
+
+* Main Loop
+  - (R) =kb_complete.py report= -> review kinds still open.
+  - (E) the owning phase's step on the open items.
+  - (P) re-run the report; spot-check by vision against the source page.
+  - (L) until each open item has a written reason.
+
+* References
+  - fix.archive/47 (the opus + neon pair), 78 (key-differs jitter), 79 (OCR needs_review rerun), 81 (sci9 vector
+    figures), 82 (official key errors, evidence rule).
+  - Plan 16 (=16.question.bank.completion.org.txt=) Phase F / Z: where the 2197 came from.
+  - (link "/workspace/study/bin/kb_verify.py" 1), (link "/workspace/study/bin/kb_keydiff_rerun.py" 1),
+    (link "/workspace/study/bin/kb_nokey_rerun.py" 1), (link "/workspace/study/bin/kb_complete.py" 1).
