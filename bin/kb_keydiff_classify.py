@@ -33,7 +33,7 @@ Return JSON {{"category": "...", "reason": "<one sentence>"}}.
 def one(i):
     d=items[i]; s=i.split('.')[0]; pas=kv.passages(s)
     q=kv.item_text(d,pas)[:5000]
-    r=kv.chat('gpt-6.1-sol',P.format(q=q,k=str(d.get('answer'))[:1500],a='\n'.join(ans.get(i,['(no answer)'])[:6])[:2500]),timeout=600,tries=3)
+    r=kv.chat(os.environ.get('KD_CLASSIFIER', 'claude-opus-5-5'),P.format(q=q,k=str(d.get('answer'))[:1500],a='\n'.join(ans.get(i,['(no answer)'])[:6])[:2500]),timeout=600,tries=3)
     return {'id':i,'type':d.get('type'),**{k:r.get(k) for k in ('category','reason','error')}}
 with ThreadPoolExecutor(12) as ex: out=list(ex.map(one,sorted(z)))
 json.dump(out,open(str(W / 'kd_class.json'),'w'),ensure_ascii=False,indent=0)
