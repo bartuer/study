@@ -232,6 +232,34 @@
     - :test_tool: =python3 bin/kb_complete.py report= exits 0 (every cell at goal); =python3 bin/kb.py check <subject>
       --sources --answers= 0 problems x6.
 
+* TODO Phase P -- pay by usage for the paid model services [0/3]
+  :USER_VERBATIM_2026-12-10T06:41:56Z: (translated from Chinese) "Add one item to study's REPL plan: pay by usage."
+  :USER_VERBATIM_2026-12-10T06:45:45Z: (translated from Chinese) "I meant 1." -- option 1 of c16_yiqine_1's 06:43Z
+    question: buy the model / TTS services pay-as-you-go (an item in plan 16), not charge students by usage.
+  :MEASURED 2026-12-10T06:50Z (c16_yiqine_3): three study scripts call Aliyun with the owner's key.
+    - =bin/tts.py --engine ali= (speech): tries =.api_key/ali_payg.md= first, then the Token Plan key
+      (fix.archive/54, =bin/aliyun_tts_payg.sh install|test|usage=).  No pay-as-you-go key is installed on c16
+      (=.api_key/= holds =ali.md= only), so speech still runs on the Token Plan and stops when its monthly quota does
+      (12-05: =429 Throttling.AllocationQuota=, reset 12-29).
+    - =bin/illus.py= (images, wan2.7-image / qwen-image) and =bin/kb_split.py= (bank chat calls) use only the Token
+      Plan host =token-plan.cn-beijing.maas.aliyuncs.com= with =.api_key/ali.md=; kb_split falls back to the fleet
+      lserver on =insufficient_quota=, illus has no fallback.
+    - Usage is counted only for speech (=aliyun_tts_payg.sh usage=, from =lab/tts/index.json=); images and chat calls
+      are not counted anywhere.
+  - [ ] P.1 (owner, ~5 min in a browser) enable pay-as-you-go in Bailian, top up, set a balance alert, create the key
+        -- the steps in fix.archive/54; then =bin/aliyun_tts_payg.sh install= on c16 (key never printed, 0600,
+        gitignored).
+    :interrupt: needs the owner's console and payment; workers do P.2 / P.3 without it and test against a missing key.
+  - [ ] P.2 one key reader for every Aliyun caller (tts, illus, kb_split): pay-as-you-go key + =dashscope.aliyuncs.com=
+        first, the Token Plan key + its host second, a clear one-line message when both are out (=Arrearage= / quota),
+        never a silent stop.
+  - [ ] P.3 a usage ledger: each paid call appends {ts, script, model, chars / tokens / images, est_cny} to
+        =lab/usage/aliyun.jsonl= (gitignored); =bin/aliyun_tts_payg.sh usage= reports per month x service with the
+        price table of fix.archive/54 (recheck prices in the console before a big run).
+    - :test_tool: with no pay-as-you-go key: =tts.py=, =illus.py=, =kb_split.py= each run one call on the Token Plan
+      and log one ledger row; =aliyun_tts_payg.sh usage= prints a month x service table.  After P.1: =aliyun_tts_payg.sh
+      test= PASS and the same three calls show =key=payg= in the ledger.
+
 * Main Loop
   - (R) =kb_complete.py report=: which cell is below goal.
   - (E) run the phase that owns it (steps / embed / cluster / verify); fix the seed or the reader, never the items'
