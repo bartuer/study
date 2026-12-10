@@ -25,6 +25,8 @@
 .opts button { font: inherit; text-align: left; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: .8rem; padding: .55rem .8rem; cursor: pointer; overflow-wrap: anywhere; }
 .opts button.yes { border-color: var(--ok); color: var(--ok); background: #2f9e4414; } .opts button.no { border-color: var(--bad); color: var(--bad); }
 .key { margin-top: .8rem; font-weight: 600; } .key .v { color: var(--accent); }
+/* owner 12-10 19:48Z: where we hold full evidence that the official key is wrong, say so in red */
+.kw { margin-top: .6rem; padding: .5rem .8rem; border-left: 4px solid #dc2626; background: #dc262612; color: #dc2626; } .kw b { font-weight: 700; } .kw .why { color: #b91c1c; font-size: .92em; }
 .sols { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .6rem; margin-top: .6rem; }
 .sol { border: 1px solid var(--line); border-radius: .8rem; padding: .5rem .7rem; font-size: .88rem; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; overflow-x: auto; }
 .sol .who { font-size: .68rem; color: var(--mute); display: block; margin-bottom: .2rem; white-space: normal; }
@@ -121,6 +123,7 @@ async function reveal(grade) {
   const it = state.item, sols = (it.solutions || []).filter(s => s.src === "official" || s.agrees !== false);
   const label = s => s.src === "official" ? "官方答案" : s.src === "book" ? "教材" : `AI 解法 · ${esc(s.method || s.model || "")}`;
   $("after").innerHTML = `<div class="key">答案：<span class="v">${rich(it.answer, it.figures)[0]}</span></div>`
+    + (it.key_wrong ? `<div class="kw"><b>⚠ 官方答案有误</b>：官方给的是 ${esc(it.key_wrong.official)}，正确答案是 ${rich(it.key_wrong.answer, it.figures)[0]}。<div class="why">${rich(it.key_wrong.why, it.figures)[0]}</div></div>` : "")
     + `<div class="sols">${sols.map(s => `<div class="sol"><span class="who">${label(s)}</span>${rich(s.text, it.figures)[0]}</div>`).join("")}</div>`
     + (grade ? `<div class="grade"><button class="lk ok" id="gOk" aria-label="我做对了"><i class="i i-check"></i></button>`
              + `<button class="lk bad" id="gBad" aria-label="我做错了"><i class="i i-x"></i></button></div>` : "");

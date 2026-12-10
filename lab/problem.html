@@ -34,7 +34,8 @@ table { border-collapse: collapse; margin: .5rem auto; } td, th { border: 1px so
 ul.ch { list-style: none; padding-left: 1em; margin: .3rem 0; } h2.sec { font-size: 1.15rem; margin: 1.2rem 0 .6rem; }
 button { font: inherit; padding: .4rem 1rem; border-radius: .6rem; margin-top: .4rem; }
 .sol { margin-top: .5rem; padding: .6rem .9rem; border-radius: .6rem; background: #16a34a14; border-left: 4px solid #16a34a; }
-.sol p { margin: .3rem 0; } .ans { font-weight: 600; } .clear { clear: both; } [hidden] { display: none !important; }
+.sol p { margin: .3rem 0; } .ans { font-weight: 600; }
+.kw { color: #dc2626; font-weight: 600; } .kw .why { font-weight: 400; }   /* owner 12-10 19:48Z: a proven-wrong official key is marked in red */ .clear { clear: both; } [hidden] { display: none !important; }
 #src { font-size: .8rem; opacity: .6; text-align: center; }
 #ansSheet, .printHead { display: none; }
 /* owner 13:25Z step 3: "a 打印 button that prints a clean, typeset PDF for paper".  Print = A4, black on white,
@@ -51,7 +52,7 @@ button { font: inherit; padding: .4rem 1rem; border-radius: .6rem; margin-top: .
   #src { opacity: 1; font-size: 8.5pt; color: #444; }
   body.withAns #ansSheet { display: block; break-before: page; } #ansSheet h2 { font-size: 13.5pt; text-align: center; margin: 0 0 4mm; }
   #ansSheet .sol { display: block !important; background: none; border-left: 1.2pt solid #000; padding: 1mm 0 1mm 4mm; margin: 0 0 6mm; break-inside: auto; }
-  #ansSheet .sol p { margin: 1mm 0; } #ansSheet .sol .q { font-weight: 700; }
+  #ansSheet .sol p { margin: 1mm 0; } .kw, .kw .why { color: #dc2626 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } #ansSheet .sol .q { font-weight: 700; }
   mjx-container[jax="SVG"] { color: #000; }
 }
 </style>
@@ -99,6 +100,7 @@ async function load() {
     const sol = el("div", p.choices ? "sol mc" : "sol"); sol.hidden = true;
     p.solution.forEach(s => sol.append(el("p", "", esc(s))));
     sol.append(el("p", "ans", "答案：" + esc(p.answer)));
+    if (p.key_wrong) sol.append(el("p", "kw", `⚠ 官方答案有误：官方给的是 ${esc(p.key_wrong.official)}，正确答案是 ${esc(p.key_wrong.answer)}。<br><span class="why">${esc(p.key_wrong.why)}</span>`));
     const b = el("button", "", "显示解答"); b.onclick = () => { sol.hidden = !sol.hidden; b.textContent = sol.hidden ? "显示解答" : "隐藏解答"; };
     box.append(b, sol); list.append(box);
   }

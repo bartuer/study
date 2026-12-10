@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 470" font-family="'Times New Roman','Microsoft YaHei',serif" font-size="17">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#000"/></marker></defs>
+<g fill="none" stroke="#000" stroke-width="1.5">
+<rect x="100" y="10" width="80" height="32" rx="16"/>
+<path d="M95 66H195L180 98H80Z"/>
+<rect x="85" y="122" width="110" height="32"/>
+<rect x="85" y="178" width="110" height="32"/>
+<rect x="85" y="234" width="110" height="32"/>
+<path d="M140 290L195 322L140 354L85 322Z"/>
+<path d="M95 378H195L180 410H80Z"/>
+<rect x="100" y="430" width="80" height="32" rx="16"/>
+<g marker-end="url(#a)"><path d="M140 42V66"/><path d="M140 98V122"/><path d="M140 154V178"/><path d="M140 210V234"/><path d="M140 266V290"/><path d="M140 354V378"/><path d="M140 410V430"/>
+<path d="M195 322H250V166H140"/></g></g>
+<g text-anchor="middle" dominant-baseline="middle">
+<text x="140" y="27">开始</text><text x="138" y="83">输入 <tspan font-style="italic">ε</tspan></text>
+<text x="140" y="139"><tspan font-style="italic">x</tspan>=1，<tspan font-style="italic">S</tspan>=0</text>
+<text x="140" y="195"><tspan font-style="italic">S</tspan>=<tspan font-style="italic">S</tspan>+<tspan font-style="italic">x</tspan></text>
+<text x="140" y="251"><tspan font-style="italic">x</tspan>=<tspan font-style="italic">x</tspan>/2</text>
+<text x="140" y="323"><tspan font-style="italic">x</tspan>&lt;<tspan font-style="italic">ε</tspan>?</text>
+<text x="138" y="395">输出 <tspan font-style="italic">S</tspan></text><text x="140" y="447">结束</text>
+<text x="222" y="312" font-size="15">否</text><text x="155" y="366" font-size="15">是</text></g></svg>
