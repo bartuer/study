@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1061" height="364" viewBox="0 0 1061 364" font-family="'Times New Roman','Microsoft YaHei',serif" font-size="27" fill="#000">
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5.8" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#000" stroke="#000" stroke-width="0.5"/>
+    </marker>
+  </defs>
+  <rect width="1061" height="364" fill="#fff"/>
+
+  <g fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M51.03,334.99 L882.96,332.99" marker-end="url(#arrow)"/>
+    <path d="M51.03,334.99 L51.99,6.01" marker-end="url(#arrow)"/>
+  </g>
+
+  <g text-anchor="middle" dominant-baseline="central">
+    <text x="30.03" y="173.99" transform="rotate(-90 30.03 173.99)">能量</text>
+    <text x="447.95" y="353.52">反应进程</text>
+    <text x="37.98" y="354.49" font-style="italic">0</text>
+  </g>
+
+  <g fill="none" stroke="#000" stroke-width="2.1" stroke-linejoin="round">
+    <path d="M51.03,237.98 H209.97"/>
+    <path d="M305.57,61.01 H390.02"/>
+    <path d="M420.05,163 H503.02"/>
+    <path d="M536.02,88.02 H668.96"/>
+    <path d="M536.02,131 H668.96"/>
+    <path d="M781,217.02 H868.96"/>
+    <path d="M781.96,308.02 H863.97"/>
+  </g>
+  <g fill="none" stroke="#000" stroke-width="2.1" stroke-dasharray="5 5">
+    <path d="M209.97,237.98 Q257.77,150.5 305.57,61.01"/>
+    <path d="M390.02,61.99 Q405.04,112.5 420.05,163"/>
+    <path d="M503.02,163 Q519.52,125.51 536.02,88.02"/>
+    <path d="M503.02,163 Q519.52,147 536.02,131"/>
+    <path d="M668.96,88.02 Q724.98,152.52 781,217.02"/>
+    <path d="M668.96,131 Q725.46,219.51 781.96,308.02"/>
+  </g>
+
+  <g text-anchor="middle" dominant-baseline="central">
+    <text x="146" y="220.98">反应物</text>
+    <text x="346.52" y="42.01">过渡态1</text>
+    <text x="461" y="143.02">中间体</text>
+    <text x="602.97" y="66">过渡态2-1</text>
+    <text x="600.95" y="112">过渡态2-2</text>
+    <text x="823.44" y="200.02">产物Ⅰ</text>
+    <text x="822.49" y="286">产物Ⅱ</text>
+  </g>
+
+  <!-- 反应物：苯与硝化试剂 -->
+  <g fill="none" stroke="#000" stroke-linejoin="round" stroke-linecap="round">
+    <path stroke-width="2.3" d="M75.01,270.02 L91.99,260.01 L108.96,270.02 L108.96,290 L91.99,298.99 L75.01,290 Z"/>
+    <path stroke-width="1.4" d="M79.04,272.02 L91.99,264.01 M105.04,273 L105.04,288 M79.04,288 L91.99,294.99"/>
+  </g>
+  <text x="113" y="283.01" dominant-baseline="central" font-size="27">+NO<tspan font-size="18" baseline-shift="sub">2</tspan><tspan font-size="18" baseline-shift="super">+</tspan><tspan baseline-shift="baseline">+HO</tspan><tspan font-size="18" baseline-shift="sub">3</tspan><tspan baseline-shift="baseline">SO</tspan><tspan font-size="18" baseline-shift="super">−</tspan></text>
+
+  <!-- 中间体 M -->
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="2" d="M402.01,212 L420.05,201 L437.03,212 L437.03,233 L420.05,243.99 L402.01,233 Z"/>
+    <path stroke-width="1.3" stroke-dasharray="2 2" d="M409.02,216 Q412,209 420.05,209.01 Q429,210 430.02,218 Q432,228 425.99,233 Q420.05,239 414.11,233 Q407,228 409.02,216 Z"/>
+    <path stroke-width="1.8" d="M402.01,212 L385.99,203.99 M402.01,212 L402.01,197 M420.05,201 L420.05,188.99 M437.03,212 L446.04,206 M437.03,233 L446.04,241 M420.05,243.99 L420.05,256 M402.01,233 L392.99,239.99"/>
+  </g>
+  <g text-anchor="middle" dominant-baseline="central">
+    <text x="420.05" y="225" font-size="22">+</text>
+    <text x="364.45" y="213.01" font-size="26">O<tspan font-size="17" baseline-shift="sub">2</tspan><tspan baseline-shift="baseline">N</tspan></text>
+    <text x="397.03" y="184">H</text>
+    <text x="420.05" y="180">H</text>
+    <text x="456.02" y="201.98">H</text>
+    <text x="454" y="252">H</text>
+    <text x="418.03" y="271">H</text>
+    <text x="381.96" y="247.01">H</text>
+    <text x="416.97" y="300.01" font-style="italic">M</text>
+  </g>
+  <text x="470.98" y="216" dominant-baseline="central" font-size="27">+HO<tspan font-size="18" baseline-shift="sub">3</tspan><tspan baseline-shift="baseline">SO</tspan><tspan font-size="18" baseline-shift="super">−</tspan></text>
+
+  <!-- 产物Ⅰ的结构 X -->
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="2.1" d="M983.02,160.01 L1000,150.99 L1016.97,160.99 L1016.97,182 L1000,192.01 L983.02,182 Z"/>
+    <path stroke-width="1.5" d="M1000.95,156.01 L1013.04,163 M1013.04,179.02 L1000,186.99"/>
+    <path stroke-width="1.8" d="M983.02,160.01 L983.02,145.02 M983.02,160.01 L969.01,152.01 M983.02,182 L969.01,192.99 M983.02,182 L983.02,201"/>
+  </g>
+  <g text-anchor="middle" dominant-baseline="central">
+    <text x="983.02" y="135.99">H</text>
+    <text x="945.99" y="152.01" font-size="26">O<tspan font-size="17" baseline-shift="sub">2</tspan><tspan baseline-shift="baseline">N</tspan></text>
+    <text x="927.95" y="201" font-size="26">HO<tspan font-size="17" baseline-shift="sub">3</tspan><tspan baseline-shift="baseline">SO</tspan></text>
+    <text x="983.02" y="217.02">H</text>
+    <text x="983.02" y="243.99" font-style="italic">X</text>
+  </g>
+
+  <!-- 产物Ⅱ的结构 Y -->
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="2.2" d="M931.98,281.01 L948.96,272.02 L966.99,281.99 L966.99,302.01 L949.91,311.98 L931.98,302.01 Z"/>
+    <path stroke-width="1.4" d="M936.97,283.01 L948.96,275.98 M962.96,283.99 L962.96,298.99 M936.97,300.01 L949.91,308.02"/>
+    <path stroke-width="1.9" d="M931.98,281.01 L917.98,273"/>
+  </g>
+  <g dominant-baseline="central">
+    <text x="898.99" y="269" text-anchor="middle" font-size="26">O<tspan font-size="17" baseline-shift="sub">2</tspan><tspan baseline-shift="baseline">N</tspan></text>
+    <text x="972.94" y="290" font-size="26">+H<tspan font-size="17" baseline-shift="sub">2</tspan><tspan baseline-shift="baseline">SO</tspan><tspan font-size="17" baseline-shift="sub">4</tspan></text>
+    <text x="948.96" y="334.01" text-anchor="middle" font-style="italic">Y</text>
+  </g>
+</svg>

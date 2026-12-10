@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="483" viewBox="0 0 600 483" font-family="'Times New Roman','Microsoft YaHei',serif" font-size="22" fill="#000">
+  <rect width="600" height="483" fill="#fff"/>
+
+  <defs>
+    <g id="circle" stroke="#000" stroke-width="1" fill="#000">
+      <circle r="4.5"/>
+    </g>
+    <g id="triangle" stroke="#000" stroke-width="2" fill="#fff" stroke-linejoin="miter">
+      <path d="M 0,-6 L 6,5 L -6,5 Z"/>
+    </g>
+    <g id="square" stroke="#000" stroke-width="1" fill="#000">
+      <rect x="-5.5" y="-5.5" width="11" height="11"/>
+    </g>
+  </defs>
+
+  <!-- 坐标轴及朝内刻度 -->
+  <g fill="none" stroke="#000" stroke-width="2">
+    <path d="M 112,20 L 112,416 L 512,416"/>
+    <path d="M 212,416 v -6.5 M 312,416 v -6.5 M 412,416 v -6.5 M 512,416 v -6.5"/>
+    <path d="M 112,317 h 8 M 112,218 h 8 M 112,119 h 8 M 112,20 h 8"/>
+  </g>
+
+  <g text-anchor="middle" dominant-baseline="middle">
+    <text x="96" y="441">0</text>
+    <text x="212" y="441">10</text>
+    <text x="312" y="441">20</text>
+    <text x="412" y="441">30</text>
+    <text x="512" y="441">40</text>
+    <text x="87" y="317">10</text>
+    <text x="87" y="218">20</text>
+    <text x="87" y="119">30</text>
+    <text x="87" y="20">40</text>
+    <text x="352" y="473">叶片温度（℃）</text>
+    <text transform="translate(33,213) rotate(-90)">光合速率（CO₂ μmol·m⁻²·s⁻¹）</text>
+  </g>
+
+  <!-- 平滑拟合曲线，与实验点分别绘制 -->
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="2.8" d="M 212,297.2 C 245,264.5 279,229.9 312,199.19 C 345,169.5 379,143.8 412,123.95 C 430,111.7 447,101.4 462,92.27"/>
+    <path stroke-width="2.6" d="M 212,303.14 C 245,274.5 278,249.6 312,233.84 C 346,216.9 379,211.5 412,212.06 C 431,212.2 448,215.3 462,219.98"/>
+    <path stroke-width="2.8" d="M 212,330.86 C 245,321.8 279,317.1 312,315.02 C 345,312.4 379,312.5 412,317 C 431,319.2 448,323.0 462,326.9"/>
+  </g>
+
+  <!-- 1000 μL·L⁻¹ CO₂：实心圆 -->
+  <g>
+    <use href="#circle" x="212" y="294.23"/>
+    <use href="#circle" x="262" y="246.71"/>
+    <use href="#circle" x="312" y="199.19"/>
+    <use href="#circle" x="362" y="164.54"/>
+    <use href="#circle" x="412" y="120.98"/>
+    <use href="#circle" x="464" y="81.38"/>
+  </g>
+
+  <!-- 370 μL·L⁻¹ CO₂：空心三角形 -->
+  <g>
+    <use href="#triangle" x="212" y="303.14"/>
+    <use href="#triangle" x="262" y="263.54"/>
+    <use href="#triangle" x="312" y="228.89"/>
+    <use href="#triangle" x="362" y="217.01"/>
+    <use href="#triangle" x="412" y="208.1"/>
+    <use href="#triangle" x="462" y="222.95"/>
+  </g>
+
+  <!-- 200 μL·L⁻¹ CO₂：实心方块，包含 30 ℃ 数据点 -->
+  <g>
+    <use href="#square" x="212" y="330.86"/>
+    <use href="#square" x="262" y="317"/>
+    <use href="#square" x="312" y="317"/>
+    <use href="#square" x="362" y="309.08"/>
+    <use href="#square" x="412" y="313.04"/>
+    <use href="#square" x="462" y="325.91"/>
+  </g>
+
+  <g font-size="24" text-anchor="end" dominant-baseline="middle">
+    <text x="593" y="50">1000 μL·L⁻¹ CO₂</text>
+    <text x="593" y="180">370 μL·L⁻¹ CO₂</text>
+    <text x="593" y="281">200 μL·L⁻¹ CO₂</text>
+  </g>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="401" viewBox="0 0 600 401" font-family="'Times New Roman','Microsoft YaHei',serif" font-size="22" fill="#000" stroke="#000">
+  <rect width="600" height="401" fill="#fff" stroke="none"/>
+  <defs>
+    <rect id="solid-square" x="-3.6" y="-3.6" width="7.2" height="7.2" fill="#000" stroke-width="1"/>
+    <rect id="open-square" x="-3.6" y="-3.6" width="7.2" height="7.2" fill="#fff" stroke-width="1.8"/>
+    <circle id="open-circle" r="4.45" fill="#fff" stroke-width="1.9"/>
+  </defs>
+
+  <g fill="none" stroke-width="1.8">
+    <path d="M160.44 359.94 V15"/>
+    <path d="M160.44 359.94 H585.5"/>
+  </g>
+  <g fill="#000" stroke="none">
+    <path d="M160.44 5.85 L155.34 23.46 L160.44 19.81 L165.54 23.46 Z"/>
+    <path d="M593.4 359.94 L578.04 354.8 L581.7 359.94 L578.04 365.07 Z"/>
+  </g>
+
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M160.44 241.92
+             Q189 209.3 217.56 176.68
+             Q246.15 155.79 274.74 134.90
+             Q331.89 115.83 389.04 96.76
+             Q445.8 89.44 502.56 82.12"
+          stroke-width="2.2"/>
+    <path d="M160.44 241.92
+             Q189 239 217.56 236.07
+             Q246.15 232.04 274.74 228.01
+             Q331.89 223.96 389.04 219.91
+             Q445.8 219.91 502.56 219.91"
+          stroke-width="2"/>
+    <path d="M160.44 359.94
+             Q189 334.66 217.56 309.37
+             Q246.15 288.10 274.74 266.83
+             Q331.89 251.81 389.04 236.79
+             Q445.8 224.32 502.56 211.85"
+          stroke-width="2.05"/>
+  </g>
+
+  <g>
+    <circle cx="160.44" cy="241.92" r="4.8" fill="#000" stroke-width="1"/>
+    <use href="#solid-square" x="217.56" y="176.68"/>
+    <use href="#solid-square" x="274.74" y="134.90"/>
+    <use href="#solid-square" x="389.04" y="96.76"/>
+    <use href="#solid-square" x="502.56" y="82.12"/>
+
+    <use href="#open-circle" x="217.56" y="236.07"/>
+    <use href="#open-circle" x="274.74" y="228.01"/>
+    <use href="#open-circle" x="389.04" y="219.91"/>
+    <use href="#open-circle" x="502.56" y="219.91"/>
+
+    <use href="#open-square" x="160.44" y="359.94"/>
+    <use href="#open-square" x="217.56" y="309.37"/>
+    <use href="#open-square" x="274.74" y="266.83"/>
+    <use href="#open-square" x="389.04" y="236.79"/>
+    <use href="#open-square" x="502.56" y="211.85"/>
+  </g>
+
+  <g stroke="none" text-anchor="middle" dominant-baseline="central">
+    <text x="146.16" y="374.61" font-size="25" font-style="italic">O</text>
+    <text x="376.2" y="385.60">CO₂ 浓度</text>
+    <text transform="translate(135.9 89.42) rotate(-90)">浓度</text>
+    <text x="356.4" y="137.82">C₃H₆</text>
+    <text x="309.18" y="208.92">H₂</text>
+    <text x="261.18" y="313.38" font-size="24">CO</text>
+  </g>
+</svg>

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="687" height="353" viewBox="0 0 687 353" font-family="'Times New Roman','Microsoft YaHei',serif" fill="#000" stroke="#000">
+  <defs>
+    <radialGradient id="anionFill" cx="40%" cy="35%" r="66%">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".35" stop-color="#eee"/>
+      <stop offset=".65" stop-color="#888"/>
+      <stop offset=".88" stop-color="#333"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <radialGradient id="cationFill" cx="35%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".55" stop-color="#fff"/>
+      <stop offset="1" stop-color="#ccc"/>
+    </radialGradient>
+    <radialGradient id="solidFill" cx="40%" cy="36%" r="64%">
+      <stop offset="0" stop-color="#777"/>
+      <stop offset=".4" stop-color="#333"/>
+      <stop offset=".8" stop-color="#080808"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <g id="anion">
+      <circle r="14" fill="url(#anionFill)" stroke-width="1.7"/>
+      <ellipse cx="-1" cy="-2" rx="10.5" ry="3.1" fill="#fff" fill-opacity=".7" stroke="none"/>
+      <path d="M-5.3 0H5.3" fill="none" stroke-width="1.7" stroke-linecap="round"/>
+    </g>
+    <g id="solidAnion">
+      <circle r="14.5" fill="url(#solidFill)" stroke-width="1.7"/>
+      <ellipse cx="-1" cy="-2.6" rx="10" ry="2.8" fill="#fff" fill-opacity=".42" stroke="none"/>
+      <path d="M-5.5 0H5.5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
+    </g>
+    <g id="cation">
+      <circle r="6.5" fill="url(#cationFill)" stroke-width=".55" stroke-opacity=".4"/>
+      <path d="M-3.1 0H3.1M0-3.1V3.1" fill="none" stroke-width="1"/>
+    </g>
+    <g id="solidCation">
+      <circle r="9" fill="url(#cationFill)" stroke-width=".65" stroke-opacity=".4"/>
+      <path d="M-4 0H4M0-4V4" fill="none" stroke-width="1.1"/>
+    </g>
+    <g id="water" fill="none" stroke-width=".65" stroke-opacity=".55">
+      <ellipse rx="2.7" ry="3.3"/>
+      <ellipse cx="-3.6" cy="3" rx="1.25" ry="1.45"/>
+      <ellipse cx="3.7" cy="2.8" rx="1.25" ry="1.45"/>
+    </g>
+  </defs>
+
+  <g fill="none" stroke-linecap="butt" stroke-linejoin="round">
+    <path d="M42.25 214.45L187.4 70.7" stroke-width="2.06"/>
+    <path d="M402.93 54.01L545.2 180.8" stroke-width="1.4"/>
+    <path d="M114.04 274.28L428.9 268.45" stroke-width="2.06"/>
+  </g>
+  <g stroke="none">
+    <path d="M193.39 64.60L183.09 71.48L185.83 77.84Z"/>
+    <path d="M551.32 186.21L539.64 180.21L546.51 174.21Z"/>
+    <path d="M437.96 268.10L425.60 265.28L425.94 271.28Z"/>
+  </g>
+
+  <g stroke="none" font-size="22">
+    <text transform="translate(47.75 186.38) rotate(-44)" font-size="22.33"><tspan font-style="italic">ΔH</tspan><tspan baseline-shift="sub" font-size="15">1</tspan><tspan> = </tspan><tspan font-style="italic">a</tspan><tspan> kJ·mol</tspan><tspan baseline-shift="super" font-size="15">−1</tspan></text>
+    <text transform="translate(434.18 55.77) rotate(42)" font-size="21.64"><tspan font-style="italic">ΔH</tspan><tspan baseline-shift="sub" font-size="14.5">2</tspan><tspan> = </tspan><tspan font-style="italic">b</tspan><tspan> kJ·mol</tspan><tspan baseline-shift="super" font-size="14.5">−1</tspan></text>
+    <text transform="translate(419.76 105.90) rotate(42)" font-size="20.95">+ H<tspan baseline-shift="sub" font-size="14">2</tspan>O(l)</text>
+    <text transform="translate(189.27 257.69) rotate(-1)" font-size="23.01"><tspan font-style="italic">ΔH</tspan><tspan baseline-shift="sub" font-size="15.5">3</tspan><tspan> = +4 kJ·mol</tspan><tspan baseline-shift="super" font-size="15.5">−1</tspan></text>
+    <text x="223.62" y="309.23" font-size="22.33">+ H<tspan baseline-shift="sub" font-size="15">2</tspan>O(l)</text>
+    <text x="14.43" y="327.58" font-size="23.01">NaCl(s)</text>
+    <text x="214.00" y="106.78" font-size="21.98">Na<tspan baseline-shift="super" font-size="14.5">+</tspan>(g)、Cl<tspan baseline-shift="super" font-size="14.5">−</tspan>(g)</text>
+    <text x="473.00" y="347.18" font-size="21.98">Na<tspan baseline-shift="super" font-size="14.5">+</tspan>(aq)、Cl<tspan baseline-shift="super" font-size="14.5">−</tspan>(aq)</text>
+  </g>
+
+  <g>
+    <use href="#solidAnion" transform="translate(26.45 251.34)"/>
+    <use href="#solidCation" transform="translate(50.84 251.34)"/>
+    <use href="#solidAnion" transform="translate(75.57 251.34)"/>
+    <use href="#solidCation" transform="translate(25.08 282.05)"/>
+    <use href="#solidAnion" transform="translate(49.81 282.05)"/>
+    <use href="#solidCation" transform="translate(74.54 282.05)"/>
+  </g>
+
+  <g>
+    <use href="#anion" transform="translate(241.48 29.30) scale(.981 .996)"/>
+    <use href="#anion" transform="translate(287.51 55.42) scale(.981 .996)"/>
+    <use href="#anion" transform="translate(331.82 43.07) scale(.981 .996)"/>
+    <use href="#cation" transform="translate(245.60 64.25)"/>
+    <use href="#cation" transform="translate(298.85 13.77)"/>
+    <use href="#cation" transform="translate(351.74 8.83) scale(.898)"/>
+  </g>
+
+  <g>
+    <use href="#water" transform="translate(470.60 221.33) rotate(15)"/>
+    <use href="#water" transform="translate(489.49 230.51) rotate(135)"/>
+    <use href="#water" transform="translate(452.73 240.39) rotate(70)"/>
+    <use href="#water" transform="translate(463.38 257.34) rotate(215)"/>
+    <use href="#water" transform="translate(485.02 253.10) rotate(15)"/>
+    <use href="#water" transform="translate(485.02 279.22) rotate(150)"/>
+    <use href="#water" transform="translate(508.38 267.22) rotate(190)"/>
+    <use href="#water" transform="translate(524.18 272.87) rotate(235)"/>
+    <use href="#water" transform="translate(538.26 293.87) rotate(80)"/>
+    <use href="#water" transform="translate(532.08 304.64) rotate(40)"/>
+    <use href="#water" transform="translate(512.16 319.47) rotate(10)"/>
+    <use href="#water" transform="translate(485.37 307.11) rotate(110)"/>
+    <use href="#water" transform="translate(523.84 218.51) rotate(50)"/>
+    <use href="#water" transform="translate(544.10 204.03) rotate(215)"/>
+    <use href="#water" transform="translate(566.43 212.15) rotate(225)"/>
+    <use href="#water" transform="translate(573.30 234.75) rotate(70)"/>
+    <use href="#water" transform="translate(548.91 253.10) rotate(10)"/>
+    <use href="#water" transform="translate(528.30 247.10) rotate(115)"/>
+    <use href="#water" transform="translate(597.00 216.39) rotate(220)"/>
+    <use href="#water" transform="translate(613.49 197.68) rotate(180)"/>
+    <use href="#water" transform="translate(632.04 209.33) rotate(125)"/>
+    <use href="#water" transform="translate(623.11 230.86) rotate(20)"/>
+    <use href="#water" transform="translate(605.93 234.75) rotate(330)"/>
+    <use href="#water" transform="translate(583.95 267.93) rotate(170)"/>
+    <use href="#water" transform="translate(605.25 278.52) rotate(245)"/>
+    <use href="#water" transform="translate(597.69 299.70) rotate(20)"/>
+    <use href="#water" transform="translate(566.78 303.23) rotate(105)"/>
+    <use href="#water" transform="translate(561.28 283.81) rotate(200)"/>
+    <use href="#water" transform="translate(636.16 256.63) rotate(145)"/>
+    <use href="#water" transform="translate(657.45 248.87) rotate(195)"/>
+    <use href="#water" transform="translate(675.66 267.22) rotate(250)"/>
+    <use href="#water" transform="translate(671.89 290.87) rotate(45)"/>
+    <use href="#water" transform="translate(648.53 301.11) rotate(10)"/>
+    <use href="#water" transform="translate(627.23 286.28) rotate(100)"/>
+  </g>
+
+  <g>
+    <use href="#anion" transform="translate(548.57 229.10) scale(1.031 1.059)"/>
+    <use href="#anion" transform="translate(509.07 293.34) scale(1.031 1.059)"/>
+    <use href="#anion" transform="translate(650.25 274.99) scale(1.055 1.072)"/>
+    <use href="#cation" transform="translate(471.97 241.10) scale(.85)" opacity=".7"/>
+    <use href="#cation" transform="translate(589.10 217.45) scale(.85)" opacity=".7"/>
+    <use href="#cation" transform="translate(575.02 286.28) scale(.85)" opacity=".7"/>
+  </g>
+</svg>

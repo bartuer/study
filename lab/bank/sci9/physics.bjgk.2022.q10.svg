@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="582" viewBox="0 0 600 582" font-family="'Times New Roman','Microsoft YaHei',serif" font-size="22" fill="#000">
+  <rect width="600" height="582" fill="#fff"/>
+
+  <!-- 辅助虚线 -->
+  <g fill="none" stroke="#000" stroke-width="2.5" stroke-dasharray="17 15">
+    <path d="M 60.55,130.28 H 478.90"/>
+    <path d="M 200,515.60 V 322.94"/>
+    <path d="M 478.90,515.60 V 130.28"/>
+  </g>
+
+  <!-- 四段位置—时间实线；各段均为直线关系 -->
+  <g fill="none" stroke="#000" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="round">
+    <path d="M 60.55,515.60 Q 130.275,419.27 200,322.94"/>
+    <path d="M 60.55,322.94 Q 130.275,322.94 200,322.94"/>
+    <path d="M 200,322.94 Q 339.45,226.61 478.90,130.28"/>
+    <path d="M 200,322.94 Q 339.45,419.27 478.90,515.60"/>
+  </g>
+
+  <!-- 坐标轴 -->
+  <g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="butt">
+    <path d="M 60.55,515.60 H 559"/>
+    <path d="M 60.55,515.60 V 43"/>
+    <path d="M 339.45,515.60 V 507.41" stroke-width="2"/>
+  </g>
+  <g fill="#000" stroke="#000" stroke-width="1" stroke-linejoin="round">
+    <path d="M 577,515.60 L 555,508.70 L 555,522.50 Z"/>
+    <path d="M 60.55,18.50 L 53.20,45.50 L 67.90,45.50 Z"/>
+  </g>
+
+  <!-- 坐标数值 -->
+  <g text-anchor="middle" dominant-baseline="central">
+    <text x="35.45" y="550.28">0</text>
+    <text x="200" y="550.28">1</text>
+    <text x="339.45" y="550.28">2</text>
+    <text x="478.90" y="550.28">3</text>
+    <text x="33.45" y="329.20">4</text>
+    <text x="33.45" y="130.28">8</text>
+  </g>
+
+  <!-- 轴名：变量斜体，单位正体 -->
+  <g text-anchor="middle" dominant-baseline="central">
+    <text x="565.36" y="548.83"><tspan font-style="italic">t</tspan><tspan>/s</tspan></text>
+    <text x="124.70" y="38.28"><tspan font-style="italic">x</tspan><tspan>/m</tspan></text>
+  </g>
+
+  <!-- 质量标签 -->
+  <g text-anchor="middle">
+    <text x="137.25" y="479"><tspan font-style="italic">m</tspan><tspan font-size="15" baseline-shift="sub">1</tspan></text>
+    <text x="140.04" y="294"><tspan font-style="italic">m</tspan><tspan font-size="15" baseline-shift="sub">2</tspan></text>
+    <text x="384.07" y="251"><tspan font-style="italic">m</tspan><tspan font-size="15" baseline-shift="sub">2</tspan></text>
+    <text x="384.07" y="415"><tspan font-style="italic">m</tspan><tspan font-size="15" baseline-shift="sub">1</tspan></text>
+  </g>
+</svg>

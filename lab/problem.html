@@ -29,6 +29,9 @@ h1 { font-size: 1.35rem; text-align: center; margin: .3rem 0 1rem; }
 ol.parts { margin: .3rem 0; padding-left: 2.2em; } ol.parts li::marker { content: "(" counter(list-item) ") "; }
 table { border-collapse: collapse; margin: .5rem auto; } td, th { border: 1px solid #8888; padding: .2rem .7rem; text-align: center; font-weight: 400; }
 .fig { float: right; width: 13rem; margin: 0 0 .5rem 1rem; }
+.vfig { display: block; width: min(100%, 26rem); margin: .6rem auto; } .vfig svg { width: 100%; height: auto; display: block; }
+.vfig svg { background: #fff; border-radius: .3rem; }
+ul.ch { list-style: none; padding-left: 1em; margin: .3rem 0; } h2.sec { font-size: 1.15rem; margin: 1.2rem 0 .6rem; }
 button { font: inherit; padding: .4rem 1rem; border-radius: .6rem; margin-top: .4rem; }
 .sol { margin-top: .5rem; padding: .6rem .9rem; border-radius: .6rem; background: #16a34a14; border-left: 4px solid #16a34a; }
 .sol p { margin: .3rem 0; } .ans { font-weight: 600; } .clear { clear: both; } [hidden] { display: none !important; }
@@ -43,7 +46,8 @@ button { font: inherit; padding: .4rem 1rem; border-radius: .6rem; margin-top: .
   button, .row, #all, .tag { display: none !important; }
   h1 { font-size: 15pt; margin: 0 0 2mm; } .printHead { display: flex; justify-content: space-between; font-size: 10.5pt; margin-bottom: 5mm; border-bottom: .6pt solid #000; padding-bottom: 2mm; }
   .p { border-bottom: none; margin-bottom: 7mm; break-inside: auto; } .p > div:first-of-type, ol.parts li, table, .fig { break-inside: avoid; }
-  .p .sol { display: none !important; } td, th { border-color: #000; } .fig { width: 46mm; }
+  .p .sol { display: none !important; } td, th { border-color: #000; } .fig { width: 46mm; } .vfig { width: 105mm; margin: 2mm auto; break-inside: avoid; } h2.sec { font-size: 13pt; margin: 3mm 0 2mm; break-after: avoid; }
+  .p.mc, #ansSheet .sol.mc { break-inside: avoid; } .vfig.wide { width: 150mm; }
   #src { opacity: 1; font-size: 8.5pt; color: #444; }
   body.withAns #ansSheet { display: block; break-before: page; } #ansSheet h2 { font-size: 13.5pt; text-align: center; margin: 0 0 4mm; }
   #ansSheet .sol { display: block !important; background: none; border-left: 1.2pt solid #000; padding: 1mm 0 1mm 4mm; margin: 0 0 6mm; break-inside: auto; }
@@ -80,15 +84,19 @@ async function load() {
   document.getElementById("src").textContent = "来源：" + bank.source;
   const list = document.getElementById("list");
   for (const p of bank.problems) {
-    const box = el("div", "p");
+    if (p.section) list.append(el("h2", "sec", esc(p.section)));
+    const box = el("div", p.choices ? "p mc" : "p");   // a choice question (stem+figure+A-D) is short: never split it across pages
     if (p.figure && FIG[p.figure]) box.insertAdjacentHTML("beforeend", FIG[p.figure]);
-    box.append(el("div", "", `<span class="no">${esc(p.no)}</span>${esc(p.stem)}<span class="tag">${esc(p.topic || "")}</span>`));
+    box.append(el("div", "", `<span class="no">${esc(p.no)}</span>${esc(p.stem).replace(/\n/g, "<br>")}<span class="tag">${esc(p.topic || "")}</span>`));
+    // p.svg: a vector redraw of the paper's figure (bank/<id>/*.svg, ours -- not a crop of the scan), inlined so print stays vector
+    if (p.svg) box.append(el("div", p.figw === "wide" ? "vfig wide" : "vfig", await (await fetch(p.svg)).text()));
+    if (p.choices) { const ul = el("ul", "ch"); p.choices.forEach(c => ul.append(el("li", "", esc(c)))); box.append(ul); }
     if (p.table) { const t = el("table");
       t.append(el("tr", "", p.table.head.map(h => `<th>${esc(h)}</th>`).join("")));
       p.table.rows.forEach(r => t.append(el("tr", "", r.map(c => `<td>${esc(c)}</td>`).join("")))); box.append(t); }
-    const ol = el("ol", "parts"); p.parts.forEach(q => ol.append(el("li", "", esc(q)))); box.append(ol);
+    if (p.parts && p.parts.length) { const ol = el("ol", "parts"); p.parts.forEach(q => ol.append(el("li", "", esc(q)))); box.append(ol); }
     box.append(el("div", "clear"));
-    const sol = el("div", "sol"); sol.hidden = true;
+    const sol = el("div", p.choices ? "sol mc" : "sol"); sol.hidden = true;
     p.solution.forEach(s => sol.append(el("p", "", esc(s))));
     sol.append(el("p", "ans", "答案：" + esc(p.answer)));
     const b = el("button", "", "显示解答"); b.onclick = () => { sol.hidden = !sol.hidden; b.textContent = sol.hidden ? "显示解答" : "隐藏解答"; };
@@ -99,6 +107,10 @@ async function load() {
   bank.problems.forEach((p, i) => { const s = list.querySelectorAll(".sol")[i].cloneNode(true); s.hidden = false;
     s.prepend(el("p", "q", esc(p.no) + "解答")); sheet.append(s); });
   await MathJax.typesetPromise([list, sheet]);   // typeset hidden solutions too, so showing them is instant
+  // MathJax 3 SVG has no automatic line breaking: a formula running past the right edge (a long equation on a phone) scrolls by
+  // itself instead of widening the whole page.  Only such formulas are touched, so normal inline math keeps its baseline.
+  list.querySelectorAll("mjx-container").forEach(m => { if (m.getBoundingClientRect().right > m.parentElement.getBoundingClientRect().right + 1)
+    Object.assign(m.style, { display: "inline-block", maxWidth: "100%", overflowX: "auto", overflowY: "hidden", verticalAlign: "middle" }); });
   const pdf = n => `bank/${id}${n}.pdf`;
   for (const [f, label] of [["", "下载 PDF（题目）"], ["-ans", "下载 PDF（含解答）"]])
     fetch(pdf(f), { method: "HEAD" }).then(r => { if (r.ok) document.getElementById("pdfLinks").insertAdjacentHTML("beforeend", ` <a href="${pdf(f)}" target="_blank">${label}</a> `); }).catch(() => {});

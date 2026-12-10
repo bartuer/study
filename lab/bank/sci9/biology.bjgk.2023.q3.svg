@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="470" viewBox="0 0 694 544" font-family="'Times New Roman','Microsoft YaHei',serif" fill="#000" stroke="#000">
+  <defs>
+    <marker id="axisArrow" markerWidth="14" markerHeight="12" refX="13" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L14 6 L0 12 L3 6 Z" stroke="none"/>
+    </marker>
+    <marker id="pointArrow" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L14 5 L0 10 L3 5 Z" stroke="none"/>
+    </marker>
+  </defs>
+
+  <rect width="694" height="544" fill="#fff" stroke="none"/>
+
+  <g fill="none" stroke-width="2.2">
+    <path d="M100 468 H692" marker-end="url(#axisArrow)"/>
+    <path d="M100 468 V8" marker-end="url(#axisArrow)"/>
+  </g>
+
+  <path d="M100 394 H674" fill="none" stroke-width="1.7" stroke-dasharray="6 6"/>
+
+  <g fill="none" stroke-width="2.4">
+    <path d="M100 468 V458.5 M215 468 V458.5 M349 468 V458.5 M482 468 V458.5 M616 468 V458.5"/>
+    <path d="M100 468 H109.2 M100 394 H109.2 M100 321 H109.2 M100 248 H109.2 M100 175 H109.2 M100 102 H109.2 M100 29 H109.2"/>
+  </g>
+
+  <g stroke="none" font-size="26" text-anchor="middle">
+    <text x="100" y="500">0</text>
+    <text x="215" y="500">10</text>
+    <text x="349" y="500">20</text>
+    <text x="482" y="500">30</text>
+    <text x="616" y="500">40</text>
+  </g>
+
+  <g stroke="none" font-size="26" text-anchor="end" dominant-baseline="central">
+    <text x="90" y="468">-10</text>
+    <text x="90" y="394">0</text>
+    <text x="90" y="321">10</text>
+    <text x="90" y="248">20</text>
+    <text x="90" y="175">30</text>
+    <text x="90" y="102">40</text>
+    <text x="90" y="29">50</text>
+  </g>
+
+  <g stroke="none" text-anchor="middle">
+    <text x="389" y="532" font-size="28">叶温（℃）</text>
+    <text transform="translate(30 248) rotate(-90)" font-size="27">CO<tspan baseline-shift="sub" font-size="18">2</tspan><tspan baseline-shift="baseline">吸收速率（μmol·m</tspan><tspan baseline-shift="super" font-size="18">−2</tspan><tspan baseline-shift="baseline">·s</tspan><tspan baseline-shift="super" font-size="18">−1</tspan><tspan baseline-shift="baseline">）</tspan></text>
+  </g>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="2.3" d="M124.96 345.02
+      C150 341.2 175 336.5 200.05 329.98
+      C225 323.4 250 315.9 274.63 306.04
+      C300 296.2 326 284.9 349 270.99
+      C372 257.1 395 238.7 414.04 220.99
+      C429 205.5 442 183.5 458.99 152.01
+      C470 132 479 115 486.02 96.01
+      C490 85 492 79 495.94 71.997
+      C499 65.5 504 59.2 508 56.01
+      C513 50 518 44.6 523 41.99
+      C528 38.6 533 36.3 538.01 37.03
+      C542 36.7 546 37 549 37.98
+      C554 39 558 42.4 561.06 44.99
+      C566 49 569 53 572.05 57.98
+      C576 64 579 70 581.96 76.01
+      C586 85 588 95 590 104.99
+      C593 116 595 127 596.97 139.01
+      C599 151 602 165 603.94 179.02
+      C607 195 609 211 609.97 225.01
+      C612 241 613 257 613.99 269.97
+      C615.5 287 616 305 616 321
+      C616 337 616 350 616 361
+      C616 373 616.3 384 616.54 394
+      C616.7 405 616.8 416 616.94 426.41
+      C617.2 437 617.6 449 618.01 457.86"/>
+    <path stroke-width="2.2" d="M124.96 355.02
+      C150 355.02 175 354.8 200.05 355.53
+      C225 355.9 250 356.6 274.63 358.52
+      C300 360 325 362.8 349 365.97
+      C374 369.3 399 374.1 424.01 379.47
+      C440 383 455 387 468.97 391.01
+      C474 392.5 478 393.5 482 394.52
+      C495 398.1 508 404 516.97 409.17
+      C528 415 539 421 549 426.41"/>
+  </g>
+
+  <g fill="none" stroke-width="2">
+    <path d="M420.95 90.03 L476.02 135"/>
+    <path d="M447.02 325.01 L419.02 375.97"/>
+  </g>
+
+  <g stroke="none" font-size="30" text-anchor="middle" dominant-baseline="central">
+    <text x="388.9" y="72.07">高光强</text>
+    <text x="449.02" y="306.04">低光强</text>
+  </g>
+
+  <g fill="none" marker-end="url(#pointArrow)">
+    <path d="M549 93.97 V46.01" stroke-width="3"/>
+    <path d="M455 425.97 L486.96 392.03" stroke-width="2"/>
+    <path d="M594.02 425.01 L615.06 403.03" stroke-width="2"/>
+  </g>
+
+  <g stroke="none" text-anchor="middle" dominant-baseline="central" font-style="italic">
+    <text x="546.05" y="120.98" font-size="42">M</text>
+    <text x="426.94" y="417.98" font-size="30">CP</text>
+    <text x="575.93" y="446.98" font-size="30">CP</text>
+  </g>
+</svg>

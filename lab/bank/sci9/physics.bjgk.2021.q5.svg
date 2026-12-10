@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="273" viewBox="0 0 600 273" font-family="'Times New Roman','Microsoft YaHei',serif" font-size="22" fill="#000">
+  <rect width="600" height="273" fill="#fff"/>
+
+  <g fill="none" stroke="#000" stroke-width="1.3" stroke-dasharray="7 8">
+    <path d="M78 80H422"/>
+    <path d="M422 165V80"/>
+    <path d="M78 250H250"/>
+  </g>
+
+  <g fill="none" stroke="#000" stroke-width="2.2">
+    <path d="M39 165H580"/>
+    <path d="M78 267V21"/>
+  </g>
+  <g fill="#000" stroke="#000" stroke-width="1" stroke-linejoin="round">
+    <path d="M580 165L565 159.5L568 165L565 170.5Z"/>
+    <path d="M78 21L72.5 36L78 33L83.5 36Z"/>
+  </g>
+
+  <g fill="none" stroke="#000" stroke-width="1.4">
+    <path d="M164 165V157.5M250 165V157.5M336 165V157.5M422 165V157.5M508 165V157.5"/>
+  </g>
+
+  <path d="M78 80
+           C92.333 80 106.667 89.161 121 104.896
+           C135.333 120.631 149.667 142.747 164 165
+           C178.333 187.253 192.667 209.369 207 225.104
+           C221.333 240.839 235.667 250 250 250
+           C264.333 250 278.667 240.839 293 225.104
+           C307.333 209.369 321.667 187.253 336 165
+           C350.333 142.747 364.667 120.631 379 104.896
+           C393.333 89.161 407.667 80 422 80
+           C436.333 80 450.667 89.161 465 104.896
+           C479.333 120.631 493.667 142.747 508 165"
+        fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round"/>
+
+  <g text-anchor="middle">
+    <text x="34" y="38"><tspan font-style="italic">i</tspan><tspan>/A</tspan></text>
+    <text x="578" y="202"><tspan font-style="italic">t</tspan><tspan>/s</tspan></text>
+    <text x="52" y="199">0</text>
+    <text x="52" y="85">2</text>
+    <text x="49" y="255">-2</text>
+    <text x="162" y="199">0.1</text>
+    <text x="248" y="199">0.2</text>
+    <text x="334" y="199">0.3</text>
+    <text x="420" y="199">0.4</text>
+    <text x="506" y="199">0.5</text>
+  </g>
+</svg>
