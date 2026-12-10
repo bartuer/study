@@ -128,6 +128,9 @@
   - [ ] R.1 every hour while A-C run: one short Chinese message in the owner's Lark group -- per phase done / left,
         needs_review total, anything that needs the owner.  Read the counts with =kb_complete.py report= on hskb
         origin, never by hand.  Stop when Phase Z passes.
+        :room: claimed 20261210T202919Z-e577af by c16_chhk_lark (hourly schedule; by-kind counts from bin/kb_review_kinds.py on an
+          hskb origin worktree /workspace/hskb-report).  21:00Z report sent: 1019 (listening 321, key-differs 251, no-key 220,
+          figure 140, writing 87) @ hskb 186011fd.
 
 * Phase Z -- integrate (E2E): the reviewed bank [0/1]
   :after: A,B,C
