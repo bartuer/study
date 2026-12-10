@@ -2,7 +2,8 @@
 # Aliyun TTS pay-as-you-go key: install / test / usage.  See .github/REPL/fix.archive/54.aliyun.tts.payg.md.
 #   aliyun_tts_payg.sh install   # paste the sk-... key (not echoed) -> $STUDY/.api_key/ali_payg.md, 0600
 #   aliyun_tts_payg.sh test      # one synthesis via dashscope.aliyuncs.com (pay-as-you-go host)
-#   aliyun_tts_payg.sh usage     # Aliyun-synthesised chars this month (lab/tts/index.json) -> CNY estimate
+#   aliyun_tts_payg.sh usage [YYYY-MM]  # month x service table from the usage ledger lab/usage/aliyun.jsonl (plan 16 P.3:
+#                                       # tts / illus / kb_split log every call) + the speech clips in lab/tts/index.json
 set -euo pipefail
 STUDY=${STUDY:-$(cd "$(dirname "$0")/.." && pwd)}
 KEYF=$STUDY/.api_key/ali_payg.md
@@ -33,12 +34,16 @@ test)
     exit 1
   fi; rm -f "$out";;
 usage)
+  python3 "$STUDY/bin/aliyun.py" usage ${2:+--month "$2"}
+  echo
   python3 - "$STUDY/lab/tts/index.json" "$PRICE" <<'E'
-import json, sys
+import json, sys, os
+if not os.path.exists(sys.argv[1]): sys.exit()
 idx, price = json.load(open(sys.argv[1])), float(sys.argv[2])
 a = [v for v in idx.values() if str(v.get("engine", "")).startswith("aliyun")]
 c = sum(len(v["text"]) for v in a)
-print(f"aliyun clips {len(a)}  chars {c:,}  audio {sum(v.get('seconds', 0) for v in a) / 3600:.1f} h  ~{c / 1e4 * price:.0f} CNY at {price} CNY/10k chars")
+print(f"speech clips in lab/tts (all time, before the ledger): aliyun {len(a)} clips, {c:,} chars, "
+      f"{sum(v.get('seconds', 0) for v in a) / 3600:.1f} h audio, ~{c / 1e4 * price:.0f} CNY at {price} CNY/10k chars")
 E
   ;;
 *) sed -n 2,5p "$0"; exit 2;;

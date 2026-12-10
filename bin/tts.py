@@ -50,53 +50,33 @@ def write_wav(path, audio):
         w.writeframes(b"".join(int(max(-1, min(1, x)) * 32767).to_bytes(2, "little", signed=True) for x in audio.samples))
 
 
-ALI_URL = "https://token-plan.cn-beijing.maas.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer"
 ALI_MODEL, ALI_VOICE = "qwen-audio-3.0-tts-plus", "longanhuan_v3.6"
+ALI_PATH = "/api/v1/services/audio/tts/SpeechSynthesizer"
 
 
 def ali_key():
-    """the owner's Aliyun Token Plan key (owner 15:08Z 'API key saved on c16'): study/.api_key/ali.md, gitignored, 0600.
-    Never printed.  Works only against the token-plan endpoint (MEASURED 15:11Z: dashscope.aliyuncs.com -> 401), but from
-    ANY box: owner 11-30 04:02Z "the key is gitignored and safe, copy it to all machines" -> copied over ssh stdin to the
-    30 reachable boxes' study clones (0600, ignored, sha-checked); MEASURED 04:15Z c00/cj05/c14 synth in 1.9-2.4 s."""
-    L = [l.strip() for l in (ROOT / ".api_key/ali.md").read_text().splitlines() if l.strip()]
-    return L[L.index("key:") + 1]
-
-
-ALI_PAYG_URL = "https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer"
-
-
-def ali_payg_key():
-    """pay-as-you-go Bailian key (owner 12-05 12:22Z: the token-plan quota is too small;
-    .github/REPL/fix.archive/54.aliyun.tts.payg.md + bin/aliyun_tts_payg.sh install) -> None until the owner installs it."""
-    f = ROOT / ".api_key/ali_payg.md"
-    if not f.exists(): return None
-    L = [l.strip() for l in f.read_text().splitlines() if l.strip()]
-    return L[L.index("key:") + 1]
+    """kept for callers that only test for a key: the first usable Aliyun key (bin/aliyun.py), never printed"""
+    import aliyun
+    ks = aliyun.keys()
+    return ks[0][1] if ks else None
 
 
 def ali_tts(text, voice=ALI_VOICE, k=None):
-    """pay-as-you-go key first (no monthly cap), then the token-plan key."""
-    pk = ali_payg_key()
-    if pk:
-        try:
-            return _ali_tts(text, voice, pk, ALI_PAYG_URL)
-        except Exception as e:
-            print(f"tts: aliyun pay-as-you-go failed ({str(e)[:80]}), trying the token plan", file=sys.stderr)
-    return _ali_tts(text, voice, k, ALI_URL)
-
-
-def _ali_tts(text, voice=ALI_VOICE, k=None, url=ALI_URL):
-    """owner 15:18Z (translated) 'female voice G sounds best' (G = longanhuan_v3.6, Aliyun qwen-audio-3.0-tts-plus): -> mp3 bytes.
-    MEASURED 15:11-15:14Z: 56-185 chars in 3.8-7.5 s (API + OSS download); ASR round-trip CER 0.08 on the poem
-    explanation (Kokoro 0.22).  Only text the brain authors goes here -- never student data."""
-    import urllib.request
-    body = json.dumps({"model": ALI_MODEL, "input": {"text": text, "voice": voice, "format": "mp3", "sample_rate": 24000}}).encode()
-    req = urllib.request.Request(url, body, {"Authorization": "Bearer " + (k or ali_key()), "Content-Type": "application/json"})
-    r = json.load(urllib.request.urlopen(req, timeout=120))
+    """owner 15:18Z (translated) 'female voice G sounds best' (G = longanhuan_v3.6, Aliyun qwen-audio-3.0-tts-plus): -> mp3
+    bytes.  Plan 16 P.2: bin/aliyun.py picks the key -- pay-as-you-go (.api_key/ali_payg.md, dashscope host) first, then
+    the Token Plan key on its own host; aliyun.OutOfQuota when both are out.  One ledger row per clip (P.3).
+    MEASURED 15:11-15:14Z: 56-185 chars in 3.8-7.5 s (API + OSS download).  Only text the brain authors goes here."""
+    import aliyun
+    r = aliyun.post(ALI_PATH, {"model": ALI_MODEL, "input": {"text": text, "voice": voice, "format": "mp3", "sample_rate": 24000}},
+                    script="tts", model=ALI_MODEL, units={"chars": len(text)}, timeout=120)
     if "output" not in r:
         raise RuntimeError(f"tts: aliyun {r.get('code')} {r.get('message')}")
-    return urllib.request.urlopen(r["output"]["audio"]["url"], timeout=60).read()   # OSS link expires -> download now
+    return urllib_get(r["output"]["audio"]["url"])   # OSS link expires -> download now
+
+
+def urllib_get(url, timeout=60):
+    import urllib.request
+    return urllib.request.urlopen(url, timeout=timeout).read()
 
 
 EDGE_VOICE = "zh-CN-XiaoxiaoNeural"
@@ -133,7 +113,7 @@ def lines_mode_ali(lines, voice=ALI_VOICE, jobs=1, engine="ali"):
         voice = voice if voice != ALI_VOICE else EDGE_VOICE
         k_ali, t0, eng = None, time.time(), f"edge:{voice}"
     else:
-        k_ali, t0, eng = ali_key(), time.time(), f"aliyun:{ALI_MODEL}:{voice}"
+        k_ali, t0, eng = None, time.time(), f"aliyun:{ALI_MODEL}:{voice}"
     todo = list(dict.fromkeys(l for l in lines if not ((out / f"{key(l)}.m4a").exists() and idx.get(key(l), {}).get("engine") == eng)))
 
     def one(line):
@@ -145,6 +125,8 @@ def lines_mode_ali(lines, voice=ALI_VOICE, jobs=1, engine="ali"):
         try:
             tmp.write_bytes(edge_tts_bytes(line, voice) if engine == "edge" else ali_tts(line, voice, k_ali))
         except Exception as e:   # MEASURED 11-30 08:05Z: one bad line ("]") -> HTTP 400 killed a 2046-line run and its index write
+            if type(e).__name__ == "OutOfQuota":   # plan 16 P.2: every key is out -> say so once and stop, not 2000 skips
+                raise
             print(f"tts: skip {line[:40]!r}: {str(e)[:80]}", file=sys.stderr); return None
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(tmp), "-c:a", "aac", "-b:a", "64k", str(dst)], check=True)
         tmp.unlink()
@@ -205,4 +187,9 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except RuntimeError as e:
+        if type(e).__name__ != "OutOfQuota":   # plan 16 P.2: every Aliyun key out -> one clear line, exit 3
+            raise
+        print(e, file=sys.stderr); sys.exit(3)

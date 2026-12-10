@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "lab/illus"
-BASE = "https://token-plan.cn-beijing.maas.aliyuncs.com"
+# plan 16 P.2: the host comes with the key (bin/aliyun.py: pay-as-you-go on dashscope first, the Token Plan second)
 
 # place -> (scene sentence, word -> what to draw for it).  Only words a single drawn object can show.
 PLACES = {
@@ -61,21 +61,17 @@ STYLE = ("hand-drawn children's picture-book illustration, soft coloured pencil 
          "light, every object clearly separated and easy to point at, front view, no text, no letters, no labels")
 
 
-def key():
-    L = [l.strip() for l in (ROOT / ".api_key/ali.md").read_text().splitlines() if l.strip()]
-    return L[L.index("key:") + 1]
-
-
-def post(path, body, timeout=180):
-    rq = urllib.request.Request(BASE + path, json.dumps(body).encode(), {"Authorization": "Bearer " + key(), "Content-Type": "application/json"})
-    with urllib.request.urlopen(rq, timeout=timeout) as r:
-        return json.loads(r.read())
+def post(path, body, model, units, timeout=180):
+    """one Aliyun call with the first usable key (bin/aliyun.py) + one ledger row (plan 16 P.3)"""
+    import aliyun
+    return aliyun.post(path, body, script="illus", model=model, units=units, timeout=timeout)
 
 
 def draw(prompt, model, size="1024*1024"):
     """-> png bytes.  MEASURED 08:2xZ: wan2.7-image 17 s, qwen-image-3.0-pro 60 s for 1024x1024."""
     r = post("/api/v1/services/aigc/multimodal-generation/generation",
-             {"model": model, "input": {"messages": [{"role": "user", "content": [{"text": prompt}]}]}, "parameters": {"size": size}})
+             {"model": model, "input": {"messages": [{"role": "user", "content": [{"text": prompt}]}]}, "parameters": {"size": size}},
+             model, {"images": 1})
     url = next(c["image"] for c in r["output"]["choices"][0]["message"]["content"] if c.get("image"))
     return urllib.request.urlopen(url, timeout=60).read()
 
@@ -87,7 +83,7 @@ def locate(png, things, model="qwen4-max"):
            "pixels (0..1000, origin top-left).  If the object is not in the picture, give null.  Reply with JSON only, "
            "keys exactly as given:\n" + json.dumps({w: d for w, d in things.items()}, ensure_ascii=False))
     r = post("/compatible-mode/v1/chat/completions", {"model": model, "messages": [{"role": "user", "content": [
-        {"type": "image_url", "image_url": {"url": url}}, {"type": "text", "text": ask}]}]})
+        {"type": "image_url", "image_url": {"url": url}}, {"type": "text", "text": ask}]}]}, model, __import__("aliyun").chat_tokens)
     txt = r["choices"][0]["message"]["content"]
     j = json.loads(re.search(r"\{.*\}", txt, re.S).group(0))
     out = {}
@@ -125,4 +121,9 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except RuntimeError as e:
+        if type(e).__name__ != "OutOfQuota":   # plan 16 P.2: every Aliyun key out -> one clear line, exit 3
+            raise
+        print(e, file=sys.stderr); sys.exit(3)

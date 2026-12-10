@@ -35,14 +35,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 KB = ROOT / "kb"
-BASE = "https://token-plan.cn-beijing.maas.aliyuncs.com"
 MODEL = "qwen4-max"
 FRESH = False   # --fresh: ignore a cached ocr/<source>/.../split.json
-
-
-def key():
-    L = [l.strip() for l in (ROOT / ".api_key/ali.md").read_text().splitlines() if l.strip()]
-    return L[L.index("key:") + 1]
 
 
 LSERVER = os.environ.get("KB_LSERVER", "http://127.0.0.1:11434/v1/chat/completions")
@@ -72,17 +66,23 @@ def chat(content, model=MODEL, js=True, timeout=900, tries=5):
                 body = {"model": model, "messages": [{"role": "user", "content": content}]}
                 if js:
                     body["response_format"] = {"type": "json_object"}
-                txt = _post(BASE + "/compatible-mode/v1/chat/completions", body, {"Authorization": "Bearer " + key()}, timeout)
+                import aliyun   # plan 16 P.2/P.3: pay-as-you-go key first, Token Plan second; one ledger row per call
+                txt = aliyun.post("/compatible-mode/v1/chat/completions", body, script="kb_split", model=model,
+                                  units=aliyun.chat_tokens, timeout=timeout)["choices"][0]["message"]["content"]
                 MODEL_USED.add(model)
             return loads_lenient(re.search(r"\{.*\}", txt, re.S).group(0)) if js else txt
         except urllib.error.HTTPError as e:
             err = e
-            if e.code == 429 and _route["to"] == "ali" and b"insufficient_quota" in e.read():
-                print("  Token Plan quota exhausted -> lserver " + LMODEL, file=sys.stderr)
+            print(f"  chat retry {i + 1}: HTTP {e.code}", file=sys.stderr, flush=True)
+            time.sleep(15 * (i + 1)); continue
+        except RuntimeError as e:
+            err = e
+            if type(e).__name__ == "OutOfQuota" and _route["to"] == "ali":
+                print(f"  {e} -> lserver {LMODEL}", file=sys.stderr)   # every Aliyun key out: the fleet model, said once
                 _route["to"] = "lserver"
                 continue
-            print(f"  chat retry {i + 1}: HTTP {e.code}", file=sys.stderr, flush=True)
-            time.sleep(15 * (i + 1))   # 429 backoff
+            print(f"  chat retry {i + 1}: {str(e)[:100]}", file=sys.stderr, flush=True)
+            time.sleep(15 * (i + 1))   # 429 rate / 5xx backoff
         except Exception as e:  # noqa: BLE001 -- retry transport and JSON errors alike
             err = e
             print(f"  chat retry {i + 1}: {type(e).__name__} {str(e)[:100]}", file=sys.stderr, flush=True)
