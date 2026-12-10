@@ -46,9 +46,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 KB = ROOT / "kb"
 LSERVER = os.environ.get("KB_LSERVER", "http://127.0.0.1:11434/v1/chat/completions")
-SOLVER_A = os.environ.get("KB_SOLVER_A", "gpt-6.1-sol")
-SOLVER_B = os.environ.get("KB_SOLVER_B", "claude-sonnet-5-5")
-JUDGE = os.environ.get("KB_JUDGE", "deepseek-v4.1-flash")
+# Owner 12-10 19:14Z / 19:18Z (translated): "when an answer is uncertain the rule is the strongest model plus another
+# one; there is no GPT-6.1 + Sonnet 5.5 combination, the default pair is opus-5-5 and neon" -- the fix.archive/47 pair
+# (95.6-99.7 % on keyed Beijing gaokao items).  The key judge is opus too; JUDGE2 must differ from both solvers (it
+# re-judges A-vs-B disagreements), so it stays gpt-6.1-sol.  Every value is still overridable by its KB_* variable.
+SOLVER_A = os.environ.get("KB_SOLVER_A", "claude-opus-5-5")
+SOLVER_B = os.environ.get("KB_SOLVER_B", "gemini-4-neon")
+JUDGE = os.environ.get("KB_JUDGE", "claude-opus-5-5")
 JUDGE2 = os.environ.get("KB_JUDGE2", "gpt-6.1-sol")
 TAGGER = os.environ.get("KB_TAGGER", "gpt-6.1-sol")
 RETAGGER = os.environ.get("KB_RETAGGER", "claude-sonnet-5-5")
