@@ -76,12 +76,29 @@ def run(rounds):
     return 0
 
 
+_SAME = {}
+_SF = W / "nk_same.jsonl"
+if _SF.exists():
+    for _l in open(_SF, encoding="utf-8"):
+        _r = json.loads(_l); _SAME[(_r["id"], _r["a"], _r["b"])] = _r["same"]
+
+
+def same_cached(it, a, b, pas):
+    """kv.same with a disk cache (settle is re-run with --write after a dry run: judge calls are not repeated)"""
+    k = (it["id"], a, b)
+    if k not in _SAME:
+        _SAME[k] = bool(kv.same(it, a, b, pas))
+        with open(_SF, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"id": it["id"], "a": a, "b": b, "same": _SAME[k]}, ensure_ascii=False) + "\n")
+    return _SAME[k]
+
+
 def groups(it, answers, pas):
-    """answers -> [[i, ...], ...] clusters of equivalent answers (kv.same against each cluster's first member)"""
+    """answers -> [[i, ...], ...] clusters of equivalent answers (judge against each cluster's first member)"""
     cl = []
     for i, a in enumerate(answers):
         for c in cl:
-            if kv.same(it, str(a), str(answers[c[0]]), pas):
+            if same_cached(it, str(a), str(answers[c[0]]), pas):
                 c.append(i); break
         else:
             cl.append([i])
