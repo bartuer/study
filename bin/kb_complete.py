@@ -29,7 +29,7 @@ KINDS = ["real", "mock", "textbook", "other-prov", "other"]
 COLS = ["items", "knowledge", "answer", "verified", "official", "review", "review_noreason", "nosol", "split", "stale",
         "clustered", "nocheck"]
 VERIFIED_GOAL = 0.97
-NOCHECK = ("listening", "writing")   # review_kind values outside the verified gate (plan 16 F decision 08:35Z)
+NOCHECK = ("listening", "writing", "writing-rubric")   # review_kind values outside the verified gate (plan 16 F decision 08:35Z; writing-rubric = open writing that now carries its published rubric / model essay, plan 17 follow-up 3)
 
 
 def kind(source):
