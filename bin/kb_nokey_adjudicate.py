@@ -71,8 +71,8 @@ def pages(s, it, src):
     p = it.get('page'); pdf = KB / s / str(src.get('path', ''))
     if not p or not pdf.is_file():
         return []
-    out = []
-    for q in (p, p + 1):
+    out = []   # context_pages: pages the exercise needs beyond p, p+1 (e.g. the passage it refers to; plan 17 follow-up)
+    for q in sorted({p, p + 1, *(it.get('context_pages') or [])}):
         try:
             out.append({"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(ks.page_png(pdf, q, 120)).decode()}})
         except Exception:  # noqa: BLE001 -- last page
