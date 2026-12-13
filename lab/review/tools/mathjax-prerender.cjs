@@ -1,0 +1,17 @@
+const fs=require('fs');
+const {mathjax}=require('mathjax-full/js/mathjax.js');
+const {TeX}=require('mathjax-full/js/input/tex.js');
+const {SVG}=require('mathjax-full/js/output/svg.js');
+const {jsdomAdaptor}=require('mathjax-full/js/adaptors/jsdomAdaptor.js');const {JSDOM}=require('jsdom');
+const {RegisterHTMLHandler}=require('mathjax-full/js/handlers/html.js');
+const {AllPackages}=require('mathjax-full/js/input/tex/AllPackages.js');
+const [,,inp,out]=process.argv;
+let html=fs.readFileSync(inp,'utf8');
+html=html.replace(/<script>MathJax=[\s\S]*?<\/script>/,'').replace(/<script src="[^"]*tex-svg\.js"[^>]*><\/script>/,'');
+html=html.replace(/^<!doctype html>/i,'');if(!/<html/i.test(html)) html='<html><head>'+html.replace(/<\/style>/,'</style></head><body>')+'</body></html>';
+const a=jsdomAdaptor(JSDOM); RegisterHTMLHandler(a);
+const doc=mathjax.document(html,{InputJax:new TeX({packages:AllPackages,inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}),OutputJax:new SVG({fontCache:'local'}),ignoreHtmlClass:'nomath'});
+doc.render();
+const s=a.doctype(doc.document)+a.outerHTML(a.root(doc.document));
+console.log('formulas',Array.from(doc.math).length,'errors',(s.match(/data-mjx-error/g)||[]).length,'bytes',s.length);
+fs.writeFileSync(out,s);
