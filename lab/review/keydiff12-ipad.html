@@ -4,7 +4,7 @@ h1{font-size:24px;margin:8px 0 4px}.lead{color:#555;font-size:15px}
 nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:16px 0 24px}
 nav a{display:block;padding:8px 10px;background:#fff;border:1px solid #ddd;border-radius:10px;text-decoration:none;color:#1d1d1f;font-size:14px}
 nav a b{color:#a00}
-.card{background:#fff;border:1px solid #e2e2e2;border-radius:14px;padding:18px 20px;margin:22px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.card{overflow-x:hidden;background:#fff;border:1px solid #e2e2e2;border-radius:14px;padding:18px 20px;margin:22px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
 .card h2{font-size:19px;margin:0 0 4px}.meta{color:#777;font-size:13px;margin-bottom:10px}
 .stem{background:#f4f6f8;border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:16px}
 .ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}
@@ -17,7 +17,7 @@ ol.rounds .t{font-weight:600}ol.rounds .r{color:#0a5}
 ol.der{padding-left:22px}ol.der li{margin:6px 0}.math{display:block;margin:4px 0 2px;overflow-x:auto}
 .pics img{max-width:100%;border:1px solid #ddd;border-radius:8px;margin:6px 0}
 .src{font-size:14px;color:#555}
-mjx-container[jax=SVG]{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container[jax=SVG]{display:inline-block !important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
 @media (max-width:600px){.ans{grid-template-columns:1fr}body{font-size:16px}}
 </style><style id="MJX-SVG-styles">
 mjx-container[jax="SVG"] {
