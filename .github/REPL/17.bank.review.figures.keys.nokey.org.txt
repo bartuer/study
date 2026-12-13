@@ -113,6 +113,10 @@
         judge opus -> jitter vs stable disagreement (=bin/kb_keydiff_classify.py=).
   - [ ] B.2 every stable disagreement through the evidence rule: slip -> fix from source; proven wrong ->
         =key_wrong= (red); else open with a reason.
+  :USER_VERBATIM_2026-12-13T05:40Z: (Feishu group, translated from Chinese) "We can stop at the 12 questions here.  Wait for human review."
+  :decision: key-differs stops at 12 (251 -> 77 -> 41 -> 33 -> 29 -> 19 -> 12 over passes 1d-A/B/C and 1e-A/B, hskb 82010ad4).  The 12
+    stay bucket (d) open with the sources tried in review_reason; the owner reviews them by hand from lab/review/keydiff12.html
+    (study 838c8bfe).  No further search rounds unless the owner asks.
     :test_tool: a table bucket (a)/(b)/(c)/(d) x subject x paper kind summing to 251; every (b) row has key_wrong
       with =why= + =evidence=; =kb_audit.py --strict= exit 0.
 
