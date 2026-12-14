@@ -1,0 +1,378 @@
+{
+ "title": "How the meeting FAQ answers",
+ "grounding": [
+  "cluster .github/REPL/fix.archive/177.architecture.html",
+  "cluster .github/REPL/fix.archive/177.orchd.md",
+  "cluster .github/REPL/fix.archive/177.slow.thinking.md"
+ ],
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "The big picture",
+   "sentences": [
+    {
+     "id": "c1s1",
+     "text": "This system answers questions asked in a meeting, and runs live demos, with sessions working inside the chat.",
+     "focus": []
+    },
+    {
+     "id": "c1s2",
+     "text": "Messages flow from left to right, through four layers.",
+     "focus": [
+      "notes",
+      "inbox",
+      "log",
+      "pool"
+     ],
+     "cue": "flow_all"
+    },
+    {
+     "id": "c1s3",
+     "text": "On the left are the sources: the chats and the machines that speak to us.",
+     "focus": [
+      "notes",
+      "voice",
+      "mchat",
+      "field",
+      "probe"
+     ]
+    },
+    {
+     "id": "c1s4",
+     "text": "Next come two hubs, which read each chat exactly once.",
+     "focus": [
+      "inbox",
+      "mqa"
+     ]
+    },
+    {
+     "id": "c1s5",
+     "text": "In the middle sit one event log and a small, rule-based core.",
+     "focus": [
+      "log",
+      "orchd"
+     ]
+    },
+    {
+     "id": "c1s6",
+     "text": "On the right are the sessions that think slowly and do the real work.",
+     "focus": [
+      "pool",
+      "owner_chat",
+      "heartbeat",
+      "field_cli",
+      "commands"
+     ]
+    },
+    {
+     "id": "c1s7",
+     "text": "The key idea: models live only at the edges. The core never calls a model.",
+     "focus": [
+      "mqa",
+      "orchd",
+      "pool"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Five sources",
+   "sentences": [
+    {
+     "id": "c2s1",
+     "text": "The owner's notes chat in Teams is the first source.",
+     "focus": [
+      "notes"
+     ]
+    },
+    {
+     "id": "c2s2",
+     "text": "The meeting itself gives two more: its voice transcript, and its typed chat.",
+     "focus": [
+      "voice",
+      "mchat"
+     ]
+    },
+    {
+     "id": "c2s3",
+     "text": "The field boxes report milestones while a demo playbook runs.",
+     "focus": [
+      "field"
+     ],
+     "cue": "flow:e_field_log"
+    },
+    {
+     "id": "c2s4",
+     "text": "And a probe and a timer post a tick, so time arrives as just another event.",
+     "focus": [
+      "probe"
+     ],
+     "cue": "flow:e_probe_log"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "Two hubs read each chat once",
+   "sentences": [
+    {
+     "id": "c3s1",
+     "text": "The inbox on helix is the only reader of the owner's notes chat.",
+     "focus": [
+      "inbox",
+      "notes"
+     ],
+     "cue": "flow:e_notes_inbox"
+    },
+    {
+     "id": "c3s2",
+     "text": "It sends a live receipt within seconds, routes the line, and spots meeting links.",
+     "focus": [
+      "inbox"
+     ]
+    },
+    {
+     "id": "c3s3",
+     "text": "The meeting-qa worker on c07 is the only reader of the meeting voice and chat.",
+     "focus": [
+      "mqa",
+      "voice",
+      "mchat"
+     ],
+     "cue": "flow:e_voice_mqa"
+    },
+    {
+     "id": "c3s4",
+     "text": "A fast judge model sorts each turn into answer, I don't know, or hand off.",
+     "focus": [
+      "mqa"
+     ]
+    },
+    {
+     "id": "c3s5",
+     "text": "When the FAQ already knows, the worker answers in the meeting chat at once.",
+     "focus": [
+      "mqa",
+      "mchat"
+     ],
+     "cue": "flow:e_mqa_mchat"
+    },
+    {
+     "id": "c3s6",
+     "text": "Both hubs turn free text into typed events, and write them to the log.",
+     "focus": [
+      "inbox",
+      "mqa",
+      "log"
+     ],
+     "cue": "flow:e_mqa_log"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "One log, one symbolic core",
+   "sentences": [
+    {
+     "id": "c4s1",
+     "text": "Room chathooks is the one event log, a schema-checked list of events.",
+     "focus": [
+      "log"
+     ]
+    },
+    {
+     "id": "c4s2",
+     "text": "Every event has nine fields, and one of seven types, from ask to tick.",
+     "focus": [
+      "log"
+     ]
+    },
+    {
+     "id": "c4s3",
+     "text": "The orchd core reads each event, and steps its state forward.",
+     "focus": [
+      "orchd",
+      "log"
+     ],
+     "cue": "flow:e_log_orchd"
+    },
+    {
+     "id": "c4s4",
+     "text": "On every tick it also reconciles: what we want, against what we observe.",
+     "focus": [
+      "orchd"
+     ]
+    },
+    {
+     "id": "c4s5",
+     "text": "Its state is a replay of the log, so a restart gives the same effects.",
+     "focus": [
+      "orchd",
+      "log"
+     ]
+    },
+    {
+     "id": "c4s6",
+     "text": "The core decides from recipe rows, never from a prompt.",
+     "focus": [
+      "orchd"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": "Three effects",
+   "sentences": [
+    {
+     "id": "c5s1",
+     "text": "The core's decisions leave through the orchd shell.",
+     "focus": [
+      "orchd",
+      "shell"
+     ],
+     "cue": "flow:e_orchd_shell"
+    },
+    {
+     "id": "c5s2",
+     "text": "There are only three effects: post an event, say something to a role, or run a command.",
+     "focus": [
+      "shell"
+     ]
+    },
+    {
+     "id": "c5s3",
+     "text": "Run starts a whitelisted command, such as the playbook demo, or an abort.",
+     "focus": [
+      "shell",
+      "commands"
+     ],
+     "cue": "flow:e_shell_commands"
+    },
+    {
+     "id": "c5s4",
+     "text": "Say goes to room-dispatch, which wakes the target session by typing into its terminal.",
+     "focus": [
+      "shell",
+      "dispatch"
+     ],
+     "cue": "flow:e_shell_dispatch"
+    },
+    {
+     "id": "c5s5",
+     "text": "Every effect is written back to the log, with the event that caused it.",
+     "focus": [
+      "shell",
+      "log"
+     ],
+     "cue": "flow:e_shell_log"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": "Slow thinking",
+   "sentences": [
+    {
+     "id": "c6s1",
+     "text": "When the judge says I don't know, the worker posts a holding line in the meeting chat.",
+     "focus": [
+      "mqa",
+      "mchat"
+     ]
+    },
+    {
+     "id": "c6s2",
+     "text": "It sends the question to the least loaded of six slow-thinking sessions.",
+     "focus": [
+      "dispatch",
+      "pool"
+     ],
+     "cue": "flow:e_dispatch_pool"
+    },
+    {
+     "id": "c6s3",
+     "text": "That session researches, then edits the holding post with the real answer.",
+     "focus": [
+      "pool",
+      "mchat"
+     ],
+     "cue": "flow:e_pool_mchat"
+    },
+    {
+     "id": "c6s4",
+     "text": "Its fact frees the session, and the FAQ learns it for next time.",
+     "focus": [
+      "pool",
+      "mqa"
+     ]
+    },
+    {
+     "id": "c6s5",
+     "text": "In one live meeting, four sessions answered seventeen of eighteen slow questions.",
+     "focus": [
+      "pool"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "title": "The other sessions",
+   "sentences": [
+    {
+     "id": "c7s1",
+     "text": "helix chhk teams answers the owner's notes chat.",
+     "focus": [
+      "owner_chat"
+     ],
+     "cue": "flow:e_dispatch_owner"
+    },
+    {
+     "id": "c7s2",
+     "text": "The field sessions on c04, c07, c01 and c08 run the demo playbooks.",
+     "focus": [
+      "field_cli"
+     ],
+     "cue": "flow:e_dispatch_field"
+    },
+    {
+     "id": "c7s3",
+     "text": "A problem with no recipe row goes to demo heartbeat, the escalation session.",
+     "focus": [
+      "heartbeat",
+      "shell"
+     ],
+     "cue": "flow:e_shell_heartbeat"
+    },
+    {
+     "id": "c7s4",
+     "text": "Its fix closes the problem, and a fix seen twice becomes a new recipe row.",
+     "focus": [
+      "heartbeat",
+      "orchd"
+     ]
+    },
+    {
+     "id": "c7s5",
+     "text": "So the core grows by rules, while the models stay at the edges.",
+     "focus": []
+    }
+   ]
+  }
+ ],
+ "claimcheck": {
+  "model": "gpt-6.1-sol",
+  "sentences": 38,
+  "supported": 36,
+  "rewritten": [
+   "c1s1",
+   "c3s2"
+  ],
+  "notes": {
+   "c1s1": "'no human in the loop' unsupported -> 'sessions working inside the chat' (177.orchd.md s.1 Purpose)",
+   "c3s2": "'within three seconds' is the <=3 s budget, MEASURED 3.5 s once -> 'within seconds'"
+  }
+ }
+}
