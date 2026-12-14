@@ -1,0 +1,412 @@
+{
+ "title": "会议常见问题是如何作答的：方案 177 的 orchd 架构",
+ "source": {
+  "repo": "cluster",
+  "path": ".github/REPL/fix.archive/177.architecture.html",
+  "commit": "66a23434",
+  "sha256": "3b61d51de42d735d8066991e6773b61e4bb5a66c4f80642b44c496fb8bf1b248",
+  "prose": ".github/REPL/fix.archive/177.orchd.md"
+ },
+ "groups": [
+  {
+   "id": "sources",
+   "label": "来源",
+   "color": "#54aeff"
+  },
+  {
+   "id": "hubs",
+   "label": "L1 + L2 枢纽",
+   "color": "#4ac26b"
+  },
+  {
+   "id": "core",
+   "label": "日志 + 核心（cj00）",
+   "color": "#c297ff"
+  },
+  {
+   "id": "handle",
+   "label": "L3 处理",
+   "color": "#ff8182"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "notes",
+   "box": 0,
+   "group": "sources",
+   "label": "负责人笔记群",
+   "sub": "S3 . 48:notes（Teams）",
+   "pos": [
+    -10.75,
+    0,
+    -4.25
+   ],
+   "size": [
+    3.83,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "voice",
+   "box": 1,
+   "group": "sources",
+   "label": "会议语音",
+   "sub": "S1 . Work IQ 转录",
+   "pos": [
+    -10.75,
+    0,
+    -2.75
+   ],
+   "size": [
+    3.83,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "mchat",
+   "box": 2,
+   "group": "sources",
+   "label": "会议聊天",
+   "sub": "S2 . 文字消息、命令",
+   "pos": [
+    -10.75,
+    0,
+    -1.25
+   ],
+   "size": [
+    3.83,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "field",
+   "box": 3,
+   "group": "sources",
+   "label": "现场主机",
+   "sub": "S4 . c04 c07 c01 c08 里程碑",
+   "pos": [
+    -10.75,
+    0,
+    0.5
+   ],
+   "size": [
+    3.83,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "probe",
+   "box": 4,
+   "group": "sources",
+   "label": "探针 + 定时器",
+   "sub": "S5 . demo-heartbeat、节拍",
+   "pos": [
+    -10.75,
+    0,
+    2.0
+   ],
+   "size": [
+    3.83,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "inbox",
+   "box": 5,
+   "group": "hubs",
+   "label": "收件箱（helix）",
+   "sub": "48:notes 的唯一读取方 . 回执、路由",
+   "pos": [
+    -5.58,
+    0.6,
+    -4.08
+   ],
+   "size": [
+    4.83,
+    0.5,
+    1.33
+   ]
+  },
+  {
+   "id": "mqa",
+   "box": 6,
+   "group": "hubs",
+   "label": "会议问答（c07）",
+   "sub": "快速 . 判定：回答 / 不知道 / 转交",
+   "pos": [
+    -5.58,
+    0.6,
+    -2.08
+   ],
+   "size": [
+    4.83,
+    0.5,
+    1.83
+   ]
+  },
+  {
+   "id": "log",
+   "box": 7,
+   "group": "core",
+   "label": "room chathooks",
+   "sub": "唯一事件日志 . 9 字段事件",
+   "pos": [
+    0.75,
+    1.2,
+    -2.92
+   ],
+   "size": [
+    5.5,
+    0.5,
+    1.5
+   ]
+  },
+  {
+   "id": "orchd",
+   "box": 8,
+   "group": "core",
+   "label": "orchd 核心",
+   "sub": "步进 . 调和 . 重放",
+   "pos": [
+    0.75,
+    1.2,
+    0.0
+   ],
+   "size": [
+    5.5,
+    0.5,
+    2.33
+   ]
+  },
+  {
+   "id": "shell",
+   "box": 9,
+   "group": "core",
+   "label": "orchd 外壳",
+   "sub": "post | say | run",
+   "pos": [
+    0.75,
+    1.2,
+    2.58
+   ],
+   "size": [
+    5.5,
+    0.5,
+    1.17
+   ]
+  },
+  {
+   "id": "dispatch",
+   "box": 10,
+   "group": "core",
+   "label": "room-dispatch",
+   "sub": "唤醒目标命令行会话",
+   "pos": [
+    0.75,
+    1.2,
+    4.33
+   ],
+   "size": [
+    5.5,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "pool",
+   "box": 11,
+   "group": "handle",
+   "label": "慢思考池（6）",
+   "sub": "负载最低的会话",
+   "pos": [
+    8.67,
+    0.6,
+    -3.17
+   ],
+   "size": [
+    7.33,
+    0.5,
+    3.17
+   ]
+  },
+  {
+   "id": "owner_chat",
+   "box": 12,
+   "group": "handle",
+   "label": "helix_chhk_teams",
+   "sub": "owner_chat",
+   "pos": [
+    8.67,
+    0.6,
+    -0.58
+   ],
+   "size": [
+    7.33,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "heartbeat",
+   "box": 13,
+   "group": "handle",
+   "label": "demo_heartbeat",
+   "sub": "问题升级 + 故障分诊",
+   "pos": [
+    8.67,
+    0.6,
+    0.83
+   ],
+   "size": [
+    7.33,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "field_cli",
+   "box": 14,
+   "group": "handle",
+   "label": "现场 cNN_main",
+   "sub": "执行演示剧本",
+   "pos": [
+    8.67,
+    0.6,
+    2.25
+   ],
+   "size": [
+    7.33,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "commands",
+   "box": 15,
+   "group": "handle",
+   "label": "白名单命令",
+   "sub": "playbook-demo、abort……",
+   "pos": [
+    8.67,
+    0.6,
+    3.67
+   ],
+   "size": [
+    7.33,
+    0.5,
+    1.0
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e_notes_inbox",
+   "from": "notes",
+   "to": "inbox"
+  },
+  {
+   "id": "e_voice_mqa",
+   "from": "voice",
+   "to": "mqa"
+  },
+  {
+   "id": "e_mchat_mqa",
+   "from": "mchat",
+   "to": "mqa"
+  },
+  {
+   "id": "e_field_log",
+   "from": "field",
+   "to": "log",
+   "label": "milestones"
+  },
+  {
+   "id": "e_probe_log",
+   "from": "probe",
+   "to": "log",
+   "label": "tick"
+  },
+  {
+   "id": "e_inbox_log",
+   "from": "inbox",
+   "to": "log",
+   "label": "typed event"
+  },
+  {
+   "id": "e_mqa_log",
+   "from": "mqa",
+   "to": "log",
+   "label": "typed event"
+  },
+  {
+   "id": "e_log_orchd",
+   "from": "log",
+   "to": "orchd"
+  },
+  {
+   "id": "e_orchd_shell",
+   "from": "orchd",
+   "to": "shell",
+   "label": "effects"
+  },
+  {
+   "id": "e_shell_commands",
+   "from": "shell",
+   "to": "commands",
+   "label": "run"
+  },
+  {
+   "id": "e_shell_dispatch",
+   "from": "shell",
+   "to": "dispatch",
+   "label": "say"
+  },
+  {
+   "id": "e_shell_heartbeat",
+   "from": "shell",
+   "to": "heartbeat",
+   "label": "escalation"
+  },
+  {
+   "id": "e_dispatch_pool",
+   "from": "dispatch",
+   "to": "pool"
+  },
+  {
+   "id": "e_dispatch_owner",
+   "from": "dispatch",
+   "to": "owner_chat"
+  },
+  {
+   "id": "e_dispatch_field",
+   "from": "dispatch",
+   "to": "field_cli"
+  },
+  {
+   "id": "e_shell_log",
+   "from": "shell",
+   "to": "log",
+   "label": "effects logged",
+   "dashed": true
+  },
+  {
+   "id": "e_pool_mchat",
+   "from": "pool",
+   "to": "mchat",
+   "label": "slow answer edits the holding post",
+   "dashed": true
+  },
+  {
+   "id": "e_mqa_mchat",
+   "from": "mqa",
+   "to": "mchat",
+   "label": "fast answer",
+   "dashed": true
+  }
+ ]
+}

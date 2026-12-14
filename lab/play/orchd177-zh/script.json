@@ -1,0 +1,378 @@
+{
+ "title": "会议常见问题是如何作答的",
+ "grounding": [
+  "cluster .github/REPL/fix.archive/177.architecture.html",
+  "cluster .github/REPL/fix.archive/177.orchd.md",
+  "cluster .github/REPL/fix.archive/177.slow.thinking.md"
+ ],
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "整体概览",
+   "sentences": [
+    {
+     "id": "c1s1",
+     "text": "这套系统负责回答会议中提出的问题，并运行现场演示，各个会话都在聊天里协同工作。",
+     "focus": []
+    },
+    {
+     "id": "c1s2",
+     "text": "消息从左往右流动，依次经过四个层级。",
+     "focus": [
+      "notes",
+      "inbox",
+      "log",
+      "pool"
+     ],
+     "cue": "flow_all"
+    },
+    {
+     "id": "c1s3",
+     "text": "最左边是来源，也就是向我们发来消息的各个聊天和机器。",
+     "focus": [
+      "notes",
+      "voice",
+      "mchat",
+      "field",
+      "probe"
+     ]
+    },
+    {
+     "id": "c1s4",
+     "text": "接下来是两个枢纽，每个聊天都只由其中一个读取一次。",
+     "focus": [
+      "inbox",
+      "mqa"
+     ]
+    },
+    {
+     "id": "c1s5",
+     "text": "中间是一份事件日志，加上一个基于规则的小型核心。",
+     "focus": [
+      "log",
+      "orchd"
+     ]
+    },
+    {
+     "id": "c1s6",
+     "text": "最右边是负责慢思考、真正干活的各个会话。",
+     "focus": [
+      "pool",
+      "owner_chat",
+      "heartbeat",
+      "field_cli",
+      "commands"
+     ]
+    },
+    {
+     "id": "c1s7",
+     "text": "关键思路是：模型只存在于边缘，核心从不调用模型。",
+     "focus": [
+      "mqa",
+      "orchd",
+      "pool"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "五个来源",
+   "sentences": [
+    {
+     "id": "c2s1",
+     "text": "第一个来源，是负责人在 Teams 里的笔记群。",
+     "focus": [
+      "notes"
+     ]
+    },
+    {
+     "id": "c2s2",
+     "text": "会议本身又提供了两个来源：语音转录，以及会议里的文字聊天。",
+     "focus": [
+      "voice",
+      "mchat"
+     ]
+    },
+    {
+     "id": "c2s3",
+     "text": "演示剧本运行时，各台现场主机会汇报进度里程碑。",
+     "focus": [
+      "field"
+     ],
+     "cue": "flow:e_field_log"
+    },
+    {
+     "id": "c2s4",
+     "text": "还有一个探针和一个定时器会定期发送节拍，这样时间也就成了一种普通事件。",
+     "focus": [
+      "probe"
+     ],
+     "cue": "flow:e_probe_log"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "两个枢纽，每个聊天只读一次",
+   "sentences": [
+    {
+     "id": "c3s1",
+     "text": "helix 上的收件箱，是负责人笔记群唯一的读取方。",
+     "focus": [
+      "inbox",
+      "notes"
+     ],
+     "cue": "flow:e_notes_inbox"
+    },
+    {
+     "id": "c3s2",
+     "text": "它会在几秒内发出实时回执，把消息分发出去，并识别其中的会议链接。",
+     "focus": [
+      "inbox"
+     ]
+    },
+    {
+     "id": "c3s3",
+     "text": "c07 上的会议问答程序，是会议语音和会议聊天唯一的读取方。",
+     "focus": [
+      "mqa",
+      "voice",
+      "mchat"
+     ],
+     "cue": "flow:e_voice_mqa"
+    },
+    {
+     "id": "c3s4",
+     "text": "一个快速的判定模型会把每一轮发言归为三类：直接回答、不知道，或者转交。",
+     "focus": [
+      "mqa"
+     ]
+    },
+    {
+     "id": "c3s5",
+     "text": "如果常见问题库里已经有答案，它就会立刻在会议聊天里回复。",
+     "focus": [
+      "mqa",
+      "mchat"
+     ],
+     "cue": "flow:e_mqa_mchat"
+    },
+    {
+     "id": "c3s6",
+     "text": "两个枢纽都会把自由文本转换成结构化事件，再写入日志。",
+     "focus": [
+      "inbox",
+      "mqa",
+      "log"
+     ],
+     "cue": "flow:e_mqa_log"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "一份日志，一个符号化核心",
+   "sentences": [
+    {
+     "id": "c4s1",
+     "text": "room chathooks 是唯一的事件日志，里面是一串经过格式校验的事件。",
+     "focus": [
+      "log"
+     ]
+    },
+    {
+     "id": "c4s2",
+     "text": "每个事件都有九个字段，并属于七种类型之一，从提问到节拍都有。",
+     "focus": [
+      "log"
+     ]
+    },
+    {
+     "id": "c4s3",
+     "text": "orchd 核心逐条读取事件，并据此推进自身状态。",
+     "focus": [
+      "orchd",
+      "log"
+     ],
+     "cue": "flow:e_log_orchd"
+    },
+    {
+     "id": "c4s4",
+     "text": "每到一个节拍，它还会进行一次调和，把期望的状态和实际观察到的状态进行对比。",
+     "focus": [
+      "orchd"
+     ]
+    },
+    {
+     "id": "c4s5",
+     "text": "它的状态就是对日志的重放，所以即使重启，产生的效果也完全一样。",
+     "focus": [
+      "orchd",
+      "log"
+     ]
+    },
+    {
+     "id": "c4s6",
+     "text": "核心依据规则表里的条目做决定，从不依赖提示词。",
+     "focus": [
+      "orchd"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": "三种动作",
+   "sentences": [
+    {
+     "id": "c5s1",
+     "text": "核心做出的决定，都通过 orchd 外壳执行出去。",
+     "focus": [
+      "orchd",
+      "shell"
+     ],
+     "cue": "flow:e_orchd_shell"
+    },
+    {
+     "id": "c5s2",
+     "text": "动作只有三种：发布一个事件、给某个角色传话，或者执行一条命令。",
+     "focus": [
+      "shell"
+     ]
+    },
+    {
+     "id": "c5s3",
+     "text": "执行动作会启动一条白名单内的命令，比如运行演示剧本，或者中止操作。",
+     "focus": [
+      "shell",
+      "commands"
+     ],
+     "cue": "flow:e_shell_commands"
+    },
+    {
+     "id": "c5s4",
+     "text": "传话会交给 room-dispatch，它通过在目标会话的终端里输入文字来唤醒对方。",
+     "focus": [
+      "shell",
+      "dispatch"
+     ],
+     "cue": "flow:e_shell_dispatch"
+    },
+    {
+     "id": "c5s5",
+     "text": "每个动作都会连同触发它的事件一起，写回日志。",
+     "focus": [
+      "shell",
+      "log"
+     ],
+     "cue": "flow:e_shell_log"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": "慢思考",
+   "sentences": [
+    {
+     "id": "c6s1",
+     "text": "当判定模型说不知道时，问答程序会先在会议聊天里发一条占位消息。",
+     "focus": [
+      "mqa",
+      "mchat"
+     ]
+    },
+    {
+     "id": "c6s2",
+     "text": "然后把问题交给六个慢思考会话中负载最低的那一个。",
+     "focus": [
+      "dispatch",
+      "pool"
+     ],
+     "cue": "flow:e_dispatch_pool"
+    },
+    {
+     "id": "c6s3",
+     "text": "这个会话去做调研，再把占位消息改成真正的答案。",
+     "focus": [
+      "pool",
+      "mchat"
+     ],
+     "cue": "flow:e_pool_mchat"
+    },
+    {
+     "id": "c6s4",
+     "text": "答案一提交，这个会话就空闲出来，常见问题库也会记下这个答案，下次直接用。",
+     "focus": [
+      "pool",
+      "mqa"
+     ]
+    },
+    {
+     "id": "c6s5",
+     "text": "在一场真实的会议中，四个会话回答了十八个慢问题里的十七个。",
+     "focus": [
+      "pool"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "title": "其他会话",
+   "sentences": [
+    {
+     "id": "c7s1",
+     "text": "helix chhk teams 负责回复负责人的笔记群。",
+     "focus": [
+      "owner_chat"
+     ],
+     "cue": "flow:e_dispatch_owner"
+    },
+    {
+     "id": "c7s2",
+     "text": "c04、c07、c01 和 c08 上的现场会话负责运行演示剧本。",
+     "focus": [
+      "field_cli"
+     ],
+     "cue": "flow:e_dispatch_field"
+    },
+    {
+     "id": "c7s3",
+     "text": "如果遇到规则表里没有对应条目的问题，就交给负责升级处理的 demo heartbeat 会话。",
+     "focus": [
+      "heartbeat",
+      "shell"
+     ],
+     "cue": "flow:e_shell_heartbeat"
+    },
+    {
+     "id": "c7s4",
+     "text": "它的修复会关闭这个问题；同一个修复出现两次，就会变成一条新的规则。",
+     "focus": [
+      "heartbeat",
+      "orchd"
+     ]
+    },
+    {
+     "id": "c7s5",
+     "text": "就这样，核心靠规则不断成长，而模型始终留在边缘。",
+     "focus": []
+    }
+   ]
+  }
+ ],
+ "claimcheck": {
+  "model": "gpt-6.1-sol",
+  "sentences": 38,
+  "supported": 36,
+  "rewritten": [
+   "c1s1",
+   "c3s2"
+  ],
+  "notes": {
+   "c1s1": "'no human in the loop' unsupported -> 'sessions working inside the chat' (177.orchd.md s.1 Purpose)",
+   "c3s2": "'within three seconds' is the <=3 s budget, MEASURED 3.5 s once -> 'within seconds'"
+  }
+ }
+}
