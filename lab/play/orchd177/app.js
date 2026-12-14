@@ -7,9 +7,9 @@ const $ = s => document.querySelector(s);
 const TEST = new URLSearchParams(location.search).has('test');
 // owner 12-14T04:51Z/04:52Z: two languages (English / Chinese), YouTube-style caption (50 % black, bottom, on/off), and a gear
 // menu (font icon) holding speed, language and captions; chapter titles follow the language.  Same sentence ids in both
-// scripts, so a language switch keeps the sentence (like a voice switch).  zh = script.zh.json + zh.json + audio/zh (Edge Xiaoxiao).
+// scripts, so a language switch keeps the sentence (like a voice switch).  zh = script.zh.json + zh.json + audio/zh (Aliyun longanhuan, same voice as English since 12-14T06:0xZ).
 const [scene, script, scriptZh, zhL] = await Promise.all(['scene.json', 'script.json', 'script.zh.json', 'zh.json'].map(f => fetch(f).then(r => r.json())));
-const VOICES = ['aliyun', 'edge', 'zh'];       // audio dirs; 'zh' is the Chinese narration
+const VOICES = ['aliyun', 'zh'];       // audio dirs; one TTS for both languages (owner 12-14T05:35Z: unify; aliyun longanhuan)
 const timing = Object.fromEntries(await Promise.all(VOICES.map(async v => [v, await fetch(`audio/${v}/timing.json`).then(r => r.json())])));
 const flat = sc => sc.chapters.flatMap(c => c.sentences.map(s => ({ ...s, chapter: c.id, ctitle: c.title })));
 const SL = { en: flat(script), zh: flat(scriptZh) };
@@ -113,7 +113,7 @@ const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
 // ---- audio (the clock) -----------------------------------------------------------------------------------------
 const audio = new Audio(); audio.preload = 'auto';
-let enVoice = localStorage.getItem('arch.voice') || 'aliyun'; if (!['aliyun', 'edge'].includes(enVoice)) enVoice = 'aliyun';
+let enVoice = 'aliyun';   // Edge dropped (owner 12-14T05:35Z: one TTS)
 let voice = lang === 'zh' ? 'zh' : enVoice, speed = +(localStorage.getItem('arch.speed') || 1), i = 0, playing = false;
 let capOn = localStorage.getItem('arch.cap') !== 'off';
 let captionAt = 0, playingAt = 0;
@@ -169,7 +169,7 @@ function applyLangUI() {
   document.querySelectorAll('#menu2 [data-t]').forEach(e => { e.textContent = u[e.dataset.t]; });
   $('#caps [data-v=on]').textContent = u.on; $('#caps [data-v=off]').textContent = u.off;
   for (const n of Object.values(nodes)) n.el.firstChild.textContent = n.label[lang];
-  $('#voicerow').style.display = lang === 'zh' ? 'none' : '';
+  $('#voicerow').style.display = 'none';   // single voice: no choice to offer
   segOn('#langs', lang); segOn('#voices', enVoice); segOn('#speeds', String(speed)); segOn('#caps', capOn ? 'on' : 'off');
   buildChapters();
 }
@@ -290,7 +290,7 @@ window.__arch = {
   },
   // play sentence `id` at `sp`; caption + focus lag measured against the clip's 'playing' event
   async probeSync(id, sp) {
-    speed = sp; $('#speed').value = String(sp);
+    speed = sp; if ($('#speed')) $('#speed').value = String(sp);
     playing = true; playingAt = 0;
     const t0 = performance.now(); load(idx[id], 0, true);
     while (!playingAt && performance.now() - t0 < 4000) await nextFrame();
@@ -310,7 +310,7 @@ window.__arch = {
   setCaptions, setSpeed, switchLang, get lang() { return lang; },
   voiceSwitchKeeps() {
     const before = S[Math.min(5, S.length - 1)].id; load(idx[before], 0, false);
-    const other = enVoice === 'aliyun' ? 'edge' : 'aliyun', after = switchVoice(other), back = switchVoice(other === 'edge' ? 'aliyun' : 'edge');
+    const after = switchVoice('aliyun'), back = switchVoice('aliyun');   // one voice now: re-selecting it must keep the sentence
     return { ok: after === before && back === before && audio.src.includes(`/audio/${voice}/`), before, after, back, voice };
   },
 };
