@@ -12,6 +12,75 @@ Usage: kd12_ipad.py SRC_HTML OUT_HTML"""
 import re, html, json, sys, os, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+# owner 12-13 13:40-13:42Z: "ABCD are empty and the page image is blank -- redo the iPad edition, too much is missing".
+# The source HTML only carried a 1-line stem; so every card now takes stem + shared passage + options + figures from the
+# bank (KB_DIR, default ../../../kb) and renders the item's source pages itself (pdftoppm 110 dpi -> kd12/<id>_p<N>.jpg).
+import glob as _glob, subprocess as _sp, shutil as _sh
+KB = os.environ.get('KB_DIR') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'kb')
+ASSET = os.path.join(os.path.dirname(os.path.abspath(OUT_ARG)) if (OUT_ARG := (sys.argv[2] if len(sys.argv) > 2 else '')) else '.', 'kd12')
+
+
+def bank(iid):
+    s = iid.split('.')[0]
+    for f in _glob.glob(os.path.join(KB, s, 'items', '*.jsonl')):
+        for l in open(f, encoding='utf-8'):
+            if '"id": "%s"' % iid in l:
+                d = json.loads(l)
+                pas = {}
+                pf = os.path.join(KB, s, 'passages.jsonl')
+                if d.get('passage') and os.path.exists(pf):
+                    for x in open(pf, encoding='utf-8'):
+                        if '"id": "%s"' % d['passage'] in x:
+                            pas = json.loads(x)
+                src = {}
+                for x in open(os.path.join(KB, s, 'sources.jsonl'), encoding='utf-8'):
+                    if '"id": "%s"' % d['source'] in x:
+                        src = json.loads(x)
+                return s, d, pas, src
+    return None, {}, {}, {}
+
+
+def is_lfs(p):
+    with open(p, 'rb') as fh:
+        return fh.read(40).startswith(b'version https://git-lfs')
+
+
+def asset(s, d, rel):
+    """copy one bank image (figure crop) into kd12/, return its href; None when missing / an LFS pointer"""
+    cand = [os.path.join(KB, s, rel)] + _glob.glob(os.path.join(KB, s, 'ocr', d['source'], '**', os.path.basename(rel)), recursive=True)
+    f = next((c for c in cand if os.path.isfile(c) and not is_lfs(c)), None)
+    if not f:
+        return None
+    os.makedirs(ASSET, exist_ok=True)
+    name = (s + '_' + rel).replace('/', '_')
+    _sh.copyfile(f, os.path.join(ASSET, name))
+    return 'kd12/' + name
+
+
+def page_imgs(s, d, src):
+    """render the item's page and the next one from the source PDF (the real paper page, never another item's)"""
+    pdf = os.path.join(KB, s, str(src.get('path', '')))
+    if not d.get('page') or not pdf.endswith('.pdf') or not os.path.isfile(pdf) or is_lfs(pdf):
+        return []
+    n = int(_sp.run(['pdfinfo', pdf], capture_output=True, text=True).stdout.split('Pages:')[1].split()[0])
+    out = []
+    os.makedirs(ASSET, exist_ok=True)
+    for p in (int(d['page']), int(d['page']) + 1):
+        if p > n:
+            break
+        base = os.path.join(ASSET, '%s_p%03d' % (d['id'].replace('.', '_'), p))
+        _sp.run(['pdftoppm', '-f', str(p), '-l', str(p), '-r', '110', '-jpeg', '-jpegopt', 'quality=80', '-singlefile', pdf, base], check=True)
+        out.append(('kd12/' + os.path.basename(base) + '.jpg', p))
+    return out
+
+
+def md_imgs(s, d, text):
+    """inline ![](images/x.jpg) in stem / passage -> <img> from the item's OCR folder"""
+    def rep(m):
+        h = asset(s, d, m.group(1))
+        return '<img src="%s" loading="lazy">' % h if h else ''
+    return re.sub(r'!\[[^\]]*\]\(([^)]+)\)', rep, text)
+
 SRC, OUT = sys.argv[1], sys.argv[2]
 s = open(SRC).read()
 head_title = re.search(r'<title>(.*?)</title>', s).group(1)
@@ -94,6 +163,8 @@ ol.rounds .t{font-weight:600}ol.rounds .r{color:#0a5}
 ol.der{padding-left:22px}ol.der li{margin:6px 0}.math{display:block;margin:4px 0 2px;overflow-x:auto}
 .pics img{max-width:100%;border:1px solid #ddd;border-radius:8px;margin:6px 0}
 .src{font-size:14px;color:#555}
+ul.opts{list-style:none;padding:0;margin:10px 0}ul.opts li{background:#f9fafb;border:1px solid #e6e6e6;border-radius:8px;padding:8px 12px;margin:6px 0;font-size:16px}
+.pas{max-height:none;font-size:15px}.stem img,.pas img{max-width:100%;display:block;margin:6px 0}
 mjx-container[jax=SVG]{display:inline-block !important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
 @media (max-width:600px){.ans{grid-template-columns:1fr}body{font-size:16px}}
 """
@@ -102,6 +173,27 @@ parts = ['<!doctype html><html lang=zh><head><meta charset=utf-8><meta name=view
          '<title>%s（iPad 版）</title><style>%s</style></head><body>' % (head_title, CSS),
          '<h1>%s</h1><p class=lead>12 道题的官方答案和多个 AI 模型的答案不一致，复核后都保留官方答案，等老师人工复核。每题一张卡片：题干、官方答案、模型答案、'
          '目前结论；"复核经过"按轮次分段，"高中解法"给出推导。点上面的题目可以直接跳转。</p><nav>' % e(head_title)]
+PAGES = {}
+
+
+def body_html(n, b, old_stem):
+    iid = re.search(r'题库编号\s*([\w.\-]+)', re.sub(r'<[^>]+>', '', b)).group(1)
+    s, d, pas, src = bank(iid)
+    if not d:
+        return '<div class=stem>%s</div>' % old_stem
+    PAGES[n] = page_imgs(s, d, src)
+    h = []
+    if pas.get('text'):
+        h.append('<details><summary>阅读材料（共用题干）</summary><div class="stem pas">%s</div></details>' % md_imgs(s, d, e(pas['text'])))
+    h.append('<div class=stem>%s</div>' % md_imgs(s, d, e(d.get('stem') or '')))
+    figs = [x for x in (asset(s, d, f) for f in (d.get('figures') or [])) if x]
+    if figs:
+        h.append('<div class=pics>%s</div>' % ''.join('<img src="%s" loading="lazy">' % x for x in figs))
+    if d.get('choices'):
+        h.append('<ul class=opts>%s</ul>' % ''.join('<li>%s</li>' % md_imgs(s, d, e(c)) for c in d['choices']))
+    return ''.join(h)
+
+
 cards = []
 for n, b in secs:
     d = R[n]
@@ -119,7 +211,7 @@ for n, b in secs:
                 mods.append(cells[-1])
     pics = re.search(r'<div class=pics>(.*?)</div>', b, re.S)
     c = ['<section class=card id=q%s><h2>%s</h2><div class=meta>%s</div>' % (n, e(title), e(meta)),
-         '<div class=stem>%s</div>' % stem,
+         body_html(n, b, stem),
          '<div class=ans><div class=off><h4>官方答案</h4>%s</div><div class=mod><h4>AI 模型的答案</h4>%s</div></div>' % (
              re.sub(r'^\s*<b>[^<]*</b>', '', key), '<br>'.join(dict.fromkeys(mods)) or '—')]
     if d.get('conclusion'):
@@ -137,8 +229,12 @@ for n, b in secs:
         c.append('</ol></details>')
     if d.get('sources'):
         c.append('<details><summary>查过的答案来源</summary><ul class=src>%s</ul></details>' % ''.join('<li>%s</li>' % e(x) for x in d['sources']))
-    if pics:
-        c.append('<details><summary>原卷页图</summary><div class=pics>%s</div></details>' % pics.group(1))
+    pg = PAGES.get(n) or []
+    if pg:
+        c.append('<details><summary>原卷页图（第 %s 页）</summary><div class=pics>%s</div></details>' % (
+            '、'.join(str(p) for _, p in pg), ''.join('<img src="%s" loading="lazy">' % h for h, _ in pg)))
+    else:
+        c.append('<div class=meta>原卷页图：本题来自题库数据集（无原卷 PDF 页），题干与选项已对照网上刊印的原题全文。</div>')
     c.append('</section>')
     cards.append(''.join(c))
 parts.append('</nav>')
