@@ -35,3 +35,8 @@
 .i-toy-brick::before { content: "\e347"; }
 .i-image::before { content: "\e0f6"; }
 .i-printer::before { content: "\e141"; }
+.i-settings::before { content: "\e154"; }
+.i-captions::before { content: "\e3a4"; }
+.i-skip-back::before { content: "\e15f"; }
+.i-skip-forward::before { content: "\e160"; }
+.i-menu::before { content: "\e115"; }
