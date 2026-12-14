@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>回复机器人的消息为什么被吞 —— chathook 收取模块（bug 178 F.93）</title>
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--mut:#8b949e;--acc:#58a6ff;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--panel:#161b22;--line:#30363d}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:6px 0 2px}.sub{color:var(--mut);font-size:13px;margin-bottom:10px}
+.tabs{display:flex;gap:8px;margin:8px 0}.tabs button{flex:1;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:#21262d;color:var(--fg)}
+.tabs button.on.b{background:#3d1d20;border-color:var(--bad)}.tabs button.on.a{background:#12301b;border-color:var(--ok)}
+.stage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 10px 16px;overflow:hidden}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:stretch}
+.box{border:1px solid var(--line);border-radius:10px;padding:8px;min-height:92px;background:#0d1117;transition:border-color .3s,box-shadow .3s}
+.box h3{margin:0 0 4px;font-size:13px;color:var(--acc)}.box p{margin:0;font-size:12px;color:var(--mut)}
+.box.hot{border-color:var(--acc);box-shadow:0 0 0 2px #58a6ff55}.box.bad{border-color:var(--bad);box-shadow:0 0 0 2px #f8514955}.box.good{border-color:var(--ok);box-shadow:0 0 0 2px #3fb95055}
+.msg{position:absolute;left:0;top:118px;width:19%;transition:left .9s ease,opacity .5s,top .6s;background:#0b2240;border:1px solid var(--acc);border-radius:8px;padding:6px;font-size:11px;line-height:1.35;white-space:pre-wrap;word-break:break-all}
+.msg .q{color:var(--mut)}.msg .mk{background:#5a1e02;color:#ffb27a;border-radius:3px;padding:0 2px}.msg .mk.gone{background:transparent;color:var(--mut);text-decoration:line-through}
+.msg.drop{opacity:.15;top:210px}
+.verdict{margin-top:96px;min-height:2.6em;font-size:14px;padding:8px 10px;border-radius:8px;background:#0d1117;border:1px dashed var(--line)}
+.ctl{display:flex;gap:8px;margin:10px 0;align-items:center;flex-wrap:wrap}.ctl button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:#21262d;color:var(--fg)}
+.ctl .st{color:var(--mut);font-size:13px}
+.cap{font-size:15px;min-height:3.2em;margin:8px 0;padding:10px;background:#0d1117;border-left:3px solid var(--acc);border-radius:4px}
+pre.diff{background:#0d1117;border:1px solid var(--line);border-radius:8px;padding:10px;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow:auto;white-space:pre}
+.add{color:var(--ok)}.del{color:var(--bad)}.hl{color:var(--warn)}
+.facts{font-size:13px;color:var(--mut)}.facts b{color:var(--fg)}
+@media(max-width:700px){.row{grid-template-columns:repeat(5,minmax(64px,1fr))}.box h3{font-size:11px}.box p{font-size:10px}.msg{font-size:9px}}
+</style></head><body><main>
+<h1>回复机器人的消息为什么被吞</h1>
+<div class="sub">chathook 飞书收取模块（orchd 前面那一段）· bug 178 F.93 · 修复 chathook 05d9e15 · 影响期 12-13 11:05Z（2fca822 加引用）→ 12-14 05:54Z</div>
+<div class="tabs"><button id="tb" class="on b">修复前（bug）</button><button id="ta" class="a">修复后（05d9e15）</button></div>
+<div class="stage">
+ <div class="row">
+  <div class="box" id="n0"><h3>① 飞书服务器</h3><p>群里 Chaochao 回复机器人的那条回答</p></div>
+  <div class="box" id="n1"><h3>② feishu.mjs poll</h3><p>每 15 秒拉一次新消息</p></div>
+  <div class="box" id="n2"><h3>③ quoted()</h3><p>有 parent_id 时，把被引用的原文拼在前面</p></div>
+  <div class="box" id="n3"><h3>④ ownUntagged()</h3><p>判断"是不是我们自己发的"，是就跳过，防止机器人自问自答</p></div>
+  <div class="box" id="n4"><h3>⑤ inbox → room → orchd</h3><p>进收件箱，变成房间任务，派人回答</p></div>
+ </div>
+ <div class="msg" id="m"></div>
+ <div class="verdict" id="v"></div>
+</div>
+<div class="ctl"><button id="prev">◀ 上一步</button><button id="play">▶ 播放</button><button id="next">下一步 ▶</button><span class="st" id="st"></span></div>
+<div class="cap" id="cap"></div>
+<h3 style="margin:14px 0 6px;font-size:15px">修复 diff（bin/feishu.mjs，quoted()）</h3>
+<pre class="diff">  let t = p.deleted ? '(recalled)' : flat(p) || `[${p.msg_type}]`;
+  for (const x of p.mentions ?? []) t = t.split(x.key).join('@' + x.name);
+<span class="add">+ // a quoted BOT reply carries our '[chathook]' own-mark, and ownUntagged() reads any body
++ // containing it as our own echo -> the user's reply to a bot answer was dropped.
++ t = t.replace(/\[chathook\]\s*/g, '');</span>
+  const cap = depth ? 3000 : 1500;</pre>
+<pre class="diff"><span class="hl">// src/envelope.ts —— 没改，这就是"误判"的那一行</span>
+export const ownUntagged = (body, marked = false) =>
+  !envelope(body).tagged && (marked || <span class="del">body.includes('[chathook]')</span> || /^\s*\[live\]/.test(body));</pre>
+<div class="facts">
+<b>实测：</b>Chaochao 03:35Z（13:35 北京时间）那条和 05:45Z 那条，poll 都拉到了（已重放确认），但没有进 inbox，所以房间和 orchd 都没看到。orchd 日志里这段时间只收到老板 p2p 的 ask，正常派发了。<br>
+<b>测试：</b>test/feishu-quote-own.test.ts 把飞书接口打桩，跑真实的 poll：修复前失败，修复后通过；npm test 全绿。<br>
+<b>修复后：</b>05:45Z 那条在修复上线后立刻补进了 inbox，并已回复。
+</div>
+</main>
+<script>
+const MSG_RAW='我：selectdb 阿里云 监控指标 prometheus叫什么名字';
+const steps=[
+ {n:0, html:()=>`<span class="q">(回复 → 机器人 03:33 的回答)</span>\n${MSG_RAW}`, cap:'① Chaochao 在群里"回复"了机器人 03:33 的那条 SelectDB 回答。飞书给这条消息带上 parent_id，指向机器人那条回答。'},
+ {n:1, html:()=>`<span class="q">parent_id = 机器人那条</span>\n${MSG_RAW}`, cap:'② poll 拉到了这条新消息。到这一步一切正常，消息没有丢。'},
+ {n:2, html:(f)=>`<span class="q">&gt; [quote bot] <span class="mk${f?' gone':''}">[chathook]</span> c16_chhk_lark：官方列表在这里…</span>\n${MSG_RAW}`,
+  cap:(f)=>f?'③ quoted() 把被引用的机器人回答拼到前面，好让后面知道您在回复哪一条。修复后：拼进来的引用里，我们自己的 [chathook] 标记被去掉了（05d9e15 新加的一行）。':'③ quoted() 把被引用的机器人回答拼到前面，好让后面知道您在回复哪一条。问题就出在这里：机器人回答开头带着 [chathook] 标记（用来识别"这是我们自己发的"），它原样跟着进了消息正文。'},
+ {n:3, html:(f)=>`<span class="q">&gt; [quote bot] <span class="mk${f?' gone':''}">[chathook]</span> c16_chhk_lark：…</span>\n${MSG_RAW}`,
+  cap:(f)=>f?'④ ownUntagged() 在正文里找 [chathook]，这次找不到，于是判定"这是用户发的"，放行。':'④ ownUntagged() 在整段正文里找 [chathook]，在引用部分找到了，于是判定"这是我们自己的回声"，直接跳过。用户自己写的那句话也一起被丢了。',
+  bad:(f)=>!f},
+ {n:4, html:(f)=>f?`${MSG_RAW}`:`(被丢弃)`, cap:(f)=>f?'⑤ 消息进入 inbox，变成房间任务，派给回答的会话。修复上线后，05:45 那条立刻补收进来，已经回复。':'⑤ inbox 里没有这条，所以房间里没有任务，orchd 也从来没看到它。在 Chaochao 看来，就是"消息丢了"。从 12-13 11:05Z 起，凡是回复机器人回答的消息都会这样被吞。',
+  drop:(f)=>!f, good:(f)=>f},
+];
+let i=0, fixed=false, timer=null;
+const $=s=>document.querySelector(s), m=$('#m');
+function show(){
+ const s=steps[i];
+ for(let k=0;k<5;k++){const b=$('#n'+k);b.className='box'+(k===s.n?' hot':'');}
+ if(s.bad&&s.bad(fixed)) $('#n'+s.n).className='box bad';
+ if(s.good&&s.good(fixed)) $('#n'+s.n).className='box good';
+ if(s.drop&&s.drop(fixed)) $('#n3').className='box bad';
+ m.innerHTML=s.html(fixed);
+ m.style.left=(s.n*20.2+0.4)+'%';
+ m.classList.toggle('drop',!!(s.drop&&s.drop(fixed)));
+ $('#cap').textContent=typeof s.cap==='function'?s.cap(fixed):s.cap;
+ $('#v').innerHTML = i<3?'':(fixed?'<span style="color:var(--ok)">✔ 修复后：用户消息进入 inbox → 房间 → 回答</span>':'<span style="color:var(--bad)">✘ 修复前：用户消息被当成机器人回声，丢弃；房间和 orchd 都看不到</span>');
+ $('#st').textContent=`第 ${i+1}/${steps.length} 步 · ${fixed?'修复后':'修复前'}`;
+}
+function go(d){i=Math.max(0,Math.min(steps.length-1,i+d));show();}
+$('#prev').onclick=()=>{stop();go(-1)};$('#next').onclick=()=>{stop();go(1)};
+function stop(){clearInterval(timer);timer=null;$('#play').textContent='▶ 播放';}
+$('#play').onclick=()=>{ if(timer){stop();return;} if(i===steps.length-1)i=0; show(); $('#play').textContent='⏸ 暂停';
+ timer=setInterval(()=>{ if(i<steps.length-1){go(1);} else if(!fixed){fixed=true;setTab();i=0;show();} else stop(); },2600); };
+function setTab(){$('#tb').classList.toggle('on',!fixed);$('#ta').classList.toggle('on',fixed);}
+$('#tb').onclick=()=>{fixed=false;setTab();show()};$('#ta').onclick=()=>{fixed=true;setTab();show()};
+show();
+</script></body></html>
