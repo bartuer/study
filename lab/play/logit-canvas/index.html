@@ -1,0 +1,138 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>沿 logit 爬坡：一张画布</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#fff;color:#222}
+header{padding:8px 14px;border-bottom:1px solid #ddd}header h1{font-size:18px;margin:0}header p{margin:2px 0;font-size:13px;color:#555}
+#wrap{display:grid;grid-template-columns:1fr 300px;gap:0;height:calc(100vh - 64px)}#nsec .lab2{position:absolute;font-size:13px;white-space:nowrap;pointer-events:none}
+#cv{width:100%;height:100%;display:block}#stage{position:relative}.lab{position:absolute;pointer-events:none;font-size:14px;white-space:nowrap}
+aside{border-left:1px solid #ddd;padding:10px 12px;overflow:auto;font-size:13px;line-height:1.55}
+aside h3{font-size:14px;margin:12px 0 4px;padding-left:6px;border-left:4px solid var(--c)}
+.k{font-family:ui-monospace,monospace;background:#f4f4f4;padding:0 3px}
+label{display:block;margin:6px 0 0}input[type=range]{width:100%}
+button{font:inherit;padding:4px 10px;margin:4px 4px 0 0}
+@media(max-width:800px){#wrap{grid-template-columns:1fr;height:auto}#cv{height:70vh}}
+</style></head><body>
+<header><h1>沿 \(\operatorname{logit}\) 爬坡：一张画布</h1>
+<p>中心：S 曲线 \(\theta=\sigma(x)\)，横轴 \(x=\operatorname{logit}\theta\)。点 = FinBench it34 以后 235 个 case（收缩后验位置，实测 k/n）。拖动 \(\delta\) 看一次改动；点任意 case 看它的 Beta 后验。</p></header>
+<div id="wrap"><div id="stage"><canvas id="cv"></canvas><div id="labs"></div><div id="cap" style="position:absolute;left:60px;top:8px;right:20px;background:rgba(255,255,255,.92);border:1px solid #ccc;border-radius:6px;padding:6px 10px;font-size:14px;display:none"></div></div><aside>
+<label>改动 \(\delta\)（\(\operatorname{logit}\) 平移）：<b id="dv"></b><input id="d" type="range" min="-1" max="1.5" step="0.01" value="0"></label>
+<label>轮数 \(r\)：<b id="rv"></b><input id="r" type="range" min="1" max="10" step="1" value="3"></label>
+<label>噪声倍数（降噪 &lt;1，例如去掉 LO 回退）：<b id="nv"></b><input id="n" type="range" min="0.3" max="1.3" step="0.05" value="1"></label>
+<button id="play">▶ 平移演示</button><button id="climb">▶ 爬坡动画</button><button id="pause">⏸</button><div id="hist" style="font-size:12px;color:#444;margin-top:4px"></div><button id="reset">复位</button>
+<h3 style="--c:#d33">① 信息 \(=\) 斜率</h3>
+<div>S 曲线在 θ 处的斜率 \(\dfrac{d\theta}{dx}=\theta(1-\theta)=I\)。红色曲线就是 \(I\)：中间最高 0.25，两头趋近 0。一次运行关于 \(\delta\) 的 Fisher 信息 = \(\dfrac{(\partial\theta/\partial\delta)^2}{\operatorname{Var}y}=\dfrac{I^2}{I}=I\)。</div>
+<h3 style="--c:#e80">② 噪声 \(=\) 同一个 \(I\)</h3>
+<div>硬币方差 \(=I\)，翻转率 \(q=2I\)。bench 平均 \(H=\overline{I}\) = <b id="H"></b>。分数 95% 带宽 \(b=1.96\sqrt{H/(rN)}\) = <b id="b"></b>；两版本之差 ±<b id="bd"></b>。</div>
+<h3 style="--c:#29c">③ \(\delta\) 的估计</h3>
+<div>每个点沿 \(x\) 平移 \(\delta\)，竖直方向的提升 \(d\approx\delta I\)（中间被推得最多）。全量增益 \(D=\delta H\) = <b id="D"></b>。要证明它需要每臂 \(R=\dfrac{7.7H^2}{D^2\bar I_S}\) ≈ <b id="R"></b> 次（随机子集，\(\bar I_S=H\)）/ <b id="Rs"></b> 次（\(I\) 最大的 60 个）。</div>
+<h3 style="--c:#393">④ Beta 后验 = 在曲线上的位置和不确定性</h3>
+<div id="post">点一个 case：它的后验 \(\mathrm{Beta}(\alpha+k,\beta+n-k)\) 画在底部，均值就是它在曲线上的位置。\(\alpha=1.81,\ \beta=1.68\)（全部 case 拟合）。每次 KEEP，后验沿曲线移动，曲线本身不重画。</div>
+<h3 style="--c:#888">颜色</h3><div>点的颜色 = 该 case 的 \(I\)（红=接近 50%，信息最多；灰=接近 0/1）。蓝色虚线框 = \(I\) 最大的 60 个（选子集）。</div>
+<p style="color:#777;margin-top:14px">数据：cluster 207.legs/theory/s9.py；推导：<a href="../notes/noise-derivations.html">noise-derivations</a>。H 用后验期望（Jensen 修正）。</p>
+</aside></div>
+<section id="nsec" style="border-top:1px solid #ddd;padding:10px 14px">
+<h2 style="font-size:17px;margin:4px 0">选 \(N\)：bench 规模与轮数的曲线</h2>
+<p style="font-size:13px;color:#555;margin:2px 0">纵轴：分数 95% 带宽 \(b=1.96\sqrt{H/(rN)}\)（实线）与两版本之差 \(\sqrt2\,b\)（虚线）；横轴：总判定次数 \(rN\)（对数）。<b>黑线的 \(H\) 直接取自上面画布</b>：每个 case 的 Beta 后验期望 \(E[\theta(1-\theta)\mid k,n]\) 的平均，随 \(\delta\) 和噪声倍数实时变化。灰线为参照：EVN Sonnet \(H\approx0.04\)。竖线标出 120×3、242×3、242×5。</p>
+<canvas id="cv2" style="width:100%;height:380px;display:block"></canvas><div id="labs2" style="position:relative"></div>
+<p style="font-size:13px;color:#555">读法：带宽只取决于 \(rN\) 与 \(H\)。同样 ±2 分，\(H\) 大约要 \(rN\approx3.84H/0.02^2\)；把 \(H\) 降一半（去掉 LO 回退、多数票打分），所需次数也减半，曲线整体下移 \(1/\sqrt2\)。按类别分层时，每类各有自己的 \(H\)，这条曲线对每类分别成立，总带宽按各类占比合成。</p>
+</section>
+<script>
+const C=[["FB_1",22,36],["FB_10",12,33],["FB_100",14,17],["FB_101",11,17],["FB_102",17,22],["FB_103",2,2],["FB_104",6,14],["FB_105",9,14],["FB_106",9,15],["FB_107",13,16],["FB_108",7,19],["FB_109",3,17],["FB_11",9,33],["FB_110",3,3],["FB_111",0,3],["FB_112",2,2],["FB_113",2,3],["FB_114",6,12],["FB_115",13,13],["FB_116",7,12],["FB_117",3,7],["FB_118",2,3],["FB_119",2,9],["FB_12",21,29],["FB_120",2,2],["FB_121",1,2],["FB_122",0,5],["FB_123",1,1],["FB_124",2,2],["FB_125",14,32],["FB_126",1,1],["FB_127",3,19],["FB_128",15,22],["FB_129",8,10],["FB_13",11,16],["FB_130",1,1],["FB_131",4,4],["FB_132",1,7],["FB_133",1,13],["FB_134",2,3],["FB_135",10,23],["FB_136",3,24],["FB_137",15,26],["FB_138",21,39],["FB_139",9,11],["FB_14",16,27],["FB_140",0,4],["FB_141",7,18],["FB_142",6,6],["FB_143",8,15],["FB_144",15,16],["FB_145",14,15],["FB_146",7,8],["FB_147",1,1],["FB_148",2,2],["FB_149",15,17],["FB_15",6,10],["FB_150",3,4],["FB_151",3,3],["FB_152",12,23],["FB_153",11,11],["FB_155",9,14],["FB_156",0,2],["FB_157",6,19],["FB_158",7,13],["FB_159",1,1],["FB_16",1,2],["FB_160",2,2],["FB_161",1,1],["FB_162",4,6],["FB_163",21,34],["FB_164",9,11],["FB_165",18,23],["FB_166",9,13],["FB_167",1,3],["FB_168",0,2],["FB_169",14,19],["FB_17",3,3],["FB_171",4,14],["FB_172",0,3],["FB_173",7,7],["FB_174",9,10],["FB_175",18,28],["FB_176",10,26],["FB_177",4,5],["FB_178",10,18],["FB_179",10,13],["FB_18",12,18],["FB_180",10,11],["FB_181",8,17],["FB_182",7,10],["FB_183",9,22],["FB_184",20,35],["FB_185",1,1],["FB_186",0,4],["FB_187",7,11],["FB_188",7,10],["FB_189",13,19],["FB_19",17,20],["FB_190",3,19],["FB_191",20,33],["FB_192",4,13],["FB_193",12,15],["FB_194",0,4],["FB_195",10,19],["FB_196",3,17],["FB_197",1,1],["FB_198",8,14],["FB_199",4,5],["FB_2",0,1],["FB_20",9,24],["FB_200",0,3],["FB_201",15,21],["FB_202",13,21],["FB_203",8,19],["FB_204",11,26],["FB_205",4,12],["FB_206",17,33],["FB_207",2,24],["FB_209",11,12],["FB_21",0,2],["FB_210",2,31],["FB_211",17,20],["FB_212",0,10],["FB_213",3,10],["FB_214",0,1],["FB_215",1,2],["FB_216",0,2],["FB_217",15,35],["FB_218",8,13],["FB_219",2,3],["FB_22",7,13],["FB_220",2,3],["FB_221",8,12],["FB_222",13,15],["FB_223",5,16],["FB_224",13,34],["FB_225",0,4],["FB_226",1,10],["FB_227",0,2],["FB_228",2,2],["FB_229",6,24],["FB_23",20,35],["FB_230",10,30],["FB_231",9,14],["FB_232",3,9],["FB_233",1,6],["FB_234",5,15],["FB_235",2,10],["FB_236",17,26],["FB_237",13,22],["FB_238",1,2],["FB_239",0,2],["FB_24",13,13],["FB_240",0,19],["FB_241",18,41],["FB_242",4,25],["FB_243",0,8],["FB_25",2,11],["FB_26",7,12],["FB_27",1,7],["FB_28",10,20],["FB_29",12,13],["FB_3",1,20],["FB_30",31,41],["FB_31",1,2],["FB_32",3,3],["FB_33",11,11],["FB_34",7,11],["FB_35",11,12],["FB_36",10,21],["FB_37",10,11],["FB_38",3,3],["FB_39",1,1],["FB_4",11,13],["FB_40",8,21],["FB_41",0,4],["FB_42",9,21],["FB_43",2,2],["FB_44",16,22],["FB_45",0,1],["FB_46",0,1],["FB_47",7,42],["FB_48",19,33],["FB_49",4,15],["FB_5",1,30],["FB_50",9,13],["FB_51",0,3],["FB_53",16,27],["FB_54",8,14],["FB_55",3,4],["FB_56",9,11],["FB_57",5,6],["FB_58",7,18],["FB_59",4,12],["FB_6",0,1],["FB_60",0,2],["FB_61",0,2],["FB_62",1,1],["FB_63",3,3],["FB_65",4,4],["FB_66",19,32],["FB_67",20,38],["FB_68",3,23],["FB_69",4,11],["FB_7",7,11],["FB_70",1,2],["FB_71",8,11],["FB_72",5,27],["FB_73",11,12],["FB_74",1,5],["FB_75",7,7],["FB_77",4,6],["FB_78",17,26],["FB_79",13,16],["FB_8",9,18],["FB_80",0,4],["FB_81",0,6],["FB_82",6,18],["FB_83",0,1],["FB_84",3,7],["FB_85",1,11],["FB_86",4,19],["FB_87",2,15],["FB_88",13,13],["FB_89",11,16],["FB_9",10,15],["FB_90",22,31],["FB_91",0,14],["FB_92",0,2],["FB_93",16,30],["FB_94",1,1],["FB_95",8,9],["FB_97",17,30],["FB_98",1,1]],A=1.81,B=1.68;
+const cv=document.getElementById('cv'),g=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+let sel=null,delta=0,anim=null;
+const sig=x=>1/(1+Math.exp(-x)),lg=p=>Math.log(p/(1-p));
+const cs=C.map(([id,k,n],i)=>{const t=(k+A)/(n+A+B),s=n+A+B;return{id,k,n,t,x:lg(t),Ie:t*(1-t)*s/(s+1),j:((i*9301+49297)%233280)/233280-.5}});
+function shifted(c){const t=sig(c.x+delta);return{t,x:c.x+delta}}
+function stats(){const nm=+$('n').value,r=+$('r').value,N=242;
+ const I=cs.map(c=>{const t=sig(c.x+delta),s=c.n+A+B;return t*(1-t)*s/(s+1)});
+ const H=I.reduce((a,b)=>a+b,0)/I.length*nm; // noise multiplier scales per-verdict variance
+ const top=[...I].sort((a,b)=>b-a).slice(0,60);const Is=top.reduce((a,b)=>a+b,0)/60*nm;
+ const D=delta*H/nm; const b=1.96*Math.sqrt(H/(r*N));
+ $('H').textContent=H.toFixed(3);window._H=H;$('b').textContent='±'+(100*b).toFixed(1)+' 分';$('bd').textContent=(100*b*Math.SQRT2).toFixed(1)+' 分';
+ $('D').textContent=(D>=0?'+':'')+(100*D).toFixed(1)+' 分';
+ const R=Math.abs(D)<1e-3?'∞':Math.round(7.68*H*H/(D*D*H)),Rs=Math.abs(D)<1e-3?'∞':Math.round(7.68*H*H/(D*D*Is));
+ $('R').textContent=R;$('Rs').textContent=Rs;$('dv').textContent=delta.toFixed(2);$('rv').textContent=r;$('nv').textContent='×'+nm;
+ return{top:new Set(cs.map((c,i)=>[I[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,60).map(v=>v[1]))}}
+function draw(){const W=cv.width=cv.clientWidth*devicePixelRatio,Hh=cv.height=cv.clientHeight*devicePixelRatio;g.setTransform(1,0,0,1,0,0);g.scale(devicePixelRatio,devicePixelRatio);
+ const w=cv.clientWidth,h=cv.clientHeight,L=50,Rm=20,T=20,post=sel!==null?140:0,Bm=50+post;
+ const X=x=>L+(x+4)/8*(w-L-Rm),Y=t=>T+(1-t)*(h-T-Bm);
+ const st=stats();
+ g.fillStyle='#fff';g.fillRect(0,0,w,h);
+ // axes
+ g.strokeStyle='#ccc';g.lineWidth=1;g.font='12px system-ui';g.fillStyle='#666';
+ for(let x=-4;x<=4;x++){g.beginPath();g.moveTo(X(x),T);g.lineTo(X(x),h-Bm);g.stroke();g.fillText(x,X(x)-4,h-Bm+14)}
+ for(let t=0;t<=1.001;t+=.25){g.beginPath();g.moveTo(L,Y(t));g.lineTo(w-Rm,Y(t));g.stroke();g.fillText((t*100|0)+'%',8,Y(t)+4)}
+ labs.length=0;labs.push([String.raw`x=\operatorname{logit}\theta=\ln\frac{\theta}{1-\theta}`,w-Rm-190,h-Bm+18,'#333']);labs.push([String.raw`\theta\ \text{通过率}`,4,T-18,'#333']);
+ // I curve (scaled: 0.25 -> 100%)
+ g.strokeStyle='#d33';g.lineWidth=2;g.beginPath();for(let x=-4;x<=4;x+=.02){const t=sig(x);const y=Y(4*t*(1-t));x==-4?g.moveTo(X(x),y):g.lineTo(X(x),y)}g.stroke();
+ labs.push([String.raw`I=\theta(1-\theta)=\frac{d\theta}{dx}\ \ (\times4)`,X(-1.3),Y(1)+2,'#d33']);
+ // sigmoid
+ g.strokeStyle='#111';g.lineWidth=3;g.beginPath();for(let x=-4;x<=4;x+=.02){x==-4?g.moveTo(X(x),Y(sig(x))):g.lineTo(X(x),Y(sig(x)))}g.stroke();
+ labs.push([String.raw`\theta=\sigma(x)=\frac{1}{1+e^{-x}}`,X(1.6),Y(sig(2.3))-40,'#111']);
+ // top-60 band
+ const tx=[...st.top].map(i=>cs[i].x+delta);g.strokeStyle='#29c';g.setLineDash([5,4]);g.strokeRect(X(Math.min(...tx)),T,X(Math.max(...tx))-X(Math.min(...tx)),h-T-Bm);g.setLineDash([]);
+ // points
+ cs.forEach((c,i)=>{const s=shifted(c);const I=s.t*(1-s.t);const hue=Math.round(4*I*255);
+  if(delta!==0){g.strokeStyle='rgba(40,150,200,.35)';g.beginPath();g.moveTo(X(c.x),Y(c.t));g.lineTo(X(s.x),Y(s.t));g.stroke()}
+  g.fillStyle=`rgb(${120+hue/2|0},${150-hue/2|0},${150-hue/2|0})`;g.beginPath();g.arc(X(s.x),Y(s.t)+c.j*6,i===sel?6:3.2,0,7);g.fill();
+  if(i===sel){g.strokeStyle='#393';g.lineWidth=2;g.stroke();g.lineWidth=1}});
+ // posterior panel
+ if(sel!==null){const c=cs[sel],a=A+c.k,b=B+c.n-c.k,y0=h-20,hp=post-40;
+  labs.push([String.raw`\text{${c.id}}:\ ${c.k}/${c.n}\ \to\ \mathrm{Beta}(${a.toFixed(2)},\,${b.toFixed(2)}),\ \tilde\theta=${(100*c.t).toFixed(0)}\%,\ I=${c.Ie.toFixed(3)}`,L,h-post-6,'#393']);
+  const lb=(p,q)=>lgam(p)+lgam(q)-lgam(p+q);let mx=0,pts=[];
+  for(let x=-4;x<=4;x+=.02){const t=sig(x);const d=Math.exp((a)*Math.log(t)+(b)*Math.log(1-t)-lb(a,b));pts.push([x,d]);mx=Math.max(mx,d)}
+  g.strokeStyle='#393';g.fillStyle='rgba(50,150,50,.15)';g.beginPath();g.moveTo(X(-4),y0);pts.forEach(([x,d])=>g.lineTo(X(x),y0-d/mx*hp));g.lineTo(X(4),y0);g.fill();g.stroke();
+  labs.push([String.raw`p(x\mid k,n)\ \text{（logit 尺度）}`,X(2.2),y0-hp-8,'#666']);
+  g.strokeStyle='#393';g.setLineDash([3,3]);g.beginPath();g.moveTo(X(c.x+delta),Y(sig(c.x+delta)));g.lineTo(X(c.x+delta),y0);g.stroke();g.setLineDash([])}
+ cv._X=X;cv._Y=Y;renderLabs();drawN(window._H)}
+
+function drawN(H){const c=document.getElementById('cv2');if(!c)return;const w=c.clientWidth,h=c.clientHeight;c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;const g2=c.getContext('2d');g2.scale(devicePixelRatio,devicePixelRatio);
+ const L=56,Rm=20,T=14,B=36,x0=Math.log10(100),x1=Math.log10(5000),ymax=0.10;
+ const X=n=>L+(Math.log10(n)-x0)/(x1-x0)*(w-L-Rm),Y=b=>T+(1-b/ymax)*(h-T-B);
+ g2.fillStyle='#fff';g2.fillRect(0,0,w,h);g2.strokeStyle='#ddd';g2.fillStyle='#666';g2.font='12px system-ui';
+ for(const n of [100,200,300,500,1000,2000,3000,5000]){g2.beginPath();g2.moveTo(X(n),T);g2.lineTo(X(n),h-B);g2.stroke();g2.fillText(n,X(n)-10,h-B+14)}
+ for(let b=0;b<=ymax+1e-9;b+=0.02){g2.beginPath();g2.moveTo(L,Y(b));g2.lineTo(w-Rm,Y(b));g2.stroke();g2.fillText('±'+(b*100).toFixed(0)+' 分',6,Y(b)+4)}
+ const curve=(Hh,col,dash,k)=>{g2.strokeStyle=col;g2.lineWidth=2.5;g2.setLineDash(dash);g2.beginPath();for(let lx=x0;lx<=x1;lx+=.01){const n=10**lx,b=k*1.96*Math.sqrt(Hh/n);const y=Y(Math.min(b,ymax));lx==x0?g2.moveTo(X(n),y):g2.lineTo(X(n),y)}g2.stroke();g2.setLineDash([])};
+ curve(H,'#111',[],1);curve(H,'#111',[6,4],Math.SQRT2);curve(0.04,'#aaa',[],1);curve(0.04,'#aaa',[6,4],Math.SQRT2);
+ const marks=[[360,'120×3'],[726,'242×3'],[1210,'242×5']];g2.strokeStyle='#29c';g2.fillStyle='#29c';
+ for(const [n,t] of marks){g2.setLineDash([3,3]);g2.beginPath();g2.moveTo(X(n),T);g2.lineTo(X(n),h-B);g2.stroke();g2.setLineDash([]);const b=1.96*Math.sqrt(H/n);g2.beginPath();g2.arc(X(n),Y(b),4,0,7);g2.fill();g2.fillText(t+'  ±'+(100*b).toFixed(1)+'（差 ±'+(100*b*Math.SQRT2).toFixed(1)+'）',X(n)+5,Y(b)-8)}
+ const n2=3.84*H/0.0004;if(n2<5000){g2.fillStyle='#d33';g2.beginPath();g2.arc(X(n2),Y(0.02),4,0,7);g2.fill();g2.fillText('±2 分需 rN≈'+Math.round(n2),X(n2)+5,Y(0.02)+14)}
+ const lb=document.getElementById('labs2');lb.innerHTML='';const add=(tex,x,y,col)=>{const d=document.createElement('div');d.className='lab2';d.style.left=x+'px';d.style.top=(y-h-4)+'px';d.style.color=col;katex.render(tex,d,{throwOnError:false});lb.appendChild(d)};
+ add(String.raw`H=${H.toFixed(3)}\ (\text{后验期望，来自画布})`,X(1800),Y(1.96*Math.sqrt(H/1800))-34,'#111');
+ add(String.raw`H=0.04\ (\text{EVN Sonnet})`,X(150),Y(1.96*Math.sqrt(0.04/150))-6,'#888');
+ add(String.raw`rN`,w-Rm-30,h-B+2,'#333');}
+
+// ---- hill-climb animation (simulated steps on the real starting positions) ----
+const STEPS=[{name:'改动 1',d:0.25},{name:'改动 2',d:-0.10},{name:'改动 3',d:0.30},{name:'改动 4',d:0.05},{name:'改动 5',d:0.20}];
+let rs=7;const rnd=()=>{rs=(rs*16807)%2147483647;return rs/2147483647};const gauss=()=>{let u=rnd(),v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+let climbing=false,paused=false,hist=[];
+const cap=t=>{const c=$('cap');c.style.display='block';katex.render?(c.innerHTML=t,renderMathInElement(c,{delimiters:[{left:'\\(',right:'\\)',display:false}]})):c.textContent=t};
+const wait=ms=>new Promise(r=>{const t0=performance.now();const f=()=>{if(!climbing)return r();if(paused){requestAnimationFrame(f);return}performance.now()-t0>=ms?r():requestAnimationFrame(f)};f()});
+const tween=(from,to,ms)=>new Promise(r=>{const t0=performance.now();let acc=0,last=t0;const f=now=>{if(!climbing)return r();if(!paused)acc+=now-last;last=now;const u=Math.min(acc/ms,1),e=u<.5?2*u*u:1-2*(1-u)**2;delta=from+(to-from)*e;$('d').value=delta;draw();u<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
+const score=()=>cs.reduce((a,c)=>a+sig(c.x+delta),0)/cs.length;
+async function climb(){climbing=true;paused=false;hist=[];delta=0;$('d').value=0;sel=null;draw();
+ cap('起点：235 个 case 在 S 曲线上的位置 = 各自的 Beta 后验 \\(\\tilde\\theta_j\\)。平均通过率 '+(100*score()).toFixed(1)+'%。');await wait(2500);
+ for(const st of STEPS){if(!climbing)break;
+  const I=cs.map(c=>{const t=sig(c.x+delta);return t*(1-t)});const H=I.reduce((a,b)=>a+b,0)/I.length;const Is=[...I].sort((a,b)=>b-a).slice(0,60).reduce((a,b)=>a+b,0)/60;
+  cap(`<b>${st.name}</b> ① 选子集：按 \\(I_j=\\theta_j(1-\\theta_j)\\) 取最大的 60 个（蓝框），\\(\\bar I_S=${Is.toFixed(3)}\\)，全量 \\(H=${H.toFixed(3)}\\)。`);await wait(2500);
+  const R=800,se=Math.sqrt(2/(R*Is)),dh=st.d+se*gauss(),z=dh/se;
+  cap(`<b>${st.name}</b> ② 两臂各跑 \\(R=${R}\\) 次：\\(\\hat\\delta=${dh.toFixed(2)}\\)，\\(\\mathrm{SE}=\\sqrt{2/(R\\bar I_S)}=${se.toFixed(2)}\\)，\\(z=${z.toFixed(1)}\\)。预测全量增益 \\(\\hat D=\\hat\\delta H=${(100*dh*H>=0?'+':'')+(100*dh*H).toFixed(1)}\\) 分。`);await wait(3000);
+  if(z>1.96){const s0=score();cap(`<b>${st.name}</b> ③ KEEP（\\(z>1.96\\)）：每个点沿 \\(x\\) 平移 \\(\\delta\\)，中间的点被推得最多（\\(d\\approx\\delta I\\)）。`);await tween(delta,delta+st.d,2500);
+   const s1=score();hist.push(`${st.name} KEEP ${(100*s0).toFixed(1)}→${(100*s1).toFixed(1)}%`);
+   cap(`<b>${st.name}</b> ④ Beta 更新：新运行加入后验，点在曲线上的位置更新；曲线不变。平均通过率 ${(100*s0).toFixed(1)}% → <b>${(100*s1).toFixed(1)}%</b>。下一轮按新的 \\(I_j\\) 重选子集。`);await wait(3000)}
+  else{hist.push(`${st.name} REJECT (z=${z.toFixed(1)})`);cap(`<b>${st.name}</b> ③ REJECT（\\(z=${z.toFixed(1)}\\le1.96\\)）：区分不出与噪声的差别，不平移。`);await wait(2500)}
+  $('hist').innerHTML=hist.join('<br>')}
+ if(climbing)cap(`结束：平均通过率 <b>${(100*score()).toFixed(1)}%</b>。所有变化都是沿同一条 \\(\\operatorname{logit}\\) 曲线的平移；子集、噪声、\\(\\delta\\) 估计、后验都由 \\(I\\) 连接。（步长为示意，起点为实测）`);climbing=false}
+const labs=[];function renderLabs(){const box=document.getElementById('labs');box.innerHTML='';for(const [tex,x,y,col] of labs){const d=document.createElement('div');d.className='lab';d.style.left=x+'px';d.style.top=y+'px';d.style.color=col;try{katex.render(tex,d,{throwOnError:false})}catch(e){d.textContent=tex}box.appendChild(d)}}
+function lgam(z){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let x=z,y=z,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const v of c)s+=v/++y;return -t+Math.log(2.5066282746310005*s/x)}
+cv.onclick=e=>{const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;let best=null,bd=1e9;
+ cs.forEach((c,i)=>{const s=shifted(c);const dx=cv._X(s.x)-mx,dy=cv._Y(s.t)+c.j*6-my,d=dx*dx+dy*dy;if(d<bd){bd=d;best=i}});sel=bd<900?best:null;draw()};
+['d','r','n'].forEach(id=>$(id).oninput=()=>{delta=+$('d').value;draw()});
+$('reset').onclick=()=>{climbing=false;$('cap').style.display='none';$('hist').innerHTML='';cancelAnimationFrame(anim);$('d').value=0;delta=0;sel=null;draw()};
+$('play').onclick=()=>{cancelAnimationFrame(anim);let t0=null;const step=ts=>{t0??=ts;const u=Math.min((ts-t0)/6000,1);delta=0.6*u;$('d').value=delta;draw();if(u<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
+$('climb').onclick=()=>{climbing=false;setTimeout(climb,50)};$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'▶':'⏸'};addEventListener('resize',draw);renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false}],ignoredClasses:['lab']});draw();
+</script></body></html>

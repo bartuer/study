@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>在 Logit 上爬坡 · 附：打分器自一致性 k 与 λ 的极大似然估计</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>body{font-family:system-ui,sans-serif;max-width:860px;margin:2em auto;line-height:1.6;padding:0 1em}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 10px;text-align:right}th{background:#f4f4f4}.note{color:#a33}</style></head><body>
+<h1>在 \(\operatorname{Logit}\) 上爬坡 · 附：打分器自一致性 \(k\) 与 \(\lambda\) 的极大似然估计</h1>
+<p>c16_chhk_lark · 2026-12-14 · 数据：40 份 hard45 final × 5 次重判（同一打分器），22 台机 <code>.cihc79/evnlocal</code> 逐项判语</p>
+<h2>1. 判定规则（打分器源码）</h2>
+<p>每个子项 \(i\) 得分 \(s_i\in\{0,1,2,3,4\}\)。子项通过当且仅当 \(s_i&gt;2\)。整份判定：</p>
+$$\text{PASS}\iff \frac{\#\{i: s_i>2\}}{n}\ \ge\ 1.0 \iff \min_i s_i\ \ge 3$$
+<p>实测 199/199 次重判吻合。这是一个 AND：任一子项 \(\le 2\) 整份 FAIL。</p>
+<h2>2. 参数 \(k\)：压线子项数</h2>
+$$k=\#\{\,i:\ s_i\in\{2,3\}\,\}$$
+<p>2 和 3 紧贴过线边界（2 = 差一点没过，3 = 刚过）。0、1、4 离线远，重判几乎不变，不计入。</p>
+<h2>3. 模型与参数 \(\lambda\)</h2>
+<p>假设每个压线子项在一次重判里独立地以小概率 \(p\) 跨线。整份判定不变需要 \(k\) 个都不跨：</p>
+$$P(\text{稳定}\mid k)=(1-p)^k=e^{-\lambda k},\qquad \lambda=-\ln(1-p)\approx p$$
+<p>\(\lambda\) 的含义：<b>单个压线子项在一次重判中跨线的概率</b>（取对数后）。翻转概率 \(q(k)=1-e^{-\lambda k}\)。</p>
+<h2>4. 极大似然估计</h2>
+<p>样本：第 \(j\) 份 final（\(j=1..N\)，\(N=40\)），\(k_j\) 取原始判分的压线数，\(y_j=1\) 表示 5 次重判中出现过 PASS/FAIL 翻转。似然：</p>
+$$L(\lambda)=\prod_{j=1}^{N}\big(1-e^{-\lambda k_j}\big)^{y_j}\big(e^{-\lambda k_j}\big)^{1-y_j}$$
+$$\ell(\lambda)=\sum_{j}\Big[\,y_j\ln\!\big(1-e^{-\lambda k_j}\big)-(1-y_j)\,\lambda k_j\Big]$$
+<p>令导数为 0：</p>
+$$\frac{d\ell}{d\lambda}=\sum_j\Big[\,y_j\frac{k_j e^{-\lambda k_j}}{1-e^{-\lambda k_j}}-(1-y_j)\,k_j\Big]=0$$
+<p>数值求解（网格步长 \(10^{-4}\)）：</p>
+$$\hat\lambda=0.0783,\quad \ell(\hat\lambda)=-50.79,\quad 95\%\ \text{CI (似然比，}\Delta\ell\le1.92):\ [0.039,\ 0.138]$$
+<p>检验：\(\sum_j q(k_j)=9.7\)，实测翻转 11 份。</p>
+<h2>5. 按 \(k\) 分桶</h2>
+<table><tr><th>k</th><th>份数</th><th>翻转</th><th>实测率</th><th>模型 \(1-e^{-\hat\lambda k}\)</th></tr><tr><td>0</td><td>1</td><td>1</td><td>1.00</td><td>0.00</td></tr><tr><td>1</td><td>5</td><td>1</td><td>0.20</td><td>0.08</td></tr><tr><td>2</td><td>7</td><td>2</td><td>0.29</td><td>0.14</td></tr><tr><td>3</td><td>8</td><td>1</td><td>0.12</td><td>0.21</td></tr><tr><td>4</td><td>7</td><td>2</td><td>0.29</td><td>0.27</td></tr><tr><td>5</td><td>5</td><td>2</td><td>0.40</td><td>0.32</td></tr><tr><td>7</td><td>5</td><td>2</td><td>0.40</td><td>0.42</td></tr><tr><td>8</td><td>1</td><td>0</td><td>0.00</td><td>0.47</td></tr><tr><td>10</td><td>1</td><td>0</td><td>0.00</td><td>0.54</td></tr></table>
+<p class="note">注意：分桶后单调趋势很弱；逐份预测能力 AUC = 0.503（翻转组平均 k=3.64，稳定组 3.76）。所以 \(k\) 只能预测集合层面的平均翻转率，不能预测某一份会不会翻。\(\lambda\) 置信区间宽（约 ×3.5），样本只有 40 份。</p>
+<h2>6. 各爬坡集：k、λ、迭代、增益</h2>
+<p><b>旁白：</b>同一个 \(\hat\lambda\) 下，每个集合的预测翻转率只由它的平均 \(k\) 决定。表里同时列出这个集合上爬坡用到的迭代和测到的增益，对照"增益是否大于噪声"。</p>
+<table><tr><th>集合</th><th>平均 k</th><th>预测翻转（仅打分器）\(1-e^{-\hat\lambda k}\)</th><th>实测翻转（同迭代 rep 间不一致）</th><th>runs（迭代数）</th><th>增益</th><th>runs/增益点</th></tr><tr><td style='text-align:left'>B02 small23</td><td>0.49</td><td>3.8%</td><td>25.3%</td><td>1,537（43）</td><td>+5.0 pt</td><td>307</td></tr><tr><td style='text-align:left'>B03 fast39</td><td>3.02</td><td>21.1%</td><td>35.6%</td><td>997（23）</td><td>+11.3 pt</td><td>88</td></tr><tr><td style='text-align:left'>B03 start87</td><td>2.47</td><td>17.6%</td><td>35.9%</td><td>3,200（28）</td><td>+4.9 pt</td><td>653</td></tr><tr><td style='text-align:left'>B03 quality64</td><td>3.38</td><td>23.3%</td><td>38.8%</td><td>2,412（22）</td><td></td><td></td></tr><tr><td style='text-align:left'>O985 small150</td><td>3.63</td><td>24.7%</td><td>13.5%</td><td>2,438（58）</td><td>+0.2 pt</td><td></td></tr><tr><td style='text-align:left'>FB climb74</td><td>3.80</td><td>25.7%</td><td>38.0%</td><td>6,200（57）</td><td>+19.3 pt</td><td>321</td></tr><tr><td style='text-align:left'>FB climb120</td><td>3.53</td><td>24.1%</td><td>40.0%</td><td>10,128（58）</td><td>+37.0 pt</td><td>274</td></tr><tr><td style='text-align:left'>FB hard45</td><td>3.97</td><td>26.7%</td><td>41.4%</td><td>3,883（56）</td><td>+38.8 pt</td><td>100</td></tr></table>
+<p><b>旁白：</b>"实测翻转"= 同一迭代、同一 case 的两个 rep 判定不一致的比例（ledger 里所有 rep 两两配对）。它包含 agent 重跑的方差，所以普遍高于只算打分器的预测值；只算打分器的实测值（40 份 × 5 次重判，两两配对）为 12.5%。</p>
+<p><b>翻转与爬坡努力是不是指数关系？</b>就这 8 个集合看，<b>不是</b>：</p>
+<ul><li>k 与实测翻转的相关系数只有 0.31。B02 small23 的 k=0.49，实测翻转却有 25%，主要来自 agent 方差。</li>
+<li>log(runs/增益点) 与实测翻转的相关系数是 −0.27（6 个有增益的集合），方向和"翻转越大越费力"相反，且很弱。</li>
+<li>理论上应该是平方关系，不是指数：要分辨 \(d\) 个点的增益，需要的重复数 \(r\propto \sigma^2/d^2\)，而单次判定方差 \(\sigma^2\approx\) 实测翻转 / 2。所以噪声翻倍，所需 runs 翻倍。</li>
+<li>集合间努力差异主要由"能涨多少"（\(d\)）决定：hard45、climb120 涨了 37–39 点，每点约 100–270 runs；start87 只涨 4.9 点，每点 650 runs。</li></ul>
+<p>λ 对所有集合取同一个 \(\hat\lambda=0.0783\)（95% CI [0.039, 0.138]）。B02 RegressionBench stage2 打分器每份只有约 2.8 个 LLM 子项，其余是规则断言，所以 k 很小，几乎没有打分器噪声。B02 爬坡在这里成功、B03 在 weekly 1000 上难，与此一致。</p>
+<h2>7. 用公式消除噪声：选子集与选子项</h2>
+<p><b>旁白：</b>一次比较两个配置 A、B 时，每个 case 的"判定差"里混着打分器噪声。噪声大小由 \(q(k)\) 决定，所以两件事可以直接用这个公式做。</p>
+<h3>7.1 选子集：按 \(k\) 定重复次数</h3>
+<p>设 case 的真实通过率为 \(\pi\)，\(r\) 次独立判定的均值方差约为：</p>
+$$\operatorname{Var}(\bar y)\approx\frac{\pi(1-\pi)+q(k)\,\big(1-q(k)\big)}{r}$$
+<p>要让一个 case 上 \(\Delta\pi=d\) 的改进在 \(z\) 个标准差下可分辨：</p>
+$$r(k)\ \ge\ \frac{2z^2\big[\pi(1-\pi)+q(k)(1-q(k))\big]}{d^2}$$
+<p>做法：</p>
+<ol><li>只保留 \(k\le 2\) 的 case 做"快集"，1–2 reps 就能比较</li><li>\(k\ge 4\) 的 case 要么提到 \(r\ge 3\)，要么移出爬坡集、只做监测</li><li>整集预算固定时，把重复次数按 \(q(k)\) 成比例分配（压线多的多跑）</li><li>KEEP 判据用整集均值差除以 \(\sqrt{\sum_j \mathrm{Var}_j}\)，而不是固定的"超过对照 spread"</li></ol>
+<h3>7.2 选子项：只看稳定子项</h3>
+<p>PASS 取决于 \(\min_i s_i\)，所以一个反复在 2/3 之间摆动的子项会单独决定整份翻转。</p>
+<ol><li>对每个子项估计跨线率 \(\hat p_i=\#\{\text{跨 }2/3\}/(\text{重判次数}-1)\)（自一致性实验已有 553 个 final×子项）</li><li>爬坡指标改为<b>稳定子项通过率</b>：只计 \(\hat p_i&lt;0.1\) 的子项，或对 \(s_i\) 取多次判分中位数再按 \(&gt;2\) 判</li><li>探针瞄准 \(s_i=2\) 且 \(\hat p_i\) 低的子项：这类是"真错"，修好就稳定变 PASS</li><li>\(s_i=3\) 且 \(\hat p_i\) 高的子项是噪声源，不追</li></ol>
+<p class="note">诚实说明：\(k\) 只在集合平均层面成立，逐份预测 AUC=0.503。7.2 里的子项级跨线率 \(\hat p_i\) 才是更精确的量，下一步用它重拟模型。</p>
+<h2>8. 公式里每个符号</h2>
+<ul><li>\(s_i\)：子项 \(i\) 的判官得分（0–4）</li><li>\(n\)：该份 final 的子项总数</li><li>\(k\)：压线子项数（\(s_i\in\{2,3\}\)）</li><li>\(p\)：单个压线子项在一次重判中跨 2/3 线的概率</li><li>\(\lambda=-\ln(1-p)\)：每个压线子项的"翻转强度"；\(\hat\lambda\) 为其 MLE</li><li>\(y_j\)：第 \(j\) 份 5 次重判是否出现过 PASS/FAIL 不一致</li><li>\(q(k)=1-e^{-\lambda k}\)：有 \(k\) 个压线子项时整份翻转的概率</li></ul>
+</body></html>

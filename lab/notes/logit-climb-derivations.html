@@ -1,0 +1,131 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>在 Logit 上爬坡：公式讲解（逐式推导）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>body{font-family:system-ui,sans-serif;max-width:880px;margin:2em auto;line-height:1.75;padding:0 1em}table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:4px 10px;text-align:right}th{background:#f4f4f4}.box{background:#f7f9fc;border-left:4px solid #4a7;padding:.5em 1em;margin:1em 0}.why{background:#fffaf0;border-left:4px solid #d90;padding:.4em 1em;margin:.8em 0}.data{background:#f4fbf4;border-left:4px solid #393;padding:.4em 1em;margin:.8em 0}h2{margin-top:2em;border-bottom:1px solid #ddd}</style></head><body>
+<h1>在 \(\operatorname{Logit}\) 上爬坡：公式讲解（逐式推导）</h1>
+<p>helix_chhk_teams · 2026-12-15 · owner 04:13Z：“第五部分逐式推导单独拿出来详细写，讲明原理，特别是这些理论之间最直觉的解释，最好配具体的数据例子”。上级页面：<a href="logit-climb.html">在 Logit 上爬坡：理论总览</a>（第五部分的检查表与修正仍在那里）。数据：FinBench it34 以后，235 个 case、3154 次判定、34 个迭代（<code>207.legs/theory/load.py</code> 重建；本页例子的脚本：cluster <code>207.legs/theory/s9.py</code>）。数值统一用修正后的 \(H=0.195\)。</p>
+
+<div class="box"><b>最直觉的一句话：</b>每个 case 是一枚偏硬币，正面概率 \(\theta\)。把 \(\theta\) 画在 logit 尺子上，换回概率就是一条 S 曲线。<b>这条 S 曲线在 \(\theta\) 处的斜率恰好是 \(\theta(1-\theta)\)，硬币的方差也恰好是 \(\theta(1-\theta)\)。</b>本页所有公式都来自这个“巧合”。它不是巧合：伯努利分布的自然参数就是 logit，斜率和方差在这里是同一个量。
+<ul>
+<li>斜率 = 改动能把这个 case 推动多少（信号）；</li>
+<li>方差 = 这个 case 自己抖得多厉害（噪声）；</li>
+<li>信号² / 噪声 = \(I^2/I=I\) = 一次运行的信息量。</li>
+</ul>
+所以“自一致性、可推动性、信息量、单次方差”是同一个数 \(I=\theta(1-\theta)\)，只是从不同方向看。</div>
+
+<p><b>三个假设</b>（全页只用这三个）：</p>
+<ul>
+<li><b>A 伯努利</b>：agent 版本固定时，case \(j\) 的每次运行独立地以概率 \(\theta_j\) 通过。</li>
+<li><b>B 平移</b>：一个改动让每个 case 的 \(\operatorname{logit}\theta_j\) 加上同一个 \(\delta\)。</li>
+<li><b>C 先验</b>：各 case 的 \(\theta_j\) 来自同一个 \(\text{Beta}(\alpha,\beta)\)。</li>
+</ul>
+<p>推导顺序：A → (1)(2)；B → (3)；A+B → (4)；(4) → (5) → (6)；A → (7)；A+C → (8)。</p>
+
+<h2>(1) 单次运行的方差 = \(I\)</h2>
+$$y\in\{0,1\},\quad E[y]=\theta,\quad E[y^2]=\theta\ (\text{因为 }1^2=1,\ 0^2=0)$$
+$$\operatorname{Var}(y)=E[y^2]-E[y]^2=\theta-\theta^2=\theta(1-\theta)=I .$$
+<div class="why"><b>原理：</b>结果只有过和不过，所以“有多不确定”只取决于 \(\theta\) 离 0.5 有多近。\(\theta=0.5\) 时最难猜，\(I=0.25\)；\(\theta=0.1\) 或 0.9 时 \(I=0.09\)；\(\theta=0\) 或 1 时完全确定，\(I=0\)。\(I\) 是一个开口向下的抛物线，顶点在 50%。</div>
+
+<h2>(2) 翻转率 \(q=2I\)</h2>
+<p>同一个 case 独立跑两次，结果不同，即“先过后挂”或“先挂后过”：</p>
+$$q=\theta(1-\theta)+(1-\theta)\theta=2\theta(1-\theta)=2I .$$
+<div class="why"><b>原理：</b>“自一致性差”不是一种新的噪声，它就是单次方差的两倍。所以 \(I\) 可以直接用“同一迭代内的重跑对”测出来，不需要知道 \(\theta\)。</div>
+<div class="data"><b>数据：</b>按收缩后的 \(\tilde\theta\) 分档，比较预测的 \(2I\) 和同一迭代内重跑对的实测翻转率（共 3445 对）：
+<table><tr><th>\(\tilde\theta\) 档</th><th>case 数</th><th>预测 \(2I\)</th><th>实测 \(q\)</th><th>重跑对</th></tr>
+<tr><td>0–20%</td><td>14</td><td>0.245</td><td>0.154</td><td>356</td></tr>
+<tr><td>20–40%</td><td>54</td><td>0.413</td><td>0.352</td><td>631</td></tr>
+<tr><td>40–60%</td><td>66</td><td>0.491</td><td><b>0.489</b></td><td>1470</td></tr>
+<tr><td>60–80%</td><td>80</td><td>0.430</td><td>0.406</td><td>817</td></tr>
+<tr><td>80–100%</td><td>21</td><td>0.266</td><td>0.076</td><td>171</td></tr>
+<tr><th>全部</th><td>235</td><td></td><td><b>0.389</b>（\(\Rightarrow H=q/2=0.195\)）</td><td>3445</td></tr></table>
+读法：形状完全符合抛物线，中间档几乎分毫不差。两头的实测比预测低，说明这些 case 的真实 \(\theta\) 比收缩估计更靠近 0 或 1。这和 3.4 的“全挂多出 7 个”是同一个现象：单个 Beta 先验对两头收缩过度。这是假设 C 的已知限制，只影响排序的尾部。</div>
+
+<h2>(3) 平移下每个 case 的增益 \(d\approx\delta I\)</h2>
+<p>logit 把 (0,1) 拉直成整条实数轴：\(\operatorname{logit}\theta=\ln\frac{\theta}{1-\theta}\)。它的反函数是 S 曲线 \(\sigma(x)=\frac{1}{1+e^{-x}}\)。由假设 B，\(\theta'=\sigma(\operatorname{logit}\theta+\delta)\)。一阶泰勒展开：</p>
+$$d=\theta'-\theta\approx\sigma'(\operatorname{logit}\theta)\cdot\delta .$$
+<p>S 曲线的导数：</p>
+$$\sigma'(x)=\frac{e^{-x}}{(1+e^{-x})^2}=\sigma(x)\big(1-\sigma(x)\big)\quad\Longrightarrow\quad d\approx\theta(1-\theta)\,\delta=\delta I .$$
+<div class="why"><b>原理：</b>在 logit 尺子上，“推一把”对所有 case 是同一段距离 \(\delta\)。换回通过率时，S 曲线在中间最陡、两头最平，所以中间的 case 被推得最多，两头几乎推不动。<br>
+为什么用 logit 而不是“每个 case 加同样的百分点”？因为 95% 的 case 不可能再加 10 个百分点；logit 永远不会推出 0–1 之外。而且实测中它的拟合最好（5/5 个集合，见“在 Logit 上爬坡：选子集”第 4 节）。“按剩余空间 \(c(1-\theta)\) 成比例提升”在 5/5 个集合上反而最差：改动并不最帮助接近 0 的 case，而是最帮助中间的 case。</div>
+<div class="data"><b>数据：</b>FinBench hard45 上拟合出的一步改动 \(\delta=+0.305\)。精确值与近似值对比：
+<table><tr><th>起点 \(\theta\)</th><td>10%</td><td>30%</td><td>50%</td><td>70%</td><td>90%</td></tr>
+<tr><th>精确 \(\sigma(\operatorname{logit}\theta+\delta)-\theta\)</th><td>+3.1</td><td>+6.8</td><td>+7.6</td><td>+6.0</td><td>+2.4</td></tr>
+<tr><th>近似 \(\delta\,\theta(1-\theta)\)</th><td>+2.7</td><td>+6.4</td><td>+7.6</td><td>+6.4</td><td>+2.7</td></tr></table>
+（单位：百分点）同一个改动，50% 的 case 提升 7.6 分，10%/90% 的只提升 2.5–3 分。近似误差 ≤ 0.4 分，\(\delta\) 小时可以放心用一阶。</div>
+
+<h2>(4) 一次运行对 \(\delta\) 的 Fisher 信息 = \(I\)</h2>
+<p>一次观测关于参数 \(\delta\) 的 Fisher 信息 = （期望对参数的导数）² ÷ 观测的方差：</p>
+$$\mathcal I_j(\delta)=\frac{\big(\partial\theta_j/\partial\delta\big)^2}{\operatorname{Var}(y_j)}=\frac{I_j^2}{I_j}=I_j .$$
+<div class="why"><b>原理（信噪比）：</b>想用 case \(j\) 判断“改动有没有用”，信号是它被推动的量 \(\propto I_j\)，噪声是它自己的抖动 \(\sqrt{I_j}\)。信噪比的平方 \(=I_j^2/I_j=I_j\)。<br>
+两头的 case 虽然抖得少，但也推不动；中间的 case 抖得多，但被推得更多。两者相抵，净效果是中间更好，好处正好是 \(I\)。<br>
+Fisher 信息可加：跑 \(n\) 次就是 \(nI\)；信息的倒数就是估计的方差下界（Cramér–Rao）。</div>
+<div class="data"><b>数据：</b>50% 的 case \(I=0.25\)，10% 的 case \(I=0.09\)。要对同一个 \(\delta\) 得到同样的精度，10% 的 case 要多跑 \(0.25/0.09\approx2.8\) 倍。一个 0/14 的 case（收缩后 \(\tilde\theta\)=10%）每跑一次，只值一个 50% case 的 36%。</div>
+
+<h2>(5) \(\delta\) 的估计精度：\(\operatorname{Var}(\hat\delta)=2/(R\,\bar I_S)\)</h2>
+<p>一臂在子集 \(S\) 上共跑 \(R=\sum_j r_j\) 次，总信息 \(\sum_j r_jI_j=R\,\bar I_S\)，所以一臂对 logit 水平的估计方差是 \(1/(R\bar I_S)\)。改动臂减基线臂，两个独立估计相减，方差相加：</p>
+$$\operatorname{Var}(\hat\delta)=\frac{1}{R\bar I_S}+\frac{1}{R\bar I_S}=\frac{2}{R\,\bar I_S}.$$
+<div class="why"><b>原理：</b>“2”来自两臂都有噪声。\(\bar I_S\) 是“每次运行平均值多少信息”。选子集唯一能改变的就是 \(\bar I_S\)；改不了的是“两臂”这个 2，以及跑多少次 \(R\)。</div>
+
+<h2>(6) 公式 2：\(R=2z^2H^2/(D^2\bar I_S)\)</h2>
+<p>全量增益是所有 case 增益的平均，用 (3)：</p>
+$$D=\frac1M\sum_{j=1}^{M}\delta I_j=\delta\,H\qquad\Longrightarrow\qquad\delta=D/H .$$
+<p>要在显著性 \(z\)（5% 假阳性，\(z=1.96\)）下看出 \(\delta\)，需要 \(\delta\ge z\sqrt{\operatorname{Var}(\hat\delta)}\)。代入 (5)：</p>
+$$\frac{D}{H}\ge z\sqrt{\frac{2}{R\,\bar I_S}}\quad\Longrightarrow\quad R=\frac{2z^2H^2}{D^2\,\bar I_S}=\frac{7.68\,H^2}{D^2\,\bar I_S}.$$
+<div class="why"><b>原理，三个因子各有来历：</b>
+<ul>
+<li>\(H^2\)：全量增益被“平均 \(I\)”稀释了一次（\(D=\delta H\)），要从 \(D\) 反推 \(\delta\) 就要除以 \(H\)，平方后成为 \(H^2\)。</li>
+<li>\(\bar I_S\)：子集每次运行的信息量，是选子集的唯一杠杆。</li>
+<li>\(2z^2=7.68\)：“两臂”的 2 乘以显著性门槛的平方。只控制假阳性；若同时要求 80% 的概率检出真实增益，\(z\) 换成 \(1.96+0.84=2.80\)，系数变成 15.7，约 2 倍的 run。</li>
+</ul>
+<b>可迁移性就在这一行里：</b>子集只负责估 \(\delta\)，全集增益 \(=\hat\delta\cdot H\)。子集选得再偏，只要假设 B 成立（\(\delta\) 处处相同），结论就能迁移到全集；守门 case 用来检验 B。</div>
+<div class="data"><b>数据（逐步算一遍 +3 分）：</b>\(H=0.195\)，目标 \(D=0.03\)：
+<ol>
+<li>需要的 \(\delta=D/H=0.03/0.195=0.154\)（logit 单位）。</li>
+<li>要求 \(1.96\cdot\text{SE}(\hat\delta)\le0.154\)，即 \(\text{SE}\le0.0785\)，\(\operatorname{Var}\le0.00616\)。</li>
+<li>随机子集 \(\bar I_S=H=0.195\)：\(R=2/(0.00616\times0.195)\approx1660\) 次/臂。</li>
+<li>最好的子集 \(\bar I_S\approx0.23\)–0.245（后验期望与代入法之间）：\(R\approx1320\)–1410，省 15–20%。+6 分：\(D\) 翻倍，\(R\) 降到 1/4，约 415 次/臂。</li>
+</ol></div>
+
+<h2>(7) 公式 1：\(b=1.96\sqrt{H/(rN)}\)</h2>
+<p>一个 bench 分数是 \(N\) 个 case × \(r\) 轮、共 \(rN\) 次结果的平均。由 A，各次独立，方差按 (1) 相加：</p>
+$$\operatorname{Var}(\bar y)=\frac{1}{(rN)^2}\sum_{j=1}^{N}r\,I_j=\frac{rNH}{(rN)^2}=\frac{H}{rN}.$$
+<p>次数多时由中心极限定理近似正态，95% 落在 ±1.96 个标准差内（1.96 是标准正态的 97.5% 分位数）：</p>
+$$b=1.96\sqrt{\frac{H}{rN}},\qquad b_{\text{两版本之差}}=1.96\sqrt{\frac{2H}{rN}} .$$
+<div class="why"><b>原理：</b>只有总次数 \(rN\) 进入方差，所以“多加 case”和“多跑一轮”在降噪上等价。误差按 \(1/\sqrt{rN}\) 下降：次数翻 4 倍，误差减半。“3 轮”不是理论拐点，只是 \(1/\sqrt r\) 收益递减的一个合理折中，对任何 \(H\) 都一样；\(H\) 决定绝对精度。<br>
+<b>可信性就在这一行里：</b>当前爬坡阶段的 \(H\)（中间 case 越多，\(H\) 越大）和次数 \(rN\) 一起决定分数能信到 ±几分。</div>
+<div class="data"><b>数据：</b>
+<ul>
+<li>我们（\(H=0.195\)），242×3=726 次：\(b=1.96\sqrt{0.195/726}=\pm3.2\) 分；两版本之差 ±4.5 分。</li>
+<li>Sonnet 在 EVN 上（多数 case 在 0 或 1，\(H\approx0.04\)），同样 726 次：±1.5 分。</li>
+<li>实测检验：194fb27 同一迭代 15 对重跑，平均 168 个共同 case，两次分数的平均绝对差实测 4.0 分；由 \(\sqrt{2H/N}\cdot\sqrt{2/\pi}\) 预测 3.8 分。</li>
+</ul></div>
+
+<h2>(8) 收缩后验：\(\tilde\theta=(k+\alpha)/(n+\alpha+\beta)\)</h2>
+<p>由 A+C，先验 \(\text{Beta}(\alpha,\beta)\) 乘以二项似然，仍是 Beta（共轭）：后验 \(\text{Beta}(\alpha+k,\beta+n-k)\)，均值</p>
+$$\tilde\theta=\frac{k+\alpha}{n+\alpha+\beta}=w\cdot\frac{k}{n}+(1-w)\cdot\frac{\alpha}{\alpha+\beta},\qquad w=\frac{n}{n+\alpha+\beta}.$$
+<p>\(\alpha,\beta\) 由全部 case 的 Beta-二项边际似然最大化得到：\(\alpha=1.81,\beta=1.68\)（均值 0.52，相当于 3.5 次虚拟试验）。</p>
+<p><b>为什么 \(H\) 要用 0.195 而不是 0.208：</b>\(I=\theta(1-\theta)\) 是凹函数，把后验均值代进去会高估（Jensen 不等式）。正确的是后验期望：</p>
+$$E\big[\theta(1-\theta)\mid\text{数据}\big]=\tilde\theta(1-\tilde\theta)\cdot\frac{s'}{s'+1},\qquad s'=\alpha+\beta+n .$$
+<p>它比代入值小一个因子 \(s'/(s'+1)\)，这一项正是后验方差。</p>
+<div class="why"><b>原理：</b>一个 case 只跑 4 次，4/4 很可能是运气。全体 case 的分布告诉我们“典型 case 在哪”，把它当作 3.5 次虚拟试验加进去，数据越多，虚拟试验的权重越小。这是“借全体的力”稳住个体。</div>
+<div class="data"><b>数据（留出法检验：用一半的运行预测另一半）：</b>
+<table><tr><th>用前一半估计</th><th>预测后一半的均方误差</th></tr>
+<tr><td>原始通过率 \(k/n\)</td><td>0.0476</td></tr>
+<tr><td><b>收缩后验 \(\tilde\theta\)</b></td><td><b>0.0437</b>（误差小 8%）</td></tr>
+<tr><td>全体均值（不看 case）</td><td>0.0885</td></tr></table>
+<table><tr><th>前 3 次</th><th>case 数</th><th>原始估计</th><th>收缩估计</th><th>之后实际通过率</th></tr>
+<tr><td>0/3</td><td>32</td><td>0%</td><td>28%</td><td><b>25%</b></td></tr>
+<tr><td>3/3</td><td>47</td><td>100%</td><td>74%</td><td><b>73%</b></td></tr></table>
+前 3 次全挂的 case，之后其实有 25% 的通过率；按原始通过率算 \(I=0\)，会被当成没信息丢掉。收缩估计 28% 几乎正好。全过的一侧同理：74% 对 73%。</div>
+
+<h2>九、合起来：一张因果图</h2>
+<div class="box">
+<p><b>估 θ</b>（8：贝叶斯）→ <b>算 I</b>（1：方差 = 2：翻转/2 = 3：斜率 = 4：信息）→ 两个用法：</p>
+<ul>
+<li><b>可信性</b>（7）：分数的误差 \(\propto\sqrt{H/(rN)}\)。\(H\) 是当前阶段的平均 \(I\)，\(rN\) 是跑多少次。</li>
+<li><b>可迁移性</b>（5、6）：子集估 \(\delta\)，信息 \(\bar I_S\) 决定花多少次；乘 \(H\) 迁移到全集；守门 case 检验 \(\delta\) 处处相同。</li>
+</ul>
+<p>唯一真正能大幅降成本的旋钮是 \(H\)，也就是单次判定的噪声：去掉 LibreOffice 回退、多数票打分。挑 case 最多省 15–20%，降噪能省得多。</p>
+</div>
+</body></html>

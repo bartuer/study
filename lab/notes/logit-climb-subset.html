@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>在 Logit 上爬坡：噪声、bench 规模与选子集（英文稿）</title><style>body{font-family:system-ui,sans-serif;max-width:960px;margin:2em auto;padding:0 1em;line-height:1.55}table{border-collapse:collapse;margin:.8em 0}td,th{border:1px solid #ccc;padding:.25em .6em;text-align:left}th{background:#f3f3f3}pre{background:#f7f7f9;padding:.7em;overflow-x:auto}code{background:#f3f3f3}</style></head><body>
+<h1>在 \(\operatorname{Logit}\) 上爬坡：噪声、bench 规模与选子集（英文稿）</h1>
+<p>Owner 2026-12-15T03:28:51Z (Feishu p2p): "subset-selection-formula.md and noise-one-page.md should merge to single theory article". This article replaces both.  It also absorbs the data check of logit-climb-subset-history-check.md (bd0e787b; its tables stay there as the evidence appendix).  Theory 1, the grader's k and lambda, keeps its own article: grader-lambda-mle.md.  Plan: cluster 207 Phase N (bench size) and Phase T (subset selection, T.5).  Code: 207.legs/theory/ (load.py reads the 8 historical ledgers, 33,967 verdicts in 199 iterations; s1..s8 are the steps cited below).</p>
+<p>Sources merged:</p>
+<ul><li>subset-selection-formula.md (cj03_chhk_u4, 31c57e5e; section 9 by c16_p2p_6, d2d77b51): the derivation, in sections 1-5 below.</li><li>noise-one-page.md (d1cedffe / ca7488c4): the one-quantity form, in section 0.</li><li>logit-climb-subset-history-check.md (bd0e787b): the checks against every subset since B02, in section 6.</li></ul>
+<p>Where the sources disagreed, this article uses ONE estimate: the SHRUNK per-case pass rate (Beta posterior, section 1.3). Raw observed rates overstate the spread of theta, which understates the noise.  Section 9 of subset-selection-formula.md used raw rates and gave +-2.7 pt for 242 x 3.  With the shrunk estimate it is +-3.3 pt, and every number here uses the shrunk one.</p>
+<hr>
+<h2 id="s0">0. The whole theory on one page</h2>
+<p>Every case j has a true pass probability theta_j for the current agent.  A "run" means the agent runs once and is graded once, so theta_j folds in the agent, the harness and the grader.  Everything we have called noise is a view of one quantity:</p>
+<pre>I_j = theta_j (1 - theta_j)</pre>
+<table><tr><th>concept</th><th>in terms of I</th></tr><tr><td>flip rate / self-consistency</td><td>q_j = 2 I_j  (two reruns disagree)</td></tr><tr><td>grader noise, harness noise</td><td>each only pushes theta_j toward 0.5, i.e. raises I_j; their variances ADD</td></tr><tr><td>k, lambda (grader-lambda-mle.md)</td><td>explain WHY a case sits near 0.5 (sub-items on the 2</td><td>3 line): diagnosis, not input</td></tr><tr><td>information a run carries about a step</td><td>I_j (Fisher information for a log-odds shift)</td></tr><tr><td>effect of a climb step on a case</td><td>d_j = delta I_j  (log-odds shift; best fit on 5/5 sets)</td></tr><tr><td>bench noise level</td><td>H = mean of I_j over the bench</td></tr></table>
+<p>Two formulas answer the owner's two questions.</p>
+<p><b>Formula 1, how stable a score is (bench size and reps):</b></p>
+<pre>95 % half-width of a bench score:   b = 1.96 sqrt( H / (r N) )        &lt;=&gt;   r N = 3.84 H / b^2</pre>
+<p><b>Formula 2, how many runs prove a step, and on which cases:</b></p>
+<pre>runs per arm to resolve a full-bench gain D:   R = 2 z^2 H^2 / (D^2 Ibar_S)      (z = 1.96: R = 7.7 H^2 / (D^2 Ibar_S))</pre>
+<p>Ibar_S is the mean I over the runs spent on subset S.  Choose S by largest shrunk I_j, add a guard sample of high-theta cases, and re-rank after every KEEP.</p>
+<p>Three consequences:</p>
+<ol><li><b>One knob: H.</b>  Lowering per-verdict noise lowers the cost directly; examples are no LibreOffice fallback and no shared shocks. A higher pass rate also lowers H.  Choosing cases barely helps (at most ~17 %, section 6.4).</li><li><b>Cases and reps trade one for one.</b>  Only the product rN matters for noise.  At a fixed budget, add cases before reps (section 4.2), because new cases also cut the selection error.</li><li><b>Climbing empties the middle.</b>  Each KEEP pushes middle cases toward 1, so H falls and the next step gets cheaper.</li></ol>
+<hr>
+<h2 id="s1">1. One case: where the noise comes from</h2>
+<h3>1.1 Notation</h3>
+<table><tr><th>symbol</th><th>meaning</th></tr><tr><td>j = 1..M</td><td>cases of the full bench (FinBench M = 242)</td></tr><tr><td>y_jt in {0,1}</td><td>verdict of run t of case j (agent once, graded once)</td></tr><tr><td>O, g(O)</td><td>the final.xlsx of a run; probability the grader says PASS on that O</td></tr><tr><td>theta_j = E[y] = E_O[g(O)]</td><td>true pass probability of case j for the current tip</td></tr><tr><td>q_j</td><td>flip rate: P(two independent runs disagree)</td></tr><tr><td>h, W_h = M_h / M</td><td>stratum (family x starting band) and its share of the full bench</td></tr><tr><td>n_h, r</td><td>cases taken from stratum h; reps per case per arm</td></tr><tr><td>delta</td><td>log-odds gain of a step; d_j its effect on case j</td></tr></table>
+<h3>1.2 Grader and harness noise add, they do not cancel</h3>
+<p>Assumption A1: runs of one case are independent given theta_j.  Then y_jt ~ Bernoulli(theta_j) and</p>
+<pre>q_j = 2 theta_j (1 - theta_j) = 2 I_j                                                          (1.1)</pre>
+<p>By the law of total variance, conditioning on the agent's output O:</p>
+<pre>I_j = Var(y) = Var_O( g(O) )  +  E_O[ g(O)(1 - g(O)) ]                                         (1.2)
+               harness/agent       grader</pre>
+<p>Regrading one final twice flips with q_g = 2 E_O[g(1-g)].  Theory 1 gives q_g = 1 - e^{-lambda k_j}.  Hence</p>
+<pre>q_j = q_a + q_g(k_j),    q_a = 2 Var_O(g)                                                      (1.3)</pre>
+<p>There is no cross term: the "third noise" seen in real runs is exactly q_a + q_g.  Measured on hard45: q_g = 12.5 % (40 finals x 5 regrades, Excel screenshots), q_obs = 41.4 % (rep pairs), so q_a is about 28.9 %, ~70 % of the noise.</p>
+<p>Per-band check on hard45 (4a484950).  The measured flip sits 0.03-0.04 above 2p(1-p) in every band.  That excess is the A1 violation of section 3.</p>
+<table><tr><th>per-case p</th><th>cases</th><th>measured q</th><th>2p(1-p)</th></tr><tr><td>&lt;0.1</td><td>5</td><td>0.056</td><td>0.052</td></tr><tr><td>0.1-0.3</td><td>12</td><td>0.338</td><td>0.307</td></tr><tr><td>0.3-0.7</td><td>24</td><td>0.518</td><td>0.478</td></tr><tr><td>0.7-0.9</td><td>4</td><td>0.401</td><td>0.371</td></tr></table>
+<h3>1.3 Cases differ: the Beta model and shrinkage</h3>
+<p>Across the cases of a set, theta_j ~ Beta(a, b) (beta-binomial maximum likelihood on every (iteration, case) group with &gt;= 2 reps). Two derived numbers:</p>
+<pre>mu = a / (a + b)            mean pass rate
+rho = 1 / (a + b + 1)       intra-case correlation (share of verdict variance BETWEEN cases)
+H = E[theta (1 - theta)] = mu (1 - mu)(1 - rho)                                                (1.4)</pre>
+<p>The per-case estimate is the posterior mean, never the raw rate k_j / n_j:</p>
+<pre>theta_hat_j = (a + k_j) / (a + b + n_j),    I_j = theta_hat_j (1 - theta_hat_j)                (1.5)</pre>
+<p>Why it matters: on FinBench climb120, cases seen 0/4 in one half of the reps pass 26 % in the other half, and cases seen 4/4 pass only 65 % (section 6.2).  Any subset picked on "observed pass rate in the last few reps" was partly picked on noise.  Our past habit did this: hard45 was chosen FAIL-heavy, fast39 / start87 by start rate.</p>
+<p>FinBench it34+ (181 cases, 2695 verdicts): a = 1.81, b = 1.68, mu = 0.52, rho = 0.22, <b>H = 0.208</b>.</p>
+<hr>
+<h2 id="s2">2. Bench size: how many runs keep a score within +-b (theory 2)</h2>
+<p>The score is the mean of N x r verdicts.  Under A1:</p>
+<pre>Var(S) = H / (N r)        =&gt;    b = 1.96 sqrt(H / (N r)),    N r = 3.84 H / b^2                (2.1)</pre>
+<p>Check: the score gap between two reps of one iteration has SD sqrt(2 Var) = sqrt(q_bar / N) (8770298b):</p>
+<table><tr><th>iteration</th><th>N</th><th>q_bar</th><th>measured abs gap</th><th>model</th></tr><tr><td>194fb27</td><td>168</td><td>31.9 %</td><td>4.0</td><td>4.3</td></tr><tr><td>194fb27cg27c</td><td>109</td><td>37.6 %</td><td>5.5</td><td>5.9</td></tr><tr><td>194fb29skb</td><td>106</td><td>40.5 %</td><td>6.6</td><td>6.2</td></tr></table>
+<p>95 % half-width b (pt) on FinBench, ours (H = 0.208) vs Sonnet on EVN.  For Sonnet, q is measured as 0.121 / 0.130 on 242 x 3 (builds 62941818 / 62078730), so H is about 0.063.</p>
+<table><tr><th>N x r</th><th>242x1</th><th>242x2</th><th>242x3</th><th>242x5</th><th>242x8</th><th>120x3</th><th>45x3</th></tr><tr><td>ours DS</td><td>5.7</td><td>4.1</td><td>3.3</td><td>2.6</td><td>2.0</td><td>4.7</td><td>7.7</td></tr><tr><td>Sonnet (EVN)</td><td>3.1</td><td>2.2</td><td>1.8</td><td>1.4</td><td>1.1</td><td>2.6</td><td>4.2</td></tr></table>
+<p>Runs needed: +-2 pt takes rN about 2000 for us (8 reps of 242) and about 600 for Sonnet (2.5 reps).  +-1 pt takes 8000 vs 2400.</p>
+<p><b>The converse (owner 02:16Z).</b>  Bench size is set by the pass-rate distribution of the agent it measures, through H, not only by the grader's k x lambda.  At pass ~0.8 with most cases at 0 or 1, H drops to about a third of ours and so does the bench needed.  This is why weekly-1000 looked inconsistent when our pass rate was under 50 %.  Whether "regression ~120 vs FinBench ~240" equals the sum of per-stratum needs is open (207 T.0).</p>
+<hr>
+<h2 id="s3">3. Shared shocks: the one thing more runs cannot fix</h2>
+<p>If a batch of runs shares a shock c (same night, same boxes, same renderer), with Var(c) = tau^2:</p>
+<pre>Var(S) = H / (N r) + tau^2                                                                     (3.1)</pre>
+<p>tau^2 does not shrink with N or r.</p>
+<p>This week's LibreOffice screenshot fallback was such a shock.  It appears in bursts under load: 49-57 % of the A.7 regrades used it, against 4-8 % of the 12-12/13 bench gradings.  On md5-matched finals it pulled the pass rate from 60.7 % to 42.5 % (207 5adfb8d0, 49ce98a6).  Consequences:</p>
+<ul><li>Run both arms interleaved, at the same time and on the same boxes, so c cancels in the difference.</li><li>Remove systematic shocks at the root (plan 208: no LibreOffice in the grader path).</li><li>Adding cases does not help.</li></ul>
+<hr>
+<h2 id="s4">4. Comparing an arm to its control, and transfer to the full bench (theory 3)</h2>
+<h3>4.1 Information and the shape of a step's effect</h3>
+<p>A climb step is a shift delta on the log-odds scale.  To first order it moves case j by</p>
+<pre>d_j = delta theta_j (1 - theta_j) = delta I_j                                                  (4.1)</pre>
+<p>This beat "constant" and "headroom c(1 - theta)" on all 5 sets large enough to test, and headroom was the worst on all 5 (section 6.3).  So a skill lifts the middle cases, not the near-zero ones.</p>
+<p>One verdict on case j then carries Fisher information I_j about delta.  With r_j runs per arm on case j, the paired estimate has</p>
+<pre>Var(delta_hat) = 2 / sum_{j in S} r_j I_j                                                      (4.2)</pre>
+<p>Its full-bench gain is D = delta H.  Hence</p>
+<pre>R = 2 z^2 H^2 / (D^2 Ibar_S),     Ibar_S = (1/R) sum r_j I_j                                    (4.3)</pre>
+<h3>4.2 Cases before reps</h3>
+<p>Within a stratum, the stratified estimator D_hat = sum_h W_h d_bar_h has variance</p>
+<pre>Var(D_hat) = sum_h W_h^2 [ (1 - n_h/M_h) sigma_delta,h^2 / n_h  +  2 I_h / (n_h r) ]           (4.4)
+                             selection error                       run noise</pre>
+<p>At a fixed budget R_h = n_h r, (4.4) increases with r whenever sigma_delta^2 &gt; 0.  So add cases until the stratum is used up, then add reps.  Example, 120 runs per arm: 120x1 SE 5.7 pt, 60x2 6.0, 40x3 6.1, 24x5 6.6.  Neyman allocation is n_h proportional to W_h sqrt(sigma_h^2 + 2 I_h / r).  On FinBench it differs from proportional allocation by ~0.1 pt, because the middle band is both the largest and the noisiest.</p>
+<p>Note on sigma_delta: the data cannot detect a per-case spread of true gains beyond (4.1).  Var(d_hat) minus the noise variance is &lt;= 0 on 6 of 8 sets.  So in practice the selection term is small, and with one common delta the subset only has to ESTIMATE delta. Transfer then becomes "is delta the same on and off S?", which the guard sample tests (4.5).</p>
+<h3>4.3 Transfer and bias</h3>
+<p>If S is not weighted back to the full bench, the bias is sum_h (n_h / n - W_h) mu_h.  Example: taking only the 0.3-0.7 band of the 120-case FinBench climb set unweighted biases the gain by about -6.7 pt.  Points climbed on a hand-picked "near the line" set are not full-bench points.</p>
+<pre>P(sign D_hat = sign D) ~ Phi(|D| / SE) &gt;= 0.95   &lt;=&gt;   |D| / SE &gt;= 1.645                         (4.5)</pre>
+<h3>4.4 Guard sample</h3>
+<p>A step can help the middle and break the easy cases.  B03 lost 24 pt on its p = 1 band after shrinkage (section 6.3), and one common delta would miss that.  So keep n_g high-theta cases, one run each, in every arm.  The chance of catching a step that breaks each with probability rho_b is 1 - (1 - rho_b)^n_g: 29 cases for rho_b = 0.1 at 95 %, 59 for 0.05.</p>
+<h3>4.5 Dynamics: the set tracks the frontier</h3>
+<p>After a KEEP every theta_j moves: refit (a, b), recompute (1.5), re-rank.  Cases approaching 1 lose information and move to the guard. Cases rising from ~0 gain information and enter.  H falls as the pass rate rises.  Extrapolated from 4a484950: pass 0.6 / 0.7 / 0.8 / 0.9 gives q_bar about 0.35 / 0.29 / 0.20 / 0.075.  At 0.8 the same resolution costs about half the runs.</p>
+<hr>
+<h2 id="s5">5. The subset selection formula (T.5, what pick.py computes)</h2>
+<p>Inputs: for each case j, the current tip's verdicts (k_j passes in n_j runs), its family, and the full case list.</p>
+<pre>1. Fit (a, b) by beta-binomial ML on (k_j, n_j).                       -&gt; mu, rho, H
+2. theta_hat_j = (a + k_j) / (a + b + n_j);   I_j = theta_hat_j (1 - theta_hat_j).
+3. S = top cases by I_j, stratified by family and weighted back to W_h (4.3), as many cases as the budget allows before
+   adding reps (4.2);  G = guard of n_g cases with theta_hat_j &gt; 0.8 (4.4).
+4. Per step: arm and control interleaved on the same boxes in the same window (3.1); r reps per case per arm on S, 1 on G.
+   delta_hat by weighted least squares of (4.1) on S;  D_hat = delta_hat H;  SE = H sqrt(2 / sum r_j I_j).
+   KEEP iff D_hat / SE &gt; 1.96 and the guard&#x27;s mean d_j is not significantly negative.
+5. After a KEEP: back to 1 (4.5).</pre>
+<p>Budget rule (4.3): R per arm = 7.7 H^2 / (D^2 Ibar_S) at z = 1.96, i.e. 50 % power.  For 80 % power use z_a + z_b = 2.8: R = 15.7 H^2 / (D^2 Ibar_S).</p>
+<hr>
+<h2 id="s6">6. Checked against every subset since B02 (evidence; full tables in logit-climb-subset-history-check.md)</h2>
+<h3>6.1 The model reproduces each set's flip rate</h3>
+<p>The flip rate predicted by (1.4) is 2 mu (1 - mu)(1 - rho).  It matches the measured rep-pair flip rate on all 8 sets, max abs diff 0.011.  The fit never sees the pairing, so this is a real check.</p>
+<table><tr><th>set</th><th>B02 small23</th><th>B03 fast39</th><th>B03 start87</th><th>B03 quality64</th><th>O985 small150</th><th>FB climb74</th><th>FB climb120</th><th>FB hard45</th></tr><tr><td>predicted</td><td>0.253</td><td>0.362</td><td>0.356</td><td>0.377</td><td>0.137</td><td>0.377</td><td>0.401</td><td>0.411</td></tr><tr><td>measured</td><td>0.253</td><td>0.356</td><td>0.359</td><td>0.388</td><td>0.135</td><td>0.380</td><td>0.400</td><td>0.414</td></tr></table>
+<p>A set's flip rate is set by how many of its cases sit in the middle (rho), not by its grader k.  B02 has k = 0.49 and still 25 % flips, because rho = 0.47: its cases are either solid or dead.</p>
+<h3>6.2 Regression to the mean is as large as the model says</h3>
+<p>Split-half reliability n rho / (1 + (n-1) rho) (Spearman-Brown) is within 0.06 of the measured value on every set.  For example, climb120 predicts 0.39 and measures 0.38.  The shrunk estimate predicts the other half: on climb120, half-A 0 -&gt; half-B 0.26 (shrunk 0.24), and half-A 1 -&gt; half-B 0.65 (shrunk 0.59).</p>
+<h3>6.3 A step moves the middle</h3>
+<p>First vs last quarter of each set's iterations, gain measured against the SHRUNK start:</p>
+<table><tr><th>fit</th><th>wSSE, per set</th></tr><tr><td>log-odds shift (4.1)</td><td>best on 5/5 sets</td></tr><tr><td>headroom (1 - theta)</td><td>worst on 5/5 sets</td></tr></table>
+<p>B03 regressed over its windows.  Its easy band lost 0.24 after shrinkage, which is the case for the guard.</p>
+<h3>6.4 Our past subsets did not select</h3>
+<p>FinBench it34+, runs per arm to resolve +3 pt at z = 1.96 (s8.py):</p>
+<table><tr><th>set</th><th>cases</th><th>Ibar</th><th>runs/arm</th><th>reps/case</th></tr><tr><td>full242 (seen)</td><td>181</td><td>0.208</td><td>1777</td><td>9.8</td></tr><tr><td>climb120</td><td>114</td><td>0.216</td><td>1714</td><td>15.0</td></tr><tr><td>hard45</td><td>45</td><td>0.216</td><td>1708</td><td>38.0</td></tr><tr><td>formula top 120</td><td>120</td><td>0.234</td><td>1578</td><td>13.1</td></tr><tr><td>formula top 45</td><td>45</td><td>0.246</td><td>1500</td><td>33.3</td></tr></table>
+<ul><li>hard45 and climb120 carry the same information per run as the whole bench.  Their efficiency came from large steps, not from case choice.  g1's +14.9 on climb120 was large.</li><li>The best possible subset saves ~15 % (Ibar is at most 0.25, against H = 0.208).  After shrinkage FinBench cases sit at theta 0.25-0.75, so there are no cheap cases to drop.</li><li>Fewer cases at the same runs is not cheaper.  It only concentrates reps and checks the common-delta assumption on fewer families.</li></ul>
+<hr>
+<h2 id="s7">7. The two operating questions, answered (owner 02:38Z: "the start and the acceptance of every climb iteration")</h2>
+<p>All numbers use H = 0.208 (FinBench it34+, shrunk).  Recompute after plan 208 corrects the LibreOffice-graded verdicts: the LibreOffice shock inflated q, so H will likely fall.</p>
+<p><b>Which cases, and how many.</b>  The S of section 5 is the top ~90-120 FinBench cases by shrunk I, stratified by family, plus a guard of 29 cases with theta_hat &gt; 0.8.  Raw-rate banding on 194fb27 shows the shape: 50 cases stuck at 0, 27 at 0.1-0.3, 84 at 0.3-0.7, 21 at 0.7-0.9, 39 at 1.  After shrinkage the 0/n cases still carry I of about 0.19, so they stay eligible.  Size the set from the budget, not the reverse: cases first, then reps.</p>
+<p><b>How many runs.</b>  Use formula 2 for a step and formula 1 for a score:</p>
+<table><tr><th>question</th><th>answer at H = 0.208</th></tr><tr><td>resolve +8 pt full-bench (g1-sized), 80 % power</td><td>~510 runs/arm (e.g. 120 x 4)</td></tr><tr><td>resolve +6 pt, 80 % power</td><td>~900 runs/arm (e.g. 120 x 8)</td></tr><tr><td>resolve +3 pt, 80 % power</td><td>~3600 runs/arm (not affordable per step; climb by bigger steps)</td></tr><tr><td>full-242 score within +-3.3 / +-2.6 / +-2.0 pt</td><td>242 x 3 / x 5 / x 8</td></tr></table>
+<p><b>The iteration protocol.</b></p>
+<ul><li>Start: the last KEEP's verdicts.  Refit (a, b), shrink, re-rank, build S and G.</li><li>Run: arm and control interleaved on the same boxes in the same window.</li><li>Accept: D_hat / SE &gt; 1.96 and the guard shows no regression.</li><li>Stage end: confirm on full 242 x 3 that the score moved by D_hat within +-3.3 pt.</li></ul>
+<p>Pace: at it34full's measured fleet rate (~240 runs/h, shared boxes), ~500 runs/arm is about 4 h for both arms.</p>
+<hr>
+<h2 id="s8">8. Limits and open items</h2>
+<ul><li>One common delta is assumed.  The data cannot reject it, but they are too noisy to see family effects.  Fit per family when a step targets one.</li><li>The step-effect shape is fitted over many steps (first vs last quarter).  A single step's shape is assumed, not measured.</li><li>sigma_delta and pi(p), the probability that a skill can move a case, are not yet fitted (207 T.1 / T.2).</li><li>Whether "regression ~120, FinBench ~240" is the sum of per-stratum needs is untested (207 T.0).</li><li>All FinBench numbers include LibreOffice-graded verdicts (plan 208).  Refit H after the correction.</li></ul>
+<h2>Symbols</h2>
+<p>y verdict | theta_j true pass probability of case j | a, b Beta parameters | mu mean pass rate | rho intra-case correlation 1/(a+b+1) | I_j = theta_j(1-theta_j): per-run variance and per-run information | q_j = 2 I_j flip rate | H mean I over the full bench | delta log-odds gain of a step | d_j = delta I_j | D = delta H full-bench gain | N cases, r reps per case per arm, R runs per arm | W_h stratum share | tau^2 shared-shock variance | k, lambda grader line sub-items and crossing strength (grader-lambda-mle.md).</p>
+</body></html>

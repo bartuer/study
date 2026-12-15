@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>沿 logit 爬坡 · 一张画布</title><link rel="stylesheet" href="../../icons.css">
+<title>在 Logit 上爬坡 · 旁白画布（单曲线）</title><link rel="stylesheet" href="../../icons.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
 <script defer src="../../vendor/mathjax@3.2.2/tex-svg.js"></script>
 <style>
@@ -18,7 +18,7 @@ footer{padding:8px 12px max(8px,env(safe-area-inset-bottom));display:flex;gap:7p
 #settings[hidden],#caption[hidden]{display:none}#chapters{display:flex;gap:5px;flex-wrap:wrap;padding:0 12px 8px}#chapters button{font-size:13px;min-height:32px;padding:3px 8px}#chapters button[aria-current=true]{border-color:#5ce8d9;color:#5ce8d9}
 @media(max-width:600px){header{padding:6px 10px}#chapter{display:none}#math{top:0}#detail{max-height:42px;overflow:auto}#chapters{gap:3px;padding:0 8px 3px}#chapters button{font-size:12px;padding:3px 5px}footer{gap:4px;padding:5px 8px}footer button{padding:5px 8px;min-height:40px}#caption{bottom:1%;font-size:15px}#stage svg text{font-size:21px}}
 </style></head><body>
-<header><h1>沿 logit 爬坡：一条曲线，四条联系</h1><span id="chapter"></span><button id="fit" aria-label="重置视图" title="重置视图"><i class="i i-maximize"></i></button></header>
+<header><h1>在 Logit 上爬坡：一条曲线，四条联系</h1><span id="chapter"></span><button id="fit" aria-label="重置视图" title="重置视图"><i class="i i-maximize"></i></button></header>
 <nav id="chapters" aria-label="章节"></nav>
 <main id="stage">
 <svg id="plot" viewBox="0 0 1100 650" role="img" aria-label="固定的 sigmoid 曲线，横轴为 logit，通过平移、斜率、观测点和后验估计解释爬坡">
