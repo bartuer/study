@@ -1,0 +1,14 @@
+[
+{"chapter":"坡面","text":"中央始终是同一条曲线。横轴是 logit，也就是对数赔率，纵轴是通过率。我们用这张坡面，把信息、噪声、位移和后验连起来。","eq":"p=\\sigma(x)=\\frac{1}{1+e^{-x}},\\quad x=\\log\\frac{p}{1-p}","detail":"S 形曲线是 sigmoid；logit 是横轴坐标。","mode":"intro"},
+{"chapter":"坡面","text":"想象同一个小改动，让每个 case 都向右移动零点四。中间百分之五十的点上升最多；两端几乎总过和几乎总不过的点，变化很小。","eq":"p'_i=\\sigma(x_i+\\delta),\\quad\\delta=0.4","detail":"共同位移是模型假设，并非所有真实改动必然相同。","mode":"shift"},
+{"chapter":"信息","text":"先看敏感度。通过率对位移求导，得到 p 乘一减 p。它在百分之五十最大，等于零点二五；越靠近两端越小。","eq":"\\frac{dp}{d\\delta}=p(1-p)\\leq\\frac14","detail":"中段对相同 log-odds 改动最敏感。","mode":"slope"},
+{"chapter":"信息","text":"再从统计独立推导。一次运行是通过或失败。对数似然的得分是 Y 减 p，得分平方的期望，就是 Fisher 信息，仍然等于 p 乘一减 p。","eq":"Y\\sim\\mathrm{Ber}(p),\\quad\\partial_\\delta\\ell=Y-p,\\quad I_\\delta=\\mathbb E[(Y-p)^2]=p(1-p)","detail":"只针对 Bernoulli 结果、以 log-odds 位移为参数。","mode":"info"},
+{"chapter":"信息","text":"所以在这个模型里，坡度最大的地方，也最容易用实验分辨一个小改动。附近两个位移的分布，K L 散度约等于二分之一乘信息，再乘位移差的平方。","eq":"D_{\\mathrm{KL}}(P_\\delta\\Vert P_{\\delta+h})\\approx\\tfrac12 I_\\delta h^2","detail":"不是任何斜率都等于信息；若以 p 为参数，I_p=1/[p(1-p)]。","mode":"info"},
+{"chapter":"噪声","text":"但白色观测点会晃动。真实通过率即使固定在百分之五十，二十次试验看到的通过率也不固定。白点移动，是采样噪声，不是能力忽好忽坏。","eq":"k\\sim\\mathrm{Bin}(n,p),\\quad\\mathrm{SE}(k/n)=\\sqrt{\\frac{p(1-p)}n}","detail":"白点是预设示意观测，不是 bench 实测。","mode":"noise"},
+{"chapter":"噪声","text":"中段的结果最随机，为什么还有信息？因为这里同一个改动带来的概率变化也最大。对于估计位移，信号和噪声必须放在一起比较，不能只看噪声大小。","eq":"\\frac{(dp/d\\delta)^2}{p(1-p)}=p(1-p)=I_\\delta","detail":"n 次独立、同条件试验的信息相加：I_total=n p(1-p)。","mode":"noise"},
+{"chapter":"位移","text":"位移不是凭图猜出来的。假设基线位置已知，候选版本共享同一个位移。把所有 case 的观测放在一起，让预测的通过次数与实际通过次数相平衡。","eq":"U(\\delta)=\\sum_i[k_i-n_i\\sigma(x_i+\\delta)]=0","detail":"基线本身不确定时，需联合估计或传播基线的不确定性。","mode":"estimate"},
+{"chapter":"位移","text":"看一个示意：基线百分之五十，候选四十次通过二十四次。用得分除以总信息，反复修正位移，最后得到约零点四零五，对应百分之六十。","eq":"\\delta_{t+1}=\\delta_t+\\frac{U(\\delta_t)}{\\sum_i n_i p_i(\\delta_t)[1-p_i(\\delta_t)]}","detail":"示意非实测：δ̂=logit(0.6)−logit(0.5)≈0.405。","mode":"estimate"},
+{"chapter":"后验","text":"接下来不是改变能力，而是更新我们对位置的认识。给通过率一个 Beta 先验，看到 k 次通过、n 减 k 次失败，就得到新的 Beta 后验。","eq":"p\\sim\\mathrm{Beta}(a,b)\\ \\Rightarrow\\ p\\mid k,n\\sim\\mathrm{Beta}(a+k,b+n-k)","detail":"这里 a=1.81，b=1.68 仅沿用前例作为示意，不是重新拟合。","mode":"beta"},
+{"chapter":"后验","text":"四次全挂，不等于永远不过。后验均值约百分之二十四。把这个均值换成 logit，点就回到中央曲线上。新证据改变的是估计点和旁边的不确定性分布，中央曲线不用换。","eq":"\\tilde p=\\frac{a+k}{a+b+n},\\quad\\tilde x=\\mathrm{logit}(\\tilde p)","detail":"logit(E[p|D]) 不等于 E[logit(p)|D]；两者不可混用。","mode":"beta"},
+{"chapter":"总图","text":"这就是一张画布里的爬坡：优先用中段识别小改动，用重复试验分清噪声，用似然估计位移，用 Beta 更新位置和把握。难例仍要诊断，易例仍要守住回归；不是只有百分之五十附近才能进步。","eq":"\\text{effect }\\delta\\quad\\neq\\quad\\text{sampling noise}\\quad\\neq\\quad\\text{posterior update}","detail":"有限次全过 / 全挂不等于真实 p=1 / 0；共同 δ、独立试验均需检查。","mode":"summary"}
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "file": "audio/00.mp3",
+    "dur": 13.104,
+    "engine": "edge:zh-CN-XiaoxiaoNeural"
+  },
+  {
+    "file": "audio/01.mp3",
+    "dur": 12.192,
+    "engine": "edge:zh-CN-XiaoxiaoNeural"
+  },
+  {
+    "file": "audio/02.mp3",
+    "dur": 11.256,
+    "engine": "edge:zh-CN-XiaoxiaoNeural"
+  },
+  {
+    "file": "audio/03.mp3",
+    "dur": 13.536,
+    "engine": "edge:zh-CN-XiaoxiaoNeural"
+  },
+  {
+    "file": "audio/04.mp3",
+    "dur": 14.088,
+    "engine": "edge:zh-CN-XiaoxiaoNeural"
+  },
+  {
+    "file": "audio/05.mp3",
+    "dur": 13.848,
+    "engine": "edge:zh-CN-XiaoxiaoNeural"
+  },
+  {
+    "file": "audio/06.mp3",
+    "dur": 14.712,
+    "engine": "edge:zh-CN-XiaoxiaoNeural"
+  },
+  {
+    "file": "audio/07.mp3",
+    "dur": 14.208,
+    "engine": "edge:zh-CN-XiaoxiaoNeural"
+  },
+  {
+    "file": "audio/08.mp3",
+    "dur": 13.944,
+    "engine": "edge:zh-CN-XiaoxiaoNeural"
+  },
+  {
+    "file": "audio/09.mp3",
+    "dur": 12.288,
+    "engine": "edge:zh-CN-XiaoxiaoNeural"
+  },
+  {
+    "file": "audio/10.mp3",
+    "dur": 16.848,
+    "engine": "edge:zh-CN-XiaoxiaoNeural"
+  },
+  {
+    "file": "audio/11.mp3",
+    "dur": 17.712,
+    "engine": "edge:zh-CN-XiaoxiaoNeural"
+  }
+]

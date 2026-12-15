@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>沿 logit 爬坡 · 一张画布</title><link rel="stylesheet" href="../../icons.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<script defer src="../../vendor/mathjax@3.2.2/tex-svg.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1421;color:#e9f1fc;font:16px/1.5 system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{padding:10px 16px;display:flex;align-items:center;gap:12px}h1{font-size:clamp(16px,2.4vw,25px);margin:0;flex:1}
+button,select{font:inherit;font-size:16px;color:inherit;background:#182536;border:1px solid #53667c;border-radius:8px;min-height:42px;padding:7px 12px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #62e5dc}#stage{min-height:0;flex:1;position:relative;overflow:hidden}svg{display:block;width:100%;height:100%}
+.curve{fill:none;stroke:#55d9e8;stroke-width:4}.axis{stroke:#8293ac;stroke-width:1.5}.grid{stroke:#26374b;stroke-dasharray:4 6}svg text{fill:#b5c5d9;font:18px system-ui}
+#math{position:absolute;top:3%;left:50%;transform:translateX(-50%);width:min(94%,940px);text-align:center;pointer-events:none}
+#math .eq{font-size:clamp(16px,2.5vw,25px);overflow:auto;padding:3px}#detail{color:#c6d3e6;font-size:clamp(12px,1.8vw,17px)}
+.section{opacity:.55}.section.on{opacity:1}.point{fill:#ffcd78}#chapter{color:#7ee4d8;font-size:14px}
+#caption{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.5);padding:8px 14px;border-radius:8px;width:min(94%,960px);text-align:center;font-size:clamp(15px,2vw,21px)}
+footer{padding:8px 12px max(8px,env(safe-area-inset-bottom));display:flex;gap:7px;align-items:center;flex-wrap:wrap;border-top:1px solid #34445a}#progress{flex:1;min-width:80px}#count{font-size:13px;color:#b5c5d9}
+#settings{position:fixed;right:12px;bottom:75px;background:#172536;border:1px solid #688198;border-radius:10px;padding:14px;z-index:5;max-width:94vw}#settings label{display:flex;gap:20px;align-items:center;justify-content:space-between;margin:9px 0}
+#settings[hidden],#caption[hidden]{display:none}#chapters{display:flex;gap:5px;flex-wrap:wrap;padding:0 12px 8px}#chapters button{font-size:13px;min-height:32px;padding:3px 8px}#chapters button[aria-current=true]{border-color:#5ce8d9;color:#5ce8d9}
+@media(max-width:600px){header{padding:6px 10px}#chapter{display:none}#math{top:0}#detail{max-height:42px;overflow:auto}#chapters{gap:3px;padding:0 8px 3px}#chapters button{font-size:12px;padding:3px 5px}footer{gap:4px;padding:5px 8px}footer button{padding:5px 8px;min-height:40px}#caption{bottom:1%;font-size:15px}#stage svg text{font-size:21px}}
+</style></head><body>
+<header><h1>沿 logit 爬坡：一条曲线，四条联系</h1><span id="chapter"></span><button id="fit" aria-label="重置视图" title="重置视图"><i class="i i-maximize"></i></button></header>
+<nav id="chapters" aria-label="章节"></nav>
+<main id="stage">
+<svg id="plot" viewBox="0 0 1100 650" role="img" aria-label="固定的 sigmoid 曲线，横轴为 logit，通过平移、斜率、观测点和后验估计解释爬坡">
+<g id="world">
+<rect x="440" y="185" width="220" height="330" rx="18" fill="#13383d"/>
+<path class="axis" d="M140 185V515H960"/><path class="grid" d="M140 350H960"/>
+<text x="84" y="200">100%</text><text x="90" y="357">50%</text><text x="103" y="520">0%</text>
+<text x="485" y="565">log-odds x</text><text x="150" y="170">通过率 p</text>
+<path id="sigmoid" class="curve"/><g id="ticks"></g><g id="cases"></g>
+<g id="noise"></g><path id="posterior" fill="#ffcd7825" stroke="#ffcd78" stroke-width="2"/>
+<text id="posteriorLabel" x="735" y="470"></text><g id="inference"></g>
+<text id="tag" x="550" y="605" text-anchor="middle" fill="#7ee4d8"></text>
+</g></svg>
+<section id="math"><div class="eq" id="equation"></div><div id="detail"></div></section>
+<p id="caption" aria-live="polite"></p></main>
+<footer><button id="prev" aria-label="上一句">◀</button><button id="play" aria-label="播放或暂停">播放</button><button id="next" aria-label="下一句">▶</button>
+<input id="progress" type="range" min="0" max="1" step=".001" value="0" aria-label="播放进度"><span id="count"></span>
+<button id="gear" aria-label="设置" aria-expanded="false"><i class="i i-settings"></i></button></footer>
+<aside id="settings" hidden><label>语速<select id="speed"><option>.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label>
+<label>字幕<input id="captions" type="checkbox" checked></label><div>中文旁白 · Microsoft Xiaoxiao</div><small>拖动平移；滚轮缩放；空格播放 / 暂停</small></aside>
+<audio id="audio" preload="auto"></audio><script type="module" src="app.js"></script></body></html>
