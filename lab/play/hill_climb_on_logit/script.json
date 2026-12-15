@@ -1,0 +1,37 @@
+{"title":{"zh":"在 Logit 上爬坡","en":"Hill climbing on the logit"},
+ "rule":"owner 12-15T05:56Z/05:57Z: narration says what MOVES on the curve, never reads a formula; cards are silent cues",
+ "chapters":[
+ {"id":"c1","title":{"zh":"一条曲线","en":"One curve"},"frame":[-6.6,-0.9,6.9,6.9],"s":[
+  {"id":"s1","zh":"每个 case 都是 S 曲线上的一个点：越往右，通过率越高。","en":"Every case is a point on the S curve: the further right, the higher its pass rate.",
+   "tex":"\\theta=\\sigma(x)","at":[3.4,5.6],"act":"curve"},
+  {"id":"s2","zh":"中间的点落在最陡的地方，两头几乎是平的。","en":"Points in the middle sit where the curve is steepest; at both ends it is flat.",
+   "tex":"I=\\theta(1-\\theta)","at":[2.6,1.4],"act":"slope"}]},
+ {"id":"c2","title":{"zh":"一个改动","en":"A change"},"frame":[-6.6,-0.9,6.9,6.9],"s":[
+  {"id":"s3","zh":"一个改动，把所有的点同时向右推同样远。","en":"A change pushes every point the same distance to the right.",
+   "tex":"x\\to x+\\delta","at":[-4.2,5.2],"act":"shift"},
+  {"id":"s4","zh":"看高度：中间的点爬得最高，两头几乎不动。","en":"Watch the heights: the middle points climb the furthest, the ends barely move.",
+   "tex":"d\\approx\\delta\\, I","at":[-3.6,4.0],"act":"lift"},
+  {"id":"s5","zh":"同样的陡度也是噪声：越陡的点，重跑一次越容易翻面。","en":"The same steepness is also noise: the steeper a point, the more often a rerun flips it.",
+   "tex":"q=2I","at":[3.8,1.6],"act":"flicker"}]},
+ {"id":"c3","title":{"zh":"打分器的噪声","en":"The grader's noise"},"frame":[-6.6,-0.9,6.9,6.9],"s":[
+  {"id":"s6","zh":"打分器也会看错：曲线的两头被抬离了地板和天花板。","en":"The grader misjudges too: both ends of the curve lift off the floor and the ceiling.",
+   "tex":"\\theta=\\varepsilon+(1-2\\varepsilon)\\,\\pi,\\quad \\varepsilon=0.067","at":[-3.0,5.3],"act":"squash"},
+  {"id":"s7","zh":"于是连平的两头也在闪，整个 bench 多了一层抖动的底。","en":"So even the flat ends flicker now; the whole bench gains a floor of jitter.",
+   "tex":"H=0.0625+0.75\\times0.175=0.194","at":[2.8,1.5],"act":"floor"}]},
+ {"id":"c4","title":{"zh":"看得见吗","en":"Can we see it?"},"frame":[-6.6,-4.4,6.9,6.9],"s":[
+  {"id":"s8","zh":"两边各跑一批，估出来的平移是一团模糊的钟。","en":"Run both arms and the estimated shift is a blurred bell.",
+   "tex":"\\operatorname{Var}(\\hat\\delta)=\\dfrac{2}{R\\,\\bar I_S}","at":[-3.6,-2.2],"act":"bell"},
+  {"id":"s9","zh":"跑得越多，钟越窄；整只钟越过黄线，改动才看得见。","en":"More runs make the bell narrower; only when it clears the yellow line is the change visible.",
+   "tex":"R=\\dfrac{7.68\\,H^2}{D^2\\,\\bar I_S}","at":[-3.6,-3.4],"act":"narrow"},
+  {"id":"s10","zh":"分数的误差带只看总次数：case 多或者轮数多，带子都一样变窄。","en":"A score's error band depends only on total runs: more cases or more rounds, it narrows the same.",
+   "tex":"b=1.96\\sqrt{H/(rN)}","at":[3.6,-2.6],"act":"band"}]},
+ {"id":"c5","title":{"zh":"挑子集","en":"Pick the subset"},"frame":[-8.4,-0.9,6.9,6.9],"s":[
+  {"id":"s11","zh":"我们只看到 n 次里过了 k 次，所以每个点是一团后验；跑得越多，这团越尖。","en":"We only see k passes in n runs, so each point is a posterior bump; more runs, a sharper bump.",
+   "tex":"\\mathrm{Beta}(\\alpha+k,\\ \\beta+n-k)","at":[-3.4,5.4],"act":"post"},
+  {"id":"s12","zh":"零比四的点不会掉到地板，它被拉回四分之一左右，仍然在坡上。","en":"A zero-of-four point does not fall to the floor; it is pulled back to about a quarter, still on the slope.",
+   "tex":"\\tilde\\theta=\\dfrac{k+\\alpha}{n+\\alpha+\\beta}","at":[-3.4,4.0],"act":"shrink"},
+  {"id":"s13","zh":"挑子集，就是圈出最陡的中间，再在顶上留几个守门的点。","en":"Picking the subset means circling the steep middle, plus a few guards near the top.",
+   "tex":"\\text{top }I_j\\ +\\ \\text{guards}","at":[3.6,2.0],"act":"pick"},
+  {"id":"s14","zh":"保留一个改动，点都往右走；中间的点离开坡，下一轮重新圈。","en":"Keep a change and every point moves right; the middle leaves the slope, and the next round circles anew.",
+   "tex":"\\text{KEEP}\\Rightarrow\\ I_j\\ \\text{更新}","at":[-3.4,5.2],"act":"keep"}]}
+ ]}
