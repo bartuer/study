@@ -20,7 +20,17 @@
      ],
      "act": "curve",
      "clip": "../fisherinfo/audio/aliyun-zh/c1s1.wav",
-     "dur": 5.92
+     "dur": 5.92,
+     "at": [
+      -9.5,
+      6.2
+     ],
+     "focus": [
+      -7,
+      -1,
+      7,
+      7.5
+     ]
     },
     {
      "zh": "每个 case 都是这条曲线上的一个点。",
@@ -28,7 +38,17 @@
      "hl": [],
      "act": "dots",
      "clip": "../fisherinfo/audio/aliyun-zh/c1s2.wav",
-     "dur": 2.72
+     "dur": 2.72,
+     "at": [
+      -9.5,
+      3.6
+     ],
+     "focus": [
+      -7,
+      -1,
+      7,
+      7.5
+     ]
     }
    ]
   },
@@ -47,7 +67,17 @@
      ],
      "act": "tangent",
      "clip": "../fisherinfo/audio/aliyun-zh/c1s5.wav",
-     "dur": 7.44
+     "dur": 7.44,
+     "at": [
+      3.2,
+      1.0
+     ],
+     "focus": [
+      -3,
+      -0.6,
+      9.5,
+      4.8
+     ]
     },
     {
      "zh": "斜率也是噪声：翻转率 q 等于 2I。",
@@ -64,7 +94,17 @@
      ],
      "act": "slope",
      "clip": "../fisherinfo/audio/aliyun-zh/c2s3.wav",
-     "dur": 4.32
+     "dur": 4.32,
+     "at": [
+      8.6,
+      3.3
+     ],
+     "focus": [
+      -1,
+      -0.6,
+      12.5,
+      5
+     ]
     },
     {
      "zh": "把整个 bench 摆到曲线上：H 是 I 的平均。",
@@ -77,7 +117,17 @@
      ],
      "act": "H",
      "clip": "../fisherinfo/audio/aliyun-zh/c3s1.wav",
-     "dur": 4.56
+     "dur": 4.56,
+     "at": [
+      8.6,
+      6.4
+     ],
+     "focus": [
+      -7,
+      -1,
+      12.5,
+      7.5
+     ]
     }
    ]
   },
@@ -96,7 +146,17 @@
      ],
      "act": "shift",
      "clip": "../fisherinfo/audio/aliyun-zh/c2s1.wav",
-     "dur": 3.68
+     "dur": 3.68,
+     "at": [
+      -9.5,
+      7.6
+     ],
+     "focus": [
+      -11,
+      -1,
+      7,
+      9
+     ]
     },
     {
      "zh": "δ 取 0.4，百分之五十涨 9.9 分，九十只涨 3.1：中间动得最多。",
@@ -109,7 +169,17 @@
      ],
      "act": "lift",
      "clip": "../fisherinfo/audio/aliyun-zh/c2s2.wav",
-     "dur": 9.68
+     "dur": 9.68,
+     "at": [
+      -2.2,
+      8.2
+     ],
+     "focus": [
+      -7,
+      -1,
+      7,
+      9.5
+     ]
     },
     {
      "zh": "信号的平方除以噪声，I 平方除以 I，还是 I：这就是信息。",
@@ -122,7 +192,17 @@
      ],
      "act": "unshift",
      "clip": "../fisherinfo/audio/aliyun-zh/c2s4.wav",
-     "dur": 5.6
+     "dur": 5.6,
+     "at": [
+      -2.2,
+      10.0
+     ],
+     "focus": [
+      -7,
+      -1,
+      7,
+      11
+     ]
     }
    ]
   },
@@ -141,7 +221,17 @@
      ],
      "act": "bell",
      "clip": "../fisherinfo/audio/aliyun-zh/c3s4.wav",
-     "dur": 5.68
+     "dur": 5.68,
+     "at": [
+      0,
+      -3.2
+     ],
+     "focus": [
+      -7,
+      -6,
+      7,
+      1.5
+     ]
     },
     {
      "zh": "分数的带宽 b 等于 1.96 乘根号 H 除以 rN：242 个 case 跑 3 轮，是正负 3.2 分。",
@@ -154,7 +244,17 @@
      ],
      "act": "thresh",
      "clip": "../fisherinfo/audio/aliyun-zh/c3s3.wav",
-     "dur": 9.52
+     "dur": 9.52,
+     "at": [
+      0,
+      -5.0
+     ],
+     "focus": [
+      -7,
+      -6.5,
+      7,
+      1.5
+     ]
     },
     {
      "zh": "要证明涨 3 分，R 约为每臂 1660 次。",
@@ -162,7 +262,17 @@
      "hl": [],
      "act": "solve",
      "clip": "../fisherinfo/audio/aliyun-zh/c3s5.wav",
-     "dur": 4.64
+     "dur": 4.64,
+     "at": [
+      0,
+      -6.9
+     ],
+     "focus": [
+      -8,
+      -8.2,
+      8,
+      1.5
+     ]
     }
    ]
   },
@@ -181,7 +291,17 @@
      ],
      "act": "keep",
      "clip": "../fisherinfo/audio/aliyun-zh/c3s6.wav",
-     "dur": 3.84
+     "dur": 3.84,
+     "at": [
+      9.4,
+      9.4
+     ],
+     "focus": [
+      -7,
+      -1,
+      13,
+      10.2
+     ]
     },
     {
      "zh": "后验是 Beta，参数 a 加 k、b 加 n 减 k，其中 a 为 1.81，b 为 1.68。",
@@ -189,7 +309,17 @@
      "hl": [],
      "act": "beta",
      "clip": "../fisherinfo/audio/aliyun-zh/c4s3.wav",
-     "dur": 7.76
+     "dur": 7.76,
+     "at": [
+      9.4,
+      11.2
+     ],
+     "focus": [
+      -7,
+      -1,
+      13,
+      12
+     ]
     },
     {
      "zh": "一次迭代：定位每个点，选陡的点，平移，验证。",
@@ -197,7 +327,17 @@
      "hl": [],
      "act": "loop",
      "clip": "../fisherinfo/audio/aliyun-zh/c5s4.wav",
-     "dur": 4.72
+     "dur": 4.72,
+     "at": [
+      0,
+      10.8
+     ],
+     "focus": [
+      -7,
+      -1,
+      7,
+      11.8
+     ]
     }
    ]
   }

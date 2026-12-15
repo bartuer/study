@@ -1,0 +1,85 @@
+{
+ "clips": {
+  "c1s1": {
+   "dur": 6.14,
+   "sha1": "917b87cd7c0d27f43a49d60b9417744c5e01f005",
+   "bytes": 295008,
+   "file": "c1s1.wav"
+  },
+  "c1s5": {
+   "dur": 6.62,
+   "sha1": "035a1cc9fb339cef28f3b524af63aa433fa99084",
+   "bytes": 318048,
+   "file": "c1s5.wav"
+  },
+  "c2s2": {
+   "dur": 5.18,
+   "sha1": "81b571d8e7e55a4a3bbb475e5bb24b16941d11a6",
+   "bytes": 248928,
+   "file": "c2s2.wav"
+  },
+  "c2s3": {
+   "dur": 5.26,
+   "sha1": "12d3a74265504e5fd00dc2dba6c4ccf306828f2b",
+   "bytes": 252384,
+   "file": "c2s3.wav"
+  },
+  "c2s4": {
+   "dur": 4.85,
+   "sha1": "d6ad7c5c2833765be49bb24cccb5e9d3648eb107",
+   "bytes": 232800,
+   "file": "c2s4.wav"
+  },
+  "c3s1": {
+   "dur": 6.46,
+   "sha1": "7de8168d9e3fe4b09c5866a920b9cf9a50cdbcea",
+   "bytes": 309984,
+   "file": "c3s1.wav"
+  },
+  "c3s3": {
+   "dur": 4.46,
+   "sha1": "90c8f3f4ddb8ad775e3abc9a67b8f6455710397d",
+   "bytes": 214368,
+   "file": "c3s3.wav"
+  },
+  "c3s5": {
+   "dur": 5.5,
+   "sha1": "b72be720d190c16f0f63f53fb6a4c736fba703fd",
+   "bytes": 263904,
+   "file": "c3s5.wav"
+  },
+  "c4s1": {
+   "dur": 3.65,
+   "sha1": "f5473596f2545ef92e067e6bd6fe20482133a56a",
+   "bytes": 175200,
+   "file": "c4s1.wav"
+  },
+  "c4s3": {
+   "dur": 4.7,
+   "sha1": "4f9f28f1a7c65c9b484cfc4aaae4316d639d235f",
+   "bytes": 225888,
+   "file": "c4s3.wav"
+  },
+  "c4s4": {
+   "dur": 6.77,
+   "sha1": "0bd7d50e1d0df2a21ac339a74ba645367ee02173",
+   "bytes": 324960,
+   "file": "c4s4.wav"
+  },
+  "c5s1": {
+   "dur": 6.14,
+   "sha1": "9ea321e7da771b815a3e26cb402b15c07ee3cd72",
+   "bytes": 295008,
+   "file": "c5s1.wav"
+  },
+  "c5s4": {
+   "dur": 5.09,
+   "sha1": "d30a9a8fbf5519be092374d769a0b134c9481fae",
+   "bytes": 244320,
+   "file": "c5s4.wav"
+  }
+ },
+ "chars_billed": 799,
+ "voice": "longanhuan_v3.6",
+ "engine": "aliyun"
+}

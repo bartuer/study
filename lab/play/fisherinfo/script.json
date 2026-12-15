@@ -1,0 +1,317 @@
+{
+ "title": "Why the logit slope is the information",
+ "title_zh": "为什么 logit 斜率就是信息",
+ "grounding": "study lab/notes/noise-theory.html @04:30Z (source of truth, H = 0.195) + arch/fisherinfo/math.md",
+ "max_audio_s": 80,
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "One curve",
+   "title_zh": "一条曲线",
+   "sentences": [
+    {
+     "id": "c1s1",
+     "text": "Pass rate theta is the sigmoid of the logit x; every case is a point on it.",
+     "zh": "通过率 θ 是 logit x 的 sigmoid，每个 case 是曲线上的一个点。",
+     "focus": [
+      "P",
+      "sigmoid"
+     ],
+     "cues": [
+      {
+       "anim": "sig",
+       "en": "sigmoid",
+       "zh": "sigmoid"
+      }
+     ],
+     "anim": [
+      "sig"
+     ],
+     "card": "sigmoid"
+    },
+    {
+     "id": "c1s5",
+     "text": "The slope I is theta times one minus theta: largest in the middle, zero at the ends.",
+     "zh": "斜率 I 等于 θ 乘 1 减 θ：中间最大，两头为零。",
+     "focus": [
+      "P",
+      "info"
+     ],
+     "cues": [
+      {
+       "anim": "Ibars",
+       "en": "I equals",
+       "zh": "I 等于"
+      },
+      {
+       "anim": "mid",
+       "en": "0.25",
+       "zh": "0.25"
+      }
+     ],
+     "anim": [
+      "Ibars",
+      "mid"
+     ],
+     "card": "info"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Push along it",
+   "title_zh": "沿曲线推",
+   "sentences": [
+    {
+     "id": "c2s2",
+     "text": "A change shifts every point by delta along the logit; the middle gains most.",
+     "zh": "一个改动把所有点沿 logit 平移 δ，中间涨得最多。",
+     "focus": [
+      "P",
+      "push"
+     ],
+     "cues": [
+      {
+       "anim": "bars",
+       "en": "9.9",
+       "zh": "9.9"
+      }
+     ],
+     "anim": [
+      "bars"
+     ],
+     "card": "push"
+    },
+    {
+     "id": "c2s3",
+     "text": "The slope is also the noise: the flip rate q is 2I.",
+     "zh": "斜率也是噪声：翻转率 q 等于 2I。",
+     "focus": [
+      "P",
+      "info"
+     ],
+     "cues": [
+      {
+       "anim": "flip",
+       "en": "q equals",
+       "zh": "q 等于"
+      }
+     ],
+     "anim": [
+      "flip"
+     ],
+     "card": "info"
+    },
+    {
+     "id": "c2s4",
+     "text": "Signal squared over noise is again I: where you can push, you can measure.",
+     "zh": "信号平方除以噪声，还是 I：推得动的地方，就是测得出的地方。",
+     "focus": [
+      "P",
+      "fisher"
+     ],
+     "cues": [
+      {
+       "anim": "fisher",
+       "en": "information",
+       "zh": "信息"
+      }
+     ],
+     "anim": [
+      "fisher"
+     ],
+     "card": "fisher"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "H: the bench on the curve",
+   "title_zh": "H：整个 bench 在曲线上",
+   "sentences": [
+    {
+     "id": "c3s1",
+     "text": "H is the mean I over the bench; on FinBench it is 0.195.",
+     "zh": "H 是所有 case 的 I 的平均，FinBench 上是 0.195。",
+     "focus": [
+      "P",
+      "H"
+     ],
+     "cues": [
+      {
+       "anim": "bench",
+       "en": "bench",
+       "zh": "bench"
+      },
+      {
+       "anim": "Hline",
+       "en": "H is",
+       "zh": "H 是"
+      }
+     ],
+     "anim": [
+      "bench",
+      "Hline"
+     ],
+     "card": "H"
+    },
+    {
+     "id": "c3s3",
+     "text": "A score jitters by 1.96 root H over r N.",
+     "zh": "分数的抖动是 1.96 乘根号 H 除以 rN。",
+     "focus": [
+      "P",
+      "bR"
+     ],
+     "cues": [
+      {
+       "anim": "bcount",
+       "en": "b equals",
+       "zh": "b 等于"
+      }
+     ],
+     "anim": [
+      "bcount"
+     ],
+     "card": "bR"
+    },
+    {
+     "id": "c3s5",
+     "text": "To prove plus three points takes about 1660 runs per arm.",
+     "zh": "要证明涨 3 分，每臂大约要跑 1660 次。",
+     "focus": [
+      "P",
+      "bR"
+     ],
+     "cues": [
+      {
+       "anim": "Rcount",
+       "en": "R is",
+       "zh": "R 约"
+      }
+     ],
+     "anim": [
+      "Rcount"
+     ],
+     "card": "bR"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "Where is each point? Beta",
+   "title_zh": "每个点在哪里？Beta",
+   "sentences": [
+    {
+     "id": "c4s1",
+     "text": "We never see theta, only k passes in n runs.",
+     "zh": "我们看不到 θ，只看到 n 次里有 k 次通过。",
+     "focus": [
+      "P"
+     ],
+     "cues": [
+      {
+       "anim": "obs",
+       "en": "only k",
+       "zh": "k 次"
+      }
+     ],
+     "anim": [
+      "obs"
+     ]
+    },
+    {
+     "id": "c4s3",
+     "text": "So use the Beta posterior: a plus k, b plus n minus k.",
+     "zh": "所以用 Beta 后验：a 加 k，b 加 n 减 k。",
+     "focus": [
+      "P",
+      "beta"
+     ],
+     "cues": [
+      {
+       "anim": "band",
+       "en": "posterior",
+       "zh": "后验"
+      }
+     ],
+     "anim": [
+      "band"
+     ],
+     "card": "beta"
+    },
+    {
+     "id": "c4s4",
+     "text": "Its mean puts the point back on the curve: zero of four still sits at 0.24.",
+     "zh": "后验均值把点放回曲线上，零比四也有 0.24。",
+     "focus": [
+      "P",
+      "beta"
+     ],
+     "cues": [
+      {
+       "anim": "slide",
+       "en": "slides",
+       "zh": "滑到"
+      },
+      {
+       "anim": "obsI",
+       "en": "slope is",
+       "zh": "斜率是"
+      }
+     ],
+     "anim": [
+      "slide",
+      "obsI"
+     ],
+     "card": "beta"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": "Picking the subset",
+   "title_zh": "选子集",
+   "sentences": [
+    {
+     "id": "c5s1",
+     "text": "Pick the subset: the steep middle by shrunk I, plus a few guard cases.",
+     "zh": "选子集，就是按收缩后的 I 取陡的中间，再加几个守门 case。",
+     "focus": [
+      "P",
+      "subset"
+     ],
+     "cues": [
+      {
+       "anim": "steep",
+       "en": "steep middle",
+       "zh": "陡的中间"
+      }
+     ],
+     "anim": [
+      "steep"
+     ],
+     "card": "subset"
+    },
+    {
+     "id": "c5s4",
+     "text": "One iteration: locate, pick, shift, verify.",
+     "zh": "一次迭代：定位、选点、平移、验证。",
+     "focus": [
+      "P"
+     ],
+     "cues": [
+      {
+       "anim": "loop",
+       "en": "push",
+       "zh": "平移"
+      }
+     ],
+     "anim": [
+      "loop"
+     ]
+    }
+   ]
+  }
+ ]
+}
