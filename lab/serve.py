@@ -220,6 +220,19 @@ class Handler(SimpleHTTPRequestHandler):
         rng = self.headers.get("Range")
         if rng and target.is_file():
             return self.send_range(target, rng)
+        # owner 12-15T10:34Z (translated): "a link the browser downloads as soon as it opens it" -- ?download on any file
+        # = Content-Disposition: attachment, raw bytes (no gzip), so e.g. a standalone .html saves as .html instead of
+        # rendering (and a chat app does not turn the file card into a PDF preview).
+        if target.is_file() and "download" in parse_qs(urlsplit(self.path).query, keep_blank_values=True):
+            from email.utils import quote as _q
+            st = target.stat()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/octet-stream")
+            self.send_header("Content-Disposition", f'attachment; filename="{_q(target.name)}"')
+            self.send_header("Content-Length", str(st.st_size))
+            self.send_header("Last-Modified", self.date_time_string(st.st_mtime))
+            self.end_headers()
+            return target.open("rb")
         if target.is_file():
             ctype = self.guess_type(str(target))
             st = target.stat()
