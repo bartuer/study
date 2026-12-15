@@ -71,15 +71,18 @@ const curve=ribbon(CC('--blue'),.09),slope=ribbon(CC('--red'),.07),floorL=ribbon
 const thr=bar(CC('--yellow'),.05),bandL=bar(CC('--teal')||0x5cd0b3,.05),bandR=bar(0x5cd0b3,.05),bandM=bar(0x5cd0b3,.12);
 const tang=bar(CC('--yellow'),.05),pickBox=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([0,0,0,0].map(()=>new THREE.Vector3())),new THREE.LineBasicMaterial({color:CC('--yellow'),transparent:true}));world.add(pickBox);
 const guardBox=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([0,0,0,0].map(()=>new THREE.Vector3())),new THREE.LineBasicMaterial({color:CC('--green'),transparent:true}));world.add(guardBox);
+const priorR=ribbon(CC('--green'),.07),lamR=ribbon(CC('--purple'),.06),sigR=ribbon(CC('--green'),.07),infR=ribbon(CC('--gold'),.08),info0R=ribbon(0x8b949e,.04);
+const HB=20,hist=[...Array(HB)].map(()=>bar(0x58c4dd,.5));
+const tfrBox=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([0,0,0,0].map(()=>new THREE.Vector3())),new THREE.LineBasicMaterial({color:CC('--gold'),transparent:true}));world.add(tfrBox);
 const dots=new THREE.InstancedMesh(new THREE.CircleGeometry(.11,18),new THREE.MeshBasicMaterial(),cases.length);dots.position.z=.1;world.add(dots);
 const tmp=new THREE.Object3D(),cG=new THREE.Color(0x6e7681),cR=CC('--red'),cB=CC('--blue'),cY=CC('--yellow'),cW=new THREE.Color(0xffffff);
 function setBox(L,x0,y0,x1,y1,op){L.geometry.setFromPoints([[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(([a,b])=>new THREE.Vector3(a,b,.05)));L.material.opacity=op;L.visible=op>0.01}
 // ---------- the animation: a pure function of (sentence i, local time u) -> state ----------
 const sm=u=>{u=Math.min(1,Math.max(0,u));return u*u*u*(u*(6*u-15)+10)},pulse=(u,a,b)=>sm((u-a)/(b-a));
 const idx=Object.fromEntries(S.map((s,i)=>[s.act,i]));
-function state(i,u){const s={curve:1,dots:1,slope:0,colorI:0,tang:0,tx:0,sh:0,base:0,flick:0,eps:0,floor:0,bell:0,bs:.9,bmu:.9,thr:0,band:0,bw:1,post:0,pk:2,pn:4,shrink:0,pick:0,guard:0};
+function state(i,u){const s={curve:1,dots:1,slope:0,colorI:0,tang:0,tx:0,sh:0,base:0,flick:0,eps:0,floor:0,bell:0,bs:.9,bmu:.9,thr:0,band:0,bw:1,post:0,pk:2,pn:4,shrink:0,pick:0,guard:0,prior:0,priorH:0,lam:0,sig:0,inf:0,tfr:0};
  const at=a=>i>idx[a]||(i===idx[a]),past=a=>i>idx[a];
- if(i===0){s.curve=sm(u/2.2);s.dots=pulse(u,1.4,3.2)}
+ if(i===idx.curve){s.curve=sm(u/2.2);s.dots=pulse(u,1.4,3.2)}
  if(at('slope')){s.slope=i===idx.slope?pulse(u,.3,1.6):1;s.colorI=s.slope;s.tang=i===idx.slope?Math.min(pulse(u,0,.4),1-pulse(u,3.2,3.8)):0;s.tx=-4+8*pulse(u,.2,3.4)}
  if(at('shift')){const k=i===idx.shift?pulse(u,.3,2.4):1;s.sh=k}
  if(at('lift')&&i===idx.lift){s.sh=1-pulse(u,0,1)+pulse(u,1.6,3.2)}
@@ -96,6 +99,10 @@ function state(i,u){const s={curve:1,dots:1,slope:0,colorI:0,tang:0,tx:0,sh:0,ba
  if(past('shrink'))s.post=0;
  if(at('pick')){s.pick=i===idx.pick?pulse(u,.2,1.4):1;s.guard=i===idx.pick?pulse(u,2.2,3.2):1}
  if(at('keep')){const k=pulse(u,.6,3);s.base=.7*k;s.pick=i===idx.keep?(k<.6?1-k/.6:(k-.6)/.4):1;s.guard=1}
+ if(i===idx.prior){s.curve=0;s.dots=0;s.prior=pulse(u,.2,2.2);s.priorH=pulse(u,1.6,4.2)}
+ if(i===idx.lambda){s.lam=pulse(u,.2,2.4)}
+ if(at('signal')&&!past('info')||i===idx.info){s.eps=1;s.slope=i===idx.signal?1:.35;s.colorI=1;s.sig=i===idx.signal?pulse(u,.2,1.6):1;s.floor=1;if(i===idx.info)s.inf=pulse(u,.2,1.8)}
+ if(i===idx.transfer){s.pick=1-pulse(u,.2,1.2);s.guard=1;s.tfr=pulse(u,.4,2.6)}
  return s}
 const ftheta=(x,eps)=>eps*EPS+(1-2*eps*EPS)*sig(x);
 let tSec=0;
@@ -112,6 +119,19 @@ function apply(s,i,u){
  {const c=0,h=2.8*s.bw;setBar(bandM,[c-h,by+.6],[c+h,by+.6],s.band*.85);setBar(bandL,[c-h,by+.2],[c-h,by+1],s.band);setBar(bandR,[c+h,by+.2],[c+h,by+1],s.band)}
  // posterior bump for one case at theta (Beta(a+k,b+n-k)), drawn above the left of the curve: x in [-6,-1] maps theta 0..1
  {const a=A0+s.pk,b=B0+s.pn-s.pk,lb=(x)=>{const t=(x+6)/5;if(t<=0||t>=1)return 5.6;return 5.6-0+0.9*Math.exp((a-1)*Math.log(t)+(b-1)*Math.log(1-t)-lbeta(a,b))/peak(a,b)};setRibbon(post,lb,-5.99,-1.01,1,s.post)}
+ // prior: histogram of raw k/n across cases (bars on the theta axis, drawn horizontally along x = -6..6), then Beta(1.81,1.68) pdf
+ {const cnt=Array(HB).fill(0);cases.forEach(c=>{if(c.n){const b=Math.min(HB-1,Math.floor(c.k/c.n*HB));cnt[b]++}});const mx=Math.max(...cnt);
+  hist.forEach((m,b)=>{const x0=-6+12*b/HB,w=12/HB,h=4.6*cnt[b]/mx*s.prior;setBar(m,[x0+w/2,0],[x0+w/2,Math.max(1e-3,h)],s.prior*.55);m.scale.y=w*.86/.5});
+  const a=1.81,b=1.68,pk=peak(a,b);setRibbon(priorR,x=>{const t=(x+6)/12;if(t<=.002||t>=.998)return 0;return 4.6*Math.exp((a-1)*Math.log(t)+(b-1)*Math.log(1-t)-lbeta(a,b))/pk*.9},-5.95,5.95,s.priorH,s.priorH)}
+ // lambda: P(stable|k)=e^{-lambda k}, k on x (0..12 mapped to -6..6), y on the lower panel -4..-0.6
+ {const L=0.078;setRibbon(lamR,x=>{const k=(x+6)*2.5;return -4.0+3.2*Math.exp(-L*k*2.5)},-6,6,s.lam,s.lam)}
+ // signal (green) and effective information (gold) over the logit axis, plus the eps=0 information (grey) for comparison
+ {const E=EPS,f=x=>{const p=sig(x);return (1-2*E)*p*(1-p)},th=x=>E+(1-2*E)*sig(x);
+  setRibbon(sigR,x=>YS*f(x),-6.4,6.4,s.sig,s.sig);
+  setRibbon(infR,x=>{const t=th(x);return YS*f(x)**2/(t*(1-t))},-6.4,6.4,s.inf,s.inf);
+  setRibbon(info0R,x=>{const p=sig(x);return YS*p*(1-p)},-6.4,6.4,s.inf,s.inf*.6)}
+ // transfer: the frame opens from the picked middle to the whole curve
+ setBox(tfrBox,-1.6-4.6*s.tfr,YS*.1,1.6+4.6*s.tfr,YS*.95,s.tfr);
  // dots
  const sel=s.pick>0||s.guard>0;const thetas=cases.map(c=>{const raw=c.n?c.k/c.n:.5,sh=(c.k+A0)/(c.n+A0+B0),t=raw+(sh-raw)*Math.max(s.shrink,i>=idx.squash?1:0)*0+sh;return Math.min(.995,Math.max(.005,(c.n===4&&c.k===0)?raw+(sh-raw)*s.shrink:sh))});
  const rank=cases.map((c,j)=>{const t=sig(lg(thetas[j])+s.base);return[t*(1-t),j]}).sort((a,b)=>b[0]-a[0]);const top=new Set(rank.slice(0,60).map(v=>v[1]));
@@ -138,13 +158,17 @@ function usable(){const t=$('#top').getBoundingClientRect().bottom,b=$('#bar').g
 function frame([x0,y0,x1,y1]){const u=usable(),upp=Math.max((x1-x0)/(u.x1-u.x0),(y1-y0)/(u.y1-u.y0)),sx=(u.x0+u.x1)/2,sy=(u.y0+u.y1)/2;return{cx:(x0+x1)/2-(sx-W/2)*upp,cy:(y0+y1)/2+(sy-H/2)*upp,upp}}
 const goTo=f=>{camFrom={...view};camTo=f;camT0=performance.now()};
 const toScreen=(x,y)=>[(x-view.cx)/view.upp+W/2,H/2-(y-view.cy)/view.upp];
+const blab=[['prior',String.raw`\theta=0`,-6.3,-.45],['prior',String.raw`\theta=1`,5.6,-.45],['prior',String.raw`\text{case 数}`,-6.2,5.0],
+ ['lambda',String.raw`k=0`,-6.2,-4.35],['lambda',String.raw`k=30`,5.4,-4.35],['lambda',String.raw`P(\text{稳})`,-6.3,-0.6],
+ ['signal',String.raw`\text{信号}`,1.2,1.75],['info',String.raw`\mathcal I^{\text{eff}}`,0.9,1.25],['info',String.raw`\varepsilon=0`,-1.6,1.6]].map(([act,t,x,y])=>{const d=document.createElement('div');d.className='ax';katex.render(t,d,{throwOnError:false});lay.append(d);return{act,d,x,y}});
 function placeLay(i){const fs=Math.max(10,Math.min(26,.40/view.upp));
  cards.forEach((c,j)=>{const[sx,sy]=toScreen(c.x,c.y);c.d.style.left=sx+'px';c.d.style.top=sy+'px';c.d.style.fontSize=fs+'px';
   const show=S[j].ci===S[i].ci&&j<=i;c.d.classList.toggle('on',show);
   // keep the card inside the free rect (never clipped)
   if(show){const r=c.d.getBoundingClientRect(),u=usable();let dx=0,dy=0;if(r.left<u.x0)dx=u.x0-r.left;if(r.right>u.x1)dx=u.x1-r.right;if(r.top<u.y0)dy=u.y0-r.top;if(r.bottom>u.y1)dy=u.y1-r.bottom;
    if(dx||dy){c.d.style.left=(sx+dx)+'px';c.d.style.top=(sy+dy)+'px'}}});
- axes.forEach(a=>{const[sx,sy]=toScreen(a.x,a.y);a.d.style.left=sx+'px';a.d.style.top=sy+'px';a.d.style.fontSize=Math.max(10,fs*.8)+'px'})}
+ blab.forEach(a=>{const[sx,sy]=toScreen(a.x,a.y);a.d.style.left=sx+'px';a.d.style.top=sy+'px';a.d.style.fontSize=Math.max(10,fs*.75)+'px';a.d.style.display=S[i].act===a.act?'':'none'});
+ axes.forEach(a=>{const[sx,sy]=toScreen(a.x,a.y);a.d.style.left=sx+'px';a.d.style.top=sy+'px';a.d.style.fontSize=Math.max(10,fs*.8)+'px';a.d.style.display=S[i].act==='prior'?'none':''})}
 // ---------- player (fisherinfo shell): audio clock, continuous, chapters, lang, speed, narration, captions ----------
 const UI={zh:{t:'在 Logit 上爬坡',speed:'语速',lang:'语言',voice:'旁白',caps:'字幕',on:'开',off:'关',go:'开始'},en:{t:'Hill climbing on the logit',speed:'Speed',lang:'Language',voice:'Narration',caps:'Captions',on:'On',off:'Off',go:'Start'}};
 const au=new Audio();let cur=0,playing=false,silentT0=0,silentOff=0;
@@ -186,5 +210,5 @@ function tick(now){if(camTo){const u=Math.min(1,(now-camT0)/900),e=sm(u);view.cx
  requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
 window.__hcl={n:S.length,load:(i,u=0)=>{load(i,u,false)},cards:()=>cards.map((c,j)=>({j,on:c.d.classList.contains('on'),r:c.d.getBoundingClientRect().toJSON()})),usable,katexErr:()=>document.querySelectorAll('.katex-error').length,
- setU:u=>{silentOff=u;au.currentTime=u},state:()=>({cur,lang,voiceOn,capsOn,rate,playing,t:localT()})};
+ setU:u=>{silentOff=u;au.currentTime=u},dbg:()=>({st:state(cur,localT()),act:S[cur].act,vis:{priorR:priorR.visible,sigR:sigR.visible,infR:infR.visible,lamR:lamR.visible,tfr:tfrBox.visible}}),state:()=>({cur,lang,voiceOn,capsOn,rate,playing,t:localT()})};
 </script></body></html>
