@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../icons.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why the logit slope is the information</title>
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--mut:#8b949e;--acc:#58a6ff;--panel:rgba(22,27,34,.92)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:16px/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+#gl,#ov{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#ov{cursor:grab}#ov:active{cursor:grabbing}
+#fit{flex:none}
+#hint{font-size:12px;color:var(--mut);white-space:nowrap}
+@media (max-width:560px){#hint{display:none}#cap{font-size:16px}}
+#top{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:10px 12px calc(10px) 12px;
+  padding-top:max(10px,env(safe-area-inset-top));background:linear-gradient(var(--bg),rgba(13,17,23,0))}
+#top h1{font-size:17px;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chap{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+button,select{font:inherit;font-size:16px;color:var(--fg);background:#21262d;border:1px solid #30363d;border-radius:8px;
+  min-height:40px;padding:6px 10px}
+button:active{background:#30363d}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:var(--panel);
+  border-top:1px solid #30363d}
+/* owner 12-14T04:51Z: caption like a YouTube video -- centred over the picture, 50 % black behind the text */
+/* fisherinfo: placed from the bar's REAL top (--barh = #bar height, set by app.js on resize + ResizeObserver), so a wrapped
+   control bar on a phone never covers it; at most 3 lines */
+#cap{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--barh,76px) + 8px);
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;max-width:min(92vw,980px);width:max-content;
+  margin:0;padding:6px 12px;border-radius:6px;background:rgba(0,0,0,.5);color:#fff;font-size:19px;line-height:1.45;text-align:center;
+  pointer-events:none;z-index:4}
+#cap[hidden]{display:none}
+#cap:empty{display:none}
+#gear{display:inline-flex;align-items:center;justify-content:center;width:44px;padding:0}
+#gear .i{font-size:22px}
+#gearmenu{position:fixed;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));min-width:230px;background:var(--panel);border:1px solid #30363d;
+  border-radius:10px;padding:8px;z-index:7;box-shadow:0 8px 24px #0008}
+#gearmenu[hidden]{display:none}
+#gearmenu .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 4px}
+#gearmenu .row span{color:var(--mut);font-size:14px}
+#gearmenu select,#gearmenu button{min-width:120px}
+#ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#prog{flex:1 1 160px;min-width:120px;height:6px;background:#30363d;border-radius:3px;position:relative;cursor:pointer}
+#prog i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:3px;width:0}
+#time{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;min-width:84px;text-align:right}
+#drawer{position:fixed;top:0;bottom:0;left:0;width:min(320px,86vw);background:var(--panel);border-right:1px solid #30363d;
+  transform:translateX(-105%);transition:transform .25s;padding:12px;padding-top:max(12px,env(safe-area-inset-top));overflow:auto;z-index:5}
+#drawer.open{transform:none}
+#drawer h2{font-size:15px;color:var(--mut);margin:4px 0 10px}
+#drawer ol{margin:0;padding:0;list-style:none}
+#drawer li{padding:10px;border-radius:8px;margin-bottom:4px;cursor:pointer}
+#drawer li.on{background:#1f6feb33;color:#fff}
+#drawer li small{display:block;color:var(--mut)}
+.lab{position:absolute;transform:translate(-50%,-100%);font-size:12px;padding:2px 6px;border-radius:6px;background:#161b22cc;
+  white-space:nowrap;transition:opacity .3s;color:var(--fg)}
+.lab b{font-weight:600}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0d1117cc;z-index:6}
+#start button{font-size:20px;padding:14px 26px;background:#1f6feb;border-color:#1f6feb}
+</style>
+</head><body>
+<canvas id="gl"></canvas>
+<canvas id="ov" aria-label="Plots: drag to pan, wheel or pinch to zoom"></canvas>
+<div id="top"><button id="menu" aria-label="Chapters">&#9776;</button><h1>Why the logit slope is the information</h1><span id="hint">drag . wheel / pinch</span><span id="chap"></span><button id="fit" hidden aria-label="Fit the view to the narration">Fit</button></div>
+<aside id="drawer"><h2>Chapters</h2><ol id="chapters"></ol></aside>
+<div id="bar">
+  <div id="ctl">
+    <button id="prev" aria-label="Previous sentence">&#9664;&#9664;</button>
+    <button id="play" aria-label="Play">&#9654;</button>
+    <button id="next" aria-label="Next sentence">&#9654;&#9654;</button>
+    <div id="prog"><i></i></div><span id="time">0:00 / 0:00</span>
+    <button id="gear" aria-label="Settings" aria-haspopup="true" aria-expanded="false"><i class="i i-settings"></i></button>
+  </div>
+</div>
+<p id="cap" aria-live="polite"></p>
+<div id="gearmenu" hidden role="menu">
+  <div class="row"><span id="lSpeed">Speed</span><select id="speed" aria-label="Speed"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></div>
+  <div class="row"><span id="lLang">Language</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="zh">中文</option></select></div>
+  <div class="row"><span><i class="i i-captions"></i> <span id="lCaps">Captions</span></span><button id="caps" aria-pressed="true">On</button></div>
+</div>
+<div id="start"><button id="go">&#9654; Start</button></div>
+<script type="module" src="app.js"></script>
+</body></html>
