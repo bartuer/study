@@ -1,0 +1,154 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Signal, noise and information</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>@page{size:A4;margin:10mm 12mm}.pb{break-before:page}.step{margin:2px 0 2px 8px}body{font-family:"Noto Sans","DejaVu Sans",system-ui,sans-serif;font-size:9.4pt;line-height:1.36;margin:0;color:#111}
+h1{font-size:14pt;margin:0 0 2px}h2{font-size:10.4pt;margin:6px 0 2px;padding-left:5px;border-left:3px solid #29c}.sub{color:#555;font-size:8.3pt;margin:0 0 3px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}p{margin:2px 0}ul,ol{margin:2px 0;padding-left:16px}li{margin:1px 0}.katex-display{margin:3px 0}
+.box{background:#f4f8fc;border:1px solid #cde;border-radius:4px;padding:3px 7px;margin:4px 0}.why{background:#fffaf0;border-left:3px solid #d90;padding:2px 6px;margin:3px 0}
+table{border-collapse:collapse;font-size:8.5pt;margin:2px 0}td,th{border:1px solid #ccc;padding:1px 5px;text-align:right}th{background:#f3f3f3}.n{color:#555;font-size:8pt}</style></head><body>
+<h1>Signal, noise and information: why \(\mathcal I=\text{signal}^2/\text{noise}\)</h1>
+<p class="sub">helix_chhk_teams (English: cj03_chhk_u4) · 2026-12-15 · owner 06:37Z / 06:50Z (page 2: step-by-step derivations; page 3: signal²/noise = information in detail) · Companions: hill_climb_on_logit_en.pdf (one-page sheet), lab/play/hill_climb_on_logit/ (animation). Numbers: \(\varepsilon=0.067\), FinBench it34+.</p>
+<div class="box"><b>Question:</b> a change pushes the pass rate a little, but all we see is PASS/FAIL, one run at a time. How much does one run tell us about "how far it was pushed" (\(\delta\))? The answer needs only two things: <b>how far the mean moves when pushed</b> (signal) and <b>how much a single result jitters on its own</b> (noise).</div>
+<div class="g"><div>
+<h2>1 Why variance is noise</h2>
+<p>One run gives \(y\in\{0,1\}\) with \(P(y=1)=\theta\). We want \(\theta\) but we see \(y\). How far \(y\) strays from \(\theta\):</p>
+$$\operatorname{Var}(y)=E[(y-\theta)^2]=\theta(1-\theta)^2+(1-\theta)\theta^2=\theta(1-\theta).$$
+<div class="why"><b>Principle:</b> variance is the mean squared distance of one result from the true value. Even with \(\theta\) fixed, reruns give different results; that variation has nothing to do with the change, so it is noise. It is hardest to guess at \(\theta=0.5\) (0.25) and barely jitters as \(\theta\to0,1\).</div>
+<p>With two layers (the grader flips the verdict with probability \(\varepsilon\)), substitute \(\theta=\varepsilon+(1-2\varepsilon)\pi\) and expand:</p>
+$$\theta(1-\theta)=\underbrace{\varepsilon(1-\varepsilon)}_{\text{grader}}+\underbrace{(1-2\varepsilon)^2\pi(1-\pi)}_{\text{agent}}$$
+<p class="n">Check: at \(\pi=0.5,0.3,0.1\) both sides are 0.250, 0.220, 0.130. The two noise sources <b>add</b> because they are two independent coin flips.</p>
+
+<h2>2 Why the derivative is signal</h2>
+<p>The change acts through a parameter \(\delta\). <b>Signal = how much the change moves the result we expect to see</b>, i.e. the derivative of the mean with respect to the parameter:</p>
+$$\text{signal}=\frac{\partial E[y]}{\partial\delta}=\frac{\partial\theta}{\partial\delta}.$$
+<div class="why"><b>Principle:</b> a small change \(\Delta\delta\) moves the mean by \(\frac{\partial\theta}{\partial\delta}\Delta\delta\) (first-order Taylor). That movement is what we want to detect; the derivative is "visible movement per unit of change", i.e. the sensitivity. The larger it is, the more visible the same \(\delta\).</div>
+
+<h2>3 Deriving the derivative</h2>
+<p>Assumption: the change shifts along the \(\operatorname{logit}\), \(\pi=\sigma(x+\delta)\), \(\sigma(u)=\dfrac{1}{1+e^{-u}}\).</p>
+<ol><li>Find \(\sigma'\) (chain rule):
+$$\sigma'(u)=\frac{e^{-u}}{(1+e^{-u})^2}=\underbrace{\frac{1}{1+e^{-u}}}_{\sigma}\cdot\underbrace{\frac{e^{-u}}{1+e^{-u}}}_{1-\sigma}=\sigma(1-\sigma).$$</li>
+<li>Hence \(\dfrac{\partial\pi}{\partial\delta}=\sigma'(x+\delta)=\pi(1-\pi)\).</li>
+<li>The grader layer is linear: \(\theta=\varepsilon+(1-2\varepsilon)\pi\Rightarrow\dfrac{\partial\theta}{\partial\pi}=1-2\varepsilon\).</li>
+<li>Multiply along the chain:
+$$\frac{\partial\theta}{\partial\delta}=(1-2\varepsilon)\,\pi(1-\pi).$$</li></ol>
+<p class="n">Where \(1-2\varepsilon\) comes from: \(\theta=\pi(1-\varepsilon)+(1-\pi)\varepsilon\); each path carries one \(-\pi\varepsilon\). When \(\pi\) rises by 1, "true pass, judged right" gains \(1-\varepsilon\) and "true fail, judged wrong" loses \(\varepsilon\): net \(1-2\varepsilon\).</p>
+</div><div>
+<h2>4 Why signal²/noise = information</h2>
+<p><b>(a) Intuition: signal-to-noise of one measurement.</b> Estimate \(\delta\) from one result: the result moves by \(s\,\Delta\delta\) (\(s\) = signal) but jitters by \(\sigma_y=\sqrt{\text{noise}}\) on its own. The smallest resolvable \(\Delta\delta\) satisfies \(s\,\Delta\delta\approx\sigma_y\), so</p>
+$$\Delta\delta_{\min}\approx\frac{\sigma_y}{s},\qquad\operatorname{Var}(\hat\delta)\approx\frac{\sigma_y^2}{s^2}=\frac{\text{noise}}{\text{signal}^2}.$$
+<p>Define "information" as precision = inverse variance: \(\mathcal I=\dfrac{\text{signal}^2}{\text{noise}}\). With \(n\) runs the noise falls as \(1/n\) and information adds: \(n\mathcal I\).</p>
+<p><b>(b) Rigorous definition (Fisher).</b> Log-likelihood \(\ell=y\ln\theta+(1-y)\ln(1-\theta)\); the score (derivative with respect to \(\delta\)):</p>
+$$\frac{\partial\ell}{\partial\delta}=\Big(\frac{y}{\theta}-\frac{1-y}{1-\theta}\Big)\frac{\partial\theta}{\partial\delta}=\frac{y-\theta}{\theta(1-\theta)}\,\frac{\partial\theta}{\partial\delta}.$$
+<p>Fisher information = variance of the score, using \(\operatorname{Var}(y-\theta)=\theta(1-\theta)\):</p>
+$$\mathcal I(\delta)=\frac{\theta(1-\theta)}{[\theta(1-\theta)]^2}\Big(\frac{\partial\theta}{\partial\delta}\Big)^2=\frac{(\partial\theta/\partial\delta)^2}{\theta(1-\theta)}=\frac{\text{signal}^2}{\text{noise}}.$$
+<div class="why"><b>Why this definition:</b> the Cramér–Rao theorem says any unbiased estimator has \(\operatorname{Var}(\hat\delta)\ge1/(n\mathcal I)\), and the MLE reaches this bound for large samples. So \(\mathcal I\) measures exactly "at best, how precisely one run can pin down \(\delta\)", which is the intuition of (a).</div>
+<h2>5 Putting it together</h2>
+$$\mathcal I_{\text{eff}}=\frac{(1-2\varepsilon)^2[\pi(1-\pi)]^2}{\theta(1-\theta)}=\pi(1-\pi)\times\underbrace{\frac{(1-2\varepsilon)^2\pi(1-\pi)}{\theta(1-\theta)}}_{\text{agent share of the noise}}$$
+<ul><li>\(\varepsilon=0\): signal = noise = \(\pi(1-\pi)\), so \(\mathcal I=I=\pi(1-\pi)\). This is "slope = variance = information".</li>
+<li>\(\varepsilon>0\): the signal shrinks by \(1-2\varepsilon\) and the noise gains a floor \(\varepsilon(1-\varepsilon)\).</li></ul>
+<table><tr><th>\(\pi\)</th><th>noise \(\theta(1-\theta)\)</th><th>signal</th><th>agent share</th><th>\(\mathcal I_{\text{eff}}\)</th><th>at \(\varepsilon=0\)</th></tr>
+<tr><td>0.5</td><td>0.250</td><td>0.216</td><td>75%</td><td>0.187</td><td>0.250</td></tr>
+<tr><td>0.3</td><td>0.220</td><td>0.182</td><td>72%</td><td>0.150</td><td>0.210</td></tr>
+<tr><td>0.1</td><td>0.130</td><td>0.078</td><td>52%</td><td>0.047</td><td>0.090</td></tr></table>
+<p><b>Use:</b> comparing two arms, \(\operatorname{Var}(\hat\delta)=2/(R\,\bar{\mathcal I}_S)\), so the runs needed to prove a change are \(R\propto1/\bar{\mathcal I}_S\). Choosing the subset = picking cases with large \(\mathcal I\); lowering \(\varepsilon\) = raising \(\mathcal I\) for every case.</p>
+</div></div>
+
+<div class="pb"></div>
+<h1>Appendix: step-by-step derivations (one thing per step)</h1>
+<p class="sub">owner 06:50Z: "derive this step in detail into the PDF". Every equals sign on page 1 is expanded here.</p>
+<div class="g"><div>
+<h2>A Variance \(\operatorname{Var}(y)=\theta(1-\theta)\)</h2>
+<p><b>A.1 Definition.</b> Variance = expected squared deviation from the mean: \(\operatorname{Var}(y)=E\big[(y-E[y])^2\big]\).</p>
+<p><b>A.2 Mean.</b> \(y\) is 1 (probability \(\theta\)) or 0 (probability \(1-\theta\)):</p>
+$$E[y]=1\cdot\theta+0\cdot(1-\theta)=\theta .$$
+<p><b>A.3 Expectation = each outcome × its probability, summed.</b> \((y-\theta)^2\) takes only two values:</p>
+<table><tr><th>outcome</th><th>probability</th><th>\(y-\theta\)</th><th>\((y-\theta)^2\)</th></tr>
+<tr><td>\(y=1\)</td><td>\(\theta\)</td><td>\(1-\theta\)</td><td>\((1-\theta)^2\)</td></tr>
+<tr><td>\(y=0\)</td><td>\(1-\theta\)</td><td>\(-\theta\)</td><td>\(\theta^2\)</td></tr></table>
+$$E[(y-\theta)^2]=\theta\,(1-\theta)^2+(1-\theta)\,\theta^2 .$$
+<p><b>A.4 Factor out \(\theta(1-\theta)\).</b> First term \(=\theta(1-\theta)\cdot(1-\theta)\), second term \(=\theta(1-\theta)\cdot\theta\):</p>
+$$=\theta(1-\theta)\big[(1-\theta)+\theta\big]=\theta(1-\theta)\cdot1=\theta(1-\theta).$$
+<p><b>A.5 Check another way</b> (\(\operatorname{Var}=E[y^2]-E[y]^2\)): \(y^2=y\) (\(0^2=0,1^2=1\)), so \(E[y^2]=\theta\) and \(\operatorname{Var}=\theta-\theta^2=\theta(1-\theta)\).</p>
+<p class="n">Example \(\theta=0.3\): \(0.3\times0.49+0.7\times0.09=0.147+0.063=0.21=0.3\times0.7\).</p>
+
+<h2>B Two-layer model \(\theta=\varepsilon+(1-2\varepsilon)\pi\)</h2>
+<p><b>B.1</b> Two mutually exclusive paths to an observed PASS: truly passes and judged right \(\pi(1-\varepsilon)\); truly fails but judged wrong \((1-\pi)\varepsilon\).</p>
+<p><b>B.2</b> Add and expand: \(\theta=\pi-\pi\varepsilon+\varepsilon-\pi\varepsilon=\varepsilon+\pi(1-2\varepsilon)\).</p>
+<p><b>B.3</b> Symmetrically \(1-\theta=(1-\varepsilon)-\pi(1-2\varepsilon)=\varepsilon+(1-\pi)(1-2\varepsilon)\).</p>
+
+<h2>C Noise split \(\theta(1-\theta)=\varepsilon(1-\varepsilon)+(1-2\varepsilon)^2\pi(1-\pi)\)</h2>
+<p>Let \(c=1-2\varepsilon\). From B.2, B.3: \(\theta=\varepsilon+c\pi\), \(1-\theta=\varepsilon+c(1-\pi)\).</p>
+<p><b>C.1 Multiply out (four terms):</b></p>
+$$\theta(1-\theta)=\varepsilon^2+\varepsilon c(1-\pi)+\varepsilon c\pi+c^2\pi(1-\pi).$$
+<p><b>C.2 Combine the middle two:</b> \(\varepsilon c(1-\pi)+\varepsilon c\pi=\varepsilon c\).</p>
+<p><b>C.3 \(\varepsilon^2+\varepsilon c=\varepsilon(\varepsilon+1-2\varepsilon)=\varepsilon(1-\varepsilon)\).</b></p>
+$$\Rightarrow\ \theta(1-\theta)=\varepsilon(1-\varepsilon)+c^2\,\pi(1-\pi).\ \blacksquare$$
+<p class="n">Example \(\varepsilon=0.067,\pi=0.3\): \(\theta=0.3268\), left side 0.2200; right side \(\varepsilon(1-\varepsilon)=0.0625\), \(c^2=0.866^2=0.750\), \(0.0625+0.750\times0.21=0.0625+0.1575=0.2200\). Equal.</p>
+</div><div>
+<h2>D Derivative of the sigmoid \(\sigma'=\sigma(1-\sigma)\)</h2>
+<p><b>D.1</b> Write as a power: \(\sigma(u)=(1+e^{-u})^{-1}\).</p>
+<p><b>D.2 Chain rule:</b> the outer \(v^{-1}\) has derivative \(-v^{-2}\), the inner \(v=1+e^{-u}\) has derivative \(-e^{-u}\):</p>
+$$\sigma'(u)=-(1+e^{-u})^{-2}\cdot(-e^{-u})=\frac{e^{-u}}{(1+e^{-u})^2}.$$
+<p><b>D.3 Split into two factors:</b></p>
+$$\frac{e^{-u}}{(1+e^{-u})^2}=\frac{1}{1+e^{-u}}\cdot\frac{e^{-u}}{1+e^{-u}}.$$
+<p><b>D.4</b> The first factor is \(\sigma\). The second: \(\dfrac{e^{-u}}{1+e^{-u}}=\dfrac{(1+e^{-u})-1}{1+e^{-u}}=1-\sigma\). So \(\sigma'=\sigma(1-\sigma)\).</p>
+<p class="n">Example \(u=0\): \(\sigma=0.5\), \(\sigma'=e^0/(1+1)^2=0.25=0.5\times0.5\).</p>
+
+<h2>E Signal \(\partial\theta/\partial\delta=(1-2\varepsilon)\pi(1-\pi)\)</h2>
+<p><b>E.1</b> \(\pi=\sigma(x+\delta)\); differentiate in \(\delta\), inner \(\partial(x+\delta)/\partial\delta=1\): \(\partial\pi/\partial\delta=\sigma'(x+\delta)=\pi(1-\pi)\) (D).</p>
+<p><b>E.2</b> \(\theta=\varepsilon+c\pi\), and \(\varepsilon\) does not depend on \(\delta\): \(\partial\theta/\partial\pi=c\).</p>
+<p><b>E.3</b> Chain: \(\partial\theta/\partial\delta=c\cdot\pi(1-\pi)\).</p>
+
+<h2>F Fisher information \(=\text{signal}^2/\text{noise}\)</h2>
+<p><b>F.1 Log-likelihood</b> (one result \(y\)): \(P(y)=\theta^y(1-\theta)^{1-y}\Rightarrow\ell=y\ln\theta+(1-y)\ln(1-\theta)\).</p>
+<p><b>F.2 Differentiate in \(\theta\):</b> \(\dfrac{\partial\ell}{\partial\theta}=\dfrac{y}{\theta}-\dfrac{1-y}{1-\theta}\).</p>
+<p><b>F.3 Common denominator:</b> \(=\dfrac{y(1-\theta)-(1-y)\theta}{\theta(1-\theta)}=\dfrac{y-y\theta-\theta+y\theta}{\theta(1-\theta)}=\dfrac{y-\theta}{\theta(1-\theta)}\).</p>
+<p><b>F.4 Chain to \(\delta\) (the score):</b> \(S=\dfrac{\partial\ell}{\partial\delta}=\dfrac{y-\theta}{\theta(1-\theta)}\cdot\dfrac{\partial\theta}{\partial\delta}\).</p>
+<p><b>F.5 The score has mean 0:</b> \(E[y-\theta]=0\Rightarrow E[S]=0\).</p>
+<p><b>F.6 Fisher information = variance of the score = \(E[S^2]\):</b> pull out the squared constant factor, \(E[(y-\theta)^2]=\theta(1-\theta)\) (A):</p>
+$$\mathcal I=\frac{(\partial\theta/\partial\delta)^2}{[\theta(1-\theta)]^2}\cdot\theta(1-\theta)=\frac{(\partial\theta/\partial\delta)^2}{\theta(1-\theta)}.$$
+<p><b>F.7 Substitute E and C:</b></p>
+$$\mathcal I_{\text{eff}}=\frac{c^2[\pi(1-\pi)]^2}{\varepsilon(1-\varepsilon)+c^2\pi(1-\pi)}\ \xrightarrow{\ \varepsilon=0\ }\ \pi(1-\pi).$$
+<p><b>F.8 Why it measures precision (Cramér–Rao):</b> information from \(n\) independent runs adds to \(n\mathcal I\); any unbiased estimator has \(\operatorname{Var}(\hat\delta)\ge1/(n\mathcal I)\), with equality for the MLE in large samples. Variances of two arms add: \(\operatorname{Var}(\hat\delta_1-\hat\delta_0)=2/(n\bar{\mathcal I})\), which is the \(R\) formula on page 1.</p>
+</div></div>
+<div class="pb"></div>
+<h1>Appendix G: why signal²/noise = information (page 1, section 4, step by step)</h1>
+<p class="sub">owner 08:18Z: "expand this section into detailed steps in the PDF". (a) every step of the intuitive derivation, (b) every step of the Fisher definition, (c) why they agree, (d) a worked example.</p>
+<div class="g"><div>
+<h2>G.1 (a) Intuition: signal-to-noise of one measurement</h2>
+<p><b>a1 The problem.</b> The size of the change is an unknown parameter \(\delta\). We see only the result \(y\) and want to infer \(\delta\) from it.</p>
+<p><b>a2 How \(\delta\) moves the mean of \(y\).</b> Change \(\delta\) by a small \(\Delta\delta\); the mean \(E[y]=\theta(\delta)\) moves by first-order Taylor:</p>
+$$\theta(\delta+\Delta\delta)\approx\theta(\delta)+s\,\Delta\delta,\qquad s=\frac{\partial\theta}{\partial\delta}\ (\text{signal}).$$
+<p><b>a3 The jitter of \(y\) itself.</b> Even with \(\delta\) fixed, \(y\) jitters around its mean with standard deviation \(\sigma_y=\sqrt{\theta(1-\theta)}\) (Appendix A).</p>
+<p><b>a4 When it becomes visible.</b> The movement of the mean must be of the same order as the jitter to be told apart from one result:</p>
+$$s\,\Delta\delta\approx\sigma_y\quad\Longrightarrow\quad\Delta\delta_{\min}\approx\frac{\sigma_y}{s}.$$
+<p><b>a5 Read backwards, it is the estimation error.</b> Infer \(\delta\) from \(y\): \(\hat\delta\approx\delta+(y-\theta)/s\) (invert a2). Hence</p>
+$$\operatorname{Var}(\hat\delta)\approx\frac{\operatorname{Var}(y)}{s^2}=\frac{\sigma_y^2}{s^2}=\frac{\text{noise}}{\text{signal}^2}.$$
+<p class="n">This is error propagation: the jitter of the observable divided by the slope converts to the jitter of the parameter. The steeper the slope (larger signal), the smaller the parameter error for the same jitter.</p>
+<p><b>a6 Define information = precision = inverse variance:</b></p>
+$$\mathcal I=\frac{1}{\operatorname{Var}(\hat\delta)}=\frac{s^2}{\sigma_y^2}=\frac{\text{signal}^2}{\text{noise}}.$$
+<p><b>a7 \(n\) independent runs.</b> The mean \(\bar y\) has variance \(\sigma_y^2/n\); substituting in a5 gives \(\operatorname{Var}(\hat\delta)=\sigma_y^2/(n s^2)=1/(n\mathcal I)\). <b>Information adds</b>: \(n\) runs give \(n\mathcal I\). That is the payoff of defining information as inverse variance: precision of independent measurements simply adds.</p>
+</div><div>
+<h2>G.2 (b) Rigorous definition: Fisher information</h2>
+<p><b>b1 Likelihood.</b> Probability of one result \(P(y\mid\delta)=\theta^y(1-\theta)^{1-y}\), \(\theta=\theta(\delta)\).</p>
+<p><b>b2 Log-likelihood.</b> \(\ell=y\ln\theta+(1-y)\ln(1-\theta)\).</p>
+<p><b>b3 The score</b> = derivative of the log-likelihood in the parameter: "which way, and how hard, this result pushes \(\delta\)". From Appendix F.2–F.4:</p>
+$$S=\frac{\partial\ell}{\partial\delta}=\frac{y-\theta}{\theta(1-\theta)}\cdot s .$$
+<p><b>b4 The score has mean 0:</b> \(E[y-\theta]=0\), so \(E[S]=0\). At the true value, results on average lean neither way.</p>
+<p><b>b5 Fisher information = variance of the score.</b> The more the score swings, the more sensitive the results are to \(\delta\):</p>
+$$\mathcal I=\operatorname{Var}(S)=E[S^2]=\frac{s^2}{[\theta(1-\theta)]^2}\,E[(y-\theta)^2].$$
+<p><b>b6 Substitute \(E[(y-\theta)^2]=\theta(1-\theta)\)</b> (Appendix A) and cancel one \(\theta(1-\theta)\):</p>
+$$\mathcal I=\frac{s^2}{\theta(1-\theta)}=\frac{\text{signal}^2}{\text{noise}}.$$
+<h2>G.3 (c) Why (a) and (b) agree</h2>
+<ul><li>(a) uses linear inversion + error propagation; (b) uses the curvature of the log-likelihood. For a Bernoulli result the score \(S\) is exactly a linear function of \(y\) (b3), so both routes give the same number.</li>
+<li>The <b>Cramér–Rao theorem</b> makes this more than an approximation: any unbiased estimator has \(\operatorname{Var}(\hat\delta)\ge1/(n\mathcal I)\), and the maximum-likelihood estimator reaches equality in large samples. So \(\mathcal I\) is "the most precision one run can provide", and the estimate in (a) already reaches that limit.</li></ul>
+<h2>G.4 (d) Example: one case run \(n=100\) times</h2>
+<table><tr><th>case</th><th>signal \(s\)</th><th>noise</th><th>\(\mathcal I\)</th><th>\(\mathrm{SE}(\hat\delta)=1/\sqrt{n\mathcal I}\)</th><th>resolvable \(\delta\) at 95%</th></tr>
+<tr><td>\(\pi=0.5,\varepsilon=0\)</td><td>0.25</td><td>0.25</td><td>0.25</td><td>0.20</td><td>±0.39</td></tr>
+<tr><td>\(\pi=0.5,\varepsilon=0.067\)</td><td>0.216</td><td>0.25</td><td>0.187</td><td>0.23</td><td>±0.45</td></tr>
+<tr><td>\(\pi=0.1,\varepsilon=0\)</td><td>0.09</td><td>0.09</td><td>0.09</td><td>0.33</td><td>±0.65</td></tr></table>
+<p class="n">How to read it: with the same 100 runs, a 50% case resolves a logit shift of \(\pm0.39\), a 10% case only \(\pm0.65\). Grader noise lowers the 50% case's precision from ±0.39 to ±0.45.</p>
+</div></div>
+<script>renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})</script>
+</body></html>

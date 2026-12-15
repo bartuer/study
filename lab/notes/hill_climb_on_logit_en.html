@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>hill_climb_on_logit — one-page formula sheet</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>@page{size:A4;margin:10mm 11mm}body{font-family:"Noto Sans","DejaVu Sans",system-ui,sans-serif;font-size:9.6pt;line-height:1.38;margin:0;color:#111}
+h1{font-size:14pt;margin:0 0 2px}h2{font-size:10.6pt;margin:7px 0 2px;padding-left:5px;border-left:3px solid #29c}.sub{color:#555;font-size:8.4pt;margin:0 0 4px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}p{margin:2px 0}ul{margin:2px 0;padding-left:16px}li{margin:1px 0}.katex-display{margin:3px 0}.katex{font-size:1.04em}
+.box{background:#f4f8fc;border:1px solid #cde;border-radius:4px;padding:3px 7px;margin:4px 0}table{border-collapse:collapse;font-size:8.6pt;margin:2px 0}td,th{border:1px solid #ccc;padding:1px 5px;text-align:right}th{background:#f3f3f3}.n{color:#555;font-size:8.2pt}</style></head><body>
+<h1>Climbing on the \(\operatorname{logit}\): choosing the subset, \(r\) and \(N\) (one-page formula sheet)</h1>
+<p class="sub">helix_chhk_teams (English: cj03_chhk_u4) · 2026-12-15 · Data: FinBench it34+ 235 cases / 3154 verdicts; grader self-consistency 40 finals × 5 regrades (204 A.6). Animation: lab/play/hill_climb_on_logit/ · Derivations: lab/notes/signal_noise_info_en.pdf</p>
+<div class="box"><b>In one sentence:</b> every case is a point on the \(\operatorname{logit}\) curve. A change shifts all points along \(x\) by \(\delta\); the curve's slope \(\theta(1-\theta)\) is at the same time the <b>push</b>, the <b>per-run variance</b> and the <b>Fisher information</b>. Choosing the subset = picking points with a large slope; choosing \(r,N\) = making the mean slope \(H\) divided by the run count small enough.</div>
+<div class="g"><div>
+<h2>1 Two-layer model: grader \((k,\lambda)\) and agent \(\pi\)</h2>
+<p>Verdict rule: \(\text{PASS}\iff\min_i s_i\ge3\). Number of on-the-line sub-items \(k=\#\{i:s_i\in\{2,3\}\}\). On each regrade every on-the-line sub-item crosses the line with a small probability:</p>
+$$P(\text{stable}\mid k)=e^{-\lambda k},\quad \hat\lambda=0.078\ (\text{MLE},\ 95\%\ [0.039,0.138])$$
+<p>So the grader's per-run error rate \(\varepsilon_j\) on case \(j\) is set by \(k_j\): two regrades disagree with \(q_j=2\varepsilon_j(1-\varepsilon_j)\), \(q_j\approx1-e^{-\hat\lambda k_j}\). Measured (regrade pairs of the same final): \(\bar q=12.5\%\Rightarrow\bar\varepsilon=0.067\).</p>
+<p>With the agent's true pass rate \(\pi_j\), the observed pass rate stacks the two layers:</p>
+$$\theta_j=\varepsilon_j+(1-2\varepsilon_j)\,\pi_j$$
+<h2>2 Why Beta's \(\alpha,\beta\) are tied to \((k,\lambda)\)</h2>
+<p>\(\alpha,\beta\) are the MLE of the beta-binomial marginal likelihood of the <b>observed</b> \(k_j/n_j\): \(\alpha=1.81,\beta=1.68\) (\(\bar\theta=0.52,\ s=3.49\)). It fits \(\theta\), and \(\theta\) contains the grader layer. Substituting the model gives the identity (constant \(\varepsilon\)):</p>
+$$\underbrace{\theta(1-\theta)}_{I}=\underbrace{\varepsilon(1-\varepsilon)}_{\text{grader floor}}+(1-2\varepsilon)^2\underbrace{\pi(1-\pi)}_{\text{agent}}$$
+<p>Averaged: \(H=0.0625+0.75\times0.175=0.194\), matching 0.194 from the Beta fit and the measured flips/2 = 0.195.</p>
+<ul><li>The \((k,\lambda)\) MLE gives \(\varepsilon\); the Beta MLE gives the distribution of \(\theta\). Deconvolving gives the agent prior \(\pi\sim\mathrm{Beta}(1.23,\,1.13)\) (moment matching): the grader squeezes \(\pi\) toward 0.5 and adds a 0.0625 floor to \(H\).</li>
+<li>Both are MLEs on the same verdicts: one at the <b>sub-item</b> level (regrades), one at the <b>case</b> level (reruns).</li></ul>
+<h2>3 Grader noise eats information</h2>
+<p>Effective information about \(\delta\) (signal \(\partial\theta/\partial\delta=(1-2\varepsilon)\pi(1-\pi)\), noise \(\theta(1-\theta)\)):</p>
+$$I^{\text{eff}}=\frac{\big[(1-2\varepsilon)\,\pi(1-\pi)\big]^2}{\theta(1-\theta)}$$
+<table><tr><th>\(\pi\)</th><td>0.5</td><td>0.3</td><td>0.1</td></tr><tr><th>\(\varepsilon=0\)</th><td>0.250</td><td>0.210</td><td>0.090</td></tr><tr><th>\(\varepsilon=0.067\)</th><td>0.187</td><td>0.150</td><td>0.047</td></tr><tr><th>loss</th><td>−25%</td><td>−29%</td><td>−48%</td></tr></table>
+<p class="n">Lowering \(\varepsilon\) (removing the LibreOffice fallback, using only stable sub-items, majority vote) directly raises the information per run; cases at the two ends lose the most.</p>
+</div><div>
+<h2>4 Choosing the subset</h2>
+<p>Rank by the shrunk posterior \(\tilde\theta_j=(k_j+\alpha)/(n_j+\alpha+\beta)\) on \(\tilde I_j=\tilde\theta_j(1-\tilde\theta_j)\) (or \(I^{\text{eff}}\) with the grader layer), take the top \(|S|\), and add about 10 high-\(\theta\) guard cases to check \(\delta\) per band.</p>
+<ul><li>The subset only estimates \(\delta\); the full-bench gain is \(D=\delta H\). That is <b>transferability</b>.</li>
+<li>The best subset has \(\bar I_S\approx0.23\text{–}0.245\), saving 15–20% vs random (\(=H\)); the ceiling for case picking is small, the room for lowering \(H\) is large.</li>
+<li>Shrinkage is necessary: cases at 0/3 after 3 runs actually pass 25% later (shrunk estimate 28%), cases at 3/3 pass 73% (estimate 74%).</li></ul>
+<h2>5 Choosing \(r\) and \(N\): how stable is a score (credibility)</h2>
+$$b=1.96\sqrt{\frac{H}{rN}},\qquad rN=\frac{3.84\,H}{b^2},\qquad b_{\text{diff}}=\sqrt2\,b$$
+<table><tr><th>\(H\)</th><th>120×3</th><th>242×3</th><th>242×5</th><th>\(rN\) for ±2 pt</th></tr>
+<tr><th>0.195 (ours)</th><td>±4.6</td><td>±3.2</td><td>±2.5</td><td>1870</td></tr>
+<tr><th>0.04 (EVN Sonnet)</th><td>±2.1</td><td>±1.5</td><td>±1.1</td><td>385</td></tr></table>
+<ul><li>Only \(rN\) enters the variance: adding cases and adding rounds are equivalent; \(N\) must cover the categories (each has its own \(H\); stratify and combine by share), \(r\) supplies the count.</li>
+<li>KEEP decisions use \(b_{\text{diff}}\): at 242×3, two versions less than 4.5 pt apart may still be noise.</li></ul>
+<h2>6 How many runs to prove a change</h2>
+$$\operatorname{Var}(\hat\delta)=\frac{2}{R\,\bar I_S}\ \Rightarrow\ R=\frac{2z^2H^2}{D^2\,\bar I_S}=\frac{7.68\,H^2}{D^2\,\bar I_S}$$
+<table><tr><th>\(D\)</th><th>random subset</th><th>best subset</th><th>+80% power</th></tr><tr><th>+3 pt</th><td>1660</td><td>≈1380</td><td>×2.04</td></tr><tr><th>+6 pt</th><td>415</td><td>≈345</td><td>×2.04</td></tr></table>
+<h2>7 One climb iteration</h2>
+<p>① Refit \(\alpha,\beta\) on the current tip's runs (\(\varepsilon\) from \(k,\lambda\)) → ② pick \(S\) by \(\tilde I_j\) + guards → ③ run \(R\) per arm → ④ KEEP only if \(z=\hat\delta/\mathrm{SE}>1.96\) → ⑤ points move along the curve, posteriors narrow, re-rank. Lowering \(\varepsilon\) and picking middle points are the two levers; the first is larger.</p>
+<p class="n">Assumptions: A runs are independent Bernoulli; B a change is a logit shift (best fit on 5/5 sets); C all cases share one Beta prior. Limits: biases like the LibreOffice fallback are correlated by box/time window, so remove or regrade them before fitting; \(k\) is reliable only at set level (per-final AUC 0.50).</p>
+</div></div>
+<script>renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})</script>
+</body></html>
