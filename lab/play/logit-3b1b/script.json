@@ -1,0 +1,205 @@
+{
+ "title": "在 Logit 上爬坡",
+ "beats": [
+  {
+   "id": "b1",
+   "title": "一条曲线",
+   "lines": [
+    {
+     "zh": "一条曲线承载一切：通过率 θ 是 logit x 的 sigmoid。",
+     "tex": "\\htmlClass{s-th}{\\theta}=\\sigma(\\htmlClass{s-x}{x})=\\dfrac{1}{1+e^{-x}}",
+     "hl": [
+      [
+       "s-th",
+       "θ"
+      ],
+      [
+       "s-x",
+       "logit"
+      ]
+     ],
+     "act": "curve",
+     "clip": "../fisherinfo/audio/aliyun-zh/c1s1.wav",
+     "dur": 5.92
+    },
+    {
+     "zh": "每个 case 都是这条曲线上的一个点。",
+     "tex": "\\tilde\\theta_j=\\dfrac{k_j+\\alpha}{n_j+\\alpha+\\beta}",
+     "hl": [],
+     "act": "dots",
+     "clip": "../fisherinfo/audio/aliyun-zh/c1s2.wav",
+     "dur": 2.72
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "斜率 = 信息 = 噪声",
+   "lines": [
+    {
+     "zh": "中间斜率最大：I 等于 θ 乘 1 减 θ，在百分之五十达到 0.25。",
+     "tex": "\\dfrac{d\\theta}{dx}=\\theta(1-\\theta)=\\htmlClass{s-I}{I}",
+     "hl": [
+      [
+       "s-I",
+       "I 等于"
+      ]
+     ],
+     "act": "tangent",
+     "clip": "../fisherinfo/audio/aliyun-zh/c1s5.wav",
+     "dur": 7.44
+    },
+    {
+     "zh": "斜率也是噪声：翻转率 q 等于 2I。",
+     "tex": "\\operatorname{Var}(y)=\\theta(1-\\theta)=\\htmlClass{s-I}{I},\\qquad \\htmlClass{s-q}{q}=2I",
+     "hl": [
+      [
+       "s-q",
+       "翻转率"
+      ],
+      [
+       "s-I",
+       "2I"
+      ]
+     ],
+     "act": "slope",
+     "clip": "../fisherinfo/audio/aliyun-zh/c2s3.wav",
+     "dur": 4.32
+    },
+    {
+     "zh": "把整个 bench 摆到曲线上：H 是 I 的平均。",
+     "tex": "\\htmlClass{s-H}{H}=\\tfrac1M\\textstyle\\sum_j I_j=0.195",
+     "hl": [
+      [
+       "s-H",
+       "H"
+      ]
+     ],
+     "act": "H",
+     "clip": "../fisherinfo/audio/aliyun-zh/c3s1.wav",
+     "dur": 4.56
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "改动 = 沿 logit 平移",
+   "lines": [
+    {
+     "zh": "一个改动给每个 logit 加上同一个 δ。",
+     "tex": "x_j\\;\\to\\;x_j+\\htmlClass{s-d}{\\delta}",
+     "hl": [
+      [
+       "s-d",
+       "δ"
+      ]
+     ],
+     "act": "shift",
+     "clip": "../fisherinfo/audio/aliyun-zh/c2s1.wav",
+     "dur": 3.68
+    },
+    {
+     "zh": "δ 取 0.4，百分之五十涨 9.9 分，九十只涨 3.1：中间动得最多。",
+     "tex": "\\htmlClass{s-dd}{d_j}\\approx\\delta\\,I_j:\\quad 0.4\\times0.25\\approx9.9\\%\\ (\\theta{=}50\\%),\\quad 0.4\\times0.09\\approx3.1\\%\\ (\\theta{=}90\\%)",
+     "hl": [
+      [
+       "s-dd",
+       "涨"
+      ]
+     ],
+     "act": "lift",
+     "clip": "../fisherinfo/audio/aliyun-zh/c2s2.wav",
+     "dur": 9.68
+    },
+    {
+     "zh": "信号的平方除以噪声，I 平方除以 I，还是 I：这就是信息。",
+     "tex": "\\mathcal I_j(\\delta)=\\dfrac{I_j^2}{I_j}=I_j,\\qquad \\htmlClass{s-D}{D}=\\delta H",
+     "hl": [
+      [
+       "s-D",
+       "信息"
+      ]
+     ],
+     "act": "unshift",
+     "clip": "../fisherinfo/audio/aliyun-zh/c2s4.wav",
+     "dur": 5.6
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "看得见吗",
+   "lines": [
+    {
+     "zh": "子集负责估计平移：δ 估计的方差是 2 除以 R 乘 Ī。",
+     "tex": "\\operatorname{Var}(\\hat\\delta)=\\dfrac{2}{\\htmlClass{s-R}{R}\\,\\bar I_S}",
+     "hl": [
+      [
+       "s-R",
+       "R"
+      ]
+     ],
+     "act": "bell",
+     "clip": "../fisherinfo/audio/aliyun-zh/c3s4.wav",
+     "dur": 5.68
+    },
+    {
+     "zh": "分数的带宽 b 等于 1.96 乘根号 H 除以 rN：242 个 case 跑 3 轮，是正负 3.2 分。",
+     "tex": "b=\\htmlClass{s-z}{1.96}\\sqrt{\\dfrac{H}{rN}}=1.96\\sqrt{\\dfrac{0.195}{242\\times3}}\\approx\\pm3.2\\ \\text{分}",
+     "hl": [
+      [
+       "s-z",
+       "1.96"
+      ]
+     ],
+     "act": "thresh",
+     "clip": "../fisherinfo/audio/aliyun-zh/c3s3.wav",
+     "dur": 9.52
+    },
+    {
+     "zh": "要证明涨 3 分，R 约为每臂 1660 次。",
+     "tex": "\\dfrac{D}{H}\\ge 1.96\\sqrt{\\dfrac{2}{R\\,\\bar I_S}}\\;\\Rightarrow\\;R=\\dfrac{7.68\\,H^2}{D^2\\,\\bar I_S}\\approx1660",
+     "hl": [],
+     "act": "solve",
+     "clip": "../fisherinfo/audio/aliyun-zh/c3s5.wav",
+     "dur": 4.64
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "title": "保留，再选",
+   "lines": [
+    {
+     "zh": "爬坡把中间的点推向右边，所以 H 下降。",
+     "tex": "\\text{KEEP}:\\;x_j\\to x_j+\\delta\\;\\Rightarrow\\;I_j\\downarrow,\\;\\htmlClass{s-H}{H}\\downarrow",
+     "hl": [
+      [
+       "s-H",
+       "H 下降"
+      ]
+     ],
+     "act": "keep",
+     "clip": "../fisherinfo/audio/aliyun-zh/c3s6.wav",
+     "dur": 3.84
+    },
+    {
+     "zh": "后验是 Beta，参数 a 加 k、b 加 n 减 k，其中 a 为 1.81，b 为 1.68。",
+     "tex": "\\theta_j\\mid k,n\\sim\\mathrm{Beta}(\\alpha+k,\\;\\beta+n-k)",
+     "hl": [],
+     "act": "beta",
+     "clip": "../fisherinfo/audio/aliyun-zh/c4s3.wav",
+     "dur": 7.76
+    },
+    {
+     "zh": "一次迭代：定位每个点，选陡的点，平移，验证。",
+     "tex": "\\text{选 }I_j\\text{ 最大的 case}\\;\\to\\;\\delta\\;\\to\\;\\text{KEEP}\\;\\to\\;\\text{更新 }I_j",
+     "hl": [],
+     "act": "loop",
+     "clip": "../fisherinfo/audio/aliyun-zh/c5s4.wav",
+     "dur": 4.72
+    }
+   ]
+  }
+ ]
+}

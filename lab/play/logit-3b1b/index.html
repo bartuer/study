@@ -1,0 +1,134 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>在 Logit 上爬坡 · 3Blue1Brown 风格</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+:root{--bg:#0e1116;--fg:#e8e6e3;--blue:#58c4dd;--yellow:#ffff00;--green:#83c167;--red:#fc6255;--teal:#5cd0b3;--gold:#f0ac5f;--purple:#9a72ac}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:"CMU Serif","Noto Serif SC",Georgia,serif;overflow:hidden}
+#wrap{display:grid;grid-template-columns:1fr minmax(300px,34%);height:100%}
+#stage{position:relative;overflow:hidden}#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#labs{position:absolute;inset:0;pointer-events:none}.lab{position:absolute;white-space:nowrap;font-size:18px;transform:translate(-50%,-50%);transition:opacity .4s}
+#cap{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);max-width:86%;text-align:center;font-family:system-ui,"PingFang SC",sans-serif;font-size:19px;line-height:1.45;
+ background:rgba(0,0,0,.55);padding:6px 14px;border-radius:6px;opacity:0;transition:opacity .3s}
+#bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;padding:10px 14px;font-family:system-ui,sans-serif;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+#bar button{background:#222a35;color:var(--fg);border:1px solid #3a4556;border-radius:6px;padding:6px 12px;font-size:14px;cursor:pointer}
+#prog{flex:1;height:4px;background:#2a3240;border-radius:2px;overflow:hidden}#prog>i{display:block;height:100%;width:0;background:var(--blue)}
+#chap{display:flex;gap:4px}#chap button{padding:4px 8px;font-size:12px}#chap button.on{border-color:var(--blue);color:var(--blue)}
+aside{border-left:1px solid #222a35;padding:16px 18px;overflow:auto;background:#0b0e12}
+aside h2{font-size:15px;font-weight:normal;color:#8b96a8;margin:18px 0 6px;font-family:system-ui,sans-serif;letter-spacing:.05em}
+.f{opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s;margin:8px 0;font-size:17px}
+.f.on{opacity:1;transform:none}.f.dim{opacity:.32}
+.f .katex .hl{color:var(--yellow);text-shadow:0 0 8px rgba(255,255,0,.6);transition:color .3s}
+.s-th{color:var(--blue)}.s-x{color:var(--teal)}.s-I{color:var(--red)}.s-q{color:var(--gold)}.s-H{color:var(--purple)}.s-d{color:var(--green)}.s-dd{color:var(--green)}.s-D{color:var(--green)}.s-R{color:var(--gold)}.s-z{color:var(--yellow)}
+h1{position:absolute;left:18px;top:10px;margin:0;font-size:22px;font-weight:normal;letter-spacing:.04em;opacity:.9}
+@media (max-width:760px){#wrap{grid-template-columns:1fr;grid-template-rows:58% 42%}aside{border-left:none;border-top:1px solid #222a35}#cap{font-size:15px;bottom:56px}.lab{font-size:14px}h1{font-size:17px}}
+</style></head><body>
+<div id="wrap"><div id="stage"><canvas id="gl"></canvas><div id="labs"></div><h1>在 Logit 上爬坡</h1><div id="cap"></div>
+<div id="bar"><button id="play">▶ 播放</button><div id="chap"></div><div id="prog"><i></i></div><button id="spd">1×</button></div></div>
+<aside id="side"></aside></div>
+<script type="importmap">{"imports":{"three":"../../vendor/three@0.170.0/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const $=s=>document.querySelector(s);
+const [S,C]=await Promise.all([fetch('script.json').then(r=>r.json()),fetch('cases.json').then(r=>r.json())]);
+const A=1.81,B=1.68,sig=x=>1/(1+Math.exp(-x)),lg=p=>Math.log(p/(1-p));
+const cases=C.map(([id,k,n],i)=>{const t=(k+A)/(n+A+B);return{id,k,n,t0:t,x0:lg(t),j:((i*9301+49297)%233280)/233280-.5}});
+// ---------- narration: Aliyun longanhuan clips (fisherinfo aliyun-zh, owner rule: one TTS engine); else lab/tts index; else timed captions ----------
+const lines=S.beats.flatMap((b,bi)=>b.lines.map((l,li)=>({...l,bi,li})));
+const idx=await fetch('../../tts/index.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
+async function key(t){const h=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(t));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,16)}
+for(const l of lines){if(l.clip){l.audio=l.clip;continue}l.k=await key(l.zh);const e=idx[l.k];l.audio=e?`../../tts/${l.k}.m4a`:null;l.dur=e?e.seconds:Math.max(3.2,l.zh.length*0.21)}
+// ---------- three.js scene: orthographic, 3b1b palette ----------
+const cv=$('#gl'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x0e1116);
+const scene=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,-10,10);
+const XL=-5.5,XR=5.5,YB=-0.18,YT=1.12;
+function resize(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);const asp=w/h,sy=(YT-YB)/2+.05,cy=(YT+YB)/2,sx=Math.max((XR-XL)/2+.4,sy*asp*5.2);
+ cam.left=-sx;cam.right=sx;cam.top=cy+sx/asp/5.2*1;cam.bottom=cy-sx/asp/5.2;cam.updateProjectionMatrix();scaleY=5.2}
+let scaleY=5.2;const W=(x,y)=>new THREE.Vector3(x,y*scaleY,0);
+const col=c=>new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue(c).trim());
+function line(pts,c,w=1){const g=new THREE.BufferGeometry().setFromPoints(pts);const m=new THREE.LineBasicMaterial({color:c,transparent:true,opacity:1});const L=new THREE.Line(g,m);scene.add(L);return L}
+function tube(fn,x0,x1,c,r=0.035,n=200){const pts=[];for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;pts.push(W(x,fn(x)))}
+ const cur=new THREE.CatmullRomCurve3(pts);const g=new THREE.TubeGeometry(cur,n,r,8,false);const m=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:1});const M=new THREE.Mesh(g,m);M.userData.draw=1;scene.add(M);return M}
+// axes
+const axX=line([W(XL,0),W(XR,0)],0x8b96a8),axY=line([W(0,-0.02),W(0,1.08)],0x8b96a8);
+for(const y of[.5,1])line([W(-.08,y),W(.08,y)],0x8b96a8);
+const curve=tube(x=>sig(x),XL,XR,col('--blue'),.045);
+const slope=tube(x=>4*sig(x)*(1-sig(x))*0.25,XL,XR,col('--red'),.03);   // I(x) drawn at true scale (max .25)
+slope.material.opacity=0;
+// dots (instanced)
+const dg=new THREE.CircleGeometry(0.075,20),dm=new THREE.MeshBasicMaterial({vertexColors:false,transparent:true,opacity:0});
+const dots=new THREE.InstancedMesh(dg,new THREE.MeshBasicMaterial({transparent:true,opacity:1}),cases.length);scene.add(dots);
+dots.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(cases.length*3),3);
+const tmp=new THREE.Object3D(),cR=col('--red'),cG=new THREE.Color(0x6b7380),cBlue=col('--blue');
+// tangent + selection ring + bell
+const tang=line([W(0,0),W(1,0)],col('--yellow'));tang.material.opacity=0;
+const bellPts=[];for(let i=0;i<=120;i++)bellPts.push(W(0,0));const bell=line(bellPts,col('--gold'));bell.material.opacity=0;
+const thr=line([W(0,0),W(0,0.4)],col('--yellow'));thr.material.opacity=0;
+// state animated by beats
+const st={dotA:0,sh:0,shK:0,sel:0,slopeA:0,tangA:0,tangX:-2,bellA:0,bellMu:0,bellS:.3,thrA:0,keep:0,base:0,hlI:0};
+function place(){const n=cases.length;let k=0;const sel=[...cases].map((c,i)=>[I(c),i]).sort((a,b)=>b[0]-a[0]).slice(0,60).map(v=>v[1]);const S=new Set(sel);
+ cases.forEach((c,i)=>{const x=c.x0+st.base+st.sh;const y=sig(x);tmp.position.copy(W(x,y));tmp.position.z=.1;const sc=st.dotA*(S.has(i)&&st.sel?1.35:1);tmp.scale.setScalar(Math.max(sc,1e-4));tmp.updateMatrix();dots.setMatrixAt(i,tmp.matrix);
+  const ii=y*(1-y)/.25;const c3=cG.clone().lerp(cR,st.hlI?ii:0).lerp(cBlue,st.hlI?0:.7);if(S.has(i)&&st.sel)c3.lerp(col('--yellow'),.6);dots.setColorAt(i,c3)});
+ dots.instanceMatrix.needsUpdate=true;dots.instanceColor.needsUpdate=true}
+const I=c=>{const t=sig(c.x0+st.base);return t*(1-t)};
+function setTang(){const x=st.tangX,y=sig(x),m=y*(1-y),L=1.6;tang.geometry.setFromPoints([W(x-L,y-m*L),W(x+L,y+m*L)]);tang.material.opacity=st.tangA}
+function setBell(){const pts=[];for(let i=0;i<=120;i++){const u=-1+2*i/120,v=st.bellMu+u*3*st.bellS;pts.push(W(v*6,Math.exp(-.5*((v-st.bellMu)/st.bellS)**2)*.35*st.bellA-0.0))}bell.geometry.setFromPoints(pts);bell.material.opacity=st.bellA;
+ thr.geometry.setFromPoints([W(1.96*st.bellS*6,0),W(1.96*st.bellS*6,.38)]);thr.material.opacity=st.thrA}
+// labels (KaTeX in DOM, projected)
+const labs=[];function lab(tex,x,y,c){const d=document.createElement('div');d.className='lab';d.style.color=c||'';katex.render(tex,d,{throwOnError:false});$('#labs').append(d);const o={d,x,y,a:0};labs.push(o);return o}
+const Lsig=lab(String.raw`\theta=\sigma(x)`,3.6,.86,'#58c4dd'),LI=lab(String.raw`I=\theta(1-\theta)`,2.6,.18,'#fc6255'),Lx=lab(String.raw`x=\operatorname{logit}\theta`,4.6,-.08,'#8b96a8'),Lth=lab(String.raw`\theta`,-.25,1.06,'#8b96a8');
+const Lz=lab(String.raw`1.96\,\mathrm{SE}`,0,.44,'#ffff00'),Lkeep=lab(String.raw`\text{KEEP}`,-3.6,.9,'#83c167');
+function placeLabs(){const r=cv.getBoundingClientRect();for(const o of labs){const p=W(o.x,o.y).project(cam);o.d.style.left=((p.x+1)/2*r.width)+'px';o.d.style.top=((1-p.y)/2*r.height)+'px';o.d.style.opacity=o.a}}
+// ---------- tweens ----------
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let tw=[];
+function to(obj,k,v,dur=1.2){return new Promise(res=>tw.push({obj,k,a:obj[k],b:v,t0:clock,dur,res}))}
+let clock=0,rate=1,playing=false,last=performance.now();
+function tick(now){const dt=(now-last)/1000;last=now;if(playing)clock+=dt*rate;
+ tw=tw.filter(t=>{const u=Math.min(1,(clock-t.t0)/t.dur);t.obj[t.k]=t.a+(t.b-t.a)*ease(u);if(u>=1){t.res();return false}return true});
+ curve.material.opacity=1;slope.material.opacity=st.slopeA;LI.a=st.slopeA;Lsig.a=1;Lx.a=1;Lth.a=1;Lz.a=st.thrA;Lkeep.a=st.keep;
+ place();setTang();setBell();R.render(scene,cam);placeLabs();
+ const tot=lines.reduce((a,l)=>a+l.dur,0);$('#prog>i').style.width=(100*Math.min(1,elapsed()/tot))+'%';requestAnimationFrame(tick)}
+// ---------- side panel: formulas appear line by line, earlier ones dim ----------
+const side=$('#side');const fEls=[];
+S.beats.forEach((b,bi)=>{const h=document.createElement('h2');h.textContent=`${bi+1}. ${b.title}`;side.append(h);
+ b.lines.forEach((l,li)=>{const d=document.createElement('div');d.className='f';katex.render(l.tex,d,{displayMode:true,throwOnError:false,trust:true});side.append(d);fEls.push(d)})});
+function showF(i){fEls.forEach((d,j)=>{d.classList.toggle('on',j<=i);d.classList.toggle('dim',j<i)});fEls[i]?.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function hl(i,cls,on){fEls[i]?.querySelectorAll('.'+cls).forEach(e=>e.classList.toggle('hl',on))}
+// ---------- per-line actions ----------
+const acts={
+ curve:async()=>{},
+ dots:async()=>{await to(st,'dotA',1,1.4)},
+ tangent:async()=>{st.tangX=-3;await to(st,'tangA',1,.6);await to(st,'tangX',3,3)},
+ slope:async()=>{await to(st,'slopeA',1,1);st.hlI=1;await to(st,'tangA',0,.6)},
+ H:async()=>{st.sel=0},
+ shift:async()=>{await to(st,'sh',1.0,2.2)},
+ lift:async()=>{await to(st,'sh',0,1.2);await to(st,'sh',1.0,1.6)},
+ unshift:async()=>{await to(st,'sh',0,1.2)},
+ bell:async()=>{st.bellMu=.2;st.bellS=.18;st.sel=1;await to(st,'bellA',1,1)},
+ thresh:async()=>{await to(st,'thrA',1,.8)},
+ solve:async()=>{await to(st,'bellS',.08,1.6)},
+ keep:async()=>{await to(st,'bellA',0,.5);st.thrA=0;await to(st,'keep',1,.4);await to(st,'sh',.6,1.4);st.base+=.6;st.sh=0;await to(st,'keep',0,.6)},
+ beta:async()=>{st.sel=0;await new Promise(r=>setTimeout(r,200));st.sel=1},
+ loop:async()=>{for(let k=0;k<2;k++){await to(st,'sh',.4,1);st.base+=.4;st.sh=0}st.sel=0}
+};
+// ---------- player ----------
+let li=0,cur=null,lineStart=0,doneBefore=0;const au=new Audio();
+const elapsed=()=>doneBefore+(playing?Math.min(clock-lineStart,lines[li]?.dur||0):0);
+async function runLine(i){li=i;const l=lines[i];showF(i);$('#cap').textContent=l.zh;$('#cap').style.opacity=1;
+ [...$('#chap').children].forEach((b,j)=>b.classList.toggle('on',j===l.bi));
+ lineStart=clock;const done=new Promise(res=>{if(l.audio){au.src=l.audio;au.playbackRate=rate;au.onended=res;au.play().catch(()=>setTimeout(res,l.dur*1000/rate))}else setTimeout(res,l.dur*1000/rate)});
+ // highlight symbols at the moment the narration reaches the word (char-proportional timing)
+ for(const [cls,word] of l.hl){const at=Math.max(0,l.zh.indexOf(word))/l.zh.length*l.dur*1000/rate;setTimeout(()=>{hl(i,cls,true);setTimeout(()=>hl(i,cls,false),1600)},at)}
+ await Promise.all([done,acts[l.act]?.()]);doneBefore+=l.dur}
+async function play(from=0){playing=true;$('#play').textContent='⏸ 暂停';doneBefore=lines.slice(0,from).reduce((a,l)=>a+l.dur,0);
+ for(let i=from;i<lines.length&&playing;i++)await runLine(i);
+ playing=false;$('#play').textContent='▶ 重播';$('#cap').style.opacity=0}
+function reset(){Object.assign(st,{dotA:0,sh:0,sel:0,slopeA:0,tangA:0,bellA:0,thrA:0,keep:0,base:0,hlI:0});tw=[]}
+$('#play').onclick=()=>{if(playing){playing=false;au.pause();$('#play').textContent='▶ 继续'}else{if(li>=lines.length-1||!li)reset();play(li>=lines.length-1?0:li)}};
+const speeds=[1,1.25,1.5,.75];let si=0;$('#spd').onclick=()=>{si=(si+1)%speeds.length;rate=speeds[si];au.playbackRate=rate;$('#spd').textContent=rate+'×'};
+S.beats.forEach((b,bi)=>{const x=document.createElement('button');x.textContent=bi+1;x.title=b.title;x.onclick=()=>{playing=false;au.pause();reset();
+ const from=lines.findIndex(l=>l.bi===bi);// replay earlier beats' end-state instantly
+ st.dotA=1;if(bi>=1){st.slopeA=1;st.hlI=1}setTimeout(()=>play(from),60)};$('#chap').append(x)});
+addEventListener('resize',resize);resize();showF(-1);requestAnimationFrame(tick);
+window.__ready={lines:lines.length,audio:lines.filter(l=>l.audio).length,beats:S.beats.length,cases:cases.length,formulas:fEls.length,katexErr:document.querySelectorAll('.katex-error').length};
+</script></body></html>
