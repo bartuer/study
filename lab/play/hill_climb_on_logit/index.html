@@ -158,9 +158,9 @@ function usable(){const t=$('#top').getBoundingClientRect().bottom,b=$('#bar').g
 function frame([x0,y0,x1,y1]){const u=usable(),upp=Math.max((x1-x0)/(u.x1-u.x0),(y1-y0)/(u.y1-u.y0)),sx=(u.x0+u.x1)/2,sy=(u.y0+u.y1)/2;return{cx:(x0+x1)/2-(sx-W/2)*upp,cy:(y0+y1)/2+(sy-H/2)*upp,upp}}
 const goTo=f=>{camFrom={...view};camTo=f;camT0=performance.now()};
 const toScreen=(x,y)=>[(x-view.cx)/view.upp+W/2,H/2-(y-view.cy)/view.upp];
-const blab=[['prior',String.raw`\theta=0`,-6.3,-.45],['prior',String.raw`\theta=1`,5.6,-.45],['prior',String.raw`\text{case 数}`,-6.2,5.0],
- ['lambda',String.raw`k=0`,-6.2,-4.35],['lambda',String.raw`k=30`,5.4,-4.35],['lambda',String.raw`P(\text{稳})`,-6.3,-0.6],
- ['signal',String.raw`\text{信号}`,1.2,1.75],['info',String.raw`\mathcal I^{\text{eff}}`,0.9,1.25],['info',String.raw`\varepsilon=0`,-1.6,1.6]].map(([act,t,x,y])=>{const d=document.createElement('div');d.className='ax';katex.render(t,d,{throwOnError:false});lay.append(d);return{act,d,x,y}});
+const blab=[['prior',String.raw`\theta=0`,-6.3,-.45],['prior',String.raw`\theta=1`,5.6,-.45],['prior',String.raw`\text{cases}`,-6.2,5.0],
+ ['lambda',String.raw`k=0`,-6.2,-4.35],['lambda',String.raw`k=30`,5.4,-4.35],['lambda',String.raw`P(\text{stable})`,-6.3,-0.6],
+ ['signal',String.raw`\text{signal}`,1.2,1.75],['info',String.raw`\mathcal I^{\text{eff}}`,0.9,1.25],['info',String.raw`\varepsilon=0`,-1.6,1.6]].map(([act,t,x,y])=>{const d=document.createElement('div');d.className='ax';katex.render(t,d,{throwOnError:false});lay.append(d);return{act,d,x,y}});
 function placeLay(i){const fs=Math.max(10,Math.min(26,.40/view.upp));
  cards.forEach((c,j)=>{const[sx,sy]=toScreen(c.x,c.y);c.d.style.left=sx+'px';c.d.style.top=sy+'px';c.d.style.fontSize=fs+'px';
   const show=S[j].ci===S[i].ci&&j<=i;c.d.classList.toggle('on',show);

@@ -133,7 +133,7 @@
      "id": "s16",
      "zh": "打分器的每一次误判，来自压在及格线上的子项：压线的越多，重判时守住原判的机会就沿着这条线掉得越低。整个集合只量得出一个平均的掉落，所以打分器只用一个常数。",
      "en": "Each grader slip comes from sub-items sitting on the pass line: the more of them, the further this line drops the chance a regrade keeps its verdict. Across the set only the average drop is measurable, so the grader is one constant.",
-     "tex": "P(\\text{稳}\\mid k)=e^{-\\lambda k},\\ \\ \\lambda=0.078\\ \\Rightarrow\\ \\varepsilon=0.067",
+     "tex": "P(\\text{stable}\\mid k)=e^{-\\lambda k},\\ \\ \\lambda=0.078\\ \\Rightarrow\\ \\varepsilon=0.067",
      "at": [
       -3.2,
       -2.0
@@ -181,7 +181,7 @@
      "id": "s17",
      "zh": "绿线是推一把时点升高的量，红线是点自己的抖动；打分器把绿线整体压低，却给红线垫了一层底。",
      "en": "The green line is how far a push lifts a point, the red line is the point's own jitter; the grader lowers the green line everywhere but props the red one up with a floor.",
-     "tex": "\\text{信号}=\\dfrac{\\partial\\theta}{\\partial\\delta}=(1-2\\varepsilon)\\,\\pi(1-\\pi)",
+     "tex": "\\text{signal}=\\dfrac{\\partial\\theta}{\\partial\\delta}=(1-2\\varepsilon)\\,\\pi(1-\\pi)",
      "at": [
       -3.4,
       4.6
@@ -192,7 +192,7 @@
      "id": "s18",
      "zh": "金线是一次运行真正带来的信息：中间最高，两头被打分器吃掉最多，几乎贴地。",
      "en": "The gold line is what one run actually tells us: highest in the middle, and at the ends the grader eats most of it, so it hugs the floor.",
-     "tex": "\\mathcal I^{\\text{eff}}=\\dfrac{\\text{信号}^2}{\\text{噪声}}=\\dfrac{[(1-2\\varepsilon)\\pi(1-\\pi)]^2}{\\theta(1-\\theta)}",
+     "tex": "\\mathcal I^{\\text{eff}}=\\dfrac{\\text{signal}^2}{\\text{noise}}=\\dfrac{[(1-2\\varepsilon)\\pi(1-\\pi)]^2}{\\theta(1-\\theta)}",
      "at": [
       3.2,
       4.4
@@ -240,7 +240,7 @@
      "id": "s10",
      "zh": "分数的误差带只看总次数：case 多或者轮数多，带子都一样变窄。",
      "en": "A score's error band depends only on total runs: more cases or more rounds, it narrows the same.",
-     "tex": "b=1.96\\sqrt{\\dfrac{H}{rN}},\\quad b_{\\text{差}}=\\sqrt2\\,b",
+     "tex": "b=1.96\\sqrt{\\dfrac{H}{rN}},\\quad b_{\\text{diff}}=\\sqrt2\\,b",
      "at": [
       3.6,
       -2.6
@@ -288,7 +288,7 @@
      "id": "s13",
      "zh": "挑子集，就是圈出最陡的中间，再在顶上留几个守门的点。",
      "en": "Picking the subset means circling the steep middle, plus a few guards near the top.",
-     "tex": "\\text{top }\\tilde I_j\\ +\\ \\text{守门 }n_g:\\ 1-(1-\\rho)^{n_g}\\ge0.95",
+     "tex": "\\text{top }\\tilde I_j\\ +\\ \\text{guard }n_g:\\ 1-(1-\\rho)^{n_g}\\ge0.95",
      "at": [
       3.6,
       2.0
@@ -310,7 +310,7 @@
      "id": "s14",
      "zh": "保留一个改动，点都往右走；中间的点离开坡，下一轮重新圈。",
      "en": "Keep a change and every point moves right; the middle leaves the slope, and the next round circles anew.",
-     "tex": "\\text{KEEP}\\Rightarrow\\ I_j\\ \\text{更新}",
+     "tex": "\\text{KEEP}\\Rightarrow\\ I_j\\ \\text{update}",
      "at": [
       -3.4,
       5.2
