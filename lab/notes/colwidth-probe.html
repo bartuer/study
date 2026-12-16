@@ -1,0 +1,119 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>colwidth probe (207 G.1 / 204 A.6)</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:1000px;margin:2em auto;padding:0 1em}pre{background:#f6f8fa;padding:1em;overflow:auto;font:12.5px/1.45 ui-monospace,Consolas,monospace;border-radius:6px}code{background:#f6f8fa;padding:0 .3em}h2{margin-top:1.6em}</style>
+<h1>colwidth probe</h1>
+<p>Derived from the grader's <b>Layout-Cell sizing</b> judge comments (204 A.6), for example: "column B is disproportionately wide for fiscal years because it also holds the wrapped title and notes".</p>
+<h2>Rule</h2>
+<p>Fires when, on a sheet the agent <b>added</b> (absent before the turn), a column is <code>&gt;= 24</code> chars wide while the data cells in it need less than <code>width / 2.5</code> chars. Only rows with &gt;= 2 non-empty cells count (one-cell rows are titles, notes or takeaways), merged cells are skipped, and the column needs &gt;= 4 data cells. Need per cell: number = formatted length (max 14), date = 10, text = longest line, formula = 0. Width: points / 5.7.</p>
+<h2>1. Live gate version (JS, read-only Office.js)</h2>
+<p>cluster <code>.github/REPL/207.legs/gate/probes/colwidth.js</code>. The probe gate (<code>probe-gate-hook.js</code>, flight <code>ExcelAgent.EnableProbeGate</code>, <code>PROBE_GATE_JS=colwidth.js</code>) runs it once per turn at agentStop. If it returns &gt;= 1 defect, the gate blocks once with the cells plus the msg, then redo or graduate.</p>
+<pre>/* 207 G.1 probe `colwidth` -- JS port of ssg_agent src/hillclimb/det/colwidth.py (204 A.6, from grader &#x27;Layout-Cell sizing&#x27;
+ * judge comments).  Read-only Office.js, runs inside the pane through the gate&#x27;s LocalScriptExecutor.
+ * Fires when, on a sheet the agent ADDED (args.sheets minus args.srcSheets), a column is &gt;= MIN_W chars wide while its data cells
+ * (rows with &gt;= 2 non-empty cells, merged cells excluded) need &lt; width / RATIO characters.
+ * Probe contract (any probe file): define `async function probe(context, args)` -&gt; {defects:[{sheet, cells, msg}]}.
+ *   args = {sheets: [names written this turn], srcSheets: [names present before the turn]}.  Never writes. */
+async function probe(context, args) {
+    const MIN_W = 24.0, RATIO = 2.5, MIN_CELLS = 4, PT_PER_CHAR = 5.7, MAX_COLS = 60, MAX_ROWS = 2000;
+    const src = new Set(args.srcSheets || []);
+    const L = (c) =&gt; { let s = &#x27;&#x27;, n = c + 1; while (n &gt; 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+    const need = (v, t) =&gt; {
+        if (typeof v === &#x27;number&#x27;) return Math.min(Math.abs(v).toLocaleString(&#x27;en-US&#x27;, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).length + (v &lt; 0 ? 1 : 0), 14);
+        if (t === &#x27;Date&#x27;) return 10;
+        const s = String(v);
+        return s.startsWith(&#x27;=&#x27;) ? 0 : Math.max(...s.split(&#x27;\n&#x27;).map(x =&gt; x.length));
+    };
+    const wsc = context.workbook.worksheets; wsc.load(&#x27;items/name,items/visibility&#x27;); await context.sync();
+    // added sheets = every sheet absent from the pre-turn snapshot (the write log&#x27;s sheet names are only a hint: the agent often
+    // keeps names in an array, c05 207pg1b &#x27;sheets=0&#x27;).  No snapshot -&gt; fall back to the hinted names.
+    const want = (args.srcSheets &amp;&amp; args.srcSheets.length ? wsc.items.map(w =&gt; w.name) : (args.sheets || [])).filter(n =&gt; !src.has(n));
+    const out = [];
+    for (const w of wsc.items) {
+        if (!want.includes(w.name) || w.visibility !== &#x27;Visible&#x27;) continue;
+        const ur = w.getUsedRangeOrNullObject(true); ur.load(&#x27;address,rowIndex,columnIndex,rowCount,columnCount,values,valueTypes&#x27;);
+        const mg = ur.getMergedAreasOrNullObject(); mg.load(&#x27;areas/items/address,areas/items/rowIndex,areas/items/columnIndex,areas/items/rowCount,areas/items/columnCount&#x27;);
+        await context.sync();
+        if (ur.isNullObject) continue;
+        const nc = Math.min(ur.columnCount, MAX_COLS), nr = Math.min(ur.rowCount, MAX_ROWS);
+        const cols = []; for (let c = 0; c &lt; nc; c++) { const cr = ur.getColumn(c); cr.load(&#x27;format/columnWidth&#x27;); cols.push(cr); }
+        await context.sync();
+        const merged = new Set();
+        if (!mg.isNullObject) for (const a of mg.areas.items) for (let r = 0; r &lt; a.rowCount; r++) for (let c = 0; c &lt; a.columnCount; c++) merged.add(`${a.rowIndex + r},${a.columnIndex + c}`);
+        const nd = new Array(nc).fill(0), n = new Array(nc).fill(0), r0 = new Array(nc).fill(-1), r1 = new Array(nc).fill(-1);
+        for (let r = 0; r &lt; nr; r++) {
+            const row = ur.values[r], typ = ur.valueTypes[r];
+            const filled = []; for (let c = 0; c &lt; nc; c++) if (row[c] !== &#x27;&#x27; &amp;&amp; row[c] !== null) filled.push(c);
+            if (filled.length &lt; 2) continue;   // title / note / takeaway line
+            for (const c of filled) {
+                if (merged.has(`${ur.rowIndex + r},${ur.columnIndex + c}`)) continue;
+                nd[c] = Math.max(nd[c], need(row[c], typ[c])); n[c]++;
+                if (r0[c] &lt; 0) r0[c] = r; r1[c] = r;
+            }
+        }
+        for (let c = 0; c &lt; nc; c++) {
+            const w_ = (Number(cols[c].format.columnWidth) || 48) / PT_PER_CHAR;
+            if (n[c] &gt;= MIN_CELLS &amp;&amp; w_ &gt;= MIN_W &amp;&amp; w_ &gt; RATIO * (nd[c] + 2)) {
+                const col = L(ur.columnIndex + c);
+                out.push({ sheet: w.name, cells: `${col}${ur.rowIndex + r0[c] + 1}:${col}${ur.rowIndex + r1[c] + 1}`,
+                    msg: `column ${col} is ${w_.toFixed(0)} chars wide but its data needs ${nd[c]} chars (${n[c]} cells) -- set the width to fit the data; move long titles/notes out of the data column or wrap them` });
+            }
+        }
+    }
+    return { probe: &#x27;colwidth&#x27;, defects: out };
+}
+</pre>
+<h2>2. Offline replay version (Python, openpyxl on final.xlsx)</h2>
+<p>ssg_agent <code>src/hillclimb/det/colwidth.py</code>, used by <code>hillclimb.replay</code> and 207 B.4. JS and Python agree on 40/40 stored finals (207 G parity).</p>
+<pre>&quot;&quot;&quot;cluster 204 A.6 probe, derived from grader &#x27;Layout-Cell sizing&#x27; judge comments (hard45, 145 low-score items):
+&quot;column B is disproportionately wide for fiscal years because it also holds the wrapped title and notes&quot;.
+Fires when, on a sheet the agent ADDED, a column is &gt;= MIN_W wide while its data cells (rows with &gt;= 2 non-empty
+cells, merged cells excluded) need &lt; width / RATIO characters.  Reads final.xlsx only (openpyxl), no model.&quot;&quot;&quot;
+import glob, os
+import openpyxl
+
+MIN_W, RATIO, MIN_CELLS = 24.0, 2.5, 4
+
+
+def _need(v):
+    if isinstance(v, (int, float)):
+        return min(len(f&#x27;{v:,.2f}&#x27;), 14)
+    if hasattr(v, &#x27;year&#x27;):
+        return 10
+    s = str(v)
+    return 0 if s.startswith(&#x27;=&#x27;) else max(len(x) for x in s.split(&#x27;\n&#x27;))
+
+
+def scan(final, src_sheets=()):
+    wb = openpyxl.load_workbook(final, data_only=True)
+    hits = []
+    for ws in wb.worksheets:
+        if ws.title in src_sheets or ws.sheet_state != &#x27;visible&#x27;:
+            continue
+        merged = set()
+        for r in ws.merged_cells.ranges:
+            for row in ws.iter_rows(min_row=r.min_row, max_row=r.max_row, min_col=r.min_col, max_col=r.max_col):
+                merged.update(c.coordinate for c in row)
+        need, n = {}, {}
+        for row in ws.iter_rows():
+            cells = [c for c in row if c.value not in (None, &#x27;&#x27;)]
+            if len(cells) &lt; 2:
+                continue  # title / note / takeaway line: one cell in the row
+            for c in cells:
+                if c.coordinate in merged:
+                    continue
+                need[c.column_letter] = max(need.get(c.column_letter, 0), _need(c.value))
+                n[c.column_letter] = n.get(c.column_letter, 0) + 1
+        for col, k in n.items():
+            w = ws.column_dimensions[col].width if col in ws.column_dimensions and ws.column_dimensions[col].width else 8.43
+            if k &gt;= MIN_CELLS and w &gt;= MIN_W and w &gt; RATIO * (need[col] + 2):
+                hits.append(f&#x27;{ws.title}!{col} width {w:.0f} vs data {need[col]} chars ({k} cells)&#x27;)
+    return hits
+
+
+def detect(run):
+    fx = run.get(&#x27;final&#x27;) or os.path.join(run[&#x27;dir&#x27;], &#x27;final.xlsx&#x27;)
+    if not os.path.exists(fx):
+        return {&#x27;fired&#x27;: False, &#x27;reasons&#x27;: [&#x27;no final.xlsx&#x27;]}
+    h = scan(fx, set(run.get(&#x27;src_sheets&#x27;) or ()))
+    return {&#x27;fired&#x27;: bool(h), &#x27;reasons&#x27;: h[:5]}
+</pre>
