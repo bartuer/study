@@ -336,11 +336,16 @@ function goStep(i) {
 const $auto = document.getElementById("auto");
 $tts.onclick = () => setMute(!muted);
 $auto.onclick = () => setNarr(!narr);
-const unlock = e => { if (unlocked || e.target.closest(".bar")) return; unlocked = true; $hint.style.display = "none"; speak(curStep); };
+const unlock = e => { if (unlocked || e.target.closest(".bar,#stage")) return; unlocked = true; $hint.style.display = "none"; speak(curStep); };
 ["pointerdown", "keydown", "touchstart"].forEach(t => addEventListener(t, unlock, { capture: true }));
 $hint.onclick = () => { unlocked = true; $hint.style.display = "none"; speak(curStep); };
+// typing in a demo (search box) opens the phone keyboard -> the viewport shrinks and scrolls -> another step crosses the
+// centre line.  Freeze step switching while a stage input has focus, so the example under the user's thumb stays put.
+let typing = false;
+$stage.addEventListener("focusin", e => { if (e.target.matches("input,textarea")) typing = true; });
+$stage.addEventListener("focusout", () => setTimeout(() => typing = $stage.contains(document.activeElement) && document.activeElement.matches("input,textarea"), 600));
 const io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting || autoScrolling) return;
+  if (!e.isIntersecting || autoScrolling || typing) return;
   steps.forEach(s => s.classList.toggle("on", s === e.target));
   show(e.target.dataset.ex, e.target.dataset.lines);
   const i = steps.indexOf(e.target); if (i !== curStep) { curStep = i; audio.pause(); clearTimeout(speak.t); speak.t = setTimeout(() => curStep === i && unlocked && speak(i), 350); }
