@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>拆解一切考试 · 有声书</title>
+<meta property="og:title" content="拆解一切考试 · 有声书"><meta property="og:description" content="廖恒 著 · 章节选择 · 语速调节 · 快进快退">
+<style>
+/* audiobook player, same FORM as lab/play/hill_climb_on_logit (chapter drawer top-left, bottom bar, gear speed menu, captions) */
+:root{--bg:#0d1117;--fg:#e6edf3;--mut:#8b949e;--acc:#58a6ff;--panel:rgba(22,27,34,.96);--line:#30363d}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:17px/1.75 -apple-system,"PingFang SC","Noto Sans SC","Segoe UI",Roboto,sans-serif}
+#top{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));background:var(--panel);border-bottom:1px solid var(--line);z-index:3}
+#top h1{font-size:17px;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chap{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45vw}
+button,select{font:inherit;font-size:16px;line-height:1.2;color:var(--fg);background:#21262d;border:1px solid var(--line);border-radius:8px;min-height:40px;padding:6px 10px;cursor:pointer}
+#txt{max-width:760px;margin:0 auto;padding:72px 18px 150px}
+#txt h2{font-size:22px;margin:2.2em 0 .6em;color:#fff}#txt h3{font-size:18px;margin:1.6em 0 .4em}#txt h4{font-size:16px;margin:1.2em 0 .3em;color:#c9d1d9}
+#txt p{margin:.5em 0;text-indent:2em}.clip{border-radius:8px;padding:2px 8px;margin:0 -8px;cursor:pointer;transition:background .2s}
+.clip.on{background:#1f6feb26;box-shadow:inset 3px 0 0 var(--acc)}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);z-index:3}
+#ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:980px;margin:0 auto}
+#prog{flex:1 1 160px;min-width:120px;height:8px;background:var(--line);border-radius:4px;position:relative;cursor:pointer}#prog i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:4px;width:0}
+#prog b{position:absolute;top:-3px;width:2px;height:14px;background:#6e7681}
+#time{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;min-width:120px;text-align:right}
+#rate{min-width:58px}
+#gearmenu{position:fixed;right:12px;bottom:calc(var(--barh,64px) + 6px);min-width:240px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;z-index:7}
+#gearmenu[hidden]{display:none}#gearmenu .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 4px}#gearmenu .row span{color:var(--mut);font-size:14px}
+#drawer{position:fixed;top:0;bottom:0;left:0;width:min(340px,88vw);background:var(--panel);border-right:1px solid var(--line);transform:translateX(-105%);transition:transform .25s;padding:12px;padding-top:max(12px,env(safe-area-inset-top));overflow:auto;z-index:6}
+#drawer.open{transform:none}#drawer ol{margin:0;padding:0;list-style:none}#drawer li{padding:10px;border-radius:8px;margin-bottom:4px;cursor:pointer;font-size:15px;line-height:1.4}
+#drawer li small{display:block;color:var(--mut);font-size:12px}#drawer li.on{background:#1f6feb33}#drawer .sub{padding:6px 10px 6px 24px;font-size:13px;color:#c9d1d9}
+#drawer h3{margin:4px 6px 10px;font-size:15px;color:var(--mut)}
+#scrim{position:fixed;inset:0;background:#0006;z-index:5}#scrim[hidden]{display:none}
+#follow{position:fixed;right:14px;bottom:calc(var(--barh,64px) + 10px);z-index:4}#follow[hidden]{display:none}
+</style></head><body>
+<div id="top"><button id="menu" aria-label="章节">&#9776; 章节</button><h1>拆解一切考试</h1><span id="chap"></span></div>
+<div id="scrim" hidden></div>
+<aside id="drawer"><h3>目录 · 总时长 <span id="tot"></span></h3><ol id="chapters"></ol></aside>
+<main id="txt"></main>
+<button id="follow" hidden>回到当前朗读</button>
+<div id="bar"><div id="ctl">
+ <button id="prev" aria-label="上一段">&#9198;</button><button id="back" aria-label="后退15秒">-15s</button>
+ <button id="play" aria-label="播放">&#9654;</button>
+ <button id="fwd" aria-label="快进30秒">+30s</button><button id="next" aria-label="下一段">&#9197;</button>
+ <div id="prog" title="全书进度"><i></i></div><span id="time">0:00 / 0:00</span>
+ <button id="rate" aria-label="语速">1.0×</button></div></div>
+<div id="gearmenu" hidden>
+ <div class="row"><span>语速</span><select id="speed"></select></div>
+ <div class="row"><span>自动滚动跟读</span><button id="auto">开</button></div>
+ <div class="row"><span>睡眠定时</span><select id="sleep"><option value="0">关</option><option value="15">15 分钟</option><option value="30">30 分钟</option><option value="60">60 分钟</option><option value="ch">本章结束</option></select></div>
+</div>
+<audio id="au" preload="auto"></audio>
+<script>
+const $=s=>document.querySelector(s),au=$('#au'),RATES=[0.75,1,1.25,1.5,1.75,2,2.5,3];
+const fmt=s=>{s=Math.max(0,Math.round(s));const h=s/3600|0,m=(s%3600)/60|0,x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+let B,S=[],st=[],TOT=0,cur=0,rate=+localStorage.getItem('ks.rate')||1,autoScroll=localStorage.getItem('ks.auto')!=='0',playing=false,sleepAt=0,sleepCh=-1,userScroll=0;
+fetch('book.json').then(r=>r.json()).then(b=>{B=b;
+ b.chapters.forEach((c,ci)=>c.clips.forEach(x=>S.push({...x,ci})));
+ let a=0;S.forEach(x=>{st.push(a);a+=x.dur});TOT=a;$('#tot').textContent=fmt(TOT);
+ const T=$('#txt'),L=$('#chapters'),P=$('#prog');
+ b.chapters.forEach((c,ci)=>{const li=document.createElement('li');li.dataset.ci=ci;const i0=S.findIndex(x=>x.ci==ci);
+  li.innerHTML=`${c.title}<small>${fmt(c.dur)} · 1.5× ${fmt(c.dur/1.5)}</small>`;li.onclick=()=>{go(i0,true);drawer(false)};L.appendChild(li);
+  c.clips.filter(x=>x.h&&x.lv>1).forEach(x=>{const s=document.createElement('li');s.className='sub';s.textContent=x.h;const i=S.findIndex(y=>y.id==x.id);s.onclick=()=>{go(i,true);drawer(false)};L.appendChild(s)});
+  if(ci){const m=document.createElement('b');m.style.left=(100*st[i0]/TOT)+'%';P.appendChild(m)}});
+ S.forEach((x,i)=>{if(x.h){const h=document.createElement('h'+Math.min(x.lv+1,4));h.textContent=x.h;h.className='clip';h.dataset.i=i;h.onclick=()=>go(i,true);T.appendChild(h)}
+  const d=document.createElement('div');d.className='clip';d.id='k'+i;d.dataset.i=i;d.onclick=()=>go(i,true);
+  x.text.split('\n').filter(Boolean).forEach(p=>{const e=document.createElement('p');e.textContent=p;d.appendChild(e)});T.appendChild(d)});
+ const sv=JSON.parse(localStorage.getItem('ks.pos')||'null'),q=new URLSearchParams(location.search);
+ let i0=0,t0=0;if(q.has('c')){i0=S.findIndex(x=>x.ci==+q.get('c'));}else if(sv&&S[sv.i]){i0=sv.i;t0=sv.t}
+ RATES.forEach(r=>{const o=document.createElement('option');o.value=r;o.textContent=r+'×';$('#speed').appendChild(o)});
+ setRate(rate);go(i0,false,t0);ui();
+});
+function setRate(r){rate=r;au.playbackRate=r;au.defaultPlaybackRate=r;$('#rate').textContent=r.toFixed(r%1?2:1).replace(/0$/,'')+'×';$('#speed').value=r;localStorage.setItem('ks.rate',r);ui()}
+function go(i,play,t=0){if(i<0||i>=S.length)return;cur=i;au.src='audio/'+S[i].id+'.m4a';au.playbackRate=rate;
+ const seek=()=>{if(t)au.currentTime=t;au.playbackRate=rate};au.addEventListener('loadedmetadata',seek,{once:true});
+ document.querySelectorAll('.clip.on').forEach(e=>e.classList.remove('on'));document.querySelectorAll(`.clip[data-i="${i}"]`).forEach(e=>e.classList.add('on'));
+ if(autoScroll&&Date.now()-userScroll>8000){const e=$('#k'+i);const h=document.querySelector(`h2[data-i="${i}"],h3[data-i="${i}"],h4[data-i="${i}"]`);(h||e).scrollIntoView({behavior:'smooth',block:'start'});scrollBy(0,-70)}
+ document.querySelectorAll('#drawer li[data-ci]').forEach(l=>l.classList.toggle('on',+l.dataset.ci==S[i].ci));$('#chap').textContent=B.chapters[S[i].ci].title;
+ if(play||playing)au.play().catch(()=>{});ui()}
+function pos(){return st[cur]+(au.currentTime||0)}
+function seekAbs(t){t=Math.max(0,Math.min(TOT-.1,t));let i=st.findIndex((s,k)=>t<s+S[k].dur);if(i<0)i=S.length-1;if(i===cur){au.currentTime=t-st[i];ui()}else go(i,false,t-st[i])}
+function ui(){if(!B)return;const p=pos();$('#prog i').style.width=(100*p/TOT)+'%';
+ $('#time').textContent=fmt(p/rate)+' / '+fmt(TOT/rate);$('#play').innerHTML=au.paused?'&#9654;':'&#10074;&#10074;';
+ document.documentElement.style.setProperty('--barh',$('#bar').offsetHeight+'px')}
+au.onplay=()=>{playing=true;ui()};au.onpause=()=>{if(!au.ended)playing=false;ui()};
+au.ontimeupdate=()=>{ui();if(Date.now()%5000<300)localStorage.setItem('ks.pos',JSON.stringify({i:cur,t:au.currentTime}));
+ if(sleepAt&&Date.now()>sleepAt){au.pause();sleepAt=0;$('#sleep').value='0'}};
+au.onended=()=>{if(sleepCh>=0&&S[cur+1]&&S[cur+1].ci!==sleepCh){playing=false;sleepCh=-1;$('#sleep').value='0';go(cur+1,false);return}
+ if(cur+1<S.length)go(cur+1,true);else playing=false};
+$('#play').onclick=()=>au.paused?au.play():au.pause();
+$('#prev').onclick=()=>au.currentTime>3?au.currentTime=0:go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#back').onclick=()=>seekAbs(pos()-15);$('#fwd').onclick=()=>seekAbs(pos()+30);
+$('#prog').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();seekAbs(TOT*(e.clientX-r.left)/r.width)};
+$('#rate').onclick=e=>{e.stopPropagation();$('#gearmenu').hidden=!$('#gearmenu').hidden};
+$('#speed').onchange=e=>setRate(+e.target.value);
+$('#auto').textContent=autoScroll?'开':'关';$('#auto').onclick=()=>{autoScroll=!autoScroll;localStorage.setItem('ks.auto',autoScroll?1:0);$('#auto').textContent=autoScroll?'开':'关'};
+$('#sleep').onchange=e=>{const v=e.target.value;sleepAt=0;sleepCh=-1;if(v==='ch')sleepCh=S[cur].ci;else if(+v)sleepAt=Date.now()+v*60000};
+document.addEventListener('click',e=>{if(!e.target.closest('#gearmenu,#rate'))$('#gearmenu').hidden=true});
+function drawer(o){$('#drawer').classList.toggle('open',o);$('#scrim').hidden=!o}
+$('#menu').onclick=()=>drawer(!$('#drawer').classList.contains('open'));$('#scrim').onclick=()=>drawer(false);
+addEventListener('wheel',()=>userScroll=Date.now());addEventListener('touchmove',()=>userScroll=Date.now());
+addEventListener('keydown',e=>{if(e.target.tagName=='SELECT')return;if(e.key==' '){e.preventDefault();$('#play').click()}else if(e.key=='ArrowRight')seekAbs(pos()+30);else if(e.key=='ArrowLeft')seekAbs(pos()-15);
+ else if(e.key=='>'||e.key=='.'){const k=RATES.indexOf(rate);setRate(RATES[Math.min(RATES.length-1,k+1)])}else if(e.key=='<'||e.key==','){const k=RATES.indexOf(rate);setRate(RATES[Math.max(0,k-1)])}});
+if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'拆解一切考试',artist:'廖恒'});
+ navigator.mediaSession.setActionHandler('seekforward',()=>seekAbs(pos()+30));navigator.mediaSession.setActionHandler('seekbackward',()=>seekAbs(pos()-15));
+ navigator.mediaSession.setActionHandler('nexttrack',()=>go(cur+1));navigator.mediaSession.setActionHandler('previoustrack',()=>go(cur-1))}
+addEventListener('resize',ui);
+</script></body></html>
