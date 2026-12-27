@@ -9,7 +9,7 @@ questions targeted at the lost points.
     -> lab/play/mark/<set>.practice.pdf    the sheet printed by headless Chromium (CHROMIUM env or the playwright cache)
 
 Inputs: data/scorebook/<user>.jsonl rows of <set> (optional per-row fields shown on the page: stem, analysis, key_src)
-and kb.  Outputs are student data under lab/play (gitignored).  Pure stdlib; the PDF print shells out to chrome-headless-shell.
+and kb.  Outputs are student data under lab/play/mark (committed since 2026-12-27).  Pure stdlib; the PDF print shells out to chrome-headless-shell.
 """
 import collections
 import glob

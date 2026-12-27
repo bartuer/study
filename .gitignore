@@ -1,6 +1,10 @@
 lab/reports/
 __pycache__/
-lab/play/
+lab/play/*
+# student work is committed (owner Feishu 2026-12-27T08:13Z: do not keep it local; the repo is for her)
+!lab/play/confirm/
+!lab/play/mark/
+!lab/play/mingshi/
 lab/models/
 lab/vendor/
 lab/tts/
@@ -13,4 +17,3 @@ lab/bank/review/
 lab/bank/progress/
 kb/
 lab/usage/
-data/scorebook/*.jsonl

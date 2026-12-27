@@ -72,7 +72,7 @@ should be a detailed marking web page: for each question, what our answer was, w
 analysis; the other is a PDF of new questions.  Every paper Erbao inputs must produce these two outputs -- write this
 into the dev rules."
 For every paper / page photo or file a student sends (any subject), the study session that owns it delivers BOTH:
-1. A marking web page `lab/play/mark/<set>.html?u=<user>` (student data: lab/play is gitignored), one card per item:
+1. A marking web page `lab/play/mark/<set>.html?u=<user>` (student work is committed: lab/play/{confirm,mark,mingshi}, owner 2026-12-27T08:13Z), one card per item:
    her answer (CONFIRMED -- unclear handwriting goes through `lab/confirm.html` first, never assumed), the correct
    answer with its source (official key / verified solution), right / wrong / partial score, and the analysis: the
    relevant sentence translated, why the correct option is correct, the knowledge gap (knowledge only, never her

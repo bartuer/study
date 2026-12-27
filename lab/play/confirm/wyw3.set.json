@@ -1,0 +1,780 @@
+{
+ "set": "wyw3",
+ "title": "文言文专项（5·3 专题三）手写确认",
+ "source": "5年高考3年模拟 B版 专题三 文言文阅读; 二宝 practice scan 12-27 (6 pages)",
+ "items": [
+  {
+   "id": "bj2025_q1",
+   "label": "2025北京《士容》 第1题",
+   "crop": "/tmp/wy/small/bj2025_q1.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2025.q6",
+   "key": "C",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.1"
+   ],
+   "methods": [
+    "chinese.M.15"
+   ],
+   "reads": [
+    "C",
+    "C"
+   ]
+  },
+  {
+   "id": "bj2025_q2",
+   "label": "2025北京《士容》 第2题",
+   "crop": "/tmp/wy/small/bj2025_q2.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2025.q7",
+   "key": "B",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.2",
+    "chinese.K.4.1.1"
+   ],
+   "methods": [
+    "chinese.M.15"
+   ],
+   "reads": [
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": "bj2025_q3",
+   "label": "2025北京《士容》 第3题",
+   "crop": "/tmp/wy/small/bj2025_q3.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2025.q8",
+   "key": "A",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.4"
+   ],
+   "methods": [
+    "chinese.M.17"
+   ],
+   "reads": [
+    "A",
+    "A"
+   ]
+  },
+  {
+   "id": "bj2025_q4",
+   "label": "2025北京《士容》 第4题",
+   "crop": "/tmp/wy/small/bj2025_q4.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2025.q9",
+   "key": "B",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.5"
+   ],
+   "methods": [],
+   "reads": [
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": "bj2025_q5",
+   "label": "2025北京《士容》 第5题",
+   "crop": "/tmp/wy/small/bj2025_q5.jpg",
+   "kind": "open",
+   "item": "chinese.bjgk.2025.q10",
+   "key": null,
+   "max": 6.0,
+   "knowledge": [
+    "chinese.K.4.1.5"
+   ],
+   "methods": [],
+   "reads": [
+    "不应重视外在装饰，关注自己的内在，提升内在修养\n①第三段，作者例举了白弹贝落的事例，引出了士屋□□□□□□，□□□□□□、□□□□□□特点 ②第四段用君□的例子举例论证，说明刚愎自用之人无法认识理解，发□也。",
+    "（1）第三段，作者例举□弱则民自得其利，引出士□□□□□□□□，坚持□□□□，朴实□□□特点 （2）第□段用君汤的例子朝政混乱，说明刚愎自用之人无□□□□□□，发□□"
+   ]
+  },
+  {
+   "id": "bj2024_q1",
+   "label": "2024北京《墨子·非命》 第1题",
+   "crop": "/tmp/wy/small/bj2024_q1.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2024.q6",
+   "key": "C",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.1"
+   ],
+   "methods": [
+    "chinese.M.15"
+   ],
+   "reads": [
+    "",
+    "C"
+   ]
+  },
+  {
+   "id": "bj2024_q2",
+   "label": "2024北京《墨子·非命》 第2题",
+   "crop": "/tmp/wy/small/bj2024_q2.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2024.q7",
+   "key": "D",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.2"
+   ],
+   "methods": [
+    "chinese.M.15"
+   ],
+   "reads": [
+    "",
+    "A"
+   ]
+  },
+  {
+   "id": "bj2024_q3",
+   "label": "2024北京《墨子·非命》 第3题",
+   "crop": "/tmp/wy/small/bj2024_q3.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2024.q8",
+   "key": "D",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.4"
+   ],
+   "methods": [
+    "chinese.M.17"
+   ],
+   "reads": [
+    "",
+    "C"
+   ]
+  },
+  {
+   "id": "bj2024_q4",
+   "label": "2024北京《墨子·非命》 第4题",
+   "crop": "/tmp/wy/small/bj2024_q4.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2024.q9",
+   "key": "C",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.5",
+    "chinese.K.4.4.1"
+   ],
+   "methods": [],
+   "reads": [
+    "",
+    "C"
+   ]
+  },
+  {
+   "id": "bj2024_q5",
+   "label": "2024北京《墨子·非命》 第5题",
+   "crop": "/tmp/wy/small/bj2024_q5.jpg",
+   "kind": "open",
+   "item": "chinese.bjgk.2024.q10",
+   "key": null,
+   "max": 6.0,
+   "knowledge": [
+    "chinese.K.4.1.5",
+    "chinese.K.4.4.1",
+    "chinese.K.2.3.1"
+   ],
+   "methods": [],
+   "reads": [
+    "5.本之：言论要有根本，即符合实际；原之：要推究其根源，即考察其来源是否可靠；用之：要能用于实践，即有实际效用。\n第三段：以“仁”为例，指出若言“仁”，必须说明仁的根本（如爱人）、根源（如出于天性）、用途（如治国平天下），否则就是空谈。\n第四段：以“义”为例，同样要求说明义的根本（如合宜）、根源（如礼法所定）、用途（如裁断是非），强调言必有三表，否则无益于事。"
+   ]
+  },
+  {
+   "id": "bj2023_q1",
+   "label": "2023北京《贵廉》 第1题",
+   "crop": "/tmp/wy/small/bj2023_q1.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2023.q6",
+   "key": "A",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.1",
+    "chinese.K.4.1.3"
+   ],
+   "methods": [
+    "chinese.M.15",
+    "chinese.M.19"
+   ],
+   "reads": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "id": "bj2023_q2",
+   "label": "2023北京《贵廉》 第2题",
+   "crop": "/tmp/wy/small/bj2023_q2.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2023.q7",
+   "key": "C",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.2"
+   ],
+   "methods": [
+    "chinese.M.15"
+   ],
+   "reads": [
+    "C",
+    "C"
+   ]
+  },
+  {
+   "id": "bj2023_q3",
+   "label": "2023北京《贵廉》 第3题",
+   "crop": "/tmp/wy/small/bj2023_q3.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2023.q8",
+   "key": "B",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.4",
+    "chinese.K.4.1.3"
+   ],
+   "methods": [
+    "chinese.M.17",
+    "chinese.M.19"
+   ],
+   "reads": [
+    "A",
+    "A"
+   ]
+  },
+  {
+   "id": "bj2023_q4",
+   "label": "2023北京《贵廉》 第4题",
+   "crop": "/tmp/wy/small/bj2023_q4.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2023.q9",
+   "key": "C",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.5"
+   ],
+   "methods": [],
+   "reads": [
+    "C",
+    "C"
+   ]
+  },
+  {
+   "id": "bj2023_q5",
+   "label": "2023北京《贵廉》 第5题",
+   "crop": "/tmp/wy/small/bj2023_q5.jpg",
+   "kind": "open",
+   "item": "chinese.bjgk.2023.q10",
+   "key": null,
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.5"
+   ],
+   "methods": [],
+   "reads": [
+    "①使天下□乱，奢侈之风流行，官吏胡乱作为，盗贼兴起，□□□□之，②官府都是诬□游客暴力之横利③□□□□□想，□财富，尊□，各位置□子弟、谨慎、礼□④家风不正，父子兄弟都想贪图富贵和倍利，□□皆□暴力",
+    "①使天下大乱，厚奢侈之风流行，官吏胡乱作为，盗贼兴起，百姓难以为生；②宗法制度崩溃，贵族势力衰落，直接削弱了国家统治基础；③颜面正直思想，调财富、高品位，久住定好节操、慎德、礼义；④家风不正，儿子子弟种观念固守贵贱名分利，□□□□"
+   ]
+  },
+  {
+   "id": "bj2022_q1",
+   "label": "2022北京《夏为天子》 第1题",
+   "crop": "/tmp/wy/small/bj2022_q1.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2022.q6",
+   "key": "A",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.1"
+   ],
+   "methods": [
+    "chinese.M.15"
+   ],
+   "reads": [
+    "",
+    "C"
+   ]
+  },
+  {
+   "id": "bj2022_q2",
+   "label": "2022北京《夏为天子》 第2题",
+   "crop": "/tmp/wy/small/bj2022_q2.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2022.q7",
+   "key": "C",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.1",
+    "chinese.K.4.1.2"
+   ],
+   "methods": [
+    "chinese.M.15"
+   ],
+   "reads": [
+    "C",
+    "B"
+   ]
+  },
+  {
+   "id": "bj2022_q3",
+   "label": "2022北京《夏为天子》 第3题",
+   "crop": "/tmp/wy/small/bj2022_q3.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2022.q8",
+   "key": "C",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.4"
+   ],
+   "methods": [
+    "chinese.M.17"
+   ],
+   "reads": [
+    "C",
+    "C"
+   ]
+  },
+  {
+   "id": "bj2022_q4",
+   "label": "2022北京《夏为天子》 第4题",
+   "crop": "/tmp/wy/small/bj2022_q4.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2022.q9",
+   "key": "D",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.5"
+   ],
+   "methods": [],
+   "reads": [
+    "D",
+    "D"
+   ]
+  },
+  {
+   "id": "bj2022_q5",
+   "label": "2022北京《夏为天子》 第5题",
+   "crop": "/tmp/wy/small/bj2022_q5.jpg",
+   "kind": "open",
+   "item": "chinese.bjgk.2022.q10",
+   "key": null,
+   "max": 6.0,
+   "knowledge": [
+    "chinese.K.4.1.5"
+   ],
+   "methods": [],
+   "reads": [
+    "①礼义能使民风和乐，营造和谐的社会氛围。②使国家安定，在位者治国时间长③礼义富足，资源充足，子孙□□□□□□数十代，",
+    "①无义有也使民代和乐，营造和谐的社会氛围。②使国家安定，在位者治国时间长 ③社会富足，资源充裕，子孙能延续数十代，①防患于未然 ②潜移默化 在细微处让老百姓趋善远恶"
+   ]
+  },
+  {
+   "id": "bj2021_q1",
+   "label": "2021北京《论衡·非韩》 第1题",
+   "crop": "/tmp/wy/small/bj2021_q1.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2021.q6",
+   "key": "C",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.1",
+    "chinese.K.4.1.2"
+   ],
+   "methods": [
+    "chinese.M.15"
+   ],
+   "reads": [
+    "B",
+    "B"
+   ]
+  },
+  {
+   "id": "bj2021_q2",
+   "label": "2021北京《论衡·非韩》 第2题",
+   "crop": "/tmp/wy/small/bj2021_q2.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2021.q7",
+   "key": "B",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.2"
+   ],
+   "methods": [
+    "chinese.M.15"
+   ],
+   "reads": [
+    "B",
+    "A"
+   ]
+  },
+  {
+   "id": "bj2021_q3",
+   "label": "2021北京《论衡·非韩》 第3题",
+   "crop": "/tmp/wy/small/bj2021_q3.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2021.q8",
+   "key": "B",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.4"
+   ],
+   "methods": [
+    "chinese.M.17"
+   ],
+   "reads": [
+    "C",
+    "C"
+   ]
+  },
+  {
+   "id": "bj2021_q4",
+   "label": "2021北京《论衡·非韩》 第4题",
+   "crop": "/tmp/wy/small/bj2021_q4.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2021.q9",
+   "key": "D",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.5"
+   ],
+   "methods": [],
+   "reads": [
+    "D",
+    "A"
+   ]
+  },
+  {
+   "id": "bj2021_q5",
+   "label": "2021北京《论衡·非韩》 第5题",
+   "crop": "/tmp/wy/small/bj2021_q5.jpg",
+   "kind": "open",
+   "item": "chinese.bjgk.2021.q10",
+   "key": null,
+   "max": 6.0,
+   "knowledge": [
+    "chinese.K.4.1.5",
+    "chinese.K.2.3.1"
+   ],
+   "methods": [],
+   "reads": [
+    "儒学和□□是两个对立面，首先儒学就强调□□坏，使天下乱；□□□□时农业就不会崩坏，没有规矩，□进一步作战，二者相辅相成，无论何时总□",
+    "5. 韩非儒学和□□是两个对立面，若无儒业就纲纪败坏，使天下乱；小辈实未□□业□□□前□□，没有根基，无□进一步作战。二者相辅相成，天道同时终（？）□例脚□新的地方要靠没□□到的地方启□后□成路"
+   ]
+  },
+  {
+   "id": "bj2020_q1",
+   "label": "2020北京《智伯》 第1题",
+   "crop": "/tmp/wy/small/bj2020_q1.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2020.q6",
+   "key": "A",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.1"
+   ],
+   "methods": [
+    "chinese.M.15"
+   ],
+   "reads": [
+    "C",
+    "C"
+   ]
+  },
+  {
+   "id": "bj2020_q2",
+   "label": "2020北京《智伯》 第2题",
+   "crop": "/tmp/wy/small/bj2020_q2.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2020.q7",
+   "key": "B",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.2"
+   ],
+   "methods": [
+    "chinese.M.15"
+   ],
+   "reads": [
+    "D",
+    "D"
+   ]
+  },
+  {
+   "id": "bj2020_q3",
+   "label": "2020北京《智伯》 第3题",
+   "crop": "/tmp/wy/small/bj2020_q3.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2020.q8",
+   "key": "D",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.4"
+   ],
+   "methods": [
+    "chinese.M.17"
+   ],
+   "reads": [
+    "A",
+    "A"
+   ]
+  },
+  {
+   "id": "bj2020_q4",
+   "label": "2020北京《智伯》 第4题",
+   "crop": "/tmp/wy/small/bj2020_q4.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2020.q9",
+   "key": "B",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.5"
+   ],
+   "methods": [],
+   "reads": [
+    "C",
+    "C"
+   ]
+  },
+  {
+   "id": "bj2020_q5",
+   "label": "2020北京《智伯》 第5题",
+   "crop": "/tmp/wy/small/bj2020_q5.jpg",
+   "kind": "open",
+   "item": "chinese.bjgk.2020.q10",
+   "key": null,
+   "max": 2.0,
+   "knowledge": [
+    "chinese.K.4.1.4"
+   ],
+   "methods": [
+    "chinese.M.17"
+   ],
+   "reads": [
+    "我们两国难道不会瓜分赵国赵国让我受益"
+   ]
+  },
+  {
+   "id": "bj2020_q6",
+   "label": "2020北京《智伯》 第6题",
+   "crop": "/tmp/wy/small/bj2020_q6.jpg",
+   "kind": "open",
+   "item": "chinese.bjgk.2020.q11",
+   "key": null,
+   "max": 4.0,
+   "knowledge": [
+    "chinese.K.4.1.5",
+    "chinese.K.2.1.1"
+   ],
+   "methods": [],
+   "reads": [
+    "扼肘附子、康子惧怕之踬付。",
+    "二\n□时□子、□子□小□之□付。"
+   ]
+  },
+  {
+   "id": "bj2019_q1",
+   "label": "2019北京《非国语》 第1题",
+   "crop": "/tmp/wy/small/bj2019_q1.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2019.q7",
+   "key": "A",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.1",
+    "chinese.K.4.1.2"
+   ],
+   "methods": [
+    "chinese.M.15"
+   ],
+   "reads": [
+    "B",
+    "B"
+   ]
+  },
+  {
+   "id": "bj2019_q2",
+   "label": "2019北京《非国语》 第2题",
+   "crop": "/tmp/wy/small/bj2019_q2.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2019.q8",
+   "key": "B",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.4"
+   ],
+   "methods": [
+    "chinese.M.17"
+   ],
+   "reads": [
+    "A",
+    "A"
+   ]
+  },
+  {
+   "id": "bj2019_q3",
+   "label": "2019北京《非国语》 第3题",
+   "crop": "/tmp/wy/small/bj2019_q3.jpg",
+   "kind": "choice",
+   "item": "chinese.bjgk.2019.q9",
+   "key": "C",
+   "max": 3.0,
+   "knowledge": [
+    "chinese.K.4.1.5"
+   ],
+   "methods": [],
+   "reads": [
+    "B",
+    "B"
+   ]
+  },
+  {
+   "id": "bj2019_q4",
+   "label": "2019北京《非国语》 第4题",
+   "crop": "/tmp/wy/small/bj2019_q4.jpg",
+   "kind": "open",
+   "item": "chinese.bjgk.2019.q10",
+   "key": null,
+   "max": 4.0,
+   "knowledge": [
+    "chinese.K.4.1.4"
+   ],
+   "methods": [
+    "chinese.M.17"
+   ],
+   "reads": [
+    "①认识这些事物的人不能理解就会困惑\n②我不认同你的观点",
+    "①认之者不塞则惑\n译文：认□□□事物的人不能□理解就会困惑\n②吾无取乎尔也\n译文：□我不认同你的观点"
+   ]
+  },
+  {
+   "id": "bj2019_q5",
+   "label": "2019北京《非国语》 第5题",
+   "crop": "/tmp/wy/small/bj2019_q5.jpg",
+   "kind": "open",
+   "item": "chinese.bjgk.2019.q11",
+   "key": null,
+   "max": 6.0,
+   "knowledge": [
+    "chinese.K.4.1.5",
+    "chinese.K.2.3.1"
+   ],
+   "methods": [],
+   "reads": [
+    "先说明天地只是自然之物，不会主动影响人，反驳伯阳父所说的山川天地因人所发生的地震、川源堵塞",
+    "5.先说明天地只是自然之物，不会主动影响人，反驳伯阳父所说的震山川天地因人所发生\n的地震，山源土崩"
+   ]
+  },
+  {
+   "id": "hd2026_q1",
+   "label": "2026海淀一模《予既新其郡之学》（题库里没有） 第1题",
+   "crop": "/tmp/wy/small/hd2026_q1.jpg",
+   "kind": "choice",
+   "item": null,
+   "key": null,
+   "max": 3.0,
+   "knowledge": [],
+   "methods": [],
+   "reads": [
+    "C",
+    "B"
+   ]
+  },
+  {
+   "id": "hd2026_q2",
+   "label": "2026海淀一模《予既新其郡之学》（题库里没有） 第2题",
+   "crop": "/tmp/wy/small/hd2026_q2.jpg",
+   "kind": "choice",
+   "item": null,
+   "key": null,
+   "max": 3.0,
+   "knowledge": [],
+   "methods": [],
+   "reads": [
+    "C",
+    "C"
+   ]
+  },
+  {
+   "id": "hd2026_q3",
+   "label": "2026海淀一模《予既新其郡之学》（题库里没有） 第3题",
+   "crop": "/tmp/wy/small/hd2026_q3.jpg",
+   "kind": "choice",
+   "item": null,
+   "key": null,
+   "max": 3.0,
+   "knowledge": [],
+   "methods": [],
+   "reads": [
+    "C",
+    "C"
+   ]
+  },
+  {
+   "id": "hd2026_q4",
+   "label": "2026海淀一模《予既新其郡之学》（题库里没有） 第4题",
+   "crop": "/tmp/wy/small/hd2026_q4.jpg",
+   "kind": "choice",
+   "item": null,
+   "key": null,
+   "max": 3.0,
+   "knowledge": [],
+   "methods": [],
+   "reads": [
+    "",
+    "C"
+   ]
+  },
+  {
+   "id": "hd2026_q5",
+   "label": "2026海淀一模《予既新其郡之学》（题库里没有） 第5题",
+   "crop": "/tmp/wy/small/hd2026_q5.jpg",
+   "kind": "open",
+   "item": null,
+   "key": null,
+   "max": 3.0,
+   "knowledge": [],
+   "methods": [],
+   "reads": [
+    "□晨报□，学习是为了人，作者认为至愚之说，其端甚微很小，其大甚远，人与人之间差距很大，因此学习了任人，□外人的□□有差□□不作",
+    "5.尹子批评，学习是为了人，作者认为在器物、其道德礼仪，其基本，人与人之间差距很大，因此\n学可以分辨区别人，而行为人的言行有能否优 弟子孔子指出阴阳地在于各品德，子欲淘具各修行\n为人之为的资料"
+   ]
+  },
+  {
+   "id": "dc2026_q1",
+   "label": "2026东城一模《夫物之相类者》（题库里没有） 第1题",
+   "crop": "/tmp/wy/small/dc2026_q1.jpg",
+   "kind": "choice",
+   "item": null,
+   "key": null,
+   "max": 3.0,
+   "knowledge": [],
+   "methods": [],
+   "reads": [
+    "",
+    "B"
+   ]
+  },
+  {
+   "id": "dc2026_q2",
+   "label": "2026东城一模《夫物之相类者》（题库里没有） 第2题",
+   "crop": "/tmp/wy/small/dc2026_q2.jpg",
+   "kind": "choice",
+   "item": null,
+   "key": null,
+   "max": 3.0,
+   "knowledge": [],
+   "methods": [],
+   "reads": [
+    "",
+    "C"
+   ]
+  }
+ ]
+}

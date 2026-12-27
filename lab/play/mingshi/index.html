@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名实论 · 变式练习（选择题）</title>
+<meta property="og:title" content="名实论 · 变式练习">
+<meta property="og:description" content="王安石《名实论》同篇变式 6 题，点选作答，即时解析">
+<!-- 忆秦娥 12-27T04:44Z: same passage, choice mode, HTML5 (no handwriting), new variants of the original items.
+     Answers go to POST /attempt via ../../who.js (deck mingshi_v2, user from ?u=). -->
+<style>
+:root{--ink:#1d1d1f;--mute:#6e6e73;--card:#fff;--bg:#f5f5f7;--ok:#1a7f37;--bad:#c62828;--acc:#0071e3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 -apple-system,"PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:22px;margin:8px 0 2px}.sub{color:var(--mute);font-size:14px;margin-bottom:12px}
+.card{background:var(--card);border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 3px #0001}
+details summary{cursor:pointer;font-weight:600}
+.passage p{text-indent:2em;margin:.5em 0}
+b.dot{text-emphasis:filled dot;-webkit-text-emphasis:filled dot;text-emphasis-position:under right;-webkit-text-emphasis-position:under;font-weight:600}
+.q h2{font-size:17px;margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:#f2f2f7;border:2px solid transparent;border-radius:10px;padding:8px 12px;margin:6px 0;color:inherit;cursor:pointer}
+.opt small{display:block;color:var(--mute);font-size:15px}
+.opt.ok{border-color:var(--ok);background:#e8f5ec}.opt.bad{border-color:var(--bad);background:#fdecea}
+.opt:disabled{cursor:default}
+.ex{display:none;border-left:4px solid var(--acc);padding:6px 10px;margin-top:8px;background:#f0f6ff;border-radius:6px;font-size:15.5px}
+.ex.show{display:block}.verdict{font-weight:700}.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+#score{position:sticky;top:0;background:#f5f5f7ee;backdrop-filter:blur(6px);padding:6px 0;font-weight:600;z-index:5}
+#final{display:none}#final.show{display:block}
+button.main{font:600 16px system-ui;padding:10px 18px;border-radius:999px;border:0;background:var(--acc);color:#fff}
+</style>
+<script src="../../who.js"></script>
+<main>
+<h1>名实论 · 变式练习</h1>
+<div class="sub">王安石《名实论》（2025 北京朝阳二模原文）· 6 道选择题，点选即判分并给出解析 · 每题只能选一次</div>
+<div id="score">得分 0 / 0</div>
+
+<details class="card passage" open><summary>原文（点此收起/展开）</summary>
+<p>事有异同，则情有逆顺，故好恶而毁誉不能已。是名生于天下之好恶，而成于天下之贵贱。时之所好，果是也欤？时之所恶，果非也欤？士不顾其伤志害德，随物而上下。故弃世之所恶，而趋世之所好，则天下贵之；弃世之所好，而趋时之所恶，则天下贱之。故子曰：“不如乡人之善者好之，而不善者恶也。”是名生于好恶，而好恶之情，未尝辨也。是以近义则行，何众恶之足畏也？远义则止，何众好之能顺也？士有不得乎名，则不急乎为善，故名虽高于其乡，而行不信于友，立其朝而忠不尽于君，是以不实之弊，其所以有者也。然得名而行于世，则所恶而安，故以名为事者，身乐而意放，此名出于人之所甚欲，而得之不辞也。</p>
+<p>是好名必求胜，必用强。好名则讳过而善不进，求胜则幸人之不及，而徒欲以自见也；用强则过惟恐在己，而善惟恐在人。若然，则争能忌才之士，并处于世，而更为强弱。嗟夫！求名所以自厚，适所以自薄；好胜所以自高，乃所以自下。以身徇物，则内轻而外重，非自薄与？信己不足，而求人之必信，非自下与？如能洁其身则全其内，行其志而不求于外，天下归之不为悦，天下去之不为憾，顾天下或违或从，盖无有已，又奚毁誉之可加而得丧之存怀也？故士无守名之累者，所以得其实。</p>
+<p>然势不行，法不立，贤者少，而不肖者多，纷纶扰攘，布处天下。强者自其己强而乐其善，弱者困于己弱而人乐其有过。此人情之至恶。因其疑心，而有不能以自尽。君子于斯，其可以不察乎？况欲为治则以得人为先，用人则以名实为本，然名实之弊如此，其可以苟取而不慎乎？</p>
+<p style="text-align:right;color:var(--mute)">（取材于王安石《名实论》）</p>
+</details>
+<div id="qs"></div>
+<div id="final" class="card"></div>
+</main>
+<script>
+const Q=[
+{id:"q1",t:"1. 下列对句中加点词语的解释，<u>不正确</u>的一项是",ans:"B",o:[
+ ["A","好名则讳<b class=dot>过</b>而善不进","过：过错、过失"],
+ ["B","其可以<b class=dot>苟</b>取而不慎乎","苟：如果、假如"],
+ ["C","纷纶扰攘，<b class=dot>布</b>处天下","布：遍布、分布"],
+ ["D","则天下<b class=dot>贵</b>之","贵：尊重、看重"]],
+ ex:"<b>B 错。</b>“苟”在这里是“随便、草率”（苟且），“苟取而不慎”＝随意选取而不谨慎。“苟”作“如果”是连词，后面要接一个分句，这里后面直接接动词“取”，是状语。<br>相关句：<i>况欲为治则以得人为先，用人则以名实为本，然名实之弊如此，其可以苟取而不慎乎？</i>——何况想治理好国家就要把得到人才放在首位，用人就要把名实相符作为根本；名实不符的弊端已经这样严重，难道可以随意选取而不慎重吗？<br>A 讳过＝掩饰过错；C 布处天下＝遍布天下；D 贵之＝尊重他（形容词作动词）。<br><b>方法：</b>代回原句通读，“如果取而不慎”读不通 → 排除。"},
+{id:"q2",t:"2. 下列各组语句中，加点词的意义和用法<u>都相同</u>的一组是",ans:"C",o:[
+ ["A","名虽高<b class=dot>于</b>其乡 ／ 是名生<b class=dot>于</b>天下之好恶",""],
+ ["B","故<b class=dot>以</b>名为事者 ／ 而徒欲<b class=dot>以</b>自见也",""],
+ ["C","士有不得<b class=dot>乎</b>名 ／ 则不急<b class=dot>乎</b>为善",""],
+ ["D","弃世之所恶，<b class=dot>而</b>趋世之所好 ／ 立其朝<b class=dot>而</b>忠不尽于君",""]],
+ ex:"<b>C 对。</b>两个“乎”都是介词，相当于“于”：不得乎名＝在名声上没有得到；不急乎为善＝对行善不急切。<br>A 于：比（高于其乡＝比乡人高）／从、由（生于好恶）——不同。<br>B 以：介词“把”（以名为事＝把求名当作事业）／连词“来”（以自见＝来表现自己）——不同。<br>D 而：承接（放弃……而去追求……）／转折（在朝做官，却对君主不尽忠）——不同。<br><b>方法（和原题第7题一样）：</b>每个词先单独翻译成白话，再比较词性；“以”要分清“把/用”（介词，后接名词）和“来/而”（连词，后接动词）。"},
+{id:"q3",t:"3. 下列对文中语句的理解，<u>不正确</u>的一项是",ans:"A",o:[
+ ["A","强者自其己强而乐其善","强大的人自认为强大，并且乐于看到别人的优点"],
+ ["B","求胜则幸人之不及","追求胜过别人，就会庆幸别人比不上自己"],
+ ["C","求名所以自厚，适所以自薄","追求名声本是用来充实自己的，恰恰因此使自己浅薄"],
+ ["D","天下归之不为悦","天下人归附他，他也不因此而喜悦"]],
+ ex:"<b>A 错。</b>“乐其善”的“其”指强者<b>自己</b>，意思是“以自己的长处为乐（自我夸耀）”，与后句“弱者……而人乐其有过”（别人以弱者的过错为乐）对照，都是在讲人情之恶，不可能是“乐于看到别人的优点”。<br>相关句：<i>强者自其己强而乐其善，弱者困于己弱而人乐其有过。此人情之至恶。</i>——强者自恃强大而以自己的长处为乐，弱者困于自己弱小而别人以他的过错为乐，这是人情中最坏的。<br>B 幸＝庆幸，之＝取独；C 适＝恰好（原题第6题考过）；D 为＝因为（原题第7题考过）。<br><b>方法：</b>代词“其”要往回找指代对象；看上下文的对句，意思要能对得上。"},
+{id:"q4",t:"4. 根据文意，下列理解与分析，<u>正确</u>的一项是",ans:"D",o:[
+ ["A","作者认为，只要顺从世人的好恶，就能获得名实相符的名声。",""],
+ ["B","作者认为，好名的士人在得不到名声时，会更加急于行善。",""],
+ ["C","文章末段指出，贤者多而不肖者少，因此用人不必过于谨慎。",""],
+ ["D","作者认为，洁身自好、不向外求名的士人，不为毁誉得失所动，反而能名实相符。",""]],
+ ex:"<b>D 对。</b>依据：<i>如能洁其身则全其内，行其志而不求于外……又奚毁誉之可加而得丧之存怀也？故士无守名之累者，所以得其实。</i>——能洁身自好、保全内心，践行志向而不向外求，毁誉得失都不放在心上；所以没有被名声拖累的士人，才能名实相符。<br>A 错：原文批评“趋世之所好”，说好恶“未尝辨”，顺从好恶恰恰导致“不实之弊”。<br>B 错：原文“士有不得乎名，则不急乎为善”——得不到名就<b>不</b>急于行善，正好相反。<br>C 错：原文是“贤者少，而不肖者多”，结论是“其可以苟取而不慎乎”——必须谨慎，两处都说反了。<br><b>方法：</b>每个选项回原文找对应句，逐字对比，特别注意“多/少”“急/不急”“可/不可”这种反向改写。"},
+{id:"q5",t:"5. 关于第一、二段如何论述“好名会产生弊端”，下列概括<u>最准确</u>的一项是",ans:"B",o:[
+ ["A","先列举历史人物事例，再引用孔子的话作证，最后提出治国用人的对策。",""],
+ ["B","先追溯名的根源——名生于未经辨别的好恶，好名者随俗而名不副实；再分析好名者讳过、求胜、用强的心理；进而指出由此造成争能忌才、自薄自下的危害。",""],
+ ["C","先肯定好名能激励士人行善，再指出好名的坏处，最后得出应当兼顾名与实的结论。",""],
+ ["D","先分析势不行、法不立的社会原因，再推出好名的心理，最后论述用人之道。",""]],
+ ex:"<b>B 对。</b>这正是原题第10题（6分）的三个得分点：①根源：名生于未经辨别的好恶，士人好名就趋附时俗、不顾道义，造成名不副实；②心理：讳过、求胜、用强；③危害：争能忌才的恶性竞争，求名本为自厚反而自薄、自下，以身徇物、内轻外重。<br>A 错：文中没有历史人物事例。C 错：作者没有肯定好名。D 错：“势不行，法不立”和用人之道是<b>第三段</b>的内容，题目只问第一、二段。<br><b>方法：</b>简答题按“根源 → 心理 → 危害”三层写，每层落一个原文关键词，各2分。"},
+{id:"q6",t:"6. 对“以身徇物，则内轻而外重，非自薄与？”翻译<u>正确</u>的一项是",ans:"A",o:[
+ ["A","拿自身去顺从外物，就会轻视内在而看重外在，这不是使自己浅薄吗？",""],
+ ["B","用身体去追求财物，内心就轻松而外表就庄重，这不是自我菲薄吗？",""],
+ ["C","为了外物牺牲自己，就会内心轻松、外在沉重，难道不是自己看轻自己吗？",""],
+ ["D","让自身随着事物变化，内部就轻而外部就重，这不是自己看轻自己吗？",""]],
+ ex:"<b>A 对。</b>得分点：以＝用、拿；徇＝顺从（原题第6题D项）；物＝外物（名声、毁誉）；内轻而外重＝轻视内在修养而看重外在名声（意动用法）；非……与＝不是……吗（反问）；自薄＝使自己浅薄。<br>B 把“物”译成“财物”、把“轻/重”译成“轻松/庄重”；C 把“徇”译成“牺牲”；D 把“内轻外重”直译成“内部轻、外部重”，没译出“轻视/看重”。<br><b>方法：</b>翻译题先圈出得分字（实词、虚词、特殊句式），每个得分字都要落实。"}
+];
+const root=document.getElementById("qs");let got=0,done=0;const t0={};const res={};
+function esc(s){return s}
+Q.forEach(q=>{
+  const d=document.createElement("div");d.className="card q";d.id=q.id;
+  d.innerHTML=`<h2>${q.t}（3分）</h2>`+q.o.map(o=>`<button class="opt" data-k="${o[0]}">${o[0]}. ${o[1]}${o[2]?`<small>${o[2]}</small>`:""}</button>`).join("")+`<div class="ex"><span class="verdict"></span><br>${q.ex}</div>`;
+  root.append(d);t0[q.id]=performance.now();
+  d.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(res[q.id])return;const k=b.dataset.k,right=k===q.ans;res[q.id]=k;done++;if(right)got++;
+    d.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.k===q.ans)x.classList.add("ok");});
+    if(!right)b.classList.add("bad");
+    const v=d.querySelector(".verdict");v.className="verdict "+(right?"ok":"bad");v.textContent=right?`✓ 正确（${k}）`:`✗ 你选 ${k}，正确答案 ${q.ans}`;
+    d.querySelector(".ex").classList.add("show");
+    document.getElementById("score").textContent=`得分 ${got} / ${done}（共 ${Q.length} 题）`;
+    const ms=Math.round(performance.now()-t0[q.id]);
+    try{window.who&&who.log({deck:"mingshi_v2",card:q.id,mode:"quiz",event:"answer",outcome:right?"right":"wrong",tapped:k,tries:1,ms_to_answer:ms,ms_on_card:ms});}catch(e){}
+    if(done===Q.length)finish();
+  });
+});
+function finish(){
+  const f=document.getElementById("final");
+  const wrong=Q.filter(q=>res[q.id]!==q.ans);
+  f.innerHTML=`<h2>完成：${got} / ${Q.length}</h2>`+(wrong.length?`<p>错题：${wrong.map(q=>`第${q.id.slice(1)}题（选${res[q.id]}，答案${q.ans}）`).join("、")}。回到错题看解析里的“方法”。</p>`:`<p>全对！实词、虚词、句意、内容理解、论证思路、翻译都过关了。</p>`)+`<p style="color:var(--mute);font-size:14px">结果已自动记录${window.who&&who.user?`（用户 ${who.user}）`:""}。</p>`;
+  f.classList.add("show");try{who.flush()}catch(e){}
+  f.scrollIntoView({behavior:"smooth"});
+}
+</script>

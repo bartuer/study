@@ -11,7 +11,7 @@ and every lost point gets a cause_class in the scorebook (bin/scorebook.py).
     handgrade.py status  SET.json USER     # which items the student has confirmed (lab/attempts + yqe events)
     handgrade.py grade   SET.json USER     # confirmed choice items -> data/scorebook/<user>.jsonl; lists open items
 
-SET.json (student data, gitignored -- keep it under lab/play/confirm/) =
+SET.json (student data, committed -- keep it under lab/play/confirm/) =
   {"set", "title", "source", "items": [{"id", "label", "crop": path, "kind": "choice"|"open", "item": bank id|null,
     "key": letter|null, "max", "knowledge": [K], "methods": [M], "reads": [str, ...]}]}
 reads = two vision models on a per-question crop (qwen3.8-max, qwen3-vl-plus).  MEASURED 2026-12-27 on a 6-page scan:
