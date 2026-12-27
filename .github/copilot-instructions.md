@@ -73,7 +73,10 @@ analysis; the other is a PDF of new questions.  Every paper Erbao inputs must pr
 into the dev rules."
 For every paper / page photo or file a student sends (any subject), the study session that owns it delivers BOTH:
 1. A marking web page `lab/play/mark/<set>.html?u=<user>` (student work is committed: lab/play/{confirm,mark,mingshi}, owner 2026-12-27T08:13Z), one card per item:
-   her answer (CONFIRMED -- unclear handwriting goes through `lab/confirm.html` first, never assumed), the correct
+   her answer (owner 2026-12-27T08:15Z, translated: "handwriting recognition slows the whole process down; return what
+   was recognised and do not delay grading, review and new questions" -> grade the machine read at once, label each
+   answer with its read status (both models agree / disagree / blank) on the card, and offer `lab/confirm.html` as an
+   optional correction afterwards -- a correction re-grades, it never blocks the first marking), the correct
    answer with its source (official key / verified solution), right / wrong / partial score, and the analysis: the
    relevant sentence translated, why the correct option is correct, the knowledge gap (knowledge only, never her
    process, u4 2026-12-27T04:41Z), the kb knowledge point + method ids and the `cause_class` (bin/scorebook.py).
@@ -85,6 +88,18 @@ Plus the scorebook rows (`data/scorebook/<user>.jsonl`, `scorebook.py check` 0 p
 page link and the PDF; a reply with only text analysis does not close the task.
 Observable: for each closed study task whose input is a paper photo/file, the done post names the marking-page URL
 (HTTP 200 via the lab tunnel) and the PDF file, and `scorebook.py check <user>` prints 0 problems.
+
+## R-STUDY-QFIRST -- reading items: questions first, then the passage, then the answers (HARD RULE)
+
+:USER_VERBATIM_2026-12-27T08:20:45Z (Feishu, translated from Chinese): "Whether English or Chinese, classical prose,
+classical poetry -- reading comprehension has a method: usually you look at the questions first and read with the
+questions in mind.  We must reverse the reading order: whenever we prepare questions, use this form -- the questions
+first, then the passage, and only then the answers."
+Every sheet, page or PDF we generate for a student (practice PDF, quiz page, variant set, test form) that has a
+passage lays each passage group out as: (1) all its questions with options, (2) the passage, (3) answer space; keys
+and explanations come after all groups (or after the answer is given, on an interactive page).
+Observable: `bin/paperout.py` practice sheets print the step headers in that order per group; a new generator or
+page that shows a passage above its questions fails review.
 
 ## R-STUDY-STYLE -- one look for every card page: lab/cards.css (HARD RULE)
 
