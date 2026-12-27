@@ -9,7 +9,7 @@ import json
 import os
 import urllib.error
 import urllib.request
-from urllib.parse import parse_qs
+from urllib.parse import unquote, quote, parse_qs
 from pathlib import Path
 import re
 import sys
@@ -94,6 +94,18 @@ class Handler(SimpleHTTPRequestHandler):
             return self.get_kbnext()
         if urlsplit(self.path).path == "/xkw-status":
             return self.get_xkw_status()
+        # chat clients glue the Chinese text that follows a link into it (MEASURED 12-27 11:12Z: Feishu opened
+        # "/lab/play/kaoshi/index.html%EF%BC%88%E5%A6%82..." = "index.html(fullwidth paren + Chinese)" -> 404).  If the path
+        # has non-ASCII text after an existing file, redirect to the clean path.
+        raw = unquote(urlsplit(self.path).path)
+        cut = next((i for i, ch in enumerate(raw) if ord(ch) > 127), -1)
+        if cut > 0 and not Path(self.translate_path(quote(raw))).exists() and Path(self.translate_path(raw[:cut])).is_file():
+            q = urlsplit(self.path).query
+            self.send_response(302)
+            self.send_header("Location", raw[:cut] + ("?" + q if q else ""))
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return None
         f = self._send_head()
         return f
 
