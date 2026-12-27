@@ -3,7 +3,7 @@
 "in the backend we build DuckDB to analyse the users' usage data, which is the basis for generating cards again according
 to the user's real mastery").
 
-    python3 bin/mastery.py load   [--repo /workspace/yqe] [--db PATH]   # events -> DuckDB (rebuilt each time; seconds)
+    python3 bin/mastery.py load   [--repo study/yqe] [--db PATH]   # events -> DuckDB (rebuilt each time; seconds)
     python3 bin/mastery.py report --user U [--json]                     # per-word table; writes lab/bank/progress/U.json
     python3 bin/mastery.py next   --user U [--n 20]                     # review deck -> lab/bank/review/U-<date>.json
     python3 bin/mastery.py selftest                                     # the E.3 test tool, on user _selftest
@@ -11,7 +11,7 @@ to the user's real mastery").
     python3 bin/mastery.py probe --user U --subject math --minutes 30   # plan 06 A.5: the next probe set (kb item ids)
     python3 bin/mastery.py weak-clusters --user U --subject math [--view text|code]   # plan 06 K.5: weak step clusters
 
-Sources (deduplicated by event id): the private yqe repo events/<user>/*.jsonl (hourly bin/attempts.py sync) PLUS the
+Sources (deduplicated by event id): study/yqe events/<user>/*.jsonl (hourly bin/attempts.py sync) PLUS the
 not-yet-synced lab/attempts/<day>.jsonl on this box, so a card answered a minute ago is already in the analysis (G4:
 "the DuckDB query in G5 sees them within 1 min").  report and next run load first, so they never read a stale db.
 The db is <repo>/mastery.duckdb (derived, never committed: yqe/.gitignore lists it); lab/bank/review and lab/bank/progress hold
@@ -38,7 +38,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = os.environ.get("YQE_REPO", "/workspace/yqe")
+REPO = os.environ.get("YQE_REPO", str(__import__("pathlib").Path(__file__).resolve().parents[1] / "yqe"))
 ATT = ROOT / "lab/attempts"
 REVIEW = ROOT / "lab/bank/review"
 PROGRESS = ROOT / "lab/bank/progress"

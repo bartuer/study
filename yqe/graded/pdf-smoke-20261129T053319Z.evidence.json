@@ -1,0 +1,20 @@
+{
+  "batch": "pdf-smoke-20261129T053319Z",
+  "rows": 3,
+  "grades": 3,
+  "score": 1,
+  "max": 3,
+  "data_sha": "01bb33235ac24992491ef687b058953d8163b5ff",
+  "raw_sha256": "c1b07b8663c588e8ff98c2d56068eea064fa7429d0fab6c5aa9fa646b9f6a80a",
+  "lfs": true,
+  "pushed": true,
+  "sample_message_ids": [
+    "om_x100b7f8fdf7f38b0ce89776a8144103",
+    "om_x100b7f8fdf0b68a4cea9e2e0a36d93d",
+    "om_x100b7f8fdf1554a0cffa3a9fba33c3d"
+  ],
+  "reply_message_ids": [
+    "om_x100b7f8fdd0d58a0c1e8f43848d7035"
+  ],
+  "elapsed_seconds": 34.416
+}

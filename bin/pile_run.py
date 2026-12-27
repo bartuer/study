@@ -69,7 +69,7 @@ def main():
     for name in ("deck", "status"):
         p = sub.add_parser(name)
         p.add_argument("student")
-        p.add_argument("--repo", default=os.environ.get("YQE_REPO", "/workspace/yqe"))
+        p.add_argument("--repo", default=os.environ.get("YQE_REPO", str(__import__("pathlib").Path(__file__).resolve().parents[1] / "yqe")))
     sub.choices["deck"].add_argument("--out", default=str(ROOT / "lab" / "play"))
     sub.choices["deck"].add_argument("-n", type=int, default=20)
     sub.choices["status"].add_argument("--phases", default="")

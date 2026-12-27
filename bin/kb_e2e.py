@@ -101,11 +101,10 @@ def run(subject, user, sittings, minutes, seed, base, push):
     # rows -> yqe: only this session's rows
     if push:
         repo = record.REPO
-        subprocess.run(["git", "-C", repo, "pull", "-q", "--rebase"], check=False)
+        subprocess.run(["git", "-C", repo, "pull", "-q", "--rebase", "--autostash"], check=False)
     else:
         repo = tempfile.mkdtemp(prefix="kb-e2e-yqe."); e2 = dict(os.environ, GIT_LFS_SKIP_SMUDGE="1")
-        subprocess.run(["git", "clone", "-q", "--bare", record.REPO, f"{repo}/o.git"], check=True, env=e2)
-        subprocess.run(["git", "clone", "-q", f"{repo}/o.git", f"{repo}/c"], check=True, env=e2); repo = f"{repo}/c"
+        repo = record.scratch_clone(record.REPO, repo, e2)
         record.git(repo, "config", "user.email", "kb-e2e@study"); record.git(repo, "config", "user.name", "kb e2e")
     rc, sent = attempts.sync(repo, only=lambda r: r.get("session") in s["sessions"])
     if push and rc == 0:

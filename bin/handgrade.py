@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONF = ROOT / "lab/play/confirm"
-YQE = os.environ.get("YQE", "/workspace/yqe")
+YQE = os.environ.get("YQE", str(__import__("pathlib").Path(__file__).resolve().parents[1] / "yqe"))
 LETTERS = ["A", "B", "C", "D", "没作答"]
 
 

@@ -1,0 +1,62 @@
+{
+  "batch": "pdf-smoke-20261129T053319Z",
+  "synthetic": true,
+  "source_message": "om_x100b7f8fdf0b68a4cea9e2e0a36d93d",
+  "raw_sha256": "c1b07b8663c588e8ff98c2d56068eea064fa7429d0fab6c5aa9fa646b9f6a80a",
+  "attempts": [
+    {
+      "student": "_pdf_smoke",
+      "source": "pdf",
+      "deck": "pdf-smoke-20261129T053319Z",
+      "item": "q1",
+      "prompt": "Solve 2x + 3 = 7",
+      "answer": "x = 2",
+      "expected": "x = 2",
+      "correct": true,
+      "score": 1,
+      "max": 1,
+      "input": "pen",
+      "grader": "agent",
+      "raw": "raw/_pdf_smoke/2026-11/c1b07b8663c588e8ff98c2d56068eea064fa7429d0fab6c5aa9fa646b9f6a80a.png",
+      "note": "Correct: 2x = 4.",
+      "id": "01M8JWP91NXHND74NNA6Q7KH29",
+      "ts": "2026-11-29T05:33:19Z"
+    },
+    {
+      "student": "_pdf_smoke",
+      "source": "pdf",
+      "deck": "pdf-smoke-20261129T053319Z",
+      "item": "q2",
+      "prompt": "Solve x - 5 = 2",
+      "answer": "x = -3; x = 2 - 5",
+      "expected": "x = 7",
+      "correct": false,
+      "score": 0,
+      "max": 1,
+      "input": "pen",
+      "grader": "agent",
+      "raw": "raw/_pdf_smoke/2026-11/c1b07b8663c588e8ff98c2d56068eea064fa7429d0fab6c5aa9fa646b9f6a80a.png",
+      "note": "Subtracted 5 instead of adding 5 to both sides. Add 5, then check by substitution.",
+      "id": "01M8JWP91NPZ31K3MAS5ATSYQP",
+      "ts": "2026-11-29T05:33:19Z"
+    },
+    {
+      "student": "_pdf_smoke",
+      "source": "pdf",
+      "deck": "pdf-smoke-20261129T053319Z",
+      "item": "q3",
+      "prompt": "Solve 3x = 12",
+      "answer": "",
+      "expected": "x = 4",
+      "correct": false,
+      "score": 0,
+      "max": 1,
+      "input": "pen",
+      "grader": "agent",
+      "raw": "raw/_pdf_smoke/2026-11/c1b07b8663c588e8ff98c2d56068eea064fa7429d0fab6c5aa9fa646b9f6a80a.png",
+      "note": "Visible answer area is blank; reason unknown. Divide both sides by 3.",
+      "id": "01M8JWP91NZJM5W3D78QTBWPMQ",
+      "ts": "2026-11-29T05:33:19Z"
+    }
+  ]
+}

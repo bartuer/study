@@ -202,7 +202,7 @@ def main():
     ap.add_argument("student")
     ap.add_argument("deck", nargs="?")
     ap.add_argument("-n", type=int, default=20)
-    ap.add_argument("--repo", default=os.environ.get("YQE_REPO", "/workspace/yqe"))
+    ap.add_argument("--repo", default=os.environ.get("YQE_REPO", str(__import__("pathlib").Path(__file__).resolve().parents[1] / "yqe")))
     modes = ap.add_mutually_exclusive_group()
     modes.add_argument("--summary", action="store_true")
     modes.add_argument("--pile", action="store_true",

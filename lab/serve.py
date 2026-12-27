@@ -23,7 +23,7 @@ REPORT_LOCK = threading.Lock()
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
 from record import validate_event  # noqa: E402  (plan 05 B.2: one schema for page events and yqe)
 
-YQE = os.environ.get("YQE_REPO", "/workspace/yqe")
+YQE = os.environ.get("YQE_REPO", str(__import__("pathlib").Path(__file__).resolve().parents[1] / "yqe"))
 HW2TEX_URL = os.environ.get("HW2TEX_URL", "http://127.0.0.1:8089/hw2tex")
 HW2TEX_MAX = 8 * 1024 * 1024
 
@@ -100,7 +100,7 @@ class Handler(SimpleHTTPRequestHandler):
     # owner 12-01 02:26Z (translated): "in the list, besides the word count, mark the words answered right in green and
     # wrong in red; ... every record, from WeChat, Lark, iPhone, iPad, anywhere, goes into one backend DuckDB".
     # GET /progress?u=<user> -> {decks: {<deck file>: {right: [...], wrong: [...]}}}: DuckDB over every event of that user
-    # (the private yqe repo events/<user>/*.jsonl + the not yet synced lab/attempts/*.jsonl), deduplicated by id; a word's
+    # (study/yqe events/<user>/*.jsonl + the not yet synced lab/attempts/*.jsonl), deduplicated by id; a word's
     # state = the outcome of its LATEST finished attempt (answer right -> right; a wrong tap / timeout / skip -> wrong).
     # ~0.1 s; no row content leaves the box except the user's own word lists.
     def get_progress(self):
@@ -337,7 +337,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     # plan 05 B.2: card events from lab/who.js (sendBeacon, a batch {events:[...]} or one event) -> validated by
     # bin/record.py validate_event -> lab/attempts/<day>.jsonl (gitignored: the study repo is public; bin/attempts.py
-    # sync moves rows to the private yqe repo).  64 KB per request, same lock as /report.
+    # sync moves rows to study/yqe).  64 KB per request, same lock as /report.
     def post_attempt(self):
         try:
             length = int(self.headers.get("Content-Length", "0"))

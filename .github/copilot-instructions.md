@@ -29,7 +29,9 @@ origin is `git@github.com:bartuer/<repo>.git` via `~/.ssh/nx.rsa`.  No token in 
 `fix.archive/01.github-repo-access.md`.
 study has exactly one branch, `main` (renamed from master by c16_chhk_lark at the first push, 2026-11-29T02:55Z, to
 match GitHub's default).  This is the study instance of cluster R-MASTER-ONLY ("one branch"); the name is `main`.
-The data repo yqe (ADO) keeps `master`.  Tasks target `study@main`.
+Student answer data lives in `yqe/` INSIDE this public repo (owner Feishu 2026-12-27T08:00Z chose option C: merge the
+old private yqe repo as-is; the ADO repo had been disabled since 12-01).  Test users (`_*`) stay out via
+`yqe/.gitignore`.  Tasks target `study@main`.
 
 ## R-STUDY-MOBILE -- every lab page fits iPhone AND iPad (HARD RULE)
 

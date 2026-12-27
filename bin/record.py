@@ -16,7 +16,9 @@ Exit: 0 all written + pushed; 1 push failed (commit kept locally); 2 usage; 3 so
 import json, os, random, re, subprocess, sys, tempfile, time
 from datetime import datetime, timezone
 
-REPO = os.environ.get("YQE_REPO", "/workspace/yqe")
+# yqe lives INSIDE the public study repo since 2026-12-27 (owner Feishu 08:00Z, option C: merge as-is; the ADO repo was
+# disabled).  REPO is the data directory; git runs from it and acts on the study repo.
+REPO = os.environ.get("YQE_REPO", str(__import__("pathlib").Path(__file__).resolve().parents[1] / "yqe"))
 B32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 ENUMS = {"source": {"lark", "pdf", "html"}, "input": {"touch", "pen", "voice", "text"},
          "grader": {"agent", "auto"}}
@@ -115,13 +117,17 @@ def git(repo, *a, check=True):
 
 def push(repo, paths, msg, tries=5):
     """commit paths, then fetch/rebase/push with jittered backoff.  Returns push rc (0 ok)."""
+    paths = [p for p in paths if git(repo, "check-ignore", "-q", "--", p, check=False).returncode != 0]
+    if not paths:
+        return 0                               # only ignored (test-user) files changed: nothing to publish
     git(repo, "add", "--", *paths)
-    if git(repo, "diff", "--cached", "--quiet", check=False).returncode:
-        git(repo, "commit", "-q", "-m", msg)
+    # commit ONLY these paths: the study checkout is shared with other sessions' staged work
+    if git(repo, "diff", "--cached", "--quiet", "--", *paths, check=False).returncode:
+        git(repo, "commit", "-q", "-m", msg, "--", *paths)
     br = git(repo, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
     rc = 1
     for t in range(1, tries + 1):
-        if git(repo, "pull", "-q", "--rebase", "origin", br, check=False).returncode:
+        if git(repo, "pull", "-q", "--rebase", "--autostash", "origin", br, check=False).returncode:
             git(repo, "rebase", "--abort", check=False)  # appends to one jsonl can conflict: retry
         else:
             rc = git(repo, "push", "-q", "origin", f"HEAD:{br}", check=False).returncode
@@ -129,6 +135,17 @@ def push(repo, paths, msg, tries=5):
                 return 0
         time.sleep(min(t * 2, 10) * random.uniform(0.5, 1.5))
     return rc or 1
+
+
+def scratch_clone(repo, tmp, env):
+    """bare clone of the git repo holding data dir `repo` + a work clone; returns the data dir inside the work clone"""
+    top = git(repo, "rev-parse", "--show-toplevel").stdout.strip()
+    rel = os.path.relpath(os.path.realpath(repo), os.path.realpath(top))
+    subprocess.run(["git", "clone", "-q", "--bare", top, os.path.join(tmp, "origin.git")], check=True, env=env)
+    subprocess.run(["git", "clone", "-q", os.path.join(tmp, "origin.git"), os.path.join(tmp, "clone")], check=True, env=env)
+    data = os.path.normpath(os.path.join(tmp, "clone", rel))
+    os.makedirs(data, exist_ok=True)
+    return data
 
 
 def ids_in(path):
@@ -184,18 +201,15 @@ def selftest(live):
         repo = REPO
     else:
         tmp = tempfile.mkdtemp(prefix="record-selftest.")
-        bare = os.path.join(tmp, "origin.git")
         # LFS objects (raw/**) cannot be fetched from a local bare clone: skip smudge (MEASURED 11-30: clone rc 128)
         env = dict(os.environ, GIT_LFS_SKIP_SMUDGE="1")
-        subprocess.run(["git", "clone", "-q", "--bare", REPO, bare], check=True, env=env)
-        repo = os.path.join(tmp, "clone")
-        subprocess.run(["git", "clone", "-q", bare, repo], check=True, env=env)
+        repo = scratch_clone(REPO, tmp, env)
         git(repo, "config", "user.email", "selftest@study"); git(repo, "config", "user.name", "record selftest")
     lines = [
-        json.dumps({"student": "_selftest", "source": "html", "deck": "selftest", "item": "abandon",
+        json.dumps({"student": "selftest", "source": "html", "deck": "selftest", "item": "abandon",
                     "answer": "v. to give up", "expected": "v. to give up", "correct": True, "score": 1,
                     "max": 1, "ms": 2300, "input": "touch", "grader": "auto"}),
-        json.dumps({"student": "_selftest", "source": "pdf", "deck": "selftest", "item": "q3",
+        json.dumps({"student": "selftest", "source": "pdf", "deck": "selftest", "item": "q3",
                     "answer": "x=-2", "expected": "x=2", "correct": False, "score": 0, "max": 5,
                     "input": "pen", "grader": "agent", "note": "stuck on step 2: sign error"}),
         json.dumps({"student": "../etc", "source": "fax", "deck": "selftest", "item": "bad",

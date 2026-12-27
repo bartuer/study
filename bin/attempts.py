@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Card events: lab/attempts/<day>.jsonl (written by lab/serve.py POST /attempt, from lab/who.js) -> the private yqe repo
+"""Card events: lab/attempts/<day>.jsonl (written by lab/serve.py POST /attempt, from lab/who.js) -> study/yqe (merged into this public repo 2026-12-27)
 (plan 05 Phase B; owner 2026-11-30T10:51Z, translated from Chinese: "a very simple way to record which user is using these
 cards, and record in detail the wrong, stuck, slow, missed ones and durations; DuckDB in the backend").
 
-    python3 bin/attempts.py sync [--repo /workspace/yqe]   # new rows since the last sync -> yqe events/<user>/<yyyy-mm>.jsonl
+    python3 bin/attempts.py sync [--repo study/yqe]   # new rows since the last sync -> yqe events/<user>/<yyyy-mm>.jsonl
     python3 bin/attempts.py selftest                        # the G4 test tool (plan 05 B.4)
 
 sync is idempotent: a row is identified by its id; lab/attempts/.synced keeps the ids already pushed (one per line), so
@@ -127,12 +127,11 @@ def selftest():
     }
     # sync ONLY these rows into a throwaway bare clone of yqe
     tmp = tempfile.mkdtemp(prefix="attempts-yqe."); e2 = dict(os.environ, GIT_LFS_SKIP_SMUDGE="1")
-    subprocess.run(["git", "clone", "-q", "--bare", record.REPO, f"{tmp}/o.git"], check=True, env=e2)
-    subprocess.run(["git", "clone", "-q", f"{tmp}/o.git", f"{tmp}/c"], check=True, env=e2)
-    record.git(f"{tmp}/c", "config", "user.email", "selftest@study"); record.git(f"{tmp}/c", "config", "user.name", "attempts selftest")
-    rc, sent = sync(f"{tmp}/c", only=lambda r: r.get("session") in (s["s1"], s["s2"]))
+    c = record.scratch_clone(record.REPO, tmp, e2)
+    record.git(c, "config", "user.email", "selftest@study"); record.git(c, "config", "user.name", "attempts selftest")
+    rc, sent = sync(c, only=lambda r: r.get("session") in (s["s1"], s["s2"]))
     landed = []
-    for f in Path(f"{tmp}/c/events/_selftest").glob("*.jsonl"):
+    for f in Path(c) / "events/_selftest".glob("*.jsonl"):
         landed += [json.loads(l)["id"] for l in f.read_text().splitlines() if l.strip()]
     checks["synced to yqe (bare clone), push rc 0"] = rc == 0 and {r["id"] for r in mine} <= set(landed)
     for k, v in checks.items():

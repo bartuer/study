@@ -1,0 +1,5 @@
+mastery.duckdb
+# test users (name starts with _) never enter this repo (2026-12-27 GitHub move)
+events/_*/
+attempts/_*/
+raw/_*/
