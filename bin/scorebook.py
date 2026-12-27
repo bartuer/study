@@ -22,7 +22,9 @@ KB, SB = ROOT / "kb", ROOT / "data/scorebook"
 CLASSES = {"vocab": "content word / loan character / polysemy not known",
            "function_word": "function word or fixed structure misjudged",
            "translation": "a key word or pattern not rendered in translation",
-           "comprehension": "author view / text meaning misread",
+           "locate": "the passage sentence the question points to was not found or not used (owner 2026-12-27T09:18Z: "
+                     "locating the right sentence is the trainable skill; kept apart from comprehension)",
+           "comprehension": "author view / text meaning misread (the right sentence was found)",
            "answer_form": "the question type asked for a different answer shape (e.g. layers vs methods)",
            "culture": "classical cultural knowledge"}
 
