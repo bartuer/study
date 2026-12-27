@@ -1,0 +1,109 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 19 pilot.two.weeks.chinese.english
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey the rules in this repo's per-repo instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  This plan does not restate any rule.  The method is plan 18; this plan is its two-week test.
+
+* Execution environment
+  ${FLEET_HOME:-$HOME/.fleet}/cluster.md.  Lab on c16wsl; chat through room =study=.
+
+* TODO Goal [0/5]
+  :USER_VERBATIM_2026-12-27T06:02:33Z: (Feishu group, translated) "... then from it make a two-week experiment, Chinese
+    and English as the pilot, with classical prose and classical poetry as the breakthrough point, to verify the
+    feasibility and effectiveness of this method."  (Full quote in plan 18 Goal.)
+  - [ ] G1 FEASIBLE: >= 8 of the 10 planned sheets come back (photo + confirm); median photo -> both outputs <= 2 h;
+        median confirm <= 3 min; her total minutes within the agreed budget (plan 18 A.1) +- 20 %.
+    :test_tool: =python3 bin/loop.py audit yanzhe_chou --from 2026-12-28 --to 2027-01-10= -> sheets planned/returned,
+      median turnaround, median confirm, minutes per day.
+  - [ ] G2 EFFECTIVE ON THE TARGET: on the held-out post-test, her score on the pilot points (K.4.1.x classical prose
+        + K.4.2.x poetry) rises vs the pre-test by more than on the control points (English reading, not practised
+        beyond reading the marking page), measured as points-weighted % with Wilson 95 % bounds; and >= 60 % of the
+        targeted points improve (sign test over points, reported with its p-value -- n is small, so this is a signal,
+        not a proof).
+    :test_tool: =python3 bin/loop.py report yanzhe_chou --pilot 19= -> table pre/post per point and per arm, delta,
+      bounds, sign-test p.
+  - [ ] G3 NO REGRESSION: guard items (points she held at pre-test, p >= 0.7) stay >= their pre-test level minus one
+        item.
+    :test_tool: same report, guard rows.
+  - [ ] G4 THE RCA EXPLAINS: every lost point in the 10 sheets has an N row; M at the end shows which cause classes
+        shrank between week 1 and week 2 (counts per class per week); each K card used reports its D fire rate.
+    :test_tool: =python3 bin/loop.py nmk yanzhe_chou --by-week= -> class x week counts; K card fire rates.
+  - [ ] G5 REPORT DELIVERED: a 1-page Chinese report to the Feishu group (PDF) + the English fix.archive note: what
+        worked, what did not, numbers, and the recommendation for the owner's Phase Z decision in plan 18.
+    :test_tool: the fix.archive note exists, cites the report message id, and every number in it is re-printed by the
+      G2 tool.
+
+* Context -- measured 2026-12-27T06:30Z (see plan 18 Context for sources)
+  - Classical prose bank: 447 items (60 bjgk); poetry 209 (30 bjgk); mean time_s 146-238 per item -> a 30-minute
+    sheet holds about 8-10 choice/short items or one passage with its 5 items.
+  - English Beijing bank 3877 items (reading 1125, cloze 1071, seven-choose-five 355, grammar-fill 510).
+  - Her baseline evidence: Ming Shi Lun 11/18 (function words, summary form); wyw3 (43 q) and the poetry set wait for
+    her confirmation -- their grades become part of the pre-test evidence (not of the post-test pool).
+  - Handwriting: 2 models agree 55 % on choice picks -> every sheet goes through the confirm page.
+  - Calendar: 2026-12-28 (Mon) to 2027-01-10 (Sun) = 10 school days + 2 weekends; 2027-01-01 holiday.  Exact
+    weekday minutes come from plan 18 A.1; the schedule below assumes 30 min on 6 weekday evenings, 60 min on 3
+    weekend days and two 45-min tests, and is rescaled when the real budget arrives.
+
+* Design
+** Arms (within-student)
+   | arm      | points                                        | during the pilot                                     |
+   |----------+-----------------------------------------------+------------------------------------------------------|
+   | target   | K.4.1.1, 4.1.2, 4.1.4, 4.1.5, 4.2.1, 4.2.3     | targeted sheets (plan 18 cycle), K cards, D/G/A      |
+   | english  | K.2.1 vocabulary, K.2.2 verb forms, K.3.3      | 3 targeted sheets (cloze + grammar-fill + reading)   |
+   |          | reading                                       |                                                      |
+   | control  | English seven-choose-five + Chinese K.4.3.1    | pre/post only (normal school work continues)         |
+   |          | recitation                                    |                                                      |
+   - Classical prose + poetry is the breakthrough (owner): 7 of 10 sheets; English 3 of 10.
+** Item pools (no item she has seen, no item used in practice appears in the post-test)
+   - Split per point by source: bjgk + Haidian items -> practice pool; Xicheng items of matched difficulty -> two
+     parallel test forms (pre / post), counterbalanced by year.  Each form: 3 classical passages-worth of choice +
+     translation-judgement items, 2 poems, 1 English reading passage + 10 cloze blanks + 1 seven-choose-five.
+   - Form length 45 min (pre on Sun 12-27 or Mon 12-28; post on Sun 01-10).
+** Schedule
+   | day          | minutes | sheet                                                                         |
+   |--------------+---------+-------------------------------------------------------------------------------|
+   | Mon 12-28    |      45 | PRE-TEST form A (or Sun 12-27 evening)                                        |
+   | Tue 12-29    |      30 | S1 classical: function words + content words (steep band from pre-test)       |
+   | Wed 12-30    |      30 | S2 English: cloze + verb forms                                                |
+   | Thu 12-31    |      30 | S3 classical: translation judgement (K.4.1.4) + K-card drills from S1         |
+   | Fri 01-01    |       0 | holiday -- no sheet                                                           |
+   | Sat 01-02    |      60 | S4 one full classical passage (5 items, Beijing format) + summary answer form |
+   | Sun 01-03    |      60 | S5 poetry: content/emotion + technique (2 poems)                              |
+   | Mon 01-04    |       0 | rest (week-1 M table + K cards sent; dad session on the top G items)          |
+   | Tue 01-05    |      30 | S6 English: reading (2 passages) + vocabulary in context                      |
+   | Wed 01-06    |      30 | S7 classical: A-redos for every K that fired twice                            |
+   | Thu 01-07    |      30 | S8 poetry: technique + comparative reading                                    |
+   | Sat 01-09    |      60 | S9 mixed classical passage + poem (exam timing) ; S10 English grammar-fill    |
+   | Sun 01-10    |      45 | POST-TEST form B                                                              |
+   Total planned: 10 sheets + 2 tests = 450 min over 14 days (32 min/day mean).
+** Measurement
+   - Per item: confirmed answer, correct, points, time (from her written start/end per sheet), cause_class.
+   - Primary: points-weighted % on target points, post - pre, vs the same difference on control points.
+   - Honest limits: one student, about 40 test items per form -> a per-point change below about 25 pp cannot be
+     separated from noise; the pilot shows feasibility and the direction of the effect, and sizes the next run.
+
+* Phase A -- prepare (by 2026-12-28) [0/3]
+  - [ ] A.1 Plan 18 A.1 answers in (minutes, printer, schedule); rescale the table above.
+  - [ ] A.2 Build pools and forms A/B (=bin/loop.py forms --pilot 19=): disjoint from practice and from everything she
+        has seen; difficulty matched per point (mean kb difficulty within 0.05).
+  - [ ] A.3 Grade the waiting wyw3 + poetry sets (after her confirmation) -> initial per-point estimates.
+
+* Phase B -- run (2026-12-28 to 2027-01-10) [0/2]
+  :after: A
+  - [ ] B.1 Pre-test, sheets S1-S10, post-test per the schedule; each sheet closes with R-STUDY-PAPER outputs.
+  - [ ] B.2 Mid-point (01-04): week-1 M table + K cards to the group; adjust week 2 only through the rules in plan 18
+        (band, D/G/A), not ad hoc.
+
+* Phase C -- report [0/1]
+  :after: B
+  - [ ] C.1 G2-G4 tools run; 1-page Chinese PDF to the group; English fix.archive note; plan 18 Phase Z handed to
+        the owner.
+
+* Dependencies
+  - Plan 18 (method, tools B.1-B.3), plan 87 scorebook, handgrade.py, paperout.py, yqe access (plan 18 A.2).

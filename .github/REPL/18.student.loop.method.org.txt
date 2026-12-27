@@ -1,0 +1,187 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 18 student.loop.method
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey the rules in this repo's per-repo instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  This plan does not restate any rule.  R-STUDY-PAPER (marking page + new-question PDF per paper),
+  R-STUDY-MOBILE and R-STUDY-ENGLISH apply to every phase.
+
+* Execution environment
+  Multi-machine environment: ${FLEET_HOME:-$HOME/.fleet}/cluster.md.  The study lab runs on c16wsl
+  (lab/serve.py + study-lab tunnel); chat arrives through room =study= (pool yiqine).
+
+* TODO Goal [0/6]
+  :USER_VERBATIM_2026-12-27T06:02:33Z: (Feishu group, translated from Chinese) "Yesterday we put together a book on how
+    to take apart exams; its five chapters explain how papers are set, how they are marked, and how candidates should
+    prepare -- methodology.  Over the last two months in cluster, ssg_agent, askbench_eval, OA, AL and other repos we
+    ran a very successful DS climb; the B01, B02, B03 framework setup, benchmark, grader, agent and harness are exactly
+    the same shape as an exam.  The method we distilled: use logit to choose N, use cluster to make M, find K;
+    NMKDGA are general, universally applicable methods.  In the study repo we also did a lot of work collecting and
+    organising the question bank, and researched interactive question setting, item forms, multimedia.  Now we need
+    to design a practical iteration method for Erbao's actual learning; the loop is: set targeted questions -> Erbao
+    prints them and does them, uploads a photo or screenshot -> analyse and mark -> record -> set targeted questions
+    again.  Combine all these methodologies, successful experience and accumulated resources into an effective way of
+    working.  Take into account the time Erbao can give, her daily schedule, that she cannot bring the iPad to school,
+    and other real constraints.  First write a detailed, data-backed plan document; from it we then make a two-week
+    experiment, Chinese and English as the pilot, with classical prose and classical poetry as the breakthrough point,
+    to verify the feasibility and effectiveness of the method."
+  - [ ] G1 LOOP CLOSES ON PAPER: a printed sheet -> her photo -> confirmed answers -> marking page + new-question PDF
+        (R-STUDY-PAPER) -> the next sheet, with no step needing the iPad at school.  Turnaround photo -> both outputs
+        <= 2 h (measured from the Feishu message time to the reply time), and her confirm time <= 3 min per sheet.
+    :test_tool: =python3 bin/loop.py audit yanzhe_chou= -> per sheet: photo ts, confirm ts, outputs ts, PDF pages,
+      marking-page HTTP code; prints FAIL for any sheet over 2 h or without both outputs.
+  - [ ] G2 EVERY LOST POINT HAS N -> M -> K: each lost item has one DeepRCA row (N: the first wrong step, quoted from
+        her confirmed answer, plus the knowledge id and cause_class); rows aggregate into M (cause_class x knowledge
+        point, counts and points lost); each M group with >= 2 rows names one K skill card (a concrete check she can
+        run on paper, with a worked example from a real Beijing item).
+    :test_tool: =python3 bin/scorebook.py check yanzhe_chou= 0 problems AND =python3 bin/loop.py nmk yanzhe_chou= ->
+      every lost row has quote + K id; every M group with >= 2 rows has a K card; 0 orphan cards.
+  - [ ] G3 SHEETS ARE TARGETED AND SIZED BY LOGIT: each sheet is built from her per-point estimate: ~70 % of minutes on
+        points in the steep band (estimated p(correct) 0.3-0.7), ~20 % on K-card drills (D probes), >= 10 % guards
+        (points she already holds, to catch regressions); real Beijing items first (R), variants only for K drills.
+    :test_tool: =python3 bin/loop.py sheet yanzhe_chou --minutes 30 --dry-run= -> item list with band, K, time_s sum
+      <= minutes, guard share >= 10 %, 0 items she has already seen (her seen-list from scorebook + events).
+  - [ ] G4 D / G / A ROUTE EVERY MISS: a K drill she misses again (D fires twice on the same K) goes either to A
+        (augmented redo: the same K in a new context with the worked example printed beside it) or to G (graduate:
+        handed to a human -- dad for classical Chinese / poetry, owner ruling 2026-12-27T05:09Z -- with the evidence
+        list); nothing loops silently more than twice.
+    :test_tool: =python3 bin/loop.py route yanzhe_chou= -> per K: misses, D fires, A redos, G hand-offs; FAIL when a K
+      has >= 3 misses and no A/G entry.
+  - [ ] G5 THE PILOT MEASURES IT (plan 19): a two-week Chinese + English pilot with a pre-test and a parallel
+        held-out post-test; the report gives per-point change with confidence bounds, her minutes, adherence, and the
+        loop timings -- the decision to scale or change is made on those numbers, not on impressions.
+    :test_tool: =python3 bin/loop.py report yanzhe_chou --pilot 19= -> pre/post per point (Wilson 95 % bounds), paired
+      sign test over points, minutes/day, sheets done/planned, G1 timings.
+  - [ ] G6 RECORD IS DURABLE AND PRIVATE: every confirmed answer, grade and RCA row reaches the private data repo yqe
+        (never this public repo, never room posts); the lab copy and yqe agree.
+    :test_tool: =python3 bin/record.py --repo /workspace/yqe --selftest= PASS and =python3 bin/loop.py audit
+      yanzhe_chou --yqe= -> rows in data/scorebook == rows in yqe for her; 0 missing.
+
+* Context -- measured 2026-12-27T06:30Z on c16wsl (study 6e379d82)
+** The exam has the same shape as the DS climb (book "Take apart every exam", chapters 1-5)
+   | exam (book)                                   | DS climb (cluster / ssg_agent)                  | this loop                                   |
+   |-----------------------------------------------+-------------------------------------------------+---------------------------------------------|
+   | setter: fix the point, set the item, write    | benchmark: case selection, rubric               | kb items + knowledge weights + official key |
+   | the key (ch. 1)                               |                                                 |                                             |
+   | marker: key + points split + marking notes;   | grader calibrated to the reference (>= 90 %     | official key / scoring points; 2 vision     |
+   | two markers, average, escalate on a large gap | agreement); infra errors re-run, not FAIL       | reads; disagreement -> she confirms         |
+   | (ch. 2)                                       |                                                 | (lab/confirm.html) = the escalation         |
+   | candidate competes on knowledge, output,      | agent + harness                                 | Erbao on paper; cause_class separates       |
+   | speed (ch. 3)                                 |                                                 | knowledge / answer_form / time              |
+   | "rules, knowledge, ladder" (ch. 4); find the  | logit picks cases and rounds; N -> M -> K;      | sheet from the steep band; RCA -> K cards;  |
+   | points easiest to gain first (ch. 5)          | D detects, G graduates, A redoes                | D/G/A routing                               |
+** NMKDGA as used upstream (cluster .github/copilot-instructions.md R-DEEPRCAHOW, R-NMK; cluster plan 207)
+   - N = one DeepRCA per failed run (first wrong step, quoted verbatim, quote re-checked by script).
+   - M = the aggregation: N rows clustered / grouped into an itemised table; "M exists to produce K".
+   - K = symbolic skills: concrete, runnable, return facts -- never prose generalities.
+   - D = detector (a probe, not a grader); G = graduate to a stronger solver; A = augmented redo with worked examples.
+   - Logit (ssg_agent plan 277): pick cases in the steep middle of the success curve plus fixed guards; fix the
+     number of rounds before the climb; KEEP only on a significant paired gain that also holds on the guards.
+   - Measured upstream: B01 -> B02 34.3 % -> 54.0 % on 54 cases (plans 182/184); B03 it34 70.0 vs 48.5 on 120 cases.
+   Translation to one student: a "run" is one item she answered; the "agent" is Erbao; the "fix" is a K card + the
+   next sheet; a "KEEP" is a point whose held-out accuracy rose with the guards holding.
+** Resources already in this repo (counts from kb/*/items/*.jsonl, knowledge.jsonl)
+   - Chinese bank 1901 items, all Beijing 2016-2025 (bjgk 259 + Haidian/Xicheng qimo/yimo/ermo ~270 each);
+     classical-chinese 447 items (60 bjgk, 406 official key), poetry 209 (30 bjgk, 188 official); 1879 with analysis.
+   - Pilot knowledge points (kb/chinese/knowledge.jsonl weight = share of score over 10 Beijing papers; items; bjgk;
+     mean time_s):
+     | id         | point                                   | weight | items | bjgk | time_s |
+     |------------+-----------------------------------------+--------+-------+------+--------|
+     | K.4.1.1    | classical content words                 | 0.018  |    98 |   15 |    152 |
+     | K.4.1.2    | classical function words                | 0.014  |    71 |   11 |    146 |
+     | K.4.1.3    | sentence patterns / word-class shifts   | 0.001  |    15 |    3 |    158 |
+     | K.4.1.4    | understand + translate sentences        | 0.037  |   135 |   21 |    168 |
+     | K.4.1.5    | summarise meaning / author's view       | 0.037  |   162 |   21 |    207 |
+     | K.4.2.1    | poem content and emotion                | 0.034  |   185 |   28 |    203 |
+     | K.4.2.2    | imagery and mood                        | 0.006  |    57 |    5 |    213 |
+     | K.4.2.3    | poem language and technique             | 0.018  |   139 |   16 |    197 |
+     | K.4.2.4    | comparative reading of poems            | 0.011  |    55 |    8 |    238 |
+     | K.4.3.1    | recitation (dictation)                  | 0.033  |   200 |   19 |    135 |
+     Total K.4 (classical prose + poetry + recitation) = 0.235 of the Chinese paper.
+   - English bank 7236 items (Beijing 3877: reading 1125, cloze 1071, grammar-fill 510, seven-choose-five 355,
+     listening 335, writing 150); weights: K.3.3 reading 0.440, K.3.4 writing 0.179, K.2.1 vocabulary 0.105.
+   - Tools: bin/handgrade.py (scan -> per-question crops -> 2 vision reads -> confirm page -> graded rows),
+     lab/confirm.html, bin/scorebook.py (report / check / practice; cause_class), bin/paperout.py (marking page +
+     practice PDF), lab/print-bank.cjs (A4 PDFs), lab/who.js (POST /attempt events), bin/record.py (yqe).
+** The student, measured
+   - Lab events for user yanzhe_chou: 166 rows, 7 sessions, on 2 days (12-05: 113 rows, 20:48-21:44 Beijing time;
+     12-27: 53 rows, 13:14-13:32).  Feishu messages tagged u4: 76 on 5 days; Beijing hours 12-17 (57) and 20-21 (9).
+     => she works on weekends (midday/afternoon) and some evenings; no weekday daytime use (school; no iPad there).
+   - Scored sets so far: 2025 Chaoyang ermo Ming Shi Lun Q6-Q10, 11/18 (Q10 provisional); lost K.4.1.5 4 pts
+     (answer_form), K.4.1.2 3 pts (function_word).  wyw3 (5-3 classical prose, 43 questions) and a poetry set (24
+     bank items) are ingested and wait for her confirmation.
+   - hfwords flashcards 12-27: 22 cards in 106 s, 6 wrong taps.
+** Constraints that shape the design
+   - Paper first: she cannot take the iPad to school; the sheet is a printed A4 PDF; the return is a phone photo.
+   - Her minutes are the scarce resource (plan 10 G5): a weekday sheet is <= 30 min, a weekend sheet <= 60 min;
+     the exact budget and weekday schedule are an owner/student input (Phase A HITL), not assumed.
+   - Handwriting reading is NOT reliable: two vision models agree on 18/33 choice picks (55 %) on the wyw3 scan
+     (study 6e379d82), so nothing is graded until she confirms (confirm page, <= 3 min target).  Design the sheet so
+     reading is easy: an answer box per question (letters in boxes), open answers on ruled lines.
+   - Plan 14 G3 measured that targeted (generated) items did not beat retrieved real items on simulated math students
+     (+0/20).  So real Beijing items (R) are the default; generated variants only for single-skill K drills, each
+     checked by two independent solvers before printing.
+   - The private repo yqe currently refuses access (TF401019, room 2026-12-27T04:25Z): until fixed, rows stay in the
+     gitignored data/scorebook and G6 is red.
+   - Dad handles classical prose and poetry topics (owner + Erbao, Feishu 2026-12-27T05:09Z): he is the G (graduate)
+     route for a K that the loop cannot fix in two tries.
+
+* Design
+** One cycle (target: one per weekday evening, one bigger one per weekend day)
+   1. SHEET (machine, the night before): =bin/loop.py sheet= picks items: steep band 70 %, K drills 20 %, guards 10 %,
+      time_s sum <= the day's minutes; renders an A4 PDF with answer boxes, a QR/sheet id in the corner (so a photo
+      maps to its sheet without OCR of the header), no answers; the answer + explanation PDF is held back.
+   2. DO (Erbao, paper): timed; she writes the start/end time on the sheet (speed is layer 3 of the exam).
+   3. RETURN (Erbao): one photo per page into the Feishu group.
+   4. READ (machine, <= 30 min): per-question crops -> 2 vision reads -> confirm page link; agreed reads preselected.
+   5. CONFIRM (Erbao, <= 3 min): taps through the confirm page.
+   6. MARK (machine, <= 60 min): choice by key; open items by scoring points against the official answer (two
+      independent graders, a gap > 1 point goes to a third); N rows (first wrong step quoted); M update; K cards.
+   7. RETURN (machine): R-STUDY-PAPER outputs: marking page + next-question PDF (with the K cards she earned).
+   8. RECORD: rows to yqe; per-point estimate updated (Beta prior per point, shrunk to the subject mean).
+** Selection by logit (per point p)
+   - Estimate p(correct) per knowledge point from her rows (Beta(1,1) prior shrunk toward her subject mean); band
+     0.3-0.7 = steepest = most information per minute; < 0.3 = foundation first (K cards / dad); > 0.7 = guard only.
+   - Rounds are fixed in advance (plan 19: 10 sheets); a point is KEEP only on the held-out post-test, not on the
+     practice sheets she has seen.
+** N -> M -> K for a student
+   - N row: item id, her confirmed answer, key, points lost, first wrong step (quote), knowledge id, cause_class
+     (vocab / function_word / translation / comprehension / answer_form / culture / time), never a judgement of her.
+   - M: table cause_class x knowledge point with counts, points lost, example item ids.
+   - K card: one concrete check runnable on paper, e.g. "two-character fixed connective: read 'shi yi' as one word
+     (therefore) before comparing 'yi'"; "delete-test for 'zhi' between subject and predicate"; "summary answer =
+     root -> psychology -> harm, one source keyword per layer".  Each card carries one worked real Beijing item and
+     two fresh drill items (the D probes).
+** D / G / A
+   - D: a K drill on the next sheet; a miss = D fires.  Two fires on the same K -> A (redo with the worked example
+     printed beside the item) and, if it fires a third time, G (hand to dad with the N rows and the K card).
+
+* Phase A -- inputs and HITL [0/2]
+  - [ ] A.1 Ask the owner/Erbao (one Feishu message): weekday minutes and time window, weekend minutes, printer at
+        home (yes/no), preferred return (photo per page), who checks the confirm page.  Record the answers here.
+  - [ ] A.2 Restore yqe access (TF401019) or name the replacement private store; =bin/record.py --selftest= PASS.
+
+* Phase B -- tooling glue (no new service) [0/3]
+  :after: A
+  - [ ] B.1 =bin/loop.py sheet|audit|nmk|route|report= on top of scorebook.py / handgrade.py / paperout.py /
+        print-bank.cjs; the sheet PDF has answer boxes + a sheet-id QR.
+  - [ ] B.2 N rows: an agent brief (fix.archive) for the first-wrong-step quote; a script verifies each quote is a
+        substring of her confirmed answer.
+  - [ ] B.3 K cards: =data/kcards/<subject>.jsonl= (public: generic skills, no student data) with worked example id.
+
+* Phase C -- run the pilot (plan 19) [0/1]
+  :after: B
+  - [ ] C.1 Plan 19 executed; report delivered to the group.
+
+* Phase Z -- decision [0/1]
+  :after: C
+  - [ ] Z.1 Owner reads the plan 19 report and decides: scale to math/physics, change the cycle, or stop.
+
+* Dependencies
+  - Plans 10/11 (Chinese/English banks, knowledge weights), 13/14 (orders, fill modes; G3 result), 87 scorebook.
+  - cluster R-DEEPRCAHOW / R-NMK, cluster plan 207 (DGA), ssg_agent plan 277 (logit sizing).
