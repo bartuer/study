@@ -41,7 +41,7 @@ em.dot{font-style:normal;text-emphasis:dot;text-emphasis-position:under;-webkit-
 sup.dq{font-size:10px;color:#b26a00}
 @media (max-width:700px){.grp{grid-template-columns:1fr}.grp .pcol{max-height:45vh;z-index:2}}
 .qrow{display:flex;gap:10px;align-items:flex-start}.qrow>div:first-child{flex:1}.qrow .abox{flex:none;margin:0}
-.pairnote{font-size:12.5px;color:var(--mute)}.bub{display:flex;gap:7px;flex:none}.bub span{display:inline-grid;place-items:center;width:26px;height:16px;border:1.5px solid #222;border-radius:50%;font:700 10px/1 ui-monospace,monospace}.card2{border:1.5px solid #222;border-radius:8px;padding:6px 10px;margin:6px 0}.card2 .r{display:flex;gap:12px;align-items:center;margin:3px 0;font:600 12.5px ui-monospace,monospace}.anc{display:block;margin:4px 0 8px 1.2em;padding:4px 8px;border-left:3px solid #1a7f37;background:#eef8f0;font-size:13px;text-indent:0;line-height:1.5}.anc b{color:#1a7f37}.hit{background:#fff3b0}
+.pairnote{font-size:12.5px;color:var(--mute)}.bubrow{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:12.5px;color:var(--mute)}.bub{display:flex;gap:14px;flex:none}.bub span{display:inline-grid;place-items:center;width:34px;height:20px;color:var(--ink);border:1.5px solid #222;border-radius:50%;font:700 10px/1 ui-monospace,monospace}.card2{border:1.5px solid #222;border-radius:8px;padding:6px 10px;margin:6px 0}.card2 .r{display:flex;gap:12px;align-items:center;margin:3px 0;font:600 12.5px ui-monospace,monospace}.annot{position:relative;width:186mm;max-width:none}.annot .txt{width:62%}.annot .txt p{font-size:13.5px;line-height:1.75;text-indent:2em;margin:.35em 0}.annot .note{position:absolute;left:66%;width:34%;box-sizing:border-box;padding:3px 6px;border:1.5px solid #1a7f37;border-radius:6px;background:#f3fbf5;font-size:11.5px;line-height:1.45}.annot .note b{color:#1a7f37}.annot svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}.hit{background:#fff3b0;border-bottom:1.5px solid #1a7f37}.annot-wrap{overflow-x:auto}
 @media print{body{background:#fff}.card{box-shadow:none;border:1px solid #ddd;padding:6px 10px;margin:6px 0}.pb{break-before:page}
  @page{size:A4;margin:9mm}main{max-width:none;padding:0}
  .grp{display:block}.grp .pcol,.grp~.grp .qcol{break-before:page}.grp .qcol,.grp .pcol{position:static;max-height:none;overflow:visible}
@@ -154,8 +154,11 @@ def short_expl(sol, key):
 
 
 def annotated(paras, notes, L):
-    """passage paragraphs with answer callouts inserted after the anchored sentence; notes = [(pi, a, b, code, n, key, expl)]"""
-    out = []
+    """owner Feishu 2026-12-27T09:15Z: in the passage, mark the anchored sentence and draw a LINE from it to a margin note
+    "question N, answer X: why".  Text column 62 %, notes in the right margin; LEADER_JS places each note level with
+    its sentence (stacked when they collide) and draws the lines.  Fixed 186 mm width = the same layout on screen and in
+    the A4 print, so the positions computed at load hold in the PDF.  notes = [(pi, a, b, code, n, key, expl)]"""
+    out, side = [], []
     for pi, p in enumerate(paras):
         mine = sorted((n for n in notes if n[0] == pi), key=lambda n: n[1])
         h, last = [], 0
@@ -163,11 +166,26 @@ def annotated(paras, notes, L):
             e = max(sentence_end(p, b), last)
             if a < last:
                 a = last
-            h.append(E(p[last:a]) + '<span class="hit">' + E(p[a:e]) + "</span>"
-                     + f'<span class="anc"><b>{code_} {n}. {L["ans"]}{E(str(key))}</b> {E(expl)}</span>')
+            h.append(E(p[last:a]) + f'<span class="hit" data-n="{n}">' + E(p[a:e]) + "</span>")
+            side.append(f'<div class="note" data-n="{n}"><b>{L["qn"].format(n=n)} {L["ans"]}{E(str(key))}</b>'
+                        f'<span style="font:600 10px ui-monospace,monospace;color:#666"> {code_}</span><br>{E(expl)}</div>')
             last = e
         out.append("<p>" + "".join(h) + E(p[last:]) + "</p>")
-    return "".join(out)
+    return (f'<div class="annot-wrap"><div class="annot"><div class="txt">{"".join(out)}</div>{"".join(side)}'
+            '<svg></svg></div></div>')
+
+
+LEADER_JS = """<script>
+function leaders(){document.querySelectorAll('.annot').forEach(box=>{
+ const B=box.getBoundingClientRect(),svg=box.querySelector('svg');svg.innerHTML='';let low=0;
+ box.querySelectorAll('.note').forEach(nt=>{const hit=box.querySelector('.hit[data-n="'+nt.dataset.n+'"]');if(!hit)return;
+  const rs=hit.getClientRects(),r=rs[rs.length-1],y0=r.top-B.top;const top=Math.max(y0-8,low);nt.style.top=top+'px';
+  low=top+nt.offsetHeight+6;const ny=top+10,x1=r.right-B.left+2,x2=nt.offsetLeft-2;
+  svg.insertAdjacentHTML('beforeend','<circle cx="'+x1+'" cy="'+(r.bottom-B.top-2)+'" r="2.2" fill="#1a7f37"/>'+
+   '<polyline fill="none" stroke="#1a7f37" stroke-width="1.2" points="'+x1+','+(r.bottom-B.top-2)+' '+(x2-14)+','+(r.bottom-B.top-2)+' '+x2+','+ny+'"/>');});
+ box.style.minHeight=Math.max(box.querySelector('.txt').offsetHeight,low)+'px';});}
+leaders();addEventListener('load',leaders);addEventListener('resize',leaders);
+</script>"""
 
 
 def sheet_id(set_, picks):
@@ -214,7 +232,7 @@ def practice(user, set_, rows, nm, n, L):
                                       "key": it.get("answer"), "passage": it.get("passage")})
             # answer space sits beside / under its own question, so the questions sheet is the answer sheet
             qs.append(f'<div class="card"><div class="qrow"><div><h2><span class="qid">{code(q)}</span>{q}. <span class="tag">{E(nm.get(k, k))}</span></h2>'
-                      f'<div>{E(it.get("stem") or "")}</div>{ch}</div>' + (bub if ch else "") + "</div>"
+                      f'<div>{E(it.get("stem") or "")}</div>{ch}' + (f'<div class="bubrow">{L["fill"]}{bub}</div>' if ch else "") + "</div></div>"
                       + ("" if ch else '<div style="height:90px;border-bottom:1px dashed #999"></div>') + "</div>")
             sol = next((s["text"] for s in it.get("solutions") or [] if len(s.get("text") or "") > 3), "")
             if ch:
@@ -251,14 +269,14 @@ def practice(user, set_, rows, nm, n, L):
     sheetcard = (f'<div class="pb"></div><h1>{L["card"]}</h1><div class="sub">{L["card_sub"]}</div>'
                  f'<div class="card2">{"".join(card)}</div>') if card else ""
     return page(f'{set_} {L["prac"]}', "".join(h) + sheetcard + f'<div class="pb"></div><h1>{L["keys"]}</h1>'
-                + "".join(akeys) + "".join(keys)), q, manifest
+                + "".join(akeys) + "".join(keys) + LEADER_JS), q, manifest
 
 
 def to_pdf(src, dst):
     """chrome-headless-shell --print-to-pdf (no node dependency); CHROMIUM env or the playwright browser cache"""
     exe = os.environ.get("CHROMIUM") or next(iter(glob.glob(
         "/root/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell")), "")
-    subprocess.run([exe, "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={dst}",
+    subprocess.run([exe, "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=3000", f"--print-to-pdf={dst}",
                     "file://" + str(src)], check=True, capture_output=True)
 
 
