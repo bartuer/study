@@ -63,6 +63,27 @@ already use it.
 Observable: every clip a lesson / explanation page plays has `engine` starting `aliyun:` or `edge:` in
 lab/tts/index.json (check with the page's narration list before announcing the link).
 
+## R-STUDY-PAPER -- every paper photo from a student gets TWO outputs: a marking page and a new-question PDF (HARD RULE)
+
+:USER_VERBATIM_2026-12-27T05:33:49Z (Feishu, translated from Chinese): "Every output for this kind of paper snapshot
+should be a detailed marking web page: for each question, what our answer was, what the correct answer is, and the
+analysis; the other is a PDF of new questions.  Every paper Erbao inputs must produce these two outputs -- write this
+into the dev rules."
+For every paper / page photo or file a student sends (any subject), the study session that owns it delivers BOTH:
+1. A marking web page `lab/play/mark/<set>.html?u=<user>` (student data: lab/play is gitignored), one card per item:
+   her answer (CONFIRMED -- unclear handwriting goes through `lab/confirm.html` first, never assumed), the correct
+   answer with its source (official key / verified solution), right / wrong / partial score, and the analysis: the
+   relevant sentence translated, why the correct option is correct, the knowledge gap (knowledge only, never her
+   process, u4 2026-12-27T04:41Z), the kb knowledge point + method ids and the `cause_class` (bin/scorebook.py).
+   Header: set score, lost points by cause_class and by knowledge point.  Passes R-STUDY-MOBILE.
+2. A PDF of new questions targeted at the lost points (`bin/scorebook.py practice` real items first, then variants),
+   with an answer + full-explanation section at the end (relevant-sentence translations, full passage translation for
+   classical texts), sent to the chat as a file.
+Plus the scorebook rows (`data/scorebook/<user>.jsonl`, `scorebook.py check` 0 problems).  The chat reply carries the
+page link and the PDF; a reply with only text analysis does not close the task.
+Observable: for each closed study task whose input is a paper photo/file, the done post names the marking-page URL
+(HTTP 200 via the lab tunnel) and the PDF file, and `scorebook.py check <user>` prints 0 problems.
+
 ## R-STUDY-STYLE -- one look for every card page: lab/cards.css (HARD RULE)
 
 :USER_VERBATIM_2026-11-30 (translated): 00:49Z "Beautify the card; it should display well on a narrow iPhone.  Buttons

@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""R-STUDY-PAPER outputs for one student set (owner Feishu 2026-12-27T05:33Z): a marking web page and a PDF of new
+questions targeted at the lost points.
+
+  python3 bin/paperout.py <user> <set> [--n 3]
+    -> lab/play/mark/<set>.html            marking page: per item her answer, key, score, analysis, K/M, cause_class
+    -> lab/play/mark/<set>.practice.html   new-question sheet (real items for the top-lost points, passages included,
+                                           answers + explanations at the end)
+    -> lab/play/mark/<set>.practice.pdf    the sheet printed by headless Chromium (CHROMIUM env or the playwright cache)
+
+Inputs: data/scorebook/<user>.jsonl rows of <set> (optional per-row fields shown on the page: stem, analysis, key_src)
+and kb.  Outputs are student data under lab/play (gitignored).  Pure stdlib; the PDF print shells out to chrome-headless-shell.
+"""
+import collections
+import glob
+import html
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "bin"))
+import scorebook as sb  # noqa: E402
+
+OUT = ROOT / "lab/play/mark"
+E = html.escape
+CSS = """:root{--ink:#1d1d1f;--mute:#6e6e73;--bg:#f5f5f7;--ok:#1a7f37;--bad:#c62828;--part:#b26a00;--acc:#0071e3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+main{max-width:780px;margin:0 auto;padding:14px 14px 60px}h1{font-size:21px;margin:6px 0}h2{font-size:17px;margin:0 0 6px}
+.sub{color:var(--mute);font-size:14px}.card{background:#fff;border-radius:14px;padding:12px 16px;margin:12px 0;box-shadow:0 1px 3px #0001;break-inside:avoid}
+.row{display:flex;gap:12px;flex-wrap:wrap;font-size:15px}.ok{color:var(--ok)}.bad{color:var(--bad)}.part{color:var(--part)}
+.tag{display:inline-block;font-size:12.5px;color:var(--mute);border:1px solid #ddd;border-radius:999px;padding:0 8px;margin:2px 4px 0 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+.passage p{text-indent:2em;margin:.4em 0}.ex{border-left:4px solid var(--acc);padding:4px 10px;background:#f0f6ff;border-radius:6px;font-size:15px;white-space:pre-wrap}
+@media print{body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}.pb{break-before:page}}"""
+MARK = {"ok": "\u2713 \u6b63\u786e", "part": "\u25d0 \u90e8\u5206\u5f97\u5206", "bad": "\u2717 \u9519\u8bef"}
+
+
+def page(title, body):
+    return ('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" '
+            f'content="width=device-width, initial-scale=1"><title>{E(title)}</title><style>{CSS}</style><main>{body}</main></html>')
+
+
+def items_by_id(subject):
+    return {r["id"]: r for f in glob.glob(str(sb.KB / subject / "items/*.jsonl")) for r in sb.jl(f)}
+
+
+def passages(subject):
+    return {r["id"]: r for r in sb.jl(sb.KB / subject / "passages.jsonl")}
+
+
+def lost_by(rows):
+    byc, byk = collections.Counter(), collections.Counter()
+    for r in rows:
+        if r["score"] < r["max"]:
+            byc[r.get("cause_class", "unclassified")] += r["max"] - r["score"]
+            for k in r["knowledge"]:
+                byk[k] += (r["max"] - r["score"]) / len(r["knowledge"])
+    return byc, byk
+
+
+def marking(set_, rows, nm, L):
+    got, mx = sum(r["score"] for r in rows), sum(r["max"] for r in rows)
+    byc, byk = lost_by(rows)
+    h = [f'<h1>{E(set_)} {L["mark"]}</h1><div class="sub">{E(rows[0].get("source", ""))}</div>',
+         f'<div class="card"><h2>{L["score"]} {got:g} / {mx:g}</h2><table><tr><th>{L["cls"]}</th><th>{L["lost"]}</th></tr>']
+    h += [f"<tr><td>{E(c)}<br><span class=sub>{E(sb.CLASSES.get(c, ''))}</span></td><td>{v:g}</td></tr>" for c, v in byc.most_common()]
+    h.append(f'</table><table><tr><th>{L["kp"]}</th><th>{L["lost"]}</th></tr>')
+    h += [f"<tr><td>{E(nm.get(k, k))}<br><span class=sub>{E(k)}</span></td><td>{v:g}</td></tr>" for k, v in byk.most_common()]
+    h.append("</table></div>")
+    for r in rows:
+        cls = "ok" if r["score"] >= r["max"] else ("part" if r["score"] > 0 else "bad")
+        tags = "".join(f'<span class="tag">{E(nm.get(x, x))}</span>' for x in r["knowledge"] + r.get("methods", []))
+        h.append(f'<div class="card"><h2>{E(r["item"])} <span class="{cls}">{MARK[cls]}</span> {r["score"]:g}/{r["max"]:g}</h2>'
+                 + (f'<div>{E(r["stem"])}</div>' if r.get("stem") else "")
+                 + f'<div class="row"><div>{L["yours"]}<b>{E(str(r.get("picked", "-")))}</b></div>'
+                 + f'<div>{L["key"]}<b>{E(str(r.get("key", "-")))}</b></div></div>'
+                 + (f'<div class="ex">{E(r["analysis"])}</div>' if r.get("analysis") else "")
+                 + (f'<div class="sub">{L["cause"]}{E(r.get("cause_class", ""))}: {E(r.get("cause", ""))}</div>' if cls != "ok" else "")
+                 + f"<div>{tags}</div></div>")
+    return page(f'{set_} {L["mark"]}', "".join(h))
+
+
+def practice(user, set_, rows, nm, n, L):
+    sub = sb.subject(rows[0]["knowledge"][0])
+    its, ps = items_by_id(sub), passages(sub)
+    _, lost = lost_by(sb.jl(sb.SB / f"{user}.jsonl"))
+    picks = [(k, i) for k, _ in lost.most_common(3) for i in sb.similar(sub, k, n)]
+    h = [f'<h1>{L["prac"]}{E(set_)}</h1><div class="sub">{L["prac_sub"]}</div>']
+    keys, seen_p = [], set()
+    for q, (k, i) in enumerate(picks, 1):
+        it = its[i]
+        pid = it.get("passage")
+        if pid and pid not in seen_p and pid in ps:
+            seen_p.add(pid)
+            p = ps[pid]
+            h.append(f'<div class="card passage"><h2>{L["read"]}{E(p.get("title") or "")} ({E(i.split(".")[2])} {L["bj"]})</h2>'
+                     + "".join(f"<p>{E(x)}</p>" for x in p["text"].split("\n") if x.strip()) + "</div>")
+        ch = "".join(f"<div>{E(c)}</div>" for c in (it.get("choices") or []))
+        h.append(f'<div class="card"><h2>{q}. <span class="tag">{E(nm.get(k, k))}</span></h2><div>{E(it.get("stem") or "")}</div>{ch}'
+                 + ("" if ch else '<div style="height:110px"></div>') + "</div>")
+        sol = next((s["text"] for s in it.get("solutions") or [] if len(s.get("text") or "") > 3), "")
+        keys.append(f'<div class="card"><h2>{q}. {L["ans"]}{E(str(it.get("answer")))}</h2><div class="sub">{E(i)}</div>'
+                    f'<div class="ex">{E(sol)}</div></div>')
+    return page(f'{set_} {L["prac"]}', "".join(h) + f'<div class="pb"></div><h1>{L["keys"]}</h1>' + "".join(keys)), len(picks)
+
+
+def to_pdf(src, dst):
+    """chrome-headless-shell --print-to-pdf (no node dependency); CHROMIUM env or the playwright browser cache"""
+    exe = os.environ.get("CHROMIUM") or next(iter(glob.glob(
+        "/root/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell")), "")
+    subprocess.run([exe, "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={dst}",
+                    "file://" + str(src)], check=True, capture_output=True)
+
+
+def labels():
+    """user-facing Chinese strings (allowed in data, R-STUDY-ENGLISH): data/paperout.zh.json"""
+    return json.loads((ROOT / "data/paperout.zh.json").read_text(encoding="utf-8"))
+
+
+def main(user, set_, n=3):
+    rows = [r for r in sb.jl(sb.SB / f"{user}.jsonl") if r["set"] == set_]
+    if not rows:
+        print(f"no rows for {user} {set_}")
+        return 1
+    L = labels()
+    nm = sb.names(sb.subject(rows[0]["knowledge"][0]))
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / f"{set_}.html").write_text(marking(set_, rows, nm, L), encoding="utf-8")
+    sheet, q = practice(user, set_, rows, nm, n, L)
+    (OUT / f"{set_}.practice.html").write_text(sheet, encoding="utf-8")
+    to_pdf(OUT / f"{set_}.practice.html", OUT / f"{set_}.practice.pdf")
+    print(json.dumps({"marking": f"lab/play/mark/{set_}.html", "pdf": f"lab/play/mark/{set_}.practice.pdf",
+                      "items": len(rows), "new_questions": q}))
+    return 0
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    sys.exit(main(a[0], a[1], int(a[a.index("--n") + 1]) if "--n" in a else 3))
