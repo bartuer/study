@@ -131,6 +131,19 @@ def push(repo, paths, msg, tries=5):
     return rc or 1
 
 
+def ids_in(path):
+    """ids already in a jsonl file (empty set if none)"""
+    out = set()
+    if os.path.exists(path):
+        for ln in open(path, encoding="utf-8"):
+            if '"id"' in ln:
+                try:
+                    out.add(json.loads(ln)["id"])
+                except (ValueError, KeyError, TypeError):
+                    pass
+    return out
+
+
 def record(lines, repo=REPO, msg=None):
     """Validate + append + push.  Returns (written, rejected[(n, err)], push_rc)."""
     good, bad = [], []
@@ -142,14 +155,22 @@ def record(lines, repo=REPO, msg=None):
         except json.JSONDecodeError as e:
             rec, err = None, f"bad JSON: {e.msg}"
         (bad.append((n, err)) if err else good.append(rec))
-    paths = set()
+    paths, seen = set(), {}
     for rec in good:
         rel = (f"events/{rec['user']}/{rec['ts'][:7]}.jsonl" if rec.get("kind") == "event"
                else f"attempts/{rec['student']}/{rec['ts'][:7]}.jsonl")
-        os.makedirs(os.path.join(repo, os.path.dirname(rel)), exist_ok=True)
-        with open(os.path.join(repo, rel), "a", encoding="utf-8") as f:
+        full = os.path.join(repo, rel)
+        # MEASURED 2026-12-27: while the remote was unreachable (ADO repo disabled 12-01) every hourly sync re-appended
+        # the same unsynced rows (push failed -> .synced never written): yanzhe_chou 58375 lines / 166 ids, the repo
+        # history grew to 3.1 GB.  Append a row only if its id is not already in the target file.
+        if full not in seen:
+            seen[full] = ids_in(full)
+        if rec["id"] in seen[full]:
+            continue
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")) + "\n")
-        paths.add(rel)
+        seen[full].add(rec["id"]); paths.add(rel)
     rc = 0
     if paths:
         srcs = ",".join(sorted({r.get("source") or r.get("kind", "?") for r in good}))
