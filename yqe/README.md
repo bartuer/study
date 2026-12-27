@@ -9,7 +9,7 @@ import came from the deduplicated copy (each jsonl deduplicated by id; test user
 | `events/<user>/<yyyy-mm>.jsonl`       | one card/page event per line (lab/who.js -> bin/attempts.py sync)       |
 | `attempts/<student>/<yyyy-mm>.jsonl`  | one attempt line per question answered (append only; schema in plan 01) |
 | `graded/<attempt_id>.json`            | grader output for agentic grading (PDF photos)                          |
-| `raw/<student>/<yyyy-mm>/<sha>.<ext>` | photos, PDFs, audio -- git-lfs (see .gitattributes)                     |
+| `raw/<student>/<yyyy-mm>/<sha>.<ext>` | photos, PDFs, audio -- plain git, < 100 MB each                     |
 
 `bin/record.py` writes here (default `YQE_REPO` = this directory), appends a row only once per id, commits only its
 own paths and pushes study `main`.  Test users (names starting with `_`) are ignored by `.gitignore`.
