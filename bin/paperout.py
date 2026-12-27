@@ -33,7 +33,7 @@ main{max-width:780px;margin:0 auto;padding:14px 14px 60px}h1{font-size:21px;marg
 .row{display:flex;gap:12px;flex-wrap:wrap;font-size:15px}.ok{color:var(--ok)}.bad{color:var(--bad)}.part{color:var(--part)}
 .tag{display:inline-block;font-size:12.5px;color:var(--mute);border:1px solid #ddd;border-radius:999px;padding:0 8px;margin:2px 4px 0 0}
 table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
-.passage p{text-indent:2em;margin:.4em 0}.step{font-weight:700;margin:14px 0 4px;color:var(--acc)}.abox{width:64px;height:40px;border:2px solid #333;border-radius:6px;margin:6px 0}.ex{border-left:4px solid var(--acc);padding:4px 10px;background:#f0f6ff;border-radius:6px;font-size:15px;white-space:pre-wrap}
+.passage p{text-indent:2em;margin:.4em 0}.step{font-weight:700;margin:14px 0 4px;color:var(--acc)}.qid{font:700 15px/1 ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#000;padding:2px 0;margin-right:10px;letter-spacing:1px}.sheethead{display:flex;justify-content:space-between;font:600 13px ui-monospace,Menlo,monospace;color:#333;border-bottom:1px solid #999;padding:2px 0;margin-bottom:6px}.abox{width:64px;height:40px;border:2px solid #333;border-radius:6px;margin:6px 0}.ex{border-left:4px solid var(--acc);padding:4px 10px;background:#f0f6ff;border-radius:6px;font-size:15px;white-space:pre-wrap}
 @media print{body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}.pb{break-before:page}}"""
 MARK = {"ok": "\u2713 \u6b63\u786e", "part": "\u25d0 \u90e8\u5206\u5f97\u5206", "bad": "\u2717 \u9519\u8bef"}
 
@@ -84,12 +84,28 @@ def marking(set_, rows, nm, L):
     return page(f'{set_} {L["mark"]}', "".join(h))
 
 
+def sheet_id(set_, picks):
+    """short printable sheet id: YYMMDD-NNNN (date + 4 digits from the set and its item list); digits only, because
+    letters in a photographed code were misread (MEASURED 12-27: tesseract read 'DC5D' as 'pcsp' / 'Dc5D')"""
+    import hashlib
+    from datetime import datetime, timezone
+    h = hashlib.sha1((set_ + "|" + ",".join(i for _, i in picks)).encode()).hexdigest()
+    return datetime.now(timezone.utc).strftime("%y%m%d") + "-" + f"{int(h, 16) % 10000:04d}"
+
+
 def practice(user, set_, rows, nm, n, L):
     sub = sb.subject(rows[0]["knowledge"][0])
     its, ps = items_by_id(sub), passages(sub)
     _, lost = lost_by(sb.jl(sb.SB / f"{user}.jsonl"))
     picks = [(k, i) for k, _ in lost.most_common(3) for i in sb.similar(sub, k, n)]
-    h = [f'<h1>{L["prac"]}{E(set_)}</h1><div class="sub">{L["prac_sub"]}</div>']
+    # R-STUDY-QCODE (owner Feishu 2026-12-27T08:49Z): every printed question carries a code SHEET-NN (sheet id + number)
+    # beside the question and its answer box, so a photo of the done sheet maps back to the bank item without guessing;
+    # the code -> item map is written next to the sheet (<set>.practice.manifest.json) and read by `paperout.py lookup`.
+    sid = sheet_id(set_, picks)
+    code = lambda q: f"{sid}-{q:02d}"
+    manifest = {"sheet": sid, "set": set_, "user": user, "items": []}
+    h = [f'<div class="sheethead"><span>{L["sheet"]} {sid}</span><span>{E(user)}</span></div>'
+         f'<h1>{L["prac"]}{E(set_)}</h1><div class="sub">{L["prac_sub"]} {L["code_hint"]}</div>']
     # R-STUDY-QFIRST (owner Feishu 2026-12-27T08:20Z): reading items are laid out QUESTIONS -> PASSAGE -> ANSWER SPACE,
     # so she reads the questions first and then reads the text with them in mind.  Items sharing a passage form one
     # group (in first-pick order); answers + explanations stay at the end of the sheet.
@@ -106,10 +122,12 @@ def practice(user, set_, rows, nm, n, L):
             q += 1
             it = its[i]
             ch = "".join(f"<div>{E(c)}</div>" for c in (it.get("choices") or []))
-            qs.append(f'<div class="card"><h2>{q}. <span class="tag">{E(nm.get(k, k))}</span></h2><div>{E(it.get("stem") or "")}</div>{ch}</div>')
-            boxes.append(f'<div class="card"><h2>{q}. {L["your_ans"]}</h2>' + ('<div class="abox"></div>' if ch else '<div style="height:110px"></div>') + "</div>")
+            manifest["items"].append({"code": code(q), "n": q, "item": i, "knowledge": k, "kind": "choice" if it.get("choices") else "open",
+                                      "key": it.get("answer"), "passage": it.get("passage")})
+            qs.append(f'<div class="card"><h2><span class="qid">{code(q)}</span>{q}. <span class="tag">{E(nm.get(k, k))}</span></h2><div>{E(it.get("stem") or "")}</div>{ch}</div>')
+            boxes.append(f'<div class="card"><h2><span class="qid">{code(q)}</span>{q}. {L["your_ans"]}</h2>' + ('<div class="abox"></div>' if ch else '<div style="height:110px"></div>') + "</div>")
             sol = next((s["text"] for s in it.get("solutions") or [] if len(s.get("text") or "") > 3), "")
-            keys.append(f'<div class="card"><h2>{q}. {L["ans"]}{E(str(it.get("answer")))}</h2><div class="sub">{E(i)}</div>'
+            keys.append(f'<div class="card"><h2><span class="qid">{code(q)}</span>{q}. {L["ans"]}{E(str(it.get("answer")))}</h2><div class="sub">{E(i)}</div>'
                         f'<div class="ex">{E(sol)}</div></div>')
         h.append(f'<div class="step">{L["step_q"]}</div>' + "".join(qs))
         if g in ps:
@@ -118,7 +136,7 @@ def practice(user, set_, rows, nm, n, L):
                      f'<div class="card passage"><h2>{L["read"]}{E(p.get("title") or "")} ({E(i0.split(".")[2])} {L["bj"]})</h2>'
                      + "".join(f"<p>{E(x)}</p>" for x in p["text"].split("\n") if x.strip()) + "</div>")
         h.append(f'<div class="step">{L["step_ans"]}</div>' + "".join(boxes))
-    return page(f'{set_} {L["prac"]}', "".join(h) + f'<div class="pb"></div><h1>{L["keys"]}</h1>' + "".join(keys)), q
+    return page(f'{set_} {L["prac"]}', "".join(h) + f'<div class="pb"></div><h1>{L["keys"]}</h1>' + "".join(keys)), q, manifest
 
 
 def to_pdf(src, dst):
@@ -143,14 +161,31 @@ def main(user, set_, n=3):
     nm = sb.names(sb.subject(rows[0]["knowledge"][0]))
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{set_}.html").write_text(marking(set_, rows, nm, L), encoding="utf-8")
-    sheet, q = practice(user, set_, rows, nm, n, L)
+    sheet, q, manifest = practice(user, set_, rows, nm, n, L)
     (OUT / f"{set_}.practice.html").write_text(sheet, encoding="utf-8")
+    (OUT / f"{set_}.practice.manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     to_pdf(OUT / f"{set_}.practice.html", OUT / f"{set_}.practice.pdf")
     print(json.dumps({"marking": f"lab/play/mark/{set_}.html", "pdf": f"lab/play/mark/{set_}.practice.pdf",
-                      "items": len(rows), "new_questions": q}))
+                      "sheet": manifest["sheet"], "items": len(rows), "new_questions": q}))
     return 0
+
+
+def lookup(codes):
+    """question code(s) (or a sheet id) -> bank item rows from every practice manifest under lab/play/mark"""
+    rows = [dict(it, sheet=m["sheet"], set=m["set"], user=m["user"])
+            for f in sorted(OUT.glob("*.practice.manifest.json")) for m in [json.loads(f.read_text(encoding="utf-8"))]
+            for it in m["items"]]
+    hit = 0
+    for c in codes:
+        c = c.strip().upper()
+        for r in rows:
+            if r["code"] == c or r["sheet"] == c:
+                print(json.dumps(r, ensure_ascii=False)); hit += 1
+    return 0 if hit else 1
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a and a[0] == "lookup":
+        sys.exit(lookup(a[1:]))
     sys.exit(main(a[0], a[1], int(a[a.index("--n") + 1]) if "--n" in a else 3))

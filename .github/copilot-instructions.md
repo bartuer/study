@@ -101,6 +101,16 @@ and explanations come after all groups (or after the answer is given, on an inte
 Observable: `bin/paperout.py` practice sheets print the step headers in that order per group; a new generator or
 page that shows a passage above its questions fails review.
 
+## R-STUDY-QCODE -- every printed question carries a code (HARD RULE)
+
+:USER_VERBATIM_2026-12-27T08:49:33Z (Feishu, translated from Chinese): "And for the papers we set, can every question have
+a number, so that when we print them out, do them and upload them, you know which question it is."
+Every sheet we print for a student gives each question a code `<sheet>-<NN>` (sheet id `YYMMDD-NNNN`, digits only),
+printed beside the question AND beside its answer space, and the sheet id in the page header.  The code -> bank item map
+is saved with the sheet (`lab/play/mark/<set>.practice.manifest.json`); `python3 bin/paperout.py lookup CODE|SHEET`
+returns the item, its key and knowledge point.  A returned photo is matched by the printed code (printed text, OCR-
+safe), never by guessing from the stem.
+
 ## R-STUDY-STYLE -- one look for every card page: lab/cards.css (HARD RULE)
 
 :USER_VERBATIM_2026-11-30 (translated): 00:49Z "Beautify the card; it should display well on a narrow iPhone.  Buttons

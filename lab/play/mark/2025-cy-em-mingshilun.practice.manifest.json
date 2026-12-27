@@ -1,0 +1,88 @@
+{
+ "sheet": "261227-5252",
+ "set": "2025-cy-em-mingshilun",
+ "user": "yanzhe_chou",
+ "items": [
+  {
+   "code": "261227-5252-01",
+   "n": 1,
+   "item": "chinese.bjgk.2025.q9",
+   "knowledge": "chinese.K.4.1.5",
+   "kind": "choice",
+   "key": "B",
+   "passage": "chinese.bjgk.2025.p2"
+  },
+  {
+   "code": "261227-5252-02",
+   "n": 2,
+   "item": "chinese.bjgk.2025.q10",
+   "knowledge": "chinese.K.4.1.5",
+   "kind": "open",
+   "key": "①识士不能只看服饰、举止、辞令等外在表现，应透过表象考察其内在品德与修养。②识士要全面，不能以一方面的长处掩盖其他方面的不足；真正的士应当质朴谨慎、不自满足，郑重对待取舍。③识士应依据事实和情理，做到信其可信、不信其不可信，不能因一时的表现便全盘肯定或否定一个人。④识人者应戒除愚昧和刚愎自用，警惕逢迎谄媚，尊重并任用贤者。",
+   "passage": "chinese.bjgk.2025.p2"
+  },
+  {
+   "code": "261227-5252-03",
+   "n": 3,
+   "item": "chinese.bjgk.2025.q8",
+   "knowledge": "chinese.K.4.1.4",
+   "kind": "choice",
+   "key": "A",
+   "passage": "chinese.bjgk.2025.p2"
+  },
+  {
+   "code": "261227-5252-04",
+   "n": 4,
+   "item": "chinese.bjgk.2025.q7",
+   "knowledge": "chinese.K.4.1.2",
+   "kind": "choice",
+   "key": "B",
+   "passage": "chinese.bjgk.2025.p2"
+  },
+  {
+   "code": "261227-5252-05",
+   "n": 5,
+   "item": "chinese.bjgk.2024.q9",
+   "knowledge": "chinese.K.4.1.5",
+   "kind": "choice",
+   "key": "C",
+   "passage": "chinese.bjgk.2024.p2"
+  },
+  {
+   "code": "261227-5252-06",
+   "n": 6,
+   "item": "chinese.bjgk.2024.q8",
+   "knowledge": "chinese.K.4.1.4",
+   "kind": "choice",
+   "key": "D",
+   "passage": "chinese.bjgk.2024.p2"
+  },
+  {
+   "code": "261227-5252-07",
+   "n": 7,
+   "item": "chinese.bjgk.2024.q7",
+   "knowledge": "chinese.K.4.1.2",
+   "kind": "choice",
+   "key": "D",
+   "passage": "chinese.bjgk.2024.p2"
+  },
+  {
+   "code": "261227-5252-08",
+   "n": 8,
+   "item": "chinese.bjgk.2023.q8",
+   "knowledge": "chinese.K.4.1.4",
+   "kind": "choice",
+   "key": "B",
+   "passage": "chinese.bjgk.2023.p2"
+  },
+  {
+   "code": "261227-5252-09",
+   "n": 9,
+   "item": "chinese.bjgk.2023.q7",
+   "knowledge": "chinese.K.4.1.2",
+   "kind": "choice",
+   "key": "C",
+   "passage": "chinese.bjgk.2023.p2"
+  }
+ ]
+}
