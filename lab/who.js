@@ -14,8 +14,10 @@
   const rid = () => (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)).toUpperCase();
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
   const q = new URLSearchParams(location.search).get("u");
+  const ALIAS = { ["yanzhe" + "_chou"]: "YZ" };   // owner 2026-12-27T10:50Z: alias instead of the real name (bin/record.py ALIAS)
   let user = q && SAFE.test(q) ? q : ls("who.user");
-  if (q && SAFE.test(q)) ls("who.user", q);
+  if (ALIAS[user]) user = ALIAS[user];
+  if (user && (q && SAFE.test(q) || ls("who.user") !== user)) ls("who.user", user);
   let device = ls("who.device"); if (!device) { device = "D" + rid(); ls("who.device", device); }
   const session = "S" + rid(), page = location.pathname.replace(/^.*\/lab\//, "");
   let queue = [], seq = 0;

@@ -19,21 +19,21 @@
     feasibility and effectiveness of this method."  (Full quote in plan 18 Goal.)
   - [ ] G1 FEASIBLE: >= 8 of the 10 planned sheets come back (photo + confirm); median photo -> both outputs <= 2 h;
         median confirm <= 3 min; her total minutes within the agreed budget (plan 18 A.1) +- 20 %.
-    :test_tool: =python3 bin/loop.py audit yanzhe_chou --from 2026-12-28 --to 2027-01-10= -> sheets planned/returned,
+    :test_tool: =python3 bin/loop.py audit YZ --from 2026-12-28 --to 2027-01-10= -> sheets planned/returned,
       median turnaround, median confirm, minutes per day.
   - [ ] G2 EFFECTIVE ON THE TARGET: on the held-out post-test, her score on the pilot points (K.4.1.x classical prose
         + K.4.2.x poetry) rises vs the pre-test by more than on the control points (English reading, not practised
         beyond reading the marking page), measured as points-weighted % with Wilson 95 % bounds; and >= 60 % of the
         targeted points improve (sign test over points, reported with its p-value -- n is small, so this is a signal,
         not a proof).
-    :test_tool: =python3 bin/loop.py report yanzhe_chou --pilot 19= -> table pre/post per point and per arm, delta,
+    :test_tool: =python3 bin/loop.py report YZ --pilot 19= -> table pre/post per point and per arm, delta,
       bounds, sign-test p.
   - [ ] G3 NO REGRESSION: guard items (points she held at pre-test, p >= 0.7) stay >= their pre-test level minus one
         item.
     :test_tool: same report, guard rows.
   - [ ] G4 THE RCA EXPLAINS: every lost point in the 10 sheets has an N row; M at the end shows which cause classes
         shrank between week 1 and week 2 (counts per class per week); each K card used reports its D fire rate.
-    :test_tool: =python3 bin/loop.py nmk yanzhe_chou --by-week= -> class x week counts; K card fire rates.
+    :test_tool: =python3 bin/loop.py nmk YZ --by-week= -> class x week counts; K card fire rates.
   - [ ] G5 REPORT DELIVERED: a 1-page Chinese report to the Feishu group (PDF) + the English fix.archive note: what
         worked, what did not, numbers, and the recommendation for the owner's Phase Z decision in plan 18.
     :test_tool: the fix.archive note exists, cites the report message id, and every number in it is re-printed by the

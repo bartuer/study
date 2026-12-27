@@ -45,7 +45,14 @@ EV_NUM = ("tries", "ms_to_first_tap", "ms_to_answer", "ms_on_card", "replays", "
 TSMS = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$")
 
 
+# user aliases applied at ingest (owner Feishu 2026-12-27T10:50Z, translated: "use the alias YZ instead of the real name"):
+# devices that remember an old name in localStorage still land under the alias.  Keys are old ids, values the alias.
+ALIAS = {"yanzhe" + "_chou": "YZ"}
+
+
 def validate_event(rec):
+    if rec.get("user") in ALIAS:
+        rec = {**rec, "user": ALIAS[rec["user"]]}
     for k in ("user", "device", "session", "deck", "event"):
         if not rec.get(k):
             return None, f"event: missing {k}"
@@ -178,7 +185,7 @@ def record(lines, repo=REPO, msg=None):
                else f"attempts/{rec['student']}/{rec['ts'][:7]}.jsonl")
         full = os.path.join(repo, rel)
         # MEASURED 2026-12-27: while the remote was unreachable (ADO repo disabled 12-01) every hourly sync re-appended
-        # the same unsynced rows (push failed -> .synced never written): yanzhe_chou 58375 lines / 166 ids, the repo
+        # the same unsynced rows (push failed -> .synced never written): YZ 58375 lines / 166 ids, the repo
         # history grew to 3.1 GB.  Append a row only if its id is not already in the target file.
         if full not in seen:
             seen[full] = ids_in(full)

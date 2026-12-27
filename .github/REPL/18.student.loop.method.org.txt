@@ -33,34 +33,34 @@
   - [ ] G1 LOOP CLOSES ON PAPER: a printed sheet -> her photo -> confirmed answers -> marking page + new-question PDF
         (R-STUDY-PAPER) -> the next sheet, with no step needing the iPad at school.  Turnaround photo -> both outputs
         <= 2 h (measured from the Feishu message time to the reply time), and her confirm time <= 3 min per sheet.
-    :test_tool: =python3 bin/loop.py audit yanzhe_chou= -> per sheet: photo ts, confirm ts, outputs ts, PDF pages,
+    :test_tool: =python3 bin/loop.py audit YZ= -> per sheet: photo ts, confirm ts, outputs ts, PDF pages,
       marking-page HTTP code; prints FAIL for any sheet over 2 h or without both outputs.
   - [ ] G2 EVERY LOST POINT HAS N -> M -> K: each lost item has one DeepRCA row (N: the first wrong step, quoted from
         her confirmed answer, plus the knowledge id and cause_class); rows aggregate into M (cause_class x knowledge
         point, counts and points lost); each M group with >= 2 rows names one K skill card (a concrete check she can
         run on paper, with a worked example from a real Beijing item).
-    :test_tool: =python3 bin/scorebook.py check yanzhe_chou= 0 problems AND =python3 bin/loop.py nmk yanzhe_chou= ->
+    :test_tool: =python3 bin/scorebook.py check YZ= 0 problems AND =python3 bin/loop.py nmk YZ= ->
       every lost row has quote + K id; every M group with >= 2 rows has a K card; 0 orphan cards.
   - [ ] G3 SHEETS ARE TARGETED AND SIZED BY LOGIT: each sheet is built from her per-point estimate: ~70 % of minutes on
         points in the steep band (estimated p(correct) 0.3-0.7), ~20 % on K-card drills (D probes), >= 10 % guards
         (points she already holds, to catch regressions); real Beijing items first (R), variants only for K drills.
-    :test_tool: =python3 bin/loop.py sheet yanzhe_chou --minutes 30 --dry-run= -> item list with band, K, time_s sum
+    :test_tool: =python3 bin/loop.py sheet YZ --minutes 30 --dry-run= -> item list with band, K, time_s sum
       <= minutes, guard share >= 10 %, 0 items she has already seen (her seen-list from scorebook + events).
   - [ ] G4 D / G / A ROUTE EVERY MISS: a K drill she misses again (D fires twice on the same K) goes either to A
         (augmented redo: the same K in a new context with the worked example printed beside it) or to G (graduate:
         handed to a human -- dad for classical Chinese / poetry, owner ruling 2026-12-27T05:09Z -- with the evidence
         list); nothing loops silently more than twice.
-    :test_tool: =python3 bin/loop.py route yanzhe_chou= -> per K: misses, D fires, A redos, G hand-offs; FAIL when a K
+    :test_tool: =python3 bin/loop.py route YZ= -> per K: misses, D fires, A redos, G hand-offs; FAIL when a K
       has >= 3 misses and no A/G entry.
   - [ ] G5 THE PILOT MEASURES IT (plan 19): a two-week Chinese + English pilot with a pre-test and a parallel
         held-out post-test; the report gives per-point change with confidence bounds, her minutes, adherence, and the
         loop timings -- the decision to scale or change is made on those numbers, not on impressions.
-    :test_tool: =python3 bin/loop.py report yanzhe_chou --pilot 19= -> pre/post per point (Wilson 95 % bounds), paired
+    :test_tool: =python3 bin/loop.py report YZ --pilot 19= -> pre/post per point (Wilson 95 % bounds), paired
       sign test over points, minutes/day, sheets done/planned, G1 timings.
   - [ ] G6 RECORD IS DURABLE AND PRIVATE: every confirmed answer, grade and RCA row reaches the private data repo yqe
         (never this public repo, never room posts); the lab copy and yqe agree.
     :test_tool: =python3 bin/record.py --repo /workspace/yqe --selftest= PASS and =python3 bin/loop.py audit
-      yanzhe_chou --yqe= -> rows in data/scorebook == rows in yqe for her; 0 missing.
+      YZ --yqe= -> rows in data/scorebook == rows in yqe for her; 0 missing.
 
 * Context -- measured 2026-12-27T06:30Z on c16wsl (study 6e379d82)
 ** The exam has the same shape as the DS climb (book "Take apart every exam", chapters 1-5)
@@ -109,7 +109,7 @@
      lab/confirm.html, bin/scorebook.py (report / check / practice; cause_class), bin/paperout.py (marking page +
      practice PDF), lab/print-bank.cjs (A4 PDFs), lab/who.js (POST /attempt events), bin/record.py (yqe).
 ** The student, measured
-   - Lab events for user yanzhe_chou: 166 rows, 7 sessions, on 2 days (12-05: 113 rows, 20:48-21:44 Beijing time;
+   - Lab events for user YZ: 166 rows, 7 sessions, on 2 days (12-05: 113 rows, 20:48-21:44 Beijing time;
      12-27: 53 rows, 13:14-13:32).  Feishu messages tagged u4: 76 on 5 days; Beijing hours 12-17 (57) and 20-21 (9).
      => she works on weekends (midday/afternoon) and some evenings; no weekday daytime use (school; no iPad there).
    - Scored sets so far: 2025 Chaoyang ermo Ming Shi Lun Q6-Q10, 11/18 (Q10 provisional); lost K.4.1.5 4 pts
