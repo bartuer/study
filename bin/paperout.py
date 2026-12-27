@@ -33,7 +33,7 @@ main{max-width:780px;margin:0 auto;padding:14px 14px 60px}h1{font-size:21px;marg
 .row{display:flex;gap:12px;flex-wrap:wrap;font-size:15px}.ok{color:var(--ok)}.bad{color:var(--bad)}.part{color:var(--part)}
 .tag{display:inline-block;font-size:12.5px;color:var(--mute);border:1px solid #ddd;border-radius:999px;padding:0 8px;margin:2px 4px 0 0}
 table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
-.passage p{text-indent:2em;margin:.4em 0}.ex{border-left:4px solid var(--acc);padding:4px 10px;background:#f0f6ff;border-radius:6px;font-size:15px;white-space:pre-wrap}
+.passage p{text-indent:2em;margin:.4em 0}.step{font-weight:700;margin:14px 0 4px;color:var(--acc)}.abox{width:64px;height:40px;border:2px solid #333;border-radius:6px;margin:6px 0}.ex{border-left:4px solid var(--acc);padding:4px 10px;background:#f0f6ff;border-radius:6px;font-size:15px;white-space:pre-wrap}
 @media print{body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}.pb{break-before:page}}"""
 MARK = {"ok": "\u2713 \u6b63\u786e", "part": "\u25d0 \u90e8\u5206\u5f97\u5206", "bad": "\u2717 \u9519\u8bef"}
 
@@ -77,6 +77,7 @@ def marking(set_, rows, nm, L):
                  + (f'<div>{E(r["stem"])}</div>' if r.get("stem") else "")
                  + f'<div class="row"><div>{L["yours"]}<b>{E(str(r.get("picked", "-")))}</b></div>'
                  + f'<div>{L["key"]}<b>{E(str(r.get("key", "-")))}</b></div></div>'
+                 + (f'<div class="sub">{E(r["read"])}</div>' if r.get("read") else "")
                  + (f'<div class="ex">{E(r["analysis"])}</div>' if r.get("analysis") else "")
                  + (f'<div class="sub">{L["cause"]}{E(r.get("cause_class", ""))}: {E(r.get("cause", ""))}</div>' if cls != "ok" else "")
                  + f"<div>{tags}</div></div>")
@@ -89,22 +90,35 @@ def practice(user, set_, rows, nm, n, L):
     _, lost = lost_by(sb.jl(sb.SB / f"{user}.jsonl"))
     picks = [(k, i) for k, _ in lost.most_common(3) for i in sb.similar(sub, k, n)]
     h = [f'<h1>{L["prac"]}{E(set_)}</h1><div class="sub">{L["prac_sub"]}</div>']
-    keys, seen_p = [], set()
-    for q, (k, i) in enumerate(picks, 1):
-        it = its[i]
-        pid = it.get("passage")
-        if pid and pid not in seen_p and pid in ps:
-            seen_p.add(pid)
-            p = ps[pid]
-            h.append(f'<div class="card passage"><h2>{L["read"]}{E(p.get("title") or "")} ({E(i.split(".")[2])} {L["bj"]})</h2>'
+    # R-STUDY-QFIRST (owner Feishu 2026-12-27T08:20Z): reading items are laid out QUESTIONS -> PASSAGE -> ANSWER SPACE,
+    # so she reads the questions first and then reads the text with them in mind.  Items sharing a passage form one
+    # group (in first-pick order); answers + explanations stay at the end of the sheet.
+    groups, order = {}, []
+    for k, i in picks:
+        g = its[i].get("passage") if its[i].get("passage") in ps else i
+        if g not in groups:
+            groups[g] = []; order.append(g)
+        groups[g].append((k, i))
+    keys, q = [], 0
+    for g in order:
+        qs, boxes = [], []
+        for k, i in groups[g]:
+            q += 1
+            it = its[i]
+            ch = "".join(f"<div>{E(c)}</div>" for c in (it.get("choices") or []))
+            qs.append(f'<div class="card"><h2>{q}. <span class="tag">{E(nm.get(k, k))}</span></h2><div>{E(it.get("stem") or "")}</div>{ch}</div>')
+            boxes.append(f'<div class="card"><h2>{q}. {L["your_ans"]}</h2>' + ('<div class="abox"></div>' if ch else '<div style="height:110px"></div>') + "</div>")
+            sol = next((s["text"] for s in it.get("solutions") or [] if len(s.get("text") or "") > 3), "")
+            keys.append(f'<div class="card"><h2>{q}. {L["ans"]}{E(str(it.get("answer")))}</h2><div class="sub">{E(i)}</div>'
+                        f'<div class="ex">{E(sol)}</div></div>')
+        h.append(f'<div class="step">{L["step_q"]}</div>' + "".join(qs))
+        if g in ps:
+            p, i0 = ps[g], groups[g][0][1]
+            h.append(f'<div class="step">{L["step_read"]}</div>'
+                     f'<div class="card passage"><h2>{L["read"]}{E(p.get("title") or "")} ({E(i0.split(".")[2])} {L["bj"]})</h2>'
                      + "".join(f"<p>{E(x)}</p>" for x in p["text"].split("\n") if x.strip()) + "</div>")
-        ch = "".join(f"<div>{E(c)}</div>" for c in (it.get("choices") or []))
-        h.append(f'<div class="card"><h2>{q}. <span class="tag">{E(nm.get(k, k))}</span></h2><div>{E(it.get("stem") or "")}</div>{ch}'
-                 + ("" if ch else '<div style="height:110px"></div>') + "</div>")
-        sol = next((s["text"] for s in it.get("solutions") or [] if len(s.get("text") or "") > 3), "")
-        keys.append(f'<div class="card"><h2>{q}. {L["ans"]}{E(str(it.get("answer")))}</h2><div class="sub">{E(i)}</div>'
-                    f'<div class="ex">{E(sol)}</div></div>')
-    return page(f'{set_} {L["prac"]}', "".join(h) + f'<div class="pb"></div><h1>{L["keys"]}</h1>' + "".join(keys)), len(picks)
+        h.append(f'<div class="step">{L["step_ans"]}</div>' + "".join(boxes))
+    return page(f'{set_} {L["prac"]}', "".join(h) + f'<div class="pb"></div><h1>{L["keys"]}</h1>' + "".join(keys)), q
 
 
 def to_pdf(src, dst):

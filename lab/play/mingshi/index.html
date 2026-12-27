@@ -5,7 +5,8 @@
 <title>名实论 · 变式练习（选择题）</title>
 <meta property="og:title" content="名实论 · 变式练习">
 <meta property="og:description" content="王安石《名实论》同篇变式 6 题，点选作答，即时解析">
-<!-- 忆秦娥 12-27T04:44Z: same passage, choice mode, HTML5 (no handwriting), new variants of the original items.
+<!-- R-STUDY-QFIRST (owner 12-27T08:20Z): questions -> passage -> answers.
+     忆秦娥 12-27T04:44Z: same passage, choice mode, HTML5 (no handwriting), new variants of the original items.
      Answers go to POST /attempt via ../../who.js (deck mingshi_v2, user from ?u=). -->
 <style>
 :root{--ink:#1d1d1f;--mute:#6e6e73;--card:#fff;--bg:#f5f5f7;--ok:#1a7f37;--bad:#c62828;--acc:#0071e3}
@@ -33,12 +34,16 @@ button.main{font:600 16px system-ui;padding:10px 18px;border-radius:999px;border
 <div class="sub">王安石《名实论》（2025 北京朝阳二模原文）· 6 道选择题，点选即判分并给出解析 · 每题只能选一次</div>
 <div id="score">得分 0 / 0</div>
 
-<details class="card passage" open><summary>原文（点此收起/展开）</summary>
+
+<div class="card" id="preview"><b>① 先看题目</b>（带着这些问题去读原文）<ol id="plist"></ol></div>
+<div style="font-weight:700;margin:14px 0 4px">② 带着问题读原文</div>
+<details class="card passage"><summary>原文（点此展开/收起）</summary>
 <p>事有异同，则情有逆顺，故好恶而毁誉不能已。是名生于天下之好恶，而成于天下之贵贱。时之所好，果是也欤？时之所恶，果非也欤？士不顾其伤志害德，随物而上下。故弃世之所恶，而趋世之所好，则天下贵之；弃世之所好，而趋时之所恶，则天下贱之。故子曰：“不如乡人之善者好之，而不善者恶也。”是名生于好恶，而好恶之情，未尝辨也。是以近义则行，何众恶之足畏也？远义则止，何众好之能顺也？士有不得乎名，则不急乎为善，故名虽高于其乡，而行不信于友，立其朝而忠不尽于君，是以不实之弊，其所以有者也。然得名而行于世，则所恶而安，故以名为事者，身乐而意放，此名出于人之所甚欲，而得之不辞也。</p>
 <p>是好名必求胜，必用强。好名则讳过而善不进，求胜则幸人之不及，而徒欲以自见也；用强则过惟恐在己，而善惟恐在人。若然，则争能忌才之士，并处于世，而更为强弱。嗟夫！求名所以自厚，适所以自薄；好胜所以自高，乃所以自下。以身徇物，则内轻而外重，非自薄与？信己不足，而求人之必信，非自下与？如能洁其身则全其内，行其志而不求于外，天下归之不为悦，天下去之不为憾，顾天下或违或从，盖无有已，又奚毁誉之可加而得丧之存怀也？故士无守名之累者，所以得其实。</p>
 <p>然势不行，法不立，贤者少，而不肖者多，纷纶扰攘，布处天下。强者自其己强而乐其善，弱者困于己弱而人乐其有过。此人情之至恶。因其疑心，而有不能以自尽。君子于斯，其可以不察乎？况欲为治则以得人为先，用人则以名实为本，然名实之弊如此，其可以苟取而不慎乎？</p>
 <p style="text-align:right;color:var(--mute)">（取材于王安石《名实论》）</p>
 </details>
+<div style="font-weight:700;margin:14px 0 4px">③ 作答</div>
 <div id="qs"></div>
 <div id="final" class="card"></div>
 </main>
@@ -81,6 +86,7 @@ const Q=[
  ["D","让自身随着事物变化，内部就轻而外部就重，这不是自己看轻自己吗？",""]],
  ex:"<b>A 对。</b>得分点：以＝用、拿；徇＝顺从（原题第6题D项）；物＝外物（名声、毁誉）；内轻而外重＝轻视内在修养而看重外在名声（意动用法）；非……与＝不是……吗（反问）；自薄＝使自己浅薄。<br>B 把“物”译成“财物”、把“轻/重”译成“轻松/庄重”；C 把“徇”译成“牺牲”；D 把“内轻外重”直译成“内部轻、外部重”，没译出“轻视/看重”。<br><b>方法：</b>翻译题先圈出得分字（实词、虚词、特殊句式），每个得分字都要落实。"}
 ];
+document.getElementById("plist").innerHTML=Q.map(q=>`<li>${q.t.replace(/^\d+\.\s*/,"")}</li>`).join("");
 const root=document.getElementById("qs");let got=0,done=0;const t0={};const res={};
 function esc(s){return s}
 Q.forEach(q=>{
