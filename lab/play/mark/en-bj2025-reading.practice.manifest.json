@@ -1,0 +1,297 @@
+{
+ "sheet": "261227-0975",
+ "set": "en-bj2025-reading",
+ "user": "yanzhe_chou",
+ "items": [
+  {
+   "code": "261227-0975-01",
+   "n": 1,
+   "item": "english.bjgk.2025.q1",
+   "knowledge": "english.K.3.3.5",
+   "kind": "choice",
+   "key": "C",
+   "passage": "english.bjgk.2025.p1",
+   "anchored": false
+  },
+  {
+   "code": "261227-0975-02",
+   "n": 2,
+   "item": "english.bjgk.2025.q2",
+   "knowledge": "english.K.3.3.5",
+   "kind": "choice",
+   "key": "A",
+   "passage": "english.bjgk.2025.p1",
+   "anchored": false
+  },
+  {
+   "code": "261227-0975-03",
+   "n": 3,
+   "item": "english.bjgk.2025.q3",
+   "knowledge": "english.K.3.3.5",
+   "kind": "choice",
+   "key": "B",
+   "passage": "english.bjgk.2025.p1",
+   "anchored": false
+  },
+  {
+   "code": "261227-0975-04",
+   "n": 4,
+   "item": "english.bjgk.2025.q4",
+   "knowledge": "english.K.3.3.5",
+   "kind": "choice",
+   "key": "C",
+   "passage": "english.bjgk.2025.p1",
+   "anchored": false
+  },
+  {
+   "code": "261227-0975-05",
+   "n": 5,
+   "item": "english.bjgk.2025.q5",
+   "knowledge": "english.K.3.3.5",
+   "kind": "choice",
+   "key": "B",
+   "passage": "english.bjgk.2025.p1",
+   "anchored": false
+  },
+  {
+   "code": "261227-0975-06",
+   "n": 6,
+   "item": "english.bjgk.2025.q6",
+   "knowledge": "english.K.3.3.5",
+   "kind": "choice",
+   "key": "A",
+   "passage": "english.bjgk.2025.p1",
+   "anchored": false
+  },
+  {
+   "code": "261227-0975-07",
+   "n": 7,
+   "item": "english.bjgk.2025.q7",
+   "knowledge": "english.K.3.3.5",
+   "kind": "choice",
+   "key": "D",
+   "passage": "english.bjgk.2025.p1",
+   "anchored": false
+  },
+  {
+   "code": "261227-0975-08",
+   "n": 8,
+   "item": "english.bjgk.2025.q8",
+   "knowledge": "english.K.3.3.5",
+   "kind": "choice",
+   "key": "C",
+   "passage": "english.bjgk.2025.p1",
+   "anchored": false
+  },
+  {
+   "code": "261227-0975-09",
+   "n": 9,
+   "item": "english.bjgk.2025.q9",
+   "knowledge": "english.K.3.3.5",
+   "kind": "choice",
+   "key": "B",
+   "passage": "english.bjgk.2025.p1",
+   "anchored": false
+  },
+  {
+   "code": "261227-0975-10",
+   "n": 10,
+   "item": "english.bjgk.2025.q10",
+   "knowledge": "english.K.3.3.5",
+   "kind": "choice",
+   "key": "D",
+   "passage": "english.bjgk.2025.p1",
+   "anchored": true
+  },
+  {
+   "code": "261227-0975-11",
+   "n": 11,
+   "item": "english.bjgk.2025.q21",
+   "knowledge": "english.K.3.3.2",
+   "kind": "choice",
+   "key": "D",
+   "passage": "english.bjgk.2025.p5",
+   "anchored": true
+  },
+  {
+   "code": "261227-0975-12",
+   "n": 12,
+   "item": "english.bjgk.2025.q22",
+   "knowledge": "english.K.3.3.2",
+   "kind": "choice",
+   "key": "B",
+   "passage": "english.bjgk.2025.p5",
+   "anchored": true
+  },
+  {
+   "code": "261227-0975-13",
+   "n": 13,
+   "item": "english.bjgk.2025.q23",
+   "knowledge": "english.K.3.3.2",
+   "kind": "choice",
+   "key": "C",
+   "passage": "english.bjgk.2025.p5",
+   "anchored": true
+  },
+  {
+   "code": "261227-0975-14",
+   "n": 14,
+   "item": "english.bjgk.2025.q24",
+   "knowledge": "english.K.3.3.2",
+   "kind": "choice",
+   "key": "D",
+   "passage": "english.bjgk.2025.p6",
+   "anchored": true
+  },
+  {
+   "code": "261227-0975-15",
+   "n": 15,
+   "item": "english.bjgk.2025.q25",
+   "knowledge": "english.K.3.3.2",
+   "kind": "choice",
+   "key": "A",
+   "passage": "english.bjgk.2025.p6",
+   "anchored": true
+  },
+  {
+   "code": "261227-0975-16",
+   "n": 16,
+   "item": "english.bjgk.2025.q26",
+   "knowledge": "english.K.3.3.3",
+   "kind": "choice",
+   "key": "B",
+   "passage": "english.bjgk.2025.p6",
+   "anchored": false
+  },
+  {
+   "code": "261227-0975-17",
+   "n": 17,
+   "item": "english.bjgk.2025.q27",
+   "knowledge": "english.K.3.3.3",
+   "kind": "choice",
+   "key": "A",
+   "passage": "english.bjgk.2025.p6",
+   "anchored": true
+  },
+  {
+   "code": "261227-0975-18",
+   "n": 18,
+   "item": "english.bjgk.2025.q28",
+   "knowledge": "english.K.3.3.3",
+   "kind": "choice",
+   "key": "B",
+   "passage": "english.bjgk.2025.p7",
+   "anchored": false
+  },
+  {
+   "code": "261227-0975-19",
+   "n": 19,
+   "item": "english.bjgk.2025.q29",
+   "knowledge": "english.K.2.1.4",
+   "kind": "choice",
+   "key": "D",
+   "passage": "english.bjgk.2025.p7",
+   "anchored": false
+  },
+  {
+   "code": "261227-0975-20",
+   "n": 20,
+   "item": "english.bjgk.2025.q30",
+   "knowledge": "english.K.3.3.1",
+   "kind": "choice",
+   "key": "A",
+   "passage": "english.bjgk.2025.p7",
+   "anchored": true
+  },
+  {
+   "code": "261227-0975-21",
+   "n": 21,
+   "item": "english.bjgk.2025.q31",
+   "knowledge": "english.K.3.3.3",
+   "kind": "choice",
+   "key": "C",
+   "passage": "english.bjgk.2025.p8",
+   "anchored": true
+  },
+  {
+   "code": "261227-0975-22",
+   "n": 22,
+   "item": "english.bjgk.2025.q32",
+   "knowledge": "english.K.3.3.3",
+   "kind": "choice",
+   "key": "C",
+   "passage": "english.bjgk.2025.p8",
+   "anchored": true
+  },
+  {
+   "code": "261227-0975-23",
+   "n": 23,
+   "item": "english.bjgk.2025.q33",
+   "knowledge": "english.K.3.3.1",
+   "kind": "choice",
+   "key": "D",
+   "passage": "english.bjgk.2025.p8",
+   "anchored": false
+  },
+  {
+   "code": "261227-0975-24",
+   "n": 24,
+   "item": "english.bjgk.2025.q34",
+   "knowledge": "english.K.3.3.1",
+   "kind": "choice",
+   "key": "A",
+   "passage": "english.bjgk.2025.p8",
+   "anchored": true
+  },
+  {
+   "code": "261227-0975-25",
+   "n": 25,
+   "item": "english.bjgk.2025.q35",
+   "knowledge": "english.K.3.3.4",
+   "kind": "choice",
+   "key": "G",
+   "passage": "english.bjgk.2025.p9",
+   "anchored": true
+  },
+  {
+   "code": "261227-0975-26",
+   "n": 26,
+   "item": "english.bjgk.2025.q36",
+   "knowledge": "english.K.3.3.4",
+   "kind": "choice",
+   "key": "E",
+   "passage": "english.bjgk.2025.p9",
+   "anchored": true
+  },
+  {
+   "code": "261227-0975-27",
+   "n": 27,
+   "item": "english.bjgk.2025.q37",
+   "knowledge": "english.K.3.3.4",
+   "kind": "choice",
+   "key": "D",
+   "passage": "english.bjgk.2025.p9",
+   "anchored": true
+  },
+  {
+   "code": "261227-0975-28",
+   "n": 28,
+   "item": "english.bjgk.2025.q38",
+   "knowledge": "english.K.3.3.4",
+   "kind": "choice",
+   "key": "C",
+   "passage": "english.bjgk.2025.p9",
+   "anchored": true
+  },
+  {
+   "code": "261227-0975-29",
+   "n": 29,
+   "item": "english.bjgk.2025.q39",
+   "knowledge": "english.K.3.3.4",
+   "kind": "choice",
+   "key": "A",
+   "passage": "english.bjgk.2025.p9",
+   "anchored": true
+  }
+ ]
+}

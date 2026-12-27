@@ -220,11 +220,15 @@ def sheet_id(set_, picks):
     return datetime.now(timezone.utc).strftime("%y%m%d") + "-" + f"{int(h, 16) % 10000:04d}"
 
 
-def practice(user, set_, rows, nm, n, L):
-    sub = sb.subject(rows[0]["knowledge"][0])
+def practice(user, set_, rows, nm, n, L, items=None):
+    """items = explicit bank ids (a diagnostic test, `paperout.py test`); else picks follow the user's lost points"""
+    sub = sb.subject(items[0] if items else rows[0]["knowledge"][0])
     its, ps = items_by_id(sub), passages(sub)
-    _, lost = lost_by(sb.jl(sb.SB / f"{user}.jsonl"))
-    picks = [(k, i) for k, _ in lost.most_common(3) for i in sb.similar(sub, k, n)]
+    if items:
+        picks = [((its[i].get("knowledge") or [sub])[0], i) for i in items]
+    else:
+        _, lost = lost_by(sb.jl(sb.SB / f"{user}.jsonl"))
+        picks = [(k, i) for k, _ in lost.most_common(3) for i in sb.similar(sub, k, n)]
     # R-STUDY-QCODE (owner Feishu 2026-12-27T08:49Z): every printed question carries a code SHEET-NN (sheet id + number)
     # beside the question and its answer box, so a photo of the done sheet maps back to the bank item without guessing;
     # the code -> item map is written next to the sheet (<set>.practice.manifest.json) and read by `paperout.py lookup`.
@@ -331,6 +335,20 @@ def main(user, set_, n=3):
     return 0
 
 
+def test(user, set_, items):
+    """a diagnostic sheet of explicit bank items (owner Feishu 2026-12-27T10:34Z: "an English test is needed" -- measure
+    before estimating); same layout, codes and manifest as a practice sheet, no marking page (nothing answered yet)"""
+    L = dict(labels()); L["prac"], L["prac_sub"] = L["test"], L["test_sub"]   # a diagnostic, not "picked from lost points"
+    nm = sb.names(sb.subject(items[0]))
+    OUT.mkdir(parents=True, exist_ok=True)
+    sheet, q, manifest = practice(user, set_, [], nm, 0, L, items=items)
+    (OUT / f"{set_}.practice.html").write_text(sheet, encoding="utf-8")
+    (OUT / f"{set_}.practice.manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    to_pdf(OUT / f"{set_}.practice.html", OUT / f"{set_}.practice.pdf")
+    print(json.dumps({"pdf": f"lab/play/mark/{set_}.practice.pdf", "sheet": manifest["sheet"], "questions": q}))
+    return 0
+
+
 def lookup(codes):
     """question code(s) (or a sheet id) -> bank item rows from every practice manifest under lab/play/mark"""
     rows = [dict(it, sheet=m["sheet"], set=m["set"], user=m["user"])
@@ -349,4 +367,6 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "lookup":
         sys.exit(lookup(a[1:]))
+    if a and a[0] == "test":          # paperout.py test <user> <set> <bank item id> ...
+        sys.exit(test(a[1], a[2], a[3:]))
     sys.exit(main(a[0], a[1], int(a[a.index("--n") + 1]) if "--n" in a else 3))
