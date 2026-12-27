@@ -34,7 +34,18 @@ main{max-width:780px;margin:0 auto;padding:14px 14px 60px}h1{font-size:21px;marg
 .tag{display:inline-block;font-size:12.5px;color:var(--mute);border:1px solid #ddd;border-radius:999px;padding:0 8px;margin:2px 4px 0 0}
 table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
 .passage p{text-indent:2em;margin:.4em 0}.step{font-weight:700;margin:14px 0 4px;color:var(--acc)}.qid{font:700 15px/1 ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#000;padding:2px 0;margin-right:10px;letter-spacing:1px}.sheethead{display:flex;justify-content:space-between;font:600 13px ui-monospace,Menlo,monospace;color:#333;border-bottom:1px solid #999;padding:2px 0;margin-bottom:6px}.abox{width:64px;height:40px;border:2px solid #333;border-radius:6px;margin:6px 0}.ex{border-left:4px solid var(--acc);padding:4px 10px;background:#f0f6ff;border-radius:6px;font-size:15px;white-space:pre-wrap}
-@media print{body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}.pb{break-before:page}}"""
+.grp{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;margin:10px 0}
+.grp .pcol{position:sticky;top:0;max-height:100vh;overflow:auto}
+.grp .pcol .card{margin-top:0}.grp .qcol .card{margin:0 0 10px}
+em.dot{font-style:normal;text-emphasis:dot;text-emphasis-position:under;-webkit-text-emphasis:dot;-webkit-text-emphasis-position:under}
+sup.dq{font-size:10px;color:#b26a00}
+@media (max-width:700px){.grp{grid-template-columns:1fr}.grp .pcol{max-height:45vh;z-index:2}}
+.qrow{display:flex;gap:10px;align-items:flex-start}.qrow>div:first-child{flex:1}.qrow .abox{flex:none;margin:0}
+.pairnote{font-size:12.5px;color:var(--mute)}
+@media print{body{background:#fff}.card{box-shadow:none;border:1px solid #ddd;padding:6px 10px;margin:6px 0}.pb{break-before:page}
+ @page{size:A4;margin:9mm}main{max-width:none;padding:0}
+ .grp{display:block}.grp .pcol,.grp~.grp .qcol{break-before:page}.grp .qcol,.grp .pcol{position:static;max-height:none;overflow:visible}
+ .qcol{font-size:12.5px;line-height:1.5}.qcol h2{font-size:13px}.passage p{font-size:13.5px;line-height:1.65}.step{margin:4px 0}}"""
 MARK = {"ok": "\u2713 \u6b63\u786e", "part": "\u25d0 \u90e8\u5206\u5f97\u5206", "bad": "\u2717 \u9519\u8bef"}
 
 
@@ -84,6 +95,16 @@ def marking(set_, rows, nm, L):
     return page(f'{set_} {L["mark"]}', "".join(h))
 
 
+def marked(paragraph, nums):
+    """paragraph html with the dotted words of the group's questions marked (bin/dotmark.py, optional)"""
+    try:
+        import dotmark
+    except ImportError:
+        return E(paragraph)
+    spots = [(s, w, nums[i]) for i in nums for s, w in (dotmark.marks(i) or [])]
+    return dotmark.mark_html(paragraph, spots, E) if spots else E(paragraph)
+
+
 def sheet_id(set_, picks):
     """short printable sheet id: YYMMDD-NNNN (date + 4 digits from the set and its item list); digits only, because
     letters in a photographed code were misread (MEASURED 12-27: tesseract read 'DC5D' as 'pcsp' / 'Dc5D')"""
@@ -117,25 +138,36 @@ def practice(user, set_, rows, nm, n, L):
         groups[g].append((k, i))
     keys, q = [], 0
     for g in order:
-        qs, boxes = [], []
+        qs = []
         for k, i in groups[g]:
             q += 1
             it = its[i]
             ch = "".join(f"<div>{E(c)}</div>" for c in (it.get("choices") or []))
             manifest["items"].append({"code": code(q), "n": q, "item": i, "knowledge": k, "kind": "choice" if it.get("choices") else "open",
                                       "key": it.get("answer"), "passage": it.get("passage")})
-            qs.append(f'<div class="card"><h2><span class="qid">{code(q)}</span>{q}. <span class="tag">{E(nm.get(k, k))}</span></h2><div>{E(it.get("stem") or "")}</div>{ch}</div>')
-            boxes.append(f'<div class="card"><h2><span class="qid">{code(q)}</span>{q}. {L["your_ans"]}</h2>' + ('<div class="abox"></div>' if ch else '<div style="height:110px"></div>') + "</div>")
+            # answer space sits beside / under its own question, so the questions sheet is the answer sheet
+            qs.append(f'<div class="card"><div class="qrow"><div><h2><span class="qid">{code(q)}</span>{q}. <span class="tag">{E(nm.get(k, k))}</span></h2>'
+                      f'<div>{E(it.get("stem") or "")}</div>{ch}</div>' + ('<div class="abox"></div>' if ch else "") + "</div>"
+                      + ("" if ch else '<div style="height:90px;border-bottom:1px dashed #999"></div>') + "</div>")
             sol = next((s["text"] for s in it.get("solutions") or [] if len(s.get("text") or "") > 3), "")
             keys.append(f'<div class="card"><h2><span class="qid">{code(q)}</span>{q}. {L["ans"]}{E(str(it.get("answer")))}</h2><div class="sub">{E(i)}</div>'
                         f'<div class="ex">{E(sol)}</div></div>')
-        h.append(f'<div class="step">{L["step_q"]}</div>' + "".join(qs))
+        # Erbao Feishu 2026-12-27T09:03Z (translated): "let the passage and the questions be visible at the same time, don't
+        # make me flip back and forth" -> screen: questions left, passage right (sticky); paper: one questions page
+        # (answer box beside each question) + one passage page per group, to lay side by side on the desk.  Dotted words of the questions are marked in the passage (09:00Z,
+        # bin/dotmark.py by cj11_yiqine_5) when that module is present.
+        # paper: the questions sheet and the passage sheet are separate pages, laid side by side on the desk
+        qcol = f'<div class="step">{L["step_q"]}</div><div class="pairnote">{L["pair_q"]}</div>' + "".join(qs)
         if g in ps:
             p, i0 = ps[g], groups[g][0][1]
-            h.append(f'<div class="step">{L["step_read"]}</div>'
-                     f'<div class="card passage"><h2>{L["read"]}{E(p.get("title") or "")} ({E(i0.split(".")[2])} {L["bj"]})</h2>'
-                     + "".join(f"<p>{E(x)}</p>" for x in p["text"].split("\n") if x.strip()) + "</div>")
-        h.append(f'<div class="step">{L["step_ans"]}</div>' + "".join(boxes))
+            nums = {i: n0 for n0, (_, i) in enumerate(groups[g], q - len(groups[g]) + 1)}
+            paras = [x for x in p["text"].split("\n") if x.strip()]
+            body = "".join(f"<p>{marked(x, nums)}</p>" for x in paras)
+            pcol = (f'<div class="step">{L["step_read"]}</div><div class="pairnote">{L["pair_p"]}</div><div class="card passage"><h2>{L["read"]}{E(p.get("title") or "")} '
+                    f'({E(i0.split(".")[2])} {L["bj"]})</h2>{body}</div>')
+            h.append(f'<div class="grp"><div class="qcol">{qcol}</div><div class="pcol">{pcol}</div></div>')
+        else:
+            h.append(f'<div class="grp" style="grid-template-columns:1fr"><div class="qcol">{qcol}</div></div>')
     return page(f'{set_} {L["prac"]}', "".join(h) + f'<div class="pb"></div><h1>{L["keys"]}</h1>' + "".join(keys)), q, manifest
 
 
