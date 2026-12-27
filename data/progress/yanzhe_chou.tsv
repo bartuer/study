@@ -1,0 +1,6 @@
+ts	subject	topic	title	status	items	score	max	proj	verdict	level	minutes	followup	note
+2026-12-27T04:08Z	chinese	classical	名实论（2025 朝阳二模，拍照）	graded	5	11.0	18.0	11.0	START	11.0		wyw3 (已评)	function_word 1, answer_form 1
+2026-12-27T05:20Z	chinese	classical	专项三 文言文（扫描 6 页）	graded	30	46.0	103.0	8.0	HOLD	11.0		mingshi_v2 (网页自评)	comprehension 9, vocab 5, function_word 3
+2026-12-27T05:28Z	chinese	poetry	专项四 古诗词（扫描 4 页）	done	41				-				machine read waiting to be graded
+2026-12-27T09:03Z	chinese	classical	名实论 变式练习（网页）	selfcheck	6	6	18	6.0	HOLD	11.0	3.8		wrong q1,q3,q5,q6
+2026-12-27T10:37Z	english	en_reading	英语诊断：2025 北京卷阅读（完形+阅读+七选五）	issued	29				-				

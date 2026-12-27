@@ -5,6 +5,7 @@ lab/play/*
 !lab/play/confirm/
 !lab/play/mark/
 !lab/play/mingshi/
+!lab/play/progress/
 lab/models/
 lab/vendor/
 lab/tts/
