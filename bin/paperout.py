@@ -41,7 +41,7 @@ em.dot{font-style:normal;text-emphasis:dot;text-emphasis-position:under;-webkit-
 sup.dq{font-size:10px;color:#b26a00}
 @media (max-width:700px){.grp{grid-template-columns:1fr}.grp .pcol{max-height:45vh;z-index:2}}
 .qrow{display:flex;gap:10px;align-items:flex-start}.qrow>div:first-child{flex:1}.qrow .abox{flex:none;margin:0}
-.pairnote{font-size:12.5px;color:var(--mute)}.bubrow{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:12.5px;color:var(--mute)}.bub{display:flex;gap:14px;flex:none}.bub span{display:inline-grid;place-items:center;width:34px;height:20px;color:var(--ink);border:1.5px solid #222;border-radius:50%;font:700 10px/1 ui-monospace,monospace}.card2{border:1.5px solid #222;border-radius:8px;padding:6px 10px;margin:6px 0}.card2 .r{display:flex;gap:12px;align-items:center;margin:3px 0;font:600 12.5px ui-monospace,monospace}.annot{position:relative;width:186mm;max-width:none}.annot .txt{width:62%}.annot .txt p{font-size:13.5px;line-height:1.75;text-indent:2em;margin:.35em 0}.annot .note{position:absolute;left:66%;width:34%;box-sizing:border-box;padding:3px 6px;border:1.5px solid #1a7f37;border-radius:6px;background:#f3fbf5;font-size:11.5px;line-height:1.45}.annot .note b{color:#1a7f37}.annot svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}.hit{background:#fff3b0;border-bottom:1.5px solid #1a7f37}.annot-wrap{overflow-x:auto}
+.pairnote{font-size:12.5px;color:var(--mute)}.mhint{font-size:12px;color:#7a4b00;background:#fff7e6;border-radius:4px;padding:2px 6px;margin:2px 0 4px}.bubrow{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:12.5px;color:var(--mute)}.bub{display:flex;gap:14px;flex:none}.bub span{display:inline-grid;place-items:center;width:34px;height:20px;color:var(--ink);border:1.5px solid #222;border-radius:50%;font:700 10px/1 ui-monospace,monospace}.card2{border:1.5px solid #222;border-radius:8px;padding:6px 10px;margin:6px 0}.card2 .r{display:flex;gap:12px;align-items:center;margin:3px 0;font:600 12.5px ui-monospace,monospace}.annot{position:relative;width:186mm;max-width:none}.annot .txt{width:62%}.annot .txt p{font-size:13.5px;line-height:1.75;text-indent:2em;margin:.35em 0}.annot .note{position:absolute;left:66%;width:34%;box-sizing:border-box;padding:3px 6px;border:1.5px solid #1a7f37;border-radius:6px;background:#f3fbf5;font-size:11.5px;line-height:1.45}.annot .note b{color:#1a7f37}.annot svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}.hit{background:#fff3b0;border-bottom:1.5px solid #1a7f37}.annot-wrap{overflow-x:auto}
 @media print{body{background:#fff}.card{box-shadow:none;border:1px solid #ddd;padding:6px 10px;margin:6px 0}.pb{break-before:page}
  @page{size:A4;margin:9mm}main{max-width:none;padding:0}
  .grp{display:block}.grp .pcol,.grp~.grp .qcol{break-before:page}.grp .qcol,.grp .pcol{position:static;max-height:none;overflow:visible}
@@ -188,6 +188,29 @@ leaders();addEventListener('load',leaders);addEventListener('resize',leaders);
 </script>"""
 
 
+def qtype(it):
+    """question type for the method hints (data/methods.zh.json); stems are Chinese, matched by key phrases"""
+    st, sec = it.get("stem") or "", it.get("section") or ""
+    if not it.get("choices"):
+        return "open"
+    if sec.startswith("english") or it.get("id", "").startswith("english."):
+        return "english"
+    if sec == "poetry":
+        return "poem"
+    if "\u52a0\u70b9" in st:                          # dotted word
+        return "word"
+    if "\u8bed\u53e5" in st or "\u7ffb\u8bd1" in st:   # sentence / translate
+        return "sentence"
+    return "content"
+
+
+def method_card(M, used):
+    """one-page card: the marking shorthand + the steps of every question type on this sheet"""
+    rows = "".join(f'<div class="card"><h2>{E(M["types"][t]["name"])}</h2>' + "".join(f"<div>{E(s)}</div>" for s in M["types"][t]["steps"]) + "</div>"
+                   for t in used)
+    return f'<h1>{E(M["card_title"])}</h1><div class="card"><b>{E(M["marks"])}</b></div>{rows}<div class="pb"></div>'
+
+
 def sheet_id(set_, picks):
     """short printable sheet id: YYMMDD-NNNN (date + 4 digits from the set and its item list); digits only, because
     letters in a photographed code were misread (MEASURED 12-27: tesseract read 'DC5D' as 'pcsp' / 'Dc5D')"""
@@ -219,7 +242,8 @@ def practice(user, set_, rows, nm, n, L):
         if g not in groups:
             groups[g] = []; order.append(g)
         groups[g].append((k, i))
-    keys, q, akeys, card = [], 0, [], []
+    keys, q, akeys, card, used = [], 0, [], [], []
+    M = json.loads((ROOT / "data/methods.zh.json").read_text(encoding="utf-8"))
     for g in order:
         qs, notes = [], []
         for k, i in groups[g]:
@@ -231,7 +255,10 @@ def practice(user, set_, rows, nm, n, L):
             manifest["items"].append({"code": code(q), "n": q, "item": i, "knowledge": k, "kind": "choice" if it.get("choices") else "open",
                                       "key": it.get("answer"), "passage": it.get("passage")})
             # answer space sits beside / under its own question, so the questions sheet is the answer sheet
-            qs.append(f'<div class="card"><div class="qrow"><div><h2><span class="qid">{code(q)}</span>{q}. <span class="tag">{E(nm.get(k, k))}</span></h2>'
+            # owner Feishu 2026-12-27T09:19Z: guide every answer with the general method for its type
+            t_ = qtype(it); used.append(t_) if t_ not in used else None
+            hint = f'<div class="mhint">{L["method"]}{E(M["types"][t_]["name"])}：{E(" ".join(s[2:] for s in M["types"][t_]["steps"][:3]))}</div>'
+            qs.append(f'<div class="card"><div class="qrow"><div><h2><span class="qid">{code(q)}</span>{q}. <span class="tag">{E(nm.get(k, k))}</span></h2>{hint}'
                       f'<div>{E(it.get("stem") or "")}</div>{ch}' + (f'<div class="bubrow">{L["fill"]}{bub}</div>' if ch else "") + "</div></div>"
                       + ("" if ch else '<div style="height:90px;border-bottom:1px dashed #999"></div>') + "</div>")
             sol = next((s["text"] for s in it.get("solutions") or [] if len(s.get("text") or "") > 3), "")
@@ -268,6 +295,7 @@ def practice(user, set_, rows, nm, n, L):
     # owner 09:06Z: choice items answered on a fill-in bubble card (one row per code), on its own page
     sheetcard = (f'<div class="pb"></div><h1>{L["card"]}</h1><div class="sub">{L["card_sub"]}</div>'
                  f'<div class="card2">{"".join(card)}</div>') if card else ""
+    h.insert(1, method_card(M, used))
     return page(f'{set_} {L["prac"]}', "".join(h) + sheetcard + f'<div class="pb"></div><h1>{L["keys"]}</h1>'
                 + "".join(akeys) + "".join(keys) + LEADER_JS), q, manifest
 
