@@ -5,7 +5,7 @@
 <title>手写识别确认</title>
 <!-- Handwriting confirmation (owner Feishu 2026-12-27T05:21Z: "where the handwriting read is unclear, make a web page and
      let her choose").  Data: play/confirm/<set>.json (gitignored: student data) =
-     {title, items:[{id, label, img?, reads:[text, ...], note?}]}; each read differs only where the two vision models
+     {title, items:[{id, label, img?, reads:[text, ...], note?, pre?}]}  (pre = a read both models agreed on, shown selected); each read differs only where the two vision models
      disagreed.  The student taps the correct read or types her own; each choice is one who.js event
      (deck confirm_<set>, card <id>, event answer, tapped <chosen text>), so the analysis only starts from confirmed text. -->
 <style>
@@ -19,6 +19,7 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 80px}h1{font-size:21px;marg
 textarea{width:100%;min-height:72px;font:16px/1.6 inherit;border-radius:10px;border:1px solid #ccc;padding:8px}
 .tag{font-size:13px;color:var(--mute)}button.main{font:600 16px system-ui;padding:10px 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;margin-top:8px}
 #done{display:none;color:var(--ok);font-weight:600}
+.card.pre{opacity:.82}.card.pre h2::after{content:"  · 两次识别一致，已预选";font-weight:400;font-size:13px;color:var(--ok)}
 </style>
 <script src="boot.js"></script>
 <script src="who.js"></script>
@@ -50,7 +51,9 @@ textarea{width:100%;min-height:72px;font:16px/1.6 inherit;border-radius:10px;bor
       const b = document.createElement("button"); b.className = "opt"; b.textContent = r;
       b.onclick = () => { c.querySelectorAll(".opt").forEach(x => x.classList.remove("on")); b.classList.add("on"); pick[it.id] = r; ta.value = ""; };
       c.appendChild(b);
+      if (it.pre !== undefined && r === it.pre) { b.classList.add("on"); pick[it.id] = r; }
     }
+    if (it.pre !== undefined) c.classList.add("pre");
     ta.oninput = () => { c.querySelectorAll(".opt").forEach(x => x.classList.remove("on")); pick[it.id] = ta.value.trim(); };
     c.appendChild(ta); list.appendChild(c);
   }
