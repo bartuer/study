@@ -1,0 +1,3285 @@
+{
+"chinese.bjgk.2016.q15": {
+"section": "poetry",
+"stem": "下列对本诗的理解，不正确 ．．．的一项是（3 分）",
+"key": "A",
+"wrong": [
+{
+"option": "A",
+"types": [
+"time_order"
+],
+"evidence": "A项混淆了今昔"
+}
+]
+},
+"chinese.bjgk.2016.q16": {
+"section": "poetry",
+"stem": "“茂林风送幽禽语，坏壁苔侵醉墨痕”两句，以“声”“色”调动人的听觉和视觉感受。下列诗句“声色兼备”的一项是（3分）",
+"key": "B",
+"wrong": [
+{
+"option": "A",
+"types": [
+"other"
+],
+"evidence": "侧重声音，没有鲜明的色彩描写"
+},
+{
+"option": "C",
+"types": [
+"other"
+],
+"evidence": "“白”“红”表现色彩，没有声音描写"
+},
+{
+"option": "D",
+"types": [
+"other"
+],
+"evidence": "“酸”表现味觉，“绿”表现色彩，没有声音描写"
+}
+]
+},
+"chinese.bjgk.2017.q13": {
+"section": "classical-chinese",
+"stem": "下列对文意的理解，不正确 ．．．的一项是（3 分）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"fabricated"
+],
+"evidence": "全文并未论证两种制度“各有优势”"
+}
+]
+},
+"chinese.bjgk.2017.q15": {
+"section": "poetry",
+"stem": "下列对本诗的理解，不正确 ．．．的一项是(3 分)",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"mistranslate"
+],
+"evidence": "“井”在这里指人家、聚落"
+}
+]
+},
+"chinese.bjgk.2017.q16": {
+"section": "poetry",
+"stem": "“人作殊方语，莺为故国声。”一联中，鸟雀之声传递了作者的思乡之情。下列诗句采用这一写作手法的一项是(3 分)",
+"key": "B",
+"wrong": [
+{
+"option": "A",
+"types": [
+"emotion_wrong"
+],
+"evidence": "主要表现闺怨，不是思乡"
+},
+{
+"option": "C",
+"types": [
+"emotion_wrong"
+],
+"evidence": "诗句未借鸟鸣传达思乡之情"
+},
+{
+"option": "D",
+"types": [
+"emotion_wrong"
+],
+"evidence": "表现惜春之意，不是思乡"
+}
+]
+},
+"chinese.bjgk.2018.q14": {
+"section": "poetry",
+"stem": "下列对本词的理解，不正确的一项是（3 分）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"time_order",
+"fabricated"
+],
+"evidence": "“须相忆”指向未来，并非追忆过去共同雪中赏梅的经历"
+}
+]
+},
+"chinese.bjgk.2018.q15": {
+"section": "poetry",
+"stem": "辛弃疾词善于借用典故和化用前人佳句来抒情达意。下列分析，正确的一项是（3分）",
+"key": "A",
+"wrong": [
+{
+"option": "B",
+"types": [
+"fabricated",
+"emotion_wrong"
+],
+"evidence": "更无从推出“人生短暂的感慨”"
+},
+{
+"option": "C",
+"types": [
+"fabricated"
+],
+"evidence": "但“望其早归”于词中无据"
+},
+{
+"option": "D",
+"types": [
+"emotion_wrong"
+],
+"evidence": "表现出豪迈旷达的胸襟，并非渲染宦游漂泊的凄苦"
+}
+]
+},
+"chinese.bjgk.2019.q9": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解和分析，不正确的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"cause_effect"
+],
+"evidence": "C项曲解了论证目的"
+}
+]
+},
+"chinese.bjgk.2019.q13": {
+"section": "poetry",
+"stem": "下列对两首诗的理解，不正确的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"fabricated"
+],
+"evidence": "并不能据此认定墨梅图中也画了桃花、李花"
+}
+]
+},
+"chinese.bjgk.2019.q14": {
+"section": "poetry",
+"stem": "题画诗往往包含“画外音”。下列分析，正确的一项是（3分）",
+"key": "A",
+"wrong": [
+{
+"option": "B",
+"types": [
+"fabricated",
+"emotion_wrong"
+],
+"evidence": "不能据此认定诗人在讽刺现实中颠倒黑白、奴颜婢膝之人"
+},
+{
+"option": "C",
+"types": [
+"emotion_wrong"
+],
+"evidence": "并非强调其富贵气质"
+},
+{
+"option": "D",
+"types": [
+"emotion_wrong"
+],
+"evidence": "并非说明艺术来源于生活"
+}
+]
+},
+"chinese.bjgk.2020.q7": {
+"section": "classical-chinese",
+"stem": "下列对句中“以”字的解释，不正确的一项是（3分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"mistranslate"
+],
+"evidence": "句首“以”应解释为“因为”，不是“用”"
+}
+]
+},
+"chinese.bjgk.2020.q9": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解和推断，不正确的一项是（3分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"mistranslate"
+],
+"evidence": "该项将“请求出使”曲解为“求救”"
+}
+]
+},
+"chinese.bjgk.2020.q13": {
+"section": "poetry",
+"stem": "下列对这首诗的理解与赏析，不正确的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"subject_swap",
+"fabricated"
+],
+"evidence": "并非追忆昔日春游，也不是写李白自己泪下如泉"
+}
+]
+},
+"chinese.bjgk.2020.q14": {
+"section": "poetry",
+"stem": "下列对诗句的分析，正确的一项是（3分）",
+"key": "D",
+"wrong": [
+{
+"option": "A",
+"types": [
+"emotion_wrong"
+],
+"evidence": "表现离别之久和思家之切，并非感叹青春不再"
+},
+{
+"option": "B",
+"types": [
+"emotion_wrong"
+],
+"evidence": "两句体现对家园、儿女的牵挂，不是表达归隐志向"
+},
+{
+"option": "C",
+"types": [
+"context_wrong"
+],
+"evidence": "并非由金陵酒楼引发思乡之情"
+}
+]
+},
+"chinese.bjgk.2021.q9": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解与推断，不正确的一项是（3 分）（ ）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"mistranslate"
+],
+"evidence": "对保全国家具有重要作用，并非“没有什么用处”"
+}
+]
+},
+"chinese.bjgk.2021.q12": {
+"section": "poetry",
+"stem": "下列对诗句的分析，不正确的一项是（3 分）（ ）",
+"key": "A",
+"wrong": [
+{
+"option": "A",
+"types": [
+"emotion_wrong",
+"overgeneralize"
+],
+"evidence": "并无“幽僻而苍凉”之意；不能将这四句都归为写景"
+}
+]
+},
+"chinese.bjgk.2021.q13": {
+"section": "poetry",
+"stem": "下列对这首诗的理解与赏析，正确的一项是（3 分）（ ）",
+"key": "D",
+"wrong": [
+{
+"option": "A",
+"types": [
+"context_wrong",
+"emotion_wrong"
+],
+"evidence": "不能将其等同于主动归隐田园的心情"
+},
+{
+"option": "B",
+"types": [
+"fabricated",
+"emotion_wrong"
+],
+"evidence": "没有描写亲身劳作，更未着重表达对劳作的热爱"
+},
+{
+"option": "C",
+"types": [
+"technique_wrong"
+],
+"evidence": "陶诗原作并非除最后一句外通篇对仗"
+}
+]
+},
+"chinese.bjgk.2022.q9": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解与推断，不正确的一项是（　　）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"cause_effect",
+"mistranslate"
+],
+"evidence": "否定了治国方略与国家安危的联系，又混淆了征兆与根本"
+}
+]
+},
+"chinese.bjgk.2022.q11": {
+"section": "poetry",
+"stem": "下列对诗句的分析，不正确的一项是（　　）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"mistranslate",
+"emotion_wrong"
+],
+"evidence": "“何乡”是说来客不知来自何处"
+}
+]
+},
+"chinese.bjgk.2022.q12": {
+"section": "poetry",
+"stem": "下列对这首诗的理解与赏析，正确的一项是（　）",
+"key": "B",
+"wrong": [
+{
+"option": "A",
+"types": [
+"context_wrong"
+],
+"evidence": "二者寄托不同"
+},
+{
+"option": "C",
+"types": [
+"mistranslate"
+],
+"evidence": "并非隐喻藩镇割据之势"
+},
+{
+"option": "D",
+"types": [
+"emotion_wrong"
+],
+"evidence": "表现的是困惑与失望，并未体现对未来的希望"
+}
+]
+},
+"chinese.bjgk.2023.q9": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解与推断，不正确的一项是",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"mistranslate"
+],
+"evidence": "而不是劝他们洁身自好。该项将文意说反"
+}
+]
+},
+"chinese.bjgk.2023.q12": {
+"section": "poetry",
+"stem": "以下对诗歌的理解，不正确的一项是（ ）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"time_order"
+],
+"evidence": "该项把归途中的担忧误解为归来后的见闻"
+}
+]
+},
+"chinese.bjgk.2023.q13": {
+"section": "poetry",
+"stem": "以下对诗歌的赏析，正确的一项是（ ）",
+"key": "B",
+"wrong": [
+{
+"option": "A",
+"types": [
+"absolute"
+],
+"evidence": "首联并不构成工整的对仗"
+},
+{
+"option": "C",
+"types": [
+"context_wrong"
+],
+"evidence": "而非着重照应“生事微”"
+},
+{
+"option": "D",
+"types": [
+"emotion_wrong"
+],
+"evidence": "此处主要借指隐者的服饰，表达退隐之意"
+}
+]
+},
+"chinese.bjgk.2024.q9": {
+"section": "classical-chinese",
+"stem": "根据文意,下列理解与推断,不正确的一项是(3 分)",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"cause_effect"
+],
+"evidence": "此项强加因果"
+}
+]
+},
+"chinese.bjgk.2024.q11": {
+"section": "poetry",
+"stem": "下列对四首诗的依次解读,不正确的一项是(3 分)",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"fabricated",
+"emotion_wrong"
+],
+"evidence": "并非写拜谒明主、实现人生价值"
+}
+]
+},
+"chinese.bjgk.2024.q12": {
+"section": "poetry",
+"stem": "下列对四首诗的整体分析,正确的一项是(3 分)",
+"key": "B",
+"wrong": [
+{
+"option": "A",
+"types": [
+"mistranslate",
+"overgeneralize"
+],
+"evidence": "不是马具；且其十并未借助马具衬托马的形象"
+},
+{
+"option": "C",
+"types": [
+"absolute"
+],
+"evidence": "但并非“句句对仗”"
+},
+{
+"option": "D",
+"types": [
+"technique_wrong"
+],
+"evidence": "但没有运用排比"
+}
+]
+},
+"chinese.bjgk.2025.q9": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解与推断，不正确 ．．．的一项是（ ）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"cause_effect"
+],
+"evidence": "B项误判了寓言的论证意图。"
+}
+]
+},
+"chinese.bjgk.2025.q11": {
+"section": "poetry",
+"stem": "下列对三首诗的解读，不正确 ．．．的一项是（ ）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"subject_swap"
+],
+"evidence": "“一言”，指杨颙向诸葛亮进谏的言论"
+}
+]
+},
+"chinese.bjgk.2025.q12": {
+"section": "poetry",
+"stem": "下列对三首诗的赏析，正确的一项是（ ）",
+"key": "B",
+"wrong": [
+{
+"option": "A",
+"types": [
+"fabricated",
+"technique_wrong"
+],
+"evidence": "没有交代“暮春”时令；后两句直接议论诸葛亮的功业"
+},
+{
+"option": "C",
+"types": [
+"technique_wrong"
+],
+"evidence": "前两首并非都使用了比喻和拟人的修辞手法"
+},
+{
+"option": "D",
+"types": [
+"technique_wrong",
+"overgeneralize"
+],
+"evidence": "不能据此认定后两首都“借古讽今、托物言志”"
+}
+]
+},
+"chinese.hd-em.2016.q11": {
+"section": "classical-chinese",
+"stem": "根据文意判断，下列选项与屈原之“所疑”无关的一项是（3 分）",
+"key": "A",
+"wrong": [
+{
+"option": "B",
+"types": [
+"context_wrong"
+],
+"evidence": "B项表达即使多次赴死也不悔改自己的追求"
+},
+{
+"option": "C",
+"types": [
+"context_wrong"
+],
+"evidence": "C项表达宁可突然死去，也不愿采取卑劣媚俗的姿态"
+},
+{
+"option": "D",
+"types": [
+"context_wrong"
+],
+"evidence": "D项表达即使肢体被分解，也不改变志向"
+}
+]
+},
+"chinese.hd-em.2016.q12": {
+"section": "classical-chinese",
+"stem": "下列诗句中“渔父”形象与《渔父》中的最接近的一项是（3 分）",
+"key": "D",
+"wrong": [
+{
+"option": "A",
+"types": [
+"context_wrong"
+],
+"evidence": "更接近屈原的精神品格"
+},
+{
+"option": "B",
+"types": [
+"context_wrong"
+],
+"evidence": "写渔民出没风浪、艰辛谋生的处境"
+},
+{
+"option": "C",
+"types": [
+"context_wrong"
+],
+"evidence": "未突出旷达超脱的处世态度"
+}
+]
+},
+"chinese.hd-em.2017.q15": {
+"section": "poetry",
+"stem": "下列对诗歌的理解和赏析，不正确的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"fabricated"
+],
+"evidence": "属无中生有、过度引申"
+}
+]
+},
+"chinese.hd-em.2017.q16": {
+"section": "poetry",
+"stem": "下列与“有逢即画原非笔，所见皆诗本不言”表达的意思，最接近的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "A",
+"types": [
+"emotion_wrong"
+],
+"evidence": "重在借景抒发怀古之情"
+},
+{
+"option": "B",
+"types": [
+"emotion_wrong"
+],
+"evidence": "强调清美景物稍纵即逝，应及时捕捉、写入诗中"
+},
+{
+"option": "D",
+"types": [
+"emotion_wrong"
+],
+"evidence": "重在表现诗句灵感的自然涌现"
+}
+]
+},
+"chinese.hd-em.2018.q15": {
+"section": "poetry",
+"stem": "下列对本词的理解和赏析，不正确的一项是（3分）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"mistranslate",
+"emotion_wrong"
+],
+"evidence": "并非孩童真实表达心意；以豪迈之语反衬深沉的惜别之情"
+}
+]
+},
+"chinese.hd-em.2018.q16": {
+"section": "poetry",
+"stem": "本词结尾“问相思、他日镜中看，萧萧发”，通过想象离别后的情景来抒发情感。下列诗句运用了这种手法的一项是（3分）",
+"key": "B",
+"wrong": [
+{
+"option": "A",
+"types": [
+"technique_wrong"
+],
+"evidence": "是眼前实景，不符合"
+},
+{
+"option": "C",
+"types": [
+"technique_wrong"
+],
+"evidence": "主要运用化虚为实的手法，并非想象别后的情景"
+},
+{
+"option": "D",
+"types": [
+"technique_wrong"
+],
+"evidence": "主要运用比喻手法，并非想象别后的情景"
+}
+]
+},
+"chinese.hd-em.2019.q11": {
+"section": "classical-chinese",
+"stem": "下列评论书法的诗句，其评论角度不同于其他三项的是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "A",
+"types": [
+"other"
+],
+"evidence": "从书法与书写者心性、品格的关系着眼"
+},
+{
+"option": "B",
+"types": [
+"other"
+],
+"evidence": "着眼于书法所体现的精神气度"
+},
+{
+"option": "D",
+"types": [
+"other"
+],
+"evidence": "着眼于笔画、墨色中蕴藏的内在韵致"
+}
+]
+},
+"chinese.hd-em.2020.q13": {
+"section": "poetry",
+"stem": "下列对两首诗的理解和赏析，正确的一项是（3 分）",
+"key": "D",
+"wrong": [
+{
+"option": "A",
+"types": [
+"cause_effect",
+"overgeneralize"
+],
+"evidence": "意在说明良知；“群英”主要指宴集的弟子们"
+},
+{
+"option": "B",
+"types": [
+"emotion_wrong"
+],
+"evidence": "质疑与批评，并非赞美其巨大影响"
+},
+{
+"option": "C",
+"types": [
+"mistranslate"
+],
+"evidence": "未能体现“钧天”所包含的美妙、和谐之意"
+}
+]
+},
+"chinese.hd-em.2021.q13": {
+"section": "poetry",
+"stem": "下列对两首诗歌的理解与赏析，不正确的一项是（3分）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"technique_wrong",
+"emotion_wrong"
+],
+"evidence": "并非以旗影比喻小人当道，情感也没有在此转入低沉"
+}
+]
+},
+"chinese.hd-em.2021.q14": {
+"section": "poetry",
+"stem": "《剑门》诗中的“销魂”，意指悲伤愁苦。下列诗句中“销魂”的含义与之不同的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "A",
+"types": [
+"mistranslate"
+],
+"evidence": "“销魂”本身仍指悲伤愁苦"
+},
+{
+"option": "B",
+"types": [
+"mistranslate"
+],
+"evidence": "“销魂”指因思念而黯然神伤"
+},
+{
+"option": "D",
+"types": [
+"mistranslate"
+],
+"evidence": "“销魂”仍指悲伤愁苦"
+}
+]
+},
+"chinese.hd-em.2022.q8": {
+"section": "classical-chinese",
+"stem": "下列对作者看法的理解，不正确的两项是（ ）",
+"key": "AD",
+"wrong": [
+{
+"option": "A",
+"types": [
+"fabricated"
+],
+"evidence": "给予肯定，并没有贬斥之论"
+},
+{
+"option": "D",
+"types": [
+"absolute"
+],
+"evidence": "并非后人都只学到皮毛"
+}
+]
+},
+"chinese.hd-em.2022.q11": {
+"section": "poetry",
+"stem": "下列对两首词的理解与赏析，不正确的一项是（ ）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"emotion_wrong",
+"overgeneralize"
+],
+"evidence": "不能将其情感一概归结为“无尽的兴亡之叹”"
+}
+]
+},
+"chinese.hd-em.2023.q9": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解与分析，不正确的一项是（3分）",
+"key": "A",
+"wrong": [
+{
+"option": "A",
+"types": [
+"time_order",
+"overgeneralize"
+],
+"evidence": "A项混淆时间、扩大范围。"
+}
+]
+},
+"chinese.hd-em.2023.q12": {
+"section": "poetry",
+"stem": "下列对两首诗的理解与赏析，正确的一项是（3分）",
+"key": "A",
+"wrong": [
+{
+"option": "B",
+"types": [
+"mistranslate"
+],
+"evidence": "写旧日战袍因长期闲置而蒙尘"
+},
+{
+"option": "C",
+"types": [
+"emotion_wrong"
+],
+"evidence": "表现的是豪迈意气，语势并不低沉"
+},
+{
+"option": "D",
+"types": [
+"mistranslate"
+],
+"evidence": "点明的是诗人生活、抒怀的场景，并非抒情对象"
+}
+]
+},
+"chinese.hd-em.2023.q13": {
+"section": "poetry",
+"stem": "下列对诗歌的理解与分析，不正确的一项是（3分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"mistranslate",
+"emotion_wrong"
+],
+"evidence": "“孤”在此是“辜负”的意思，而非“孤独”"
+}
+]
+},
+"chinese.hd-em.2024.q9": {
+"section": "classical-chinese",
+"stem": "9. 根据文意，下列理解不正确的一项是（3分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"cause_effect"
+],
+"evidence": "并非没有考虑传位给他"
+}
+]
+},
+"chinese.hd-em.2024.q11": {
+"section": "poetry",
+"stem": "11. 下列对本诗的理解与赏析，不正确的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"emotion_wrong"
+],
+"evidence": "主要渲染边塞秋夜空旷、清冷、孤寂的氛围"
+}
+]
+},
+"chinese.hd-em.2024.q12": {
+"section": "poetry",
+"stem": "12. 本诗最后两句使用了对写手法，即不从自己角度着笔，而从对方角度入手，进行悬想揣测，从而曲折地表情达意。下列没有使用对写手法的一项是（3分）",
+"key": "B",
+"wrong": [
+{
+"option": "A",
+"types": [
+"technique_wrong"
+],
+"evidence": "从对方角度表现相思，使用了对写"
+},
+{
+"option": "C",
+"types": [
+"technique_wrong"
+],
+"evidence": "以家人思念自己表现自己的思家之情，使用了对写"
+},
+{
+"option": "D",
+"types": [
+"technique_wrong"
+],
+"evidence": "从亲人一方落笔，使用了对写"
+}
+]
+},
+"chinese.hd-em.2025.q9": {
+"section": "classical-chinese",
+"stem": "根据文章，下列理解与推断，不正确的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"overgeneralize"
+],
+"evidence": "并非认为敦厚持重的官员大多没有主见"
+}
+]
+},
+"chinese.hd-em.2025.q12": {
+"section": "poetry",
+"stem": "下列对两首诗的理解，不正确的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"fabricated"
+],
+"evidence": "也没有描写被热情簇拥的场景"
+}
+]
+},
+"chinese.hd-em.2025.q13": {
+"section": "poetry",
+"stem": "下列对两首诗的赏析，不正确的一项是（3分）",
+"key": "A",
+"wrong": [
+{
+"option": "A",
+"types": [
+"technique_wrong"
+],
+"evidence": "不能构成工整对仗"
+}
+]
+},
+"chinese.hd-qm.2016.q14": {
+"section": "poetry",
+"stem": "下列各项与本诗所表达的意思，不相符的一项是（3分）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"emotion_wrong"
+],
+"evidence": "与本诗突出优秀作品“神采千年生”、能够长久不朽的主旨不相符"
+}
+]
+},
+"chinese.hd-qm.2017.q14": {
+"section": "poetry",
+"stem": "下列对诗歌的理解和分析，不正确的一项是（）（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"mistranslate",
+"context_wrong"
+],
+"evidence": "承接前文以书写喻征战的想象"
+}
+]
+},
+"chinese.hd-qm.2017.q15": {
+"section": "poetry",
+"stem": "下列诗句与“丈夫身在要有立，逆虏运尽行当平”表达的情感，相近的一项是（）（3分）",
+"key": "D",
+"wrong": [
+{
+"option": "A",
+"types": [
+"emotion_wrong"
+],
+"evidence": "突出征战环境的艰苦，与题句的情感不同"
+},
+{
+"option": "B",
+"types": [
+"emotion_wrong"
+],
+"evidence": "主要表达对国事的忧虑与对无人担当的悲愤"
+},
+{
+"option": "C",
+"types": [
+"emotion_wrong"
+],
+"evidence": "主要表达征人的思乡之情"
+}
+]
+},
+"chinese.hd-qm.2018.q15": {
+"section": "poetry",
+"stem": "下列对本诗的理解与赏析，不正确的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"technique_wrong",
+"mistranslate"
+],
+"evidence": "这两句是以哀景衬哀情；“闲”也不能理解为浮云悠闲"
+}
+]
+},
+"chinese.hd-qm.2018.q16": {
+"section": "poetry",
+"stem": "“临歧击剑生铜吼”句借“击剑”这一动作抒发情感。下列诗句也运用了这种手法，所抒发的情感与“临歧”句最接近的一项是（3分）",
+"key": "D",
+"wrong": [
+{
+"option": "A",
+"types": [
+"emotion_wrong"
+],
+"evidence": "与原句的悲愤失意不尽相同"
+},
+{
+"option": "B",
+"types": [
+"emotion_wrong"
+],
+"evidence": "表现投身军旅、昂扬豪迈的情怀"
+},
+{
+"option": "C",
+"types": [
+"emotion_wrong"
+],
+"evidence": "侧重表现奋勇抗争的气概"
+}
+]
+},
+"chinese.hd-qm.2019.q8": {
+"section": "classical-chinese",
+"stem": "下列虚词填入文中第二段横线处，最符合文意的一项是（2 分）",
+"key": "D",
+"wrong": [
+{
+"option": "A",
+"types": [
+"cause_effect"
+],
+"evidence": "A项“故”表因果"
+},
+{
+"option": "B",
+"types": [
+"other"
+],
+"evidence": "B项“亦”表并列或递进"
+},
+{
+"option": "C",
+"types": [
+"cause_effect"
+],
+"evidence": "C项“以”可表目的、原因等"
+}
+]
+},
+"chinese.hd-qm.2020.q8": {
+"section": "classical-chinese",
+"stem": "下列对“黄生在其家”中的“其”指代内容的理解，正确的一项是",
+"key": "B",
+"wrong": [
+{
+"option": "A",
+"types": [
+"subject_swap"
+],
+"evidence": "“其”指黄生"
+},
+{
+"option": "C",
+"types": [
+"subject_swap"
+],
+"evidence": "“其”指黄生"
+},
+{
+"option": "D",
+"types": [
+"subject_swap"
+],
+"evidence": "“其”指黄生"
+}
+]
+},
+"chinese.hd-qm.2020.q13": {
+"section": "poetry",
+"stem": "下列对两首诗的理解和赏析，不正确的一项是",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"fabricated"
+],
+"evidence": "诗中并未交代第二首棋局的最终胜负"
+}
+]
+},
+"chinese.hd-qm.2021.q9": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解不正确．．．的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"subject_swap"
+],
+"evidence": "该项将文章风格误解为人物的行为性情"
+}
+]
+},
+"chinese.hd-qm.2021.q13": {
+"section": "poetry",
+"stem": "下列对诗句的理解，不正确．．．的一项是（3 分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"mistranslate",
+"emotion_wrong"
+],
+"evidence": "并非“写字作画”……并非悠然自得"
+}
+]
+},
+"chinese.hd-qm.2021.q14": {
+"section": "poetry",
+"stem": "下列对诗歌的理解和赏析，不正确．．．的一项是（3 分）",
+"key": "A",
+"wrong": [
+{
+"option": "A",
+"types": [
+"technique_wrong"
+],
+"evidence": "并无明显的想象、回忆等虚写内容"
+}
+]
+},
+"chinese.hd-qm.2022.q9": {
+"section": "classical-chinese",
+"stem": "下列对文章内容的理解，不正确的一项是（3 分）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"emotion_wrong",
+"subject_swap"
+],
+"evidence": "作者肯定、尊重地位卑微而品性贤良的人"
+}
+]
+},
+"chinese.hd-qm.2022.q11": {
+"section": "poetry",
+"stem": "下列对这组诗的理解和赏析，不正确的一项是（3 分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"mistranslate",
+"emotion_wrong"
+],
+"evidence": "并非说竹子不能约束自己，更没有表现其“孤高狂傲”"
+}
+]
+},
+"chinese.hd-qm.2023.q8": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解和分析，不正确的一项是（      ）",
+"key": "A",
+"wrong": [
+{
+"option": "A",
+"types": [
+"absolute"
+],
+"evidence": "而非否定剑阁地理优势的重要性"
+}
+]
+},
+"chinese.hd-qm.2023.q12": {
+"section": "poetry",
+"stem": "下列对这首词的理解与赏析，不正确的一项是（        ）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"subject_swap"
+],
+"evidence": "以月色映衬梅影，并非以梅影烘托月色"
+}
+]
+},
+"chinese.hd-qm.2024.q9": {
+"section": "classical-chinese",
+"stem": "9.下列对文章的理解，不正确．．．的一项是(3 分)",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"subject_swap",
+"mistranslate"
+],
+"evidence": "“威仪呵引甚盛”的是水南巡检；报的是自己的名字，而非官位"
+}
+]
+},
+"chinese.hd-qm.2024.q11": {
+"section": "poetry",
+"stem": "11.下列对诗歌的理解，不正确．．．的一项是(3 分)",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"mistranslate",
+"cause_effect"
+],
+"evidence": "“怀役”指心念行役；该句也不是交代离家返任的原因"
+}
+]
+},
+"chinese.hd-qm.2024.q12": {
+"section": "poetry",
+"stem": "12. 下列对诗歌的理解与赏析，不正确的一项是（3分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"emotion_wrong",
+"context_wrong"
+],
+"evidence": "两句虽都有“临流”的情境，表达的情感却不同。"
+}
+]
+},
+"chinese.hd-qm.2025.q9": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解与推断，不正确的一项是（           ）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"subject_swap",
+"cause_effect"
+],
+"evidence": "是文中“世之儒者”的看法，并非作者的观点"
+}
+]
+},
+"chinese.hd-qm.2025.q11.2": {
+"section": "classical-chinese",
+"stem": "（2）材料①提出了关于“成人”的两种说法，下列对此解读不恰当的一项是（               ）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"overgeneralize"
+],
+"evidence": "第二种则没有强调礼乐对于完善人格的作用"
+}
+]
+},
+"chinese.hd-qm.2025.q12": {
+"section": "poetry",
+"stem": "下列对本词的理解，不正确的一项是（                         ）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"mistranslate",
+"emotion_wrong"
+],
+"evidence": "不能简单理解为赞美诸葛亮的才华气节"
+}
+]
+},
+"chinese.hd-qm.2025.q13": {
+"section": "poetry",
+"stem": "下列对本词的赏析，不正确的一项是（                         ）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"mistranslate",
+"emotion_wrong"
+],
+"evidence": "“惊”表现对风雨摧折的惊惧与感伤"
+}
+]
+},
+"chinese.hd-ym.2016.q13": {
+"section": "poetry",
+"stem": "下列填人《百字令》（又名“念奴娇”）横线处的诗句，与整首词最相合的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "A",
+"types": [
+"other"
+],
+"evidence": "A项两句各七字，不合此处句式"
+}
+]
+},
+"chinese.hd-ym.2016.q16": {
+"section": "poetry",
+"stem": "下列诗句以“雪”为吟咏对象的一项是（3分）",
+"key": "B",
+"wrong": [
+{
+"option": "A",
+"types": [
+"subject_swap"
+],
+"evidence": "吟咏对象是李花，而非雪"
+},
+{
+"option": "C",
+"types": [
+"subject_swap"
+],
+"evidence": "“千重雪”比喻层叠翻涌的浪花"
+},
+{
+"option": "D",
+"types": [
+"subject_swap"
+],
+"evidence": "雪是衬托花木的环境因素，并非吟咏主体"
+}
+]
+},
+"chinese.hd-ym.2017.q15": {
+"section": "poetry",
+"stem": "下列对两首诗歌的理解，不正确的一项是（3 分）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"mistranslate"
+],
+"evidence": "表现鹭鸶高飞的志向，并非描写其生存环境"
+}
+]
+},
+"chinese.hd-ym.2017.q16": {
+"section": "poetry",
+"stem": "刘诗颔联运用了动静结合的手法，下列诗句没有运用这一手法的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "A",
+"types": [
+"technique_wrong"
+],
+"evidence": "以声衬静，运用了动静结合"
+},
+{
+"option": "B",
+"types": [
+"technique_wrong"
+],
+"evidence": "“江枫渔火”呈现相对静止的夜景，运用了动静结合"
+},
+{
+"option": "D",
+"types": [
+"technique_wrong"
+],
+"evidence": "有声与无声相映衬，运用了动静结合"
+}
+]
+},
+"chinese.hd-ym.2018.q13": {
+"section": "classical-chinese",
+"stem": "下列对文章内容得理解，不正确的一项是（3分）",
+"key": "c",
+"wrong": [
+{
+"option": "C",
+"types": [
+"mistranslate"
+],
+"evidence": "并非说他们“不明白朝廷的用人标准”"
+}
+]
+},
+"chinese.hd-ym.2018.q15": {
+"section": "poetry",
+"stem": "下列对本诗的理解和赏析，不正确的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"subject_swap",
+"emotion_wrong"
+],
+"evidence": "“人”指诗人自己，并非“别人”；并无批评世态炎凉之意"
+}
+]
+},
+"chinese.hd-ym.2018.q16": {
+"section": "poetry",
+"stem": "“旧入故园尝识主，如今社日远看人”运用对比手法表达情感。下列诗句没有运用这种手法的一项是（3分）",
+"key": "A",
+"wrong": [
+{
+"option": "B",
+"types": [
+"technique_wrong"
+],
+"evidence": "将四郊大雪纷飞与华清宫中雪落即融的情景对比"
+},
+{
+"option": "C",
+"types": [
+"technique_wrong"
+],
+"evidence": "将友人壮心未减、仍如青春之时与自己历经磨难、早生白发的境况对比"
+},
+{
+"option": "D",
+"types": [
+"technique_wrong"
+],
+"evidence": "将来时柳丝嫩黄与去时柳絮纷飞的景象对比"
+}
+]
+},
+"chinese.hd-ym.2019.q13": {
+"section": "poetry",
+"stem": "下列李白诗歌中，与《望庐山瀑布水（其一）》题材不同的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "A",
+"types": [
+"context_wrong"
+],
+"evidence": "属于山水游览题材"
+},
+{
+"option": "B",
+"types": [
+"context_wrong"
+],
+"evidence": "属于山水游览题材"
+},
+{
+"option": "D",
+"types": [
+"context_wrong"
+],
+"evidence": "属于山水游览题材"
+}
+]
+},
+"chinese.hd-ym.2020.q8": {
+"section": "classical-chinese",
+"stem": "下列对文章的理解，不正确的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"absolute"
+],
+"evidence": "该项将“不尽取”说成完全不收，曲解了文意。"
+}
+]
+},
+"chinese.hd-ym.2020.q12": {
+"section": "poetry",
+"stem": "下列对本词的理解与赏析，不正．．确．的一项是（3 分）",
+"key": "A",
+"wrong": [
+{
+"option": "A",
+"types": [
+"fabricated",
+"overgeneralize"
+],
+"evidence": "词中也没有描写夕阳。“万物凋残”亦属夸大"
+}
+]
+},
+"chinese.hd-ym.2020.q13": {
+"section": "poetry",
+"stem": "“空望眼、悬愁碧海”一句中“悬”字化无形为有形，下列诗句的“悬”字也具有这一表达效果的是（3 分）",
+"key": "C",
+"wrong": [
+{
+"option": "A",
+"types": [
+"technique_wrong"
+],
+"evidence": "描写的是可见的形象"
+},
+{
+"option": "B",
+"types": [
+"technique_wrong"
+],
+"evidence": "描写的也是可见之物"
+},
+{
+"option": "D",
+"types": [
+"technique_wrong"
+],
+"evidence": "雨丝本是可见之物，不属于化无形为有形"
+}
+]
+},
+"chinese.hd-ym.2021.q8": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解不正．．确．的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"fabricated",
+"cause_effect"
+],
+"evidence": "“有众多能臣却不用”于文无据，不能据此将其概括"
+}
+]
+},
+"chinese.hd-ym.2021.q12": {
+"section": "poetry",
+"stem": "下列对诗句的理解与赏析，不正确．．．的一项是（3 分）",
+"key": "A",
+"wrong": [
+{
+"option": "A",
+"types": [
+"emotion_wrong"
+],
+"evidence": "不能据此理解为“写出了东渡求学的迫切心情”"
+}
+]
+},
+"chinese.hd-ym.2021.q13": {
+"section": "poetry",
+"stem": "“愁黯黯，浓于酒”一句，以酒写愁，化虚为实。下列诗句没有．．使用这一手法的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "A",
+"types": [
+"technique_wrong"
+],
+"evidence": "将抽象的别恨转化为可见的落花，属于化虚为实"
+},
+{
+"option": "C",
+"types": [
+"technique_wrong"
+],
+"evidence": "使无形的愁绪具有可见的形态，属于化虚为实"
+},
+{
+"option": "D",
+"types": [
+"technique_wrong"
+],
+"evidence": "赋予抽象情感以具体的重量，属于化虚为实"
+}
+]
+},
+"chinese.hd-ym.2022.q8": {
+"section": "classical-chinese",
+"stem": "下列对文章内容的理解，不正确．．．的一项是（3 分）",
+"key": "A",
+"wrong": [
+{
+"option": "A",
+"types": [
+"subject_swap"
+],
+"evidence": "A项将两者的作用颠倒，理解不正确。"
+}
+]
+},
+"chinese.hd-ym.2022.q12": {
+"section": "poetry",
+"stem": "下列对《出塞》诗句的理解和赏析，不正确．．．的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"emotion_wrong"
+],
+"evidence": "诗中没有表现思乡之情的明确依据"
+}
+]
+},
+"chinese.hd-ym.2023.q9": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解与分析，不正确的一项是（                             ）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"mistranslate"
+],
+"evidence": "重点不在指出宋朝财用匮乏的现实"
+}
+]
+},
+"chinese.hd-ym.2023.q12": {
+"section": "poetry",
+"stem": "下列对诗句的理解与分析，不正确的一项是（               ）",
+"key": "A",
+"wrong": [
+{
+"option": "A",
+"types": [
+"subject_swap",
+"emotion_wrong"
+],
+"evidence": "“凄恻”主要表现杜甫见到故人遗作时的哀思"
+}
+]
+},
+"chinese.hd-ym.2023.q13": {
+"section": "poetry",
+"stem": "下列对诗歌的理解与赏析，不正确的一项是（               ）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"mistranslate"
+],
+"evidence": "不是感慨张芝、王羲之的成就无人可及"
+}
+]
+},
+"chinese.hd-ym.2024.q12": {
+"section": "poetry",
+"stem": "下列对本词的理解，不．正确．．的一项是（3 分）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"context_wrong"
+],
+"evidence": "该项将典故内容误作词中实景"
+}
+]
+},
+"chinese.hd-ym.2024.q13": {
+"section": "poetry",
+"stem": "本词注重炼字，用词讲究。下列理解与赏析，不正确．．．的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"subject_swap"
+],
+"evidence": "突出角声的震撼力，并非突出夕阳的绮丽动人"
+}
+]
+},
+"chinese.hd-ym.2025.q9": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解与推断，不正确的一项是（ ）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"mistranslate",
+"fabricated"
+],
+"evidence": "“义”侧重战争的正当性，并非守信之义"
+}
+]
+},
+"chinese.hd-ym.2025.q11": {
+"section": "poetry",
+"stem": "下列对本诗的理解，不正确的一项是（ ）.",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"fabricated",
+"emotion_wrong"
+],
+"evidence": "透露战乱带来的忧虑，并非“自得其乐”"
+}
+]
+},
+"chinese.hd-ym.2025.q12": {
+"section": "poetry",
+"stem": "下列对本诗的理解和赏析，不正确的一项是（ ）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"mistranslate",
+"emotion_wrong"
+],
+"evidence": "“故畦”指草堂附近原有的田畦，并非故乡田园"
+}
+]
+},
+"chinese.xc-em.2016.q15": {
+"section": "poetry",
+"stem": "对这首诗的理解和赏析，不正确的一项是（3 分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"technique_wrong",
+"emotion_wrong"
+],
+"evidence": "“欸乃一声”以声衬静；前两句也没有明显的低沉情绪"
+}
+]
+},
+"chinese.xc-em.2016.q16": {
+"section": "poetry",
+"stem": "下面诗句与“回看天际下中流，岩上无心云相逐”中心境不相同的一项是（3 分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"emotion_wrong"
+],
+"evidence": "未表现题干中悠然忘机、超然物外的心境"
+}
+]
+},
+"chinese.xc-em.2017.q8": {
+"section": "classical-chinese",
+"stem": "对下列词语的解释不正确的一项是（3分）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"mistranslate"
+],
+"evidence": "“除”在这里是“免除”，不是“任命”。"
+}
+]
+},
+"chinese.xc-em.2017.q14": {
+"section": "poetry",
+"stem": "下列对本词的理解，不正确的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"emotion_wrong"
+],
+"evidence": "其艳丽并未衬托愉悦心情"
+}
+]
+},
+"chinese.xc-em.2017.q15": {
+"section": "poetry",
+"stem": "张炎的这首词运用了借物寄托思想感情的手法。下列各项都是《红楼梦》中大观园儿女咏菊的诗句，其中没有运用这一手法的一项是（3分）",
+"key": "A",
+"wrong": [
+{
+"option": "B",
+"types": [
+"technique_wrong"
+],
+"evidence": "借菊寄托自己傲岸不俗的情怀"
+},
+{
+"option": "C",
+"types": [
+"technique_wrong"
+],
+"evidence": "借菊寄托对高洁人格的追求"
+},
+{
+"option": "D",
+"types": [
+"technique_wrong"
+],
+"evidence": "借菊的“高情”自况"
+}
+]
+},
+"chinese.xc-em.2018.q12": {
+"section": "classical-chinese",
+"stem": "下列用来描述宋昭公的成语，不正确的一项是（3分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"mistranslate"
+],
+"evidence": "多用于制度、文化等方面的变革"
+}
+]
+},
+"chinese.xc-em.2018.q15": {
+"section": "poetry",
+"stem": "下列对本词的理解，不正确的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"subject_swap",
+"fabricated"
+],
+"evidence": "并非东风传来消息，词中没有“频传捷报”之意。"
+}
+]
+},
+"chinese.xc-em.2019.q12": {
+"section": "classical-chinese",
+"stem": "下列对文意的理解，不正确．．．的一项是（3 分）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"mistranslate",
+"time_order"
+],
+"evidence": "混淆了著作的性质与时代"
+}
+]
+},
+"chinese.xc-em.2019.q14": {
+"section": "poetry",
+"stem": "下列对本诗的理解，不正确的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"subject_swap",
+"mistranslate"
+],
+"evidence": "写的是文天祥，而非作者自己；“乾坤浩荡”也不是直接描写时局动荡"
+}
+]
+},
+"chinese.xc-em.2019.q15": {
+"section": "poetry",
+"stem": "“子规”也即“杜鹃”，这一意象在不同诗词中所营造的氛围也各不相同。下列诗词中与本诗中的“子规”所营造的氛围差异最大．．．．的一项是（3 分）",
+"key": "C",
+"wrong": [
+{
+"option": "A",
+"types": [
+"emotion_wrong"
+],
+"evidence": "营造凄清悲凉的氛围，与本诗相近"
+},
+{
+"option": "B",
+"types": [
+"emotion_wrong"
+],
+"evidence": "与本诗的悲壮意蕴相通"
+},
+{
+"option": "D",
+"types": [
+"emotion_wrong"
+],
+"evidence": "营造孤寂凄冷的氛围，与本诗相近"
+}
+]
+},
+"chinese.xc-em.2020.q9": {
+"section": "classical-chinese",
+"stem": "下列对原文的理解和分析，不正确．．．的一项是（3 分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"mistranslate"
+],
+"evidence": "并不是要求臣下坚持违抗国君命令、刻意提出不同政见"
+}
+]
+},
+"chinese.xc-em.2020.q12": {
+"section": "poetry",
+"stem": "下面对本诗的理解和分析，不正确．．．的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"mistranslate"
+],
+"evidence": "把“即使……尚且……何况……”的意思误解"
+}
+]
+},
+"chinese.xc-em.2020.q13": {
+"section": "poetry",
+"stem": "下面诗句都有“蝶”，与“春浅香寒蝶未游”中“蝶”的形象特点相似的一项是（3 分）",
+"key": "C",
+"wrong": [
+{
+"option": "A",
+"types": [
+"context_wrong"
+],
+"evidence": "表现其活跃自在，与原句不同。"
+},
+{
+"option": "B",
+"types": [
+"context_wrong"
+],
+"evidence": "表现其逐花而飞的活跃状态，与原句不同。"
+},
+{
+"option": "D",
+"types": [
+"context_wrong"
+],
+"evidence": "表现其轻盈灵动，与原句不同。"
+}
+]
+},
+"chinese.xc-em.2021.q12": {
+"section": "poetry",
+"stem": "下列对这首词上阕的理解，不正确的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"emotion_wrong"
+],
+"evidence": "表现投身抗敌事业的豪情，并非表达对环境艰苦的无奈"
+}
+]
+},
+"chinese.xc-em.2021.q13": {
+"section": "poetry",
+"stem": "下阕写到“且教儿诵《花间集》”。以下各组句子，最不可能选自《花间集》的一项是（3分）",
+"key": "D",
+"wrong": [
+{
+"option": "A",
+"types": [
+"context_wrong"
+],
+"evidence": "这三项的内容和语言都与花间词较为接近"
+},
+{
+"option": "B",
+"types": [
+"context_wrong"
+],
+"evidence": "这三项的内容和语言都与花间词较为接近"
+},
+{
+"option": "C",
+"types": [
+"context_wrong"
+],
+"evidence": "这三项的内容和语言都与花间词较为接近"
+}
+]
+},
+"chinese.xc-em.2022.q9": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解和分析，不正确的一项是（             ）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"absolute",
+"mistranslate"
+],
+"evidence": "“知源”不等于从根源上杜绝疾病，选项夸大了该书的作用"
+}
+]
+},
+"chinese.xc-em.2022.q11": {
+"section": "poetry",
+"stem": "下列对词句的分析，不正确的一项是（                ）",
+"key": "A",
+"wrong": [
+{
+"option": "A",
+"types": [
+"mistranslate",
+"time_order"
+],
+"evidence": "“微明”写夜间灯火微弱，并不是说天将要亮"
+}
+]
+},
+"chinese.xc-em.2022.q12": {
+"section": "poetry",
+"stem": "下列对这首词的理解与赏析，不正确的一项是（   ）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"fabricated"
+],
+"evidence": "词中没有足够依据表明此处暗指当权者翻云覆雨"
+}
+]
+},
+"chinese.xc-em.2023.q9": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解与推断，不．正确．．的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"mistranslate",
+"cause_effect"
+],
+"evidence": "并非宓子贱实际依靠严刑治理；也不是不敢贪求捕鱼数量之多"
+}
+]
+},
+"chinese.xc-em.2023.q11": {
+"section": "poetry",
+"stem": "下列对作品词句的分析，不正确．．．的一项是（3 分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"mistranslate",
+"emotion_wrong"
+],
+"evidence": "并非“日常的不堪”……而非“愤怒”"
+}
+]
+},
+"chinese.xc-em.2024.q9": {
+"section": "classical-chinese",
+"stem": "下列句子，最适合．．．填在材料三【甲】处的一句是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "A",
+"types": [
+"context_wrong"
+],
+"evidence": "未能直接揭示王安石批评的核心理由"
+},
+{
+"option": "C",
+"types": [
+"absolute",
+"context_wrong"
+],
+"evidence": "与前文已举王安石之批评相矛盾"
+},
+{
+"option": "D",
+"types": [
+"subject_swap",
+"context_wrong"
+],
+"evidence": "容易使其成为本文作者的直接判断"
+}
+]
+},
+"chinese.xc-em.2024.q11": {
+"section": "poetry",
+"stem": "以下对诗歌的理解，不正确．．．的一项是（3 分）",
+"key": "A",
+"wrong": [
+{
+"option": "A",
+"types": [
+"cause_effect"
+],
+"evidence": "该项颠倒了因果关系。"
+}
+]
+},
+"chinese.xc-em.2024.q12": {
+"section": "poetry",
+"stem": "以下对诗歌的赏析，不正确．．．的一项是（3 分）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"overgeneralize",
+"technique_wrong"
+],
+"evidence": "但首联、尾联并未形成这样的对仗"
+}
+]
+},
+"chinese.xc-em.2025.q9": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解与推断，不正确的一项是（3分）",
+"key": "A",
+"wrong": [
+{
+"option": "A",
+"types": [
+"cause_effect"
+],
+"evidence": "不能把根本原因简单归结为边境之患"
+}
+]
+},
+"chinese.xc-em.2025.q11": {
+"section": "poetry",
+"stem": "下列对本词的理解，不正确的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"mistranslate",
+"cause_effect"
+],
+"evidence": "不能将其理解为畅饮长歌真的引发了鼍吼龙吟"
+}
+]
+},
+"chinese.xc-em.2025.q12": {
+"section": "poetry",
+"stem": "下列对本词的理解与赏析，正确的一项是（3分）",
+"key": "A",
+"wrong": [
+{
+"option": "B",
+"types": [
+"emotion_wrong"
+],
+"evidence": "含有自嘲意味，并非懊悔自己不忘名利"
+},
+{
+"option": "C",
+"types": [
+"context_wrong",
+"emotion_wrong"
+],
+"evidence": "并非由回忆转到现实，也不能据此认定词人决心隐居避世"
+},
+{
+"option": "D",
+"types": [
+"emotion_wrong"
+],
+"evidence": "不能简单归结为贬谪之悲"
+}
+]
+},
+"chinese.xc-qm.2016.q16": {
+"section": "poetry",
+"stem": "下面对这首诗的理解和赏析，不正确的一项是（3 分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"subject_swap",
+"fabricated"
+],
+"evidence": "并非借画莲、画杏的经历描摹墨牡丹"
+}
+]
+},
+"chinese.xc-qm.2016.q17.1": {
+"section": "poetry",
+"stem": "“缥缈形才具，扶疏态自完”两句诗，体现了中国传统诗画创作对“神似”的看重。\n①下面各首诗，没有明显体现“神似”主张的一项是（3 分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"technique_wrong"
+],
+"evidence": "侧重外在形色，没有明显突出对象的内在精神或神韵"
+}
+]
+},
+"chinese.xc-qm.2017.q15": {
+"section": "poetry",
+"stem": "下列对这两首诗的理解，不正确的一项是（3分）",
+"key": "A",
+"wrong": [
+{
+"option": "A",
+"types": [
+"mistranslate"
+],
+"evidence": "突出春夜的幽静安宁，而非“生机盎然，富有动态美”"
+}
+]
+},
+"chinese.xc-qm.2017.q16": {
+"section": "poetry",
+"stem": "钱诗“山月随客来”运用了拟人的手法，使“山月”具有了人的行为和感情，明月“随”客人赴约，更助主人“兴不浅”。下列诗句没有运用这一手法的一项是（3分）",
+"key": "B",
+"wrong": [
+{
+"option": "A",
+"types": [
+"technique_wrong"
+],
+"evidence": "“知”“不遣”赋予春风以人的情感和意志"
+},
+{
+"option": "C",
+"types": [
+"technique_wrong"
+],
+"evidence": "“怨”将人的情感赋予啼鸟"
+},
+{
+"option": "D",
+"types": [
+"technique_wrong"
+],
+"evidence": "赋予花朵以人的情感、神态和动作"
+}
+]
+},
+"chinese.xc-qm.2018.q13": {
+"section": "classical-chinese",
+"stem": "下列对文意的理解，不正确的一项是（3分）",
+"key": "A",
+"wrong": [
+{
+"option": "A",
+"types": [
+"cause_effect",
+"time_order"
+],
+"evidence": "并非因为儿子读书没有成效，也不是说他当时就是乞丐"
+}
+]
+},
+"chinese.xc-qm.2018.q15": {
+"section": "poetry",
+"stem": "下列对本诗的理解，不正确的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"fabricated",
+"emotion_wrong"
+],
+"evidence": "并无“难以下咽”之意；贬抑理解不符合全诗赞美山居生活的情感基调"
+}
+]
+},
+"chinese.xc-qm.2018.q16": {
+"section": "poetry",
+"stem": "“有时自发钟磬响”一句，通过钟磬之声写出了宁静的氛围。下列句子中对钟声的描写没有体现宁静氛围的一项是（3分）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"emotion_wrong"
+],
+"evidence": "呈现热闹而非宁静的氛围"
+}
+]
+},
+"chinese.xc-qm.2019.q9": {
+"section": "classical-chinese",
+"stem": "下列词句括号中补充的虚词，不正确的一项是（3 分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"mistranslate"
+],
+"evidence": "前后没有转折关系，不能补入表示转折的“然”"
+}
+]
+},
+"chinese.xc-qm.2019.q11": {
+"section": "classical-chinese",
+"stem": "下列的理解和分析，不符合文意的一项是（3 分）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"mistranslate",
+"fabricated"
+],
+"evidence": "并非所谓“陪饮”；并未交代陆羽是否收下钱"
+}
+]
+},
+"chinese.xc-qm.2019.q14": {
+"section": "poetry",
+"stem": "下列对本诗的理解，不正确的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"time_order"
+],
+"evidence": "选项将尚未发生的情景误作眼前事实"
+}
+]
+},
+"chinese.xc-qm.2019.q15": {
+"section": "poetry",
+"stem": "“争挽长条落香雪”句，用落雪喻落花。下列诗句没有使用比喻来形容落花的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "A",
+"types": [
+"technique_wrong"
+],
+"evidence": "以纷纷红雨形容飘落的桃花，属于明喻"
+},
+{
+"option": "C",
+"types": [
+"technique_wrong"
+],
+"evidence": "以乱雪形容纷落的梅花，属于明喻"
+},
+{
+"option": "D",
+"types": [
+"technique_wrong"
+],
+"evidence": "以地上的“星”比喻散落的花，属于借喻"
+}
+]
+},
+"chinese.xc-qm.2020.q6": {
+"section": "classical-chinese",
+"stem": "下列对文段的理解或分析，不符合文意的一项是（         ）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"emotion_wrong"
+],
+"evidence": "意在启发齐王反省，而非着重“揭露齐国政治的黑暗”"
+}
+]
+},
+"chinese.xc-qm.2020.q7": {
+"section": "poetry",
+"stem": "下面对这首诗内容的理解，不正确的一项是（       ）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"emotion_wrong"
+],
+"evidence": "实为借酒浇愁、自我宽解，并非真正提振情绪"
+}
+]
+},
+"chinese.xc-qm.2021.q8": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解和判断，不正确的一项是（3 分）",
+"key": "A",
+"wrong": [
+{
+"option": "A",
+"types": [
+"mistranslate",
+"subject_swap"
+],
+"evidence": "并非“只想躲在江南”；并非激励皇帝亲自率部进取中原"
+}
+]
+},
+"chinese.xc-qm.2021.q12": {
+"section": "poetry",
+"stem": "下列对这首诗前四句的理解，不正确的一项是（3 分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"mistranslate"
+],
+"evidence": "“赤米”指粗劣的米，并非“高品质的米”"
+}
+]
+},
+"chinese.xc-qm.2021.q13": {
+"section": "poetry",
+"stem": "本诗后四句用“元亮”“少游”“鸟兽同群”“辙环”等典故来表达心志， 下列对这几处典故的分析，不正确的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"mistranslate",
+"context_wrong"
+],
+"evidence": "“款段”是驽马；并非以其富贵反衬作者的淡泊"
+}
+]
+},
+"chinese.xc-qm.2022.q11": {
+"section": "poetry",
+"stem": "下列对诗句的分析，不正确．．．的一项是（3 分）",
+"key": "A",
+"wrong": [
+{
+"option": "A",
+"types": [
+"cause_effect"
+],
+"evidence": "“眼花”是醉酒所致，并非强调年老眼花"
+}
+]
+},
+"chinese.xc-qm.2022.q12": {
+"section": "poetry",
+"stem": "下列对这首诗的理解与赏析，正确的一项是（3 分）",
+"key": "D",
+"wrong": [
+{
+"option": "A",
+"types": [
+"mistranslate"
+],
+"evidence": "“白眼”表示傲视、不屑；“青眼”表示喜爱、看重"
+},
+{
+"option": "B",
+"types": [
+"absolute"
+],
+"evidence": "不能说形象“完全一致”"
+},
+{
+"option": "C",
+"types": [
+"overgeneralize"
+],
+"evidence": "《燕歌行》则多次换韵"
+}
+]
+},
+"chinese.xc-qm.2023.q9": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解与推断，不正确．．．的一项是（3 分）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"overgeneralize",
+"absolute"
+],
+"evidence": "并非任何一类人被审慎任用后都能为国家发展作贡献"
+}
+]
+},
+"chinese.xc-qm.2023.q11": {
+"section": "poetry",
+"stem": "下列对诗句的分析，不正确．．．的一项是（3 分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"mistranslate"
+],
+"evidence": "并非写匠人为丹桂难以充作建屋之材而惋惜"
+}
+]
+},
+"chinese.xc-qm.2023.q12": {
+"section": "poetry",
+"stem": "下列对这首诗的理解与赏析，正确的一项是（3 分）",
+"key": "D",
+"wrong": [
+{
+"option": "A",
+"types": [
+"mistranslate",
+"subject_swap"
+],
+"evidence": "并非把叶子比作利剪"
+},
+{
+"option": "B",
+"types": [
+"context_wrong"
+],
+"evidence": "指向王熙凤，二者所指不同"
+},
+{
+"option": "C",
+"types": [
+"emotion_wrong"
+],
+"evidence": "表达的是对自身价值和人格的坚守"
+}
+]
+},
+"chinese.xc-qm.2024.q9": {
+"section": "classical-chinese",
+"stem": "9.根据文意，下列理解与推断，不正确的一项是(3 分)",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"subject_swap"
+],
+"evidence": "选项将管仲与群臣的态度混为一谈"
+}
+]
+},
+"chinese.xc-qm.2024.q12": {
+"section": "poetry",
+"stem": "12.以下对诗歌的理解，不正确的一项是(3 分)",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"mistranslate"
+],
+"evidence": "“剪伐”指砍伐摧折，并非请邻居帮助修剪树木"
+}
+]
+},
+"chinese.xc-qm.2024.q13": {
+"section": "poetry",
+"stem": "13. 诗人运用想象，描写了自己离开之后的情景，开拓了诗歌意境。下列句中没有运用想象手法的一项是(3分)",
+"key": "B",
+"wrong": [
+{
+"option": "A",
+"types": [
+"technique_wrong"
+],
+"evidence": "“若待”领起假设"
+},
+{
+"option": "C",
+"types": [
+"technique_wrong"
+],
+"evidence": "继而想象沿途青山绿水与友人相伴"
+},
+{
+"option": "D",
+"types": [
+"technique_wrong"
+],
+"evidence": "设想回家后洗客袍、调笙、焚香的生活情景"
+}
+]
+},
+"chinese.xc-qm.2025.q9": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解与推断，不正确的一项是（ ）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"fabricated"
+],
+"evidence": "文中并未赞扬君子“讷言敏行”的品格"
+}
+]
+},
+"chinese.xc-qm.2025.q12": {
+"section": "poetry",
+"stem": "下列对诗歌的理解，不正确的一项是（ ）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"fabricated",
+"mistranslate"
+],
+"evidence": "“薄烟”没有交代是山中人家的炊烟；并非“凝滞不动”"
+}
+]
+},
+"chinese.xc-qm.2025.q13": {
+"section": "poetry",
+"stem": "下列对诗歌的理解与赏析，正确的一项是（ ）",
+"key": "C",
+"wrong": [
+{
+"option": "A",
+"types": [
+"emotion_wrong"
+],
+"evidence": "表达的是悲愤不平，而非积极进取"
+},
+{
+"option": "B",
+"types": [
+"technique_wrong"
+],
+"evidence": "并非以动衬静"
+},
+{
+"option": "D",
+"types": [
+"other",
+"overgeneralize"
+],
+"evidence": "语言凝练典雅；不能笼统说成“直接”"
+}
+]
+},
+"chinese.xc-ym.2016.q12": {
+"section": "classical-chinese",
+"stem": "下列各项表述，与本文作者的观点不一致的一项是（3 分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"absolute",
+"context_wrong"
+],
+"evidence": "认为文章必须取法先秦两汉，诗歌必须取法汉魏盛唐"
+}
+]
+},
+"chinese.xc-ym.2016.q15": {
+"section": "poetry",
+"stem": "下面对这首诗的理解和赏析，不正确的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"mistranslate",
+"fabricated"
+],
+"evidence": "并不表示“阴阳相隔”。诗中也没有“战事不断”"
+}
+]
+},
+"chinese.xc-ym.2016.q16": {
+"section": "poetry",
+"stem": "下列诗句与本诗所表达的情感基调不相同的一项是（3 分）",
+"key": "C",
+"wrong": [
+{
+"option": "A",
+"types": [
+"emotion_wrong"
+],
+"evidence": "基调凄清感伤，与本诗相同"
+},
+{
+"option": "B",
+"types": [
+"emotion_wrong"
+],
+"evidence": "基调哀伤，与本诗相同"
+},
+{
+"option": "D",
+"types": [
+"emotion_wrong"
+],
+"evidence": "基调凄凉悲苦，与本诗相同"
+}
+]
+},
+"chinese.xc-ym.2017.q11": {
+"section": "classical-chinese",
+"stem": "下列诗句阐释的哲理和作者的观点“事之情一也，所以观者异耳”接近的一项是（3 分）",
+"key": "A",
+"wrong": [
+{
+"option": "B",
+"types": [
+"context_wrong"
+],
+"evidence": "说明事物各有所长，应全面看待"
+},
+{
+"option": "C",
+"types": [
+"context_wrong"
+],
+"evidence": "体现困境中可能出现转机"
+},
+{
+"option": "D",
+"types": [
+"context_wrong"
+],
+"evidence": "说明不断补充、更新才能保持活力"
+}
+]
+},
+"chinese.xc-ym.2017.q14": {
+"section": "poetry",
+"stem": "下面对这首诗的理解和赏析，不正确的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"emotion_wrong"
+],
+"evidence": "并无突出“艰苦和辛酸”之意"
+}
+]
+},
+"chinese.xc-ym.2017.q15": {
+"section": "poetry",
+"stem": "下列各项诗句不属于对桃花源中的景色进行直接描写的一项是（3 分）",
+"key": "D",
+"wrong": [
+{
+"option": "A",
+"types": [
+"technique_wrong"
+],
+"evidence": "直接呈现桃花源中的田园环境"
+},
+{
+"option": "B",
+"types": [
+"technique_wrong"
+],
+"evidence": "直接描绘桃花盛开的绚丽景色"
+},
+{
+"option": "C",
+"types": [
+"technique_wrong"
+],
+"evidence": "从听觉和视觉两方面直接描绘桃源景色"
+}
+]
+},
+"chinese.xc-ym.2018.q13": {
+"section": "classical-chinese",
+"stem": "下列对文意的理解，不正确的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"overgeneralize",
+"absolute"
+],
+"evidence": "并未说宋儒错误很多、自己全对"
+}
+]
+},
+"chinese.xc-ym.2018.q15": {
+"section": "poetry",
+"stem": "下列对诗句的理解，不正确的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"cause_effect",
+"emotion_wrong"
+],
+"evidence": "怕惊动故乡的鱼鸟。这表现了词人对故乡生灵的爱护"
+}
+]
+},
+"chinese.xc-ym.2018.q16": {
+"section": "poetry",
+"stem": "“横塘”是古典诗词中常见的意象。下列诗句中“横塘”的情感内涵与其他三句不同的一项是（3分）",
+"key": "D",
+"wrong": [
+{
+"option": "A",
+"types": [
+"emotion_wrong"
+],
+"evidence": "“横塘”承载伤老之情"
+},
+{
+"option": "B",
+"types": [
+"emotion_wrong"
+],
+"evidence": "“横塘”寄托诗人的愁绪"
+},
+{
+"option": "C",
+"types": [
+"emotion_wrong"
+],
+"evidence": "“横塘”承载离愁别绪"
+}
+]
+},
+"chinese.xc-ym.2019.q14": {
+"section": "poetry",
+"stem": "下列对本词的理解，不正确．．．的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"mistranslate"
+],
+"evidence": "画角声属于人事之声，并非“自然的秋声”"
+}
+]
+},
+"chinese.xc-ym.2019.q15": {
+"section": "poetry",
+"stem": "本词多处用典，将情感表达得丰富蕴藉。对下列诗文的用典分析正确一项是（3 分）",
+"key": "C",
+"wrong": [
+{
+"option": "A",
+"types": [
+"time_order"
+],
+"evidence": "并非感慨晚唐统治者已经因荒淫享乐而亡国"
+},
+{
+"option": "B",
+"types": [
+"emotion_wrong"
+],
+"evidence": "并非主要表达对守边将领被杀的同情"
+},
+{
+"option": "D",
+"types": [
+"emotion_wrong"
+],
+"evidence": "不能据此认定表达了“悲愤之情”"
+}
+]
+},
+"chinese.xc-ym.2020.q9": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解和分析，不正确的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"cause_effect"
+],
+"evidence": "该项曲解了行为目的"
+}
+]
+},
+"chinese.xc-ym.2020.q12": {
+"section": "poetry",
+"stem": "下列对这首诗的理解，不正确的一项是（3 分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"time_order",
+"emotion_wrong"
+],
+"evidence": "并非“夜深”；并无“浓浓的乡愁”"
+}
+]
+},
+"chinese.xc-ym.2020.q13": {
+"section": "poetry",
+"stem": "这首诗结尾一句“孤琴候萝径”中的“琴”，蕴含有见证朋友之间彼此相知的意思。下列诗句中的“琴”也是表达这层含意的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "A",
+"types": [
+"emotion_wrong"
+],
+"evidence": "重在表现居处的雅趣"
+},
+{
+"option": "C",
+"types": [
+"emotion_wrong"
+],
+"evidence": "表现松树与读书人相伴的清雅意趣"
+},
+{
+"option": "D",
+"types": [
+"emotion_wrong"
+],
+"evidence": "并不着重表达知音之意"
+}
+]
+},
+"chinese.xc-ym.2021.q12": {
+"section": "poetry",
+"stem": "下列对这首诗的理解与赏析，不正确．．．的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"cause_effect"
+],
+"evidence": "选项将原因说成鹊鸣聒噪、扰乱心绪，偏离了诗意"
+}
+]
+},
+"chinese.xc-ym.2021.q13": {
+"section": "poetry",
+"stem": "下列诗句都写了“梦”，其中所梦见的内容与本诗中“妾梦”最不相同．．．．的一项是（3 分）",
+"key": "D",
+"wrong": [
+{
+"option": "A",
+"types": [
+"context_wrong"
+],
+"evidence": "梦境内容是夫妻团聚，与本诗相近"
+},
+{
+"option": "B",
+"types": [
+"context_wrong"
+],
+"evidence": "梦境与征人、思妇之间的相思有关，与本诗相近"
+},
+{
+"option": "C",
+"types": [
+"context_wrong"
+],
+"evidence": "梦境内容同样与思念丈夫有关，与本诗相近"
+}
+]
+},
+"chinese.xc-ym.2022.q8": {
+"section": "classical-chinese",
+"stem": "8. 根据文意，下列理解与推断，不正确的一项是（3 分）",
+"key": "A",
+"wrong": [
+{
+"option": "A",
+"types": [
+"cause_effect",
+"fabricated"
+],
+"evidence": "并非作者更欣赏才将；并不能推出才将更难得"
+}
+]
+},
+"chinese.xc-ym.2022.q9": {
+"section": "classical-chinese",
+"stem": "9. 下列对这篇文章的理解与分析，正确的一项是（3分）",
+"key": "A",
+"wrong": [
+{
+"option": "B",
+"types": [
+"absolute"
+],
+"evidence": "否定的是两种说法的片面性，并非全面否定其内容"
+},
+{
+"option": "C",
+"types": [
+"emotion_wrong"
+],
+"evidence": "不能视为与本文具有相同的赞赏色彩"
+},
+{
+"option": "D",
+"types": [
+"context_wrong"
+],
+"evidence": "并非再举历史事实加以论证"
+}
+]
+},
+"chinese.xc-ym.2022.q12": {
+"section": "poetry",
+"stem": "12. 下列对诗句的分析，不正确的一项是（3分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"mistranslate",
+"emotion_wrong"
+],
+"evidence": "“参差”形容屋宇高低错落，并非贫富差距"
+}
+]
+},
+"chinese.xc-ym.2022.q13": {
+"section": "poetry",
+"stem": "13. 下列对这首诗的理解与赏析，不正确的一项是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"technique_wrong"
+],
+"evidence": "“都运用了拟人手法”的判断错误"
+}
+]
+},
+"chinese.xc-ym.2023.q8": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解与推断，不正确的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"subject_swap"
+],
+"evidence": "约束强暴属于“义制强讦”等人道法制的作用"
+}
+]
+},
+"chinese.xc-ym.2023.q11": {
+"section": "poetry",
+"stem": "下列对作品词句的分析，不正确的一项是（3 分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"mistranslate"
+],
+"evidence": "“生气”指生机、生命力，不是生气发怒"
+}
+]
+},
+"chinese.xc-ym.2023.q12": {
+"section": "poetry",
+"stem": "下列对这首词的理解与赏析，正确的一项是（3 分）",
+"key": "D",
+"wrong": [
+{
+"option": "A",
+"types": [
+"emotion_wrong"
+],
+"evidence": "并非惋惜陶渊明未能终老官场"
+},
+{
+"option": "B",
+"types": [
+"mistranslate",
+"emotion_wrong"
+],
+"evidence": "强调不愿屈身逢迎、丧失人格尊严，并不是痛恨领取朝廷俸禄"
+},
+{
+"option": "C",
+"types": [
+"absolute"
+],
+"evidence": "并非全盘否定流传已久的认识"
+}
+]
+},
+"chinese.xc-ym.2024.q9": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解与推断，不正确．．．的一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"cause_effect"
+],
+"evidence": "并非意在说明礼刑应该相互配合"
+}
+]
+},
+"chinese.xc-ym.2024.q11": {
+"section": "poetry",
+"stem": "以下对诗歌的理解和赏析，不正确．．．的．一项是（3 分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"emotion_wrong",
+"context_wrong"
+],
+"evidence": "并非作者自比兵败的庞涓，更没有表达英雄末路的遗憾"
+}
+]
+},
+"chinese.xc-ym.2024.q12": {
+"section": "poetry",
+"stem": "陆游钟情草书，也留下了大量关于草书的诗作。下列陆游诗中，其创作草书的意态与本诗不一致的是（3分）",
+"key": "C",
+"wrong": [
+{
+"option": "C",
+"types": [
+"emotion_wrong"
+],
+"evidence": "闲适从容，与本诗激越豪迈的意态不一致"
+}
+]
+},
+"chinese.xc-ym.2025.q9": {
+"section": "classical-chinese",
+"stem": "根据文意，下列理解与推断，不正确的一项是（3分）",
+"key": "D",
+"wrong": [
+{
+"option": "D",
+"types": [
+"overgeneralize"
+],
+"evidence": "三位作者都认可季札之贤，但并非都指出其过"
+}
+]
+},
+"chinese.xc-ym.2025.q11": {
+"section": "poetry",
+"stem": "下列对诗歌的理解，不正确的一项是（3分）",
+"key": "B",
+"wrong": [
+{
+"option": "B",
+"types": [
+"mistranslate",
+"emotion_wrong"
+],
+"evidence": "“使气”指意气豪迈、逞强任侠，并非任性发脾气"
+}
+]
+},
+"chinese.xc-ym.2025.q12": {
+"section": "poetry",
+"stem": "下列对诗歌的理解与赏析，正确的一项是（3分）",
+"key": "B",
+"wrong": [
+{
+"option": "A",
+"types": [
+"emotion_wrong"
+],
+"evidence": "重点在感慨年华流逝、自身衰老，而非表明自然永恒"
+},
+{
+"option": "C",
+"types": [
+"mistranslate"
+],
+"evidence": "并非实写诗人在自然界的长虹映照下作书"
+},
+{
+"option": "D",
+"types": [
+"technique_wrong"
+],
+"evidence": "但没有明显的排比"
+}
+]
+}
+}
