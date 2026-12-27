@@ -76,7 +76,12 @@ def status(setf, user):
 
 def grade(setf, user):
     s, p = picks(setf, user); sb = ROOT / "data/scorebook" / f"{user}.jsonl"; sb.parent.mkdir(parents=True, exist_ok=True)
-    have = {(r["set"], r["item"]) for r in (json.loads(l) for l in open(sb, encoding="utf-8") if l.strip())} if sb.exists() else set()
+    old = [json.loads(l) for l in open(sb, encoding="utf-8") if l.strip()] if sb.exists() else []
+    # owner 2026-12-27T08:15Z: sets are graded on the machine read first; a later confirmation REPLACES that row when the
+    # confirmed pick differs (re-grade), and is a no-op when it matches.
+    replaced = {(r["set"], r["item"]) for r in old if r["set"] == s["set"] and r["item"] in p and r.get("kind") == "choice"
+                and r.get("picked") != ("" if p[r["item"]]["tapped"] == "没作答" else p[r["item"]]["tapped"])}
+    have = {(r["set"], r["item"]) for r in old} - replaced
     new, openq, tot, got = [], [], 0, 0
     for it in s["items"]:
         if it["id"] not in p:
@@ -94,6 +99,10 @@ def grade(setf, user):
         new.append({"set": s["set"], "item": it["id"], "bank": it.get("item"), "kind": "choice", "score": sc, "max": it["max"],
                     "picked": pick, "key": it["key"], "knowledge": it["knowledge"], "methods": it.get("methods", []),
                     "source": s["source"], "confirmed": "student tapped on lab/confirm.html", "ts": p[it["id"]].get("ts", "")})
+    if replaced:
+        keep = [r for r in old if (r["set"], r["item"]) not in replaced]
+        sb.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in keep), encoding="utf-8")
+        print(f"re-graded {len(replaced)} rows the student corrected: {', '.join(sorted(i for _, i in replaced))}")
     with open(sb, "a", encoding="utf-8") as fh:
         for r in new:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
