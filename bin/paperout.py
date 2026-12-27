@@ -41,7 +41,7 @@ em.dot{font-style:normal;text-emphasis:dot;text-emphasis-position:under;-webkit-
 sup.dq{font-size:10px;color:#b26a00}
 @media (max-width:700px){.grp{grid-template-columns:1fr}.grp .pcol{max-height:45vh;z-index:2}}
 .qrow{display:flex;gap:10px;align-items:flex-start}.qrow>div:first-child{flex:1}.qrow .abox{flex:none;margin:0}
-.pairnote{font-size:12.5px;color:var(--mute)}
+.pairnote{font-size:12.5px;color:var(--mute)}.bub{display:flex;gap:7px;flex:none}.bub span{display:inline-grid;place-items:center;width:26px;height:16px;border:1.5px solid #222;border-radius:50%;font:700 10px/1 ui-monospace,monospace}.card2{border:1.5px solid #222;border-radius:8px;padding:6px 10px;margin:6px 0}.card2 .r{display:flex;gap:12px;align-items:center;margin:3px 0;font:600 12.5px ui-monospace,monospace}.anc{display:block;margin:4px 0 8px 1.2em;padding:4px 8px;border-left:3px solid #1a7f37;background:#eef8f0;font-size:13px;text-indent:0;line-height:1.5}.anc b{color:#1a7f37}.hit{background:#fff3b0}
 @media print{body{background:#fff}.card{box-shadow:none;border:1px solid #ddd;padding:6px 10px;margin:6px 0}.pb{break-before:page}
  @page{size:A4;margin:9mm}main{max-width:none;padding:0}
  .grp{display:block}.grp .pcol,.grp~.grp .qcol{break-before:page}.grp .qcol,.grp .pcol{position:static;max-height:none;overflow:visible}
@@ -105,6 +105,71 @@ def marked(paragraph, nums):
     return dotmark.mark_html(paragraph, spots, E) if spots else E(paragraph)
 
 
+PUN = "\uff0c\u3002\u3001\uff1b\uff1a\uff01\uff1f\u201c\u201d\u2018\u2019,.;:!?\"'\uff08\uff09()\u300a\u300b\u3010\u3011 \t\n\u3000/\uff0f\u2026\uff0e"
+
+
+def _flat(s):
+    keep = [i for i, ch in enumerate(s) if ch not in PUN]
+    return "".join(s[i] for i in keep), keep
+
+
+def anchor(paras, it, key_letter):
+    """(paragraph index, start, end) of the passage text the KEY option quotes (longest common run >= 5 chars, else the
+    longest over all options), or None.  Options of translation / word items quote the passage; summary items may not."""
+    opts = it.get("choices") or []
+    def quoted(o):
+        o = o.split("\n")[0]
+        o = o[2:] if len(o) > 1 and o[1] in ".\uff0e\u3001 " else o
+        return o.split("\uff1a")[0].split(":")[0]
+    cand = [o for o in opts if o[:1] == str(key_letter)[:1]] + [o for o in opts if o[:1] != str(key_letter)[:1]]
+    best = None
+    for o in cand[:1] or cand:
+        q, _ = _flat(quoted(o))
+        for pi, p in enumerate(paras):
+            f, keep = _flat(p)
+            n = len(q)
+            for L in range(min(n, 40), 4, -1):
+                hit = next(((s, f.find(q[s:s + L])) for s in range(0, n - L + 1) if f.find(q[s:s + L]) >= 0), None)
+                if hit:
+                    if not best or L > best[0]:
+                        best = (L, pi, keep[hit[1]], keep[hit[1] + L - 1] + 1)
+                    break
+    return best[1:] if best else None
+
+
+def sentence_end(p, b):
+    """index just after the sentence that contains position b"""
+    for j in range(b, len(p)):
+        if p[j] in "\u3002\uff01\uff1f\uff1b":
+            return j + 1 + (1 if j + 1 < len(p) and p[j + 1] in "\u201d\u2019" else 0)
+    return len(p)
+
+
+def short_expl(sol, key):
+    """the part of the explanation about the key option, else its first 140 characters"""
+    for ln in (sol or "").split("\n"):
+        if ln.strip().startswith((f"{key}\u9879", f"{key}.", f"{key}\uff0e")):
+            return ln.strip()[:220]
+    return (sol or "").strip().replace("\n", " ")[:140]
+
+
+def annotated(paras, notes, L):
+    """passage paragraphs with answer callouts inserted after the anchored sentence; notes = [(pi, a, b, code, n, key, expl)]"""
+    out = []
+    for pi, p in enumerate(paras):
+        mine = sorted((n for n in notes if n[0] == pi), key=lambda n: n[1])
+        h, last = [], 0
+        for _, a, b, code_, n, key, expl in mine:
+            e = max(sentence_end(p, b), last)
+            if a < last:
+                a = last
+            h.append(E(p[last:a]) + '<span class="hit">' + E(p[a:e]) + "</span>"
+                     + f'<span class="anc"><b>{code_} {n}. {L["ans"]}{E(str(key))}</b> {E(expl)}</span>')
+            last = e
+        out.append("<p>" + "".join(h) + E(p[last:]) + "</p>")
+    return "".join(out)
+
+
 def sheet_id(set_, picks):
     """short printable sheet id: YYMMDD-NNNN (date + 4 digits from the set and its item list); digits only, because
     letters in a photographed code were misread (MEASURED 12-27: tesseract read 'DC5D' as 'pcsp' / 'Dc5D')"""
@@ -136,20 +201,30 @@ def practice(user, set_, rows, nm, n, L):
         if g not in groups:
             groups[g] = []; order.append(g)
         groups[g].append((k, i))
-    keys, q = [], 0
+    keys, q, akeys, card = [], 0, [], []
     for g in order:
-        qs = []
+        qs, notes = [], []
         for k, i in groups[g]:
             q += 1
             it = its[i]
             ch = "".join(f"<div>{E(c)}</div>" for c in (it.get("choices") or []))
+            letters = [c[:1] for c in (it.get("choices") or []) if c[:1].isalpha()] or list("ABCD")
+            bub = '<div class="bub">' + "".join(f"<span>{x}</span>" for x in letters) + "</div>"
             manifest["items"].append({"code": code(q), "n": q, "item": i, "knowledge": k, "kind": "choice" if it.get("choices") else "open",
                                       "key": it.get("answer"), "passage": it.get("passage")})
             # answer space sits beside / under its own question, so the questions sheet is the answer sheet
             qs.append(f'<div class="card"><div class="qrow"><div><h2><span class="qid">{code(q)}</span>{q}. <span class="tag">{E(nm.get(k, k))}</span></h2>'
-                      f'<div>{E(it.get("stem") or "")}</div>{ch}</div>' + ('<div class="abox"></div>' if ch else "") + "</div>"
+                      f'<div>{E(it.get("stem") or "")}</div>{ch}</div>' + (bub if ch else "") + "</div>"
                       + ("" if ch else '<div style="height:90px;border-bottom:1px dashed #999"></div>') + "</div>")
             sol = next((s["text"] for s in it.get("solutions") or [] if len(s.get("text") or "") > 3), "")
+            if ch:
+                card.append(f'<div class="r"><span>{code(q)}</span>' + bub + "</div>")
+            if g in ps:
+                paras_g = [x for x in ps[g]["text"].split("\n") if x.strip()]
+                at = anchor(paras_g, it, it.get("answer")) if ch else None
+                if at:
+                    notes.append((*at, code(q), q, it.get("answer"), short_expl(sol, str(it.get("answer"))[:1])))
+                manifest["items"][-1]["anchored"] = bool(at)
             keys.append(f'<div class="card"><h2><span class="qid">{code(q)}</span>{q}. {L["ans"]}{E(str(it.get("answer")))}</h2><div class="sub">{E(i)}</div>'
                         f'<div class="ex">{E(sol)}</div></div>')
         # Erbao Feishu 2026-12-27T09:03Z (translated): "let the passage and the questions be visible at the same time, don't
@@ -166,9 +241,17 @@ def practice(user, set_, rows, nm, n, L):
             pcol = (f'<div class="step">{L["step_read"]}</div><div class="pairnote">{L["pair_p"]}</div><div class="card passage"><h2>{L["read"]}{E(p.get("title") or "")} '
                     f'({E(i0.split(".")[2])} {L["bj"]})</h2>{body}</div>')
             h.append(f'<div class="grp"><div class="qcol">{qcol}</div><div class="pcol">{pcol}</div></div>')
+            # owner Feishu 2026-12-27T09:06Z (translated): "where an answer maps to a place in the passage, write the
+            # question and the correct answer at that place, so no marking is needed -- she checks it herself".
+            akeys.append(f'<div class="card passage"><h2>{L["anc_title"]}{E(p.get("title") or "")}</h2>'
+                         f'<div class="sub">{L["anc_sub"]}</div>{annotated(paras, notes, L)}</div>')
         else:
             h.append(f'<div class="grp" style="grid-template-columns:1fr"><div class="qcol">{qcol}</div></div>')
-    return page(f'{set_} {L["prac"]}', "".join(h) + f'<div class="pb"></div><h1>{L["keys"]}</h1>' + "".join(keys)), q, manifest
+    # owner 09:06Z: choice items answered on a fill-in bubble card (one row per code), on its own page
+    sheetcard = (f'<div class="pb"></div><h1>{L["card"]}</h1><div class="sub">{L["card_sub"]}</div>'
+                 f'<div class="card2">{"".join(card)}</div>') if card else ""
+    return page(f'{set_} {L["prac"]}', "".join(h) + sheetcard + f'<div class="pb"></div><h1>{L["keys"]}</h1>'
+                + "".join(akeys) + "".join(keys)), q, manifest
 
 
 def to_pdf(src, dst):
