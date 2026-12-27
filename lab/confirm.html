@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手写识别确认</title>
+<!-- Handwriting confirmation (owner Feishu 2026-12-27T05:21Z: "where the handwriting read is unclear, make a web page and
+     let her choose").  Data: play/confirm/<set>.json (gitignored: student data) =
+     {title, items:[{id, label, img?, reads:[text, ...], note?}]}; each read differs only where the two vision models
+     disagreed.  The student taps the correct read or types her own; each choice is one who.js event
+     (deck confirm_<set>, card <id>, event answer, tapped <chosen text>), so the analysis only starts from confirmed text. -->
+<style>
+:root{--ink:#1d1d1f;--mute:#6e6e73;--bg:#f5f5f7;--acc:#0071e3;--ok:#1a7f37}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 -apple-system,"PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 14px 80px}h1{font-size:21px;margin:6px 0}
+.sub{color:var(--mute);font-size:14px}.card{background:#fff;border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 3px #0001}
+.card h2{font-size:17px;margin:0 0 6px}.card img{max-width:100%;border-radius:8px;border:1px solid #ddd;margin:4px 0}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:#f2f2f7;border:2px solid transparent;border-radius:10px;padding:8px 12px;margin:6px 0;color:inherit;cursor:pointer;white-space:pre-wrap}
+.opt.on{border-color:var(--ok);background:#e8f5ec}
+textarea{width:100%;min-height:72px;font:16px/1.6 inherit;border-radius:10px;border:1px solid #ccc;padding:8px}
+.tag{font-size:13px;color:var(--mute)}button.main{font:600 16px system-ui;padding:10px 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;margin-top:8px}
+#done{display:none;color:var(--ok);font-weight:600}
+</style>
+<script src="boot.js"></script>
+<script src="who.js"></script>
+<main>
+  <h1 id="title">手写识别确认</h1>
+  <div class="sub">机器把你的手写认成了下面几种写法，请点选正确的那一个；都不对就在框里改写。确认后我们才开始分析。</div>
+  <div id="list"></div>
+  <button class="main" id="send">全部确认</button>
+  <p id="done">已提交，谢谢！</p>
+</main>
+<script>
+(async function () {
+  const p = new URLSearchParams(location.search), set = (p.get("set") || "").replace(/[^A-Za-z0-9_.-]/g, "");
+  const list = document.getElementById("list");
+  if (!set) { list.textContent = "缺少 ?set= 参数"; return; }
+  let data;
+  try { data = await (await fetch("play/confirm/" + set + ".json", { cache: "no-store" })).json(); }
+  catch { list.textContent = "找不到这一组：" + set; return; }
+  document.getElementById("title").textContent = data.title || "手写识别确认";
+  const pick = {};
+  for (const it of data.items) {
+    const c = document.createElement("div"); c.className = "card";
+    c.innerHTML = `<h2></h2>${it.img ? '<img alt="">' : ""}<div class="tag"></div>`;
+    c.querySelector("h2").textContent = it.label || it.id;
+    if (it.img) c.querySelector("img").src = it.img;
+    c.querySelector(".tag").textContent = it.note || "";
+    const ta = document.createElement("textarea"); ta.placeholder = "都不对？在这里写正确的内容";
+    for (const r of it.reads) {
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = r;
+      b.onclick = () => { c.querySelectorAll(".opt").forEach(x => x.classList.remove("on")); b.classList.add("on"); pick[it.id] = r; ta.value = ""; };
+      c.appendChild(b);
+    }
+    ta.oninput = () => { c.querySelectorAll(".opt").forEach(x => x.classList.remove("on")); pick[it.id] = ta.value.trim(); };
+    c.appendChild(ta); list.appendChild(c);
+  }
+  document.getElementById("send").onclick = () => {
+    const miss = data.items.filter(it => !pick[it.id]);
+    if (miss.length) { alert("还有 " + miss.length + " 项没确认：" + miss.map(m => m.label || m.id).join("、")); return; }
+    for (const it of data.items)
+      window.who && who.log({ deck: "confirm_" + set, card: it.id, mode: "quiz", event: "answer", tapped: pick[it.id].slice(0, 1500) });
+    document.getElementById("done").style.display = "block";
+  };
+})();
+</script>
+</html>
