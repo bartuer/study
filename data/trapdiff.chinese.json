@@ -1,0 +1,4442 @@
+{
+"chinese.bjgk.2016.q15": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "passage",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 3,
+"span": "passage",
+"evidence": "explicit"
+}
+]
+},
+"chinese.bjgk.2016.q16": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.bjgk.2017.q13": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 4,
+"span": "passage",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.bjgk.2017.q15": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.bjgk.2017.q16": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 3,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+}
+]
+},
+"chinese.bjgk.2018.q14": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.bjgk.2018.q15": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.bjgk.2019.q9": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.bjgk.2019.q13": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "passage",
+"evidence": "inferential"
+}
+]
+},
+"chinese.bjgk.2019.q14": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 3,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.bjgk.2020.q7": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.bjgk.2020.q9": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.bjgk.2020.q13": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.bjgk.2020.q14": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.bjgk.2021.q9": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.bjgk.2021.q12": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.bjgk.2021.q13": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 4,
+"span": "outside",
+"evidence": "weak"
+}
+]
+},
+"chinese.bjgk.2022.q9": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.bjgk.2022.q11": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.bjgk.2022.q12": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 3,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.bjgk.2023.q9": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.bjgk.2023.q12": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 4,
+"span": "passage",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 3,
+"span": "passage",
+"evidence": "explicit"
+}
+]
+},
+"chinese.bjgk.2023.q13": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.bjgk.2024.q9": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.bjgk.2024.q11": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 3,
+"span": "passage",
+"evidence": "explicit"
+}
+]
+},
+"chinese.bjgk.2024.q12": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.bjgk.2025.q9": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.bjgk.2025.q11": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.bjgk.2025.q12": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 3,
+"span": "passage",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-em.2016.q11": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 3,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 3,
+"span": "passage",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-em.2016.q12": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 3,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 3,
+"span": "passage",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-em.2017.q15": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "weak"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "passage",
+"evidence": "weak"
+}
+]
+},
+"chinese.hd-em.2017.q16": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 4,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 3,
+"span": "sentence",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-em.2018.q15": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-em.2018.q16": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 4,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-em.2019.q11": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 4,
+"span": "sentence",
+"evidence": "weak"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 3,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 4,
+"span": "outside",
+"evidence": "weak"
+}
+]
+},
+"chinese.hd-em.2020.q13": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 4,
+"span": "outside",
+"evidence": "weak"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 3,
+"span": "sentence",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-em.2021.q13": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-em.2021.q14": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-em.2022.q8": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-em.2022.q11": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "passage",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-em.2023.q9": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-em.2023.q12": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 3,
+"span": "passage",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-em.2023.q13": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-em.2024.q9": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-em.2024.q11": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-em.2024.q12": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-em.2025.q9": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-em.2025.q12": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-em.2025.q13": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 3,
+"span": "outside",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-qm.2016.q14": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 3,
+"span": "passage",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-qm.2017.q14": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-qm.2017.q15": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 4,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "outside",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 3,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 2,
+"span": "outside",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-qm.2018.q15": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-qm.2018.q16": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 3,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-qm.2019.q8": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 3,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 3,
+"span": "sentence",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-qm.2020.q8": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-qm.2020.q13": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-qm.2021.q9": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-qm.2021.q13": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "outside",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "passage",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-qm.2021.q14": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-qm.2022.q9": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 1,
+"span": "sentence",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-qm.2022.q11": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-qm.2023.q8": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-qm.2023.q12": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-qm.2024.q9": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-qm.2024.q11": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "outside",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-qm.2024.q12": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "outside",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-qm.2025.q9": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-qm.2025.q11.2": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-qm.2025.q12": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-qm.2025.q13": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-ym.2016.q13": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 3,
+"span": "passage",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-ym.2016.q16": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 3,
+"span": "sentence",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-ym.2017.q15": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-ym.2017.q16": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 3,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-ym.2018.q13": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-ym.2018.q15": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-ym.2018.q16": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-ym.2019.q13": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 3,
+"span": "outside",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-ym.2020.q8": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-ym.2020.q12": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-ym.2020.q13": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-ym.2021.q8": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-ym.2021.q12": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-ym.2021.q13": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-ym.2022.q8": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-ym.2022.q12": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-ym.2023.q9": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-ym.2023.q12": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-ym.2023.q13": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-ym.2024.q12": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-ym.2024.q13": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-ym.2025.q9": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.hd-ym.2025.q11": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.hd-ym.2025.q12": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-em.2016.q15": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-em.2016.q16": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "weak"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "sentence",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-em.2017.q8": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-em.2017.q14": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "passage",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-em.2017.q15": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 4,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 4,
+"span": "sentence",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 3,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-em.2018.q12": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "outside",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-em.2018.q15": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-em.2019.q12": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-em.2019.q14": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-em.2019.q15": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 3,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-em.2020.q9": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-em.2020.q12": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "sentence",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-em.2020.q13": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-em.2021.q12": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-em.2021.q13": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "outside",
+"evidence": "weak"
+},
+{
+"option": "B",
+"level": 2,
+"span": "outside",
+"evidence": "weak"
+},
+{
+"option": "C",
+"level": 2,
+"span": "outside",
+"evidence": "weak"
+}
+]
+},
+"chinese.xc-em.2022.q9": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-em.2022.q11": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-em.2022.q12": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-em.2023.q9": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-em.2023.q11": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-em.2024.q9": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 2,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-em.2024.q11": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-em.2024.q12": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 2,
+"span": "passage",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-em.2025.q9": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 3,
+"span": "passage",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-em.2025.q11": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-em.2025.q12": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 4,
+"span": "outside",
+"evidence": "weak"
+}
+]
+},
+"chinese.xc-qm.2016.q16": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2016.q17.1": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2017.q15": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2017.q16": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2018.q13": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2018.q15": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2018.q16": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-qm.2019.q9": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2019.q11": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2019.q14": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2019.q15": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2020.q6": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2020.q7": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-qm.2021.q8": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2021.q12": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2021.q13": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 1,
+"span": "outside",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2022.q11": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2022.q12": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "outside",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 2,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 3,
+"span": "outside",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2023.q9": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2023.q11": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-qm.2023.q12": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 2,
+"span": "outside",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2024.q9": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2024.q12": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2024.q13": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 3,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2025.q9": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 3,
+"span": "passage",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-qm.2025.q12": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-qm.2025.q13": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 4,
+"span": "passage",
+"evidence": "weak"
+},
+{
+"option": "D",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 3,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 3,
+"span": "passage",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-ym.2016.q12": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-ym.2016.q15": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2016.q16": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2017.q11": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 1,
+"span": "outside",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 1,
+"span": "outside",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 1,
+"span": "outside",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2017.q14": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2017.q15": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2018.q13": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2018.q15": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2018.q16": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-ym.2019.q14": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 1,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "sentence",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-ym.2019.q15": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 4,
+"span": "outside",
+"evidence": "weak"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 3,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 4,
+"span": "outside",
+"evidence": "weak"
+}
+]
+},
+"chinese.xc-ym.2020.q9": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2020.q12": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2020.q13": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 4,
+"span": "sentence",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "D",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2021.q12": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2021.q13": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 4,
+"span": "outside",
+"evidence": "weak"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 1,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 3,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2022.q8": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2022.q9": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 4,
+"span": "outside",
+"evidence": "weak"
+},
+{
+"option": "D",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-ym.2022.q12": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2022.q13": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 3,
+"span": "outside",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2023.q8": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2023.q11": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2023.q12": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+},
+{
+"option": "B",
+"level": 4,
+"span": "outside",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "B",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-ym.2024.q9": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2024.q11": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2024.q12": {
+"gpt-6.1-sol": [
+{
+"option": "C",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2025.q9": {
+"gpt-6.1-sol": [
+{
+"option": "D",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "D",
+"level": 2,
+"span": "paragraph",
+"evidence": "explicit"
+}
+]
+},
+"chinese.xc-ym.2025.q11": {
+"gpt-6.1-sol": [
+{
+"option": "B",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "B",
+"level": 3,
+"span": "paragraph",
+"evidence": "inferential"
+}
+]
+},
+"chinese.xc-ym.2025.q12": {
+"gpt-6.1-sol": [
+{
+"option": "A",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+},
+{
+"option": "C",
+"level": 2,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 4,
+"span": "passage",
+"evidence": "inferential"
+}
+],
+"claude-sonnet-5-5": [
+{
+"option": "A",
+"level": 2,
+"span": "sentence",
+"evidence": "explicit"
+},
+{
+"option": "C",
+"level": 3,
+"span": "sentence",
+"evidence": "inferential"
+},
+{
+"option": "D",
+"level": 3,
+"span": "passage",
+"evidence": "inferential"
+}
+]
+}
+}
