@@ -1,0 +1,70 @@
+kind	era	genre	author	work	status	pieces	chars	with_modern	source	file
+prose	先秦	诸子说理	墨子	墨子	found	54	96449	50	Classical-Modern/墨子	data/guwen/lib/prose/墨子.jsonl
+prose	先秦	诸子说理	荀子	荀子	found	32	91244	13	Classical-Modern/荀子	data/guwen/lib/prose/荀子.jsonl
+prose	先秦	诸子说理	管仲(托名)	管子	found	76	149522	76	Classical-Modern/管子	data/guwen/lib/prose/管子.jsonl
+prose	先秦	诸子说理	吕不韦门客	吕氏春秋	found	26	124379	23	Classical-Modern/吕氏春秋	data/guwen/lib/prose/吕氏春秋.jsonl
+prose	先秦	诸子说理	孟子	孟子	found	261	44820	261	Classical-Modern/孟子	data/guwen/lib/prose/孟子.jsonl
+prose	先秦	诸子说理	庄子	庄子	found	33	80340	33	Classical-Modern/庄子	data/guwen/lib/prose/庄子.jsonl
+prose	先秦	诸子说理	韩非	韩非子	found	55	129731	55	Classical-Modern/韩非子	data/guwen/lib/prose/韩非子.jsonl
+prose	先秦	诸子说理	晏婴(托名)	晏子春秋	found	215	59032	0	Classical-Modern/晏子春秋	data/guwen/lib/prose/晏子春秋.jsonl
+prose	先秦	历史散文	左丘明(传)	左传	found	255	254692	255	Classical-Modern/左传	data/guwen/lib/prose/左传.jsonl
+prose	先秦	历史散文	左丘明(传)	国语	found	242	88282	242	Classical-Modern/国语	data/guwen/lib/prose/国语.jsonl
+prose	先秦	历史散文	刘向编	战国策	found	497	150977	495	Classical-Modern/战国策	data/guwen/lib/prose/战国策.jsonl
+prose	先秦	礼制说理	戴圣编	礼记	found	49	122448	49	Classical-Modern/礼记	data/guwen/lib/prose/礼记.jsonl
+prose	先秦	辞赋	屈原等	楚辞	found	65	31484	0	chinese-poetry/楚辞	data/guwen/lib/prose/楚辞.jsonl
+prose	汉	政论	贾谊	新书 / 汉书·贾谊传	found	175	948730	112	Classical-Modern/贾谊新书+Classical-Modern/汉书	data/guwen/lib/prose/新书_汉书·贾谊传.jsonl
+prose	汉	政论	桓宽	盐铁论	found	10	62067	0	Classical-Modern/盐铁论	data/guwen/lib/prose/盐铁论.jsonl
+prose	汉	诸子说理	刘安门客	淮南子	found	21	158494	21	Classical-Modern/淮南子	data/guwen/lib/prose/淮南子.jsonl
+prose	汉	诸子说理	刘向	说苑 / 新序	found	20	133350	0	Classical-Modern/说苑	data/guwen/lib/prose/说苑_新序.jsonl
+prose	汉	史传	司马迁	史记	found	130	623871	129	Classical-Modern/史记	data/guwen/lib/prose/史记.jsonl
+prose	汉	史传	班固	汉书	found	119	898172	112	Classical-Modern/汉书	data/guwen/lib/prose/汉书.jsonl
+prose	东汉	诸子说理	王充	论衡	found	84	259482	84	Classical-Modern/论衡	data/guwen/lib/prose/论衡.jsonl
+prose	东汉	诸子说理	王符	潜夫论	found	35	297861	0	Classical-Modern/潜夫论	data/guwen/lib/prose/潜夫论.jsonl
+prose	南朝	文论	刘勰	文心雕龙	found	50	47976	50	Classical-Modern/文心雕龙	data/guwen/lib/prose/文心雕龙.jsonl
+prose	唐	史论/政论	柳宗元	柳河东集 (非国语、封建论)	missing	0	0	0	-	-
+prose	唐	史论/政论	韩愈	韩昌黎集	missing	0	0	0	-	-
+prose	唐	政论	刘禹锡	刘禹锡集	missing	0	0	0	-	-
+prose	宋	史论	苏轼	东坡志林 / 东坡全集	missing	0	0	0	-	-
+prose	宋	史论	苏洵	嘉祐集	missing	0	0	0	-	-
+prose	宋	史论	苏辙	栾城集	missing	0	0	0	-	-
+prose	宋	政论	王安石	临川先生文集	missing	0	0	0	-	-
+prose	宋	政论	欧阳修	欧阳文忠公集	missing	0	0	0	-	-
+prose	宋	政论	曾巩	元丰类稿	missing	0	0	0	-	-
+prose	宋	史传	司马光	资治通鉴	found	294	3153211	292	Classical-Modern/资治通鉴	data/guwen/lib/prose/资治通鉴.jsonl
+prose	宋	笔记	沈括	梦溪笔谈	found	30	55308	30	Classical-Modern/梦溪笔谈	data/guwen/lib/prose/梦溪笔谈.jsonl
+prose	明	说理	王守仁	传习录 / 王文成公全书	found	17	80380	0	Classical-Modern/传习录	data/guwen/lib/prose/传习录_王文成公全书.jsonl
+prose	明	散文	归有光	震川先生集	missing	0	0	0	-	-
+prose	明	散文	袁宗道/袁中道	白苏斋类集 / 珂雪斋集	missing	0	0	0	-	-
+prose	清	学术札记	顾炎武	日知录	found	32	499775	0	Classical-Modern/日知录	data/guwen/lib/prose/日知录.jsonl
+prose	清	史论	王夫之	读通鉴论	found	89	556797	0	Classical-Modern/读通鉴论	data/guwen/lib/prose/读通鉴论.jsonl
+prose	清	散文	袁枚	小仓山房文集	missing	0	0	0	-	-
+poetry		shi/ci	杜甫		found	1489	126277	0	chinese-poetry	data/guwen/lib/poetry/杜甫.jsonl
+poetry		shi/ci	李白		found	1207	105492	0	chinese-poetry	data/guwen/lib/poetry/李白.jsonl
+poetry		shi/ci	苏轼		found	3186	235025	0	chinese-poetry	data/guwen/lib/poetry/苏轼.jsonl
+poetry		shi/ci	王维		found	403	25055	0	chinese-poetry	data/guwen/lib/poetry/王维.jsonl
+poetry		shi/ci	陆游		found	9416	550872	0	chinese-poetry	data/guwen/lib/poetry/陆游.jsonl
+poetry		shi/ci	李商隐		found	616	38894	0	chinese-poetry	data/guwen/lib/poetry/李商隐.jsonl
+poetry		shi/ci	辛弃疾		found	783	60425	0	chinese-poetry	data/guwen/lib/poetry/辛弃疾.jsonl
+poetry		shi/ci	王安石		found	1769	108613	0	chinese-poetry	data/guwen/lib/poetry/王安石.jsonl
+poetry		shi/ci	吴文英		found	341	35004	0	chinese-poetry	data/guwen/lib/poetry/吴文英.jsonl
+poetry		shi/ci	孟浩然		found	274	15912	0	chinese-poetry	data/guwen/lib/poetry/孟浩然.jsonl
+poetry		shi/ci	周邦彦		found	237	20702	0	chinese-poetry	data/guwen/lib/poetry/周邦彦.jsonl
+poetry		shi/ci	白居易		found	3009	227434	0	chinese-poetry	data/guwen/lib/poetry/白居易.jsonl
+poetry		shi/ci	张炎		found	303	29505	0	chinese-poetry	data/guwen/lib/poetry/张炎.jsonl
+poetry		shi/ci	姜夔		found	283	18344	0	chinese-poetry	data/guwen/lib/poetry/姜夔.jsonl
+poetry		shi/ci	晏几道		found	269	16209	0	chinese-poetry	data/guwen/lib/poetry/晏几道.jsonl
+poetry		shi/ci	贺铸		found	885	58345	0	chinese-poetry	data/guwen/lib/poetry/贺铸.jsonl
+poetry		shi/ci	钱起		found	541	29583	0	chinese-poetry	data/guwen/lib/poetry/钱起.jsonl
+poetry		shi/ci	韦应物		found	586	40000	0	chinese-poetry	data/guwen/lib/poetry/韦应物.jsonl
+poetry		shi/ci	柳永		found	217	22437	0	chinese-poetry	data/guwen/lib/poetry/柳永.jsonl
+poetry		shi/ci	李贺		found	294	21879	0	chinese-poetry	data/guwen/lib/poetry/李贺.jsonl
+poetry		shi/ci	刘长卿		found	531	35079	0	chinese-poetry	data/guwen/lib/poetry/刘长卿.jsonl
+poetry		shi/ci	柳宗元		found	202	18407	0	chinese-poetry	data/guwen/lib/poetry/柳宗元.jsonl
+poetry		shi/ci	刘克庄		found	4826	247352	0	chinese-poetry	data/guwen/lib/poetry/刘克庄.jsonl
+poetry		shi/ci	刘禹锡		found	888	57618	0	chinese-poetry	data/guwen/lib/poetry/刘禹锡.jsonl
+poetry		shi/ci	范成大		found	2060	115611	0	chinese-poetry	data/guwen/lib/poetry/范成大.jsonl
+poetry		shi/ci	杜牧		found	544	33633	0	chinese-poetry	data/guwen/lib/poetry/杜牧.jsonl
+poetry		shi/ci	晏殊		found	360	16871	0	chinese-poetry	data/guwen/lib/poetry/晏殊.jsonl
+poetry		shi/ci	王昌龄		found	222	12689	0	chinese-poetry	data/guwen/lib/poetry/王昌龄.jsonl
+poetry		shi/ci	史达祖		found	115	10674	0	chinese-poetry	data/guwen/lib/poetry/史达祖.jsonl
+poetry		shi/ci	欧阳修		found	1196	101754	0	chinese-poetry	data/guwen/lib/poetry/欧阳修.jsonl
