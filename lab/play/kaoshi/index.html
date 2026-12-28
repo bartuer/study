@@ -24,7 +24,7 @@ button,select{font:inherit;font-size:16px;line-height:1.2;color:var(--fg);backgr
 #gearmenu[hidden]{display:none}#gearmenu .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 4px}#gearmenu .row span{color:var(--mut);font-size:14px}
 #drawer{position:fixed;top:0;bottom:0;left:0;width:min(340px,88vw);background:var(--panel);border-right:1px solid var(--line);transform:translateX(-105%);transition:transform .25s;padding:12px;padding-top:max(12px,env(safe-area-inset-top));overflow:auto;z-index:6}
 #drawer.open{transform:none}#drawer ol{margin:0;padding:0;list-style:none}#drawer li{padding:10px;border-radius:8px;margin-bottom:4px;cursor:pointer;font-size:15px;line-height:1.4}
-#drawer li small{display:block;color:var(--mut);font-size:12px}#drawer li.on{background:#1f6feb33}#drawer .sub{padding:6px 10px 6px 24px;font-size:13px;color:#c9d1d9}#drawer li.sub.on{background:#1f6feb33;color:#fff;box-shadow:inset 3px 0 0 var(--acc)}
+#drawer li small{display:block;color:var(--mut);font-size:12px}#drawer li.on{background:#1f6feb33}#drawer .sub{padding:6px 10px 6px 24px;font-size:13px;color:#c9d1d9}#drawer .sub3{padding-left:40px;font-size:12.5px;color:#9da7b3}#drawer li.sub.on{background:#1f6feb33;color:#fff;box-shadow:inset 3px 0 0 var(--acc)}
 #drawer h3{margin:4px 6px 10px;font-size:15px;color:var(--mut)}
 #scrim{position:fixed;inset:0;background:#0006;z-index:5}#scrim[hidden]{display:none}
 #follow{position:fixed;right:14px;bottom:calc(var(--barh,64px) + 10px);z-index:4}#follow[hidden]{display:none}
@@ -53,11 +53,12 @@ let B,S=[],st=[],TOT=0,cur=0,rate=+localStorage.getItem('ks.rate')||1,autoScroll
 fetch('book.json').then(r=>r.json()).then(b=>{B=b;
  b.chapters.forEach((c,ci)=>c.clips.forEach(x=>S.push({...x,ci})));
  let a=0;S.forEach(x=>{st.push(a);a+=x.dur});TOT=a;
- let sec=-1;S.forEach((x,i)=>{if(x.h&&x.lv>1)sec=i;else if(x.h&&x.lv==1)sec=-1;x.sec=sec});   // clip -> its current section heading clip$('#tot').textContent=fmt(TOT);
+ let sec=-1;S.forEach((x,i)=>{if(x.h&&x.lv>1)sec=i;else if(x.h&&x.lv==1)sec=-1;x.sec=sec});   // clip -> its current section heading clip
+ $('#tot').textContent=fmt(TOT);
  const T=$('#txt'),L=$('#chapters'),P=$('#prog');
  b.chapters.forEach((c,ci)=>{const li=document.createElement('li');li.dataset.ci=ci;const i0=S.findIndex(x=>x.ci==ci);
   li.innerHTML=`${c.title}<small>${fmt(c.dur)} · 1.5× ${fmt(c.dur/1.5)}</small>`;li.onclick=()=>{go(i0,true);drawer(false)};L.appendChild(li);
-  c.clips.filter(x=>x.h&&x.lv>1).forEach(x=>{const s=document.createElement('li');s.className='sub';s.textContent=x.h;const i=S.findIndex(y=>y.id==x.id);s.dataset.si=i;s.onclick=()=>{go(i,true);drawer(false)};L.appendChild(s)});
+  c.clips.filter(x=>x.h&&x.lv>1).forEach(x=>{const s=document.createElement('li');s.className='sub'+(x.lv>2?' sub3':'');s.textContent=x.h;const i=S.findIndex(y=>y.id==x.id);s.dataset.si=i;s.onclick=()=>{go(i,true);drawer(false)};L.appendChild(s)});
   if(ci){const m=document.createElement('b');m.style.left=(100*st[i0]/TOT)+'%';P.appendChild(m)}});
  S.forEach((x,i)=>{if(x.h){const h=document.createElement('h'+Math.min(x.lv+1,4));h.textContent=x.h;h.className='clip';h.dataset.i=i;h.onclick=()=>go(i,true,0,false);T.appendChild(h)}
   const d=document.createElement('div');d.className='clip';d.id='k'+i;d.dataset.i=i;d.onclick=()=>go(i,true,0,false);
