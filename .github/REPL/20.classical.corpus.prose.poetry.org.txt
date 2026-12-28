@@ -80,8 +80,17 @@
       Jia Yi Xinshu, Yanzi, Liezi, Yantielun, Qianfulun, Zhonglun, Chuanxilu, Yanshi Jiaxun, Shishuo Xinyu.
       GAP: the Tang-Song essayists are NOT in it (Liu Zongyuan, Su Shi, Ouyang Xiu, Wang Anshi, Zeng Gong, Han Yu
       collections) although Beijing used Su Shi 2017 and Liu Zongyuan 2019 -> A.3.
-  - [ ] A.3 Fill the Tang-Song prose gap: an open collection of the eight Tang-Song masters (e.g. a Guwen Guanzhi
+  - [X] A.3 Fill the Tang-Song prose gap: an open collection of the eight Tang-Song masters (e.g. a Guwen Guanzhi
         dump, or the Wikisource pages for each author's collection), licence recorded; else list the gap.
+    :USER_VERBATIM_2026-12-28T09:35:27Z: (Feishu, translated from Chinese) "Use the open corpora; download the first
+      batch first."  09:36:16Z: "After genre, era and author are fixed, expand the library."
+    :MEASURED 2026-12-28T10:1xZ: bin/guwen_ws.py fetched the 13 range collections missing from Classical-Modern from
+      zh.wikisource (texts public domain, site CC BY-SA 4.0), best edition root by subpage count (mostly Sibu Congkan):
+      Liu Zongyuan 51 pages, Han Yu 48, Liu Yuxi 43, Dongpo Zhilin 5, Su Xun 16, Su Zhe 92, Wang Anshi 104,
+      Ouyang Xiu 170, Zeng Gong 53, Gui Youguang 47, Yuan Zongdao 23, Yuan Zhongdao 25, Yuan Mei 24 -> 701 pages,
+      5.19 M characters in data/guwen/ws (gitignored).  Spot check: Fengjian lun, Fei Guoyu, Qin fei fengjian,
+      Shi shuo, Liuguo lun, Pengdang lun, Xiangji xuan zhi, Da Sima jianyi shu found (some under variant titles).
+      With cm (26 works) + cp (Chuci) the prose range is 39/39 covered.
   - [ ] A.2 =bin/guwen.py load=: normalise to one jsonl per corpus {id, author, era, work, title, kind P/W, text,
         chars, translation?}; traditional -> simplified where needed (opencc).
     :test_tool: =python3 bin/guwen.py stats= prints counts per era x kind; 0 rows without author or era.
