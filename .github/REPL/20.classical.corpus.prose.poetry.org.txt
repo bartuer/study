@@ -71,8 +71,17 @@
      | sou-yun.cn, gushiwen.cn                  | 200    | lookup / cross-check, no bulk download               |
 
 * TODO Phase A -- load the open corpora
-  - [ ] A.1 Fetch chinese-poetry and Classical-Modern (shallow clones) into a gitignored data dir; record commit sha +
-        licence in a manifest committed to study.
+  - [X] A.1 Fetch chinese-poetry and Classical-Modern (shallow clones) into data/guwen/ (gitignored); record commit
+        sha + licence in a manifest committed to study.
+    :MEASURED 2026-12-28T04:0xZ: chinese-poetry 454 MB, 332908 Tang shi + Song ci pieces (plus Shijing, Chuci,
+      Yuan qu, Four Books ...).  Classical-Modern 1.1 GB: 327 books, 22612 chapter files, 88.8 M characters of
+      original text (+ parallel modern translations).  Present: Mozi, Xunzi, Lushi Chunqiu, Lunheng, Guanzi, Shiji,
+      Zizhi Tongjian, Hanshu, Rizhilu, Hanfeizi, Mencius, Zhuangzi, Zuozhuan, Guoyu, Zhanguoce, Shuoyuan, Huainanzi,
+      Jia Yi Xinshu, Yanzi, Liezi, Yantielun, Qianfulun, Zhonglun, Chuanxilu, Yanshi Jiaxun, Shishuo Xinyu.
+      GAP: the Tang-Song essayists are NOT in it (Liu Zongyuan, Su Shi, Ouyang Xiu, Wang Anshi, Zeng Gong, Han Yu
+      collections) although Beijing used Su Shi 2017 and Liu Zongyuan 2019 -> A.3.
+  - [ ] A.3 Fill the Tang-Song prose gap: an open collection of the eight Tang-Song masters (e.g. a Guwen Guanzhi
+        dump, or the Wikisource pages for each author's collection), licence recorded; else list the gap.
   - [ ] A.2 =bin/guwen.py load=: normalise to one jsonl per corpus {id, author, era, work, title, kind P/W, text,
         chars, translation?}; traditional -> simplified where needed (opencc).
     :test_tool: =python3 bin/guwen.py stats= prints counts per era x kind; 0 rows without author or era.

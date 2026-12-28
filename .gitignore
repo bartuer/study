@@ -18,3 +18,6 @@ lab/bank/review/
 lab/bank/progress/
 kb/
 lab/usage/
+
+# plan 20: downloaded open corpora (chinese-poetry, NiuTrans Classical-Modern), re-fetched by bin/guwen.py
+data/guwen/
