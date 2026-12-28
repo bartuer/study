@@ -78,3 +78,21 @@ for C in book['chapters']:
 book['dur']=round(sum(C['dur'] for C in book['chapters']),1)
 json.dump(book,open('book.json','w'),ensure_ascii=False,indent=0)
 print('clips',len(jobs),'audio',book['dur'],'s',round(book['dur']/3600,2),'h; at 1.5x',round(book['dur']/1.5/3600,2),'h')
+
+# owner 12-28T00:53Z: quiet clip starts at speed -> one continuous file per chapter (audio/chNN.m4a); each clip gets its
+# PCM offset x.oc inside the chapter file (the player follows currentTime instead of swapping <audio> src per clip).
+SR = 24000
+def _pcm(f):
+    return subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
+                          capture_output=True, check=True).stdout
+for ci, C in enumerate(book["chapters"]):
+    raw = bytearray()
+    for x in C["clips"]:
+        x["oc"] = round(len(raw) / SR / 2, 3); raw += _pcm(f"audio/{x['id']}.m4a")
+    out = f"audio/ch{ci:02d}.m4a"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ac", "1", "-ar", str(SR), "-i", "-",
+                    "-c:a", "aac", "-b:a", "48k", out], input=bytes(raw), check=True)
+    C["file"] = f"ch{ci:02d}.m4a"
+json.dump(book, open("book.json", "w"), ensure_ascii=False, indent=0)
+print("chapter files", len(book["chapters"]))
+

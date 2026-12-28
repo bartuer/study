@@ -24,7 +24,7 @@ button,select{font:inherit;font-size:16px;line-height:1.2;color:var(--fg);backgr
 #gearmenu[hidden]{display:none}#gearmenu .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 4px}#gearmenu .row span{color:var(--mut);font-size:14px}
 #drawer{position:fixed;top:0;bottom:0;left:0;width:min(340px,88vw);background:var(--panel);border-right:1px solid var(--line);transform:translateX(-105%);transition:transform .25s;padding:12px;padding-top:max(12px,env(safe-area-inset-top));overflow:auto;z-index:6}
 #drawer.open{transform:none}#drawer ol{margin:0;padding:0;list-style:none}#drawer li{padding:10px;border-radius:8px;margin-bottom:4px;cursor:pointer;font-size:15px;line-height:1.4}
-#drawer li small{display:block;color:var(--mut);font-size:12px}#drawer li.on{background:#1f6feb33}#drawer .sub{padding:6px 10px 6px 24px;font-size:13px;color:#c9d1d9}
+#drawer li small{display:block;color:var(--mut);font-size:12px}#drawer li.on{background:#1f6feb33}#drawer .sub{padding:6px 10px 6px 24px;font-size:13px;color:#c9d1d9}#drawer li.sub.on{background:#1f6feb33;color:#fff;box-shadow:inset 3px 0 0 var(--acc)}
 #drawer h3{margin:4px 6px 10px;font-size:15px;color:var(--mut)}
 #scrim{position:fixed;inset:0;background:#0006;z-index:5}#scrim[hidden]{display:none}
 #follow{position:fixed;right:14px;bottom:calc(var(--barh,64px) + 10px);z-index:4}#follow[hidden]{display:none}
@@ -52,11 +52,12 @@ const fmt=s=>{s=Math.max(0,Math.round(s));const h=s/3600|0,m=(s%3600)/60|0,x=s%6
 let B,S=[],st=[],TOT=0,cur=0,rate=+localStorage.getItem('ks.rate')||1,autoScroll=localStorage.getItem('ks.auto')!=='0',playing=false,sleepAt=0,sleepCh=-1,userScroll=0;
 fetch('book.json').then(r=>r.json()).then(b=>{B=b;
  b.chapters.forEach((c,ci)=>c.clips.forEach(x=>S.push({...x,ci})));
- let a=0;S.forEach(x=>{st.push(a);a+=x.dur});TOT=a;$('#tot').textContent=fmt(TOT);
+ let a=0;S.forEach(x=>{st.push(a);a+=x.dur});TOT=a;
+ let sec=-1;S.forEach((x,i)=>{if(x.h&&x.lv>1)sec=i;else if(x.h&&x.lv==1)sec=-1;x.sec=sec});   // clip -> its current section heading clip$('#tot').textContent=fmt(TOT);
  const T=$('#txt'),L=$('#chapters'),P=$('#prog');
  b.chapters.forEach((c,ci)=>{const li=document.createElement('li');li.dataset.ci=ci;const i0=S.findIndex(x=>x.ci==ci);
   li.innerHTML=`${c.title}<small>${fmt(c.dur)} · 1.5× ${fmt(c.dur/1.5)}</small>`;li.onclick=()=>{go(i0,true);drawer(false)};L.appendChild(li);
-  c.clips.filter(x=>x.h&&x.lv>1).forEach(x=>{const s=document.createElement('li');s.className='sub';s.textContent=x.h;const i=S.findIndex(y=>y.id==x.id);s.onclick=()=>{go(i,true);drawer(false)};L.appendChild(s)});
+  c.clips.filter(x=>x.h&&x.lv>1).forEach(x=>{const s=document.createElement('li');s.className='sub';s.textContent=x.h;const i=S.findIndex(y=>y.id==x.id);s.dataset.si=i;s.onclick=()=>{go(i,true);drawer(false)};L.appendChild(s)});
   if(ci){const m=document.createElement('b');m.style.left=(100*st[i0]/TOT)+'%';P.appendChild(m)}});
  S.forEach((x,i)=>{if(x.h){const h=document.createElement('h'+Math.min(x.lv+1,4));h.textContent=x.h;h.className='clip';h.dataset.i=i;h.onclick=()=>go(i,true,0,false);T.appendChild(h)}
   const d=document.createElement('div');d.className='clip';d.id='k'+i;d.dataset.i=i;d.onclick=()=>go(i,true,0,false);
@@ -68,24 +69,35 @@ fetch('book.json').then(r=>r.json()).then(b=>{B=b;
 });
 function setRate(r){rate=r;au.playbackRate=r;au.defaultPlaybackRate=r;$('#rate').textContent=r.toFixed(r%1?2:1).replace(/0$/,'')+'×';$('#speed').value=r;localStorage.setItem('ks.rate',r);ui()}
 function show(i,jump){const e=document.querySelector(`#txt [data-i="${i}"]`);if(!e)return;const y=e.getBoundingClientRect().top+scrollY-$('#top').offsetHeight-12;scrollTo({top:Math.max(0,y),behavior:jump?'auto':'smooth'})}
-function go(i,play,t=0,jump=play===true){if(i<0||i>=S.length)return;cur=i;au.src='audio/'+S[i].id+'.m4a';au.playbackRate=rate;
- const seek=()=>{if(t)au.currentTime=t;au.playbackRate=rate};au.addEventListener('loadedmetadata',seek,{once:true});
+// owner 12-28T00:53Z: "when playing fast, the start of each TTS segment is very quiet" -- MEASURED: every clip begins with
+// ~0.15 s near-silence (-34..-44 dB vs -20 dB speech) and each clip switch reloads the <audio> src, so at 1.5-3x the
+// decoder restart + fade swallowed the first syllable.  Now one continuous file per chapter (audio/chNN.m4a, clips
+// concatenated at their PCM offsets x.oc) plays without src swaps; clip/section highlight follows currentTime.
+let curCh=-1;
+function clipAt(ci,t){let k=S.findIndex(x=>x.ci==ci),best=k;for(;k<S.length&&S[k].ci==ci;k++)if(S[k].oc<=t+0.01)best=k;return best}
+function mark(i,jump){if(i===cur&&!jump&&document.querySelector('.clip.on'))return;cur=i;
  document.querySelectorAll('.clip.on').forEach(e=>e.classList.remove('on'));document.querySelectorAll(`.clip[data-i="${i}"]`).forEach(e=>e.classList.add('on'));
- if(jump||(autoScroll&&Date.now()-userScroll>8000))show(i,jump)
- document.querySelectorAll('#drawer li[data-ci]').forEach(l=>l.classList.toggle('on',+l.dataset.ci==S[i].ci));$('#chap').textContent=B.chapters[S[i].ci].title;
- if(play||playing)au.play().catch(()=>{});ui()}
-function pos(){return st[cur]+(au.currentTime||0)}
-function seekAbs(t){t=Math.max(0,Math.min(TOT-.1,t));let i=st.findIndex((s,k)=>t<s+S[k].dur);if(i<0)i=S.length-1;if(i===cur){au.currentTime=t-st[i];ui()}else go(i,false,t-st[i])}
+ if(jump||(autoScroll&&Date.now()-userScroll>8000))show(i,jump);
+ document.querySelectorAll('#drawer li[data-ci]').forEach(l=>l.classList.toggle('on',+l.dataset.ci==S[i].ci));
+ document.querySelectorAll('#drawer li[data-si]').forEach(l=>l.classList.toggle('on',+l.dataset.si==S[i].sec));
+ const sh=S[i].sec>=0?S[S[i].sec].h:'';$('#chap').textContent=B.chapters[S[i].ci].title+(sh?' · '+sh:'')}
+function go(i,play,t=0,jump=play===true){if(i<0||i>=S.length)return;const ci=S[i].ci,tt=S[i].oc+t;
+ if(ci!==curCh){curCh=ci;au.src='audio/'+B.chapters[ci].file;au.playbackRate=rate;
+  au.addEventListener('loadedmetadata',()=>{au.currentTime=tt;au.playbackRate=rate},{once:true})}else au.currentTime=tt;
+ mark(i,jump);if(play||playing)au.play().catch(()=>{});ui()}
+function pos(){return curCh<0?0:st[S.findIndex(x=>x.ci==curCh)]+(au.currentTime||0)}
+function seekAbs(t){t=Math.max(0,Math.min(TOT-.1,t));let i=st.findIndex((s,k)=>t<s+S[k].dur);if(i<0)i=S.length-1;go(i,false,t-st[i])}
 function ui(){if(!B)return;const p=pos();$('#prog i').style.width=(100*p/TOT)+'%';
  $('#time').textContent=fmt(p/rate)+' / '+fmt(TOT/rate);$('#play').innerHTML=au.paused?'&#9654;':'&#10074;&#10074;';
  document.documentElement.style.setProperty('--barh',$('#bar').offsetHeight+'px')}
 au.onplay=()=>{playing=true;ui()};au.onpause=()=>{if(!au.ended)playing=false;ui()};
-au.ontimeupdate=()=>{ui();if(Date.now()%5000<300)localStorage.setItem('ks.pos',JSON.stringify({i:cur,t:au.currentTime}));
+au.ontimeupdate=()=>{if(curCh>=0){const k=clipAt(curCh,au.currentTime);if(k!==cur)mark(k,false)}ui();if(Date.now()%5000<300)localStorage.setItem('ks.pos',JSON.stringify({i:cur,t:Math.max(0,au.currentTime-S[cur].oc)}));
  if(sleepAt&&Date.now()>sleepAt){au.pause();sleepAt=0;$('#sleep').value='0'}};
-au.onended=()=>{if(sleepCh>=0&&S[cur+1]&&S[cur+1].ci!==sleepCh){playing=false;sleepCh=-1;$('#sleep').value='0';go(cur+1,false);return}
- if(cur+1<S.length)go(cur+1,true);else playing=false};
+au.onended=()=>{const n=S.findIndex(x=>x.ci==curCh+1);   // end of a chapter file -> next chapter
+ if(sleepCh>=0&&n>=0){playing=false;sleepCh=-1;$('#sleep').value='0';go(n,false);return}
+ if(n>=0)go(n,true);else playing=false};
 $('#play').onclick=()=>au.paused?au.play():au.pause();
-$('#prev').onclick=()=>au.currentTime>3?au.currentTime=0:go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#prev').onclick=()=>au.currentTime-S[cur].oc>3?go(cur,false):go(cur-1);$('#next').onclick=()=>go(cur+1);
 $('#back').onclick=()=>seekAbs(pos()-15);$('#fwd').onclick=()=>seekAbs(pos()+30);
 $('#prog').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();seekAbs(TOT*(e.clientX-r.left)/r.width)};
 $('#rate').onclick=e=>{e.stopPropagation();$('#gearmenu').hidden=!$('#gearmenu').hidden};
