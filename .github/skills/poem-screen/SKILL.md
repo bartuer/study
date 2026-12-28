@@ -25,7 +25,12 @@ comment (explain a critic's remark), feeling (thought and feeling), reason (the 
 ## Rule
 
 - PASS = all three template slots filled from the poem AND at least 3 of the 6 types can be asked with an answer.
-- L4 = at least one of those questions needs the poet's life or the poem's occasion to answer well.
+- L4 (rule 2, owner-approved 2026-12-28T19:14Z) = exam-aligned: as the Beijing paper does, a short background
+  note (date, place, the poet's situation) is supplied with the poem, and one question becomes answerable in more
+  depth with it.  The screener must write that note (`note`); no note -> not L4.  Rule 1 ("cannot be answered
+  without the background") rated only 2 of the 10 gaokao poems 2016-2025 L4; rule 2 rates 6 of 10 (all 10 pass).  Against the real papers: 3 of the 4 non-L4 (2016, 2017, 2019) carry no background note in the exam either; rule 2 agrees with the exam on 9 of 10 (miss: 2025 three-poem set).
+  Re-run the check with `python3 bin/poemscreen.py calibrate` (calibration set /tmp/bjgk_poems.json on c16wsl).
+- Cache entries carry `rule`; `run` re-screens entries whose rule differs from `RULE` in bin/poemscreen.py.
 - Candidates = PASS poems; hard-question candidates = PASS and L4.
 - Each candidate carries: bio (<= 80 characters), background (date, the poet's situation; "unknown" if unsure, never
   invented), the filled template, the questions with answer points.
