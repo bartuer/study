@@ -1,0 +1,106 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 20 classical.corpus.prose.poetry
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey the rules defined in this project's per-repo
+  instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  This plan does not restate any rule.
+
+* Execution environment
+  This plan runs on a multi-machine environment described in:
+
+    - ${FLEET_HOME:-$HOME/.fleet}/cluster.md
+
+  Read it before executing.  Lab on c16wsl; chat through room =study=.
+
+* TODO Goal [0/4]
+  :USER_VERBATIM_2026-12-27T10:29:53Z: (Feishu group, translated from Chinese) "If we draw the range as pre-Qin/Han
+    and famous writers of later dynasties for prose, and Tang-Song for poetry -- are there poems before Wei-Jin, like
+    the Book of Songs or Li Sao?  Are the authors always famous, or are unknown people also chosen?  Then we can
+    roughly circle a range of author, genre and era.  Even if the final exam is outside it, every dimension is similar,
+    so the practice is targeted.  Look for Chinese classics sites and classical-prose collection sites -- I remember
+    someone in Taiwan built such a site -- use it as a database for traditional search, fix the rough range and how
+    much the past exams cover."
+  :USER_VERBATIM_2026-12-28T03:48:11Z: (Feishu group, translated from Chinese) "How is the work of collecting famous
+    classical prose and poems going?  Is there a plan?"
+  - [ ] G1 SCOPE: a written range (author x era x genre) for Beijing classical prose and poetry, derived from the bank
+        and checked against the source corpora: what share of past Beijing passages fall inside it.
+    :test_tool: =python3 bin/guwen.py scope= -> range table + coverage of bjgk 2016-2025 passages (target >= 90 %).
+  - [ ] G2 CORPUS: an open, licensed classical prose + poetry corpus loaded locally and indexed by author / work / era
+        / genre, with every bank passage located in it (or listed as not found with a reason).
+    :test_tool: =python3 bin/guwen.py stats= -> works, pieces, characters per era x genre; bank passages found / total.
+  - [ ] G3 CANDIDATES: per in-range author/work, the pieces NOT yet used by any exam in the bank, ranked by
+        similarity to the Beijing exam profile (genre, length 500-900 characters for prose, argumentative weight).
+    :test_tool: =python3 bin/guwen.py candidates --n 50= -> 50 unused pieces, each with source, era, genre, length,
+      similarity score; 0 overlap with any bank passage.
+  - [ ] G4 USED IN PRACTICE: at least one practice sheet in the plan 19 pilot is built from a G3 candidate (new
+        passage + questions written in the Beijing item pattern), and the owner sees the candidate list.
+    :test_tool: a lab/play/mark/<set>.practice.manifest.json whose passage source is a G3 candidate; reply message id.
+
+* Dependencies
+  - Bank: kb/chinese/passages.jsonl + items (hskb), data/passage_src.chinese.json (163 passage summaries,
+    cj11_yiqine_6), kb chinese/guwen_scope.tsv (hskb d2f64e0b, c16_chhk_lark: 123 passages, era + fame tier).
+  - Fleet lserver (gpt-6.1-sol, 127.0.0.1:11434 on c16) for genre/argument labels; Aliyun payg as fallback.
+  - bin/paperout.py =test= mode (a138b792) to print a sheet from explicit items.
+
+* Context
+** MEASURED 2026-12-28T03:5xZ (cj11_yiqine_5, before this plan)
+   - Nothing collected yet: the 12-27 work stopped at scope statistics.  No source corpus is downloaded.
+   - Bank scope (guwen_scope.tsv, 123 passages; P = poem, W = prose):
+     - Beijing gaokao 2016-2025: prose 4 pre-Qin, 2 Han, 1 Tang, 1 Song, 1 Qing, 1 Han/Song; poetry 5 Tang, 4 Song,
+       1 Song/Tang.  Fame tier: all named authors (tier A/B).
+     - All papers incl. district mocks: poems Song 27, Tang 22, Qing 4, Ming 3, Southern Dynasties 2; prose Song 12,
+       pre-Qin 9, Ming 6, Qing 6, Tang 4, Han 4.  Tier C (obscure) appears only in mocks (W 9, P 7).
+   - Repeat test (12-27, room): 0 of 10 Beijing prose passages came from a book used in any earlier paper; 3 of 10
+     share an author; 9 of 10 are adapted.  8 of 10 are argumentative.  So exact-passage prediction is ~0; the
+     target is the RANGE.
+   - Sources probed (HTTP from c16):
+     | source                                   | status | use                                                  |
+     |------------------------------------------+--------+------------------------------------------------------|
+     | github.com/chinese-poetry/chinese-poetry | 200    | MIT, ~222 MB: Tang/Song shi + ci, Shijing, Chuci etc  |
+     | github.com/NiuTrans/Classical-Modern     | 200    | MIT, ~410 MB: classical prose with modern Chinese     |
+     |                                          |        | translation, by book/chapter (pre-Qin .. Qing)        |
+     | ctext.org (API)                          | 200    | API needs a key / registered IP -> reference only     |
+     | hanchi.ihp.sinica.edu.tw (Taiwan, the    | 200    | the site the owner remembered; interactive search,    |
+     |   Academia Sinica Scripta Sinica)        |        | no bulk download -> spot checks only                 |
+     | sou-yun.cn, gushiwen.cn                  | 200    | lookup / cross-check, no bulk download               |
+
+* TODO Phase A -- load the open corpora
+  - [ ] A.1 Fetch chinese-poetry and Classical-Modern (shallow clones) into a gitignored data dir; record commit sha +
+        licence in a manifest committed to study.
+  - [ ] A.2 =bin/guwen.py load=: normalise to one jsonl per corpus {id, author, era, work, title, kind P/W, text,
+        chars, translation?}; traditional -> simplified where needed (opencc).
+    :test_tool: =python3 bin/guwen.py stats= prints counts per era x kind; 0 rows without author or era.
+
+* TODO Phase B -- locate the bank in the corpus and fix the range
+  :after: A
+  - [ ] B.1 Match every bank classical passage (163) to corpus pieces by character n-gram overlap (adapted text ->
+        best window, score >= 0.6); list not-found with a reason (not in corpus / heavily adapted).
+  - [ ] B.2 Label in-range pieces: genre + argumentative weight (lserver), length; the RANGE = author x era x genre
+        cells that hold the Beijing gaokao passages, widened by the mocks' cells.
+    :test_tool: =python3 bin/guwen.py scope= -> range table; share of bjgk 2016-2025 passages inside (>= 90 %).
+
+* TODO Phase C -- candidates for practice
+  :after: B
+  - [ ] C.1 =bin/guwen.py candidates=: unused pieces inside the range, prose cut to 500-900 characters at paragraph
+        boundaries, ranked by similarity to the Beijing profile; poems by era/genre match.
+    :test_tool: =python3 bin/guwen.py candidates --n 50= -> 50 rows, 0 overlap with bank passages.
+  - [ ] C.2 Send the owner the range + top candidates (Chinese summary PDF) and ask which to practise first.
+
+* TODO Phase D -- integrate / E2E into the pilot
+  :after: C
+  - [ ] D.1 One plan-19 sheet from a C candidate: passage + 4 choice + 1 short item written in the Beijing pattern
+        (traps.py patterns for the distractors, dotmark for the dotted words), printed with =paperout.py test=.
+    :test_tool: the sheet's manifest names a G3 candidate as its passage source; the PDF reaches the group.
+
+* References
+  - https://github.com/chinese-poetry/chinese-poetry
+  - https://github.com/NiuTrans/Classical-Modern
+  - https://hanchi.ihp.sinica.edu.tw/ihp/hanji.htm
+  - https://ctext.org
+  - (link ".github/REPL/19.pilot.two.weeks.chinese.english.org.txt")
