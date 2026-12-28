@@ -91,7 +91,7 @@ for ci, C in enumerate(book["chapters"]):
         x["oc"] = round(len(raw) / SR / 2, 3); raw += _pcm(f"audio/{x['id']}.m4a")
     out = f"audio/ch{ci:02d}.m4a"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ac", "1", "-ar", str(SR), "-i", "-",
-                    "-c:a", "aac", "-b:a", "48k", out], input=bytes(raw), check=True)
+                    "-c:a", "aac", "-b:a", "48k", "-movflags", "+faststart", out], input=bytes(raw), check=True)
     C["file"] = f"ch{ci:02d}.m4a"
 json.dump(book, open("book.json", "w"), ensure_ascii=False, indent=0)
 print("chapter files", len(book["chapters"]))
