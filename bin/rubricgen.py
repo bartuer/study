@@ -33,6 +33,21 @@ def shots(r, gold, items, k):
                      "；".join(f"{p['text']}（{p['pts']:g} 分）" for p in g["points"]) for g in cand)
 
 
+def theme_shots(r, gold, items, ps, k):
+    """leave-one-out few-shot by POEM (same poet first, then most shared characters in the note / poem), other papers only;
+    the shot shows the official reading, not just the split"""
+    paper = r["id"].rsplit(".", 1)[0]
+    me = (ps.get(r.get("passage")) or {}).get("text", "")
+    head = me[:200]
+
+    def sim(i):
+        t = (ps.get(items[i].get("passage")) or {}).get("text", "")
+        return len(set(head) & set(t[:200]))
+    cand = sorted((i for i in gold if not i.startswith(paper)), key=sim, reverse=True)[:k]
+    return "\n".join(f"题目：{items[i]['stem'].strip().splitlines()[0]}\n官方答案：{gold[i]['answer'][:300]}\n得分点："
+                     + "；".join(f"{p['text']}（{p['pts']:g} 分）" for p in gold[i]["points"]) for i in cand)
+
+
 def gen(r, ps, total, shot=""):
     poem = (ps.get(r.get("passage")) or {}).get("text", "")
     p = G.PROMPT["gen"].replace("{total}", f"{total:g}").replace("{poem}", poem).replace("{stem}", r["stem"]) \
@@ -62,6 +77,7 @@ def main():
     ap.add_argument("--tag", default="r1"); ap.add_argument("--force", action="store_true")
     ap.add_argument("--shots", type=int, default=0, help="leave-one-out gold few-shot per item (0 = none)")
     ap.add_argument("--habits", action="store_true")
+    ap.add_argument("--theme", type=int, default=0, help="leave-one-out official exemplars by poem similarity")
     a = ap.parse_args()
     global HABITS
     HABITS = a.habits
@@ -75,7 +91,7 @@ def main():
     ps = passages()
     todo = [k for k in gold if k not in have]
     with ThreadPoolExecutor(6) as ex:
-        for rb in ex.map(lambda k: gen(items[k], ps, gold[k]["total"], shots(items[k], gold, items, a.shots) if a.shots else ""), todo):
+        for rb in ex.map(lambda k: gen(items[k], ps, gold[k]["total"], theme_shots(items[k], gold, items, ps, a.theme) if a.theme else (shots(items[k], gold, items, a.shots) if a.shots else "")), todo):
             have[rb["item"]] = rb
             print(rb["item"], rb.get("error", "ok"), flush=True)
     with out.open("w", encoding="utf-8") as f:
