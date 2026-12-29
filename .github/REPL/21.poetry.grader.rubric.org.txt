@@ -18,7 +18,7 @@
 
   Read it before executing.  Lab on c16wsl; chat through room =study=.
 
-* TODO Goal [0/5]
+* TODO Goal [2/5]
   :USER_VERBATIM_2026-12-29T03:23:45Z: (Feishu group om_x100b7c0632d628b0b102e7b14270dc9, translated from Chinese)
     "We still lack one big item: the scoring rubric -- what the marking teacher relies on when the standard answer is made.
     Find in the exam-dissection book how markers grade against the standard answer, how points are allocated, when a
@@ -33,9 +33,9 @@
     expected completion time -- matched one to one with its item.  How do we know the rubric (grader) is precise
     enough?  Use real or mock items as the test set: we also generate a rubric of their shape for them in our system
     and measure the concrete differences."
-  - [ ] G1 Framework written: the book's grader model (clear standard answer, point split, scoring notes; point-marking
+  - [X] G1 Framework written: the book's grader model (clear standard answer, point split, scoring notes; point-marking
         = keywords/meaning found -> points, wrong does not deduct) as a machine rubric schema for poetry items.
-  - [ ] G2 Test-set rubrics: every Beijing poetry open item with an official answer (79 of 86, 2016-2025 gaokao + Haidian/
+  - [X] G2 Test-set rubrics: every Beijing poetry open item with an official answer (79 of 86, 2016-2025 gaokao + Haidian/
         Xicheng mocks) has a parsed gold rubric (points per scoring point, keywords, partial-credit notes, time_s).
   - [ ] G3 Generator precise: our rubric generator, given only poem + stem (no official answer), reproduces the gold
         rubrics: point split exact on >= 80 % of items, scoring-point recall >= 0.8 and keyword recall >= 0.7 (measured,
@@ -67,14 +67,19 @@
   - The B01-B03 climb analogy: training set = our generated items with template + stem + hints + reference answer;
     test set = real gaokao + mock items; the grader is the measured component (precision = agreement with the gold).
 
-* TODO Phase A -- the grader framework and the gold test-set rubrics
-  - [ ] A.1 Rubric schema (data/rubric.schema.json): item -> total, time_s, points[] {id, pts, must (keywords / key
+* DONE Phase A -- the grader framework and the gold test-set rubrics [2/2]
+  - [X] A.1 Rubric schema (data/rubric.schema.json): item -> total, time_s, points[] {id, pts, must (keywords / key
         meaning, any-of groups), partial (what earns part credit), zero (what earns nothing)}, template slot (describe /
         thought / feeling / technique / compare), notes.  Write the book's framework as fix.archive/21.grader.framework.md.
         :test_tool: schema validates; framework doc cites book.md line ranges.
-  - [ ] A.2 Gold rubrics: parse the 79 official answers (inline per-point marks such as "(1 pt)"; else the marking notes in kb raw/ocr) into
+        :measured_0400: data/grader/rubric.schema.json; fix.archive/21.grader.framework.md cites book.md 499-560 (three
+          clears), ~590-600 (looseness), ~680-695 (double marking).  study 942f131e.
+  - [X] A.2 Gold rubrics: parse the 79 official answers (inline per-point marks such as "(1 pt)"; else the marking notes in kb raw/ocr) into
         the schema -> kb/chinese/rubrics/gold.jsonl; hand-check 10 against the source PDF pages.
         :test_tool: 79 rows; sum(pts) == item score on every row; hand-check 10/10.
+        :measured_0400: bin/rubricgold.py --check: rows 79 / items 79, bad 0, gold-inline 11, gold-derived 68, 288 points
+          (keywords verified to occur in the official answer).  11 items had no score -> 6 (total_src inferred).  Hand
+          check 10 random (seed 21) vs OCR answer keys: 10/10.  hskb 1920206d (kb/chinese/rubrics/gold.jsonl).
 
 * TODO Phase B -- the rubric generator and its measured precision
   :after: A
