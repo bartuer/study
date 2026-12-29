@@ -51,10 +51,11 @@
     from Chinese) = ym / em; Dongcheng: "Dongcheng district ... comprehensive practice one / two" (translated) = ym / em;
     autumn "first-semester final" = qm.  `identify` must learn these headers before `add`.
 
-* TODO Phase A -- tools learn cy / dc (all subjects)
-  - [ ] A.1 bin/kb_mock_fetch.py and bin/kb_fetch_mock.py: districts cy, dc; header patterns above; selftest on one
+* DONE Phase A -- tools learn cy / dc (all subjects)
+  - [X] A.1 bin/kb_mock_fetch.py and bin/kb_fetch_mock.py: districts cy, dc; header patterns above; selftest on one
         known Chaoyang and one Dongcheng PDF.
         :test_tool: =python3 bin/kb_mock_fetch.py identify <cy url> <dc url>= -> district/round/year/subject correct.
+        :done: c16_chhk_lark f549d2f0; verified by the author 2026-12-29T10:24Z: =bin/kb_mock_fetch.py selftest= 8/8 (cy ym/em/qm, dc ym/em/qm, hd, xc headers).
 
 * TODO Phase B -- Chinese + English (pilot subjects first)
   - [ ] B.1 Manifest + fetch (G1) chinese, english.
