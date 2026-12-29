@@ -185,6 +185,10 @@
           earn the point (Beijing "meaning right / reasoned" convention), no double counting.  Probe r8 with grade_alt:
           within 1 point 74.0 % (70.1 %), bias -0.66; gold rubric 96.5 % bias +0.04 and only1 +0.02 (no inflation of partial
           answers).  KEEP as an option (env GRADE_PROMPT=grade_alt); full official answer still -1.49.
+        :round_altc_2040: grade_alt on classical c1: 80.8 % (80.4 %), bias -0.51 -- neutral, as expected (classical points
+          are literal, little room for alternative angles).  grade_alt helps where reading varies (poetry +3.9), costs
+          nothing elsewhere.  Plateau summary: poetry 74.0 %, classical 80.8 %; both lose ~1 point on the FULL official
+          answer -- next lever is that one variant (the generated rubric has an angle the full key does not name).
 
 * TODO Phase D -- integrate (E2E): training-set rubrics + marking
   :after: A,B,C
