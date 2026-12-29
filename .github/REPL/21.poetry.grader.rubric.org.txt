@@ -174,6 +174,10 @@
           full official answer scoring 1.6 low: the generated rubric still asks for angles the official key does not
           contain.  Next lever (r11): generate the rubric and then FILTER its points by "would this angle appear in the
           exemplars' official keys for this question type" (a type-level angle prior from the 79 golds, leave-one-out).
+        :round_r11_0855: (hskb 778db182) r8 points kept only when their slot has >= 10 % share among the same-type official keys
+          (leave-one-out), marks rescaled: 37 rubrics changed, probe 60.1 % (r8 70.1 %).  Reverted: dropping a point moves
+          its marks onto the others, so a student who answers the kept angles gets more than the key gives.  Slot labels are
+          too coarse to say which ANGLE the key wants.  r8 remains the grader rubric (probe 70.1 %).
 
 * TODO Phase D -- integrate (E2E): training-set rubrics + marking
   :after: A,B,C
