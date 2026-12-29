@@ -1,0 +1,98 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 21 poetry.grader.rubric
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey the rules defined in this project's per-repo
+  instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  This plan does not restate any rule.
+
+* Execution environment
+  This plan runs on a multi-machine environment described in:
+
+    - ${FLEET_HOME:-$HOME/.fleet}/cluster.md
+
+  Read it before executing.  Lab on c16wsl; chat through room =study=.
+
+* TODO Goal [0/4]
+  :USER_VERBATIM_2026-12-29T03:23:45Z: (Feishu group om_x100b7c0632d628b0b102e7b14270dc9, translated from Chinese)
+    "We still lack one big item: the scoring rubric -- what the marking teacher relies on when the standard answer is made.
+    Find in the exam-dissection book how markers grade against the standard answer, how points are allocated, when a
+    point is given and when not: the overall grader framework.  Classical prose and poetry reading also have an answer
+    template; at first follow it, and scoring is built on it.  Then go to the question bank, find the real and mock
+    papers' reference answers and study them in detail.  Make sure that on top of the right poem, the right stem, the
+    right template and the right point split we write the right standard answer, at least at mock-paper level.
+    Like our B01/B02/B03 climb: treat this as the training set and the past real and mock papers as the test set.  On
+    the training set we have the full template, stem and hints, and every item has a standard reference answer that can
+    be scored.  So every subject and every item type needs its own grader; since the poetry range is now reasonable,
+    start with poetry.  Every chosen poem's rubric needs detail -- the must-appear answer keywords, the points, the
+    expected completion time -- matched one to one with its item.  How do we know the rubric (grader) is precise
+    enough?  Use real or mock items as the test set: we also generate a rubric of their shape for them in our system
+    and measure the concrete differences."
+  - [ ] G1 Framework written: the book's grader model (clear standard answer, point split, scoring notes; point-marking
+        = keywords/meaning found -> points, wrong does not deduct) as a machine rubric schema for poetry items.
+  - [ ] G2 Test-set rubrics: every Beijing poetry open item with an official answer (79 of 86, 2016-2025 gaokao + Haidian/
+        Xicheng mocks) has a parsed gold rubric (points per scoring point, keywords, partial-credit notes, time_s).
+  - [ ] G3 Generator precise: our rubric generator, given only poem + stem (no official answer), reproduces the gold
+        rubrics: point split exact on >= 80 % of items, scoring-point recall >= 0.8 and keyword recall >= 0.7 (measured,
+        model-graded and hand-checked on 10), and a grader built on it scores the official answers full marks and a
+        held-out set of real student/LLM answers within 1 point of the gold-rubric grade on >= 80 %.
+  - [ ] G4 Training set: each of the 182 L4 poems (lab/play/poems/l4) has questions with a rubric of that shape, and the
+        poetry grader scores student answers per point, wired into the scorebook / marking page.
+
+* Dependencies
+  - Book: lab/play/kaoshi/book.md chapter 2 (lines ~499-560: standard answer, point split, scoring notes) and chapter 4
+    (answer template).  Answer template = data/poemscreen.zh.json / bin/poemscreen.py (describe 1 pt / thought 2 / feeling 2).
+  - Bank: kb/chinese/items/*.jsonl, knowledge chinese.K.4.2.* (poetry): 220 items, 86 open, 79 with an official answer,
+    only 15 printing per-point marks inline -- the rest need the official marking notes from the source PDFs (kb raw/ocr).
+  - Screened poems: data/poemscreen.json (584 screened, 429 pass, 182 L4), bin/poempdf.py.
+  - Model: lserver (same as poemscreen); judge/grader runs local, no paid quota beyond the lserver.
+
+* Context
+  - Book chapter 2 (measured, the "three clears"): (1) clear standard answer with a clear structure; (2) clear point
+    split per part (the poetry example: describe 1 + thought 2 + feeling 2 = 5); (3) clear scoring notes -- what earns
+    full, half or zero for a point (e.g. "homesick" needs both the longing and its object, home: full 2; partial 1; wrong object 0).
+    Point-marking: a point is earned when its keyword or key meaning is present; wrong extra text does not deduct.
+  - The B01-B03 climb analogy: training set = our generated items with template + stem + hints + reference answer;
+    test set = real gaokao + mock items; the grader is the measured component (precision = agreement with the gold).
+
+* TODO Phase A -- the grader framework and the gold test-set rubrics
+  - [ ] A.1 Rubric schema (data/rubric.schema.json): item -> total, time_s, points[] {id, pts, must (keywords / key
+        meaning, any-of groups), partial (what earns part credit), zero (what earns nothing)}, template slot (describe /
+        thought / feeling / technique / compare), notes.  Write the book's framework as fix.archive/21.grader.framework.md.
+        :test_tool: schema validates; framework doc cites book.md line ranges.
+  - [ ] A.2 Gold rubrics: parse the 79 official answers (inline per-point marks such as "(1 pt)"; else the marking notes in kb raw/ocr) into
+        the schema -> kb/chinese/rubrics/gold.jsonl; hand-check 10 against the source PDF pages.
+        :test_tool: 79 rows; sum(pts) == item score on every row; hand-check 10/10.
+
+* TODO Phase B -- the rubric generator and its measured precision
+  :after: A
+  - [ ] B.1 bin/rubricgen.py: poem + stem (+ template, + background note) -> rubric in the schema (no access to the
+        official answer); run on the 79 test items.
+        :test_tool: 79 generated rubrics, schema-valid.
+  - [ ] B.2 bin/rubriceval.py: generated vs gold -- point-split exact, scoring-point recall/precision (model-matched,
+        hand-checked 10), keyword recall; per item and per question type (image / line / compare / feeling / technique).
+        :test_tool: G3 numbers printed; if not met, iterate the generator prompt (R -> E -> P -> L), each round logged.
+
+* TODO Phase C -- the poetry grader on the test set
+  :after: B
+  - [ ] C.1 bin/poemgrade.py: answer + rubric -> per-point score with the matched evidence; full marks on the 79 official
+        answers under their gold rubrics.
+        :test_tool: 79/79 official answers full marks; 0 points without quoted evidence.
+  - [ ] C.2 Agreement: grade a held-out answer set (student answers from the scorebook + LLM answers of varied quality)
+        under gold vs generated rubrics.
+        :test_tool: within 1 point on >= 80 % (G3 second half).
+
+* TODO Phase D -- integrate (E2E): training-set rubrics + marking
+  :after: A,B,C
+  - [ ] D.1 Generate rubrics for the 182 L4 poems' questions; print them in bin/poempdf.py (points + keywords + time per
+        question); the marking page grades a student answer per point with bin/poemgrade.py.
+        :test_tool: 182 poems with rubrics in the PDF; one student answer graded end to end on the marking page (mobile).
+
+* References
+  - lab/play/kaoshi/book.md (chapter 2 grading, chapter 4 template); bin/poemscreen.py, bin/poempdf.py;
+    kb/chinese/items, kb/chinese/raw, kb/chinese/ocr; fix.archive/105.poemscreen.rule2.exam.l4.md.
