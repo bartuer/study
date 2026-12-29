@@ -6,7 +6,7 @@
 
 A point scores only with quoted evidence that occurs in the answer (checked here, not trusted from the model).
 """
-import argparse, json, re, sys, time
+import argparse, json, os, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -32,7 +32,7 @@ def rubrics(tag):
 def grade(item, rb, answer):
     rtxt = "\n".join(f"{p['id']}（{p['pts']:g} 分，{p['slot']}）{p['text']}\n  必含：{json.dumps(p['must'], ensure_ascii=False)}"
                      f"\n  部分分：{p.get('partial', '')}\n  不给分：{p.get('zero', '')}" for p in rb["points"])
-    p = G.PROMPT["grade"].replace("{looseness}", rb.get("looseness", "loose")).replace("{total}", f"{rb['total']:g}") \
+    p = G.PROMPT[os.environ.get("GRADE_PROMPT", "grade")].replace("{looseness}", rb.get("looseness", "loose")).replace("{total}", f"{rb['total']:g}") \
         .replace("{stem}", item["stem"]).replace("{rubric}", rtxt).replace("{answer}", answer)
     for _ in range(3):
         try:
