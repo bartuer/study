@@ -139,3 +139,43 @@ far as the answer-order strategy needs (fast, never blank) until the subjective 
   also holds on the guards (B03 ladder rule).
 - For graders the same rule applies to rubric changes: a change is kept only if precision on the Beijing test set
   rises and the guard items (known-score probe) do not drop.
+
+## 7. The syllabus is the root: standard -> knowledge points -> item types -> her weak foundations
+
+Owner Feishu 2026-12-29T07:43:31Z (translated from Chinese): "We can simulate the setting committee and do the
+'Da Vinci' work because the bank and the model's standard answers reached very high accuracy -- the starting point of
+everything.  But by both books an exam always has a syllabus; it is the guiding principle of every plan and all
+development and must be studied thoroughly, because the setters layer the knowledge points by the syllabus into
+item types.  If, from the syllabus and our bank, we turn the model's solving ability into setting ability, graders,
+answer templates and rubrics, can this whole training method let Erbao, while testing and improving, find the basic
+knowledge points she holds weakly and go back to the basics and basic methods?  That is the fundamental way to win."
+
+### 7.1 What exists (measured 2026-12-29)
+| subject | knowledge points (leaves) | leaves with a standard level (know / understand / master / apply) | leaves never scored on 10 Beijing papers | methods | bank items tagged |
+|---|---|---|---|---|---|
+| Chinese | 103 (72) | 72 | 25 | 43 | 1,901 (100 %) |
+| English | 80 (62) | 62 | 15 | 85 | 7,236 (100 %) |
+| math | 140 (109) | 109 | 23 | 170 | 5,557 (100 %) |
+| physics | 167 (140) | 140 | 31 | 100 | 3,841 (100 %) |
+| chemistry | 96 (78) | 78 | 11 | 65 | 3,858 (100 %) |
+| biology | 148 (120) | 120 | 20 | 48 | 3,830 (100 %) |
+Source of every tree: the curriculum standard (2017 ed., 2020 rev.) with the Beijing exam explanation 2021 and the
+yearly Beijing paper analyses (fix.archive 28, 29, 33, 39, 44, 45); weight = share of score on 10 Beijing papers.
+
+### 7.2 The chain every layer follows
+syllabus point (id, standard level, weight) -> the setters' layering into item types (blueprints: paper position,
+type, score) -> per type: answer template + rubric (L2), each scoring point tagged with the knowledge point and method
+it tests -> her answer graded per scoring point (L4) -> a lost scoring point is attributed to (knowledge point, method)
+-> the logit pick (section 6.3) runs over syllabus points, not over item types -> when a point is weak in two or more
+item types, she goes back to the basics: the textbook section, the base method card, and lower-level items (know /
+understand) for that point, before more exam items.
+
+### 7.3 Rules
+1. Every plan names the syllabus points (ids) it serves; a tool or item without knowledge ids is not merged.
+2. Every rubric scoring point carries knowledge id + method id (plan 21 schema extension).
+3. Her diagnosis is per syllabus point across item types (scorebook rows -> point estimate), so a weak foundation shows
+   even when it is spread over several item types.
+4. Back-to-basics trigger: point estimate p < 0.5 on >= 2 item types, or a cause_class of "knowledge" twice -> a basics
+   sheet (definitions, textbook examples, know/understand-level items) before exam-level items on that point.
+5. Zero-weight leaves (never scored in 10 years) are kept for completeness but get no practice time unless the drift
+   timeline (plan 15) shows them entering the paper.
