@@ -164,6 +164,11 @@
           probe: within 1 point 70.1 % (r6 60.1 %), bias -0.73 (r6 -1.13); full official answer -1.65 (r6 -2.05).  The
           exemplars move the GRADE agreement +10 pt even though point recall is below r6 (0.826): recall measures coverage,
           the probe measures reading.  Best grader rubric so far = r8.  Next: r9 = r8 + the r6 critique pass on top.
+        :round_r9_0830: (hskb cb1f7130) r8 + the habits critique pass: point recall 0.806 (up), but probe within 1 point 63.5 % (r8
+          70.1 %), bias -1.13, full official answer -2.06 -- the critique re-imposes OUR checklist reading over the official
+          exemplars' reading.  Reverted; r8 stays the grader rubric.  Rule learned: recall and grade agreement diverge; the
+          probe (grade agreement on known scores) is the primary metric, recall secondary.  G3's "point recall >= 0.8" alone
+          is the wrong target -- proposal: G3 = probe within 1 point >= 80 %.
 
 * TODO Phase D -- integrate (E2E): training-set rubrics + marking
   :after: A,B,C
