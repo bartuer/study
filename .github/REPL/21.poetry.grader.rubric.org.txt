@@ -95,6 +95,11 @@
         :round_r2_0435: prompt told to split content and feeling into 1-pt points -> split exact 21.5 %, point recall 0.682:
           worse, reverted.  Next levers: (a) split decided by the question pattern (compare = per poem, two-line = per line)
           learned from the gold rows of OTHER items (leave-one-out few-shot), (b) point recall: two independent drafts merged.
+        :round_r3_0500: (study 5ded4c91) lever (a): 4 leave-one-out gold shots of the same question type -> split exact 49.4 %, point
+          recall 0.704, keyword recall 0.802 = r1 (no gain).  Reading: (1) 68 of 79 gold splits are themselves derived (no
+          printed marks), so "split exact" is a soft target -- on the 11 gold-inline items split exact is 27 %; (2) point
+          recall ~0.70 is a CONTENT gap: the generator writes a defensible answer but misses ~30 % of the official points of
+          meaning.  Next: lever (b) multi-draft union for recall, and score the G3 split metric on gold-inline only.
 
 * TODO Phase C -- the poetry grader on the test set
   :after: B
