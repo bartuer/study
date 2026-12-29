@@ -89,6 +89,12 @@
   - [ ] B.2 bin/rubriceval.py: generated vs gold -- point-split exact, scoring-point recall/precision (model-matched,
         hand-checked 10), keyword recall; per item and per question type (image / line / compare / feeling / technique).
         :test_tool: G3 numbers printed; if not met, iterate the generator prompt (R -> E -> P -> L), each round logged.
+        :round_r1_0425: (study 88c0b78a, hskb 19b762ed; gpt-6.1-sol, poem + notes + stem only) split exact 49.4 %, point recall
+          0.709, keyword recall 0.808 (literal 0.234).  Per type: compare split 35 %, line 67 %.  Main split miss: the generator
+          answers 2+2+2 where gold is 1+1+2+2 (10) or 1x6 (10).  G3 NOT MET.
+        :round_r2_0435: prompt told to split content and feeling into 1-pt points -> split exact 21.5 %, point recall 0.682:
+          worse, reverted.  Next levers: (a) split decided by the question pattern (compare = per poem, two-line = per line)
+          learned from the gold rows of OTHER items (leave-one-out few-shot), (b) point recall: two independent drafts merged.
 
 * TODO Phase C -- the poetry grader on the test set
   :after: B
