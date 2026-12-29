@@ -159,6 +159,11 @@
           The grader itself is sound (95.5 % with the gold rubric).  r6 is lenient to model-style answers (+1.20) and STRICT to
           official-style answers (-1.13): it rewards a different reading, in both directions.  The G3 grade-agreement gap is
           the generator's reading of the poem, which confirms r8 (official-reading exemplars) as the next lever.
+        :round_r8_0800: (study e4cb5cf4, hskb c9790f39) opus + habits + 3 leave-one-out OFFICIAL exemplars (answer text + points) chosen
+          by poem similarity, other papers only.  Rubric metrics: point recall 0.763, kw 0.847, split exact 51.9 %.  Known-score
+          probe: within 1 point 70.1 % (r6 60.1 %), bias -0.73 (r6 -1.13); full official answer -1.65 (r6 -2.05).  The
+          exemplars move the GRADE agreement +10 pt even though point recall is below r6 (0.826): recall measures coverage,
+          the probe measures reading.  Best grader rubric so far = r8.  Next: r9 = r8 + the r6 critique pass on top.
 
 * TODO Phase D -- integrate (E2E): training-set rubrics + marking
   :after: A,B,C
