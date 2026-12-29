@@ -13,7 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rubricgold as G  # noqa: E402
 
-R = G.ROOT / "kb/chinese/rubrics"
+R = G.OUT.parent   # rubricgold reads --profile=<poetry|classical> from argv
 
 
 OUTLINE = re.compile(r"^\s*[【\[]?(评分)?要点[】\]:：]|答出.{0,12}(给|得)\d|^\s*(评分|阅卷)(参考|标准|说明)")
@@ -26,7 +26,7 @@ def is_outline(ans):
 
 def rubrics(tag):
     f = R / ("gold.jsonl" if tag == "gold" else f"gen.{tag}.jsonl")
-    return {json.loads(l)["item"]: json.loads(l) for l in f.open(encoding="utf-8")}
+    return {json.loads(l)["item"]: json.loads(l) for l in f.open(encoding="utf-8") if '"error"' not in l}
 
 
 def grade(item, rb, answer):
@@ -57,6 +57,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("item", nargs="?"); ap.add_argument("answer", nargs="?")
     ap.add_argument("--rubric", default="gold"); ap.add_argument("--check-official", action="store_true")
+    ap.add_argument("--profile", default="poetry")
     a = ap.parse_args()
     rb = rubrics(a.rubric)
     items = {r["id"]: r for r in G.items()}
