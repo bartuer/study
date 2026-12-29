@@ -89,6 +89,18 @@ page link and the PDF; a reply with only text analysis does not close the task.
 Observable: for each closed study task whose input is a paper photo/file, the done post names the marking-page URL
 (HTTP 200 via the lab tunnel) and the PDF file, and `scorebook.py check <user>` prints 0 problems.
 
+## R-STUDY-BJDATA -- training and test sets come from Beijing papers first (HARD RULE)
+
+Owner Feishu 2026-12-29T07:32:04Z (translated from Chinese): "For training and testing, the data sets should be chosen
+from Beijing papers as far as possible; if there is not enough data, add the Chaoyang and Dongcheng mocks."
+
+1. Every train/test set (grader profiles, genre screens, calibration, model-student accuracy) is drawn in this order:
+   Beijing gaokao (bjgk) -> Beijing district mocks (Haidian hd, Xicheng xc already in kb; Chaoyang cy, Dongcheng dc to
+   be added when a set is short) -> other provinces only when the Beijing pool is still too small, and then marked as
+   such in the report.
+2. Each set report states its composition by source (bjgk / hd / xc / cy / dc / other) next to the measured numbers.
+3. Test sets keep Beijing gaokao items whenever they exist; mocks fill train first.
+
 ## R-STUDY-QFIRST -- reading items: questions first, then the passage, then the answers (HARD RULE)
 
 :USER_VERBATIM_2026-12-27T08:20:45Z (Feishu, translated from Chinese): "Whether English or Chinese, classical prose,
