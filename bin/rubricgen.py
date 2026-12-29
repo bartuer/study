@@ -21,9 +21,23 @@ def passages():
     return {json.loads(l)["id"]: json.loads(l) for l in (ROOT / "kb/chinese/passages.jsonl").open(encoding="utf-8")}
 
 
-def gen(r, ps, total):
+def shots(r, gold, items, k):
+    """leave-one-out few-shot: the k gold rubrics of OTHER papers whose question type matches (never the item's own paper)"""
+    import rubriceval as E
+    t = E.qtype(r["stem"])
+    paper = r["id"].rsplit(".", 1)[0]
+    cand = [g for i, g in sorted(gold.items()) if not i.startswith(paper) and E.qtype(items[i]["stem"]) == t]
+    cand = cand[:: max(1, len(cand) // k)][:k] if cand else []
+    return "\n".join(f"题目：{items[g['item']]['stem'].strip().splitlines()[0]}\n得分点：" +
+                     "；".join(f"{p['text']}（{p['pts']:g} 分）" for p in g["points"]) for g in cand)
+
+
+def gen(r, ps, total, shot=""):
     poem = (ps.get(r.get("passage")) or {}).get("text", "")
     p = G.PROMPT["gen"].replace("{total}", f"{total:g}").replace("{poem}", poem).replace("{stem}", r["stem"])
+    if shot:
+        i = p.index("只输出一个 JSON")
+        p = p[:i] + G.PROMPT["gen_shots"].replace("{shots}", shot) + "\n" + p[i:]
     err = None
     for _ in range(3):
         try:
@@ -44,6 +58,7 @@ def gen(r, ps, total):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default="r1"); ap.add_argument("--force", action="store_true")
+    ap.add_argument("--shots", type=int, default=0, help="leave-one-out gold few-shot per item (0 = none)")
     a = ap.parse_args()
     out = ROOT / f"kb/chinese/rubrics/gen.{a.tag}.jsonl"
     gold = {json.loads(l)["item"]: json.loads(l) for l in G.OUT.open(encoding="utf-8")}
@@ -55,7 +70,7 @@ def main():
     ps = passages()
     todo = [k for k in gold if k not in have]
     with ThreadPoolExecutor(6) as ex:
-        for rb in ex.map(lambda k: gen(items[k], ps, gold[k]["total"]), todo):
+        for rb in ex.map(lambda k: gen(items[k], ps, gold[k]["total"], shots(items[k], gold, items, a.shots) if a.shots else ""), todo):
             have[rb["item"]] = rb
             print(rb["item"], rb.get("error", "ok"), flush=True)
     with out.open("w", encoding="utf-8") as f:
