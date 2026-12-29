@@ -219,6 +219,12 @@
   - [ ] E.2 Second profile: classical-prose short answer (187 open items; the 6-point summary / argument items such as
         the Ming Shi Lun Q10 "root -> psychology -> harm").  Gold rubrics from the official answers, generator, eval.
         :test_tool: G3 thresholds on the classical-prose test set.
+        :progress_1300: gold rubrics done (study 1138d209, hskb 36fc186f): 156 official-answer K.4.1 open items -> 137 valid
+          gold rubrics (14 inline, 123 derived, 481 points) + 19 excluded (their papers print no per-question marks, so no
+          honest total).  Item kinds seen: sentence break (holistic scale, slot other), translation (keyword points +
+          fluency), word meaning, summary, argument (claim / evidence / analysis).  Hand check 10 (seed 22): all 10 follow
+          the official key; one sentence-break item split into per-break 0.6 points (official: 4-level scale) -- acceptable
+          for grading.  Next: rubricgen + rubricprobe on this profile.
   - [ ] E.3 Profiles queue (one per row, same A-D gates each): Chinese literary reading, informational reading,
         micro-writing (rubric = content / structure / language bands, not keywords), essay (official band descriptors),
         English reading open answers, English writing (band descriptors + required content points).
