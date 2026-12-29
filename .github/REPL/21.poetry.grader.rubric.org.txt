@@ -150,6 +150,15 @@
           answers are a biased probe; C.2 needs real student answers (scorebook) or answers written AGAINST the official
           reading; (2) the generator lever is reading, not pruning -- the 0.17 recall gap is where the official reading
           differs, so r8 = retrieve the 3 nearest gold rubrics BY POEM THEME (same poet / occasion), not by question type.
+        :probe_0710: (study a503bd75, hskb 88f666ac) known-score probe: 288 answers cut from the official keys (full / drop first point /
+          every other point / first point only), true score = sum of the kept gold points.
+          | rubric | within 1 point of the true score | bias |
+          |---|---|---|
+          | gold (grader check) | 95.5 % | +0.08 |
+          | r6 generated | 60.1 % | -1.13 (the FULL official answer scores 2.05 low) |
+          The grader itself is sound (95.5 % with the gold rubric).  r6 is lenient to model-style answers (+1.20) and STRICT to
+          official-style answers (-1.13): it rewards a different reading, in both directions.  The G3 grade-agreement gap is
+          the generator's reading of the poem, which confirms r8 (official-reading exemplars) as the next lever.
 
 * TODO Phase D -- integrate (E2E): training-set rubrics + marking
   :after: A,B,C
