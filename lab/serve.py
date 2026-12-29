@@ -154,7 +154,7 @@ class Handler(SimpleHTTPRequestHandler):
     def get_xkw_status(self):
         import io
         q = parse_qs(urlsplit(self.path).query)
-        keys = [k for k in q.get("k", [""])[0].split(",") if re.match(r"^[a-z]{4,8}:(hd|xc)-(em|ym|qm)-20\d\d$", k)][:400]
+        keys = [k for k in q.get("k", [""])[0].split(",") if re.match(r"^[a-z]{4,8}:(hd|xc|cy|dc)-(em|ym|qm)-20\d\d$", k)][:400]
         kb = Path(__file__).resolve().parents[1] / "kb"
         counts = _kb_origin_counts(kb)
         out = {}
