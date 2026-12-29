@@ -2,34 +2,122 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "study rubric (plan 21): one row per open item; the three clears of book ch.2 = answer + split + notes",
   "type": "object",
-  "required": ["item", "total", "time_s", "points", "src"],
+  "required": [
+    "item",
+    "total",
+    "time_s",
+    "points",
+    "src"
+  ],
   "properties": {
-    "item": {"type": "string", "description": "kb item id"},
-    "total": {"type": "number", "minimum": 1},
-    "total_src": {"enum": ["item", "stem", "inferred"]},
-    "time_s": {"type": "number", "minimum": 0, "description": "expected answering time"},
-    "src": {"enum": ["gold-inline", "gold-derived", "generated"], "description": "gold-inline: the official answer prints per-point marks; gold-derived: official answer text, point split by the extractor; generated: rubricgen without the official answer"},
-    "answer": {"type": "string", "description": "the standard answer (clear 1)"},
-    "alternatives": {"type": "array", "items": {"type": "string"}, "description": "other accepted answer routes (e.g. answer example 1 / 2)"},
+    "item": {
+      "type": "string",
+      "description": "kb item id"
+    },
+    "total": {
+      "type": "number",
+      "minimum": 1
+    },
+    "total_src": {
+      "enum": [
+        "item",
+        "stem",
+        "inferred"
+      ]
+    },
+    "time_s": {
+      "type": "number",
+      "minimum": 0,
+      "description": "expected answering time"
+    },
+    "src": {
+      "enum": [
+        "gold-inline",
+        "gold-derived",
+        "generated"
+      ],
+      "description": "gold-inline: the official answer prints per-point marks; gold-derived: official answer text, point split by the extractor; generated: rubricgen without the official answer"
+    },
+    "answer": {
+      "type": "string",
+      "description": "the standard answer (clear 1)"
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "other accepted answer routes (e.g. answer example 1 / 2)"
+    },
     "points": {
-      "type": "array", "minItems": 1,
+      "type": "array",
+      "minItems": 1,
       "description": "the point split (clear 2); sum(pts) == total",
       "items": {
         "type": "object",
-        "required": ["id", "pts", "slot", "text", "must"],
+        "required": [
+          "id",
+          "pts",
+          "slot",
+          "text",
+          "must"
+        ],
         "properties": {
-          "id": {"type": "string"},
-          "pts": {"type": "number", "exclusiveMinimum": 0},
-          "slot": {"enum": ["describe", "technique", "thought", "feeling", "meaning", "compare", "reason", "stance", "other"]},
-          "text": {"type": "string", "description": "the standard-answer sentence(s) of this point"},
-          "must": {"type": "array", "minItems": 1, "items": {"type": "array", "minItems": 1, "items": {"type": "string"}},
-                   "description": "keyword groups: every group needs one of its synonyms (or the same meaning); AND of ORs"},
-          "partial": {"type": "string", "description": "scoring note (clear 3): what earns part credit"},
-          "zero": {"type": "string", "description": "scoring note (clear 3): what earns nothing"}
+          "id": {
+            "type": "string"
+          },
+          "pts": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "slot": {
+            "enum": [
+              "describe",
+              "technique",
+              "thought",
+              "feeling",
+              "meaning",
+              "compare",
+              "reason",
+              "stance",
+              "other"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "description": "the standard-answer sentence(s) of this point"
+          },
+          "must": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "keyword groups: every group needs one of its synonyms (or the same meaning); AND of ORs; may be empty only for slot \"other\" (e.g. the translation item's \"fluent wording\" point, graded holistically)"
+          },
+          "partial": {
+            "type": "string",
+            "description": "scoring note (clear 3): what earns part credit"
+          },
+          "zero": {
+            "type": "string",
+            "description": "scoring note (clear 3): what earns nothing"
+          }
         }
       }
     },
-    "looseness": {"enum": ["tight", "loose"], "description": "tight: the keyword itself is required; loose: the meaning is enough (book ch.2, marking looseness)"},
-    "notes": {"type": "string"}
+    "looseness": {
+      "enum": [
+        "tight",
+        "loose"
+      ],
+      "description": "tight: the keyword itself is required; loose: the meaning is enough (book ch.2, marking looseness)"
+    },
+    "notes": {
+      "type": "string"
+    }
   }
 }

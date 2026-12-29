@@ -13,7 +13,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "kb/chinese/rubrics/gold.jsonl"
+# plan 21 E.2: the knowledge code picks the item type (profile); poetry = K.4.2 (default), classical prose = K.4.1
+PROFILE = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--profile=")), "poetry")
+KCODE = {"poetry": "K.4.2", "classical": "K.4.1"}[PROFILE]
+OUT = ROOT / ("kb/chinese/rubrics/gold.jsonl" if PROFILE == "poetry" else f"kb/chinese/rubrics/{PROFILE}/gold.jsonl")
 SCHEMA = ROOT / "data/grader/rubric.schema.json"
 PROMPT = json.loads((ROOT / "data/grader/rubric.zh.json").read_text(encoding="utf-8"))
 LSERVER = os.environ.get("KB_LSERVER", "http://127.0.0.1:11434/v1/chat/completions")
@@ -33,7 +36,7 @@ def items():
     for f in sorted(glob.glob(str(ROOT / "kb/chinese/items/*.jsonl"))):
         for line in open(f, encoding="utf-8"):
             r = json.loads(line)
-            if "K.4.2" in json.dumps(r.get("knowledge"), ensure_ascii=False) and r.get("type") in ("open", "essay") \
+            if KCODE in json.dumps(r.get("knowledge"), ensure_ascii=False) and r.get("type") in ("open", "essay") \
                     and r.get("answer_src") == "official":
                 out.append(r)
     return sorted(out, key=lambda r: r["id"])
@@ -41,6 +44,8 @@ def items():
 
 def total_of(r):
     """item score; else the stem's trailing mark; else 6 (the Beijing poetry open item in every paper 2016-2025)"""
+    if not r.get("score") and not MARK.findall(r["stem"]) and PROFILE != "poetry":
+        return None, "missing"
     if r.get("score"):
         return float(r["score"]), "item"
     m = MARK.findall(r["stem"])
@@ -64,6 +69,9 @@ def validate(rb, ans):
         errs.append(f"sum {sum(p['pts'] for p in rb['points'])} != {rb['total']}")
     a = norm(ans + "".join(rb.get("alternatives") or []))
     for p in rb["points"]:
+        if not p["must"] and p.get("slot") != "other":
+            errs.append(f"{p['id']} has no keyword group (only slot 'other' may be holistic)")
+    for p in rb["points"]:
         for g in p["must"]:
             if not any(norm(w) and norm(w) in a for w in g):
                 errs.append(f"{p['id']} keyword group {g} not in the official answer")
@@ -74,10 +82,16 @@ def validate(rb, ans):
 
 def build(r):
     total, tsrc = total_of(r)
+    if total is None:
+        return {"item": r["id"], "error": "no score on the item or in the stem"}
     ans = r["answer"]
     inl = inline_pts(ans)
     src = "gold-inline" if inl and abs(sum(inl) - total) < 1e-6 else "gold-derived"
-    p = PROMPT["gold"].replace("{total}", f"{total:g}").replace("{stem}", r["stem"]).replace("{answer}", ans) \
+    # a mark that covers a whole sub-question ("first question (3 fen)") is a SECTION total that the key itself splits
+    # further ("1 point each") -> the split is derived, not inline (plan 21 E.2, classical prose)
+    if src == "gold-inline" and re.search(r"第[一二三四]问[：:]?[（(]\s*\d+\s*分", ans):
+        src = "gold-derived"
+    p = PROMPT["gold" if PROFILE == "poetry" else f"gold_{PROFILE}"].replace("{total}", f"{total:g}").replace("{stem}", r["stem"]).replace("{answer}", ans) \
         .replace("{inline}", INLINE_HINT if src == "gold-inline" else "")
     err = None
     for _ in range(4):
@@ -101,6 +115,12 @@ def check():
     schema = json.loads(SCHEMA.read_text())
     want = {r["id"]: r for r in items()}
     got = [json.loads(l) for l in OUT.open(encoding="utf-8")]
+    # items whose paper prints no per-question marks cannot carry an honest total -> excluded from the test set
+    noscore = {g["item"] for g in got if str(g.get("error", "")).startswith("no score")}
+    if noscore:
+        print(f"excluded (no official score printed): {len(noscore)}")
+    got = [g for g in got if g["item"] not in noscore]
+    want = {k: v for k, v in want.items() if k not in noscore}
     bad = 0
     for rb in got:
         try:
