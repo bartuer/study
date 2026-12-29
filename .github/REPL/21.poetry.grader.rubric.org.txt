@@ -111,6 +111,10 @@
           the poet's own fate / the "old friend" as contrast with his own exile), not matcher errors.  Next: opus as the
           generator + an "official-answer habits" checklist (image -> poet's own situation; ending -> structure + contrast +
           mood), then a second opus pass that critiques the draft against the checklist.
+        :round_r5_0500: (study d00e9004, hskb 84108d00) opus-5-5 + habits checklist (image -> poet's own situation; "function" -> content /
+          feeling / structure / technique; compare per poem; feeling grounded in the note's biography): point recall 0.776
+          (+0.067 vs r1), keyword recall 0.849, split exact 48.1 %.  technique 0.967, other 0.796, compare 0.765, line 0.738.
+          Best so far; recall 0.8 within reach.  Next: critique pass (r6).
 
 * TODO Phase C -- the poetry grader on the test set
   :after: B
