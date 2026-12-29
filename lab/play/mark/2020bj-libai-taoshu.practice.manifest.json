@@ -1,97 +1,57 @@
 {
- "sheet": "261229-6093",
+ "sheet": "261229-6841",
  "set": "2020bj-libai-taoshu",
  "user": "YZ",
  "items": [
   {
-   "code": "261229-6093-01",
+   "code": "261229-6841-01",
    "n": 1,
-   "item": "chinese.bjgk.2025.q9",
-   "knowledge": "chinese.K.4.1.5",
-   "kind": "choice",
-   "key": "B",
-   "passage": "chinese.bjgk.2025.p2",
-   "anchored": false
-  },
-  {
-   "code": "261229-6093-02",
-   "n": 2,
-   "item": "chinese.bjgk.2025.q10",
-   "knowledge": "chinese.K.4.1.5",
+   "item": "chinese.xc-qm.2024.q14",
+   "knowledge": "chinese.K.4.2.2",
    "kind": "open",
-   "key": "①识士不能只看服饰、举止、辞令等外在表现，应透过表象考察其内在品德与修养。②识士要全面，不能以一方面的长处掩盖其他方面的不足；真正的士应当质朴谨慎、不自满足，郑重对待取舍。③识士应依据事实和情理，做到信其可信、不信其不可信，不能因一时的表现便全盘肯定或否定一个人。④识人者应戒除愚昧和刚愎自用，警惕逢迎谄媚，尊重并任用贤者。",
-   "passage": "chinese.bjgk.2025.p2",
+   "key": "【答案要点】\n(1)“树”代表了小园风光，体现了诗人对小园景致的喜爱。\n(2)“树”代表了诗人在凤翔的生活，寄托了诗人对在此度过的美好时光的留恋。\n(3)“树”代表了诗人的功业，暗含诗人对自己政绩的自信。\n【评分参考】每点 2 分。",
+   "passage": "chinese.xc-qm.2024.p4",
    "anchored": false
   },
   {
-   "code": "261229-6093-03",
+   "code": "261229-6841-02",
+   "n": 2,
+   "item": "chinese.bjgk.2022.q13",
+   "knowledge": "chinese.K.4.2.2",
+   "kind": "open",
+   "key": "$\\textcircled{1}$ 这诗主要运了病柏、丹凤、鸱鸮三种意象。\n$\\textcircled{2}$ 病柏由盛衰的变化，象征了唐朝从强盛到衰落的沧桑巨变；丹风哀鸣，象征了正直之被摈斥在外；鸱鸮意满，象征了奸佞盘踞于朝中。诗借助这些意象表达了对国运时局的忧虑。",
+   "passage": "chinese.bjgk.2022.p3",
+   "anchored": false
+  },
+  {
+   "code": "261229-6841-03",
    "n": 3,
-   "item": "chinese.bjgk.2025.q8",
-   "knowledge": "chinese.K.4.1.4",
-   "kind": "choice",
-   "key": "A",
-   "passage": "chinese.bjgk.2025.p2",
-   "anchored": true
-  },
-  {
-   "code": "261229-6093-04",
-   "n": 4,
-   "item": "chinese.bjgk.2025.q7",
-   "knowledge": "chinese.K.4.1.2",
-   "kind": "choice",
-   "key": "B",
-   "passage": "chinese.bjgk.2025.p2",
-   "anchored": true
-  },
-  {
-   "code": "261229-6093-05",
-   "n": 5,
-   "item": "chinese.bjgk.2024.q9",
-   "knowledge": "chinese.K.4.1.5",
-   "kind": "choice",
-   "key": "C",
-   "passage": "chinese.bjgk.2024.p2",
+   "item": "chinese.hd-em.2022.q12",
+   "knowledge": "chinese.K.4.2.2",
+   "kind": "open",
+   "key": "“缓调清管，更为侬三弄斜阳”句以夕阳残照的自然之景，隐喻词人已近暮年，仍怀才不遇、壮志难酬的境况；昔日繁华无限的凌歊台如今破败荒凉，象征北宋统治者若不以古为鉴，必将导致国运如夕阳西下，最终走向灭亡的命运。",
+   "passage": "chinese.hd-em.2022.p4",
    "anchored": false
   },
   {
-   "code": "261229-6093-06",
-   "n": 6,
-   "item": "chinese.bjgk.2024.q8",
-   "knowledge": "chinese.K.4.1.4",
-   "kind": "choice",
-   "key": "D",
-   "passage": "chinese.bjgk.2024.p2",
-   "anchored": true
+   "code": "261229-6841-04",
+   "n": 4,
+   "item": "chinese.xc-ym.2025.q13",
+   "knowledge": "chinese.K.4.2.3",
+   "kind": "open",
+   "key": "$\\textcircled{1}$ “故人”在金殿值守等候皇帝召见，备受重用：诗人只能于万里之外孤独僵卧，遥想朝廷。两相对比，表达了诗人对友人的羡慕及对自身处境的无奈与不甘。\n\n$\\textcircled{2}$ 使诗意陡转，表明诗人此前的豪放、尽兴只是表象，丰富了诗歌的结构层次。\n③所写场景由此及彼，虚实结合，拓展了诗歌的意境空问，增强了诗歌的艺术张力。",
+   "passage": "chinese.xc-ym.2025.p3",
+   "anchored": false
   },
   {
-   "code": "261229-6093-07",
-   "n": 7,
-   "item": "chinese.bjgk.2024.q7",
-   "knowledge": "chinese.K.4.1.2",
-   "kind": "choice",
-   "key": "D",
-   "passage": "chinese.bjgk.2024.p2",
-   "anchored": true
-  },
-  {
-   "code": "261229-6093-08",
-   "n": 8,
-   "item": "chinese.bjgk.2023.q8",
-   "knowledge": "chinese.K.4.1.4",
-   "kind": "choice",
-   "key": "B",
-   "passage": "chinese.bjgk.2023.p2",
-   "anchored": true
-  },
-  {
-   "code": "261229-6093-09",
-   "n": 9,
-   "item": "chinese.bjgk.2023.q7",
-   "knowledge": "chinese.K.4.1.2",
-   "kind": "choice",
-   "key": "C",
-   "passage": "chinese.bjgk.2023.p2",
-   "anchored": true
+   "code": "261229-6841-05",
+   "n": 5,
+   "item": "chinese.hd-qm.2024.q13",
+   "knowledge": "chinese.K.4.2.3",
+   "kind": "open",
+   "key": "①这四句诗写凉风骤起，月光皎洁，天宇空阔，江面平旷，呈现出开阔澄明的意境；②表现了诗人此刻内心与之相融为一的澄净肃穆（或：衬托了诗人因身负公务不得不夜间行路的无奈与孤独）；③承接开篇四句远离尘嚣的闲静意趣；④引出后文对弃官还乡、返璞归真的情志的抒写。\n【评分标准】①②各 2 分；③④各 1 分。",
+   "passage": "chinese.hd-qm.2024.p3",
+   "anchored": false
   }
  ]
 }
