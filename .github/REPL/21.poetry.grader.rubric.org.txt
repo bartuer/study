@@ -189,6 +189,12 @@
           are literal, little room for alternative angles).  grade_alt helps where reading varies (poetry +3.9), costs
           nothing elsewhere.  Plateau summary: poetry 74.0 %, classical 80.8 %; both lose ~1 point on the FULL official
           answer -- next lever is that one variant (the generated rubric has an angle the full key does not name).
+        :round_r12_2315: (hskb 0dd71717) opus "align" pass over r8 (rewrite each point toward the most direct official-style
+          angle, 3 official exemplars) + grade_alt: probe 72.6 % (r8 + grade_alt 74.0 %), full official answer still -1.49.
+          Reverted.  Gap analysis: only ~20 % of the full-answer gap is from extra points; the rest is angle choice, and
+          rewriting toward "typical" angles does not recover the specific angle each key uses.  Poetry plateau ~74 % is the
+          practical ceiling of rubric generation without the key; the remaining route is per-poem exemplars (same poem /
+          same poet in other papers) when they exist, which the bank has for few items.
 
 * TODO Phase D -- integrate (E2E): training-set rubrics + marking
   :after: A,B,C
