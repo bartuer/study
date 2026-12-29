@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>学习系统整体架构</title>
 <style>body{font:14px/1.75 "Noto Sans CJK SC",sans-serif;max-width:800px;margin:22px auto;color:#222}h1{font-size:22px}h2{font-size:17px;border-left:4px solid #0071e3;padding-left:8px;margin-top:22px}table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}td,th{border:1px solid #ccc;padding:4px 6px;vertical-align:top}th{background:#f0f4fa}.c{color:#666;font-size:12px}</style>
-<h1>学习系统整体架构（v1）</h1>
+<h1>学习系统整体架构（v1.1，含第六、七节）</h1>
 <p class="c">2026-12-29。以后的每份计划都基于这份文档，写明改的是哪一层、哪一个题型。英文原文：study 仓库 docs/architecture.md。</p>
 <h2>一、核心对应：考试就是基准测试，二宝就是“智能体”</h2>
 <table><tr><th>B01–B03 爬坡</th><th>《拆解一切考试》</th><th>我们的系统</th></tr>
@@ -30,4 +30,28 @@
 <li>数据：朝阳、东城模拟未收；2025 语文高考解析有重复（两篇作文）</li>
 <li>闭环：只在文言上跑通，英语还没有走过一轮</li>
 <li>策略和评测：答题顺序还没在限时整卷上试；两周试点未开始</li></ul>
+<h2>六、选择原则：主观题优先，每层都用 NMKDGA，用 logit 选爬坡对象</h2>
+<p>依据：主观题占分值语文 82%、数学 73%、英语 46%；二宝文言选择题得分率 58%，简答题 28%。</p>
+<table><tr><th>层</th><th>N（一次失败，引用第一处错误）</th><th>M（归类）</th><th>K（可执行的技能）</th><th>D / G / A</th></tr>
+<tr><td>筛查</td><td>筛错的一篇文本</td><td>按规则/体裁</td><td>带测试用例的筛查规则</td><td>D 用真题校准；A 加规则重筛</td></tr>
+<tr><td>打分器</td><td>和官方给分不一致的一道题</td><td>漏关键词、同义没认、给分过宽</td><td>细则修正</td><td>D 已知分数探针；G 人工（文言/古诗交给爸爸）；A 带标准细则重跑</td></tr>
+<tr><td>出题</td><td>被否掉的一道新题</td><td>按模板槽位</td><td>生成约束</td><td>D 打分器检查答案；A 带真题例子重出</td></tr>
+<tr><td>闭环</td><td>二宝丢的一个点（引用原答案）</td><td>错因 × 考点</td><td>附北京真题例子的技能卡</td><td>D 探针题；G 交给爸爸/老师；A 带例题重做</td></tr>
+<tr><td>策略</td><td>一次超时或作文没写完</td><td>按板块</td><td>时间节点规则</td><td>D 每块用时记录；A 限时专题练</td></tr></table>
+<p><b>logit 选择</b>：每个候选（开发时是题型，练习时是考点）估计得分概率 p，提升价值 = 分值 × p(1−p)，从大到小做；爬坡前定好轮数和对照题，只有显著提升、对照题不退步才保留（B03 阶梯规则）；打分器改细则同样适用。</p>
+<h2>七、考纲是根：课标知识点 → 题型 → 得分点 → 二宝的薄弱基础</h2>
+<table><tr><th>科目</th><th>知识点（叶节点）</th><th>10 年北京卷没考过的叶节点</th><th>方法</th><th>题库（全部标了知识点）</th></tr>
+<tr><td>语文</td><td>103（72）</td><td>25</td><td>43</td><td>1,901</td></tr>
+<tr><td>英语</td><td>80（62）</td><td>15</td><td>85</td><td>7,236</td></tr>
+<tr><td>数学</td><td>140（109）</td><td>23</td><td>170</td><td>5,557</td></tr>
+<tr><td>物理</td><td>167（140）</td><td>31</td><td>100</td><td>3,841</td></tr>
+<tr><td>化学</td><td>96（78）</td><td>11</td><td>65</td><td>3,858</td></tr>
+<tr><td>生物</td><td>148（120）</td><td>20</td><td>48</td><td>3,830</td></tr></table>
+<p>来源：《普通高中课程标准》（2017 年版 2020 年修订）、北京考试说明 2021、历年北京卷分析；每个叶节点都有课标层级（了解/理解/掌握/应用）和北京卷分值占比。</p>
+<p><b>链条</b>：考纲知识点 → 命题组分层出成题型（题位蓝图）→ 每个题型的模板和细则，每个得分点标知识点和方法 → 二宝的答案按得分点打分 → 丢分归到（知识点，方法）→ logit 按知识点选 → 薄弱时回到课本、基本方法卡、低层级题。</p>
+<ol><li>每份计划写明服务哪些考纲知识点；没有知识点标注的工具或题不合入</li>
+<li>细则的每个得分点标知识点 + 方法</li>
+<li>诊断按知识点跨题型汇总</li>
+<li>回基础触发：某知识点在 2 种以上题型得分率低于 50%，或两次判为“知识性错误” → 先做基础卷，再回高考难度</li>
+<li>10 年没考过的叶节点保留但不分配练习时间，除非命题变化表显示开始考了</li></ol>
 </html>
