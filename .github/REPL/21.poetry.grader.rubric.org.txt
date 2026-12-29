@@ -142,6 +142,14 @@
           so a student answer that hits our extra angles scores where the official key gives nothing.  NOT MET.  Next levers:
           (a) precision -- penalise generated points with no gold counterpart (eval prints point precision), prompt to keep
           only the angles an official key would mark; (b) tight looseness on the must groups.
+        :round_r7_0640: (study 557df964, hskb 92a61e75) lever (a) tried: an opus prune pass over r6 (keep only the core official-style
+          angles) -> 3.33 points/item (gold 3.65, r6 3.80), point recall 0.701, agreement within 1 point 55.1 % (r6 56.5 %),
+          bias +1.19.  Reverted.  FINDING: leniency is NOT extra points.  Full marks on the 216 answers: gold 47-53, r6 141,
+          r7 157.  The generated rubric and the model-written answers share one reading of the poem, so model answers match
+          the model rubric; the official key reads differently (e.g. image -> the poet's own fate).  Consequences: (1) model
+          answers are a biased probe; C.2 needs real student answers (scorebook) or answers written AGAINST the official
+          reading; (2) the generator lever is reading, not pruning -- the 0.17 recall gap is where the official reading
+          differs, so r8 = retrieve the 3 nearest gold rubrics BY POEM THEME (same poet / occasion), not by question type.
 
 * TODO Phase D -- integrate (E2E): training-set rubrics + marking
   :after: A,B,C
