@@ -18,7 +18,7 @@
 
   Read it before executing.  Lab on c16wsl; chat through room =study=.
 
-* TODO Goal [0/4]
+* TODO Goal [0/5]
   :USER_VERBATIM_2026-12-29T03:23:45Z: (Feishu group om_x100b7c0632d628b0b102e7b14270dc9, translated from Chinese)
     "We still lack one big item: the scoring rubric -- what the marking teacher relies on when the standard answer is made.
     Find in the exam-dissection book how markers grade against the standard answer, how points are allocated, when a
@@ -43,6 +43,13 @@
         held-out set of real student/LLM answers within 1 point of the gold-rubric grade on >= 80 %.
   - [ ] G4 Training set: each of the 182 L4 poems (lab/play/poems/l4) has questions with a rubric of that shape, and the
         poetry grader scores student answers per point, wired into the scorebook / marking page.
+
+  :USER_VERBATIM_2026-12-29T03:25:25Z: (Feishu group om_x100b7c06cc9ee0b4b15c1822c091154, translated from Chinese)
+    "Make a plan in the study repo: the poetry grader, as the starting point for developing every type of grader."
+  - [ ] G5 The poetry grader is the TEMPLATE for every other grader: the rubric schema, generator, eval and per-point
+        grader are subject-agnostic modules with a per-item-type profile (template slots, point split, question types,
+        time), and a second item type (classical-prose short answer) runs through the same four tools with only a new
+        profile, reaching the G3 thresholds on its own test set.
 
 * Dependencies
   - Book: lab/play/kaoshi/book.md chapter 2 (lines ~499-560: standard answer, point split, scoring notes) and chapter 4
@@ -92,6 +99,27 @@
   - [ ] D.1 Generate rubrics for the 182 L4 poems' questions; print them in bin/poempdf.py (points + keywords + time per
         question); the marking page grades a student answer per point with bin/poemgrade.py.
         :test_tool: 182 poems with rubrics in the PDF; one student answer graded end to end on the marking page (mobile).
+
+* TODO Phase E -- from the poetry grader to every grader
+  :after: D
+  Open (non-choice) items in the bank that need a grader, measured 2026-12-29 (kb/<subject>/items, type open/essay):
+  Chinese literary reading 222, classical prose 187, informational reading 102, micro-writing 88 (essay), poetry 83,
+  essay 78, language use 34; English 1899 open/essay rows (reading open + writing).  Order: highest exam points per
+  grader-hour first, each item type reusing the poetry tools.
+  - [ ] E.1 Split the four tools (rubricgen / rubriceval / poemgrade -> grade) into a core + per-type profile
+        (data/grader/<subject>.<type>.json: template slots, point split rules, question types, keyword policy, time_s);
+        poetry becomes the first profile, behaviour unchanged.
+        :test_tool: poetry G3 numbers unchanged after the split (same 79 items, same seeds).
+  - [ ] E.2 Second profile: classical-prose short answer (187 open items; the 6-point summary / argument items such as
+        the Ming Shi Lun Q10 "root -> psychology -> harm").  Gold rubrics from the official answers, generator, eval.
+        :test_tool: G3 thresholds on the classical-prose test set.
+  - [ ] E.3 Profiles queue (one per row, same A-D gates each): Chinese literary reading, informational reading,
+        micro-writing (rubric = content / structure / language bands, not keywords), essay (official band descriptors),
+        English reading open answers, English writing (band descriptors + required content points).
+        :test_tool: per profile: schema-valid gold rubrics + G3-style numbers; a table in fix.archive per profile.
+  - [ ] E.4 One grader entry point: =bin/grade.py <item_id> <answer>= dispatches by the item's subject/type profile and
+        writes scorebook rows (points per scoring point + evidence), used by the marking page for every subject.
+        :test_tool: two subjects graded end to end on the marking page (mobile), rows in the scorebook.
 
 * References
   - lab/play/kaoshi/book.md (chapter 2 grading, chapter 4 template); bin/poemscreen.py, bin/poempdf.py;
