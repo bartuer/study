@@ -6,7 +6,7 @@ copied from the solutions printed in the same PDF (every free mock copy found ca
     python3 bin/kb.py ocr kb/math/raw/<id>/paper.pdf            # MinerU first (A.4)
     python3 bin/kb_split_mock_math.py papers --only xc-em-2025,hd-em-2024,...
     then: python3 bin/kb_split.py blind math --n 100 --sources <ids>; python3 bin/kb.py check math --items
-Item ids: math.<hd|xc>-<ym|em|qm>.<year>[-li].q<N>[.<k>] (plan M.2 rule; kb_split.write_items maps the source id).
+Item ids: math.<hd|xc|cy|dc>-<ym|em|qm>.<year>[-li].q<N>[.<k>] (plan M.2 rule; kb_split.write_items maps the source id).
 Differences from the real papers (kb_split_math.py reads DxAThing LaTeX, which has no mock papers):
 - xdf reprints (2018-2020) interleave each question with its worked solution (per-question analysis):
   the question is the stem, the solution is the official answer + solution text.
@@ -93,7 +93,7 @@ SOLS = {}   # source -> {printed q: worked solution}; write_items keeps only the
 def write_items(subject, source, out, md, cl, year, secs, ocr_dir):
     SOLS[source] = {str(it.get("q", "")).replace("-", "."): (it.get("solution") or "").strip() for it in out.get("items", [])}
     _write(subject, source, out, md, cl, year, secs, ocr_dir)
-    m = re.match(r"^(hd|xc)-(ym|em|qm)-(\d{4})-(li|wen)$", source)   # the shared writer maps only <d>-<r>-<year>
+    m = re.match(r"^(hd|xc|cy|dc)-(ym|em|qm)-(\d{4})-(li|wen)$", source)   # the shared writer maps only <d>-<r>-<year>
     if m:
         f = S.KB / subject / "items" / f"{source}.jsonl"
         raw, new = f"{subject}.{source}.", f"{subject}.{m[1]}-{m[2]}.{m[3]}-{m[4]}."

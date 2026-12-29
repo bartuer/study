@@ -3,11 +3,11 @@
     python3 bin/kb_fetch_mock.py math MANIFEST.jsonl [--round ermo|yimo]   # fetch free PDFs, upsert sources.jsonl rows
 
 MANIFEST: one JSON line per paper (from a web search; no URL is guessed):
-  {"district": "haidian|xicheng", "round": "yimo|ermo", "year": 2024, "track": "li|wen|unified",
+  {"district": "haidian|xicheng|chaoyang|dongcheng", "round": "yimo|ermo|qimo", "year": 2024, "track": "li|wen|unified",
    "url": "<direct free PDF url> | null", "has_answers": true|false|null, "kind": "paper|key",
    "gate": "paid:<site>|login:<site>" (when only a paid / login copy exists), "page": "<that page url>",
    "evidence": "<how it was found>"}
-Rows written: id <hd|xc>-<ym|em>-<year>[-li|-wen][-key], rank 4 (published mock, plan 06 Phase M :decision:),
+Rows written: id <hd|xc|cy|dc>-<ym|em|qm>-<year>[-li|-wen][-key], rank 4 (published mock, plan 06 Phase M :decision:),
 status fetched (path raw/<id>/paper.pdf, sha256, pages, kind pdf-digital|pdf-scan by text layer) or unavailable with
 reason ("paid:<site> <page>", "login:<site> <page>", "not found: <evidence>", "download failed: <http error>").
 Owner 2026-12-02T14:24Z: never pay or sign up; a gated paper is a row with the gate in its reason.
@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 KB = ROOT / "kb"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
-D = {"haidian": ("hd", "Haidian"), "xicheng": ("xc", "Xicheng")}
+D = {"haidian": ("hd", "Haidian"), "xicheng": ("xc", "Xicheng"), "chaoyang": ("cy", "Chaoyang"), "dongcheng": ("dc", "Dongcheng")}
 R = {"yimo": ("ym", "first mock"), "ermo": ("em", "second mock"), "qimo": ("qm", "first-semester final")}
 
 

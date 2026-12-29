@@ -42,7 +42,7 @@ def audit(s):
     for f in sorted(glob.glob(str(KB / s / "items" / "*.jsonl"))):
         sid = Path(f).stem; sr = srcs.get(sid); qs = set()
         ispdf = bool(sr) and str(sr.get("path", "")).endswith(".pdf") and sr.get("kind") != "db"
-        m = re.match(r"(hd|xc)-(qm|ym|em)-(\d{4})$", sid)
+        m = re.match(r"(hd|xc|cy|dc)-(qm|ym|em)-(\d{4})$", sid)
         for d in jl(f):
             i = d["id"]; c["items"] += 1; ids[i] += 1
             v = d.get("verify"); v = v.get("status") if isinstance(v, dict) else v

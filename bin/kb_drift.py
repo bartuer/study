@@ -846,7 +846,7 @@ startup:{{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>{{window.__m
     return 0
 
 
-MOCK_RE = re.compile(r"^(hd|xc)-(qm|em|ym)-(\d{4})(-li)?$")   # Haidian / Xicheng end-of-term, first and second mock, science line (wen / mn excluded)
+MOCK_RE = re.compile(r"^(hd|xc|cy|dc)-(qm|em|ym)-(\d{4})(-li)?$")   # Haidian / Xicheng end-of-term, first and second mock, science line (wen / mn excluded)
 
 
 def mocks(subject, start=2019, end=2026):

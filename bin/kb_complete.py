@@ -6,7 +6,7 @@
 Columns per (subject, paper kind): items, with knowledge ids, with an answer, verify=verified (two models agree),
 official-only, needs_review (with / without a written review_reason), no solution text, step split (any row in
 steps.jsonl), stale split (the item's solutions changed since: sol_hash differs), items in step_clusters.jsonl.
-Paper kind is read off the source id: bjgk* real, (hd|xc)-(qm|ym|em)-YYYY mock, tb-* textbook, gkb*/gkmm*
+Paper kind is read off the source id: bjgk* real, (hd|xc|cy|dc)-(qm|ym|em)-YYYY mock, tb-* textbook, gkb*/gkmm*
 other-province, the rest other.
 Exit 1 when any cell is below its goal (plan 16 Goal): split 100 % and 0 stale (G1), clusters cover every split item
 (G2), verified >= 97 % per subject and needs_review without a reason 0 (G3).  The verified ratio leaves out "nocheck"
@@ -35,7 +35,7 @@ NOCHECK = ("listening", "writing", "writing-rubric")   # review_kind values outs
 def kind(source):
     if source.startswith("bjgk"):
         return "real"
-    if re.match(r"(hd|xc)-(qm|ym|em)-\d{4}", source):
+    if re.match(r"(hd|xc|cy|dc)-(qm|ym|em)-\d{4}", source):
         return "mock"
     if source.startswith("tb-"):
         return "textbook"

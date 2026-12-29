@@ -35,7 +35,7 @@ for f in glob.glob(f'{K}/items/*.jsonl'):
     r=json.loads(l)
     if r.get('type')=='listening': continue
     text[r['source']]+=' '+r.get('stem','')+' '+' '.join(map(str,r.get('choices') or []))
-papers=sorted(s for s in text if re.match(r'(bjgk-20(1[6-9]|2\d)|(hd|xc)-(ym|em|qm)-20\d\d)',s) and not s.endswith('-key'))
+papers=sorted(s for s in text if re.match(r'(bjgk-20(1[6-9]|2\d)|(hd|xc|cy|dc)-(ym|em|qm)-20\d\d)',s) and not s.endswith('-key'))
 forms=collections.defaultdict(collections.Counter)
 for s in papers:
   for t in re.findall(r"[A-Za-z]+",text[s]):

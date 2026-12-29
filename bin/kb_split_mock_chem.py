@@ -10,7 +10,7 @@ final) through the chemistry vision splitter (bin/kb_split_chem.py, plan 08 D), 
    chemistry part only and interleave each question with its answer and analysis: all pages are chemistry, the stem is
    the question text only, the answer is the printed answer, the analysis is the solution.
 3. hd-em-2023 has its key as a separate source (hd-em-2023-key).
-Item ids: chemtry.<hd|xc>-<ym|em|qm>.<year>.q<N>[.<sub>] (kb_split.write_items maps the source id).
+Item ids: chemtry.<hd|xc|cy|dc>-<ym|em|qm>.<year>.q<N>[.<sub>] (kb_split.write_items maps the source id).
 """
 import argparse
 import json
@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import kb_split as S  # noqa: E402
 import kb_split_chem as C  # noqa: E402
 
-MOCK = re.compile(r"^(hd|xc)-(ym|em|qm)-(\d{4})$")
+MOCK = re.compile(r"^(hd|xc|cy|dc)-(ym|em|qm)-(\d{4})$")
 C.KEYS["hd-em-2023"] = "hd-em-2023-key"
 # any mock source with a registered "<id>-key" row uses it as its separate key (hd-qm-2022: answers salvaged from a
 # truncated analysis edition (jie xi ban), 2026-12-03)
