@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Plan 21 C: grade a student answer point by point under a rubric (book ch.2: point-marking, no deduction for wrong extras).
+
+    python3 bin/poemgrade.py ITEM_ID "answer text" [--rubric gold|r6]      # one answer -> JSON per point
+    python3 bin/poemgrade.py --check-official [--rubric gold]             # C.1 test_tool: official answers score full marks
+
+A point scores only with quoted evidence that occurs in the answer (checked here, not trusted from the model).
+"""
+import argparse, json, re, sys, time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import rubricgold as G  # noqa: E402
+
+R = G.ROOT / "kb/chinese/rubrics"
+
+
+OUTLINE = re.compile(r"^\s*[【\[]?(评分)?要点[】\]:：]|答出.{0,12}(给|得)\d|^\s*(评分|阅卷)(参考|标准|说明)")
+
+
+def is_outline(ans):
+    """the official 'answer' is a marking outline (points to cover), not a model answer -> not a full-marks check"""
+    return bool(OUTLINE.search(ans)) and len(ans) < 120
+
+
+def rubrics(tag):
+    f = R / ("gold.jsonl" if tag == "gold" else f"gen.{tag}.jsonl")
+    return {json.loads(l)["item"]: json.loads(l) for l in f.open(encoding="utf-8")}
+
+
+def grade(item, rb, answer):
+    rtxt = "\n".join(f"{p['id']}（{p['pts']:g} 分，{p['slot']}）{p['text']}\n  必含：{json.dumps(p['must'], ensure_ascii=False)}"
+                     f"\n  部分分：{p.get('partial', '')}\n  不给分：{p.get('zero', '')}" for p in rb["points"])
+    p = G.PROMPT["grade"].replace("{looseness}", rb.get("looseness", "loose")).replace("{total}", f"{rb['total']:g}") \
+        .replace("{stem}", item["stem"]).replace("{rubric}", rtxt).replace("{answer}", answer)
+    for _ in range(3):
+        try:
+            j = json.loads(re.sub(r"^```(json)?|```$", "", G.chat(p).strip(), flags=re.M))
+            got = {x["id"]: x for x in j["points"]}
+            out, a = [], G.norm(answer)
+            for pt in rb["points"]:
+                x = got.get(pt["id"], {})
+                s = max(0.0, min(float(x.get("score") or 0), pt["pts"]))
+                ev = str(x.get("evidence") or "")
+                frags = [G.norm(x)[:16] for x in re.split(r"…+|\.{3,}|；|;", ev) if len(G.norm(x)) >= 2]
+                if s > 0 and not (frags and all(fr in a for fr in frags)):
+                    s = 0.0  # no quoted evidence in the answer -> no points
+                out.append({"id": pt["id"], "pts": pt["pts"], "score": s, "evidence": ev, "why": x.get("why", "")})
+            return {"item": item["id"], "total": rb["total"], "score": sum(o["score"] for o in out), "points": out}
+        except Exception as e:  # malformed JSON / transport -> retry
+            err = e; time.sleep(3)
+    return {"item": item["id"], "error": str(err)[:200]}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("item", nargs="?"); ap.add_argument("answer", nargs="?")
+    ap.add_argument("--rubric", default="gold"); ap.add_argument("--check-official", action="store_true")
+    a = ap.parse_args()
+    rb = rubrics(a.rubric)
+    items = {r["id"]: r for r in G.items()}
+    if not a.check_official:
+        print(json.dumps(grade(items[a.item], rb[a.item], a.answer), ensure_ascii=False, indent=1)); return
+    keys = sorted(rb)
+    with ThreadPoolExecutor(6) as ex:
+        res = list(ex.map(lambda k: grade(items[k], rb[k], items[k]["answer"]), keys))
+    (R / f"grade.official.{a.rubric}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in res), encoding="utf-8")
+    outl = {k for k in keys if is_outline(items[k]["answer"])}
+    print(f"outline-only official answers (excluded from the full-marks check): {len(outl)} {sorted(outl)}")
+    res = [r for r in res if r["item"] not in outl]
+    ok = [r for r in res if "error" not in r]
+    full = [r for r in ok if abs(r["score"] - r["total"]) < 1e-6]
+    print(f"official answers under {a.rubric}: {len(full)}/{len(res)} full marks, errors {len(res) - len(ok)}, "
+          f"mean {sum(r['score'] / r['total'] for r in ok) / max(1, len(ok)):.3f} of total")
+    for r in ok:
+        if r not in full:
+            print(" ", r["item"], f"{r['score']:g}/{r['total']:g}", [(p["id"], p["score"]) for p in r["points"] if p["score"] < p["pts"]])
+
+
+if __name__ == "__main__":
+    main()
