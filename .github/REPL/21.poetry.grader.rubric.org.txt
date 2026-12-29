@@ -100,6 +100,17 @@
           printed marks), so "split exact" is a soft target -- on the 11 gold-inline items split exact is 27 %; (2) point
           recall ~0.70 is a CONTENT gap: the generator writes a defensible answer but misses ~30 % of the official points of
           meaning.  Next: lever (b) multi-draft union for recall, and score the G3 split metric on gold-inline only.
+        :round_r4_0510: (hskb ff489842) matcher self-check: gold vs gold = 1.000 / 1.000 / 1.000 (the metric is sound).  Union of
+          two gpt-6.1-sol drafts (r1+r3): point recall 0.733 -> more drafts buy little.  Model swap (same prompt):
+          | model | split exact | point recall | keyword recall |
+          |---|---|---|---|
+          | gpt-6.1-sol (r1) | 49.4 % | 0.709 | 0.808 |
+          | gpt-6.3-astra | 49.4 % | 0.705 | 0.785 |
+          | claude-opus-5-5 | 53.2 % | 0.751 | 0.849 |
+          Zero-recall items (xc-qm.2016.q19, xc-ym.2025.q13) are real reading misses (the official answer reads the image as
+          the poet's own fate / the "old friend" as contrast with his own exile), not matcher errors.  Next: opus as the
+          generator + an "official-answer habits" checklist (image -> poet's own situation; ending -> structure + contrast +
+          mood), then a second opus pass that critiques the draft against the checklist.
 
 * TODO Phase C -- the poetry grader on the test set
   :after: B
