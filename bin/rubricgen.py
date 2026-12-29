@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rubricgold as G  # noqa: E402
 
 ROOT = G.ROOT
+HABITS = False  # --habits: add the official-answer habits checklist (data/grader/rubric.zh.json gen_habits)
 
 
 def passages():
@@ -34,7 +35,8 @@ def shots(r, gold, items, k):
 
 def gen(r, ps, total, shot=""):
     poem = (ps.get(r.get("passage")) or {}).get("text", "")
-    p = G.PROMPT["gen"].replace("{total}", f"{total:g}").replace("{poem}", poem).replace("{stem}", r["stem"])
+    p = G.PROMPT["gen"].replace("{total}", f"{total:g}").replace("{poem}", poem).replace("{stem}", r["stem"]) \
+        .replace("{habits}", G.PROMPT["gen_habits"] if HABITS else "")
     if shot:
         i = p.index("只输出一个 JSON")
         p = p[:i] + G.PROMPT["gen_shots"].replace("{shots}", shot) + "\n" + p[i:]
@@ -59,7 +61,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default="r1"); ap.add_argument("--force", action="store_true")
     ap.add_argument("--shots", type=int, default=0, help="leave-one-out gold few-shot per item (0 = none)")
+    ap.add_argument("--habits", action="store_true")
     a = ap.parse_args()
+    global HABITS
+    HABITS = a.habits
     out = ROOT / f"kb/chinese/rubrics/gen.{a.tag}.jsonl"
     gold = {json.loads(l)["item"]: json.loads(l) for l in G.OUT.open(encoding="utf-8")}
     items = {r["id"]: r for r in G.items()}
