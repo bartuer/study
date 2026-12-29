@@ -172,6 +172,15 @@
   Chinese literary reading 222, classical prose 187, informational reading 102, micro-writing 88 (essay), poetry 83,
   essay 78, language use 34; English 1899 open/essay rows (reading open + writing).  Order: highest exam points per
   grader-hour first, each item type reusing the poetry tools.
+  :USER_VERBATIM_2026-12-29T07:26:58Z: (Feishu group om_x100b7c0242e89488b313960831d6c42, translated from Chinese) "OK, in
+    this order: classical poetry, classical prose, then English reading and cloze."
+  :order_0730: the owner's order replaces "highest points per grader-hour": (1) poetry (this plan, A-D), (2) classical prose
+    open items -- test set 156 official answers (E.2), (3) English reading -- 1,037 choice items with keys (bjgk 145, hd 457,
+    xc 435) + 88 open, (4) English cloze -- 1,071 choice items with keys (bjgk 150, hd 471, xc 450).  (3) and (4) are choice
+    types: the "grader" is the answer key, so their system = genre screen (passage source / topic / word level) + the
+    answer template (questions first, elimination; the owner's 04:24Z note) + an out-of-syllabus word list per passage,
+    measured by a model student's accuracy and time on the real items.  Each becomes its own row in E.3, in this order,
+    before the other Chinese profiles.  Estimate of all systems: fix.archive/107 (about 50).
   - [ ] E.1 Split the four tools (rubricgen / rubriceval / poemgrade -> grade) into a core + per-type profile
         (data/grader/<subject>.<type>.json: template slots, point split rules, question types, keyword policy, time_s);
         poetry becomes the first profile, behaviour unchanged.
