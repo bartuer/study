@@ -1,0 +1,76 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 22 chaoyang.dongcheng.mock.ingest
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey the rules defined in this project's per-repo
+  instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  This plan does not restate any rule.
+
+* Execution environment
+  This plan runs on a multi-machine environment described in:
+
+    - ${FLEET_HOME:-$HOME/.fleet}/cluster.md
+
+  Read it before executing.  Bank kb/ (hskb); lab on c16wsl; chat through room =study=.
+
+* TODO Goal [0/3]
+  :USER_VERBATIM_2026-12-29T08:21:54Z: (Feishu group om_x100b7c0294ed0cb0b2a9463e038a386, translated from Chinese) "You
+    can split off compute to organise putting the Chaoyang and Dongcheng mock papers into the bank."
+  :USER_VERBATIM_2026-12-29T07:32:04Z: (translated from Chinese) "For training and testing, the data sets should be chosen
+    from Beijing papers as far as possible; if there is not enough data, add the Chaoyang and Dongcheng mocks."
+    (R-STUDY-BJDATA)
+  - [ ] G1 Sources: for each of the six subjects (chinese, english, math, physics, chemtry, biology), Chaoyang (cy) and
+        Dongcheng (dc), rounds qm (senior autumn final) + ym + em, years 2016-2026 (2026 ym/em when held): one
+        sources.jsonl row per paper and per key -- fetched (sha256, path) or unavailable with the reason (login / paid /
+        not found).  Never pay or sign up (owner 2026-12-02T14:24Z).
+    :test_tool: =python3 bin/kb.py check <subject> --sources= 0 problems; per subject found/unavailable out of 66.
+  - [ ] G2 Items: every fetched paper split into items (ids <subject>.<cy|dc>-<qm|ym|em>.<year>.q<N>), passages kept,
+        reprints of real papers linked same_as; blind check >= 95 %.
+    :test_tool: =python3 bin/kb.py check <subject> --items= 0 problems; blind >= 95 %.
+  - [ ] G3 Answers and tags: official key first, cross-verified (Phase E E.1-E.4 of plans 06-11), knowledge tags,
+        time_s, score; the new items enter the R-STUDY-BJDATA pool as rank 4 next to hd/xc.
+    :test_tool: =python3 bin/kb.py check <subject> --answers= 0 problems; item count per district/round/year in
+      fix.archive.
+
+* Context
+  - Measured 2026-12-29 (study kb): hd + xc already in kb: fetched papers chinese 68, english 71, math 62 (+2
+    unavailable), physics 66, chemistry 64, biology 65; Chinese yield then was 45/60 free (15 login-gated).
+  - Pipeline to reuse, no new tools: bin/kb_mock_fetch.py (identify: download, read page-1 header -> district / round /
+    year / subject; add: register via bin/kb_fetch.py) -- extend DIST with cy (Chaoyang) and dc (Dongcheng) and the
+    manifest district enum; bin/kb_fetch_mock.py D map likewise; then the Phase D split (bin/kb_split*.py,
+    kb_textlayer / OCR for scans) and Phase E answers (kb_verify, kb_complete) exactly as Phase M of plans 06-11.
+  - Discovery (measured 08:30Z): www.gaokzx.com pages time out from c16; cdn.gaokzx.com PDFs answer 200.  Search
+    finds Chaoyang/Dongcheng article pages (e.g. gaokzx 2024 Chaoyang ym math, 2023 Dongcheng em Chinese); get the cdn
+    PDF url per paper by search; 21cnjy / book118 / zujuan copies are mostly login- or pay-gated -> unavailable rows.
+  - Chaoyang header: "Beijing Chaoyang district senior-three second-semester quality check one / two" (translated
+    from Chinese) = ym / em; Dongcheng: "Dongcheng district ... comprehensive practice one / two" (translated) = ym / em;
+    autumn "first-semester final" = qm.  `identify` must learn these headers before `add`.
+
+* TODO Phase A -- tools learn cy / dc (all subjects)
+  - [ ] A.1 bin/kb_mock_fetch.py and bin/kb_fetch_mock.py: districts cy, dc; header patterns above; selftest on one
+        known Chaoyang and one Dongcheng PDF.
+        :test_tool: =python3 bin/kb_mock_fetch.py identify <cy url> <dc url>= -> district/round/year/subject correct.
+
+* TODO Phase B -- Chinese + English (pilot subjects first)
+  - [ ] B.1 Manifest + fetch (G1) chinese, english.
+  - [ ] B.2 Split (G2) chinese, english.
+  - [ ] B.3 Answers + tags (G3) chinese, english.
+
+* TODO Phase C -- math
+  - [ ] C.1 G1, C.2 G2, C.3 G3 for math.
+
+* TODO Phase D -- physics, chemistry, biology
+  - [ ] D.1 G1, D.2 G2, D.3 G3 for the three sciences (one worker per subject).
+
+* TODO Phase E -- integrate
+  - [ ] E.1 R-STUDY-BJDATA pool counts per subject/section/type with the new districts; plan 21 test-set sizes
+        re-measured (e.g. Beijing poetry open items with official answers 79 -> ?).
+        :test_tool: table in fix.archive with per-profile counts before/after.
+
+* References
+  - plans 06-11 Phase M (hd/xc), fix.archive/52; docs/architecture.md section 7, R-STUDY-BJDATA.
