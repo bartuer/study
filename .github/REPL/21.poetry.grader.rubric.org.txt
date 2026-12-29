@@ -135,6 +135,13 @@
   - [ ] C.2 Agreement: grade a held-out answer set (student answers from the scorebook + LLM answers of varied quality)
         under gold vs generated rubrics.
         :test_tool: within 1 point on >= 80 % (G3 second half).
+        :round_c2_0600: (study 27278fd0, hskb 8b165d97) 216 answers (deepseek-v4.1-flash, gpt-5.6-luna, claude-sonnet-4-6 writing as a
+          student; 72 items, outline keys excluded), each graded by bin/poemgrade.py under gold and under r6: within 1 point
+          56.5 %, MAE 1.47, bias +1.20 (r6 more lenient; gold mean 3.93 / 6).  deepseek-only first pass: 60.9 %, r6 gives full
+          marks 48/69 vs gold 18/69.  Reading: r6 covers the official points (recall 0.83) but ALSO adds plausible extra points,
+          so a student answer that hits our extra angles scores where the official key gives nothing.  NOT MET.  Next levers:
+          (a) precision -- penalise generated points with no gold counterpart (eval prints point precision), prompt to keep
+          only the angles an official key would mark; (b) tight looseness on the must groups.
 
 * TODO Phase D -- integrate (E2E): training-set rubrics + marking
   :after: A,B,C
