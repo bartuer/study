@@ -115,6 +115,12 @@
           feeling / structure / technique; compare per poem; feeling grounded in the note's biography): point recall 0.776
           (+0.067 vs r1), keyword recall 0.849, split exact 48.1 %.  technique 0.967, other 0.796, compare 0.765, line 0.738.
           Best so far; recall 0.8 within reach.  Next: critique pass (r6).
+        :round_r6_0535: (study f2c18afa, hskb c078faf7) opus critique pass over r5 against the habits checklist: point recall
+          0.826, keyword recall 0.876 -- both G3 content thresholds MET (>= 0.8, >= 0.7); split exact 43.0 % (NOT met).
+          Split reading: only 11 gold rows carry printed marks; on those the generator's split matches 18-27 % in every round,
+          and the derived 68 are our own extractor's split, so split exact measures agreement with a guess.  Proposal for the
+          owner: G3 split criterion -> "total-preserving, and on the 11 printed-mark items within 1 point per point"; or keep
+          climbing the split with a split-only pass.  Phase C (grader) can start on r6 rubrics now.
 
 * TODO Phase C -- the poetry grader on the test set
   :after: B
