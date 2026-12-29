@@ -178,6 +178,13 @@
           (leave-one-out), marks rescaled: 37 rubrics changed, probe 60.1 % (r8 70.1 %).  Reverted: dropping a point moves
           its marks onto the others, so a student who answers the kept angles gets more than the key gives.  Slot labels are
           too coarse to say which ANGLE the key wants.  r8 remains the grader rubric (probe 70.1 %).
+        :round_alt_1930: (study 9d3e43ee, hskb c6bcc792) diagnosis of the full-answer undercount: same point count (r8 3.6 vs
+          gold 3.57 points per item) but different ANGLES -- e.g. bjgk.2016.q17 gold "difference = past vs present contrast",
+          r8 "difference = farm hospitality"; the official answer states its own reasonable angle and scores 0 on r8's.
+          Lever on the GRADER, not the rubric: grade_alt prompt -- an alternative reasonable angle grounded in the text may
+          earn the point (Beijing "meaning right / reasoned" convention), no double counting.  Probe r8 with grade_alt:
+          within 1 point 74.0 % (70.1 %), bias -0.66; gold rubric 96.5 % bias +0.04 and only1 +0.02 (no inflation of partial
+          answers).  KEEP as an option (env GRADE_PROMPT=grade_alt); full official answer still -1.49.
 
 * TODO Phase D -- integrate (E2E): training-set rubrics + marking
   :after: A,B,C
