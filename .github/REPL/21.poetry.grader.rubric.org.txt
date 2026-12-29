@@ -225,6 +225,16 @@
           fluency), word meaning, summary, argument (claim / evidence / analysis).  Hand check 10 (seed 22): all 10 follow
           the official key; one sentence-break item split into per-break 0.6 points (official: 4-level scale) -- acceptable
           for grading.  Next: rubricgen + rubricprobe on this profile.
+        :round_c1_1350: (study 49620612) classical c1 = the poetry r8 recipe unchanged (opus, 3 leave-one-out official
+          exemplars by passage similarity), prompt gen_classical.  Grader on the official answers under gold: 122/134 full
+          marks (3 outline keys excluded).  Known-score probe (526 answers cut from the official keys):
+          | rubric | within 1 point | bias | full official answer |
+          |---|---|---|---|
+          | gold | 94.3 % | +0.06 | 94.0 % |
+          | c1 generated | 80.4 % | -0.52 | 64.9 %, -1.06 |
+          The probe target (>= 80 %, proposed G3) is MET on the first round for classical prose -- its points are literal
+          (translation keywords, summary points from the text), so the generator's reading matches the key far more often
+          than for poetry (r8 70.1 %).  Remaining gap: the full official answer scores ~1 low (same direction as poetry).
   - [ ] E.3 Profiles queue (one per row, same A-D gates each): Chinese literary reading, informational reading,
         micro-writing (rubric = content / structure / language bands, not keywords), essay (official band descriptors),
         English reading open answers, English writing (band descriptors + required content points).
