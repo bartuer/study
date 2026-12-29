@@ -169,6 +169,11 @@
           exemplars' reading.  Reverted; r8 stays the grader rubric.  Rule learned: recall and grade agreement diverge; the
           probe (grade agreement on known scores) is the primary metric, recall secondary.  G3's "point recall >= 0.8" alone
           is the wrong target -- proposal: G3 = probe within 1 point >= 80 %.
+        :round_r10_0900: (study a07a8c63, hskb 336015ae) 6 official exemplars instead of 3: probe 68.1 % (r8 70.1 %), bias -0.81 --
+          flat within noise; more exemplars do not buy more reading.  Plateau at ~70 % with exemplars.  The residual is the
+          full official answer scoring 1.6 low: the generated rubric still asks for angles the official key does not
+          contain.  Next lever (r11): generate the rubric and then FILTER its points by "would this angle appear in the
+          exemplars' official keys for this question type" (a type-level angle prior from the 79 golds, leave-one-out).
 
 * TODO Phase D -- integrate (E2E): training-set rubrics + marking
   :after: A,B,C
