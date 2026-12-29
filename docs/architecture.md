@@ -179,3 +179,18 @@ understand) for that point, before more exam items.
    sheet (definitions, textbook examples, know/understand-level items) before exam-level items on that point.
 5. Zero-weight leaves (never scored in 10 years) are kept for completeness but get no practice time unless the drift
    timeline (plan 15) shows them entering the paper.
+
+### 7.4 Why the newest Beijing exam explanation is 2021 (owner question 2026-12-29T07:51Z)
+- State Council guidance June 2019: provinces on the new curriculum no longer write an exam syllabus; NEEA's national
+  syllabus ended with the 2019 edition, and from 2020 every paper is set against the curriculum standard (2017 ed.,
+  2020 rev.) plus the China gaokao evaluation system (NEEA 2019, "one core, four layers, four wings"), which NEEA states
+  is not a syllabus and does not fix the scope.
+- Beijing's 2021 exam explanation was a transitional revision (English: single choice -> grammar-in-text fill); no
+  later edition has been published.  What BEEA and the Beijing education research institute publish since then:
+  (1) yearly paper analyses after each gaokao (2022-2025, e.g. the 2025 Chinese and math analyses), (2) the yearly
+  admission rules (2026: Chinese, math, English 150 each; English listening-speaking computer test 50, two sittings),
+  (3) statements on content changes (Oct 2024: the 2025 and 2026 Chinese paper content "stays stable, scope unchanged").
+- So the syllabus layer = curriculum standard (scope and level) + evaluation system (requirements) + the 2021 Beijing
+  explanation (last paper shape) + yearly paper analyses and the 10 real papers themselves (what is actually tested;
+  drift timeline, plan 15).  To do: harvest the 2022-2025 Beijing paper analyses for all six subjects into
+  kb/<subject>/sources.jsonl and tag each analysis claim to knowledge ids.
