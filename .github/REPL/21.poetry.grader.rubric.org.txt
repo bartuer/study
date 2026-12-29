@@ -127,6 +127,11 @@
   - [ ] C.1 bin/poemgrade.py: answer + rubric -> per-point score with the matched evidence; full marks on the 79 official
         answers under their gold rubrics.
         :test_tool: 79/79 official answers full marks; 0 points without quoted evidence.
+        :measured_0525: (study 6fd04de7, hskb f788bf61) 7 of 79 official keys are marking OUTLINES ("[yao dian] ... relate to the poem"), not
+          model answers -> excluded from this check (they cannot score full marks by design).  Of the other 72: 70/72 full
+          marks, mean 0.993.  The 2 misses are bank defects, not grader errors: hd-qm.2017.q16 official answer truncated by OCR
+          ("...zhi qing (1 fen)"), hd-ym.2025.q5 answer = example 2 while gold p2 was built from example 1 (alternatives route).
+          Evidence rule enforced in code: a point scores only if every quoted fragment occurs in the answer.
   - [ ] C.2 Agreement: grade a held-out answer set (student answers from the scorebook + LLM answers of varied quality)
         under gold vs generated rubrics.
         :test_tool: within 1 point on >= 80 % (G3 second half).
