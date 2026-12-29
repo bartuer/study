@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Plan 21 A.2: gold rubrics for the Beijing poetry open items that carry an official answer (the test set).
+
+    python3 bin/rubricgold.py            # build kb/chinese/rubrics/gold.jsonl (cached per item; --force rebuilds)
+    python3 bin/rubricgold.py --check    # test_tool: schema-valid, sum(pts) == total, keywords drawn from the answer
+
+Gold = the official answer text, never model knowledge.  Items whose answer prints per-point marks ("(1 fen)")
+keep that split exactly (src gold-inline); the rest are split by the model under the book ch.2 rules and validated
+(src gold-derived).  Prompt text: data/grader/rubric.zh.json.
+"""
+import glob, json, os, re, sys, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "kb/chinese/rubrics/gold.jsonl"
+SCHEMA = ROOT / "data/grader/rubric.schema.json"
+PROMPT = json.loads((ROOT / "data/grader/rubric.zh.json").read_text(encoding="utf-8"))
+LSERVER = os.environ.get("KB_LSERVER", "http://127.0.0.1:11434/v1/chat/completions")
+MARK = re.compile(r"[（(]\s*(\d+(?:\.\d+)?)\s*分\s*[)）]")
+INLINE_HINT = "官方答案已逐点标出分值（形如“（1 分）”），必须严格按这些标注拆分，每个标注对应一个得分点，分值不变。"
+
+
+def chat(p):
+    body = json.dumps({"model": os.environ.get("RUBRIC_MODEL", "gpt-6.1-sol"), "messages": [{"role": "user", "content": p}],
+                       "max_tokens": 8000, "temperature": 0}).encode()
+    req = urllib.request.Request(LSERVER, body, {"Authorization": "Bearer x", "Content-Type": "application/json"})
+    return json.load(urllib.request.urlopen(req, timeout=900))["choices"][0]["message"]["content"] or ""
+
+
+def items():
+    out = []
+    for f in sorted(glob.glob(str(ROOT / "kb/chinese/items/*.jsonl"))):
+        for line in open(f, encoding="utf-8"):
+            r = json.loads(line)
+            if "K.4.2" in json.dumps(r.get("knowledge"), ensure_ascii=False) and r.get("type") in ("open", "essay") \
+                    and r.get("answer_src") == "official":
+                out.append(r)
+    return sorted(out, key=lambda r: r["id"])
+
+
+def total_of(r):
+    """item score; else the stem's trailing mark; else 6 (the Beijing poetry open item in every paper 2016-2025)"""
+    if r.get("score"):
+        return float(r["score"]), "item"
+    m = MARK.findall(r["stem"])
+    if m:
+        return float(m[-1]), "stem"
+    return 6.0, "inferred"
+
+
+def inline_pts(ans):
+    return [float(x) for x in MARK.findall(ans)]
+
+
+def norm(s):
+    return re.sub(r"[\s，。、；：“”‘’（）()《》！？,.;:!?\"'—…·]", "", s)
+
+
+def validate(rb, ans):
+    """errors for one rubric (empty = ok)"""
+    errs = []
+    if abs(sum(p["pts"] for p in rb["points"]) - rb["total"]) > 1e-6:
+        errs.append(f"sum {sum(p['pts'] for p in rb['points'])} != {rb['total']}")
+    a = norm(ans + "".join(rb.get("alternatives") or []))
+    for p in rb["points"]:
+        for g in p["must"]:
+            if not any(norm(w) and norm(w) in a for w in g):
+                errs.append(f"{p['id']} keyword group {g} not in the official answer")
+    if rb["src"] == "gold-inline" and [p["pts"] for p in rb["points"]] != inline_pts(ans):
+        errs.append(f"inline split {inline_pts(ans)} != {[p['pts'] for p in rb['points']]}")
+    return errs
+
+
+def build(r):
+    total, tsrc = total_of(r)
+    ans = r["answer"]
+    inl = inline_pts(ans)
+    src = "gold-inline" if inl and abs(sum(inl) - total) < 1e-6 else "gold-derived"
+    p = PROMPT["gold"].replace("{total}", f"{total:g}").replace("{stem}", r["stem"]).replace("{answer}", ans) \
+        .replace("{inline}", INLINE_HINT if src == "gold-inline" else "")
+    err = None
+    for _ in range(4):
+        try:
+            j = json.loads(re.sub(r"^```(json)?|```$", "", chat(p).strip(), flags=re.M))
+            rb = {"item": r["id"], "total": total, "total_src": tsrc, "time_s": r.get("time_s") or 360.0, "src": src,
+                  "answer": ans, "points": j["points"], "looseness": j.get("looseness", "loose"),
+                  "alternatives": j.get("alternatives") or [], "notes": j.get("notes", "")}
+            e = validate(rb, ans)
+            if not e:
+                return rb
+            err = "; ".join(e)
+            p += f"\n\n上次输出有问题：{err}。请修正后重新输出。"
+        except Exception as e:  # malformed JSON / transport -> retry
+            err = str(e)[:200]; time.sleep(3)
+    return {"item": r["id"], "error": err}
+
+
+def check():
+    import jsonschema
+    schema = json.loads(SCHEMA.read_text())
+    want = {r["id"]: r for r in items()}
+    got = [json.loads(l) for l in OUT.open(encoding="utf-8")]
+    bad = 0
+    for rb in got:
+        try:
+            jsonschema.validate(rb, schema)
+            e = validate(rb, want[rb["item"]]["answer"])
+        except Exception as x:
+            e = [str(x)[:160]]
+        if e:
+            bad += 1; print("BAD", rb.get("item"), e)
+    srcs = {}
+    for rb in got:
+        srcs[rb.get("src")] = srcs.get(rb.get("src"), 0) + 1
+    print(f"rows {len(got)} / items {len(want)}  bad {bad}  src {srcs}  points {sum(len(r.get('points', [])) for r in got)}")
+    return 0 if bad == 0 and len(got) == len(want) else 1
+
+
+def main():
+    if "--check" in sys.argv:
+        sys.exit(check())
+    have = {}
+    if OUT.exists() and "--force" not in sys.argv:
+        for l in OUT.open(encoding="utf-8"):
+            rb = json.loads(l)
+            if "error" not in rb:
+                have[rb["item"]] = rb
+    todo = [r for r in items() if r["id"] not in have]
+    with ThreadPoolExecutor(6) as ex:
+        for rb in ex.map(build, todo):
+            have[rb["item"]] = rb
+            print(rb["item"], rb.get("src"), rb.get("error", ""), flush=True)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    with OUT.open("w", encoding="utf-8") as f:
+        for k in sorted(have):
+            f.write(json.dumps(have[k], ensure_ascii=False) + "\n")
+
+
+if __name__ == "__main__":
+    main()
