@@ -194,3 +194,26 @@ understand) for that point, before more exam items.
   explanation (last paper shape) + yearly paper analyses and the 10 real papers themselves (what is actually tested;
   drift timeline, plan 15).  To do: harvest the 2022-2025 Beijing paper analyses for all six subjects into
   kb/<subject>/sources.jsonl and tag each analysis claim to knowledge ids.
+
+### 7.5 Syllabus version tracking (owner Feishu 2026-12-29T07:52:34Z)
+Owner (translated from Chinese): "The syllabus is the most important document; we need a system that tracks syllabus
+version changes, even the smallest, put them in the repo and diff by key point.  For a knowledge point, remember,
+master and apply mean completely different exam difficulty."
+- bin/syllabus.py; data/syllabus/sources.json (edition -> MOE url + archive sha256 + per-subject pdf sha256);
+  data/syllabus/<edition>/<subject>.txt (normalised full text, one paragraph per line, so plain git diff shows every
+  change) and <subject>.points.jsonl (one row per requirement sentence: section path, text, level verbs, level
+  know / understand / master / apply, process verbs); data/syllabus/diff/<old>..<new>.<subject>.md (level changed,
+  reworded, removed, added).
+- Editions in: 2017 (MOE, release of 2018-08-15) and 2017 ed. 2020 rev. (MOE 2020-06), six subjects.
+- Measured 2017 -> 2020: requirement points chinese 231, math 916, english 594, physics 634, chemistry 555, biology
+  408 -> 407; level changes 0 in all six; reworded sentences 4 / 12 / 5 / 1 / 7 / 4 (wording only, e.g. chinese task
+  group 9 widened to "socialist revolution, construction, reform" heroes and model workers; math "inner product (i.e.
+  dot product)"; biology adds COVID-19 to the epidemic examples, one experiment list rewritten).  So the 2020
+  revision does not change any examined level.
+- kb levels vs the standard (bigram match of kb leaf names to requirement sentences, rough): matched leaves agree on
+  level math 27/74, chemistry 12/43, biology 13/46, physics 0/77 (kb physics levels come from the Beijing physics
+  exam explanation 2020 table 2, roman levels I/II, a different scale); chinese and english mostly unmatched (their
+  standards are organised by task groups and themes, not knowledge sentences).  To do: an exact leaf -> requirement
+  sentence map (model-assisted, hand-checked), then every kb leaf carries the standard sentence id and its level.
+- Next editions to add when published: any new MOE revision; Beijing exam explanations (2021 is the last); yearly
+  Beijing paper analyses as "exam-practice" evidence next to the written requirement.
