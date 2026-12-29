@@ -107,3 +107,35 @@ Beijing train/test sets with source mix; its measured gate numbers; and which ex
 - L0: Chaoyang and Dongcheng mocks not in kb; Chinese 2025 gaokao parse doubled (two essays).
 - L4: loop proven only on classical prose (35 scorebook rows); no English sheet through the loop yet.
 - L5/L6: answer-order strategy not yet tried on a timed full paper; pilot (plan 19) not started.
+
+## 6. Selection principle: subjective items first, NMKDGA in every layer, logit picks the climb
+
+Owner Feishu 2026-12-29T07:37:21Z (translated from Chinese): "So subjective items take most of the points, are also
+hard, and separate candidates; they are definitely the first priority for raising the score.  We should apply our
+NMKDGA system to every part of the framework, and especially when choosing what to improve or climb, use logit."
+(The message reads "NLPDJ" and "logic"; taken as NMKDGA and logit, the names used in plan 18.)
+
+Measured basis (fix.archive/108): subjective share of points Chinese 82 %, math 73 %, English 46 %; YZ scoring rate
+choice 58 % vs short answer 28 % (classical prose, 35 rows).
+
+### 6.1 Priority
+Among item-type profiles and within the loop, subjective profiles rank first.  Choice profiles are worked only as
+far as the answer-order strategy needs (fast, never blank) until the subjective profiles of that subject pass L2.
+
+### 6.2 NMKDGA per layer
+| layer | N (one failure, first wrong step quoted) | M (aggregate) | K (runnable skill) | D / G / A |
+|---|---|---|---|---|
+| L1 screen | a text the screen kept that is not exam-like (or dropped that is) | by rule / genre | a screen rule with test cases | D = calibration on real exam texts; A = add rule + re-screen |
+| L2 grader | an item where the grader's points differ from the official key | by scoring-point kind (missed keyword, synonym, over-credit) | a rubric fix or profile rule | D = known-score probe; G = human marker (dad for classical); A = rerun with worked gold rubric |
+| L3 setter | a generated item the grader or a human rejects | by template slot | a generator constraint | D = grader on the generated key; A = regenerate with a real example |
+| L4 loop | a point Erbao lost (her answer quoted) | cause_class x knowledge point | K card with a real Beijing example | D = probe item; G = hand to dad / teacher; A = redo with worked example |
+| L5 strategy | a timed paper where a section overran or the essay was unfinished | by section | a time checkpoint rule | D = time log per section; A = timed topic drill |
+
+### 6.3 Logit picks what to climb
+- For each candidate (item-type profile for the builders, knowledge point for Erbao) estimate p = probability of
+  scoring; the expected gain of working on it = points at stake x p(1-p) (the logit slope).  Work the largest first;
+  this favours the steep band p 0.3-0.7 and high-point subjective items.
+- Fix the number of rounds and the guard items before a climb; KEEP a change only on a significant paired gain that
+  also holds on the guards (B03 ladder rule).
+- For graders the same rule applies to rubric changes: a change is kept only if precision on the Beijing test set
+  rises and the guard items (known-score probe) do not drop.
