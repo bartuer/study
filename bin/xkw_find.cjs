@@ -8,8 +8,11 @@
 //   --refine: only rows with no zxxk soft page yet, zxxk-title-worded + site: queries, keeps earlier alt links
 const fs = require('fs'), path = require('path');
 const {chromium} = require(process.env.PLAYWRIGHT_CORE || '/tmp/node_modules/playwright-core');
-const LAB = path.join(__dirname, '..', 'lab'), OUTI = process.argv.indexOf('--out'), OUT = OUTI > 0 ? process.argv[OUTI + 1] : path.join(LAB, 'xkw3-links.json');
-const html = fs.readFileSync(path.join(LAB, 'xkw3.html'), 'utf8');
+// --page xkw-cydc: another list page (lab/<page>.html), default links file lab/<page>-links.json (owner 12-30 10:51Z: update the
+// whole 60-paper cy/dc page at once, not link by link)
+const PGI = process.argv.indexOf('--page'), PAGE = PGI > 0 ? process.argv[PGI + 1] : 'xkw3';
+const LAB = path.join(__dirname, '..', 'lab'), OUTI = process.argv.indexOf('--out'), OUT = OUTI > 0 ? process.argv[OUTI + 1] : path.join(LAB, PAGE + '-links.json');
+const html = fs.readFileSync(path.join(LAB, PAGE + '.html'), 'utf8');
 const i = html.indexOf('const ROWS=') + 'const ROWS='.length;
 let depth = 0, j = i; for (; j < html.length; j++) { if (html[j] === '[') depth++; if (html[j] === ']' && --depth === 0) break; }
 const ROWS = JSON.parse(html.slice(i, j + 1));
