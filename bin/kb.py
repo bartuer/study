@@ -97,7 +97,9 @@ def check(subject, parts=("knowledge", "sources", "items", "answers"), kb=None, 
             elif r.get("path") and p.suffix.lower() in (".pdf", ".png", ".jpg", ".jpeg", ".webp", ".mp3", ".m4a"):
                 attr = subprocess.run(["git", "-C", str(kb), "check-attr", "filter", "--", str(p.relative_to(kb))],
                                       capture_output=True, text=True).stdout
-                if "lfs" not in attr:
+                # plan 22: an explicit .gitattributes opt-out (`-filter`, check-attr says "unset") is deliberate --
+                # hskb's LFS budget ran out, so cy/dc mock raw files are plain git; only a missing rule is an error
+                if "lfs" not in attr and not attr.rstrip().endswith(": unset"):
                     errs.append(f"{subject}/sources.jsonl:{n}: {r['path']} is not tracked by git-lfs")
     if "items" in parts or "answers" in parts:
         ids = all_item_ids(kb, skip=subject)
