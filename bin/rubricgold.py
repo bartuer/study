@@ -18,7 +18,7 @@ PROFILE = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--profile=
 # plan 23 A: the profile table lives in data/grader/profiles.json (knowledge code, rubric dir, prompt names);
 # poetry and classical keep exactly the values that were hard-coded here before
 _PROF = json.loads((ROOT / "data/grader/profiles.json").read_text(encoding="utf-8"))["profiles"][PROFILE]
-KCODE = _PROF["kcode"]
+KCODE = _PROF.get("kcode")
 OUT = ROOT / _PROF["dir"] / _PROF["gold"]
 PROMPT_GOLD, PROMPT_GEN = _PROF["prompts"]["gold"], _PROF["prompts"]["gen"]
 SCHEMA = ROOT / "data/grader/rubric.schema.json"
@@ -40,8 +40,11 @@ def items():
     for f in sorted(glob.glob(str(ROOT / "kb/chinese/items/*.jsonl"))):
         for line in open(f, encoding="utf-8"):
             r = json.loads(line)
-            if KCODE in json.dumps(r.get("knowledge"), ensure_ascii=False) and r.get("type") in ("open", "essay") \
-                    and r.get("answer_src") == "official":
+            # a profile selects by knowledge code (poetry K.4.2, classical K.4.1) or by section (plan 23: literary ...),
+            # Beijing sources only (R-STUDY-BJDATA)
+            hit = (KCODE in json.dumps(r.get("knowledge"), ensure_ascii=False)) if KCODE else (r.get("section") == _PROF.get("section"))
+            if hit and r.get("type") in _PROF.get("types", ["open", "essay"]) and r.get("answer_src") == "official" \
+                    and re.match(r"^[a-z]+\.(bjgk|hd|xc|cy|dc)[.-]", r["id"]):
                 out.append(r)
     return sorted(out, key=lambda r: r["id"])
 
@@ -93,7 +96,9 @@ def build(r):
     src = "gold-inline" if inl and abs(sum(inl) - total) < 1e-6 else "gold-derived"
     # a mark that covers a whole sub-question ("first question (3 fen)") is a SECTION total that the key itself splits
     # further ("1 point each") -> the split is derived, not inline (plan 21 E.2, classical prose)
-    if src == "gold-inline" and re.search(r"第[一二三四]问[：:]?[（(]\s*\d+\s*分", ans):
+    # same for a sub-question header "(1) (3 fen)" whose key then says "1 point each" (plan 23 B.1, literary reading)
+    if src == "gold-inline" and (re.search(r"第[一二三四]问[：:]?[（(]\s*\d+\s*分", ans)
+                                 or (re.match(r"^\s*[（(]\s*\d\s*[)）]\s*[（(]\s*\d+\s*分", ans) and len(inl) == 1)):
         src = "gold-derived"
     p = PROMPT[PROMPT_GOLD].replace("{total}", f"{total:g}").replace("{stem}", r["stem"]).replace("{answer}", ans) \
         .replace("{inline}", INLINE_HINT if src == "gold-inline" else "")

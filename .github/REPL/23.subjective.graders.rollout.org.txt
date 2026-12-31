@@ -123,6 +123,24 @@
   - [ ] B.3 language use open (61 / 57).
   :test_tool: per row: gold rubrics schema-valid, probe >= 80 % within 1 point, fix.archive table with source mix.
 
+        :round_l1_2005: (cj11_yiqine_6) B.1 literary reading profile: data/grader/profiles.json row + gold_literary /
+          gen_literary prompts (Beijing split habits: function = content + structure + theme/feeling; technique = device +
+          text + effect; character = trait + evidence; inquiry = claim + evidence + analysis).  rubricgold selects by section
+          for profiles without a knowledge code, Beijing sources only.  Gold: 327 official items -> 223 valid rubrics (809
+          points; 182 derived, 41 inline) + 104 excluded (paper prints no per-question marks); one more inline rule: a
+          sub-question header "(1) (3 fen)" whose key says "1 point each" is a section total (derived split).  poetry 79 /
+          classical 137 re-checked: 0 bad.  Generated l1 = the classical c1 recipe (claude-opus-5-5, habits, 3 leave-one-out
+          official exemplars by passage similarity): 223/223.  Known-score probe (853 answers, grade_alt):
+          | rubric | within 1 point | bias | full official answer |
+          |---|---|---|---|
+          | gold | 90.9 % | -0.37 | 88.9 % |
+          | l1 generated | 62.8 % | -1.13 | 45.4 %, -2.01 |
+          NOT READY.  By total: 2-3 point items 92-96 %, 4 points 69.7 %, 5-6 points 59.6 % -- the long open items are where it
+          misses; l1 makes MORE points than gold (4.14 vs 3.63 per item), so a correct answer that covers the key's angles
+          still misses l1's extra angles (literary keys are less literal than classical: many reasonable angles).  Next
+          round l2: (a) cap the point count at the Beijing habit for the total (6 points -> 3 points of 2), (b) grade_alt
+          already lets an unlisted reasonable angle score; measure again.
+
 * TODO Phase C -- writing profiles (band rubrics, not keywords)
   - [ ] C.1 Chinese micro-writing (180 / 153): content / structure / language bands from the official marking notes.
   - [ ] C.2 Chinese essay (143 / 114): the Beijing band descriptors (class 1 .. class 4) + the marking notes per prompt; probe =
