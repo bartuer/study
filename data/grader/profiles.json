@@ -42,7 +42,7 @@
     "rubric": "c1",
     "grade_prompt": "grade_alt"
    },
-   "probe": "probe.c1.alt.jsonl",
+   "probe": "probe.c1.jsonl",
    "plan": "21 E.2"
   },
   "literary": {
