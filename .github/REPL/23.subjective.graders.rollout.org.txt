@@ -76,6 +76,28 @@
    variation+evolution, regulation, immunity, ecology, biotechnology) = 38 rubric profiles, + 2 exact-match (dictation,
    grammar fill) = 40.
 
+* Coordination with cluster maintenance and disk reclaim (owner Feishu 2026-12-31T04:10:15Z)
+  :USER_VERBATIM_2026-12-31T04:10:15Z: (Feishu group om_x100b7c6914b7c484b4f02a2a910fd0b, translated from Chinese) "When
+    pushing plan 23, coordinate well with cluster maintenance and disk-space reclaim."
+  :measured_0415: c16 guest / 1.8T 51 % used (830G free, resized by cluster plan 127 P.5); /tmp is a 24G tmpfs -- it hit
+    100 % on 12-30 12:17Z during a docx->pdf batch (other sessions' worktrees + caches), 1 % now.  hskb checkout is 42G
+    (.git 22G, LFS 20G); 15 extra study/hskb worktrees on c16, 9 of them full hskb checkouts (0.9-17G each, ~85G total;
+    oldest 12-02, 6 clean).  Cluster plan 127 (disk space, owner c16_chhk_lark) runs P.5 WSL resize waves: each box gets
+    `wsl --shutdown` under a `room -c repair` maint window (wave 2: c01 c03 c04 c05 c06 c08 c15 c17 until 05:38Z).
+  Rules for every worker on this plan:
+  1. Before a long model run (rubric generation, probe, grading batch), read `room -c repair maint`; never start or
+     continue a run on a box with an active maint window, and never on lserver's box (c16) when c16 has one.  Runs are
+     resumable per item (append-only jsonl, skip items already written) so a resize mid-run loses nothing.
+  2. TMPDIR off /tmp (tmpfs 24G): export TMPDIR=/root/<session>/tmp (or /workspace/<session>/tmp); LibreOffice, MinerU,
+     chrome and pdftoppm all honour it.
+  3. No new full hskb checkout: work in `git worktree add` of /workspace/study/kb with GIT_LFS_SKIP_SMUDGE=1 (rubrics and
+     items are jsonl, no LFS needed); remove the worktree when the row is done (`git worktree remove`), and say so in the
+     done post.
+  4. Outputs that grow (generated rubrics per round, probe answers) keep only the round that is the result plus the gold;
+     reverted rounds are summarised in fix.archive and their jsonl deleted in the same commit.
+  5. Reclaim of the existing stale worktrees is plan 127's decision (its owner), not this plan's: candidates are posted
+     to room repair with size, age and dirty state; nothing is deleted by a plan 23 worker.
+
 * TODO Phase A -- core (plan 21 E.1 + E.4)
   - [ ] A.1 Do plan 21 E.1 (core + profile) and E.4 (=bin/grade.py=), owned by plan 21; this plan only depends on it.
         :test_tool: G1.
