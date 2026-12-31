@@ -1,0 +1,119 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 23 subjective.graders.rollout
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey the rules defined in this project's per-repo
+  instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  This plan does not restate any rule.
+
+* Execution environment
+  This plan runs on a multi-machine environment described in:
+
+    - ${FLEET_HOME:-$HOME/.fleet}/cluster.md
+
+  Read it before executing.  Bank kb/ (hskb); lab on c16wsl; chat through room =study=.
+
+* TODO Goal [0/4]
+  :USER_VERBATIM_2026-12-31T04:03:32Z: (Feishu group om_x100b7c690f8f74a0b2eace3444b6d53, translated from Chinese) "Good,
+    the papers are now all collected; we can keep pushing the 60 item types -- about 40 of them -- the making of the
+    subjective-item graders."
+  Base: docs/architecture.md (L2 grader layer, sections 6-7); plan 21 (poetry = the template, E.1-E.4 = the core);
+  fix.archive/107 (about 49 systems, 36 rubric + 13 choice).  This plan is the queue of the ~40 subjective profiles after
+  poetry and classical prose, one row each, every row passing the same gates.
+  - [ ] G1 ONE CORE: plan 21 E.1 + E.4 done -- one grader core (rubric schema, generator, known-score probe, per-point
+        grade with evidence) and one entry point =bin/grade.py <item> <answer>=; a profile is data
+        (data/grader/<subject>.<type>.json) plus at most one prompt file, never a forked tool.
+    :test_tool: poetry and classical-prose probe numbers unchanged after the refactor (same items, same seeds).
+  - [ ] G2 EVERY PROFILE GATED: each row below has gold rubrics from the official answers (Beijing first, R-STUDY-BJDATA,
+        source mix reported), a generated-rubric round, and a known-score probe; it is READY when the probe on generated
+        rubrics is within 1 point on >= 80 % of answers (the plan 21 G3 proposal) and the official answer scores >= full - 1
+        on >= 80 % of items; until then its scores are provisional (plan 21 :gate_0734:).
+    :test_tool: =bin/grade.py status= -> one line per profile: items, gold, probe %, full-answer %, READY / provisional.
+  - [ ] G3 RUBRIC POINTS CARRY THE SYLLABUS: every gold and generated rubric point has a knowledge id and a method id
+        (architecture section 7.3 rule 2), so lost points aggregate per syllabus point across profiles.
+    :test_tool: 0 rubric points without knowledge+method in data/grader and kb/*/rubrics.
+  - [ ] G4 THE OWNER SEES IT: one status page lab/play/mark/graders.html (and PDF) with the table of profiles, their
+        state and numbers, refreshed by each row's done post.
+    :test_tool: page HTTP 200 via the lab tunnel, rows == profiles in data/grader.
+
+* Context -- measured 2026-12-31T04:10Z (hskb origin after plan 22: Chaoyang/Dongcheng complete)
+** Beijing non-choice items per profile (bjgk + hd + xc + cy + dc), official answers in brackets
+   | subject | profile (section / module)                          | items | official | state            |
+   |---------+-----------------------------------------------------+-------+----------+------------------|
+   | chinese | poetry open                                         |   122 |      115 | plan 21 A-C (~74 %) |
+   | chinese | classical prose open                                |   284 |      268 | plan 21 E.2 (80.4 %) |
+   | chinese | literary reading open (fiction / prose / drama)     |   347 |      327 | queue            |
+   | chinese | informational reading open                          |   141 |      135 | queue            |
+   | chinese | micro-writing (band rubric)                         |   180 |      153 | queue            |
+   | chinese | essay (official band descriptors)                   |   143 |      114 | queue            |
+   | chinese | language use open                                   |    61 |       57 | queue            |
+   | chinese | dictation (exact text, no rubric)                   |   319 |      304 | key match only   |
+   | english | writing (essay + open writing rows)                 |   258 |      236 | queue            |
+   | english | reading open (reading expression)                            |   134 |      121 | queue            |
+   | english | grammar fill (exact word, no rubric)                |   910 |      859 | key match only   |
+   | math    | open by module: derivatives 171, analytic geometry 140, sequences 119, solid geometry 103, space vectors 67, |
+   |         | random variables 73, trig 70, probability 65, statistics 61, vectors 65, sets 24 (official ~75 %)        |
+   | physics | open by module: electrostatics 133, induction 111, magnetic field 106, circuits 173, energy 120, gravitation |
+   |         | /curvilinear 108, momentum 93, motion 57 (official ~99 %)                                                 |
+   | chemtry | fill/open by module: inorganic 427, organic 377, reactions+energy 178, equilibria 138, rates 140, structure |
+   |         | 100, experiment 61 (official ~95 %)                                                                       |
+   | biology | fill/open by module: genetic eng 136, DNA 169, metabolism 114, plant regulation 118, inheritance 108,     |
+   |         | immunity 112, variation 101, ecosystems 79, humoral 85, nervous 75 (official ~90 %)                       |
+   Notes: math bjgk open items carry no answer_src official (bjgk 0 of 239) -- their keys came from worked solutions; the
+   mocks do.  Sciences have no Chaoyang/Dongcheng items yet (plan 22 C/D).  Dictation and grammar fill are exact-answer
+   types: their "grader" is normalised string match plus an accepted-variants list, not a rubric (2 cheap profiles).
+** Profile count (the "about 40")
+   Chinese 7 rubric (poetry, classical, literary, informational, micro-writing, essay, language use) + English 2 (writing,
+   reading open) + math 8 (one per long-item module group: derivatives, analytic geometry, sequences, solid geometry,
+   probability+random variables, statistics, trig+vectors, new-definition) + physics 7 (motion+force, energy, gravitation,
+   momentum, electrostatics+circuits, magnetism+induction, experiment) + chemistry 7 (inorganic/process, organic synthesis,
+   reactions+energy, equilibria+rates, structure, experiment inquiry, electrochemistry) + biology 7 (metabolism, genetics,
+   variation+evolution, regulation, immunity, ecology, biotechnology) = 38 rubric profiles, + 2 exact-match (dictation,
+   grammar fill) = 40.
+
+* TODO Phase A -- core (plan 21 E.1 + E.4)
+  - [ ] A.1 Do plan 21 E.1 (core + profile) and E.4 (=bin/grade.py=), owned by plan 21; this plan only depends on it.
+        :test_tool: G1.
+  - [ ] A.2 Profile template data/grader/_template.json (slots, split rules, keyword policy, band scale for essays,
+        time_s per point, exemplar policy) and =bin/grade.py status=.
+        :test_tool: status lists poetry + classical with their measured numbers.
+
+* TODO Phase B -- Chinese reading profiles (highest points, gold from official answers)
+  - [ ] B.1 literary reading open (347 / 327 official): fiction / prose / drama sub-slots (character, structure, technique,
+        theme, language appreciation).
+  - [ ] B.2 informational reading open (141 / 135).
+  - [ ] B.3 language use open (61 / 57).
+  :test_tool: per row: gold rubrics schema-valid, probe >= 80 % within 1 point, fix.archive table with source mix.
+
+* TODO Phase C -- writing profiles (band rubrics, not keywords)
+  - [ ] C.1 Chinese micro-writing (180 / 153): content / structure / language bands from the official marking notes.
+  - [ ] C.2 Chinese essay (143 / 114): the Beijing band descriptors (class 1 .. class 4) + the marking notes per prompt; probe =
+        official model essays and their stated grades where printed.
+  - [ ] C.3 English writing (258 / 236): required content points + band descriptors.
+  - [ ] C.4 English reading open (134 / 121).
+  :test_tool: as Phase B; for band profiles "within 1 point" becomes "same band or adjacent with <= 2 points".
+
+* TODO Phase D -- math long items (8 profiles)
+  - [ ] D.1 Step rubrics from the official worked solutions (score per step as printed: "... earns 2 points" (translated from Chinese)), one profile per
+        module group; process points (setting up, key transformation, conclusion) are the scoring points.
+  :test_tool: as Phase B on the mocks with official step marks; bjgk rows used as held-out.
+
+* TODO Phase E -- science long items (physics 7, chemistry 7, biology 7)
+  - [ ] E.1 physics, E.2 chemistry, E.3 biology: step / point rubrics from the official keys (sciences are ~95 % official);
+        biology and chemistry "explain" items are keyword-point profiles like classical prose, calculation items are
+        step profiles like math.
+  :test_tool: as Phase B.
+
+* TODO Phase F -- exact-match types + status page
+  - [ ] F.1 dictation and grammar fill: normalised match + accepted variants (traditional/simplified, punctuation,
+        homophone errors = wrong) -- 2 profiles.
+  - [ ] F.2 lab/play/mark/graders.html (G4).
+
+* References
+  - plan 21 (poetry grader, E.1-E.4), docs/architecture.md, fix.archive/107 (system count), fix.archive/108
+    (subjective vs choice), R-STUDY-BJDATA, plan 22 (Chaoyang/Dongcheng papers).
