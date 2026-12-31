@@ -141,6 +141,13 @@
           round l2: (a) cap the point count at the Beijing habit for the total (6 points -> 3 points of 2), (b) grade_alt
           already lets an unlisted reasonable angle score; measure again.
 
+        :round_l2_2140: gen_literary2 = gen_literary + the Beijing point-count habit (usually 2 points each: 6 -> 3 points, 4 ->
+          2; 2-3 point items 1 each; wide points with synonyms rather than extra angles).  Points per item 2.92 (l1 4.14, gold
+          3.63).  Probe (853): l2 within 1 point 72.2 % (l1 62.8 %), bias -0.83 (l1 -1.13); full official answer 58.8 %
+          (l1 45.4 %); gold 90.6 %.  KEEP l2 as the literary grader rubric; still NOT READY (< 80 %).  Next l3: grade with the
+          gold-style exemplar answers (3 leave-one-out official answers shown to the GRADER as well, not only to the
+          generator) and/or merge each generated point's must groups with the matched official exemplar points.
+
 * TODO Phase C -- writing profiles (band rubrics, not keywords)
   - [ ] C.1 Chinese micro-writing (180 / 153): content / structure / language bands from the official marking notes.
   - [ ] C.2 Chinese essay (143 / 114): the Beijing band descriptors (class 1 .. class 4) + the marking notes per prompt; probe =

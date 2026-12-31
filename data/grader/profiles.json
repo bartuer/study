@@ -56,8 +56,13 @@
    "gold": "gold.jsonl",
    "prompts": {
     "gold": "gold_literary",
-    "gen": "gen_literary"
-   }
+    "gen": "gen_literary2"
+   },
+   "grader": {
+    "rubric": "l2",
+    "grade_prompt": "grade_alt"
+   },
+   "probe": "probe.l2.jsonl"
   },
   "informational": {
    "subject": "chinese",
