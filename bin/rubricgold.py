@@ -15,8 +15,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 # plan 21 E.2: the knowledge code picks the item type (profile); poetry = K.4.2 (default), classical prose = K.4.1
 PROFILE = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--profile=")), "poetry")
-KCODE = {"poetry": "K.4.2", "classical": "K.4.1"}[PROFILE]
-OUT = ROOT / ("kb/chinese/rubrics/gold.jsonl" if PROFILE == "poetry" else f"kb/chinese/rubrics/{PROFILE}/gold.jsonl")
+# plan 23 A: the profile table lives in data/grader/profiles.json (knowledge code, rubric dir, prompt names);
+# poetry and classical keep exactly the values that were hard-coded here before
+_PROF = json.loads((ROOT / "data/grader/profiles.json").read_text(encoding="utf-8"))["profiles"][PROFILE]
+KCODE = _PROF["kcode"]
+OUT = ROOT / _PROF["dir"] / _PROF["gold"]
+PROMPT_GOLD, PROMPT_GEN = _PROF["prompts"]["gold"], _PROF["prompts"]["gen"]
 SCHEMA = ROOT / "data/grader/rubric.schema.json"
 PROMPT = json.loads((ROOT / "data/grader/rubric.zh.json").read_text(encoding="utf-8"))
 LSERVER = os.environ.get("KB_LSERVER", "http://127.0.0.1:11434/v1/chat/completions")
@@ -91,7 +95,7 @@ def build(r):
     # further ("1 point each") -> the split is derived, not inline (plan 21 E.2, classical prose)
     if src == "gold-inline" and re.search(r"第[一二三四]问[：:]?[（(]\s*\d+\s*分", ans):
         src = "gold-derived"
-    p = PROMPT["gold" if PROFILE == "poetry" else f"gold_{PROFILE}"].replace("{total}", f"{total:g}").replace("{stem}", r["stem"]).replace("{answer}", ans) \
+    p = PROMPT[PROMPT_GOLD].replace("{total}", f"{total:g}").replace("{stem}", r["stem"]).replace("{answer}", ans) \
         .replace("{inline}", INLINE_HINT if src == "gold-inline" else "")
     err = None
     for _ in range(4):

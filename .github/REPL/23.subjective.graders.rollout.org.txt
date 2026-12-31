@@ -101,9 +101,20 @@
 * TODO Phase A -- core (plan 21 E.1 + E.4)
   - [ ] A.1 Do plan 21 E.1 (core + profile) and E.4 (=bin/grade.py=), owned by plan 21; this plan only depends on it.
         :test_tool: G1.
-  - [ ] A.2 Profile template data/grader/_template.json (slots, split rules, keyword policy, band scale for essays,
+  - [X] A.2 Profile template data/grader/_template.json (slots, split rules, keyword policy, band scale for essays,
         time_s per point, exemplar policy) and =bin/grade.py status=.
         :test_tool: status lists poetry + classical with their measured numbers.
+
+        :done_1745: (cj11_yiqine_6) data/grader/profiles.json = the profile table (15 rows: poetry + classical with their
+          tool settings, 11 queued rubric profiles, 2 exact-match); rubricgold/rubricgen read kcode, rubric dir and prompt
+          names from it (no hard-coded poetry/classical branch left); bin/grade.py = one entry point (<item> <answer> ->
+          per-point JSON with profile, rubric tag and provisional flag) + `status` (counts from hskb origin/main, ~2 s).
+          Fix found on the way: poemgrade zeroed a point when the model quoted two fragments as "A""B" (norm() glued them,
+          not found in the answer) -- now split on quote marks too (the plan 21 bug reported 12-29 on the peach-tree item).
+          G1 check, classical probe re-run after both changes (526 answers): gold 94.5 % (was 94.3), c1 81.6 % (was 80.4),
+          full answer within 1: 66.4 % (was 64.9) -- unchanged or better.  Status 17:45Z: READY 0 / 13 -- poetry probe
+          74.0 % / full 58.3 %, classical 81.6 % / 66.4 %: both fail the full-answer half of G2 (official answer scores
+          ~1 point low), so that is the first thing Phase B inherits.
 
 * TODO Phase B -- Chinese reading profiles (highest points, gold from official answers)
   - [ ] B.1 literary reading open (347 / 327 official): fiction / prose / drama sub-slots (character, structure, technique,

@@ -43,7 +43,9 @@ def grade(item, rb, answer):
                 x = got.get(pt["id"], {})
                 s = max(0.0, min(float(x.get("score") or 0), pt["pts"]))
                 ev = str(x.get("evidence") or "")
-                frags = [G.norm(x)[:16] for x in re.split(r"…+|\.{3,}|；|;", ev) if len(G.norm(x)) >= 2]
+                # quoted fragments: split on ellipses / semicolons AND on quote boundaries -- the model quotes several pieces as
+                # “A”“B”, which norm() glued into one string absent from the answer (plan 23 A: zeroed p1 on a correct answer)
+                frags = [G.norm(x)[:16] for x in re.split(r"…+|\.{3,}|；|;|[“”「」\"]", ev) if len(G.norm(x)) >= 2]
                 if s > 0 and not (frags and all(fr in a for fr in frags)):
                     s = 0.0  # no quoted evidence in the answer -> no points
                 out.append({"id": pt["id"], "pts": pt["pts"], "score": s, "evidence": ev, "why": x.get("why", "")})

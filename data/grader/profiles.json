@@ -1,0 +1,25 @@
+{
+ "_doc": "plan 23 A / plan 21 E.1: one entry per grader profile. Ready profiles carry the tool settings; queued ones only select their items (for bin/grade.py status). match: subject + knowledge prefix and/or section; types = item types that need a rubric grader.",
+ "_ready_rule": {"probe_within1": 0.80, "full_answer_within1": 0.80},
+ "profiles": {
+  "poetry":        {"subject": "chinese", "kcode": "K.4.2", "types": ["open", "essay"], "dir": "kb/chinese/rubrics", "gold": "gold.jsonl",
+                    "prompts": {"gold": "gold", "gen": "gen"}, "grader": {"rubric": "r8", "grade_prompt": "grade_alt"},
+                    "probe": "probe.r8.alt.jsonl", "plan": "21 A-D"},
+  "classical":     {"subject": "chinese", "kcode": "K.4.1", "types": ["open", "essay"], "dir": "kb/chinese/rubrics/classical", "gold": "gold.jsonl",
+                    "prompts": {"gold": "gold_classical", "gen": "gen_classical"}, "grader": {"rubric": "c1", "grade_prompt": "grade_alt"},
+                    "probe": "probe.c1.alt.jsonl", "plan": "21 E.2"},
+  "literary":      {"subject": "chinese", "section": "literary-reading", "types": ["open"], "plan": "23 B.1"},
+  "informational": {"subject": "chinese", "section": "informational-reading", "types": ["open"], "plan": "23 B.2"},
+  "language-use":  {"subject": "chinese", "section": "language-use", "types": ["open"], "plan": "23 B.3"},
+  "micro-writing": {"subject": "chinese", "section": "micro-writing", "types": ["essay", "open"], "plan": "23 C.1"},
+  "essay":         {"subject": "chinese", "section": "essay", "types": ["essay"], "plan": "23 C.2"},
+  "en-writing":    {"subject": "english", "section": "writing", "types": ["essay", "open"], "plan": "23 C.3"},
+  "en-reading":    {"subject": "english", "section": "reading", "types": ["open"], "plan": "23 C.4"},
+  "math":          {"subject": "math", "types": ["open"], "plan": "23 D (8 module profiles)"},
+  "physics":       {"subject": "physics", "types": ["open"], "plan": "23 E.1 (7 module profiles)"},
+  "chemistry":     {"subject": "chemtry", "types": ["open", "blank"], "plan": "23 E.2 (7 module profiles)"},
+  "biology":       {"subject": "biology", "types": ["open", "blank"], "plan": "23 E.3 (7 module profiles)"},
+  "dictation":     {"subject": "chinese", "section": "dictation", "types": ["blank"], "exact": true, "plan": "23 F.1"},
+  "grammar-fill":  {"subject": "english", "section": "grammar-fill", "types": ["blank"], "exact": true, "plan": "23 F.1"}
+ }
+}

@@ -50,7 +50,7 @@ def theme_shots(r, gold, items, ps, k):
 
 def gen(r, ps, total, shot=""):
     poem = (ps.get(r.get("passage")) or {}).get("text", "")
-    p = G.PROMPT["gen" if G.PROFILE == "poetry" else f"gen_{G.PROFILE}"].replace("{total}", f"{total:g}").replace("{poem}", poem).replace("{stem}", r["stem"]) \
+    p = G.PROMPT[G.PROMPT_GEN].replace("{total}", f"{total:g}").replace("{poem}", poem).replace("{stem}", r["stem"]) \
         .replace("{habits}", G.PROMPT["gen_habits"] if HABITS else "")
     if shot:
         i = p.index("只输出一个 JSON")
