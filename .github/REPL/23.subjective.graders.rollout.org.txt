@@ -156,6 +156,13 @@
           real Beijing item, and the generated rubric only for new items -- i.e. real-paper practice is graded at ~90 %
           now; only generated items stay provisional.
 
+        :round_i1_0010: (cj11_yiqine_6) B.2 informational reading profile (gold_informational / gen_informational: summary 1-2
+          points per key point from the material; argument = claim + evidence/method + effect; transfer = material view +
+          situation).  Gold: 135 official Beijing items -> 99 valid rubrics (354 points; 93 derived, 6 inline) + 36 excluded
+          (no per-question marks).  i1 = literary l2 recipe (opus, habits, 3 leave-one-out official exemplars, point-count
+          habit).  Probe (381 answers, grade_alt): gold 93.4 %; i1 75.6 % within 1, bias -0.68; full official answer 62.5 %.
+          Kept as the informational grader rubric; NOT READY (< 80 %), closest of the open-angle profiles.
+
 * TODO Phase C -- writing profiles (band rubrics, not keywords)
   - [ ] C.1 Chinese micro-writing (180 / 153): content / structure / language bands from the official marking notes.
   - [ ] C.2 Chinese essay (143 / 114): the Beijing band descriptors (class 1 .. class 4) + the marking notes per prompt; probe =

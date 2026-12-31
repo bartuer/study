@@ -70,7 +70,18 @@
    "types": [
     "open"
    ],
-   "plan": "23 B.2"
+   "plan": "23 B.2",
+   "dir": "kb/chinese/rubrics/informational",
+   "gold": "gold.jsonl",
+   "prompts": {
+    "gold": "gold_informational",
+    "gen": "gen_informational"
+   },
+   "grader": {
+    "rubric": "i1",
+    "grade_prompt": "grade_alt"
+   },
+   "probe": "probe.i1.jsonl"
   },
   "language-use": {
    "subject": "chinese",
