@@ -148,6 +148,14 @@
           gold-style exemplar answers (3 leave-one-out official answers shown to the GRADER as well, not only to the
           generator) and/or merge each generated point's must groups with the matched official exemplar points.
 
+        :round_l3_2235: grader shown 3 leave-one-out official answers (grade_alt + exemplars, rubric l2 unchanged): probe 72.8 %
+          (l2 72.2 %), full answer 59.7 % (58.8 %) -- neutral, reverted (no code kept).  Same finding as poetry r10/r12: more
+          reference material does not recover the specific angle each key uses; the remaining error is the GENERATED
+          rubric's angles.  Literary sits with poetry at ~72-74 %, classical at ~81 %.  Proposal to the owner: for the
+          high-angle Chinese profiles (poetry, literary) use the GOLD rubric (official answer split, probe 90.6 %) on every
+          real Beijing item, and the generated rubric only for new items -- i.e. real-paper practice is graded at ~90 %
+          now; only generated items stay provisional.
+
 * TODO Phase C -- writing profiles (band rubrics, not keywords)
   - [ ] C.1 Chinese micro-writing (180 / 153): content / structure / language bands from the official marking notes.
   - [ ] C.2 Chinese essay (143 / 114): the Beijing band descriptors (class 1 .. class 4) + the marking notes per prompt; probe =
