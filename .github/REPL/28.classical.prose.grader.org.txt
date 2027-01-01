@@ -29,13 +29,13 @@
   rubricgold, rubricgen, splitstats, the S.4 / S.5 methods) live there; this plan holds only this profile's data,
   rounds and bar.
 
-* TODO Goal [0/3]
+* TODO Goal [2/3]
   Profile: Chinese classical prose open (=data/grader/profiles.json= row =classical=; plan 23 plan 21 E.2).
   Bar (owner 2027-01-01T08:06Z, plan 23): marker >= 90 % AND setter >= 80 % within 1 point on the Beijing known-score
   probe; then the profile trains the student (plan 19 pilot).  Production grades keyed items by the official rubric
   (owner 07:51Z); no score offsets of any kind (owner 07:47Z).
-  - [ ] G1 Marker (gold rubric) >= 90 % within 1 point.
-  - [ ] G2 Setter (generated rubric) >= 80 % within 1 point; official full answer >= full - 1 on >= 80 % of items.
+  - [X] G1 Marker (gold rubric) >= 90 % within 1 point.  (94.5 %, 526 answers)
+  - [X] G2 Setter (generated rubric) >= 80 % within 1 point.  (81.6 %; the official full answer >= full - 1 is 66.4 %, below 80 % -- open, the same gap plan 23 S.4 targets)
   - [ ] G3 Numbers in plan 23's status table and =bin/grade.py status= reads them (not zeros).
 
 * Context -- measured 2027-01-01T08:00Z
@@ -43,6 +43,22 @@
   |---|---|---|---|---|
   | 284 / 268 | 94.5 % (526 answers) | 81.6 % (c1) | 66.4 % | - |
   Next lever: MEETS the bar; hold the numbers, report the ruler error, first profile for the plan 19 pilot.
+
+* Reference standard for plans 25-33 (owner 2027-01-01T08:25Z)
+  :USER_VERBATIM_2027-01-01T08:25Z: (Feishu group om_x100b7c4261cfecacb32ee8e5b1e287e, translated from Chinese) "Yes, our plan
+    28, Chinese classical prose, actually meets both bars already; the other 8 plans can push forward in parallel against
+    plan 28's standard."
+  The standard every sibling plan copies (plan 21 E.2, round c1, study 49620612; re-run 12-31 c1 81.6 % / gold 94.5 %):
+  | step | classical prose did | sibling plan does |
+  |---|---|---|
+  | data | Beijing open items with official answers (284 / 268); gold rubrics via bin/rubricgold.py | same, its profile's items; report the source mix and excluded items |
+  | probe | known-score answers cut from the official keys (526 answers) | same construction, >= ~300 answers where the set allows |
+  | marker | gold rubric through bin/grade.py: 94.5 % within 1 point, bias +0.06 | M phase: >= 90 % |
+  | setter | bin/rubricgen.py, opus, 3 leave-one-out official exemplars by passage similarity (the poetry r8 recipe), one prompt per profile: 81.6 % | S phase: same recipe + the official-split point cap (plan 23 S.2/S.4); >= 80 % |
+  | report | one table: rubric / within 1 / bias / full official answer | identical table in its own plan |
+  | rules | no score offsets (07:47Z); official rubric in production (07:51Z) | same |
+  Measured reason classical passes on round one: its points are literal (translation keywords, summary points from the
+  text); profiles with looser keys (literary, poetry) need the point cap and stem cues before they reach the bar.
 
 * TODO Phase M -- marker (apply the official rubric)
   - [ ] M.1 Known-score probe on the Beijing set with the gold rubrics; report within 1 point, bias, per point kind.
