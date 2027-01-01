@@ -113,13 +113,27 @@
     Splits the markers PRINTED (inline marks, 74 items, all profiles): 4 pts 1+1+1+1 (7) / 2+2 (6); 5 pts 3+2 (5) /
     2+1+1+1 (4); 6 pts 2+2+2 (10) / 1x6 (10) / 2+2+1+1 (4) / 3+3 (4).  So the owner's reading holds: a 6-point item is
     mostly three 2-point points; literary/informational l2/i1 now UNDER-split 4-6 point items (the l2 cap overshot).
-  - [ ] S.1 bin/splitstats.py -> data/grader/splits.json: per subject/profile/item total, the distribution of official
+  - [X] S.1 bin/splitstats.py -> data/grader/splits.json: per subject/profile/item total, the distribution of official
         splits (printed first, derived second) and points per item; refreshed when gold rubrics change.
         :test_tool: table above reproduced; every profile with gold rubrics present.
   - [ ] S.2 Generator constraint: rubricgen reads splits.json and tells the model the official split distribution for
         the item's total ("6 points: usually 2+2+2, else 1x6"); a generated rubric whose split is not among the top-3 official
         splits for its total is regenerated once.  Applies to every rubric profile (Chinese, English, science step rubrics).
         :test_tool: per profile, share of generated rubrics whose split is a top-3 official split >= 90 %; probe re-run.
+  - [ ] S.3 Split chosen from the stem: cues (asked aspects counted in the stem, question type: role / technique / character
+        / meaning / inquiry) -> the official split those cues get in the gold rubrics; generator told the cue-matched split.
+        :test_tool: same-split-as-gold share up from 49 % (l4) and the literary probe above l2 72.2 %.
+
+        :done_0545: bin/splitstats.py -> data/grader/splits.json (5 Chinese profiles; derived non-half-point splits such as
+          1.33x3 dropped, printed splits weighted 2).  S.2 in rubricgen: the top-3 official splits for the total go into the
+          prompt, and a split outside them is regenerated once.
+        :round_l4_0630: literary l4 = base gen_literary (no l2 point cap) + S.2: 223/223 splits in the official top-3 (l2
+          217), same split as the item's own official key 110/223 (l2 82), 3.51 points per item (gold 3.63).  Probe 67.6 %
+          (l2 72.2 %) -- WORSE overall.  Split analysis of l4: answers on items whose split equals the official one 72.9 %,
+          the rest 62.2 %.  So the total's split DISTRIBUTION is the right prior but not enough: for a 6-point item the model
+          must pick 2+2+2 vs 1x6 from the STEM (number of things asked: "two aspects" -> 3+3, "three" -> 2+2+2, "analyse the
+          role" -> content + structure + theme).  Reverted to l2 as the grader rubric; next S.3: split picked by stem cues
+          (count of asked aspects, question type) learned from the gold rubrics, then the probe again.
 
 * TODO Phase A -- core (plan 21 E.1 + E.4)
   - [ ] A.1 Do plan 21 E.1 (core + profile) and E.4 (=bin/grade.py=), owned by plan 21; this plan only depends on it.

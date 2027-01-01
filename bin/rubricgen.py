@@ -48,10 +48,26 @@ def theme_shots(r, gold, items, ps, k):
                      + "；".join(f"{p['text']}（{p['pts']:g} 分）" for p in gold[i]["points"]) for i in cand)
 
 
+_tried = {}
+
+
+def _top_splits(total, k=3):
+    """plan 23 S.2: the official top-k splits for this profile and total (data/grader/splits.json), [] when unknown"""
+    f = G.ROOT / "data/grader/splits.json"
+    if not f.exists():
+        return []
+    t = json.loads(f.read_text(encoding="utf-8")).get(G.PROFILE, {}).get(f"{total:g}", [])
+    return [x[0] for x in t[:k]] if sum(n for _, n in t) >= 3 else []
+
+
 def gen(r, ps, total, shot=""):
     poem = (ps.get(r.get("passage")) or {}).get("text", "")
     p = G.PROMPT[G.PROMPT_GEN].replace("{total}", f"{total:g}").replace("{poem}", poem).replace("{stem}", r["stem"]) \
         .replace("{habits}", G.PROMPT["gen_habits"] if HABITS else "")
+    top = _top_splits(total)
+    if top:   # plan 23 S.2: tell the model how Beijing markers usually split this total
+        i = p.index("只输出一个 JSON")
+        p = p[:i] + f"北京官方评分细则中，{total:g} 分题最常见的分值拆法依次是：{'、'.join(top)}（按得分点分值从大到小）。请按其中一种拆分。\n" + p[i:]
     if shot:
         i = p.index("只输出一个 JSON")
         p = p[:i] + G.PROMPT["gen_shots"].replace("{shots}", shot) + "\n" + p[i:]
@@ -63,8 +79,15 @@ def gen(r, ps, total, shot=""):
                   "answer": j.get("answer", ""), "points": j["points"], "looseness": j.get("looseness", "loose"),
                   "notes": j.get("notes", ""), "has_poem": bool(poem)}
             s = sum(x["pts"] for x in rb["points"])
-            if abs(s - total) < 1e-6:
+            top = _top_splits(total)
+            got = "+".join(f"{x['pts']:g}" for x in sorted(rb["points"], key=lambda q: -q["pts"]))
+            if abs(s - total) < 1e-6 and (not top or got in top or _tried.get(r["id"])):
                 return rb
+            if abs(s - total) < 1e-6:   # plan 23 S.2: split outside the official top-3 for this total -> one regeneration
+                _tried[r["id"]] = True
+                err = f"split {got} not in official {top}"
+                p += f"\n\n这道 {total:g} 分题，北京官方评分细则最常见的拆法是：{'、'.join(top)}。你的拆法是 {got}，请改用其中一种重新输出。"
+                continue
             err = f"sum {s} != {total}"
             p += f"\n\n上次输出的得分点分值之和为 {s:g}，不等于 {total:g}，请修正。"
         except Exception as e:  # malformed JSON / transport -> retry
