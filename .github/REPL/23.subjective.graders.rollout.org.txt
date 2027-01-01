@@ -158,6 +158,13 @@
         in rubricgen or calibrate per kind at grading time.  Targets as amended 05:53Z/06:02Z: short items bias ~0 and the
         official answer full; long items strict allowed but stable and reported, official answer >= full - 1.
         :test_tool: S.4 table per profile x point kind x total: gold vs generated award rate, student score rate, bias.
+        - 2027-01-01T06:50Z first cut (bin/s4bias.py -> data/grader/s4.bias.json; per-point-kind split still to do):
+          generated rubrics are strict on long items only: bias vs true, long (total >= 4) gen -0.61..-0.87 (gold -0.39..0),
+          worst on the full answer (-1.25..-1.68); short items gen -0.14..-0.56.  Calibration arms on the probes:
+          linear true ~ a + b*gen (leave one item out) worse on 4/5 profiles (literary 72.2 -> 66.8); constant +1 on long
+          items: within-1 poetry 74.0 -> 76.0, classical 81.6 -> 85.6, literary 72.2 -> 75.1, informational 75.6 -> 78.5;
+          full >= T-1 58-66 -> 79-86 %.  Cost: the +1 over-awards weak answers (only1 within-1 86-97 -> 70-84 %), so it is
+          a report-time correction, not a fix; the real fix stays in rubricgen (the points it withholds from a full answer).
   - [ ] S.5 Separate the noise (owner 05:42Z, cluster fix.archive/assets/hill_climb_on_logit_en.html two-layer model; room
         study task d4ae24, cj11): on ~100 known-score answers, bias^2 + label + grader + rubric variance (5 regrades, 3
         rubrics per item); the label + grader part is the ceiling.  Addendum 05:58Z: compare 1 grade / same-model 3x median
