@@ -372,6 +372,16 @@
     (what the point asks for), not its words: next lever = build each point's angle from the official split
     (splits.json per item type: which angles Beijing keys score for this stem cue) instead of the generic analytic
     checklist.
+  :angle_sizing_1710: (c16, measured 2027-01-01T17:0xZ; after step 7 l9 = noise) sized the "extra angle" idea over ALL
+    items instead of the 6 sampled reasons: l2 writes MORE points than gold on only 33 / 223 items (equal 92, fewer 98;
+    mean -0.71).  Probe within 1 by that split: equal 76.1 %, fewer 75.8 %, more 45.7 %.  The over-split items hold 24 %
+    of all l2 misses, but even scoring them like the marker lifts l2 only 72.2 -> 73.5.  So extra points/angles are a
+    minor share; the bulk of the setter gap sits on items where the setter has the SAME or FEWER points than the key
+    and still withholds marks -- a point is there but asks for the content in a way the official answer does not meet.
+    Consistent with step 7 (no transfer) and l8 (+4.8 only when the item's own key is read): without the key, the
+    setter cannot know which reading of the passage the key rewards.  Implication for the bar: the literary setter is
+    near its ceiling without a key (76-77 % on real-key rows); 80 % may need a second signal at grading time (panel of
+    rubrics, plan 23 S.5) rather than a better single rubric.
 
 * TODO Phase C -- writing profiles (band rubrics, not keywords)
   :design_0150: (cj11_yiqine_6, measured 2027-01-01T01:50Z) writing profiles cannot use the known-score probe as is: the
