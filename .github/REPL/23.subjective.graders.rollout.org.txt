@@ -73,6 +73,18 @@
       first get the rubric writing right, because writing new items also involves mapping the syllabus points; that is the
       setting group's core work.  It must not let anyone guess the paper, so it prepares many papers, and we can hardly
       guess them either.  Better to lay the foundation well, so we can meet every change with the same readiness."
+  Exit bar for the humanities subjective rulers (owner 08:06Z):
+  :USER_VERBATIM_2027-01-01T08:06Z: (Feishu group om_x100b7c41a63b10a8b02c7bc0599e23f, translated from Chinese) "Our setter
+    clearly lags because: early on we did not build it separately from the marker; and we started with the harder
+    Chinese and English, whose papers have a higher share of subjective than objective items, unlike the science papers
+    (math, physics, chemistry, biology), whose long items are really still objective and easier for a setter and a
+    marker.  I think once the subjective items are done and the setter and the marker have one climb round that meets
+    the bar -- marker above 90 %, setter above 80 % -- we have enough volume to train Erbao on humanities subjective
+    items."
+  So the gate to start the student loop (plan 19 pilot) on Chinese / English subjective items, per profile: marker
+  (official rubric, probe within 1 point) >= 90 % AND setter (generated rubric, probe within 1 point) >= 80 %.
+  State 2027-01-01T08:06Z: classical marker 94.5 / setter 81.6 -- MEETS; language use 87.0 / 80.9 -- marker short;
+  informational 93.4 / 75.6 and literary 90.6 / 72.2 -- setter short; poetry setter 74.0; essay band-only.
   Order of work (owner 06:06Z): subjective items first, Chinese then English (Phases B, S, C), then math and sciences (D, E);
   every item type keeps its bank rows growing (Beijing first) while its grader is built.
 
