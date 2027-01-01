@@ -433,6 +433,16 @@
           ship the essay profile as a BAND grader (class + sub-band, with the nearest benchmark quoted) and report the score
           as a range, until more labelled scripts (other districts' benchmark essays) arrive.
   - [ ] C.1 Chinese micro-writing (180 / 153): content / structure / language bands from the official marking notes.
+        :c1_2340: (cj11) C.1 pilot, bin/mwgrade.py on the 28 scored samples of the 2026 Haidian qm micro-writing
+          courseware (3 prompts: argument 9, couplet 11, lyric 8; teacher comments stripped, never shown).  Arm 1 = the
+          prompt's official band table only: opus within 1 46 %, within 2 75 %, same band 50 %; gpt 43 / 68 / 43 %.  Arm 2 =
+          + the other scored samples of the same prompt as anchors (leave one out): opus within 1 61 %, within 2 82 %, same
+          band 64 %, bias +0.07; gpt 54 / 86 / 71 %; two-model mean 54 / 82 / 68 %.  Errors are range compression: 3-4
+          point answers get 5-7 (couplet format failures, a lyric without a title), 10s get 8-9.  Per prompt (opus,
+          anchors): argument 44 %, couplet 64 %, lyric 75 % within 1.  28 samples is too few for the 80 % gate; like C.2
+          the micro-writing grader ships as band + score range (+-2 covers 82-86 %) until more scored samples exist.
+          Next: a format pre-check for couplets (equal length, parallel structure, original) and a title check for the
+          lyric, the two rules the low-score comments cite.
   - [ ] C.2 Chinese essay (143 / 114): the Beijing band descriptors (class 1 .. class 4) + the marking notes per prompt; probe =
         official model essays and their stated grades where printed.
   - [ ] C.3 English writing (258 / 236): required content points + band descriptors.
