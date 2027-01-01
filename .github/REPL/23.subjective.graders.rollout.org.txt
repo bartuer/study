@@ -226,6 +226,14 @@
           = run-to-run noise; none of cap / self-check moves the added-point defect.  Grader stays l2.  The answer-based
           self-check is exhausted: both models accept the setter's extra angles.  Next lever: per point, ask whether the
           stem demands it (a point-level prune against the stem, prompt "prune" adapted), measured on the 82 strict items.
+        - 2027-01-01T15:09Z step 6 (room 88fad5), literary l8 = l2 with each must group that has no word in the official
+          answer widened by the official phrase for it (bin/s4widen.py, opus picks a verbatim phrase; 396 groups missing,
+          311 widened; no new points, same pts).  Dev-only diagnostic -- it reads the official answer.  On the 795 real-key
+          rows: within-1 76.1 (l2) -> 80.9 %, full 62.8 -> 68.8 % (bias -1.58 -> -1.21), drop1 77.3, alt 82.4, only1
+          95.0; marker 96.6.  +4.8 points is beyond the 71-77 noise band of steps 3-5: the strictness is largely must-word
+          wording (c16 :where_1300:), not point count.  The rest of the full-answer gap (68.8 %) is points whose idea the
+          official answer lacks.  Next (production, no key): make the setter write each must group as an idea family --
+          synonyms + the plain textbook phrasing an official answer would use -- and re-probe as l9.
         study task d4ae24, cj11): on ~100 known-score answers, bias^2 + label + grader + rubric variance (5 regrades, 3
         rubrics per item); the label + grader part is the ceiling.  Addendum 05:58Z: compare 1 grade / same-model 3x median
         / 2-model double marking + third grade above a threshold (closest pair mean) -- within-1 gain and call cost.
