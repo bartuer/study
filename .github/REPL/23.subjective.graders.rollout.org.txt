@@ -62,7 +62,11 @@
   - Setter: target 80 % within 1 point.  Short items (2-3 points): bias ~0 and the official answer scores full.  Long
     items (5-6 points): stricter than the markers is allowed, but the bias must be stable per point kind and reported,
     and the official answer still scores >= full - 1 -- S.4.
-  - Item writing itself (choosing material, asking, splitting the points) is a later layer of part 2; not measured yet.
+  - Item writing itself (choosing material, asking, splitting the points) is OUT OF SCOPE (owner 06:08Z):
+    :USER_VERBATIM_2027-01-01T06:08Z: (Feishu group om_x100b7c40657d84a0b4b88cda9a61eef, translated from Chinese) "Let us
+      first get the rubric writing right, because writing new items also involves mapping the syllabus points; that is the
+      setting group's core work.  It must not let anyone guess the paper, so it prepares many papers, and we can hardly
+      guess them either.  Better to lay the foundation well, so we can meet every change with the same readiness."
   Order of work (owner 06:06Z): subjective items first, Chinese then English (Phases B, S, C), then math and sciences (D, E);
   every item type keeps its bank rows growing (Beijing first) while its grader is built.
 
