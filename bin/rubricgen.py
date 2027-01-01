@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rubricgold as G  # noqa: E402
 
 ROOT = G.ROOT
+SELFCHECK = False  # --selfcheck: plan 23 S.4 an independent reference answer must score >= total - 1
 CAP = False  # --cap: plan 23 S.4 point-count cap (stem cue, else the official split table)
 HABITS = False  # --habits: add the official-answer habits checklist (data/grader/rubric.zh.json gen_habits)
 
@@ -74,6 +75,32 @@ def _cap(stem, total):
     return max(len(s.split("+")) for s in top) if top else None
 
 
+def selfcheck(r, ps, total, rb, p):
+    """plan 23 S.4: grade an independently written reference answer (not the official one -- no key leak) with the new
+    rubric; below total - 1 -> one regeneration told which points got 0"""
+    import poemgrade as PG
+    poem = (ps.get(r.get("passage")) or {}).get("text", "")
+    ref = G.chat(G.PROMPT["ref_answer"].replace("{poem}", poem).replace("{total}", f"{total:g}").replace("{stem}", r["stem"])).strip()
+    g = PG.grade(r, rb, ref)
+    if "error" in g or g["score"] >= total - 1:
+        rb["selfcheck"] = g.get("score")
+        return rb
+    missed = "；".join(f"{x['id']}（{x['pts']:g} 分）" + next((q["text"][:40] for q in rb["points"] if q["id"] == x["id"]), "")
+                      for x in g["points"] if x["score"] == 0)
+    q = p + "\n\n上次输出：" + json.dumps({"points": rb["points"]}, ensure_ascii=False) + G.PROMPT["selfcheck_fix"] \
+        .replace("{score:g}", f"{g['score']:g}").replace("{total:g}", f"{total:g}").replace("{missed}", missed).replace("{ref}", ref)
+    for _ in range(2):
+        try:
+            j = json.loads(re.sub(r"^```(json)?|```$", "", G.chat(q).strip(), flags=re.M))
+            if abs(sum(x["pts"] for x in j["points"]) - total) < 1e-6:
+                rb2 = dict(rb, points=j["points"], answer=j.get("answer", rb["answer"]), selfcheck=g["score"], revised=True)
+                return rb2
+        except Exception:
+            time.sleep(3)
+    rb["selfcheck"] = g["score"]
+    return rb
+
+
 def gen(r, ps, total, shot=""):
     poem = (ps.get(r.get("passage")) or {}).get("text", "")
     p = G.PROMPT[G.PROMPT_GEN].replace("{total}", f"{total:g}").replace("{poem}", poem).replace("{stem}", r["stem"]) \
@@ -102,7 +129,7 @@ def gen(r, ps, total, shot=""):
                 p += f"\n\n你拆了 {len(rb['points'])} 个得分点，但本题最多 {cap} 个得分点（题干要求或北京官方常见拆法）。请合并或删去题干没有要求的要点，保证官方参考答案能得满分，重新输出。"
                 continue
             if abs(s - total) < 1e-6 and (not top or got in top or _tried.get(r["id"])):
-                return rb
+                return selfcheck(r, ps, total, rb, p) if SELFCHECK else rb
             if abs(s - total) < 1e-6:   # plan 23 S.2: split outside the official top-3 for this total -> one regeneration
                 _tried[r["id"]] = True
                 err = f"split {got} not in official {top}"
@@ -122,9 +149,11 @@ def main():
     ap.add_argument("--shots", type=int, default=0, help="leave-one-out gold few-shot per item (0 = none)")
     ap.add_argument("--habits", action="store_true")
     ap.add_argument("--cap", action="store_true", help="plan 23 S.4 point-count cap")
+    ap.add_argument("--selfcheck", action="store_true", help="plan 23 S.4 reference-answer self-check")
     ap.add_argument("--theme", type=int, default=0, help="leave-one-out official exemplars by poem similarity")
     a = ap.parse_args()
-    global HABITS, CAP
+    global HABITS, CAP, SELFCHECK
+    SELFCHECK = a.selfcheck
     HABITS = a.habits
     CAP = a.cap
     out = G.OUT.parent / f"gen.{a.tag}.jsonl"   # --profile=classical -> kb/chinese/rubrics/classical/
