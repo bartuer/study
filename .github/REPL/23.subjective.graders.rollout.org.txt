@@ -98,6 +98,29 @@
   5. Reclaim of the existing stale worktrees is plan 127's decision (its owner), not this plan's: candidates are posted
      to room repair with size, age and dirty state; nothing is deleted by a plan 23 worker.
 
+* Official point-split statistics drive every generated rubric (owner Feishu 2027-01-01T04:13:54Z)
+  :USER_VERBATIM_2027-01-01T04:13:54Z: (Feishu group om_x100b7c46ceef8938b491fbf524b9142, translated from Chinese) "Can we
+    not refer to the scoring points of the official standard rubrics? For example a 5- or 6-point item really has only
+    about three points.  We need to count, across the real and mock papers' rubrics we hold, the pattern of how the score
+    is divided.  That should be a main reference when we generate rubrics.  If this is not in the plan, add it."
+  :measured_0440: gold rubrics (official answers) per profile and item total, points per item official vs ours (generated):
+    | profile | 4 pts | 5 pts | 6 pts | most common 6-pt split |
+    |---|---|---|---|---|
+    | poetry | 3.22 vs 3.67 | 2.67 vs 3.67 | 3.77 vs 3.57 | 2+2+2 (34/65) |
+    | classical | 3.38 vs 3.80 | 4.14 vs 4.29 | 4.48 vs 4.70 | 1x6 (14/33), 2+2+2 (12) |
+    | literary | 3.50 vs 2.39 | 3.31 vs 3.00 | 3.83 vs 3.05 | 2+2+2 (50/122), 1x6 (32) |
+    | informational | 3.19 vs 2.26 | 3.77 vs 3.00 | 3.96 vs 3.33 | 2+2+2 (25/48), 1x6 (12) |
+    Splits the markers PRINTED (inline marks, 74 items, all profiles): 4 pts 1+1+1+1 (7) / 2+2 (6); 5 pts 3+2 (5) /
+    2+1+1+1 (4); 6 pts 2+2+2 (10) / 1x6 (10) / 2+2+1+1 (4) / 3+3 (4).  So the owner's reading holds: a 6-point item is
+    mostly three 2-point points; literary/informational l2/i1 now UNDER-split 4-6 point items (the l2 cap overshot).
+  - [ ] S.1 bin/splitstats.py -> data/grader/splits.json: per subject/profile/item total, the distribution of official
+        splits (printed first, derived second) and points per item; refreshed when gold rubrics change.
+        :test_tool: table above reproduced; every profile with gold rubrics present.
+  - [ ] S.2 Generator constraint: rubricgen reads splits.json and tells the model the official split distribution for
+        the item's total ("6 points: usually 2+2+2, else 1x6"); a generated rubric whose split is not among the top-3 official
+        splits for its total is regenerated once.  Applies to every rubric profile (Chinese, English, science step rubrics).
+        :test_tool: per profile, share of generated rubrics whose split is a top-3 official split >= 90 %; probe re-run.
+
 * TODO Phase A -- core (plan 21 E.1 + E.4)
   - [ ] A.1 Do plan 21 E.1 (core + profile) and E.4 (=bin/grade.py=), owned by plan 21; this plan only depends on it.
         :test_tool: G1.
