@@ -245,6 +245,16 @@
         rubrics per item); the label + grader part is the ceiling.  Addendum 05:58Z: compare 1 grade / same-model 3x median
         / 2-model double marking + third grade above a threshold (closest pair mean) -- within-1 gain and call cost.
         :test_tool: S.5 table per profile: bias, sigma2_label, sigma2_grader, sigma2_rubric, implied ceiling; panel arms.
+        - S.5 rubric-panel arm (cj11, 2027-01-01T17:51Z, offline over existing probes, bin/s5panel.py; same rows, no new calls):
+          score an answer with several independently generated rubrics and take the MAX (a point counts when any setter's
+          rubric credits it).  literary (795 real-key rows; l2 l5 l6 l7 l9): single 75.2-77.1 %, max of 2 80.2, of 3 81.4,
+          of 5 82.3 %; full >= T-1 82.4 % (single 63-66); per variant full 82 / drop1 80 / alt 76 / only1 91 %, bias -0.80 /
+          -0.13 / +0.27 / +0.28 (weak answers slightly over-credited).  Median of 5: 78.2.  poetry (288 rows; 7 rubrics
+          r6-r12, single 60-74 %): max of 3 76.3 mean (best 80.6), max of 7 78.5 %.  Unlike the rejected +1 shift (owner
+          07:47Z) this adds no constant: when all rubrics agree nothing changes, and the gain comes from rubrics that read
+          the passage differently -- the "many valid rubrics" effect the owner asked about at 08:57Z.  Cost: k rubric
+          generations + k gradings per answer.  Candidate production setter for literary: 3-rubric max panel (~81 %, >= 80
+          bar); awaiting owner approval since it raises weak answers by ~0.3 point.
 
         :done_0545: bin/splitstats.py -> data/grader/splits.json (5 Chinese profiles; derived non-half-point splits such as
           1.33x3 dropped, printed splits weighted 2).  S.2 in rubricgen: the top-3 official splits for the total go into the
