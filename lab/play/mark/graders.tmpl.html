@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><title>评分器状态（计划 23）</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;max-width:1100px;margin:24px auto;padding:0 12px;color:#222}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #ccc;padding:6px 8px;text-align:center}
+th{background:#f3f3f3}td:first-child{text-align:left}tr.ok td{background:#eaf7ea}tr.mid td{background:#fff7e0}tr.q td{color:#888}
+.note{font-size:13px;color:#555;line-height:1.6}
+</style></head><body>
+<h1>评分器状态（计划 23）</h1>
+<p class="note">更新时间 {{TIME}}。一行一种题型。</p>
+<ul class="note">
+<li>阅卷器：用官方评分细则打分，误差在 1 分以内的比例</li>
+<li>出卷器：用模型自己生成的细则打分（单份）</li>
+<li>细则组：几份细则取最高分，括号里是细则份数</li>
+<li>达标线（1 月 1 日定）：阅卷器 ≥ 90%，出卷器 ≥ 80%</li>
+<li>真实题和模拟题一律用官方细则打分；模型细则只用于没有官方答案的新题</li>
+</ul>
+<table>
+<tr><th>题型</th><th>北京题数</th><th>有官方答案</th><th>官方细则</th><th>阅卷器</th><th>出卷器（单份）</th><th>细则组</th><th>状态</th><th>计划</th></tr>
+{{ROWS}}
+</table>
+<p class="note">测试方法：每道有官方答案的题，构造满分答案和缺一点、隔点、只答一点等分数已知的作答，看评分器给分与已知分数是否相差不超过 1 分。没有真实官方答案（只写“略”或“言之成理即可”）的题不参加测试。默写和语法填空用规范化后的精确匹配：繁简体、标点和空格不影响得分，错别字算错。</p>
+</body></html>

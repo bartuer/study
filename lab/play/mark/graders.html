@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><title>评分器状态（计划 23）</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;max-width:1100px;margin:24px auto;padding:0 12px;color:#222}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #ccc;padding:6px 8px;text-align:center}
+th{background:#f3f3f3}td:first-child{text-align:left}tr.ok td{background:#eaf7ea}tr.mid td{background:#fff7e0}tr.q td{color:#888}
+.note{font-size:13px;color:#555;line-height:1.6}
+</style></head><body>
+<h1>评分器状态（计划 23）</h1>
+<p class="note">更新时间 2027-01-01 22:10Z。一行一种题型。</p>
+<ul class="note">
+<li>阅卷器：用官方评分细则打分，误差在 1 分以内的比例</li>
+<li>出卷器：用模型自己生成的细则打分（单份）</li>
+<li>细则组：几份细则取最高分，括号里是细则份数</li>
+<li>达标线（1 月 1 日定）：阅卷器 ≥ 90%，出卷器 ≥ 80%</li>
+<li>真实题和模拟题一律用官方细则打分；模型细则只用于没有官方答案的新题</li>
+</ul>
+<table>
+<tr><th>题型</th><th>北京题数</th><th>有官方答案</th><th>官方细则</th><th>阅卷器</th><th>出卷器（单份）</th><th>细则组</th><th>状态</th><th>计划</th></tr>
+<tr class='mid'><td>语文 古诗阅读</td><td>86</td><td>79</td><td>79</td><td>96.5%</td><td>72.6%–74.0%</td><td>81.9%（3）</td><td>细则组达标（待您批准）</td><td>21 A-D</td></tr>
+<tr class='ok'><td>语文 文言文阅读</td><td>168</td><td>154</td><td>137</td><td>95.3%</td><td>82.1%–82.1%</td><td>82.1%（1）</td><td>达标（单份细则）</td><td>21 E.2</td></tr>
+<tr class='mid'><td>语文 文学类阅读</td><td>345</td><td>325</td><td>223</td><td>95.7%</td><td>76.1%–77.1%</td><td>81.5%（3）</td><td>细则组达标（待您批准）</td><td>23 B.1</td></tr>
+<tr class='mid'><td>语文 信息类阅读</td><td>139</td><td>133</td><td>99</td><td>95.3%</td><td>75.3%–78.8%</td><td>82.7%（3）</td><td>细则组达标（待您批准）</td><td>23 B.2</td></tr>
+<tr class='mid'><td>语文 语言运用</td><td>61</td><td>57</td><td>30</td><td>88.7%</td><td>82.1%–84.9%</td><td>85.8%（3）</td><td>未达标</td><td>23 B.3</td></tr>
+<tr class='q'><td>语文 微写作</td><td>180</td><td>153</td><td>0</td><td>-</td><td>-</td><td>-</td><td>排队</td><td>23 C.1</td></tr>
+<tr class='q'><td>语文 大作文</td><td>143</td><td>114</td><td>0</td><td>-</td><td>-</td><td>-</td><td>排队</td><td>23 C.2</td></tr>
+<tr class='q'><td>英语 写作</td><td>258</td><td>236</td><td>0</td><td>-</td><td>-</td><td>-</td><td>排队</td><td>23 C.3</td></tr>
+<tr class='q'><td>英语 阅读表达</td><td>134</td><td>121</td><td>0</td><td>-</td><td>-</td><td>-</td><td>排队</td><td>23 C.4</td></tr>
+<tr class='q'><td>数学 解答题</td><td>1120</td><td>886</td><td>0</td><td>-</td><td>-</td><td>-</td><td>排队</td><td>23 D (8 module profiles)</td></tr>
+<tr class='q'><td>物理 解答题</td><td>898</td><td>890</td><td>0</td><td>-</td><td>-</td><td>-</td><td>排队</td><td>23 E.1 (7 module profiles)</td></tr>
+<tr class='q'><td>化学 解答题</td><td>1617</td><td>1518</td><td>0</td><td>-</td><td>-</td><td>-</td><td>排队</td><td>23 E.2 (7 module profiles)</td></tr>
+<tr class='q'><td>生物 解答题</td><td>1492</td><td>1354</td><td>0</td><td>-</td><td>-</td><td>-</td><td>排队</td><td>23 E.3 (7 module profiles)</td></tr>
+<tr class='ok'><td>语文 默写</td><td>319</td><td>304</td><td>0</td><td>-</td><td>-</td><td>100.0%</td><td>精确匹配 已达标</td><td>23 F.1</td></tr>
+<tr class='ok'><td>英语 语法填空</td><td>910</td><td>859</td><td>0</td><td>-</td><td>-</td><td>100.0%</td><td>精确匹配 已达标</td><td>23 F.1</td></tr>
+</table>
+<p class="note">测试方法：每道有官方答案的题，构造满分答案和缺一点、隔点、只答一点等分数已知的作答，看评分器给分与已知分数是否相差不超过 1 分。没有真实官方答案（只写“略”或“言之成理即可”）的题不参加测试。默写和语法填空用规范化后的精确匹配：繁简体、标点和空格不影响得分，错别字算错。</p>
+</body></html>

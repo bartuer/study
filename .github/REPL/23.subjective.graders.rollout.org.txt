@@ -451,9 +451,20 @@
   :test_tool: as Phase B.
 
 * TODO Phase F -- exact-match types + status page
-  - [ ] F.1 dictation and grammar fill: normalised match + accepted variants (traditional/simplified, punctuation,
+  - [X] F.1 dictation and grammar fill: normalised match + accepted variants (traditional/simplified, punctuation,
         homophone errors = wrong) -- 2 profiles.
-  - [ ] F.2 lab/play/mark/graders.html (G4).
+  - [X] F.2 lab/play/mark/graders.html (G4).
+        :done_2215: (cj11) F.1 bin/exactgrade.py -- dictation: official key cut into blocks (circled numbers, "○N", lines)
+          and clauses, "or:" / "/" alternatives, traditional -> simplified (data/grader/t2s.json, OpenCC TSCharacters),
+          punctuation / spaces / numbering ignored, any wrong character = clause wrong, score = total x right / clauses
+          floored to 0.5; keys that are only an example of an open choice flagged open (5 / 304).  grammar fill: case,
+          apostrophes, spaces, outer punctuation normalised; "/" "or" alternatives; all-or-nothing.  Probe (known-score
+          variants: key, traditional, no punctuation, spaced + numbered, one typo, one clause dropped, empty; fill: case,
+          spaces, curly quote, wrong form, empty): dictation 2023 rows 100.0 %, grammar fill 5154 rows 100.0 %
+          (data/grader/exact.probe.json).  bin/grade.py routes exact profiles to it; status shows exact-ok.
+          F.2 bin/graders_page.py -> lab/play/mark/graders.html (+ .pdf): one row per profile, marker (official rubric),
+          setter single rubric, rubric panel (data/grader/panels.json, max of k), state vs the 90 / 80 bar; Chinese labels
+          in lab/play/mark/graders.names.json + graders.tmpl.html.  Panel rows say "awaiting owner approval".
 
 * References
   - plan 21 (poetry grader, E.1-E.4), docs/architecture.md, fix.archive/107 (system count), fix.archive/108

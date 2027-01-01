@@ -1,0 +1,14 @@
+{
+ "dictation": {
+  "items": 304,
+  "open": 5,
+  "exact": 1.0,
+  "full": 1.0
+ },
+ "grammar-fill": {
+  "items": 859,
+  "open": 0,
+  "exact": 1.0,
+  "full": 1.0
+ }
+}

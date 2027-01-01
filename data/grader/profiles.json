@@ -173,7 +173,11 @@
     "blank"
    ],
    "exact": true,
-   "plan": "23 F.1"
+   "plan": "23 F.1",
+   "grader": {
+    "tool": "bin/exactgrade.py",
+    "probe": "data/grader/exact.probe.json"
+   }
   },
   "grammar-fill": {
    "subject": "english",
@@ -182,7 +186,11 @@
     "blank"
    ],
    "exact": true,
-   "plan": "23 F.1"
+   "plan": "23 F.1",
+   "grader": {
+    "tool": "bin/exactgrade.py",
+    "probe": "data/grader/exact.probe.json"
+   }
   }
  }
 }

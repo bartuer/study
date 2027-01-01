@@ -98,7 +98,9 @@ def status():
             gold = sum(1 for l in g.open(encoding="utf-8") if l.strip() and '"error"' not in l) if g.exists() else 0
         pr = probe_numbers(n)
         if p.get("exact"):
-            state = "exact"
+            ex = _exact_probe().get(n)   # plan 23 F.1: bin/exactgrade.py probe -> data/grader/exact.probe.json
+            pr = (0, ex["exact"], ex["full"]) if ex else None
+            state = "exact-ok" if ex and ex["exact"] >= 0.99 and ex["full"] >= 0.99 else "exact"
         elif pr and pr[1] >= rule["probe_within1"] and pr[2] >= rule["full_answer_within1"]:
             state = "READY"; ready += 1
         elif pr:
@@ -110,6 +112,11 @@ def status():
     print(f"READY {ready} / {sum(not p.get('exact') for p in P.values())} rubric profiles")
 
 
+def _exact_probe():
+    f = ROOT / "data/grader/exact.probe.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
 def grade_one(item_id, answer, rubric=None):
     subj = item_id.split(".", 1)[0]
     it = next((i for i in items(subj) if i["id"] == item_id), None)
@@ -117,6 +124,13 @@ def grade_one(item_id, answer, rubric=None):
         sys.exit(f"no item {item_id}")
     name = profile_of(it)
     p = P.get(name or "", {})
+    if p.get("exact"):   # plan 23 F.1: dictation / grammar fill are graded by normalised exact match
+        sys.path.insert(0, str(ROOT / "bin"))
+        import exactgrade as EG  # noqa: E402
+        out = EG.grade_dictation(it, answer) if name == "dictation" else EG.grade_fill(it, answer)
+        out.update({"profile": name, "provisional": False})
+        print(json.dumps(out, ensure_ascii=False, indent=1))
+        return
     if not p.get("grader"):
         sys.exit(f"{item_id}: profile {name} has no grader yet ({p.get('plan', 'not in data/grader/profiles.json')})")
     sys.argv = [sys.argv[0], f"--profile={name}"]   # the core reads the profile at import
