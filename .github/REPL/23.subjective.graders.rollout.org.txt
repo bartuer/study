@@ -188,6 +188,12 @@
           mean error 4.4, bias -3.1 -- the grader is too strict at the top (48 -> 42, 45 -> 33-39).  NOT READY.  Next: anchors
           from the same prompt AND adjacent sub-bands (e.g. class 1 upper/middle/lower all shown), and a second model family
           (gpt-6.1-sol) averaged with opus, as the Beijing double-marking does.
+        :pilot_essay2_0340: all other same-prompt benchmark essays as anchors (every sub-band, leave-one-out) + double marking:
+          opus within 3 points 10/19, mean error 4.3, bias -2.9 (argumentative 6/9, -2.1; narrative 4/10, -3.7); gpt-6.1-sol
+          8/18, -2.2; average of the two 8/18, -2.6 (double marking does not help: both err the same way, too strict on
+          narratives and on class-1 essays).  Conclusion: a point-exact essay grader is not reachable on 19 labelled essays;
+          ship the essay profile as a BAND grader (class + sub-band, with the nearest benchmark quoted) and report the score
+          as a range, until more labelled scripts (other districts' benchmark essays) arrive.
   - [ ] C.1 Chinese micro-writing (180 / 153): content / structure / language bands from the official marking notes.
   - [ ] C.2 Chinese essay (143 / 114): the Beijing band descriptors (class 1 .. class 4) + the marking notes per prompt; probe =
         official model essays and their stated grades where printed.
