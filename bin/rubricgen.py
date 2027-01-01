@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rubricgold as G  # noqa: E402
 
 ROOT = G.ROOT
+CAP = False  # --cap: plan 23 S.4 point-count cap (stem cue, else the official split table)
 HABITS = False  # --habits: add the official-answer habits checklist (data/grader/rubric.zh.json gen_habits)
 
 
@@ -60,6 +61,19 @@ def _top_splits(total, k=3):
     return [x[0] for x in t[:k]] if sum(n for _, n in t) >= 3 else []
 
 
+_CN = {"两": 2, "二": 2, "三": 3, "四": 4, "五": 5}
+
+
+def _cap(stem, total):
+    """plan 23 S.4: max rubric points -- a counted cue in the stem (e.g. "two points" / "three aspects"), else the largest point count
+    among the official top splits for this total; None when neither is known"""
+    m = re.search(r"([两二三四五])(?:点|个方面|个角度|个层面|方面|处|条)", stem or "")
+    if m:
+        return _CN[m.group(1)]
+    top = _top_splits(total)
+    return max(len(s.split("+")) for s in top) if top else None
+
+
 def gen(r, ps, total, shot=""):
     poem = (ps.get(r.get("passage")) or {}).get("text", "")
     p = G.PROMPT[G.PROMPT_GEN].replace("{total}", f"{total:g}").replace("{poem}", poem).replace("{stem}", r["stem"]) \
@@ -81,6 +95,12 @@ def gen(r, ps, total, shot=""):
             s = sum(x["pts"] for x in rb["points"])
             top = _top_splits(total)
             got = "+".join(f"{x['pts']:g}" for x in sorted(rb["points"], key=lambda q: -q["pts"]))
+            cap = _cap(r["stem"], total) if CAP else None
+            if abs(s - total) < 1e-6 and cap and len(rb["points"]) > cap and not _tried.get(("cap", r["id"])):
+                _tried[("cap", r["id"])] = True   # plan 23 S.4: more points than the stem / official splits allow -> one regeneration
+                err = f"{len(rb['points'])} points > cap {cap}"
+                p += f"\n\n你拆了 {len(rb['points'])} 个得分点，但本题最多 {cap} 个得分点（题干要求或北京官方常见拆法）。请合并或删去题干没有要求的要点，保证官方参考答案能得满分，重新输出。"
+                continue
             if abs(s - total) < 1e-6 and (not top or got in top or _tried.get(r["id"])):
                 return rb
             if abs(s - total) < 1e-6:   # plan 23 S.2: split outside the official top-3 for this total -> one regeneration
@@ -101,10 +121,12 @@ def main():
     ap.add_argument("--profile", default="poetry", help="read by rubricgold at import (poetry | classical)")
     ap.add_argument("--shots", type=int, default=0, help="leave-one-out gold few-shot per item (0 = none)")
     ap.add_argument("--habits", action="store_true")
+    ap.add_argument("--cap", action="store_true", help="plan 23 S.4 point-count cap")
     ap.add_argument("--theme", type=int, default=0, help="leave-one-out official exemplars by poem similarity")
     a = ap.parse_args()
-    global HABITS
+    global HABITS, CAP
     HABITS = a.habits
+    CAP = a.cap
     out = G.OUT.parent / f"gen.{a.tag}.jsonl"   # --profile=classical -> kb/chinese/rubrics/classical/
     gold = {json.loads(l)["item"]: json.loads(l) for l in G.OUT.open(encoding="utf-8") if '"error"' not in l}
     items = {r["id"]: r for r in G.items()}

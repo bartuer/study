@@ -199,6 +199,12 @@
           >= 3) and max point value show no clear effect.  So the strictness is mostly extra points the official answer
           never states; next: cap the generated point count at the official split when known (S.3 stem cues otherwise)
           and drop points the setter cannot tie to a stem demand.
+        - 2027-01-01T09:50Z step 3, literary l5 = l2 recipe + rubricgen --cap (count cue in the stem, else the largest
+          point count among the official top splits for that total; one regeneration when exceeded): within-1 72.2 -> 73.2 %,
+          full >= T-1 58.8 -> 62.0 %, full bias -1.68 -> -1.60; gold-rubric marker 90.9 %.  Generated point count vs the
+          official key barely moved (more 33 -> 37, equal 92 -> 101, fewer 98 -> 85 of 223): the split-table cap is too loose
+          (top splits include long ones), and stems rarely carry a count cue.  Kept as an option, grader stays l2 until a
+          clearer gain.  Next: per point kind, which official points the generated rubric phrases more narrowly.
   - [ ] S.5 Separate the noise (owner 05:42Z, cluster fix.archive/assets/hill_climb_on_logit_en.html two-layer model; room
         study task d4ae24, cj11): on ~100 known-score answers, bias^2 + label + grader + rubric variance (5 regrades, 3
         rubrics per item); the label + grader part is the ceiling.  Addendum 05:58Z: compare 1 grade / same-model 3x median
