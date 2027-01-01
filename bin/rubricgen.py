@@ -7,7 +7,7 @@
 Prompt: data/grader/rubric.zh.json "gen" (book ch.2 three clears + the Beijing split habits).  Output rows follow
 data/grader/rubric.schema.json with src "generated" and an extra "answer" written by the model.
 """
-import argparse, json, re, sys, time
+import argparse, os, json, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -80,7 +80,7 @@ def selfcheck(r, ps, total, rb, p):
     rubric; below total - 1 -> one regeneration told which points got 0"""
     import poemgrade as PG
     poem = (ps.get(r.get("passage")) or {}).get("text", "")
-    ref = G.chat(G.PROMPT["ref_answer"].replace("{poem}", poem).replace("{total}", f"{total:g}").replace("{stem}", r["stem"])).strip()
+    ref = G.chat(G.PROMPT["ref_answer"].replace("{poem}", poem).replace("{total}", f"{total:g}").replace("{stem}", r["stem"]), os.environ.get("REF_MODEL")).strip()   # REF_MODEL: a second model writes it, independent of the setter's angles
     g = PG.grade(r, rb, ref)
     if "error" in g or g["score"] >= total - 1:
         rb["selfcheck"] = g.get("score")

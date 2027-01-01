@@ -28,8 +28,8 @@ MARK = re.compile(r"[（(]\s*(\d+(?:\.\d+)?)\s*分\s*[)）]")
 INLINE_HINT = "官方答案已逐点标出分值（形如“（1 分）”），必须严格按这些标注拆分，每个标注对应一个得分点，分值不变。"
 
 
-def chat(p):
-    body = json.dumps({"model": os.environ.get("RUBRIC_MODEL", "gpt-6.1-sol"), "messages": [{"role": "user", "content": p}],
+def chat(p, model=None):
+    body = json.dumps({"model": model or os.environ.get("RUBRIC_MODEL", "gpt-6.1-sol"), "messages": [{"role": "user", "content": p}],
                        "max_tokens": 8000, "temperature": 0}).encode()
     req = urllib.request.Request(LSERVER, body, {"Authorization": "Bearer x", "Content-Type": "application/json"})
     return json.load(urllib.request.urlopen(req, timeout=900))["choices"][0]["message"]["content"] or ""

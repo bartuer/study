@@ -219,6 +219,13 @@
           >= T-1 59.3 %; on the 31 revised items 59.5 (l2) -> 68.1 % (l6), full 41.4 -> 58.6 %.  Neutral overall; grader
           stays l2.  A self-check needs an answer written independently of the setter's angles (a second model, or
           the official-style habits list), or a check of each point against the stem demand.
+        - 2027-01-01T13:24Z step 5, literary l7 = l6 with the reference answer written by a second model (REF_MODEL
+          gpt-6.1-sol, setter opus): the check fired on 15 / 223 items; all rows 71.7 %, full 61.6 %.  rubricprobe now
+          skips no-key items (61446713).  On the 795 rows with a real key: l2 76.1 / full 62.8, l5 (cap) 77.1 / 66.3,
+          l6 (own self-check) 75.2 / 63.3, l7 (gpt self-check) 75.6 / 65.8; marker 95.7-96.0.  All four within ~2 points
+          = run-to-run noise; none of cap / self-check moves the added-point defect.  Grader stays l2.  The answer-based
+          self-check is exhausted: both models accept the setter's extra angles.  Next lever: per point, ask whether the
+          stem demands it (a point-level prune against the stem, prompt "prune" adapted), measured on the 82 strict items.
         study task d4ae24, cj11): on ~100 known-score answers, bias^2 + label + grader + rubric variance (5 regrades, 3
         rubrics per item); the label + grader part is the ceiling.  Addendum 05:58Z: compare 1 grade / same-model 3x median
         / 2-model double marking + third grade above a threshold (closest pair mean) -- within-1 gain and call cost.
