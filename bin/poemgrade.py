@@ -19,6 +19,13 @@ R = G.OUT.parent   # rubricgold reads --profile=<poetry|classical> from argv
 OUTLINE = re.compile(r"^\s*[【\[]?(评分)?要点[】\]:：]|答出.{0,12}(给|得)\d|^\s*(评分|阅卷)(参考|标准|说明)")
 
 
+def no_key(ans):
+    """plan 23 S.4: the official answer is empty / 'omitted' / 'any reasonable answer' -> no known full-marks answer, the
+    probe's variant scores would be fake (literary 17/216 items); skipped like outlines"""
+    a = re.sub(r"\s|\$|\\textcircled\{\d\}", "", ans or "")
+    return len(a) < 15 or a.startswith("略") or "言之成理" in a[:30]
+
+
 def is_outline(ans):
     """the official 'answer' is a marking outline (points to cover), not a model answer -> not a full-marks check"""
     return bool(OUTLINE.search(ans)) and len(ans) < 120

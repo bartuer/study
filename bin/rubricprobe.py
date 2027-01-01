@@ -29,7 +29,7 @@ def main():
     a = ap.parse_args()
     items = {r["id"]: r for r in G.items()}
     gold, gen = P.rubrics("gold"), P.rubrics(a.gen)
-    jobs = [(k, v, ans, true) for k in sorted(gold) if k in gen and "error" not in gen[k] and not P.is_outline(items[k]["answer"])
+    jobs = [(k, v, ans, true) for k in sorted(gold) if k in gen and "error" not in gen[k] and not P.is_outline(items[k]["answer"]) and not P.no_key(items[k]["answer"])
             for v, ans, true in variants(gold[k])]
 
     def one(j):
