@@ -41,6 +41,31 @@
         state and numbers, refreshed by each row's done post.
     :test_tool: page HTTP 200 via the lab tunnel, rows == profiles in data/grader.
 
+* Structure -- the simulated exam-setting group (owner Feishu 2027-01-01T06:05Z)
+  :USER_VERBATIM_2027-01-01T06:05Z: (Feishu group om_x100b7c405126c4a0b28b9d703c5d8cb, translated from Chinese) "For
+    simulating the exam-setting group we follow the book and split it into three parts: mapping the syllabus points,
+    setting the paper, and marking.  Mapping the syllabus points is not much of a problem, since we have the syllabus,
+    the past papers, the knowledge points and the item types.  Marking has a precision problem, which looks acceptable;
+    we are in fact close to the ceiling.  Objective items are of course no problem at all.  But setting still needs to
+    improve; our current target is 80 % precision."
+  :USER_VERBATIM_2027-01-01T06:06Z: (Feishu group om_x100b7c406a60e4acb18677b5df70f00, translated from Chinese) "Write the
+    structure above into the plan, then update the plan in the direction of raising the precision of the setter and the
+    marker: subjective items first, especially Chinese and English, and steadily build the bank for every item type."
+  | part | what it simulates | this plan's measure | state 2027-01-01T06:05Z |
+  |---|---|---|---|
+  | 1 mapping | syllabus points, knowledge ids, item types | G3 (knowledge + method id on every rubric point) | inputs in the bank (syllabus, past papers, knowledge points, types); not a bottleneck |
+  | 2 setting (rubric setter) | writing the marking rubric for an item | generated-rubric probe, within 1 point | classical 81.6, language use 80.9 (>= 80); informational 75.6, literary 72.2, poetry 74.0 (< 80); essay band-only |
+  | 3 marking (grader) | applying a rubric to an answer | gold-rubric probe, within 1 point | 87.0-94.5 % near the ceiling; objective items exact |
+  Decoupled targets (owner 2027-01-01T05:55Z-06:02Z):
+  - Marker: maximise precision toward the noise ceiling; panel grading (several graders, outlier removal, closest-pair
+    mean, as the Beijing double marking + third marker) is the method -- S.5 measures the ceiling and the gain.
+  - Setter: target 80 % within 1 point.  Short items (2-3 points): bias ~0 and the official answer scores full.  Long
+    items (5-6 points): stricter than the markers is allowed, but the bias must be stable per point kind and reported,
+    and the official answer still scores >= full - 1 -- S.4.
+  - Item writing itself (choosing material, asking, splitting the points) is a later layer of part 2; not measured yet.
+  Order of work (owner 06:06Z): subjective items first, Chinese then English (Phases B, S, C), then math and sciences (D, E);
+  every item type keeps its bank rows growing (Beijing first) while its grader is built.
+
 * Context -- measured 2026-12-31T04:10Z (hskb origin after plan 22: Chaoyang/Dongcheng complete)
 ** Beijing non-choice items per profile (bjgk + hd + xc + cy + dc), official answers in brackets
    | subject | profile (section / module)                          | items | official | state            |
@@ -123,6 +148,17 @@
   - [ ] S.3 Split chosen from the stem: cues (asked aspects counted in the stem, question type: role / technique / character
         / meaning / inquiry) -> the official split those cues get in the gold rubrics; generator told the cue-matched split.
         :test_tool: same-split-as-gold share up from 49 % (l4) and the literary probe above l2 72.2 %.
+  - [ ] S.4 Fit the per-point score distribution (owner 05:38Z "a simple statistical model; simulate the score
+        distribution of the rubric points"; room study task fff9a6, cj11): on the known-score probes, the award rate of each
+        rubric point under gold vs generated rubrics, grouped by point kind and by item total; loosen the under-awarded kinds
+        in rubricgen or calibrate per kind at grading time.  Targets as amended 05:53Z/06:02Z: short items bias ~0 and the
+        official answer full; long items strict allowed but stable and reported, official answer >= full - 1.
+        :test_tool: S.4 table per profile x point kind x total: gold vs generated award rate, student score rate, bias.
+  - [ ] S.5 Separate the noise (owner 05:42Z, cluster fix.archive/assets/hill_climb_on_logit_en.html two-layer model; room
+        study task d4ae24, cj11): on ~100 known-score answers, bias^2 + label + grader + rubric variance (5 regrades, 3
+        rubrics per item); the label + grader part is the ceiling.  Addendum 05:58Z: compare 1 grade / same-model 3x median
+        / 2-model double marking + third grade above a threshold (closest pair mean) -- within-1 gain and call cost.
+        :test_tool: S.5 table per profile: bias, sigma2_label, sigma2_grader, sigma2_rubric, implied ceiling; panel arms.
 
         :done_0545: bin/splitstats.py -> data/grader/splits.json (5 Chinese profiles; derived non-half-point splits such as
           1.33x3 dropped, printed splits weighted 2).  S.2 in rubricgen: the top-3 official splits for the total go into the
