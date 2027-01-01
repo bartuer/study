@@ -163,6 +163,13 @@
           habit).  Probe (381 answers, grade_alt): gold 93.4 %; i1 75.6 % within 1, bias -0.68; full official answer 62.5 %.
           Kept as the informational grader rubric; NOT READY (< 80 %), closest of the open-angle profiles.
 
+        :round_u1_0140: (cj11_yiqine_6) B.3 language-use profile (gold_/gen_language-use: 1 point per edit; completion / imitation
+          = content + pattern + fluency; compression = key points + length; reason = judgement + reason).  Gold: 57 official
+          Beijing items -> 30 valid (73 points) + 27 excluded (no per-question marks).  u1 = the i1 recipe.  Probe (115 answers):
+          gold 87.0 %; u1 80.9 % within 1 (meets the probe bar), full official answer 76.7 % (below 80 %) -> NOT READY by the
+          G2 rule, closest of all profiles; small set (30 items) -- add Chaoyang/Dongcheng marks or the essay-paper scores to
+          widen it before calling it ready.
+
 * TODO Phase C -- writing profiles (band rubrics, not keywords)
   - [ ] C.1 Chinese micro-writing (180 / 153): content / structure / language bands from the official marking notes.
   - [ ] C.2 Chinese essay (143 / 114): the Beijing band descriptors (class 1 .. class 4) + the marking notes per prompt; probe =

@@ -89,7 +89,18 @@
    "types": [
     "open"
    ],
-   "plan": "23 B.3"
+   "plan": "23 B.3",
+   "dir": "kb/chinese/rubrics/language-use",
+   "gold": "gold.jsonl",
+   "prompts": {
+    "gold": "gold_language-use",
+    "gen": "gen_language-use"
+   },
+   "grader": {
+    "rubric": "u1",
+    "grade_prompt": "grade_alt"
+   },
+   "probe": "probe.u1.jsonl"
   },
   "micro-writing": {
    "subject": "chinese",
