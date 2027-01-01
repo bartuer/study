@@ -255,6 +255,9 @@
           the passage differently -- the "many valid rubrics" effect the owner asked about at 08:57Z.  Cost: k rubric
           generations + k gradings per answer.  Candidate production setter for literary: 3-rubric max panel (~81 %, >= 80
           bar); awaiting owner approval since it raises weak answers by ~0.3 point.
+          informational replication (new rubrics i2 = --cap, i3 = --cue 3, both generated for this test; 364 real-key
+          rows): single i1 77.2 / i2 75.3 / i3 78.8 %, max of 2 81.5 (81.0-81.9), max of 3 82.7 %; full >= T-1 76.9 %
+          (single 59-65); only1 bias +0.01 (no over-credit here).  Median of 3: 79.1.  The panel gain holds out of sample.
 
         :done_0545: bin/splitstats.py -> data/grader/splits.json (5 Chinese profiles; derived non-half-point splits such as
           1.33x3 dropped, printed splits weighted 2).  S.2 in rubricgen: the top-3 official splits for the total go into the
