@@ -1,0 +1,68 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 24 syllabus.coverage.gap
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey the rules defined in this project's per-repo
+  instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  This plan does not restate any rule.
+
+* Execution environment
+  This plan runs on a multi-machine environment described in:
+
+    - ${FLEET_HOME:-$HOME/.fleet}/cluster.md
+
+  Read it before executing.  Bank kb/ (hskb); lab on c16wsl; chat through room =study=.
+
+* Owner request
+  :USER_VERBATIM_2027-01-01T06:11Z: (Feishu group om_x100b7c407813d8b4b1819bb9cae0beb, translated from Chinese) "But we
+    can count how well the real papers and the mock papers of every year, added up, cover the syllabus.  Pay special
+    attention to the parts the syllabus mentions, even demands at a high level, but which recent real papers cover
+    little.  Because each district's mock papers generally chase the real papers, this hole in the distribution cannot be
+    filled by reading more mocks; it has to be counted as a whole.  Record 'this problem, not how to solve it' as a plan,
+    perhaps number 24."
+  Context: plan 23 structure (owner 06:05Z-06:08Z): the exam-setting group = mapping the syllabus points / setting /
+  marking.  Writing new items is out of scope (the setters prepare several papers so no one can guess them).  This plan
+  is about part 1, mapping: where the syllabus asks for something that the papers we train on under-sample.
+
+* The problem (recorded as asked: the problem, not its solution)
+  1. The bank's distribution over syllabus points is the distribution of past papers, not of the syllabus.  A point the
+     syllabus requires at a high level ("master" / "apply") that recent real papers (bjgk) rarely test is rare in the bank
+     too, so practice and the graders built from the bank under-serve it.
+  2. District mock papers (Haidian, Xicheng, Chaoyang, Dongcheng) follow the real papers, so they copy the same gaps.
+     Adding more mocks raises the count of already-covered points, not of the missing ones.  The gap is therefore
+     visible only when real + mock papers of all years are counted TOGETHER against the syllabus, not paper by paper.
+  3. A real paper can test a long-dormant syllabus point in any year; a student or a grader trained only on the recent
+     distribution meets it unprepared.
+
+* What exists to measure it (inputs, not a method)
+  - Syllabus tables: hskb <subject>/knowledge.jsonl (math 140, physics 167, chemistry 96, biology 148, Chinese 103,
+    English 80 rows), each row with =exam_level= (know / understand / master / apply, from the curriculum standard
+    2017/2020 + the gaokao evaluation system) and a =weight= from 10-year Beijing real papers.
+  - Items: hskb <subject>/items/<source>.jsonl carry =knowledge= ids, =source= (bjgk-YYYY, hd/xc/cy/dc-qm/ym/em-YYYY)
+    and =year=.
+  - Known limits: 37 of 140 math rows have no =exam_level=; Chinese / English syllabus rows are item-type skills more than
+    content points; item tagging coverage differs by subject.
+
+* TODO Goal [0/3]
+  - [ ] G1 The gap is measured, per subject: every syllabus point with its exam level and its share of items / points in
+        (a) recent real papers, (b) all real papers, (c) all mocks, (d) real + mocks together, by year.
+        :test_tool: one table per subject, rows == knowledge.jsonl rows; columns as above; reproducible from hskb.
+  - [ ] G2 The gap is named: the list of points with a high syllabus level (master / apply) and a low share in (d),
+        with the threshold stated, and the points where mocks only echo real papers (mock share ~ real share) vs where
+        mocks add coverage.
+        :test_tool: the list per subject, each row citing its counts.
+  - [ ] G3 The owner sees it (status page or report) and decides what, if anything, to do about it.
+        :test_tool: owner's reply recorded here verbatim.
+
+* Not in this plan (by request)
+  How to close the gap (writing items, sourcing other provinces' papers, weighting practice) is deliberately left out
+  until G1-G3 show its size.
+
+* References
+  - Plan 23 structure section (exam-setting group parts), study a5261c56.
+  - hskb schema/knowledge.schema.json; <subject>/knowledge.jsonl; <subject>/items/.
