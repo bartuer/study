@@ -88,6 +88,11 @@
   Order of work (owner 06:06Z): subjective items first, Chinese then English (Phases B, S, C), then math and sciences (D, E);
   every item type keeps its bank rows growing (Beijing first) while its grader is built.
 
+* Per-profile plans 25-33 (owner 2027-01-01T08:18Z)
+  One plan per humanities subjective profile, each with a marker phase (M) and a setter phase (S); this plan stays the
+  umbrella for the core tools and methods.  25 literary, 26 informational, 27 poetry, 28 classical prose, 29 language use,
+  30 micro-writing, 31 essay, 32 English reading open, 33 English writing (.github/REPL/NN.<slug>.grader.org.txt).
+
 * Context -- measured 2026-12-31T04:10Z (hskb origin after plan 22: Chaoyang/Dongcheng complete)
 ** Beijing non-choice items per profile (bjgk + hd + xc + cy + dc), official answers in brackets
    | subject | profile (section / module)                          | items | official | state            |

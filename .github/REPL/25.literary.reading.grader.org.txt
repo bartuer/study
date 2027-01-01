@@ -1,0 +1,66 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 25 literary.reading.grader
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey the rules defined in this project's per-repo
+  instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  This plan does not restate any rule.
+
+* Execution environment
+  This plan runs on a multi-machine environment described in:
+
+    - ${FLEET_HOME:-$HOME/.fleet}/cluster.md
+
+  Read it before executing.  Bank kb/ (hskb); lab on c16wsl; chat through room =study=.
+
+* Owner request
+  :USER_VERBATIM_2027-01-01T08:16Z: (Feishu group om_x100b7c4247e4dca8b31e9205a56ac16, translated from Chinese) "Does each
+    item type need its own setter plan and marker plan?  They can share a number.  Mainly to cover humanities
+    subjective items."
+  :USER_VERBATIM_2027-01-01T08:18Z: (Feishu group om_x100b7c425a26b0acb113e196ad529ed, translated from Chinese) "OK, start
+    building now, and reply with the list of the 9 plan files."
+  Design (c16, agreed): one plan per profile with a marker phase (M) and a setter phase (S) -- both share the gold
+  rubrics, the test items and the known-score answers.  Plan 23 stays the umbrella: the core tools (bin/grade.py,
+  rubricgold, rubricgen, splitstats, the S.4 / S.5 methods) live there; this plan holds only this profile's data,
+  rounds and bar.
+
+* TODO Goal [0/3]
+  Profile: Chinese literary reading open (fiction / prose / drama) (=data/grader/profiles.json= row =literary=; plan 23 B.1).
+  Bar (owner 2027-01-01T08:06Z, plan 23): marker >= 90 % AND setter >= 80 % within 1 point on the Beijing known-score
+  probe; then the profile trains the student (plan 19 pilot).  Production grades keyed items by the official rubric
+  (owner 07:51Z); no score offsets of any kind (owner 07:47Z).
+  - [ ] G1 Marker (gold rubric) >= 90 % within 1 point.
+  - [ ] G2 Setter (generated rubric) >= 80 % within 1 point; official full answer >= full - 1 on >= 80 % of items.
+  - [ ] G3 Numbers in plan 23's status table and =bin/grade.py status= reads them (not zeros).
+
+* Context -- measured 2027-01-01T08:00Z
+  | items (Beijing / official) | marker (gold) | setter (generated) | official full >= T-1 | setter bias |
+  |---|---|---|---|---|
+  | 347 / 327 | 90.6 % (853 answers) | 72.2 % (l2; l4 67.6 % reverted) | 58.8 % | -0.83 |
+  Next lever: setter: cap points at the official split + stem cues (S.3); drop points not tied to a stem demand (S.4 step 2: more points than official -> full answer passes 32 %).
+
+* TODO Phase M -- marker (apply the official rubric)
+  - [ ] M.1 Known-score probe on the Beijing set with the gold rubrics; report within 1 point, bias, per point kind.
+        :test_tool: probe table (answers, within-1 %, bias) >= 90 %.
+  - [ ] M.2 If below 90 %: find the point kinds where the marker disagrees with the known score (NMKDGA in
+        docs/architecture.md 6.2), fix the grader prompt / profile rule, re-probe; panel grading (plan 23 S.5) if the
+        single grader is at its noise floor.
+
+* TODO Phase S -- setter (write the rubric from stem + text)
+  :after: M
+  - [ ] S.1 Generated-rubric round with the point cap at the official split (plan 23 splits.json / S.3 stem cues).
+        :test_tool: setter probe within 1 point >= 80 %; official full answer >= full - 1 on >= 80 % of items.
+  - [ ] S.2 Per point kind: the points the generated rubric withholds from the official full answer (plan 23 S.4);
+        fix them in rubricgen for this profile; keep a round only if the probe improves (KEEP rule).
+
+* Rooms
+  Open fan-out task at creation: 20270101T081522Z-2e2365.
+
+* References
+  - plan 23 (umbrella, S.4 / S.5, bar); plan 21 (poetry / classical template); docs/architecture.md L2;
+    fix.archive/109 (strategy: build the ruler, then run it).
