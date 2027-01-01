@@ -62,6 +62,12 @@
   - Setter: target 80 % within 1 point.  Short items (2-3 points): bias ~0 and the official answer scores full.  Long
     items (5-6 points): stricter than the markers is allowed, but the bias must be stable per point kind and reported,
     and the official answer still scores >= full - 1 -- S.4.
+  - Which rubric grades what (owner 07:51Z, settles the "grade real/mock items with the official rubric?" question):
+    :USER_VERBATIM_2027-01-01T07:51Z: (Feishu group om_x100b7c41fec4e0b0b176bbeee5ad1e9, translated from Chinese) "Real
+      Beijing items are of course graded with the official rubric; we only grade with our own subjective-item rubrics while
+      developing the setter and the marker."
+    So in production every item with an official key (real and mock papers) is graded with the gold (official) rubric;
+    generated rubrics are a development instrument only (the setter's probe), used for items without an official key.
   - Item writing itself (choosing material, asking, splitting the points) is OUT OF SCOPE (owner 06:08Z):
     :USER_VERBATIM_2027-01-01T06:08Z: (Feishu group om_x100b7c40657d84a0b4b88cda9a61eef, translated from Chinese) "Let us
       first get the rubric writing right, because writing new items also involves mapping the syllabus points; that is the
