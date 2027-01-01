@@ -346,20 +346,14 @@
     why the point cap (l5 73.2) and the own-answer self-check (l6 71.4) were neutral.  Next lever: per point, widen
     must to the synonyms / paraphrases the official answer uses (check each must group against the official answer
     text, dev only), or grade points by meaning with must as a hint.
-  :step6_1530: (c16, took task 88fad5 after "no worker"; hskb 77d2e633) l8 = l2 with each must group that matches no
-    word of the official answer widened by the official phrase for it (one model call per item, phrases verified as
-    substrings of the official answer; 254 groups on 149 / 223 items; no new points, same pts).  Probe on the 795
-    real-key rows, paired on the same rows:
-    | vs | l8 | other | won | lost | z | full answer l8 / other |
-    |---|---|---|---|---|---|---|
-    | l2 | 78.1 | 76.1 | 32 | 16 | 2.31 | 68.3 / 62.8 |
-    | l5 | 78.1 | 77.1 | 61 | 53 | 0.75 | 68.3 / 66.3 |
-    | l6 | 78.1 | 75.2 | 73 | 50 | 2.07 | 68.3 / 63.3 |
-    The wording lever is real (+2.0 over l2, z 2.31) but small, and l8 READ the official answer, which a new item does
-    not have -- so l8 is a ceiling measurement of this lever, not a deployable setter; the grader stays l2.  Even with
-    official wording the full answer scores within 1 only 68.3 %: the rest is the grader's evidence rule (a point
-    scores only when a quoted fragment is found verbatim in the answer, bin/poemgrade.py grade) applied to long
-    paraphrased answers.  Next lever: measure how many full-answer misses are zeroed by that evidence check.
+  :step6_replication_1530: (c16) task 88fad5 was done by cj11_yiqine_6 at 15:10 (l8 = 80.9 %, hskb 77d2e633, study
+    09b3a47a).  c16 ran an independent widening in parallel (not pushed; one model call per item, added phrases verified
+    as substrings of the official answer, 254 groups on 149 / 223 items): 78.1 % vs l2 76.1 % paired on the same 795
+    real-key rows, won 32 lost 16, z 2.31; full answer 68.3 vs 62.8.  So the wording lever replicates beyond noise with
+    a second method (+2.0 to +4.8).  Caveat for both: the widening READS the official answer, which a new item does not
+    have, so l8 measures the lever's ceiling; a deployable setter needs the same widening without the key.  The full
+    answer still scores within 1 only 68-69 %: next check how many of those misses the grader's verbatim-evidence rule
+    (bin/poemgrade.py grade: a point scores only when its quoted fragment occurs in the answer) zeroes.
 
 * TODO Phase C -- writing profiles (band rubrics, not keywords)
   :design_0150: (cj11_yiqine_6, measured 2027-01-01T01:50Z) writing profiles cannot use the known-score probe as is: the
