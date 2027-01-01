@@ -324,6 +324,13 @@
   items 92-98 % vs marker 99-100 %) -- the many-rubrics effect is small; (2) the gap is one defect: on 34-38 % of items
   the setter adds a point the official answer does not contain; (3) the ceiling is the marker (90-94 %), not 80.
   Lever: the S.4 self-check (the official or a reference answer must score full) on every generated rubric.
+  :where_1300: (c16, measured 2027-01-01T13:0xZ, literary l2 vs gold, hskb chinese/rubrics/literary/{gen.l2,gold,probe.l2})
+    the strictness is NOT extra points: on the 89 strict items the generated rubric has FEWER points than gold (mean
+    -0.53; only 20 / 89 have more).  It is the wording of the must-lists: 194 / 262 generated points (74 %) on strict
+    items name must-words absent from the official full answer, vs 155 / 368 (42 %) on the non-strict items.  This is
+    why the point cap (l5 73.2) and the own-answer self-check (l6 71.4) were neutral.  Next lever: per point, widen
+    must to the synonyms / paraphrases the official answer uses (check each must group against the official answer
+    text, dev only), or grade points by meaning with must as a hint.
 
 * TODO Phase C -- writing profiles (band rubrics, not keywords)
   :design_0150: (cj11_yiqine_6, measured 2027-01-01T01:50Z) writing profiles cannot use the known-score probe as is: the
