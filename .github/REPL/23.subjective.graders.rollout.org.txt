@@ -354,6 +354,17 @@
     have, so l8 measures the lever's ceiling; a deployable setter needs the same widening without the key.  The full
     answer still scores within 1 only 68-69 %: next check how many of those misses the grader's verbatim-evidence rule
     (bin/poemgrade.py grade: a point scores only when its quoted fragment occurs in the answer) zeroes.
+  :evidence_rule_1610: (c16, measured 2027-01-01T16:0xZ; 40 of the 62 l8 full-answer misses, grade_alt, re-graded with
+    the per-point model scores captured before the evidence check) the evidence rule is NOT the cause: it zeroed a
+    point on 1 / 40 items; within 1 is 10 / 40 with or without it.  The model itself under-scores the official full
+    answer: mean 3.27 vs true 5.55 (-2.3).  Its reasons (sampled): a generated point names a DIMENSION the official
+    answer does not cover ("does not point out the plain, colloquial language", "does not state the echo / structural
+    role", "does not name the explanatory technique") -- i.e. the setter splits the item into more analytic angles
+    (content + technique + structure + theme) than the official key scores, and each angle is a separate point the
+    official answer cannot earn.  So after the wording fix, the remaining setter gap is the ANGLE list of each point
+    (what the point asks for), not its words: next lever = build each point's angle from the official split
+    (splits.json per item type: which angles Beijing keys score for this stem cue) instead of the generic analytic
+    checklist.
 
 * TODO Phase C -- writing profiles (band rubrics, not keywords)
   :design_0150: (cj11_yiqine_6, measured 2027-01-01T01:50Z) writing profiles cannot use the known-score probe as is: the
