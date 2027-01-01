@@ -165,6 +165,11 @@
           items: within-1 poetry 74.0 -> 76.0, classical 81.6 -> 85.6, literary 72.2 -> 75.1, informational 75.6 -> 78.5;
           full >= T-1 58-66 -> 79-86 %.  Cost: the +1 over-awards weak answers (only1 within-1 86-97 -> 70-84 %), so it is
           a report-time correction, not a fix; the real fix stays in rubricgen (the points it withholds from a full answer).
+        :USER_VERBATIM_2027-01-01T07:47Z: (Feishu p2p om_x100b7c41ecfadcacb16aa2351025755, translated from Chinese) "We cannot
+          just add 1 point like this; that is a blind fix."
+        :ruling_0749: (c16) the constant +1 long-item shift is REJECTED, also as a report-time correction; no score offset
+          of any kind ships.  S.4 continues only on the cause: which rubric points the generated rubric withholds from a
+          full (official) answer, per point kind, fixed in rubricgen.
         - 2027-01-01T07:40Z step 2 (bin/s4kind.py): on the full official answer (long items) the generated rubric passes
           (>= T-1) by point count vs the official key: more points than official 24/74 = 32 % (poetry 6/13, classical 9/25,
           literary 9/29, informational 0/7); equal 131/210 = 62 %; fewer 111/171 = 65 %.  Keywords per point (<= 1 / 2 /
