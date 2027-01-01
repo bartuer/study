@@ -43,6 +43,19 @@
   |---|---|---|---|---|
   | 57 Beijing items -> 30 gold (27 excluded) | 87.0 % (115 answers) | 80.9 % (u1) | 76.7 % | - |
   Next lever: marker: widen the set (Chaoyang / Dongcheng items with per-question marks) then fix per point kind.
+  :why_marker_87_0930: (c16, measured 2027-01-01T09:3xZ on hskb chinese/rubrics/language-use/probe.u1.jsonl; owner Feishu
+    group om_x100b7c42239c4ca4b367980fdcffe2c asked why the marker is short when marking should be easy) the 15 misses
+    sit on 6 of 30 items, and they are probe-construction defects, not grading errors:
+    - 3 items have no reference answer (dc-qm-2020 q21.2 key "omitted"; hd-ym-2016 q21.2 and hd-ym-2021 q21.2 keys are
+      only "meets the requirements" / "couplet form 1, content 2", translated from Chinese): the probe's "answers" are
+      built from those words, so the grader gives 0 to a text that is not an answer at all -> 9 misses, drop them from
+      the probe (no known-score answer exists).
+    - 2 items mix a 3-point choice with a 2-3 point rewrite (bjgk 2020 q22, bjgk 2025 q20): the grader drops the bare
+      "C" / "A" choice letter -> 5 misses (bias -2.2 to -2.5 on 5-6 point items); the choice part is keyed, so grade it
+      by exact match and send only the rewrite to the grader.
+    - 1 other miss (xc-ym 2025 q20.2 only1: 1 true vs 3 graded).
+    Without the 3 no-key items: 98 / 105 = 93.3 %; also without the 2 mixed items: 96 / 97 = 99.0 %.  M.2 fix = those two
+    probe rules, no grader-prompt change.
 
 * TODO Phase M -- marker (apply the official rubric)
   - [ ] M.1 Known-score probe on the Beijing set with the gold rubrics; report within 1 point, bias, per point kind.
