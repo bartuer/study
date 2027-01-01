@@ -171,6 +171,15 @@
           widen it before calling it ready.
 
 * TODO Phase C -- writing profiles (band rubrics, not keywords)
+  :design_0150: (cj11_yiqine_6, measured 2027-01-01T01:50Z) writing profiles cannot use the known-score probe as is: the
+    official "answer" of a micro-writing / essay item is a model text or "omitted" (translated from Chinese), and only 5 / 153 micro-writing and 8 / 114
+    essay keys carry band descriptors.  What the bank does have: (1) the 2026 Haidian ym marking courseware
+    (hd-ym-2026-pingbiao: micro-writing standard pptx, argument + narrative benchmark essays docx) = the Beijing band
+    rules; (2) owner files with GRADED model essays (hd-ym-2025-essay: 40-48 / 50 with comments; hd-em-2022-essay*: model
+    essays with comments; ~10 scored essays).  So C.1/C.2 = band rubric from (1) (content / structure / language,
+    one class to four class), and the test = (a) the scored essays within 3 points of their printed score, (b) a
+    degradation probe: the benchmark essay, then the same essay with the thesis removed / off-topic / under length, whose
+    band must drop by the rule.  Set is small; Chaoyang/Dongcheng/Xicheng marking notes for the essay would widen it.
   - [ ] C.1 Chinese micro-writing (180 / 153): content / structure / language bands from the official marking notes.
   - [ ] C.2 Chinese essay (143 / 114): the Beijing band descriptors (class 1 .. class 4) + the marking notes per prompt; probe =
         official model essays and their stated grades where printed.
