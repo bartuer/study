@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rubricgold as G  # noqa: E402
 
 ROOT = G.ROOT
+ANGLE = False  # --cue K: plan 23 S.4 step 7 same-cue official shots + the angle / idea-family rule
 SELFCHECK = False  # --selfcheck: plan 23 S.4 an independent reference answer must score >= total - 1
 CAP = False  # --cap: plan 23 S.4 point-count cap (stem cue, else the official split table)
 HABITS = False  # --habits: add the official-answer habits checklist (data/grader/rubric.zh.json gen_habits)
@@ -48,6 +49,30 @@ def theme_shots(r, gold, items, ps, k):
     cand = sorted((i for i in gold if not i.startswith(paper)), key=sim, reverse=True)[:k]
     return "\n".join(f"题目：{items[i]['stem'].strip().splitlines()[0]}\n官方答案：{gold[i]['answer'][:300]}\n得分点："
                      + "；".join(f"{p['text']}（{p['pts']:g} 分）" for p in gold[i]["points"]) for i in cand)
+
+
+CUES = [("function", r"作用|用意|效果"), ("technique", r"手法|技巧|写法|艺术"), ("meaning", r"含义|理解|意思|内涵"),
+        ("feeling", r"情感|感情|心情|态度"), ("reason", r"原因|为什么|为何"), ("character", r"形象|人物|性格"),
+        ("language", r"语言"), ("structure", r"结构|线索|行文"), ("inquiry", r"谈谈|看法|启示|评价|探究")]
+
+
+def stem_cue(stem):
+    """plan 23 S.4 step 7: the question type a stem asks for (first matching cue), 'other' when none"""
+    for n, rx in CUES:
+        if re.search(rx, stem or ""):
+            return n
+    return "other"
+
+
+def cue_shots(r, gold, items, k):
+    """plan 23 S.4 step 7: leave-one-paper-out official rubrics of items with the same stem cue and total, showing the
+    official answer and its scored angles (slot), so the setter copies which angles Beijing keys score"""
+    paper = r["id"].rsplit(".", 1)[0]
+    c, tot = stem_cue(r["stem"]), gold[r["id"]]["total"]
+    cand = [i for i in sorted(gold) if not i.startswith(paper) and i in items and stem_cue(items[i]["stem"]) == c]
+    cand = sorted(cand, key=lambda i: (gold[i]["total"] != tot, i))[:k]
+    return "\n".join(f"题目：{items[i]['stem'].strip().splitlines()[0][:120]}（{gold[i]['total']:g} 分）\n官方答案：{gold[i]['answer'][:260]}\n得分点："
+                     + "；".join(f"[{p['slot']}] {p['text'][:60]}（{p['pts']:g} 分）" for p in gold[i]["points"]) for i in cand)
 
 
 _tried = {}
@@ -111,7 +136,7 @@ def gen(r, ps, total, shot=""):
         p = p[:i] + f"北京官方评分细则中，{total:g} 分题最常见的分值拆法依次是：{'、'.join(top)}（按得分点分值从大到小）。请按其中一种拆分。\n" + p[i:]
     if shot:
         i = p.index("只输出一个 JSON")
-        p = p[:i] + G.PROMPT["gen_shots"].replace("{shots}", shot) + "\n" + p[i:]
+        p = p[:i] + G.PROMPT["gen_shots"].replace("{shots}", shot) + "\n" + (G.PROMPT["gen_angle"] if ANGLE else "") + p[i:]
     err = None
     for _ in range(3):
         try:
@@ -149,10 +174,12 @@ def main():
     ap.add_argument("--shots", type=int, default=0, help="leave-one-out gold few-shot per item (0 = none)")
     ap.add_argument("--habits", action="store_true")
     ap.add_argument("--cap", action="store_true", help="plan 23 S.4 point-count cap")
+    ap.add_argument("--cue", type=int, default=0, help="plan 23 S.4 step 7: K same-cue official shots + angle rule")
     ap.add_argument("--selfcheck", action="store_true", help="plan 23 S.4 reference-answer self-check")
     ap.add_argument("--theme", type=int, default=0, help="leave-one-out official exemplars by poem similarity")
     a = ap.parse_args()
-    global HABITS, CAP, SELFCHECK
+    global HABITS, CAP, SELFCHECK, ANGLE
+    ANGLE = bool(a.cue)
     SELFCHECK = a.selfcheck
     HABITS = a.habits
     CAP = a.cap
@@ -166,7 +193,7 @@ def main():
     ps = passages()
     todo = [k for k in gold if k not in have]
     with ThreadPoolExecutor(6) as ex:
-        for rb in ex.map(lambda k: gen(items[k], ps, gold[k]["total"], theme_shots(items[k], gold, items, ps, a.theme) if a.theme else (shots(items[k], gold, items, a.shots) if a.shots else "")), todo):
+        for rb in ex.map(lambda k: gen(items[k], ps, gold[k]["total"], cue_shots(items[k], gold, items, a.cue) if a.cue else theme_shots(items[k], gold, items, ps, a.theme) if a.theme else (shots(items[k], gold, items, a.shots) if a.shots else "")), todo):
             have[rb["item"]] = rb
             print(rb["item"], rb.get("error", "ok"), flush=True)
     with out.open("w", encoding="utf-8") as f:

@@ -234,6 +234,13 @@
           wording (c16 :where_1300:), not point count.  The rest of the full-answer gap (68.8 %) is points whose idea the
           official answer lacks.  Next (production, no key): make the setter write each must group as an idea family --
           synonyms + the plain textbook phrasing an official answer would use -- and re-probe as l9.
+        - 2027-01-01T16:49Z step 7 (production, no key read), literary l9 = rubricgen --cue 3: 3 leave-one-paper-out
+          official rubrics with the same stem cue (function / technique / meaning / feeling / reason / character /
+          language / structure / inquiry) and total, shown with their scored angles, + the rule "only the angles those keys
+          score; must groups as idea families incl. the plain official phrasing" (gen_angle).  Real-key rows: 76.6 % vs
+          l2 76.1 % paired up 59 / down 55, z 0.37 -- noise; full 64.8 %.  The setter still writes 3.13 points per item
+          (l2 2.92).  For reference l8 (reads the key) vs l2: up 62 / down 24, z 4.1.  So telling the setter about angles
+          and wording does not transfer; the gain needs the item's own key.  Grader stays l2.
         study task d4ae24, cj11): on ~100 known-score answers, bias^2 + label + grader + rubric variance (5 regrades, 3
         rubrics per item); the label + grader part is the ceiling.  Addendum 05:58Z: compare 1 grade / same-model 3x median
         / 2-model double marking + third grade above a threshold (closest pair mean) -- within-1 gain and call cost.
