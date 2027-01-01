@@ -212,7 +212,7 @@
           81.6 -> 82.1 %.  Fix: rubricgold marks such items open=true and the probe skips them (same class as the plan 29
           language-use no-key items).  The remaining literary gap to 80 is the added-point defect (c16 setter-ceiling note).
   - [ ] S.5 Separate the noise (owner 05:42Z, cluster fix.archive/assets/hill_climb_on_logit_en.html two-layer model; room
-        - 2027-01-01T12:00Z step 4, literary l6 = l2 recipe + rubricgen --selfcheck (an independently generated reference
+        - 2027-01-01T11:24Z step 4, literary l6 = l2 recipe + rubricgen --selfcheck (an independently generated reference
           answer, not the official key, is graded with the new rubric; < total - 1 -> one regeneration told which points
           got 0): the check fired on 31 / 223 items only -- the setter's own reference answer mostly agrees with its own
           rubric, so it cannot see the added points the official answer lacks.  All rows 71.4 % (l2 72.2, l5 73.2), full
