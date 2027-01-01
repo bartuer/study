@@ -205,6 +205,12 @@
           official key barely moved (more 33 -> 37, equal 92 -> 101, fewer 98 -> 85 of 223): the split-table cap is too loose
           (top splits include long ones), and stems rarely carry a count cue.  Kept as an option, grader stays l2 until a
           clearer gain.  Next: per point kind, which official points the generated rubric phrases more narrowly.
+        - 2027-01-01T10:35Z probe defect: items whose official answer is empty, "omitted" or "any reasonable answer"
+          (answer < 15 chars after cleanup) still get full / drop1 / alt / only1 rows with a fake true score.  literary
+          17 / 216 items (setter 19.0 % there), informational 5 / 96, classical 5 / 134, poetry 0.  Excluding them:
+          literary setter 73.2 -> 77.1 % (marker 90.9 -> 96.0), informational 75.6 -> 77.2 % (marker 95.3), classical
+          81.6 -> 82.1 %.  Fix: rubricgold marks such items open=true and the probe skips them (same class as the plan 29
+          language-use no-key items).  The remaining literary gap to 80 is the added-point defect (c16 setter-ceiling note).
   - [ ] S.5 Separate the noise (owner 05:42Z, cluster fix.archive/assets/hill_climb_on_logit_en.html two-layer model; room
         study task d4ae24, cj11): on ~100 known-score answers, bias^2 + label + grader + rubric variance (5 regrades, 3
         rubrics per item); the label + grader part is the ceiling.  Addendum 05:58Z: compare 1 grade / same-model 3x median
