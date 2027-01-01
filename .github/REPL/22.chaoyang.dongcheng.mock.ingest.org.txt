@@ -57,6 +57,26 @@
         :test_tool: =python3 bin/kb_mock_fetch.py identify <cy url> <dc url>= -> district/round/year/subject correct.
         :done: c16_chhk_lark f549d2f0; verified by the author 2026-12-29T10:24Z: =bin/kb_mock_fetch.py selftest= 8/8 (cy ym/em/qm, dc ym/em/qm, hd, xc headers).
 
+* Owner framing 2027-01-01T08:27Z
+  :USER_VERBATIM_2027-01-01T08:27Z: (Feishu group om_x100b7c427bace4acb05abf6de10d4a0, translated from Chinese) "The study
+    repo as a whole is: 1. first, full coverage of the item bank; 2. second, full coverage of the item types; 3. then full
+    coverage of the exam points.  Right now the real papers plus the Xicheng and Haidian mocks are complete; the Dongcheng
+    and Chaoyang mocks have only 5 years, and only Chinese and English -- the sciences still need filling in.  Whether to
+    extend from 5 years to 10 is on hold, because they came in as a dataset."
+  Order of the repo: 1 bank (this plan + 06-11) -> 2 item types (plan 23 inventory, 25-33) -> 3 exam points (plan 24).
+  :measured_0833: hskb items per subject x source, distinct years (c16):
+    | subject | bjgk | hd | xc | cy | dc |
+    |---|---|---|---|---|---|
+    | Chinese | 10 (2016-2025) | 10 | 10 | 9 (2018-2026) | 9 (2018-2026) |
+    | English | 10 | 11 | 10 | 8 (2019-2026) | 8 (2019-2026) |
+    | math | 11 | 10 | 10 | 0 | 0 |
+    | physics | 10 | 11 | 10 | 0 | 0 |
+    | chemistry | 10 | 11 | 10 | 0 | 0 |
+    | biology | 10 | 10 | 10 | 0 | 0 |
+  So cy / dc have 8-9 distinct years for Chinese / English (several exam types per year; "5 years" in the request = the
+  5-year window the owner set for the ingest), and 0 for the four sciences -- Phases C and D below are the gap.
+  Extending cy / dc to 10 years: ON HOLD (owner).
+
 * TODO Phase B -- Chinese + English (pilot subjects first)
   - [ ] B.1 Manifest + fetch (G1) chinese, english.
   - [ ] B.2 Split (G2) chinese, english.
