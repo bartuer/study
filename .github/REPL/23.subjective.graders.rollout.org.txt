@@ -294,6 +294,24 @@
           G2 rule, closest of all profiles; small set (30 items) -- add Chaoyang/Dongcheng marks or the essay-paper scores to
           widen it before calling it ready.
 
+* Setter ceiling -- is 80 % reachable for open-angle profiles?  (c16, measured 2027-01-01T09:3xZ)
+  :question: (owner Feishu group om_x100b7c42e8e16ca0b0bdac612ef4977, translated from Chinese) "For literary, poetry and
+    informational items, can the setter write so many possible rubrics that it need not overlap the official one, so
+    the score stays low?  Or is 80 impossible in theory for these types?"
+  Split of each probe (hskb chinese/rubrics/<profile>/probe.*.jsonl) by item: "strict" = the generated rubric gives
+  the official full answer less than full - 1.
+  | profile | setter | strict items | setter on non-strict items | marker there | setter if only the full-answer rows were fixed |
+  |---|---|---|---|---|---|
+  | literary l5 | 73.2 | 82 / 216 | 91.8 | 99.1 | 80.0 |
+  | informational i1 | 75.6 | 36 / 96 | 95.4 | 100.0 | 82.7 |
+  | classical c1 | 81.6 | 45 / 134 | 97.7 | 98.6 | 88.8 |
+  | language use u1 | 80.9 | 7 / 30 | 95.5 | 100.0 | 82.6 |
+  By variant the loss is the full official answer (literary 62 % within 1, bias -1.60; informational 62 %, -1.42);
+  one-point answers are 86-88 %.  So (1) a different but valid split of the points costs only 1-7 points (non-strict
+  items 92-98 % vs marker 99-100 %) -- the many-rubrics effect is small; (2) the gap is one defect: on 34-38 % of items
+  the setter adds a point the official answer does not contain; (3) the ceiling is the marker (90-94 %), not 80.
+  Lever: the S.4 self-check (the official or a reference answer must score full) on every generated rubric.
+
 * TODO Phase C -- writing profiles (band rubrics, not keywords)
   :design_0150: (cj11_yiqine_6, measured 2027-01-01T01:50Z) writing profiles cannot use the known-score probe as is: the
     official "answer" of a micro-writing / essay item is a model text or "omitted" (translated from Chinese), and only 5 / 153 micro-writing and 8 / 114
