@@ -266,8 +266,10 @@
           poetry sweep (c16, 2027-01-01T21:0xZ, bin/s5panel.py poetry r6 r8 r9 r10 r11 r12, 288 rows, offline): single 60-73 %;
           max of 2 / 3 / 4 / 5 / 6 = mean 73.2 / 75.8 / 77.0 / 77.5 / 77.8 % (best 3-panel 79.5); it plateaus below 80 %
           because every single poetry rubric is weak (full >= T-1 36-57 %) -- the panel fixes disagreement, not a shared
-          miss.  Poetry needs a better single setter first (r12 72.6 is the best); the 3-panel rule is for literary and
-          informational only.
+          miss.  SUPERSEDED 21:5xZ (c16 re-ran cj11 3d5e018f): the sweep averaged over panels that include the weak rubrics
+          (r6 60.1, r9 63.5, r11 60.1); the panel of the three best (r8.alt 74.0, r12 72.6, r13 73.6) is 81.9 % (c16
+          re-run, same rows), while the three weakest make 72.6 %.  Rule: a 3-rubric max panel reaches the bar when each
+          member is >= ~72 % alone; poetry qualifies with r8.alt + r12 + r13.
 
         :done_0545: bin/splitstats.py -> data/grader/splits.json (5 Chinese profiles; derived non-half-point splits such as
           1.33x3 dropped, printed splits weighted 2).  S.2 in rubricgen: the top-3 official splits for the total go into the
