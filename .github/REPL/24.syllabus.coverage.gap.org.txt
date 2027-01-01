@@ -48,6 +48,26 @@
   - Known limits: 37 of 140 math rows have no =exam_level=; Chinese / English syllabus rows are item-type skills more than
     content points; item tagging coverage differs by subject.
 
+* First measurement (c16, 2027-01-01T06:18Z, owner asked: 3 random years, coverage of master-level points per year)
+  :USER_VERBATIM_2027-01-01T06:17Z: (Feishu group om_x100b7c401fc3d0a0b1a60ca86de3d73, translated from Chinese) "Can we
+    randomly pick three years of real papers and see, against the syllabus above, at the master level of detail, how much
+    of the syllabus one year's paper covers on average?  I remember the difference in coverage between this year and the
+    previous year used to be 40 %."
+  Rule: Beijing real papers (hskb <subject>/items/bjgk-YYYY*.jsonl); high level = exam_level master | apply (physics II);
+  a point is covered in a year if any item that year carries its id (or a descendant's) in =knowledge=.  Random years
+  with seed 1.  Consecutive diff = 1 - |A and B| / |A or B| for adjacent years.
+  | subject | high pts | 3 random years | mean / year | consecutive diff | all years union |
+  |---|---|---|---|---|---|
+  | math | 61 | 2017 57 %, 2018 54 %, 2025 52 % | 52 % | 46 % | 92 % (2016-2026) |
+  | physics | 62 | 2017 31 %, 2018 31 %, 2020 47 % | 45 % | 57 % | 94 % |
+  | chemistry | 47 | 38 %, 47 %, 60 % | 53 % | 40 % | 87 % |
+  | biology | 58 | 31 %, 26 %, 43 % | 39 % | 62 % | 86 % |
+  | Chinese | 41 | 51 %, 46 %, 56 % | 56 % | 33 % | 88 % |
+  | English | 36 | 58 %, 58 %, 44 % | 51 % | 31 % | 83 % |
+  Reading: one real paper covers ~40-55 % of the high-level points; adjacent years differ on 31-62 % of them (the owner's
+  ~40 % holds for math / chemistry); ten years together still leave 6-17 % never tested -- the gap this plan names.
+  Caveats: tag-based; 15-40 % of syllabus rows have no exam_level and are not counted; numbers move as tagging improves.
+
 * TODO Goal [0/3]
   - [ ] G1 The gap is measured, per subject: every syllabus point with its exam level and its share of items / points in
         (a) recent real papers, (b) all real papers, (c) all mocks, (d) real + mocks together, by year.
