@@ -170,7 +170,19 @@ class Handler(SimpleHTTPRequestHandler):
                     if f.exists():
                         n += sum(1 for line in f.open() if line.strip())
             out[k] = n
-        body = json.dumps({"items": out}).encode()
+        # owner 2027-01-02T10:03Z (translated) "after filing, update the download list": a paper the owner uploaded is
+        # filed (raw/<id>/paper.pdf on origin) minutes after it arrives, but its items exist only after OCR + split
+        # (~10 min per paper) -- report the filed raw papers too, so the list greys them as "received, splitting".
+        fetched = {}
+        try:
+            import subprocess
+            ls = subprocess.run(["git", "-C", str(kb), "ls-tree", "-r", "--name-only", "origin/main", "--",
+                                 *{k.split(":")[0] + "/raw" for k in keys}], capture_output=True, text=True, timeout=20).stdout
+            have = {ln.split("/")[0] + ":" + ln.split("/")[2] for ln in ls.splitlines() if ln.endswith("/paper.pdf")}
+            fetched = {k: 1 for k in keys if k in have}
+        except Exception:
+            pass
+        body = json.dumps({"items": out, "fetched": fetched}).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
