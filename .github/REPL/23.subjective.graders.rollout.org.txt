@@ -277,6 +277,18 @@
             "The grader seems to have made very good progress; we generate several rubrics to simulate the discussion of
             the exam's setting committee."  Recorded as the owner's framing of S.5; not yet an adopt / reject ruling on
             the 3-rubric max panel for production (asked again in the reply).
+          :consensus_0105: (c16, offline, no new calls; same panels) a "committee vote" (2nd highest of 3 = a mark needs 2
+            of 3 rubrics) vs the union (max):
+            | profile | max | 2nd of 3 | only1 bias max / 2nd | full bias max / 2nd |
+            |---|---|---|---|---|
+            | literary l2 l5 l9 | 81.5 | 78.1 | +0.19 / -0.06 | -0.94 / -1.27 |
+            | informational i1-i3 | 82.7 | 79.1 | +0.01 / -0.20 | -0.95 / -1.36 |
+            | poetry r8.alt r12 r13 | 81.9 | 74.0 | +0.20 / +0.03 | -1.03 / -1.42 |
+            | language use u1-u3 | 85.8 | 83.0 | -0.37 / -0.63 | -0.74 / -0.89 |
+            Voting removes the small over-credit of weak answers but costs 3-8 points overall, because the full answer is
+            still under-scored by ~1 point even with the union: the panel's net error is strictness, not leniency.  So
+            the union is the right combiner; a merge / discussion step should aim at the remaining strictness, not at
+            pruning.
 
         :done_0545: bin/splitstats.py -> data/grader/splits.json (5 Chinese profiles; derived non-half-point splits such as
           1.33x3 dropped, printed splits weighted 2).  S.2 in rubricgen: the top-3 official splits for the total go into the
