@@ -486,6 +486,14 @@
   - [ ] C.2 Chinese essay (143 / 114): the Beijing band descriptors (class 1 .. class 4) + the marking notes per prompt; probe =
         official model essays and their stated grades where printed.
   - [ ] C.3 English writing (258 / 236): required content points + band descriptors.
+        :c3_data_0250: (cj11) C.3 English writing data check: 258 Beijing writing items (bjgk 19, district mocks 239);
+          official answers: 171 long (model essay, often with content points), 85 short, 2 "rubric" placeholders; 14 carry
+          "one possible version".  The Beijing band descriptors exist in the raw keys (e.g. kb/english/raw/xc-qm-2020:
+          15-point task 4 bands 13-15 / 9-12 / 4-8 / 1-3; 20-point task 5 bands 18-20 / 15-17 / 12-14 / 6-11 / 1-5).  No
+          scored student essays in the bank, so no labelled probe like C.1.  Planned probe: synthetic known-band variants of
+          each model essay -- the essay itself (band 1), one content point removed (band 2-3), two removed + grammar errors
+          injected (band 4) -- graded with the band table; measure same-band rate.  Real scored samples (district
+          marking courseware, the owner's graded answers) are the missing input.
   - [ ] C.4 English reading open (134 / 121).
   :test_tool: as Phase B; for band profiles "within 1 point" becomes "same band or adjacent with <= 2 points".
 
