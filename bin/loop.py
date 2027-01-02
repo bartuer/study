@@ -4,8 +4,10 @@
     python3 bin/loop.py seen <user>              # every bank item id she has already met (scorebook + earlier sheets)
     python3 bin/loop.py next <user> [--n 2]      # next sheet spec: unseen bank items on her top-lost points
                                                  #   -> data/loop/<user>/<sheet>.json (items, points, rubric source)
+    python3 bin/loop.py out <user> [<sheet>]     # render the sheet (latest spec by default) through paperout.test:
+                                                 #   lab/play/mark/<sheet>.practice.{html,pdf,manifest.json}
 
-A.1 only picks; out / in / e2e follow (plan 34 A.3-A.5).  Reuses scorebook.py (lost points, names, CLASSES) and
+in / e2e follow (plan 34 A.4-A.5).  Reuses scorebook.py (lost points, names, CLASSES) and
 the kb items; stdlib only, read-only on kb.
 """
 import argparse
@@ -74,10 +76,31 @@ def next_sheet(user, n=2, top=3, write=True):
     return sheet
 
 
+def latest(user):
+    fs = sorted((LOOP / user).glob("L*.json"))
+    return fs[-1].stem if fs else None
+
+
+def out(user, sheet=None):
+    """A.3: the picked items -> paperout's sheet (question codes, passages, answer space, keys at the end, PDF).  The
+    loop sheet id is the paperout set name, so lookup / handgrade map a photo back to the spec."""
+    import paperout
+    sheet = sheet or latest(user)
+    if not sheet:
+        print(f"no sheet spec for {user}: run next first")
+        return 1
+    spec = json.load(open(LOOP / user / f"{sheet}.json", encoding="utf-8"))
+    rc = paperout.test(user, sheet, [i["id"] for i in spec["items"]])
+    spec["out"] = {"pdf": f"lab/play/mark/{sheet}.practice.pdf", "at": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())}
+    (LOOP / user / f"{sheet}.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
+    return rc
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["seen", "next"])
+    ap.add_argument("cmd", choices=["seen", "next", "out"])
     ap.add_argument("user")
+    ap.add_argument("sheet", nargs="?")
     ap.add_argument("--n", type=int, default=2, help="items per top-lost point")
     ap.add_argument("--dry", action="store_true", help="next: print, do not write the sheet spec")
     a = ap.parse_args()
@@ -87,6 +110,8 @@ def main():
         for i in sorted(s):
             print(" ", i)
         return 0
+    if a.cmd == "out":
+        return out(a.user, a.sheet)
     sh = next_sheet(a.user, a.n, write=not a.dry)
     if not sh:
         return 1
