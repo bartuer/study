@@ -38,7 +38,7 @@ C.SUBJ = "math"
 C.SUBJ_EN = "mathematics"
 C.NO_KEY = set()
 C.KEYS = {"hd-em-2020": "hd-em-2020-key", "hd-ym-2020": "hd-ym-2020-key", "xc-em-2018-li": "xc-em-2018-li-key",
-          "cy-em-2022": "cy-em-2022-key"}   # plan 22: the owner zip carried paper + answer key as two docx
+          "cy-em-2022": "cy-em-2022-key", "dc-qm-2023": "dc-qm-2023-key"}   # plan 22: owner zips with paper + answer key as two docx
 C.PHOTO_PAGES = {}
 C.KEY_FORMULA = "every formula in LaTeX inside $...$; for a proof or derivation copy the conclusion and key steps"
 C.chem_pages = lambda pdf, y: list(range(1, int(__import__("re").search(
