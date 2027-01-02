@@ -71,7 +71,7 @@ def main():
             marker, setter = pct(x["marker"]), f"{pct(x['single_lo'])}–{pct(x['single_hi'])}"
             panel = f"{pct(x['panel'])}（{len(pan['rubrics'])}）"
             ok = x["marker"] >= 0.9 and x["panel"] >= 0.8
-            state = ("single" if len(pan["rubrics"]) == 1 else "bar") if ok else "provisional"
+            state = ("single" if len(pan["rubrics"]) == 1 or x["single_lo"] >= 0.8 else "bar") if ok else "provisional"
         elif p.get("exact"):
             marker = setter = "-"; panel = s.get("probe", "-"); state = s.get("state", "exact")
         else:
