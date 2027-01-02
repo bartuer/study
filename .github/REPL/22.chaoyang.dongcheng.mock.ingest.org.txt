@@ -83,7 +83,16 @@
   - [ ] B.3 Answers + tags (G3) chinese, english.
 
 * TODO Phase C -- math
-  - [ ] C.1 G1, C.2 G2, C.3 G3 for math.
+  - [ ] C.1 G1, C.2 G2, C.3 G3 for math.  (C.1 + C.2 done 2027-01-02; C.3 answers verified + tags open)
+  :c2_1540: (cj11, with c16_chhk_lark OCR) C.1 + C.2 math: 27 Chaoyang/Dongcheng papers split, 798 items, official keys on
+    all (hskb 060e3866 db178401 fb0561fb 25cbbd7b e95637a9 21a67648; OCR MinerU on c06 + c16_chhk_lark f1d8ca27 36e743ec
+    17db69c3 4bc88656).  Held back: cy-qz-2023 (mid-term, scanned, no key in the upload) and dc-ym-2021 (.doc damaged,
+    awaiting-owner).  Separate keys filed: cy-em-2022-key, dc-qm-2023-key (study 98d30067 69f65692).  Blind first pass
+    ~95 %, after fix 99.6 %; the kb_split fix step regressed 8 correct stems by reading the wrong page window (q-N
+    stems copied into q-M, relations replaced by the page images dots) -> every FIXED item diffed against the pre-fix
+    copy and restored + needs_review.  Lesson: never commit fix output unreviewed.
+    D physics (with D.2): cy/dc second mocks 2022-2025, 7 papers / 217 items (hskb 15c95df7 e95637a9); cy-em-2024 held
+    back (scanned, no key).  Only second mocks were uploaded for physics.
 
 * TODO Phase D -- physics, chemistry, biology
   - [ ] D.1 G1, D.2 G2, D.3 G3 for the three sciences (one worker per subject).
