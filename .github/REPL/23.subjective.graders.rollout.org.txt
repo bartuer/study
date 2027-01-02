@@ -536,6 +536,12 @@
   :after: S.5 audit (task 31c2a8)
   :USER_VERBATIM_2027-01-02T04:03Z: (Feishu p2p om_x100b7cb3214f3020b2595ebdc84c348, translated from Chinese) "Once the
     rubric audit passes, start building the E2E loop."
+  :USER_VERBATIM_2027-01-02T04:03:18Z: (Feishu p2p om_x100b7cb33eadc0a8b104a22450ed2f1, translated from Chinese) "That is,
+    the LOOP that Erbao takes part in."
+  So the E2E loop is the STUDENT loop, not an offline replay: Erbao (user yanzhe_chou) gets the practice sheet, answers it on
+  paper, the photo comes back, and the marker + RCA pick her next sheet.  The synthetic turn (G.6) only proves the wiring;
+  done = real turns with her (plan 19 pilot design: pre/post forms, arms), on the profiles that meet the bar
+  (owner 2027-01-01T08:06Z: marker >= 90 %, setter >= 80 %).
   Gate: the audited rubric (S.5 audit, a1) is not worse than the max panel on literary + informational real-key rows.
   Until then nothing in this phase runs.  The loop reuses existing tools only; each step names its tool.
   - [ ] G.1 Item pick: bin/loop.py (new, thin) picks N unseen bank items for the student's weak points (scorebook
