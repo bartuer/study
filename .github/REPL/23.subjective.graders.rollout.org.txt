@@ -528,6 +528,14 @@
           as much as half missing + errors), so it is reported but not gated.  This tests ordering, not calibration: no
           scored student essay exists in the bank, so the English writing grader ships as band + range like C.1 / C.2; the
           owner was asked for teacher-scored essays (2027-01-02T08:40Z).
+        :sources_0930: (cj11, owner Feishu 2027-01-02T09:04Z "can we find online the model essays with rubric scores for
+          the real and mock papers? -- English and Chinese essays", translated from Chinese) search result: the labelled
+          source is the district marking courseware (essay-review / marking-standard / English writing sample-analysis decks, typically 10-20 scored
+          samples each) on zxxk (the owner's account) and book118 (paywalled, preview only); free pages (wenku) restate
+          band tables with one or two unsourced "class 1, 44" essays -- unusable as a probe; the exam authority publishes
+          only full-mark essays.  In hand: Chinese hd-ym-2026-pingbiao (19 essays + 28 micro-writing), English
+          hd-qm-2023-jiangping (band table + 1 model essay, the sample-analysis section is cut off: 0 scored essays).
+          Asked the owner to download 5-10 district decks (2023-2026, both subjects) from zxxk into the group.
   - [ ] C.4 English reading open (134 / 121).
   :test_tool: as Phase B; for band profiles "within 1 point" becomes "same band or adjacent with <= 2 points".
 
