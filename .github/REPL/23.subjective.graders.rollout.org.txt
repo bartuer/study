@@ -515,6 +515,19 @@
           each model essay -- the essay itself (band 1), one content point removed (band 2-3), two removed + grammar errors
           injected (band 4) -- graded with the band table; measure same-band rate.  Real scored samples (district
           marking courseware, the owner's graded answers) are the missing input.
+        :c3_r1_0930: (cj11) C.3 round 1, bin/enwritegrade.py: synthetic known-order probe on 40 of the 135 usable model
+          essays (official "possible version", >= 60 words, OCR check), 4 deterministic variants each -- full, drop1 (a third
+          of the body sentences removed), errors (1 error per 12 words: tense / agreement / article / spelling), weak (half the
+          body + 1 error per 6 words); official Beijing band tables (15-point 4 bands, 20-point 5 bands) in the prompt.
+          | model | items complete | full >= 80 % of total | drop1 < full | errors < full | weak < errors | all three | weak <= 60 % |
+          |---|---|---|---|---|---|---|---|
+          | opus | 26 (13 lost to call errors) | 88 % | 88 % | 88 % | 100 % | 81 % | 88 % |
+          | gpt | 40 | 78 % | 78 % | 92 % | 90 % | 60 % | 68 % |
+          Mean share of total: opus full 0.82 / drop1 0.60 / errors 0.71 / weak 0.35; gpt 0.88 / 0.76 / 0.74 / 0.56 (gpt
+          too lenient on weak essays).  "weak < drop1" is not a guaranteed order (a third of the content missing can cost
+          as much as half missing + errors), so it is reported but not gated.  This tests ordering, not calibration: no
+          scored student essay exists in the bank, so the English writing grader ships as band + range like C.1 / C.2; the
+          owner was asked for teacher-scored essays (2027-01-02T08:40Z).
   - [ ] C.4 English reading open (134 / 121).
   :test_tool: as Phase B; for band profiles "within 1 point" becomes "same band or adjacent with <= 2 points".
 

@@ -1,0 +1,2102 @@
+[
+{
+"item": "english.bjgk.2016.w1",
+"total": 15.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 13.0
+},
+{
+"item": "english.bjgk.2016.w1",
+"total": 15.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 15.0
+},
+{
+"item": "english.bjgk.2016.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 7.0
+},
+{
+"item": "english.bjgk.2016.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 10.0
+},
+{
+"item": "english.bjgk.2016.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.bjgk.2016.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 13.0
+},
+{
+"item": "english.bjgk.2016.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 7.0
+},
+{
+"item": "english.bjgk.2016.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 8.0
+},
+{
+"item": "english.bjgk.2018.w2",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 18.0
+},
+{
+"item": "english.bjgk.2018.w2",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 18.0
+},
+{
+"item": "english.bjgk.2018.w2",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 16.0
+},
+{
+"item": "english.bjgk.2018.w2",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 17.0
+},
+{
+"item": "english.bjgk.2018.w2",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 16.0
+},
+{
+"item": "english.bjgk.2018.w2",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 12.0
+},
+{
+"item": "english.bjgk.2020.w1",
+"total": 15.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 11.0
+},
+{
+"item": "english.bjgk.2020.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 6.0
+},
+{
+"item": "english.bjgk.2020.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 8.0
+},
+{
+"item": "english.bjgk.2020.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 11.0
+},
+{
+"item": "english.bjgk.2020.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 3.0
+},
+{
+"item": "english.bjgk.2020.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 5.0
+},
+{
+"item": "english.bjgk.2022.w1",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.bjgk.2022.w1",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.bjgk.2022.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 7.0
+},
+{
+"item": "english.bjgk.2022.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 8.0
+},
+{
+"item": "english.bjgk.2022.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.bjgk.2022.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 13.0
+},
+{
+"item": "english.bjgk.2022.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 7.0
+},
+{
+"item": "english.bjgk.2022.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 10.0
+},
+{
+"item": "english.cy-em.2022.w1",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 18.0
+},
+{
+"item": "english.cy-em.2022.w1",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 18.0
+},
+{
+"item": "english.cy-em.2022.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 14.0
+},
+{
+"item": "english.cy-em.2022.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 16.0
+},
+{
+"item": "english.cy-em.2022.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.cy-em.2022.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 16.0
+},
+{
+"item": "english.cy-em.2022.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 8.0
+},
+{
+"item": "english.cy-em.2022.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 10.0
+},
+{
+"item": "english.cy-em.2025.w1",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 18.0
+},
+{
+"item": "english.cy-em.2025.w1",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 19.0
+},
+{
+"item": "english.cy-em.2025.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 18.0
+},
+{
+"item": "english.cy-em.2025.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.cy-em.2025.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.cy-em.2025.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.cy-em.2025.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 13.0
+},
+{
+"item": "english.cy-qm.2020.w1",
+"total": 15.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 14.0
+},
+{
+"item": "english.cy-qm.2020.w1",
+"total": 15.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.cy-qm.2020.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 8.0
+},
+{
+"item": "english.cy-qm.2020.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 11.0
+},
+{
+"item": "english.cy-qm.2020.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.cy-qm.2020.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 12.0
+},
+{
+"item": "english.cy-qm.2020.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 10.0
+},
+{
+"item": "english.cy-qm.2020.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 10.0
+},
+{
+"item": "english.cy-qm.2022.w1",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 18.0
+},
+{
+"item": "english.cy-qm.2022.w1",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 19.0
+},
+{
+"item": "english.cy-qm.2022.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 15.0
+},
+{
+"item": "english.cy-qm.2022.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 18.0
+},
+{
+"item": "english.cy-qm.2022.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 15.0
+},
+{
+"item": "english.cy-qm.2022.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.cy-qm.2022.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 8.0
+},
+{
+"item": "english.cy-qm.2022.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 11.0
+},
+{
+"item": "english.cy-qm.2026.w1",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 19.0
+},
+{
+"item": "english.cy-qm.2026.w1",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 19.0
+},
+{
+"item": "english.cy-qm.2026.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.cy-qm.2026.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 18.0
+},
+{
+"item": "english.cy-qm.2026.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 15.0
+},
+{
+"item": "english.cy-qm.2026.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.cy-qm.2026.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.cy-qm.2026.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.cy-ym.2020.w1",
+"total": 15.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 14.0
+},
+{
+"item": "english.cy-ym.2020.w1",
+"total": 15.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.cy-ym.2020.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 8.0
+},
+{
+"item": "english.cy-ym.2020.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 10.0
+},
+{
+"item": "english.cy-ym.2020.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.cy-ym.2020.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 11.0
+},
+{
+"item": "english.cy-ym.2020.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 9.0
+},
+{
+"item": "english.cy-ym.2020.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 9.0
+},
+{
+"item": "english.cy-ym.2022.w1",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 17.0
+},
+{
+"item": "english.cy-ym.2022.w1",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 18.0
+},
+{
+"item": "english.cy-ym.2022.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.cy-ym.2022.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 16.0
+},
+{
+"item": "english.cy-ym.2022.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.cy-ym.2022.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 15.0
+},
+{
+"item": "english.cy-ym.2022.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.cy-ym.2022.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.dc-em.2019.w1",
+"total": 15.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 14.0
+},
+{
+"item": "english.dc-em.2019.w1",
+"total": 15.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 15.0
+},
+{
+"item": "english.dc-em.2019.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 10.0
+},
+{
+"item": "english.dc-em.2019.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.dc-em.2019.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 13.0
+},
+{
+"item": "english.dc-em.2019.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 13.0
+},
+{
+"item": "english.dc-em.2019.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 7.0
+},
+{
+"item": "english.dc-em.2019.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 10.0
+},
+{
+"item": "english.dc-em.2020.w2",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 18.0
+},
+{
+"item": "english.dc-em.2020.w2",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 19.0
+},
+{
+"item": "english.dc-em.2020.w2",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.dc-em.2020.w2",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 18.0
+},
+{
+"item": "english.dc-em.2020.w2",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.dc-em.2020.w2",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 17.0
+},
+{
+"item": "english.dc-em.2020.w2",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 11.0
+},
+{
+"item": "english.dc-em.2025.w1",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 18.0
+},
+{
+"item": "english.dc-em.2025.w1",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 19.0
+},
+{
+"item": "english.dc-em.2025.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 15.0
+},
+{
+"item": "english.dc-em.2025.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 18.0
+},
+{
+"item": "english.dc-em.2025.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 15.0
+},
+{
+"item": "english.dc-em.2025.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.dc-em.2025.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 13.0
+},
+{
+"item": "english.dc-qm.2020.w1",
+"total": 15.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 14.0
+},
+{
+"item": "english.dc-qm.2020.w1",
+"total": 15.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 15.0
+},
+{
+"item": "english.dc-qm.2020.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 14.0
+},
+{
+"item": "english.dc-qm.2020.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 15.0
+},
+{
+"item": "english.dc-qm.2020.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.dc-qm.2020.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 12.0
+},
+{
+"item": "english.dc-qm.2020.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 11.0
+},
+{
+"item": "english.dc-qm.2022.w1",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 19.0
+},
+{
+"item": "english.dc-qm.2022.w1",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 20.0
+},
+{
+"item": "english.dc-qm.2022.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.dc-qm.2022.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 18.0
+},
+{
+"item": "english.dc-qm.2022.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.dc-qm.2022.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.dc-qm.2022.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.dc-qm.2022.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.dc-qm.2025.w1",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 17.0
+},
+{
+"item": "english.dc-qm.2025.w1",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 18.0
+},
+{
+"item": "english.dc-qm.2025.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.dc-qm.2025.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 18.0
+},
+{
+"item": "english.dc-qm.2025.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.dc-qm.2025.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 16.0
+},
+{
+"item": "english.dc-qm.2025.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 14.0
+},
+{
+"item": "english.dc-qm.2025.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 13.0
+},
+{
+"item": "english.dc-ym.2022.w1",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 13.0
+},
+{
+"item": "english.dc-ym.2022.w1",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 13.0
+},
+{
+"item": "english.dc-ym.2022.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 8.0
+},
+{
+"item": "english.dc-ym.2022.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 10.0
+},
+{
+"item": "english.dc-ym.2022.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.dc-ym.2022.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 13.0
+},
+{
+"item": "english.dc-ym.2022.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 4.0
+},
+{
+"item": "english.dc-ym.2022.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 8.0
+},
+{
+"item": "english.hd-em.2016.w1",
+"total": 15.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 11.0
+},
+{
+"item": "english.hd-em.2016.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 0.0
+},
+{
+"item": "english.hd-em.2016.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 0.0
+},
+{
+"item": "english.hd-em.2016.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 8.0
+},
+{
+"item": "english.hd-em.2016.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 10.0
+},
+{
+"item": "english.hd-em.2016.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 0.0
+},
+{
+"item": "english.hd-em.2016.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 0.0
+},
+{
+"item": "english.hd-em.2017.w2",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 19.0
+},
+{
+"item": "english.hd-em.2017.w2",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 18.0
+},
+{
+"item": "english.hd-em.2017.w2",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.hd-em.2017.w2",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 17.0
+},
+{
+"item": "english.hd-em.2017.w2",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 15.0
+},
+{
+"item": "english.hd-em.2017.w2",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.hd-em.2017.w2",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 13.0
+},
+{
+"item": "english.hd-em.2019.w1",
+"total": 15.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 14.0
+},
+{
+"item": "english.hd-em.2019.w1",
+"total": 15.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.hd-em.2019.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 13.0
+},
+{
+"item": "english.hd-em.2019.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.hd-em.2019.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.hd-em.2019.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 11.0
+},
+{
+"item": "english.hd-em.2019.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 7.0
+},
+{
+"item": "english.hd-em.2019.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 8.0
+},
+{
+"item": "english.hd-em.2020.w2",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 0.0
+},
+{
+"item": "english.hd-em.2020.w2",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 6.0
+},
+{
+"item": "english.hd-em.2020.w2",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 2.0
+},
+{
+"item": "english.hd-em.2020.w2",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 5.0
+},
+{
+"item": "english.hd-em.2020.w2",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 2.0
+},
+{
+"item": "english.hd-em.2020.w2",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 5.0
+},
+{
+"item": "english.hd-em.2020.w2",
+"total": 20.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 0.0
+},
+{
+"item": "english.hd-em.2020.w2",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 5.0
+},
+{
+"item": "english.hd-em.2023.w1",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 17.0
+},
+{
+"item": "english.hd-em.2023.w1",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 18.0
+},
+{
+"item": "english.hd-em.2023.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.hd-em.2023.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.hd-em.2023.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 15.0
+},
+{
+"item": "english.hd-em.2023.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.hd-em.2023.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 13.0
+},
+{
+"item": "english.hd-em.2023.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.hd-em.2026.w1",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 18.0
+},
+{
+"item": "english.hd-em.2026.w1",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 19.0
+},
+{
+"item": "english.hd-em.2026.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 17.0
+},
+{
+"item": "english.hd-em.2026.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.hd-em.2026.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 15.0
+},
+{
+"item": "english.hd-em.2026.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 8.0
+},
+{
+"item": "english.hd-em.2026.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 12.0
+},
+{
+"item": "english.hd-qm.2017.w1",
+"total": 15.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 14.0
+},
+{
+"item": "english.hd-qm.2017.w1",
+"total": 15.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 15.0
+},
+{
+"item": "english.hd-qm.2017.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 8.0
+},
+{
+"item": "english.hd-qm.2017.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 9.0
+},
+{
+"item": "english.hd-qm.2017.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 13.0
+},
+{
+"item": "english.hd-qm.2017.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 13.0
+},
+{
+"item": "english.hd-qm.2017.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 8.0
+},
+{
+"item": "english.hd-qm.2017.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 9.0
+},
+{
+"item": "english.hd-qm.2018.w2",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 18.0
+},
+{
+"item": "english.hd-qm.2018.w2",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 16.0
+},
+{
+"item": "english.hd-qm.2018.w2",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.hd-qm.2018.w2",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 16.0
+},
+{
+"item": "english.hd-qm.2018.w2",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.hd-qm.2018.w2",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.hd-qm.2018.w2",
+"total": 20.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 8.0
+},
+{
+"item": "english.hd-qm.2018.w2",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 11.0
+},
+{
+"item": "english.hd-qm.2021.w1",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 19.0
+},
+{
+"item": "english.hd-qm.2021.w1",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 19.0
+},
+{
+"item": "english.hd-qm.2021.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.hd-qm.2021.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 18.0
+},
+{
+"item": "english.hd-qm.2021.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 17.0
+},
+{
+"item": "english.hd-qm.2021.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 16.0
+},
+{
+"item": "english.hd-qm.2021.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 9.0
+},
+{
+"item": "english.hd-qm.2021.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 12.0
+},
+{
+"item": "english.hd-qm.2024.w1",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 19.0
+},
+{
+"item": "english.hd-qm.2024.w1",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 19.0
+},
+{
+"item": "english.hd-qm.2024.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 15.0
+},
+{
+"item": "english.hd-qm.2024.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 17.0
+},
+{
+"item": "english.hd-qm.2024.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.hd-qm.2024.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 16.0
+},
+{
+"item": "english.hd-qm.2024.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 9.0
+},
+{
+"item": "english.hd-qm.2024.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 11.0
+},
+{
+"item": "english.hd-ym.2017.w1",
+"total": 15.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 14.0
+},
+{
+"item": "english.hd-ym.2017.w1",
+"total": 15.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.hd-ym.2017.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 11.0
+},
+{
+"item": "english.hd-ym.2017.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 12.0
+},
+{
+"item": "english.hd-ym.2017.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 13.0
+},
+{
+"item": "english.hd-ym.2017.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 13.0
+},
+{
+"item": "english.hd-ym.2017.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 6.0
+},
+{
+"item": "english.hd-ym.2017.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 8.0
+},
+{
+"item": "english.hd-ym.2018.w2",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.hd-ym.2018.w2",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 17.0
+},
+{
+"item": "english.hd-ym.2018.w2",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 12.0
+},
+{
+"item": "english.hd-ym.2018.w2",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 11.0
+},
+{
+"item": "english.hd-ym.2020.w1",
+"total": 15.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 13.0
+},
+{
+"item": "english.hd-ym.2020.w1",
+"total": 15.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 13.0
+},
+{
+"item": "english.hd-ym.2020.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.hd-ym.2020.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 13.0
+},
+{
+"item": "english.hd-ym.2020.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.hd-ym.2020.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 12.0
+},
+{
+"item": "english.hd-ym.2020.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 7.0
+},
+{
+"item": "english.hd-ym.2020.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 7.0
+},
+{
+"item": "english.hd-ym.2022.w1",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 17.0
+},
+{
+"item": "english.hd-ym.2022.w1",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 18.0
+},
+{
+"item": "english.hd-ym.2022.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.hd-ym.2022.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 18.0
+},
+{
+"item": "english.hd-ym.2022.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.hd-ym.2022.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 15.0
+},
+{
+"item": "english.hd-ym.2022.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 9.0
+},
+{
+"item": "english.hd-ym.2022.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 12.0
+},
+{
+"item": "english.xc-em.2017.w1",
+"total": 15.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 14.0
+},
+{
+"item": "english.xc-em.2017.w1",
+"total": 15.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 15.0
+},
+{
+"item": "english.xc-em.2017.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 14.0
+},
+{
+"item": "english.xc-em.2017.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.xc-em.2017.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.xc-em.2017.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 12.0
+},
+{
+"item": "english.xc-em.2017.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 5.0
+},
+{
+"item": "english.xc-em.2017.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 7.0
+},
+{
+"item": "english.xc-em.2018.w2",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 18.0
+},
+{
+"item": "english.xc-em.2018.w2",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 15.0
+},
+{
+"item": "english.xc-em.2018.w2",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 19.0
+},
+{
+"item": "english.xc-em.2018.w2",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 17.0
+},
+{
+"item": "english.xc-em.2018.w2",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 18.0
+},
+{
+"item": "english.xc-em.2018.w2",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.xc-em.2018.w2",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 12.0
+},
+{
+"item": "english.xc-em.2020.w1",
+"total": 15.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 13.0
+},
+{
+"item": "english.xc-em.2020.w1",
+"total": 15.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.xc-em.2020.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 7.0
+},
+{
+"item": "english.xc-em.2020.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 8.0
+},
+{
+"item": "english.xc-em.2020.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.xc-em.2020.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 12.0
+},
+{
+"item": "english.xc-em.2020.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 7.0
+},
+{
+"item": "english.xc-em.2020.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 8.0
+},
+{
+"item": "english.xc-em.2023.w1",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.xc-em.2023.w1",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 13.0
+},
+{
+"item": "english.xc-em.2023.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 13.0
+},
+{
+"item": "english.xc-em.2023.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 12.0
+},
+{
+"item": "english.xc-em.2023.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 12.0
+},
+{
+"item": "english.xc-em.2023.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 10.0
+},
+{
+"item": "english.xc-qm.2017.w1",
+"total": 15.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 14.0
+},
+{
+"item": "english.xc-qm.2017.w1",
+"total": 15.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.xc-qm.2017.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 10.0
+},
+{
+"item": "english.xc-qm.2017.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 13.0
+},
+{
+"item": "english.xc-qm.2017.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 14.0
+},
+{
+"item": "english.xc-qm.2017.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 14.0
+},
+{
+"item": "english.xc-qm.2017.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 6.0
+},
+{
+"item": "english.xc-qm.2017.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 11.0
+},
+{
+"item": "english.xc-qm.2018.w2",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 18.0
+},
+{
+"item": "english.xc-qm.2018.w2",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 19.0
+},
+{
+"item": "english.xc-qm.2018.w2",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.xc-qm.2018.w2",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 13.0
+},
+{
+"item": "english.xc-qm.2018.w2",
+"total": 20.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 16.0
+},
+{
+"item": "english.xc-qm.2018.w2",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 16.0
+},
+{
+"item": "english.xc-qm.2018.w2",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 13.0
+},
+{
+"item": "english.xc-qm.2020.w1",
+"total": 15.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 14.0
+},
+{
+"item": "english.xc-qm.2020.w1",
+"total": 15.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 15.0
+},
+{
+"item": "english.xc-qm.2020.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 14.0
+},
+{
+"item": "english.xc-qm.2020.w1",
+"total": 15.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 15.0
+},
+{
+"item": "english.xc-qm.2020.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "claude-opus-5-5",
+"score": 12.0
+},
+{
+"item": "english.xc-qm.2020.w1",
+"total": 15.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 12.0
+},
+{
+"item": "english.xc-qm.2020.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 8.0
+},
+{
+"item": "english.xc-qm.2020.w1",
+"total": 15.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 9.0
+},
+{
+"item": "english.xc-qm.2022.w1",
+"total": 20.0,
+"variant": "full",
+"model": "claude-opus-5-5",
+"score": 14.0
+},
+{
+"item": "english.xc-qm.2022.w1",
+"total": 20.0,
+"variant": "full",
+"model": "gpt-6.1-sol",
+"score": 15.0
+},
+{
+"item": "english.xc-qm.2022.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "claude-opus-5-5",
+"score": 8.0
+},
+{
+"item": "english.xc-qm.2022.w1",
+"total": 20.0,
+"variant": "drop1",
+"model": "gpt-6.1-sol",
+"score": 11.0
+},
+{
+"item": "english.xc-qm.2022.w1",
+"total": 20.0,
+"variant": "errors",
+"model": "gpt-6.1-sol",
+"score": 13.0
+},
+{
+"item": "english.xc-qm.2022.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "claude-opus-5-5",
+"score": 7.0
+},
+{
+"item": "english.xc-qm.2022.w1",
+"total": 20.0,
+"variant": "weak",
+"model": "gpt-6.1-sol",
+"score": 11.0
+}
+]
