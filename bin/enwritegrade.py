@@ -24,7 +24,7 @@ for l in open(ROOT / "kb/english/passages.jsonl", encoding="utf-8"):
 
 
 def chat(p, model):
-    body = json.dumps({"model": model, "messages": [{"role": "user", "content": p}], "max_tokens": 600, "temperature": 0}).encode()
+    body = json.dumps({"model": model, "messages": [{"role": "user", "content": p}], "max_tokens": 1500, "temperature": 0}).encode()
     r = urllib.request.Request(LS, body, {"Authorization": "Bearer x", "Content-Type": "application/json"})
     return json.load(urllib.request.urlopen(r, timeout=600))["choices"][0]["message"]["content"]
 
@@ -99,16 +99,23 @@ def main():
     lim = next((int(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--limit=")), 0)
     if lim:
         its = its[::max(1, len(its) // lim)][:lim]
-    jobs = [(it, v, t, m) for it in its for v, t in variants(it).items() for m in models]
-    with ThreadPoolExecutor(6) as ex:
+    out = ROOT / "data/grader/enwrite.probe.json"
+    old = json.loads(out.read_text(encoding="utf-8")) if out.exists() and "--resume" in sys.argv else []
+    done = {(r["item"], r["variant"], r["model"]) for r in old}
+    jobs = [(it, v, t, m) for it in its for v, t in variants(it).items() for m in models if (it["id"], v, m) not in done]
+    print("jobs", len(jobs), "kept", len(old), flush=True)
+    with ThreadPoolExecutor(3) as ex:   # fewer workers: 6 produced call errors (429) on 13 / 40 opus items
         res = list(ex.map(lambda j: (j[0]["id"], j[0]["score"], j[1], j[3], grade(j[0], j[2], j[3])), jobs))
-    rows = [dict(item=i, total=t, variant=v, model=m, score=s) for i, t, v, m, s in res if s is not None]
-    (ROOT / "data/grader/enwrite.probe.json").write_text(json.dumps(rows, indent=0), encoding="utf-8")
+    rows = old + [dict(item=i, total=t, variant=v, model=m, score=s) for i, t, v, m, s in res if s is not None]
+    out.write_text(json.dumps(rows, indent=0), encoding="utf-8")
     for m in models:
         R = [r for r in rows if r["model"] == m]
         by = {}
         for r in R:
             by.setdefault(r["item"], {})[r["variant"]] = r["score"] / r["total"]
+        comp = {k: v for k, v in by.items() if all(x in v for x in ("full", "drop1", "errors", "weak"))}
+        tri = sum(v["drop1"] < v["full"] and v["errors"] < v["full"] and v["weak"] < v["errors"] for v in comp.values()) / max(1, len(comp))
+        print(f"{m}: complete {len(comp)} / {len(by)}  all three in order {tri:.0%}")
         full_ok = sum(v.get("full", 0) >= 0.8 for v in by.values()) / len(by)
         order = sum(v.get("weak", 1) < v.get("drop1", 0) <= v.get("full", 0) + 1e-9 for v in by.values()) / len(by)
         order2 = sum(v.get("weak", 1) < min(v.get("drop1", 0), v.get("errors", 0)) and max(v.get("drop1", 1), v.get("errors", 1)) <= v.get("full", 0) + 1e-9 for v in by.values()) / len(by)

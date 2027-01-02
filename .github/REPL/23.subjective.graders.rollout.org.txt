@@ -528,6 +528,15 @@
           as much as half missing + errors), so it is reported but not gated.  This tests ordering, not calibration: no
           scored student essay exists in the bank, so the English writing grader ships as band + range like C.1 / C.2; the
           owner was asked for teacher-scored essays (2027-01-02T08:40Z).
+        :c3_r2_0935: (cj11; cj02 room note 09:08Z: rerun the 13 before locking) the opus gaps were not rate limits but
+          truncation -- max_tokens 600 cut long "why" fields before the JSON closed.  max_tokens 1500 + why <= 60 chars,
+          resume only the missing rows (--resume).  Complete 40 / 40 for both models:
+          | model | full >= 80 % | drop1 < full, errors < full, weak < errors (all three) | mean share full / drop1 / errors / weak |
+          |---|---|---|---|
+          | opus | 85 % | 75 % | 0.85 / 0.67 / 0.76 / 0.48 |
+          | gpt | 78 % | 60 % | 0.88 / 0.76 / 0.74 / 0.56 |
+          Opus stays ahead (the owner 09:06Z: "GPT grades essays worse than Opus"); round-1's 81 % was optimistic (26
+          items).  Default English writing band grader = opus, gpt as second opinion; output = band + range.
         :sources_0930: (cj11, owner Feishu 2027-01-02T09:04Z "can we find online the model essays with rubric scores for
           the real and mock papers? -- English and Chinese essays", translated from Chinese) search result: the labelled
           source is the district marking courseware (essay-review / marking-standard / English writing sample-analysis decks, typically 10-20 scored
