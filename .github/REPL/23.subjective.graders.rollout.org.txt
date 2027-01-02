@@ -311,6 +311,19 @@
             the panel's net error is strictness (full answer ~-1), so (b) is the aim; (a) must not cost accuracy.  Gate:
             audited rubric vs the max panel on the same real-key rows (within 1, full >= T-1, only1 bias); keep only if it
             is not worse.  Task: study room, posted with this note.
+        :audit_0500: (cj11, room 31c2a8) audit step, bin/rubricaudit.py + prompt "audit": one opus call per item reads stem +
+          passage + the 3 panel rubrics (no official answer) and writes ONE rubric: merge same-idea points with all their
+          wordings, keep a single-draft angle as an "either" alternative, drop unsupported points, official total.
+          Real-key rows, grade_alt:
+          | profile | single panel members | audited a1 (one rubric) | max of 3 panel | max of panel + a1 | a1 only1 bias |
+          |---|---|---|---|---|---|
+          | literary (v1 v2 v3) | 75.0-78.2 | 77.7 (full >= T-1 67.8) | 81.4 (74.4) | 81.5 (76.9) | -0.08 |
+          | informational (i1 i2 i3) | 75.3-78.8 | 78.0 (62.6) | 82.7 (76.9) | 82.7 (79.1) | -0.21 |
+          The audit merges well (the audited rubric is at the top of the single range, literary full >= T-1 67.8 vs 56-65)
+          but one merged rubric stays below the max panel by 4-5 points: the committee keeps the strictness (full answer
+          -1.3).  Gate "not worse than the panel": FAILS as a replacement.  As a 4th member it adds 0.0-0.1 within 1 and
+          +2.2-2.5 full >= T-1.  Decision: production setter = max panel; the audited rubric is kept as the one rubric shown
+          to the student (readable, merged) -- scores come from the panel.
 
         :done_0545: bin/splitstats.py -> data/grader/splits.json (5 Chinese profiles; derived non-half-point splits such as
           1.33x3 dropped, printed splits weighted 2).  S.2 in rubricgen: the top-3 official splits for the total go into the
