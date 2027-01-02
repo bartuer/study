@@ -163,7 +163,8 @@
    "prompts": {
     "gold": "gold_math",
     "gen": "gen_math"
-   }
+   },
+   "shared_stem": true
   },
   "physics": {
    "subject": "physics",

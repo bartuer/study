@@ -20,7 +20,7 @@ PROFILE = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--profile=
 _PROF = json.loads((ROOT / "data/grader/profiles.json").read_text(encoding="utf-8"))["profiles"][PROFILE]
 KCODE = _PROF.get("kcode")
 OUT = ROOT / _PROF["dir"] / _PROF["gold"]
-PROMPT_GOLD, PROMPT_GEN = _PROF["prompts"]["gold"], _PROF["prompts"]["gen"]
+PROMPT_GOLD, PROMPT_GEN = _PROF["prompts"]["gold"], os.environ.get("GEN_PROMPT") or _PROF["prompts"]["gen"]   # GEN_PROMPT: try another setter prompt without a new profile
 SCHEMA = ROOT / "data/grader/rubric.schema.json"
 PROMPT = json.loads((ROOT / "data/grader/rubric.zh.json").read_text(encoding="utf-8"))
 LSERVER = os.environ.get("KB_LSERVER", "http://127.0.0.1:11434/v1/chat/completions")
@@ -66,6 +66,13 @@ def items():
             if hit and r.get("type") in _PROF.get("types", ["open", "essay"]) and r.get("answer_src") == "official" \
                     and re.match(r"^[a-z]+\.(bjgk|hd|xc|cy|dc)[.-]", r["id"]) and not _garbled(r):
                 out.append(r)
+    if _PROF.get("shared_stem"):   # plan 23 D: a math part stem is only "(2) find c"; the givens live in the shared stem
+        pf = ROOT / f"kb/{SUBJECT}/passages.jsonl"
+        ps = {json.loads(l)["id"]: json.loads(l) for l in open(pf, encoding="utf-8") if l.strip()} if pf.exists() else {}
+        for r in out:
+            t = (ps.get(r.get("passage")) or {}).get("text", "").strip()
+            if t:
+                r["stem"] = t + "\n" + r["stem"]
     return sorted(out, key=lambda r: r["id"])
 
 
