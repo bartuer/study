@@ -62,7 +62,11 @@
           seen (scorebook practice had picked 2025 q7-q10, all already done).  Classical prose only so far: that is where
           her scorebook rows are.
   - [ ] A.2 Setter: keyed items use the official rubric; items without one get the panel + audited rubric.
-  - [ ] A.3 =bin/loop.py out <sheet>=: paperout PDF + the practice page; post to the group.
+  - [X] A.3 =bin/loop.py out <sheet>=: paperout PDF + the practice page; post to the group.
+        :a3_0650: (c16) loop.py out renders the latest spec through paperout.test (question codes SHEET-NN, passages,
+          answer space, keys at the end, PDF; manifest maps each code back to the bank item).  Dry run on the A.1 pick:
+          6 questions, PDF 1.2 MB, headless 390 px 0 errors, paperout lookup resolves every code.  The dry-run sheet was
+          deleted (a kept spec would mark its 6 items seen); posting to the group waits for B.1.
   - [ ] A.4 =bin/loop.py in <sheet> <photo>=: handgrade -> confirm page -> per-profile grade -> scorebook rows with
         cause classes -> marking page; then A.1 for the next sheet.
   - [ ] A.5 =bin/loop.py e2e --synthetic=: known-score answers written from official keys (full / drop one point /
