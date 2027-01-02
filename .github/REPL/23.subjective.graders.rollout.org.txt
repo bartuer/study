@@ -476,6 +476,13 @@
           the micro-writing grader ships as band + score range (+-2 covers 82-86 %) until more scored samples exist.
           Next: a format pre-check for couplets (equal length, parallel structure, original) and a title check for the
           lyric, the two rules the low-score comments cite.
+          C.1 round 2 (cj11, 2027-01-02T02:30Z): + the hard-requirement checks the low-score comments cite (couplet:
+          original, equal length, parallel, not a slogan, on the occasion; lyric: title, one governing theme; argument:
+          reasons support the claim; a clear fault blocks 10) -- mw_checks, bin/mwgrade.py --checks.  Within 1: opus 61 ->
+          54 %, gpt 54 -> 61 %, within 2 82 / 79 %, bias -0.36 / -0.57 (now strict).  Couplet low end fixed (4 -> 4, 3 ->
+          4 with opus) but arguments marked down (10 -> 6).  Net noise on 28 samples; checks kept optional, default off.
+          The micro-writing grader stays band + range (+-2) until a larger scored set exists (the owner's own graded
+          answers would be the next source).
   - [ ] C.2 Chinese essay (143 / 114): the Beijing band descriptors (class 1 .. class 4) + the marking notes per prompt; probe =
         official model essays and their stated grades where printed.
   - [ ] C.3 English writing (258 / 236): required content points + band descriptors.
