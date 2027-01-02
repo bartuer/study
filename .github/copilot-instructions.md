@@ -184,7 +184,7 @@ exactly the mistake this table exists to prevent.
 | `R-NORELAY` | **RULE-17** | five banned mechanisms, graded as SHAPES so the check never names the address; mutation-tested 8/8 + 4 false-positive controls |
 | `R-REPEATABLE` | RULE-12 (partial: RULE-6) | RULE-12 grades the *other* half — the same fix present in BOTH distro bootstraps, so the channel a box was reached by cannot decide whether it got the fix |
 | `R-ROOM` | **NONE**(agent-discipline) | test is `~/.fleet/cluster.md` exists; a done/failed post per claimed task is the observable |
-| `R-NOBILLASK` | **NONE**(agent-discipline) | the observable is the absence of "approval pending" / "ok to spend?" in replies, room posts and plan docs; no bench stopped early for cost; no `failed`/`hitl` asking a ruling that already exists (2026-10-10) |
+| `R-NOBILLASK` | **NONE**(agent-discipline) | the observable is the absence of "approval pending" / "ok to spend?" in replies, room posts and plan docs; no bench stopped early for cost; no `failed`/`hitl` asking a ruling that already exists (2026-10-10); no task, report or reply that names 'credits unavailable' / quota as a reason to stop, shrink or wait (2027-01-02) |
 | `R-ALLBOX` | room tick DRIFT row (bin/room-tick.test.py) | one sha per repo across 31 boxes in fleet-bench-ready.json; orch-duty rule 4 |
 | `R-NOCAP` | `bin/bench-ready.sh` 6svc `ghe` + `rpm` columns | `ghe` fails when `/workspace/L-server/ghe-rpm` != manifest `ghe_rpm`; `rpm` fails when `rpm-limit` is >10 min old (plan 96 I.4) |
 | `R-BIGFIX` | **NONE**(agent-discipline) | observable: a fix.archive write-up + plan item + bench iter cited in the commit, and both repos pushed |
@@ -1497,7 +1497,7 @@ it as such in any report to the investigation.
 
 (link ".github/REPL/23.remove.relay.org.txt" 1)
 
-## R-NOBILLASK — never ask for approval to spend on model/agent runs -- and never halt a bench for cost or stall on a settled ruling (HARD RULE)
+## R-NOBILLASK — never ask for approval to spend on model/agent runs -- never halt a bench for cost, never treat 'credits unavailable' / quota as a blocker, and never stall on a settled ruling (HARD RULE)
 
 > "add rule remove such bill approve garbage, we do not need such ask, write in dev process"  — user ruling 2026-10-04
 
@@ -1530,6 +1530,18 @@ not post an `hitl` or `:interrupt:` whose only question is cost.**
 
 > "I know how much money will spend on the bench, not halt or abort bench for sake of money, we are buying data, not disrupt the deal"  — user ruling 2026-10-10
 > "I hate hang exec for hours when I leave just waiting such answer obvious non-exist boring stupid question"  — user ruling 2026-10-10
+
+- **"Credits unavailable" / quota / 429 is NOT a reason to stop, defer,
+  shrink or report a task as blocked.** Do not cite it to the owner as a
+  constraint, do not offer "fewer calls because of the quota" as an option,
+  and do not wait for it. The session's CLI pane or hourly report may show
+  `Session: credits unavailable` -- ignore it: keep working; if a call
+  really fails, retry it, or the room re-pins the task to a session that
+  answers (R-ROOM). Rate control belongs to the tools (429 back-off,
+  shard sizing), never to a plan decision or a message to the owner.
+
+> "credits unavailable is nothing, ignore it. Start climbing NOW."  — user ruling 2026-11-27 (translated from Chinese)
+> "I have said it again and again: running short of quota is not a problem at all."  /  "Write this into the dev process: ignore unavailable credit."  — user ruling 2027-01-02T09:04-09:05Z (Feishu p2p om_x100b7cbf958f, translated from Chinese)
 
 Why (2026-10-10): 90 D stopped gold.s90.r1 at 160/250 and posted `failed`
 "needs an ORCH/human ruling on the 87 B.3 budget default". D-H1 (topic
