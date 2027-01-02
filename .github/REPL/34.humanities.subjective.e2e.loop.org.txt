@@ -54,8 +54,13 @@
   provisional (waits for her confirmation).
 
 * TODO Phase A -- loop driver
-  - [ ] A.1 =bin/loop.py next YZ=: pick N unseen items (exclude every item id in her scorebook and in earlier sheets)
+  - [X] A.1 =bin/loop.py next YZ=: pick N unseen items (exclude every item id in her scorebook and in earlier sheets)
         on the top-lost points, only from profiles that meet the bar; write the sheet spec.
+        :a1_0640: (c16, task 6c7a61 had no worker) bin/loop.py seen / next: seen = scorebook bank ids + every item id on
+          an earlier practice sheet + loop sheets sent = 68 items for YZ; next on the 3 top-lost points (K.4.1.5 lost 27.5,
+          K.4.1.4 13.5, K.4.1.2 9.0) picks bjgk 2024 q10, 2019 q12, 2023 q11.1/q11.2, 2018 q9, 2017 q10 -- 0 overlap with
+          seen (scorebook practice had picked 2025 q7-q10, all already done).  Classical prose only so far: that is where
+          her scorebook rows are.
   - [ ] A.2 Setter: keyed items use the official rubric; items without one get the panel + audited rubric.
   - [ ] A.3 =bin/loop.py out <sheet>=: paperout PDF + the practice page; post to the group.
   - [ ] A.4 =bin/loop.py in <sheet> <photo>=: handgrade -> confirm page -> per-profile grade -> scorebook rows with
