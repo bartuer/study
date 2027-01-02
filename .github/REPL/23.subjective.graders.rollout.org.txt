@@ -303,6 +303,14 @@
             still under-scored by ~1 point even with the union: the panel's net error is strictness, not leniency.  So
             the union is the right combiner; a merge / discussion step should aim at the remaining strictness, not at
             pruning.
+          :USER_VERBATIM_2027-01-02T03:20Z: (Feishu group om_x100b7cb29e3d4ca0b02b2ce0228ce6d, translated from Chinese, to
+            addressed to the bot) "Yes, and add an audit step too -- that is, simulate the discussion."  Ruling: the setter panel gets
+            an audit (discussion) step after the 3 rubrics.  Design (c16): one model call per item reads stem + passage + the
+            3 rubrics, and (a) drops a point that the passage does not support, (b) widens a point's accepted wording where
+            the rubrics say the same idea differently, (c) merges to one rubric with the official total.  Per :consensus_0105:
+            the panel's net error is strictness (full answer ~-1), so (b) is the aim; (a) must not cost accuracy.  Gate:
+            audited rubric vs the max panel on the same real-key rows (within 1, full >= T-1, only1 bias); keep only if it
+            is not worse.  Task: study room, posted with this note.
 
         :done_0545: bin/splitstats.py -> data/grader/splits.json (5 Chinese profiles; derived non-half-point splits such as
           1.33x3 dropped, printed splits weighted 2).  S.2 in rubricgen: the top-3 official splits for the total go into the
