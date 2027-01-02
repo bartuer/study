@@ -532,6 +532,24 @@
           setter single rubric, rubric panel (data/grader/panels.json, max of k), state vs the 90 / 80 bar; Chinese labels
           in lab/play/mark/graders.names.json + graders.tmpl.html.  Panel rows say "awaiting owner approval".
 
+* TODO Phase G -- E2E loop (setter -> practice sheet -> answer -> marker -> RCA -> next sheet)
+  :after: S.5 audit (task 31c2a8)
+  :USER_VERBATIM_2027-01-02T04:03Z: (Feishu p2p om_x100b7cb3214f3020b2595ebdc84c348, translated from Chinese) "Once the
+    rubric audit passes, start building the E2E loop."
+  Gate: the audited rubric (S.5 audit, a1) is not worse than the max panel on literary + informational real-key rows.
+  Until then nothing in this phase runs.  The loop reuses existing tools only; each step names its tool.
+  - [ ] G.1 Item pick: bin/loop.py (new, thin) picks N unseen bank items for the student's weak points (scorebook
+        root-cause classes, bin/scorebook.py) and the profiles that meet the bar (marker >= 90 %, setter >= 80 %).
+  - [ ] G.2 Setter: items without an official rubric get the audited rubric (rubricgen panel + audit); items with one
+        use the official rubric (owner 2027-01-01T07:51Z).
+  - [ ] G.3 Sheet out: bin/paperout.py renders the practice PDF; the answer sheet comes back as a photo.
+  - [ ] G.4 Marker: bin/handgrade.py reads the photo (2 models + confirm page), then grade.py / exactgrade.py /
+        mwgrade.py score per profile; result rows into the scorebook.
+  - [ ] G.5 RCA + next: per lost point an N row (cause class); the next sheet targets the classes that grew.
+  - [ ] G.6 E2E test: one full turn on a synthetic answer sheet (known scores) end to end -- every step runs, the
+        scorebook rows match the known scores within 1 point on >= 90 % of items; then one real turn with the student.
+        :test_tool: =python3 bin/loop.py e2e --synthetic= -> per-step ok + score agreement table.
+
 * References
   - plan 21 (poetry grader, E.1-E.4), docs/architecture.md, fix.archive/107 (system count), fix.archive/108
     (subjective vs choice), R-STUDY-BJDATA, plan 22 (Chaoyang/Dongcheng papers).
