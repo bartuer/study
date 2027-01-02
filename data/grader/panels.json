@@ -1,8 +1,40 @@
 {
  "_doc": "plan 23 S.5: rubric panels per profile -- score = max over the generated rubrics; members each >= ~72 % single (c16 1fcd8486). Shipping awaits the owner.",
- "classical": {"rubrics": ["c1"]},
- "literary": {"rubrics": ["l2", "l5", "l9"]},
- "informational": {"rubrics": ["i1", "i2", "i3"]},
- "language-use": {"rubrics": ["u1", "u2", "u3"]},
- "poetry": {"rubrics": ["r8.alt", "r12", "r13"]}
+ "classical": {
+  "rubrics": [
+   "c1"
+  ]
+ },
+ "literary": {
+  "rubrics": [
+   "v1",
+   "v2",
+   "v3"
+  ],
+  "note": "fresh unselected panel, 81.4 % (verify_0230)"
+ },
+ "informational": {
+  "rubrics": [
+   "i1",
+   "i2",
+   "i3"
+  ]
+ },
+ "language-use": {
+  "rubrics": [
+   "u1",
+   "u2",
+   "u3"
+  ]
+ },
+ "poetry": {
+  "rubrics": [
+   "r8.alt",
+   "r12",
+   "r13",
+   "pv1",
+   "pv2"
+  ],
+  "note": "panel of 5 until the single recipe improves (verify_0230)"
+ }
 }

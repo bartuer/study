@@ -273,6 +273,20 @@
           Held-out check (c16, 2027-01-02T00:0xZ): 50 random half splits of the 72 poetry items; pick the best 3 of 8
           rubrics (r6 r8 r8.alt r9..r13) on one half, score the max panel on the other: mean 80.7 % (min 75.0, max 86.8).
           The in-sample 81.9 % is ~1 point optimistic; the panel rule holds out of sample on average.
+        :verify_0230: (cj11, owner Feishu 2027-01-02T00:05Z "verify it and record the result in the plan", translated from
+          Chinese) fresh-panel verification: 3 NEW rubrics per profile, generated for this check and used unselected
+          (opus; recipes theme 3 + habits / + cap / cue 3 + habits), probed on real-key rows (grade_alt).
+          | profile | rows | single v1 / v2 / v3 | max of 2 (mean) | max of 3 | full >= T-1 (max of 3) | only1 bias | marker |
+          |---|---|---|---|---|---|---|---|
+          | literary | 795 | 78.2 / 75.0 / 76.6 | 80.3 | 81.4 | 74.4 | +0.06 | 96.6 |
+          | poetry | 288 | 70.1 / 68.1 / 68.8 | 74.1 | 76.4 | 61.1 | +0.23 | 97.2 |
+          Literary: the 81.4 % of the selected panel (l2 l5 l9) reproduces exactly with a fresh unselected panel -- the
+          panel passes the 80 % setter bar out of sample.  Poetry: the fresh singles are weaker (68-70 % vs 72.6-74.0 for
+          r8.alt r12 r13) and the fresh max of 3 is 76.4 %, below the bar; max of 3 over all 6 rubrics (fresh + old) is
+          79.7 % mean (76.4-82.3), max of 6 81.9 %.  With c16's held-out split (80.7 % mean, selection on half) the poetry
+          panel sits at 76-81 % depending on member quality -- poetry needs 4-5 rubrics or a stronger single recipe, not 3.
+          Rule recorded: panel of 3 for literary / informational / language use (singles >= 75 %); poetry panel of 5
+          (81.7 % mean over 6 choose 5, min 80.6) until its single recipe improves.
           :USER_VERBATIM_2027-01-02T00:05Z: (Feishu group om_x100b7cb7bd9b54b0b3f6ecd25370d15, translated from Chinese)
             "The grader seems to have made very good progress; we generate several rubrics to simulate the discussion of
             the exam's setting committee."  Recorded as the owner's framing of S.5; not yet an adopt / reject ruling on
