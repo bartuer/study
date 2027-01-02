@@ -34,7 +34,7 @@
   Bar (owner 2027-01-01T08:06Z, plan 23): marker >= 90 % AND setter >= 80 % within 1 point on the Beijing known-score
   probe; then the profile trains the student (plan 19 pilot).  Production grades keyed items by the official rubric
   (owner 07:51Z); no score offsets of any kind (owner 07:47Z).
-  - [ ] G1 Marker (gold rubric) >= 90 % within 1 point.
+  - [X] G1 Marker (gold rubric) >= 90 % within 1 point.  (99.0 %, :marker_fix_0355:)
   - [ ] G2 Setter (generated rubric) >= 80 % within 1 point; official full answer >= full - 1 on >= 80 % of items.
   - [ ] G3 Numbers in plan 23's status table and =bin/grade.py status= reads them (not zeros).
 
@@ -56,6 +56,14 @@
     - 1 other miss (xc-ym 2025 q20.2 only1: 1 true vs 3 graded).
     Without the 3 no-key items: 98 / 105 = 93.3 %; also without the 2 mixed items: 96 / 97 = 99.0 %.  M.2 fix = those two
     probe rules, no grader-prompt change.
+  :marker_fix_0355: (c16, owner Feishu group 2027-01-02T03:38Z "find out why the language-use marker still misses the
+    bar", translated from Chinese) the two probe rules above were never applied -- 106 real-key rows still gave 88.7 %.
+    Fixed in the shared core (bin/poemgrade.py): no_key() also skips keys that only state the requirement ("meets the
+    content / form requirements ... is enough", "scoring note: couplet form 1, content 2"; 2 language-use items, 1
+    literary, 1 informational); a point keyed by one choice letter (must == [["C"]]) is graded by exact match in grade(),
+    not by the model (letters A-G, multi-select "BCE" handled; 2 language-use items, 2 classical points).  Re-probe u1
+    (grade_alt, 99 rows): marker 99.0 % within 1 (bias +0.03; full 100 / drop1 100 / alt 100 / only1 96) -- G1 met.
+    Setter u1 on the same rows 85.9 %.
 
 * TODO Phase M -- marker (apply the official rubric)
   - [ ] M.1 Known-score probe on the Beijing set with the gold rubrics; report within 1 point, bias, per point kind.

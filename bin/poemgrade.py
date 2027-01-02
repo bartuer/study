@@ -23,7 +23,24 @@ def no_key(ans):
     """plan 23 S.4: the official answer is empty / 'omitted' / 'any reasonable answer' -> no known full-marks answer, the
     probe's variant scores would be fake (literary 17/216 items); skipped like outlines"""
     a = re.sub(r"\s|\$|\\textcircled\{\d\}", "", ans or "")
-    return len(a) < 15 or a.startswith("略") or "言之成理" in a[:30]
+    # plan 29 (owner 2027-01-02T03:38Z "why is language use still short"): a key that only states the requirement
+    # ("meets the content / form requirements ... is enough", "couplet form 1, content 2") is no model answer either
+    return (len(a) < 15 or a.startswith("略") or "言之成理" in a[:30]
+            or bool(re.match(r"^(参考答案[:：]?)?(略|符合)", a)) or ("即可" in a[:40] and "符合" in a[:40]) or "评分说明" in a[:30])
+
+
+def choice_point(pt):
+    """plan 29 (owner 2027-01-02T03:38Z): a point keyed by one choice letter (must == [["C"]]) -- the model grader dropped the
+    bare letter on mixed choice + rewrite items (bjgk 2020 q22, 2025 q20: 5 of the 12 language-use marker misses)"""
+    m = pt.get("must") or []
+    return len(m) == 1 and len(m[0]) == 1 and bool(re.fullmatch(r"[A-G]", str(m[0][0]).strip()))
+
+
+def choice_letters(answer):
+    """the choice letters an answer gives: a leading letter, '(1) C', or the letters after a '(1)' marker"""
+    a = re.sub(r"\s", "", answer or "")
+    head = re.match(r"^[（(]?1?[)）]?([A-G]+)", a)
+    return set(head.group(1)) if head else set(re.findall(r"(?:^|[（(]1[)）]|[:：])([A-G])(?![A-Za-z])", a))
 
 
 def is_outline(ans):
@@ -48,6 +65,11 @@ def grade(item, rb, answer):
             out, a = [], G.norm(answer)
             for pt in rb["points"]:
                 x = got.get(pt["id"], {})
+                if choice_point(pt):  # plan 29: a keyed choice letter is graded by exact match, not by the model
+                    hit = pt["must"][0][0] in choice_letters(answer)
+                    out.append({"id": pt["id"], "pts": pt["pts"], "score": float(pt["pts"]) if hit else 0.0,
+                                "evidence": pt["must"][0][0] if hit else "", "why": "exact choice match"})
+                    continue
                 s = max(0.0, min(float(x.get("score") or 0), pt["pts"]))
                 ev = str(x.get("evidence") or "")
                 # quoted fragments: split on ellipses / semicolons AND on quote boundaries -- the model quotes several pieces as
