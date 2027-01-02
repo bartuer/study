@@ -273,6 +273,10 @@
           Held-out check (c16, 2027-01-02T00:0xZ): 50 random half splits of the 72 poetry items; pick the best 3 of 8
           rubrics (r6 r8 r8.alt r9..r13) on one half, score the max panel on the other: mean 80.7 % (min 75.0, max 86.8).
           The in-sample 81.9 % is ~1 point optimistic; the panel rule holds out of sample on average.
+          :USER_VERBATIM_2027-01-02T00:05Z: (Feishu group om_x100b7cb7bd9b54b0b3f6ecd25370d15, translated from Chinese)
+            "The grader seems to have made very good progress; we generate several rubrics to simulate the discussion of
+            the exam's setting committee."  Recorded as the owner's framing of S.5; not yet an adopt / reject ruling on
+            the 3-rubric max panel for production (asked again in the reply).
 
         :done_0545: bin/splitstats.py -> data/grader/splits.json (5 Chinese profiles; derived non-half-point splits such as
           1.33x3 dropped, printed splits weighted 2).  S.2 in rubricgen: the top-3 official splits for the total go into the
