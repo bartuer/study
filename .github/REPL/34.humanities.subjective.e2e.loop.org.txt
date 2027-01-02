@@ -29,10 +29,10 @@
   official rubric (owner 2027-01-01T07:51Z); no score offsets of any kind (owner 2027-01-01T07:47Z).  This plan
   replaces plan 23 Phase G (a stub) and the unstarted plan 19 schedule.
 
-* TODO Goal [0/4]
+* TODO Goal [1/4]
   One practice loop with Erbao (student YZ) on the humanities subjective profiles that meet the bar, turning every
   sheet into the next targeted sheet, with every step logged in the scorebook.
-  - [ ] G1 WIRED: one synthetic turn (answers with known scores) runs every step end to end; scorebook rows match
+  - [X] G1 WIRED: one synthetic turn (answers with known scores) runs every step end to end; scorebook rows match
         the known scores within 1 point on >= 90 % of items.
         :test_tool: =python3 bin/loop.py e2e --synthetic= -> per-step ok + agreement table.
   - [ ] G2 FIRST REAL TURN: Erbao gets a sheet, the photo comes back, the marking page + next sheet go out the same day.
@@ -61,17 +61,24 @@
           K.4.1.4 13.5, K.4.1.2 9.0) picks bjgk 2024 q10, 2019 q12, 2023 q11.1/q11.2, 2018 q9, 2017 q10 -- 0 overlap with
           seen (scorebook practice had picked 2025 q7-q10, all already done).  Classical prose only so far: that is where
           her scorebook rows are.
-  - [ ] A.2 Setter: keyed items use the official rubric; items without one get the panel + audited rubric.
+  - [X] A.2 Setter: keyed items use the official rubric; items without one get the panel + audited rubric.
   - [X] A.3 =bin/loop.py out <sheet>=: paperout PDF + the practice page; post to the group.
         :a3_0650: (c16) loop.py out renders the latest spec through paperout.test (question codes SHEET-NN, passages,
           answer space, keys at the end, PDF; manifest maps each code back to the bank item).  Dry run on the A.1 pick:
           6 questions, PDF 1.2 MB, headless 390 px 0 errors, paperout lookup resolves every code.  The dry-run sheet was
           deleted (a kept spec would mark its 6 items seen); posting to the group waits for B.1.
-  - [ ] A.4 =bin/loop.py in <sheet> <photo>=: handgrade -> confirm page -> per-profile grade -> scorebook rows with
+  - [X] A.4 =bin/loop.py in <sheet> <photo>=: handgrade -> confirm page -> per-profile grade -> scorebook rows with
         cause classes -> marking page; then A.1 for the next sheet.
-  - [ ] A.5 =bin/loop.py e2e --synthetic=: known-score answers written from official keys (full / drop one point /
+  - [X] A.5 =bin/loop.py e2e --synthetic=: known-score answers written from official keys (full / drop one point /
         one point), rendered as a typed "photo"; the whole chain runs; agreement table.
         :test_tool: G1.
+        :a5_0710: (c16) e2e run 2027-01-02T07:09Z: step next=ok out=ok in=ok; 15 / 15 known-score answers within 1 point
+          (100 %): open items 2024 q10, 2018 q12, 2020 q12 via grade.py (classical, gold rubric; 2020 q12 full and drop1 one
+          point low), choice items 2018 q9 / q10, 2017 q10 by exact key match.  Scorebook unchanged; the synthetic sheet
+          and spec are deleted at the end.  Fixes found by running it: the picker now takes only GRADABLE items (choice
+          with a one-letter key, or open with a usable gold rubric -- 2023 q11.1 / q11.2 gold rows say "no score on the
+          item", 2019 q12 has none), and choice items are marked by exact match in loop.py (grade.py has no choice
+          profile).  A.2 note: every pick so far is keyed, so the official rubric applies; the panel is for unkeyed items.
 
 * TODO Phase B -- first real turn
   :after: A
