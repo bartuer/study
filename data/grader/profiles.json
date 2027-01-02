@@ -152,7 +152,18 @@
    "types": [
     "open"
    ],
-   "plan": "23 D (8 module profiles)"
+   "plan": "23 D (pilot: cy/dc 2023-2025, one profile; 8 module profiles later)",
+   "sections": [
+    "open",
+    "non-choice"
+   ],
+   "source_re": "^math\\.(cy|dc)-(ym|em|qm)\\.202[345]\\.",
+   "dir": "kb/math/rubrics/open",
+   "gold": "gold.jsonl",
+   "prompts": {
+    "gold": "gold_math",
+    "gen": "gen_math"
+   }
   },
   "physics": {
    "subject": "physics",

@@ -59,7 +59,10 @@ def items():
             r = json.loads(line)
             # a profile selects by knowledge code (poetry K.4.2, classical K.4.1) or by section (plan 23: literary ...),
             # Beijing sources only (R-STUDY-BJDATA)
-            hit = (KCODE in json.dumps(r.get("knowledge"), ensure_ascii=False)) if KCODE else (r.get("section") == _PROF.get("section"))
+            hit = (KCODE in json.dumps(r.get("knowledge"), ensure_ascii=False)) if KCODE else \
+                (r.get("section") in _PROF["sections"] if _PROF.get("sections") else r.get("section") == _PROF.get("section"))
+            if hit and _PROF.get("source_re") and not re.search(_PROF["source_re"], r["id"]):
+                hit = False   # plan 23 D pilot: a source window (e.g. 2023-2025 cy/dc mocks)
             if hit and r.get("type") in _PROF.get("types", ["open", "essay"]) and r.get("answer_src") == "official" \
                     and re.match(r"^[a-z]+\.(bjgk|hd|xc|cy|dc)[.-]", r["id"]) and not _garbled(r):
                 out.append(r)
@@ -68,10 +71,11 @@ def items():
 
 def total_of(r):
     """item score; else the stem's trailing mark; else 6 (the Beijing poetry open item in every paper 2016-2025)"""
-    if not r.get("score") and not MARK.findall(r["stem"]) and PROFILE != "poetry":
+    if not r.get("score") and (SUBJECT == "math" or not MARK.findall(r["stem"])) and PROFILE != "poetry":
         return None, "missing"
     if r.get("score"):
-        return float(r["score"]), "item"
+        s = float(r["score"])
+        return (round(2 * s) / 2 if SUBJECT == "math" else s), "item"   # plan 23 D: math part = question total / parts
     m = MARK.findall(r["stem"])
     if m:
         return float(m[-1]), "stem"
@@ -105,11 +109,21 @@ def validate(rb, ans):
     return errs
 
 
+def key_text(r):
+    """the official key a gold rubric is built from and checked against; math (plan 23 D): the worked solution
+    (solutions[0]) when it is longer than the final value in answer"""
+    ans = r["answer"]
+    if SUBJECT == "math":
+        sol = ((r.get("solutions") or [{}])[0].get("text") or "").strip()
+        ans = sol if len(sol) > len(ans) else ans
+    return ans
+
+
 def build(r):
     total, tsrc = total_of(r)
     if total is None:
         return {"item": r["id"], "error": "no score on the item or in the stem"}
-    ans = r["answer"]
+    ans = key_text(r)
     inl = inline_pts(ans)
     src = "gold-inline" if inl and abs(sum(inl) - total) < 1e-6 else "gold-derived"
     # a mark that covers a whole sub-question ("first question (3 fen)") is a SECTION total that the key itself splits
@@ -152,7 +166,7 @@ def check():
     for rb in got:
         try:
             jsonschema.validate(rb, schema)
-            e = validate(rb, want[rb["item"]]["answer"])
+            e = validate(rb, key_text(want[rb["item"]]))
         except Exception as x:
             e = [str(x)[:160]]
         if e:
