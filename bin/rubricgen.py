@@ -22,7 +22,7 @@ HABITS = False  # --habits: add the official-answer habits checklist (data/grade
 
 
 def passages():
-    return {json.loads(l)["id"]: json.loads(l) for l in (ROOT / "kb/chinese/passages.jsonl").open(encoding="utf-8")}
+    return {json.loads(l)["id"]: json.loads(l) for l in (ROOT / f"kb/{G.SUBJECT}/passages.jsonl").open(encoding="utf-8")}
 
 
 def shots(r, gold, items, k):

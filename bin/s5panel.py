@@ -3,7 +3,7 @@
 import sys, json, itertools, os, statistics as S
 sys.path.insert(0, "bin")
 prof, tags = sys.argv[1], sys.argv[2:]
-d = "kb/chinese/rubrics/" + ("" if prof == "poetry" else prof + "/")
+d = json.load(open("data/grader/profiles.json"))["profiles"][prof]["dir"].replace("kb/", "kb/", 1) + "/"
 try:
     sys.argv = [sys.argv[0], f"--profile={prof}"]
     import poemgrade as P, rubricgold as G

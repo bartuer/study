@@ -35,16 +35,33 @@ def chat(p, model=None):
     return json.load(urllib.request.urlopen(req, timeout=900))["choices"][0]["message"]["content"] or ""
 
 
+SUBJECT = _PROF.get("subject", "chinese")   # plan 32: the same core serves English reading expression
+
+
+def _garbled(r):
+    """plan 32: an OCR-damaged English key (more than 20 % of its words absent from the whole English passage vocabulary,
+    e.g. bjgk 2024 q41 'Theuthor would spen threemonths') is not a usable gold answer"""
+    if SUBJECT != "english":
+        return False
+    global _VOCAB
+    if "_VOCAB" not in globals():
+        _VOCAB = set()
+        for l in open(ROOT / "kb/english/passages.jsonl", encoding="utf-8"):
+            _VOCAB |= {w.lower() for w in re.findall(r"[A-Za-z]+", json.loads(l).get("text", ""))}
+    w = [x.lower() for x in re.findall(r"[A-Za-z]+", r.get("answer") or "")]
+    return len(w) >= 3 and sum(x not in _VOCAB for x in w) / len(w) > 0.2
+
+
 def items():
     out = []
-    for f in sorted(glob.glob(str(ROOT / "kb/chinese/items/*.jsonl"))):
+    for f in sorted(glob.glob(str(ROOT / f"kb/{SUBJECT}/items/*.jsonl"))):
         for line in open(f, encoding="utf-8"):
             r = json.loads(line)
             # a profile selects by knowledge code (poetry K.4.2, classical K.4.1) or by section (plan 23: literary ...),
             # Beijing sources only (R-STUDY-BJDATA)
             hit = (KCODE in json.dumps(r.get("knowledge"), ensure_ascii=False)) if KCODE else (r.get("section") == _PROF.get("section"))
             if hit and r.get("type") in _PROF.get("types", ["open", "essay"]) and r.get("answer_src") == "official" \
-                    and re.match(r"^[a-z]+\.(bjgk|hd|xc|cy|dc)[.-]", r["id"]):
+                    and re.match(r"^[a-z]+\.(bjgk|hd|xc|cy|dc)[.-]", r["id"]) and not _garbled(r):
                 out.append(r)
     return sorted(out, key=lambda r: r["id"])
 
@@ -66,6 +83,7 @@ def inline_pts(ans):
 
 
 def norm(s):
+    s = (s or "").lower()   # plan 32: English keywords match case-insensitively (no effect on Chinese)
     return re.sub(r"[\s，。、；：“”‘’（）()《》！？,.;:!?\"'—…·]", "", s)
 
 
@@ -107,7 +125,7 @@ def build(r):
         try:
             j = json.loads(re.sub(r"^```(json)?|```$", "", chat(p).strip(), flags=re.M))
             rb = {"item": r["id"], "total": total, "total_src": tsrc, "time_s": r.get("time_s") or 360.0, "src": src,
-                  "answer": ans, "points": j["points"], "looseness": j.get("looseness", "loose"),
+                  "answer": ans, "points": j["points"], "looseness": {"strict": "tight", "moderate": "loose"}.get(j.get("looseness"), j.get("looseness", "loose")),
                   "alternatives": j.get("alternatives") or [], "notes": j.get("notes", "")}
             e = validate(rb, ans)
             if not e:

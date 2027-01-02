@@ -134,7 +134,18 @@
    "types": [
     "open"
    ],
-   "plan": "23 C.4"
+   "plan": "32 (23 C.4)",
+   "dir": "kb/english/rubrics/reading",
+   "gold": "gold.jsonl",
+   "prompts": {
+    "gold": "gold_en_reading",
+    "gen": "gen_en_reading"
+   },
+   "grader": {
+    "rubric": "e1",
+    "grade_prompt": "grade_alt"
+   },
+   "probe": "probe.e1.jsonl"
   },
   "math": {
    "subject": "math",
