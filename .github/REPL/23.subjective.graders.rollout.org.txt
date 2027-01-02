@@ -270,6 +270,9 @@
           (r6 60.1, r9 63.5, r11 60.1); the panel of the three best (r8.alt 74.0, r12 72.6, r13 73.6) is 81.9 % (c16
           re-run, same rows), while the three weakest make 72.6 %.  Rule: a 3-rubric max panel reaches the bar when each
           member is >= ~72 % alone; poetry qualifies with r8.alt + r12 + r13.
+          Held-out check (c16, 2027-01-02T00:0xZ): 50 random half splits of the 72 poetry items; pick the best 3 of 8
+          rubrics (r6 r8 r8.alt r9..r13) on one half, score the max panel on the other: mean 80.7 % (min 75.0, max 86.8).
+          The in-sample 81.9 % is ~1 point optimistic; the panel rule holds out of sample on average.
 
         :done_0545: bin/splitstats.py -> data/grader/splits.json (5 Chinese profiles; derived non-half-point splits such as
           1.33x3 dropped, printed splits weighted 2).  S.2 in rubricgen: the top-3 official splits for the total go into the
