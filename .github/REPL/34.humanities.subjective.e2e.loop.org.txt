@@ -1,0 +1,84 @@
+; -*- mode: Org;-*-
+
+#+TITLE: 34 humanities.subjective.e2e.loop
+#+STARTUP: overview
+
+* Dev process setup
+  Before executing ANY work item in this plan, open and obey the rules defined in this project's per-repo
+  instructions:
+
+    - .github/copilot-instructions.md  (mirrored in CLAUDE.md)
+
+  This plan does not restate any rule.
+
+* Execution environment
+  This plan runs on a multi-machine environment described in:
+
+    - ${FLEET_HOME:-$HOME/.fleet}/cluster.md
+
+  Read it before executing.  Bank kb/ (hskb); lab on c16wsl; chat through room =study=.
+
+* Owner request
+  :USER_VERBATIM_2027-01-02T04:03Z: (Feishu p2p, translated from Chinese) "Once the rubric audit passes, start building
+    the E2E loop."  04:03:18Z: "That is, the LOOP that Erbao takes part in."
+  :USER_VERBATIM_2027-01-02T06:06Z: (Feishu p2p om_x100b7cbd736018a0b1a68317f111ddd, translated from Chinese) "Accept the
+    max-of-rubrics scoring; start pushing the E2E for humanities subjective items -- should we make a new plan?  At the
+    same time English subjective items also need a marker and a setter."
+  Rulings carried in: production setter = max of the panel (3 rubrics + the audited one; poetry 5); the audited
+  rubric is the one shown to the student (plan 23 :audit_0500:); keyed items (real / mock papers) are graded by the
+  official rubric (owner 2027-01-01T07:51Z); no score offsets of any kind (owner 2027-01-01T07:47Z).  This plan
+  replaces plan 23 Phase G (a stub) and the unstarted plan 19 schedule.
+
+* TODO Goal [0/4]
+  One practice loop with Erbao (student YZ) on the humanities subjective profiles that meet the bar, turning every
+  sheet into the next targeted sheet, with every step logged in the scorebook.
+  - [ ] G1 WIRED: one synthetic turn (answers with known scores) runs every step end to end; scorebook rows match
+        the known scores within 1 point on >= 90 % of items.
+        :test_tool: =python3 bin/loop.py e2e --synthetic= -> per-step ok + agreement table.
+  - [ ] G2 FIRST REAL TURN: Erbao gets a sheet, the photo comes back, the marking page + next sheet go out the same day.
+        :test_tool: =python3 bin/loop.py status YZ= -> sheet id, sent, photo in, graded, next sheet id, hours between.
+  - [ ] G3 TWO WEEKS: >= 8 sheets returned; per lost-point class the count falls from week 1 to week 2.
+        :test_tool: =python3 bin/scorebook.py report YZ= + =bin/loop.py nmk YZ --by-week=.
+  - [ ] G4 REPORT: 1-page Chinese PDF to the group + English fix.archive note.
+
+* Context -- measured 2027-01-02T06:0xZ
+  | piece | tool | state |
+  |---|---|---|
+  | scorebook + weak points | bin/scorebook.py report / check / practice | YZ 36 rows, 0 problems; practice picks Beijing items per top-lost point |
+  | sheet out | bin/paperout.py | exists (marking page + PDF) |
+  | handwriting | bin/handgrade.py + lab/confirm.html | exists (2 models + confirm page) |
+  | markers | bin/grade.py (profiles), exactgrade.py, mwgrade.py | classical / literary / informational / poetry / language use meet the bar |
+  | setter | rubricgen panel + bin/rubricaudit.py | max panel; audited rubric for display |
+  | loop driver | bin/loop.py | MISSING |
+  Gaps seen: scorebook practice does not exclude items she has already seen; one YZ row (Ming Shi Lun Q10) is still
+  provisional (waits for her confirmation).
+
+* TODO Phase A -- loop driver
+  - [ ] A.1 =bin/loop.py next YZ=: pick N unseen items (exclude every item id in her scorebook and in earlier sheets)
+        on the top-lost points, only from profiles that meet the bar; write the sheet spec.
+  - [ ] A.2 Setter: keyed items use the official rubric; items without one get the panel + audited rubric.
+  - [ ] A.3 =bin/loop.py out <sheet>=: paperout PDF + the practice page; post to the group.
+  - [ ] A.4 =bin/loop.py in <sheet> <photo>=: handgrade -> confirm page -> per-profile grade -> scorebook rows with
+        cause classes -> marking page; then A.1 for the next sheet.
+  - [ ] A.5 =bin/loop.py e2e --synthetic=: known-score answers written from official keys (full / drop one point /
+        one point), rendered as a typed "photo"; the whole chain runs; agreement table.
+        :test_tool: G1.
+
+* TODO Phase B -- first real turn
+  :after: A
+  - [ ] B.1 Confirm the pending Ming Shi Lun Q10 row with her; then sheet 1 on the classical-prose top-lost points.
+  - [ ] B.2 Photo in -> marking page + next sheet the same day.
+        :test_tool: G2.
+
+* TODO Phase C -- two weeks and report
+  :after: B
+  - [ ] C.1 Sheets 2-10; week-1 class table to the group at the mid-point.
+  - [ ] C.2 Report (G3, G4).
+
+* English subjective (owner 06:06Z: "English subjective items also need a marker and a setter")
+  Tracked in plan 32 (reading expression, 134 / 121) and plan 33 (writing, 258 / 236); room tasks 372624 / 8a3fe1
+  sat unclaimed since 2027-01-01T08:15Z and are re-posted with this plan.  English joins this loop when its profile
+  meets the bar.
+
+* References
+  - plan 23 (umbrella, :audit_0500:, :verify_0230:), plans 25-33 (profiles), plan 19 (pilot design), plan 18 (method).

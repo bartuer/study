@@ -546,6 +546,7 @@
           in lab/play/mark/graders.names.json + graders.tmpl.html.  Panel rows say "awaiting owner approval".
 
 * TODO Phase G -- E2E loop (setter -> practice sheet -> answer -> marker -> RCA -> next sheet)
+  MOVED to plan 34 (owner 2027-01-02T06:06Z accepted the max-of-rubrics scoring and asked for the E2E; new plan).
   :after: S.5 audit (task 31c2a8)
   :USER_VERBATIM_2027-01-02T04:03Z: (Feishu p2p om_x100b7cb3214f3020b2595ebdc84c348, translated from Chinese) "Once the
     rubric audit passes, start building the E2E loop."
